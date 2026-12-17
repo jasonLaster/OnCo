@@ -330,9 +330,10 @@
         "text": "60-, 120-, and 150-month CBC incidence rate estimates were 6.7%, 18.7%, and 25.5% for BRCA1/2 mutation carriers vs. 1.1%, 2.7%, and 5.2% for non-carriers, which showed statistically significant differences (P = 0.0250, 0.0063, and 0.0184, respectively)."
       },
       "context": {
-        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
-        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
-      }
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Results, Recurrence patterns according to BRCA1/2 mutation status; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…Among 29 patients with CBC recurrence…P-values of the log-rank test were used."
+      },
+      "nEvents": 29
     },
     {
       "id": "p439-nj-cbc-120",
@@ -385,9 +386,10 @@
         "text": "60-, 120-, and 150-month CBC incidence rate estimates were 6.7%, 18.7%, and 25.5% for BRCA1/2 mutation carriers vs. 1.1%, 2.7%, and 5.2% for non-carriers, which showed statistically significant differences (P = 0.0250, 0.0063, and 0.0184, respectively)."
       },
       "context": {
-        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
-        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
-      }
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Results, Recurrence patterns according to BRCA1/2 mutation status; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…Among 29 patients with CBC recurrence…P-values of the log-rank test were used."
+      },
+      "nEvents": 29
     },
     {
       "id": "p439-nj-cbc-150",
@@ -440,9 +442,10 @@
         "text": "60-, 120-, and 150-month CBC incidence rate estimates were 6.7%, 18.7%, and 25.5% for BRCA1/2 mutation carriers vs. 1.1%, 2.7%, and 5.2% for non-carriers, which showed statistically significant differences (P = 0.0250, 0.0063, and 0.0184, respectively)."
       },
       "context": {
-        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
-        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
-      }
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Results, Recurrence patterns according to BRCA1/2 mutation status; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…Among 29 patients with CBC recurrence…P-values of the log-rank test were used."
+      },
+      "nEvents": 29
     },
     {
       "id": "p439-nj-dfs-60",
@@ -1859,7 +1862,6 @@
         "definition": "Germline BRCA1-mutated, BRCA2-mutated and BRCA wild-type",
         "basis": "measured-characteristic",
         "formedAt": "before-randomization",
-        "prespecified": true,
         "containedIn": "p439-it-all"
       },
       "assessment": "At surgery, 3 to 6 weeks after completing neoadjuvant therapy",
@@ -1985,7 +1987,6 @@
       "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
       "groupBasis": "measured-characteristic",
       "analysisUnit": "patients",
-      "nAnalysed": 184,
       "measure": "odds-ratio",
       "group": "BRCA1/2-mutated",
       "referenceGroup": "BRCA wild-type",
@@ -2028,7 +2029,8 @@
         "location": "Results",
         "text": "In the univariate Cox model, BRCA mutations (OR 2.26; 95% CI, 1.00–5.12; p = 0.049) and high TILs (OR 1.98; 95% CI, 1.05–3.75; p = 0.034) were significantly associated with pCR",
         "note": "The Results call this a univariate Cox model, while the Methods and Table 4 describe logistic regression for an odds ratio of a binary response; the odds ratio was recorded as logistic. A crude odds ratio from Table 3 counts (29 of 37 against 88 of 144) is 2.31, not 2.26."
-      }
+      },
+      "missingData": "Table 4 does not print the sample size entering the logistic regression model (overall cohort is 184, whereas Table 3 counts sum to 181)."
     },
     {
       "id": "p439-it-pcr-or-brca-multivariate",
@@ -2040,7 +2042,6 @@
       "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
       "groupBasis": "measured-characteristic",
       "analysisUnit": "patients",
-      "nAnalysed": 184,
       "measure": "odds-ratio",
       "group": "BRCA1/2-mutated",
       "referenceGroup": "BRCA wild-type",
@@ -2087,7 +2088,8 @@
         "location": "Abstract",
         "text": "When pooled, BRCA1/2-mutated cases showed a higher likelihood of achieving pCR (78.4% vs. 61.1%; odds ratio [OR] = 2.17; 95% CI 1.01–4.97; p = 0.056)",
         "note": "The abstract attaches the Fisher p-value of 0.056 to the odds ratio of 2.17, which Table 4 and the Results give as the multivariate estimate with p = 0.048. Fisher's p-value for 29 of 37 against 88 of 144 reproduces as 0.056; the 0.056 is not a p-value for the odds ratio."
-      }
+      },
+      "missingData": "Table 4 does not print the sample size entering the logistic regression model (overall cohort is 184, whereas Table 3 counts sum to 181)."
     },
     {
       "id": "p439-it-pcr-or-tils-univariate",
@@ -2099,7 +2101,6 @@
       "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
       "groupBasis": "measured-characteristic",
       "analysisUnit": "patients",
-      "nAnalysed": 184,
       "measure": "odds-ratio",
       "group": "TILs 30% or more",
       "referenceGroup": "TILs under 30%",
@@ -2131,7 +2132,8 @@
       },
       "model": {
         "type": "logistic"
-      }
+      },
+      "missingData": "Table 4 does not print the sample size entering the logistic regression model (overall cohort is 184, whereas Table 3 counts sum to 181)."
     },
     {
       "id": "p439-it-pcr-or-tils-multivariate",
@@ -2143,7 +2145,6 @@
       "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
       "groupBasis": "measured-characteristic",
       "analysisUnit": "patients",
-      "nAnalysed": 184,
       "measure": "odds-ratio",
       "group": "TILs 30% or more",
       "referenceGroup": "TILs under 30%",
@@ -2179,7 +2180,8 @@
           "BRCA mutation status",
           "clinical stage II against III"
         ]
-      }
+      },
+      "missingData": "Table 4 does not print the sample size entering the logistic regression model (overall cohort is 184, whereas Table 3 counts sum to 181)."
     },
     {
       "id": "p439-it-baseline-high-tils",

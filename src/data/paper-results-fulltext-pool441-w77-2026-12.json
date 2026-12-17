@@ -1,4 +1,879 @@
 {
+  "38793063": [
+    {
+      "kind": "observed-proportion",
+      "id": "p441-seager-pcr-overall",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Pathological complete response (pCR)",
+      "endpointDefinition": "ypT0/Tis ypN0 (absence of invasive cancer in the breast and axillary lymph nodes)",
+      "endpointType": "surrogate",
+      "population": "All 22 matched women with stage I to III triple-negative breast cancer treated with neoadjuvant chemotherapy with or without pembrolizumab",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All stage I to III TNBC patients (NAC and NAC+I)",
+          "numerator": 16,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "3. Results › 3.1. Cohort Characteristics and Clinical Outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "The pCR rate for the entire cohort was 72.7% (16/22), with no statistically significant difference in pCR rate between the two treatment groups."
+      },
+      "context": {
+        "location": "2. Methods › 2.1. Patients and Clinical Data",
+        "text": "Pathological responses were documented as pathological complete response (pCR: ypT0/Tis ypN0 (absence of invasive cancer in the breast and axillary lymph nodes)) vs. non-pCR based on pathology reports."
+      }
+    },
+    {
+      "kind": "observed-proportion",
+      "id": "p441-seager-pcr-by-arm",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Pathological complete response (pCR) by neoadjuvant treatment group",
+      "endpointDefinition": "ypT0/Tis ypN0 (absence of invasive cancer in the breast and axillary lymph nodes)",
+      "endpointType": "surrogate",
+      "population": "Age- and stage-matched stage I to III triple-negative breast cancer cohort (n = 22: 8 NAC+I matched 1:2 or 1:1 to 14 NAC)",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "numerator": 6,
+          "denominator": 8
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "numerator": 10,
+          "denominator": 14
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test without continuity correction"
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "matched",
+          "method": "Age- and stage-matching (6 matched 1:2, 2 matched 1:1; two imperfect stage matches to stage II controls)",
+          "covariates": [
+            "age",
+            "stage"
+          ],
+          "balance": "Significant baseline imbalance in RNA-seq PD-L1 (mean 61.5 vs 31, P = 0.04); only 2 of 14 NAC patients received carboplatin; White race 87.5% vs 28.6%"
+        }
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)"
+      },
+      "context": {
+        "location": "2. Methods › 2.1. Patients and Clinical Data; 2. Methods › 2.5. Data Analyses",
+        "text": "Of the 8 patients that received neoadjuvant pembrolizumab, 6 were matched 1:2 to non-pembrolizumab controls and 2 were matched 1:1.…Treatment response was compared between patient groups using Fisher’s exact test without continuity correction."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "p441-seager-os-by-arm",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Age- and stage-matched stage I to III triple-negative breast cancer cohort (n = 22: 8 NAC+I vs 14 NAC)",
+      "timeOrigin": "not-stated",
+      "groupBasis": "received-treatment",
+      "nAnalysed": 22,
+      "groups": [
+        {
+          "group": "Neoadjuvant chemotherapy and pembrolizumab (NAC+I)",
+          "n": 8
+        },
+        {
+          "group": "Neoadjuvant chemotherapy alone (NAC)",
+          "n": 14
+        }
+      ],
+      "direction": "No statistically significant difference in overall survival between the NAC+I and NAC treatment groups (no survival estimates, event counts, follow-up duration, or p-value printed)",
+      "testNamed": "Kaplan-Meier analysis",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "location": "3. Results › 3.1. Cohort Characteristics and Clinical Outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "A significant difference was also not observed in the overall or recurrence-free survival between the two treatment groups."
+      },
+      "context": {
+        "location": "Abstract; 2. Methods › 2.5. Data Analyses",
+        "text": "22 stage I-III TNBC patients (14 patients treated with neoadjuvant chemotherapy alone (NAC) and 8 treated with neoadjuvant chemotherapy combined with pembrolizumab (NAC+I)).…Kaplan–Meier (KM) analysis was used for survival analysis of overall and recurrence-free survival data."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "p441-seager-rfs-by-arm",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "Age- and stage-matched stage I to III triple-negative breast cancer cohort (n = 22: 8 NAC+I vs 14 NAC)",
+      "timeOrigin": "not-stated",
+      "groupBasis": "received-treatment",
+      "nAnalysed": 22,
+      "groups": [
+        {
+          "group": "Neoadjuvant chemotherapy and pembrolizumab (NAC+I)",
+          "n": 8
+        },
+        {
+          "group": "Neoadjuvant chemotherapy alone (NAC)",
+          "n": 14
+        }
+      ],
+      "direction": "No statistically significant difference in recurrence-free survival between the NAC+I and NAC treatment groups (no survival estimates, event counts, follow-up duration, or p-value printed)",
+      "testNamed": "Kaplan-Meier analysis",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "location": "3. Results › 3.1. Cohort Characteristics and Clinical Outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "A significant difference was also not observed in the overall or recurrence-free survival between the two treatment groups."
+      },
+      "context": {
+        "location": "Abstract; 2. Methods › 2.5. Data Analyses",
+        "text": "22 stage I-III TNBC patients (14 patients treated with neoadjuvant chemotherapy alone (NAC) and 8 treated with neoadjuvant chemotherapy combined with pembrolizumab (NAC+I)).…Kaplan–Meier (KM) analysis was used for survival analysis of overall and recurrence-free survival data."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-baseline-pdl1",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Baseline PD-L1 expression assessed by RNA-seq",
+      "endpointType": "biomarker",
+      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
+      "groupBasis": "received-treatment",
+      "measure": "PD-L1 RNA-seq percentile rank (0 to 100 reference population)",
+      "measureUnit": "percentile rank",
+      "timepoint": "Pre-treatment FFPE tumour biopsy",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 31
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 61.5
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon Rank-Sum test"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "PD-L1 (assessed by RNA-seq) | 42.1 | 31 | 61.5 | 0.04 (WRS)"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-baseline-tigs",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Baseline tumour immunogenic score (TIGS)",
+      "endpointType": "biomarker",
+      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
+      "groupBasis": "received-treatment",
+      "measure": "Tumour immunogenic score (TIGS)",
+      "timepoint": "Pre-treatment FFPE tumour biopsy",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 51.3
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 63
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon Rank-Sum test"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Gene Expression Biomarkers * | Tumor immunogenic score (TIGS) | 55.6 | 51.3 | 63 | 0.3 (WRS)"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-baseline-cp",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Baseline cell proliferation (CP) gene expression score",
+      "endpointType": "biomarker",
+      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
+      "groupBasis": "received-treatment",
+      "measure": "Cell proliferation (CP) score",
+      "timepoint": "Pre-treatment FFPE tumour biopsy",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 50.9
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 61.6
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon Rank-Sum test"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Cell Proliferation (CP) | 54.8 | 50.9 | 61.6 | 0.3 (WRS)"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-baseline-ctab",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Baseline cancer testis antigen burden (CTAB)",
+      "endpointType": "biomarker",
+      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
+      "groupBasis": "received-treatment",
+      "measure": "Cancer testis antigen burden (CTAB; sum of 17 CTA gene ranks, 0 to 1700)",
+      "timepoint": "Pre-treatment FFPE tumour biopsy",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 185.6
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 145.5
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
+      "hypothesisTest": {
+        "pValue": 0.81,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon Rank-Sum test"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Cancer Testis Antigen Burden (CTAB) | 171 | 185.6 | 145.5 | 0.81 (WRS)"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-rdi-doxorubicin",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Doxorubicin relative dose intensity (RDI)",
+      "endpointType": "safety",
+      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
+      "groupBasis": "received-treatment",
+      "measure": "Doxorubicin relative dose intensity",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 91.5
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 67
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
+      "statedSignificance": "trend",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Chemotherapy RDI * | Doxorubicin | 82.2 | 91.5 | 67 | "
+      },
+      "context": {
+        "location": "3. Results › 3.4. Therapy Dose and pCR; Table 1 footnote",
+        "text": "Recognizing the limitations imposed by the small cohort size, we observed two notable, though non-significant, trends in the treatment dose and response data. Doxorubicin (Figure 3A) and cyclophosphamide both trended toward lower relative dose intensity (RDI) in the NAC+I group compared to the NAC group.…* Continuous variables (average value in each category shown)."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-rdi-cyclophosphamide",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Cyclophosphamide relative dose intensity (RDI)",
+      "endpointType": "safety",
+      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
+      "groupBasis": "received-treatment",
+      "measure": "Cyclophosphamide relative dose intensity",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 89.7
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 69.1
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
+      "statedSignificance": "trend",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Cyclophosphamide | 81.8 | 89.7 | 69.1 | "
+      },
+      "context": {
+        "location": "3. Results › 3.4. Therapy Dose and pCR; Table 1 footnote",
+        "text": "Doxorubicin (Figure 3A) and cyclophosphamide both trended toward lower relative dose intensity (RDI) in the NAC+I group compared to the NAC group.…* Continuous variables (average value in each category shown)."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-rdi-paclitaxel",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Paclitaxel relative dose intensity (RDI)",
+      "endpointType": "safety",
+      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
+      "groupBasis": "received-treatment",
+      "measure": "Paclitaxel relative dose intensity",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 93.6
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 95.4
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
+      "statedSignificance": "not-significant",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Paclitaxel | 94.3 | 93.6 | 95.4 | "
+      },
+      "context": {
+        "location": "3. Results › 3.4. Therapy Dose and pCR; Table 1 footnote",
+        "text": "While this trend is not observable for paclitaxel (Figure 3C) or carboplatin (Figure 3D), the average RDI for all drugs appears to follow this trend as well (Figure 3E).…* Continuous variables (average value in each category shown)."
+      }
+    },
+    {
+      "kind": "continuous-summary",
+      "id": "p441-seager-rdi-carboplatin",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Carboplatin relative dose intensity (RDI)",
+      "endpointType": "safety",
+      "population": "Age- and stage-matched stage I to III TNBC cohort receiving carboplatin (only 2 patients in NAC received carboplatin)",
+      "groupBasis": "received-treatment",
+      "measure": "Carboplatin relative dose intensity",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Neoadjuvant Chemotherapy (NAC; only 2 received carboplatin)",
+          "n": 2,
+          "summary": {
+            "statistic": "mean",
+            "value": 85.3
+          }
+        },
+        {
+          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
+          "summary": {
+            "statistic": "mean",
+            "value": 88.9
+          }
+        }
+      ],
+      "referenceGroup": "Neoadjuvant Chemotherapy (NAC; only 2 received carboplatin)",
+      "statedSignificance": "not-significant",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Carboplatin **** | 88.2 | 85.3 | 88.9 | "
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "* Continuous variables (average value in each category shown).…**** Only two patients in the NAC group received carboplatin."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "rna-seq",
+      "comparison": "pCR versus non-pCR within neoadjuvant chemotherapy alone (NAC) group",
+      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy alone (n = 14: 10 pCR, 4 non-pCR)",
+      "groupBasis": "observed-outcome",
+      "featuresTested": 395,
+      "thresholds": "negative binomial Wald test, fold change > 2, unadjusted p < 0.05 (bold genes > 10-fold)",
+      "highlightedFeatures": [
+        {
+          "feature": "IL12B",
+          "direction": "up"
+        },
+        {
+          "feature": "IL13",
+          "direction": "up"
+        },
+        {
+          "feature": "ADGRE5",
+          "direction": "up"
+        },
+        {
+          "feature": "MAPK14",
+          "direction": "down"
+        },
+        {
+          "feature": "IL1B",
+          "direction": "down"
+        },
+        {
+          "feature": "RB1",
+          "direction": "down"
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Treatment Group | Response Group | Upregulated Genes (FC > 2, p < 0.05)"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "NAC pCR IL12B, IL13, ADGRE5 Non-pCR MAPK14, IL1B, RB1"
+      },
+      "context": {
+        "location": "2. Methods › 2.4. Genomic and Immune Profiling; 3. Results › 3.3. Gene Expression and pCR",
+        "text": "RNA sequencing was used to measure gene expression, assessing 395 transcripts on all samples…In the NAC treatment group, IL12B and IL13 were both significantly associated with pCR and had a gene expression fold change of greater than 10 between pCR and non-pCR groups."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "rna-seq",
+      "comparison": "pCR versus non-pCR within neoadjuvant chemotherapy plus pembrolizumab (NAC+I) group",
+      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy plus pembrolizumab (n = 8: 6 pCR, 2 non-pCR)",
+      "groupBasis": "observed-outcome",
+      "featuresTested": 395,
+      "thresholds": "negative binomial Wald test, fold change > 2, unadjusted p < 0.05 (bold genes > 10-fold)",
+      "highlightedFeatures": [
+        {
+          "feature": "LCK",
+          "direction": "up"
+        },
+        {
+          "feature": "TP63",
+          "direction": "up"
+        },
+        {
+          "feature": "CEACAM1",
+          "direction": "up"
+        },
+        {
+          "feature": "HERC6",
+          "direction": "up"
+        },
+        {
+          "feature": "TCF7",
+          "direction": "up"
+        },
+        {
+          "feature": "CXCL1",
+          "direction": "up"
+        },
+        {
+          "feature": "CXCR5",
+          "direction": "up"
+        },
+        {
+          "feature": "ISG20",
+          "direction": "up"
+        },
+        {
+          "feature": "MX1",
+          "direction": "up"
+        },
+        {
+          "feature": "IFIT2",
+          "direction": "up"
+        },
+        {
+          "feature": "OAS3",
+          "direction": "up"
+        },
+        {
+          "feature": "IDO1",
+          "direction": "up"
+        },
+        {
+          "feature": "IFI44L",
+          "direction": "up"
+        },
+        {
+          "feature": "EIF2AK2",
+          "direction": "up"
+        },
+        {
+          "feature": "IKZF3",
+          "direction": "up"
+        },
+        {
+          "feature": "IL7R",
+          "direction": "up"
+        },
+        {
+          "feature": "PTPN11",
+          "direction": "down"
+        },
+        {
+          "feature": "CD63",
+          "direction": "down"
+        },
+        {
+          "feature": "ITGB1",
+          "direction": "down"
+        },
+        {
+          "feature": "LRP1",
+          "direction": "down"
+        },
+        {
+          "feature": "NRP1",
+          "direction": "down"
+        },
+        {
+          "feature": "FOXO1",
+          "direction": "down"
+        },
+        {
+          "feature": "GUSB",
+          "direction": "down"
+        },
+        {
+          "feature": "IKZF4",
+          "direction": "down"
+        },
+        {
+          "feature": "LAMP1",
+          "direction": "down"
+        },
+        {
+          "feature": "TNFSF4",
+          "direction": "down"
+        },
+        {
+          "feature": "MADCAM1",
+          "direction": "down"
+        },
+        {
+          "feature": "NOTCH3",
+          "direction": "down"
+        },
+        {
+          "feature": "EGR2",
+          "direction": "down"
+        },
+        {
+          "feature": "AXL",
+          "direction": "down"
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Treatment Group | Response Group | Upregulated Genes (FC > 2, p < 0.05)"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "NAC+I pCR LCK, TP63, CEACAM1, HERC6, TCF7, CXCL1, CXCR5, ISG20, MX1, IFIT2, OAS3, IDO1, IFI44L, EIF2AK2, IKZF3, IL7R Non-pCR PTPN11, CD63, ITGB1, LRP1, NRP1, FOXO1, GUSB, IKZF4, LAMP1, TNFSF4, MADCAM1, NOTCH3, EGR2, AXL"
+      },
+      "context": {
+        "location": "2. Methods › 2.4. Genomic and Immune Profiling; 3. Results › 3.3. Gene Expression and pCR",
+        "text": "RNA sequencing was used to measure gene expression, assessing 395 transcripts on all samples…In the NAC+I group, LCK and TP63 were similarly significantly associated with pCR and had a gene expression fold change of greater than 10 between pCR and non-pCR groups."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "p441-seager-cp-pcr-naci",
+      "cohort": "p441-seager-tnbc-naci",
+      "endpoint": "Cell proliferation (CP) signature and pCR within NAC+I",
+      "endpointType": "biomarker",
+      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy plus pembrolizumab (n = 8: 6 pCR, 2 non-pCR)",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "NAC+I patients achieving pCR",
+          "n": 6
+        },
+        {
+          "group": "NAC+I patients without pCR",
+          "n": 2
+        }
+      ],
+      "direction": "Patients achieving pCR in the NAC+I group trended toward greater cell proliferation than those without pCR",
+      "numbersIn": "Figure 1A",
+      "statedSignificance": "trend",
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "predictive",
+        "limitStated": false
+      },
+      "source": {
+        "section": "full-text",
+        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "First, patients who achieved pCR in the NAC+I group had greater cell proliferation than those without pCR (Figure 1A)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "p441-seager-tigs-pcr-both",
+      "cohort": "p441-seager-tnbc-all",
+      "endpoint": "Tumour inflammation (TIGS) signature and pCR in NAC and NAC+I",
+      "endpointType": "biomarker",
+      "population": "Stage I to III TNBC patients treated with NAC (n = 14) or NAC+I (n = 8)",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Patients achieving pCR",
+          "n": 16
+        },
+        {
+          "group": "Patients without pCR",
+          "n": 6
+        }
+      ],
+      "direction": "In both treatment groups, patients exhibiting pCR trended toward higher tumour inflammation (TIGS) than non-pCR patients",
+      "numbersIn": "Figure 1B",
+      "statedSignificance": "trend",
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "predictive",
+        "limitStated": false
+      },
+      "source": {
+        "section": "full-text",
+        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Second, in both treatment groups, patients with high tumor inflammation achieved pCR (Figure 1B)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "p441-seager-ctab-pcr-nac",
+      "cohort": "p441-seager-tnbc-nac",
+      "endpoint": "Cancer testis antigen burden (CTAB) and pCR within NAC",
+      "endpointType": "biomarker",
+      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy alone (n = 14: 10 pCR, 4 non-pCR)",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "NAC patients achieving pCR",
+          "n": 10
+        },
+        {
+          "group": "NAC patients without pCR",
+          "n": 4
+        }
+      ],
+      "direction": "Patients achieving pCR in the NAC group trended toward lower cancer testis antigen expression than non-pCR patients",
+      "numbersIn": "Figure 1C",
+      "statedSignificance": "trend",
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "predictive",
+        "limitStated": false
+      },
+      "source": {
+        "section": "full-text",
+        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Third, patients who achieved pCR in the NAC group had lower CTA expression than non-pCR patients (Figure 1C)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "p441-seager-pdl1-pcr-naci",
+      "cohort": "p441-seager-tnbc-naci",
+      "endpoint": "PD-L1 RNA-seq expression and pCR within NAC+I",
+      "endpointType": "biomarker",
+      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy plus pembrolizumab (n = 8: 6 pCR, 2 non-pCR)",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "NAC+I patients achieving pCR",
+          "n": 6
+        },
+        {
+          "group": "NAC+I patients without pCR",
+          "n": 2
+        }
+      ],
+      "direction": "Patients achieving pCR in the NAC+I group trended toward higher PD-L1 expression, whereas in the NAC group pCR patients had higher or lower than average PD-L1 expression",
+      "numbersIn": "Figure 1D",
+      "statedSignificance": "trend",
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "predictive",
+        "limitStated": false
+      },
+      "source": {
+        "section": "full-text",
+        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
+        "text": "Finally, patients with pCR in the NAC+I group had higher than average PD-L1 expression, while pCR patients in the NAC group had higher or lower than average PD-L1 expression (Figure 1D)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
+      }
+    }
+  ],
   "39785866": [
     {
       "kind": "analytical-detection",
@@ -69,22 +944,34 @@
         {
           "group": "Upper gastrointestinal tumours",
           "n": 265,
-          "summary": { "statistic": "median", "value": 85 }
+          "summary": {
+            "statistic": "median",
+            "value": 85
+          }
         },
         {
           "group": "Sarcoma",
           "n": 1819,
-          "summary": { "statistic": "median", "value": 80 }
+          "summary": {
+            "statistic": "median",
+            "value": 80
+          }
         },
         {
           "group": "Ovarian cancer",
           "n": 634,
-          "summary": { "statistic": "median", "value": 78 }
+          "summary": {
+            "statistic": "median",
+            "value": 78
+          }
         },
         {
           "group": "Breast cancer",
           "n": 3009,
-          "summary": { "statistic": "median", "value": 60 }
+          "summary": {
+            "statistic": "median",
+            "value": 60
+          }
         }
       ],
       "source": {
@@ -103,7 +990,10 @@
       "population": "Genomics England 100,000 Genomes Project breast cancer cases with ER and HER2 status (n = 1,180)",
       "groupBasis": "measured-characteristic",
       "nAnalysed": 1180,
-      "groups": ["HER2+ and TNBC", "ER+"],
+      "groups": [
+        "HER2+ and TNBC",
+        "ER+"
+      ],
       "referenceGroup": "ER+",
       "direction": "significantly higher SV burden in HER2+ and TNBC than in ER+",
       "hypothesisTest": {
@@ -133,14 +1023,15 @@
       "population": "Genomics England 100,000 Genomes Project breast cancer cohort (n = 3,009 breast cancer cases)",
       "timeOrigin": "not-stated",
       "groupBasis": "measured-characteristic",
-      "nAnalysed": 3009,
       "group": "Somatic SV burden above median",
       "referenceGroup": "Somatic SV burden below median",
       "direction": "significantly worse overall survival with higher SV burden above the median",
       "adjustment": "adjusted",
       "model": {
         "type": "cox",
-        "covariates": ["stage"]
+        "covariates": [
+          "stage"
+        ]
       },
       "estimate": 1.62,
       "confidenceInterval": {
@@ -166,7 +1057,8 @@
       "context": {
         "location": "Results › SVs are widespread across cancer types; Materials and Methods › Statistical analysis",
         "text": "breast cancer (median SV burden = 60, n = 3,009).…Overall survival using data from the Genomics England 100,000 Genomes Project were evaluated in all patients with breast cancer and those with HER2− breast cancer according to the definitions provided in the Genomics England release v18. The impact of SV burden above and below the median was assessed, adjusting for stage subtype (where available) using a Cox proportional hazard model."
-      }
+      },
+      "missingData": "The Genomics England breast cancer cohort had 3,009 patients, but the Cox model adjusted for stage where available and does not print the model n."
     },
     {
       "kind": "comparison-test",
@@ -179,15 +1071,21 @@
       "groupBasis": "measured-characteristic",
       "subgroup": {
         "definition": "ER+/HER2- breast cancer",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
-      "groups": ["SV burden above median", "SV burden below median"],
+      "groups": [
+        "SV burden above median",
+        "SV burden below median"
+      ],
       "referenceGroup": "SV burden below median",
       "direction": "SV burden remained prognostic in ER+/HER2- breast cancer controlled for stage",
       "adjustment": "adjusted",
       "model": {
         "type": "cox",
-        "covariates": ["stage"]
+        "covariates": [
+          "stage"
+        ]
       },
       "hypothesisTest": {
         "pValue": 0.0023,
@@ -216,15 +1114,21 @@
       "groupBasis": "measured-characteristic",
       "subgroup": {
         "definition": "HER2+ breast cancer",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
-      "groups": ["SV burden above median", "SV burden below median"],
+      "groups": [
+        "SV burden above median",
+        "SV burden below median"
+      ],
       "referenceGroup": "SV burden below median",
       "direction": "not prognostic in HER2+ breast cancer controlled for stage",
       "adjustment": "adjusted",
       "model": {
         "type": "cox",
-        "covariates": ["stage"]
+        "covariates": [
+          "stage"
+        ]
       },
       "hypothesisTest": {
         "pValue": 0.76,
@@ -253,15 +1157,21 @@
       "groupBasis": "measured-characteristic",
       "subgroup": {
         "definition": "Triple-negative breast cancer",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
-      "groups": ["SV burden above median", "SV burden below median"],
+      "groups": [
+        "SV burden above median",
+        "SV burden below median"
+      ],
       "referenceGroup": "SV burden below median",
       "direction": "not prognostic in TNBC controlled for stage",
       "adjustment": "adjusted",
       "model": {
         "type": "cox",
-        "covariates": ["stage"]
+        "covariates": [
+          "stage"
+        ]
       },
       "hypothesisTest": {
         "pValue": 0.35,
@@ -323,6 +1233,10 @@
         "location": "Results › Clinical characteristics associated with ctDNA detection",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11994999/",
         "text": "ctDNA was detected in 96% (91/95) of baseline samples, with a median variant allele frequency (VAF) of 0.15% (Fig. 3D; range: 0.0011%–38.7%); one timepoint for one participant was detected but was unquantifiable due to dPCR saturation."
+      },
+      "context": {
+        "location": "Results › Participant characteristics",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes"
       }
     },
     {
@@ -335,9 +1249,21 @@
       "assessment": "Baseline plasma sample collected before starting neoadjuvant systemic therapy",
       "groupBasis": "measured-characteristic",
       "groups": [
-        { "group": "TNBC", "numerator": 23, "denominator": 24 },
-        { "group": "ER+", "numerator": 30, "denominator": 32 },
-        { "group": "HER2+", "numerator": 38, "denominator": 39 }
+        {
+          "group": "TNBC",
+          "numerator": 23,
+          "denominator": 24
+        },
+        {
+          "group": "ER+",
+          "numerator": 30,
+          "denominator": 32
+        },
+        {
+          "group": "HER2+",
+          "numerator": 38,
+          "denominator": 39
+        }
       ],
       "source": {
         "section": "full-text",
@@ -356,9 +1282,21 @@
       "assessment": "Baseline plasma sample collected before starting neoadjuvant systemic therapy",
       "groupBasis": "measured-characteristic",
       "groups": [
-        { "group": "Stage I", "numerator": 2, "denominator": 3 },
-        { "group": "Stage II", "numerator": 54, "denominator": 56 },
-        { "group": "Stage III", "numerator": 35, "denominator": 36 }
+        {
+          "group": "Stage I",
+          "numerator": 2,
+          "denominator": 3
+        },
+        {
+          "group": "Stage II",
+          "numerator": 54,
+          "denominator": 56
+        },
+        {
+          "group": "Stage III",
+          "numerator": 35,
+          "denominator": 36
+        }
       ],
       "source": {
         "section": "full-text",
@@ -385,7 +1323,11 @@
           "summary": {
             "statistic": "median",
             "value": 0.15,
-            "spread": { "type": "range", "lower": 0.0011, "upper": 38.7 }
+            "spread": {
+              "type": "range",
+              "lower": 0.0011,
+              "upper": 38.7
+            }
           }
         }
       ],
@@ -434,11 +1376,17 @@
       "groups": [
         {
           "group": "ctDNA detected",
-          "summary": { "statistic": "observed", "value": 79.25 }
+          "summary": {
+            "statistic": "observed",
+            "value": 79.25
+          }
         },
         {
           "group": "ctDNA not detected",
-          "summary": { "statistic": "observed", "value": 67.88 }
+          "summary": {
+            "statistic": "observed",
+            "value": 67.88
+          }
         }
       ],
       "hypothesisTest": {
@@ -461,17 +1409,16 @@
       "endpointType": "biomarker",
       "population": "Early-stage breast cancer participants with baseline plasma ctDNA assessment (n = 95)",
       "groupBasis": "measured-characteristic",
-      "groups": ["Node-positive at baseline", "Node-negative at baseline"],
+      "groups": [
+        "Node-positive at baseline",
+        "Node-negative at baseline"
+      ],
       "referenceGroup": "Node-negative at baseline",
       "direction": "higher baseline VAF in participants with node positivity at baseline",
       "hypothesisTest": {
         "pValue": 0.0003,
         "relation": "equal",
         "sidedness": "two-sided"
-      },
-      "biomarkerRole": {
-        "supports": "prognostic",
-        "describedAs": "associated"
       },
       "source": {
         "section": "full-text",
@@ -488,7 +1435,10 @@
       "endpointType": "biomarker",
       "population": "Early-stage breast cancer participants with baseline plasma ctDNA assessment (n = 95)",
       "groupBasis": "observed-outcome",
-      "groups": ["Subsequent recurrence", "No subsequent recurrence"],
+      "groups": [
+        "Subsequent recurrence",
+        "No subsequent recurrence"
+      ],
       "referenceGroup": "No subsequent recurrence",
       "direction": "higher baseline VAF in participants who subsequently experienced recurrence",
       "hypothesisTest": {
@@ -515,16 +1465,16 @@
       "endpointType": "biomarker",
       "population": "Early-stage breast cancer participants with baseline plasma ctDNA assessment (n = 95)",
       "groupBasis": "measured-characteristic",
-      "groups": ["TNBC", "ER+", "HER2+"],
+      "groups": [
+        "TNBC",
+        "ER+",
+        "HER2+"
+      ],
       "direction": "trend toward higher baseline VAF in participants with TNBC",
       "hypothesisTest": {
         "pValue": 0.079,
         "relation": "equal",
         "sidedness": "two-sided"
-      },
-      "biomarkerRole": {
-        "supports": "prognostic",
-        "describedAs": "associated"
       },
       "source": {
         "section": "full-text",
@@ -541,16 +1491,15 @@
       "endpointType": "biomarker",
       "population": "Early-stage breast cancer participants with baseline plasma ctDNA assessment (n = 95)",
       "groupBasis": "measured-characteristic",
-      "groups": ["T1/T2", "T3/T4"],
+      "groups": [
+        "T1/T2",
+        "T3/T4"
+      ],
       "direction": "no significant association between baseline VAF and tumor size (P = 0.28); similarly null for clinical stage (P = 0.19) and Nottingham grade (P = 0.18)",
       "hypothesisTest": {
         "pValue": 0.28,
         "relation": "equal",
         "sidedness": "two-sided"
-      },
-      "biomarkerRole": {
-        "supports": "prognostic",
-        "describedAs": "associated"
       },
       "source": {
         "section": "full-text",
@@ -561,7 +1510,10 @@
     },
     {
       "kind": "correlation",
-      "variables": ["Baseline ctDNA VAF", "Number of structural variants in personalized fingerprint"],
+      "variables": [
+        "Baseline ctDNA VAF",
+        "Number of structural variants in personalized fingerprint"
+      ],
       "population": "Early-stage breast cancer participants with baseline ctDNA assessment (n = 95)",
       "coefficient": "pearson",
       "value": -0.036,
@@ -586,18 +1538,44 @@
       "endpointType": "surrogate",
       "population": "All 100 participants in the EBC clinical validation cohort",
       "groupBasis": "single-group",
-      "categories": ["RCB-0", "RCB-1", "RCB-2", "RCB-3", "Missing"],
+      "categories": [
+        "RCB-0",
+        "RCB-1",
+        "RCB-2",
+        "RCB-3",
+        "Missing"
+      ],
       "ordered": true,
       "groups": [
         {
           "group": "All patients (N = 100)",
           "denominator": 100,
           "counts": [
-            { "category": "RCB-0", "n": 27, "percent": 27.0 },
-            { "category": "RCB-1", "n": 29, "percent": 29.0 },
-            { "category": "RCB-2", "n": 32, "percent": 32.0 },
-            { "category": "RCB-3", "n": 11, "percent": 11.0 },
-            { "category": "Missing", "n": 1, "percent": 1.0 }
+            {
+              "category": "RCB-0",
+              "n": 27,
+              "percent": 27
+            },
+            {
+              "category": "RCB-1",
+              "n": 29,
+              "percent": 29
+            },
+            {
+              "category": "RCB-2",
+              "n": 32,
+              "percent": 32
+            },
+            {
+              "category": "RCB-3",
+              "n": 11,
+              "percent": 11
+            },
+            {
+              "category": "Missing",
+              "n": 1,
+              "percent": 1
+            }
           ]
         }
       ],
@@ -625,7 +1603,11 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
       "groups": [
         {
@@ -660,13 +1642,26 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
-      "groups": ["Pre-C2 ctDNA cleared", "Pre-C2 ctDNA persistent"],
+      "groups": [
+        "Pre-C2 ctDNA cleared",
+        "Pre-C2 ctDNA persistent"
+      ],
       "referenceGroup": "Pre-C2 ctDNA cleared",
       "groupSizes": [
-        { "group": "Pre-C2 ctDNA cleared", "n": 12 },
-        { "group": "Pre-C2 ctDNA persistent", "n": 65 }
+        {
+          "group": "Pre-C2 ctDNA cleared",
+          "n": 12
+        },
+        {
+          "group": "Pre-C2 ctDNA persistent",
+          "n": 65
+        }
       ],
       "direction": "Pre-C2 ctDNA clearance was associated with improved DRFI (HR undefined; persistent ctDNA at C2 associated with higher likelihood of distant recurrence)",
       "hypothesisTest": {
@@ -687,8 +1682,8 @@
         "text": "Clearance of ctDNA prior to the administration of C2 was associated with improved outcomes in all participants (Fig. 5C; HR: undefined; P = 0.047)."
       },
       "context": {
-        "location": "Abstract; Results › Participant characteristics; Results › Treatment-related changes in ctDNA and clinical outcome",
-        "text": "ctDNA detection at cycle 2 (C2) of neoadjuvant therapy was associated with a higher likelihood of distant recurrence (log-rank P = 0.047)…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…those who experienced [I: 1/12 (8.3%), II: 10/12 (83.4%), and III: 1/12 (8.3%)] or did not experience [I: 1/65 (1.5%), II: 33/65 (50.8%), and III: 31/65 (47.7%)] ctDNA clearance (P = 0.0143)."
+        "location": "Results › Participant characteristics; Abstract; Results › Participant characteristics; Results › Treatment-related changes in ctDNA and clinical outcome",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…ctDNA detection at cycle 2 (C2) of neoadjuvant therapy was associated with a higher likelihood of distant recurrence (log-rank P = 0.047)…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…those who experienced [I: 1/12 (8.3%), II: 10/12 (83.4%), and III: 1/12 (8.3%)] or did not experience [I: 1/65 (1.5%), II: 33/65 (50.8%), and III: 31/65 (47.7%)] ctDNA clearance (P = 0.0143)."
       }
     },
     {
@@ -705,9 +1700,16 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
-      "groups": ["Pre-C2 ctDNA detected with residual disease (RCB>0)", "Other pre-C2 ctDNA and RCB strata"],
+      "groups": [
+        "Pre-C2 ctDNA detected with residual disease (RCB>0)",
+        "Other pre-C2 ctDNA and RCB strata"
+      ],
       "direction": "Presence of ctDNA at C2 together with residual disease at surgery was associated with the highest risk of distant recurrence",
       "hypothesisTest": {
         "pValue": 0.041,
@@ -727,8 +1729,8 @@
         "text": "The presence of ctDNA at C2, together with residual disease at the time of surgery, was associated with the highest risk of recurrence (Fig. 5D; P = 0.041)."
       },
       "context": {
-        "location": "Abstract; Results › Participant characteristics; Figure 5 legend",
-        "text": "enhanced residual cancer burden prognostication (log-rank P = 0.041).…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…D, Association between pre-C2 ctDNA clearance and association with DRFI, stratified by RCB."
+        "location": "Results › Participant characteristics; Abstract; Results › Participant characteristics; Figure 5 legend",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…enhanced residual cancer burden prognostication (log-rank P = 0.041).…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…D, Association between pre-C2 ctDNA clearance and association with DRFI, stratified by RCB."
       }
     },
     {
@@ -746,7 +1748,11 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
       "group": "Mid-NAT ctDNA not cleared (persistent)",
       "referenceGroup": "Mid-NAT ctDNA cleared",
@@ -775,9 +1781,10 @@
         "text": "ctDNA clearance was also evaluated at a mid-NAT timepoint in all participants. Clearance was associated with improved outcomes (Supplementary Fig. S5C; HR: 3.13, 95% CI, 1.24–7.90; P = 0.033) and enhanced prediction of outcome when stratified by RCB-status (Supplementary Fig. S5D; P = 0.027)."
       },
       "context": {
-        "location": "Results › Participant characteristics; Results › Treatment-related changes in ctDNA and clinical outcome",
-        "text": "The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…The prevalence of initial clinical stage at baseline differed in those who experienced [I: 2/32 (6.3%), II: 23/32 (71.9%), and III: 7/32 (21.8%)] or did not experience [I: 0/41 (0%), II: 16/41 (39.0%), and III: 25/41 (61.0%)] ctDNA clearance (P = 0.0007)."
-      }
+        "location": "Results › Participant characteristics; Results › Participant characteristics; Results › Treatment-related changes in ctDNA and clinical outcome",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…The prevalence of initial clinical stage at baseline differed in those who experienced [I: 2/32 (6.3%), II: 23/32 (71.9%), and III: 7/32 (21.8%)] or did not experience [I: 0/41 (0%), II: 16/41 (39.0%), and III: 25/41 (61.0%)] ctDNA clearance (P = 0.0007)."
+      },
+      "missingData": "Paper prints per-group mid-NAT counts (32 cleared, 41 not cleared) without printing the combined total."
     },
     {
       "kind": "comparison-test",
@@ -793,9 +1800,16 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
-      "groups": ["Mid-NAT ctDNA cleared stratified by RCB", "Mid-NAT ctDNA persistent stratified by RCB"],
+      "groups": [
+        "Mid-NAT ctDNA cleared stratified by RCB",
+        "Mid-NAT ctDNA persistent stratified by RCB"
+      ],
       "direction": "Mid-NAT ctDNA clearance enhanced prediction of DRFI when stratified by RCB status",
       "hypothesisTest": {
         "pValue": 0.027,
@@ -814,8 +1828,8 @@
         "text": "Clearance was associated with improved outcomes (Supplementary Fig. S5C; HR: 3.13, 95% CI, 1.24–7.90; P = 0.033) and enhanced prediction of outcome when stratified by RCB-status (Supplementary Fig. S5D; P = 0.027)."
       },
       "context": {
-        "location": "Results › Participant characteristics",
-        "text": "The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years)."
+        "location": "Results › Participant characteristics; Results › Participant characteristics",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years)."
       }
     },
     {
@@ -839,6 +1853,10 @@
         "location": "Results › Longitudinal ctDNA assessment",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11994999/",
         "text": "The preoperative ctDNA detection rate was 23.7% (9/38) and was observed exclusively in participants who had residual disease."
+      },
+      "context": {
+        "location": "Results › Participant characteristics",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes"
       }
     },
     {
@@ -856,9 +1874,16 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
-      "groups": ["Preoperative ctDNA detected", "Preoperative ctDNA not detected"],
+      "groups": [
+        "Preoperative ctDNA detected",
+        "Preoperative ctDNA not detected"
+      ],
       "referenceGroup": "Preoperative ctDNA not detected",
       "direction": "Preoperative ctDNA detection was not significantly associated with a distant recurrence event",
       "hypothesisTest": {
@@ -878,8 +1903,8 @@
         "text": "The preoperative ctDNA detection rate was 23.7% (9/38) and was observed exclusively in participants who had residual disease. Detection of ctDNA at the preoperative timepoint was not associated with a distant recurrence event (P = 0.17)."
       },
       "context": {
-        "location": "Results › Participant characteristics",
-        "text": "The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years)."
+        "location": "Results › Participant characteristics; Results › Participant characteristics",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years)."
       }
     },
     {
@@ -903,6 +1928,10 @@
         "location": "Results › Postoperative and follow-up ctDNA detection",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11994999/",
         "text": "In a landmark analysis, ctDNA detected at the postoperative timepoint (5/34; 14.7%) was uncommon but significantly associated with recurrence (Supplementary Fig. S5E; HR: 7.37, 95% CI, 1.09–49.79; P = 0.0002); all participants with ctDNA detected at this timepoint experienced disease recurrence."
+      },
+      "context": {
+        "location": "Results › Participant characteristics",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes"
       }
     },
     {
@@ -914,14 +1943,18 @@
       "endpointDefinition": "Landmark analysis of ctDNA detected within 60 days after definitive surgery versus not detected and subsequent disease recurrence",
       "endpointType": "clinical",
       "population": "Early-stage breast cancer participants with postoperative landmark plasma samples within 60 days after definitive surgery (n = 34; 5 ctDNA-positive, all 5 recurred)",
-      "timeOrigin": "diagnosis",
+      "timeOrigin": "not-stated",
       "groupBasis": "measured-characteristic",
       "nAnalysed": 34,
       "followUp": {
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
       "group": "Postoperative landmark ctDNA detected",
       "referenceGroup": "Postoperative landmark ctDNA not detected",
@@ -950,8 +1983,8 @@
         "text": "In a landmark analysis, ctDNA detected at the postoperative timepoint (5/34; 14.7%) was uncommon but significantly associated with recurrence (Supplementary Fig. S5E; HR: 7.37, 95% CI, 1.09–49.79; P = 0.0002); all participants with ctDNA detected at this timepoint experienced disease recurrence."
       },
       "context": {
-        "location": "Results › Participant characteristics; Materials and Methods › Statistical analysis",
-        "text": "The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…“postoperative” (Post-Op) within 60 days after completing definitive surgery."
+        "location": "Results › Participant characteristics; Results › Participant characteristics; Materials and Methods › Statistical analysis",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…“postoperative” (Post-Op) within 60 days after completing definitive surgery."
       }
     },
     {
@@ -969,9 +2002,16 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
-      "groups": ["Any postoperative or follow-up ctDNA detected", "No postoperative or follow-up ctDNA detected"],
+      "groups": [
+        "Any postoperative or follow-up ctDNA detected",
+        "No postoperative or follow-up ctDNA detected"
+      ],
       "referenceGroup": "No postoperative or follow-up ctDNA detected",
       "direction": "Any postoperative or follow-up ctDNA detection was strongly associated with shorter DRFI (HR undefined)",
       "hypothesisTest": {
@@ -991,8 +2031,8 @@
         "text": "In a binary analysis, any ctDNA detection after surgery or during follow-up was strongly associated with DRFI (Fig. 5E; Supplementary Fig. S5F; HR: undefined; P < 0.0001) and iDFI (Fig. 5F; HR: 43.60, 95% CI, 12.2–156.2; P < 0.0001)."
       },
       "context": {
-        "location": "Results › Participant characteristics",
-        "text": "The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years)."
+        "location": "Results › Participant characteristics; Results › Participant characteristics",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years)."
       }
     },
     {
@@ -1011,7 +2051,11 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
       "group": "Any postoperative or follow-up ctDNA detected",
       "referenceGroup": "No postoperative or follow-up ctDNA detected",
@@ -1040,9 +2084,10 @@
         "text": "In a binary analysis, any ctDNA detection after surgery or during follow-up was strongly associated with DRFI (Fig. 5E; Supplementary Fig. S5F; HR: undefined; P < 0.0001) and iDFI (Fig. 5F; HR: 43.60, 95% CI, 12.2–156.2; P < 0.0001)."
       },
       "context": {
-        "location": "Results › Participant characteristics; Materials and Methods › Statistical analysis",
-        "text": "The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…Secondary endpoints considered invasive disease-free interval (iDFI), which included local recurrence."
-      }
+        "location": "Results › Participant characteristics; Results › Participant characteristics; Materials and Methods › Statistical analysis",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…Secondary endpoints considered invasive disease-free interval (iDFI), which included local recurrence."
+      },
+      "missingData": "The paper does not print the exact denominator n entering the binary postoperative/follow-up ever-positive versus never-positive iDFI analysis."
     },
     {
       "kind": "median-time-to-event",
@@ -1061,13 +2106,20 @@
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
       "groups": [
         {
-          "group": "Evaluable participants with distant recurrence",
+          "group": "Evaluable participants with recurrence",
           "median": 417,
-          "range": { "lower": 4, "upper": 1931 }
+          "range": {
+            "lower": 4,
+            "upper": 1931
+          }
         }
       ],
       "source": {
@@ -1077,8 +2129,8 @@
         "text": "The 24 recurrences observed included two local and 22 distant events. Of these 24, 19 had postoperative and/or follow-up samples enabling the evaluation of ctDNA lead time. All distant recurrences in evaluable patients were preceded by ctDNA detection, with a median lead time of 417 days (range: 4–1,931 days; Supplementary Table S7)."
       },
       "context": {
-        "location": "Results › Participant characteristics; Materials and Methods › Statistical analysis",
-        "text": "The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…Lead time was calculated as the interval (in days) between the first Post-Op or adjuvant ctDNA detection and clinical recurrence."
+        "location": "Results › Participant characteristics; Results › Participant characteristics; Materials and Methods › Statistical analysis",
+        "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years).…Lead time was calculated as the interval (in days) between the first Post-Op or adjuvant ctDNA detection and clinical recurrence."
       }
     },
     {
@@ -1113,14 +2165,22 @@
       "population": "Early-stage breast cancer clinical validation cohort (n = 100)",
       "timeOrigin": "diagnosis",
       "groupBasis": "measured-characteristic",
-      "nAnalysed": 100,
       "followUp": {
         "statistic": "median",
         "value": 3.3,
         "unit": "years",
-        "spread": { "type": "range", "lower": 0.5, "upper": 7.7 }
+        "spread": {
+          "type": "range",
+          "lower": 0.5,
+          "upper": 7.7
+        }
       },
-      "groups": ["RCB-0", "RCB-1", "RCB-2", "RCB-3"],
+      "groups": [
+        "RCB-0",
+        "RCB-1",
+        "RCB-2",
+        "RCB-3"
+      ],
       "direction": "Both baseline clinical stage (P = 0.021) and response to neoadjuvant chemotherapy by RCB status (P = 0.0002) were prognostic for DRFI",
       "hypothesisTest": {
         "pValue": 0.0002,
@@ -1140,7 +2200,8 @@
       "context": {
         "location": "Results › Participant characteristics",
         "text": "The 100 participants included for the final ctDNA analysis represented all receptor subtypes: TNBC (n = 28), ER+ (n = 33), and HER2+ (n = 39).…The median follow-up time from baseline blood collection was 3.3 years (range: 0.5–7.7 years)."
-      }
+      },
+      "missingData": "Table 1 shows RCB status was missing for 1 of 100 participants; the paper does not print the exact n entering this Kaplan-Meier comparison."
     },
     {
       "kind": "categorical-distribution",
@@ -1150,25 +2211,53 @@
       "endpointType": "biomarker",
       "population": "Early-stage breast cancer participants with evaluable pre-cycle 2 ctDNA clearance status (12 cleared, 65 not cleared)",
       "groupBasis": "observed-outcome",
-      "categories": ["Stage I", "Stage II", "Stage III"],
+      "categories": [
+        "Stage I",
+        "Stage II",
+        "Stage III"
+      ],
       "ordered": true,
       "groups": [
         {
           "group": "Pre-C2 ctDNA cleared",
           "denominator": 12,
           "counts": [
-            { "category": "Stage I", "n": 1, "percent": 8.3 },
-            { "category": "Stage II", "n": 10, "percent": 83.4 },
-            { "category": "Stage III", "n": 1, "percent": 8.3 }
+            {
+              "category": "Stage I",
+              "n": 1,
+              "percent": 8.3
+            },
+            {
+              "category": "Stage II",
+              "n": 10,
+              "percent": 83.4
+            },
+            {
+              "category": "Stage III",
+              "n": 1,
+              "percent": 8.3
+            }
           ]
         },
         {
           "group": "Pre-C2 ctDNA not cleared",
           "denominator": 65,
           "counts": [
-            { "category": "Stage I", "n": 1, "percent": 1.5 },
-            { "category": "Stage II", "n": 33, "percent": 50.8 },
-            { "category": "Stage III", "n": 31, "percent": 47.7 }
+            {
+              "category": "Stage I",
+              "n": 1,
+              "percent": 1.5
+            },
+            {
+              "category": "Stage II",
+              "n": 33,
+              "percent": 50.8
+            },
+            {
+              "category": "Stage III",
+              "n": 31,
+              "percent": 47.7
+            }
           ]
         }
       ],
@@ -1192,25 +2281,53 @@
       "endpointType": "biomarker",
       "population": "Early-stage breast cancer participants with evaluable mid-NAT ctDNA clearance status (32 cleared, 41 not cleared)",
       "groupBasis": "observed-outcome",
-      "categories": ["Stage I", "Stage II", "Stage III"],
+      "categories": [
+        "Stage I",
+        "Stage II",
+        "Stage III"
+      ],
       "ordered": true,
       "groups": [
         {
           "group": "Mid-NAT ctDNA cleared",
           "denominator": 32,
           "counts": [
-            { "category": "Stage I", "n": 2, "percent": 6.3 },
-            { "category": "Stage II", "n": 23, "percent": 71.9 },
-            { "category": "Stage III", "n": 7, "percent": 21.8 }
+            {
+              "category": "Stage I",
+              "n": 2,
+              "percent": 6.3
+            },
+            {
+              "category": "Stage II",
+              "n": 23,
+              "percent": 71.9
+            },
+            {
+              "category": "Stage III",
+              "n": 7,
+              "percent": 21.8
+            }
           ]
         },
         {
           "group": "Mid-NAT ctDNA not cleared",
           "denominator": 41,
           "counts": [
-            { "category": "Stage I", "n": 0, "percent": 0 },
-            { "category": "Stage II", "n": 16, "percent": 39.0 },
-            { "category": "Stage III", "n": 25, "percent": 61.0 }
+            {
+              "category": "Stage I",
+              "n": 0,
+              "percent": 0
+            },
+            {
+              "category": "Stage II",
+              "n": 16,
+              "percent": 39
+            },
+            {
+              "category": "Stage III",
+              "n": 25,
+              "percent": 61
+            }
           ]
         }
       ],
@@ -1224,623 +2341,6 @@
         "location": "Results › Treatment-related changes in ctDNA and clinical outcome",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11994999/",
         "text": "The prevalence of initial clinical stage at baseline differed in those who experienced [I: 2/32 (6.3%), II: 23/32 (71.9%), and III: 7/32 (21.8%)] or did not experience [I: 0/41 (0%), II: 16/41 (39.0%), and III: 25/41 (61.0%)] ctDNA clearance (P = 0.0007)."
-      }
-    }
-  ],
-  "38793063": [
-    {
-      "kind": "observed-proportion",
-      "id": "p441-seager-pcr-overall",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Pathological complete response (pCR)",
-      "endpointDefinition": "ypT0/Tis ypN0 (absence of invasive cancer in the breast and axillary lymph nodes)",
-      "endpointType": "surrogate",
-      "population": "All 22 matched women with stage I to III triple-negative breast cancer treated with neoadjuvant chemotherapy with or without pembrolizumab",
-      "assessment": "Surgical pathology after neoadjuvant therapy",
-      "groupBasis": "single-group",
-      "groups": [
-        {
-          "group": "All stage I to III TNBC patients (NAC and NAC+I)",
-          "numerator": 16,
-          "denominator": 22
-        }
-      ],
-      "source": {
-        "section": "full-text",
-        "location": "3. Results › 3.1. Cohort Characteristics and Clinical Outcomes",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "The pCR rate for the entire cohort was 72.7% (16/22), with no statistically significant difference in pCR rate between the two treatment groups."
-      },
-      "context": {
-        "location": "2. Methods › 2.1. Patients and Clinical Data",
-        "text": "Pathological responses were documented as pathological complete response (pCR: ypT0/Tis ypN0 (absence of invasive cancer in the breast and axillary lymph nodes)) vs. non-pCR based on pathology reports."
-      }
-    },
-    {
-      "kind": "observed-proportion",
-      "id": "p441-seager-pcr-by-arm",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Pathological complete response (pCR) by neoadjuvant treatment group",
-      "endpointDefinition": "ypT0/Tis ypN0 (absence of invasive cancer in the breast and axillary lymph nodes)",
-      "endpointType": "surrogate",
-      "population": "Age- and stage-matched stage I to III triple-negative breast cancer cohort (n = 22: 8 NAC+I matched 1:2 or 1:1 to 14 NAC)",
-      "assessment": "Surgical pathology after neoadjuvant therapy",
-      "groupBasis": "received-treatment",
-      "groups": [
-        {
-          "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)",
-          "numerator": 6,
-          "denominator": 8
-        },
-        {
-          "group": "Neoadjuvant Chemotherapy (NAC)",
-          "numerator": 10,
-          "denominator": 14
-        }
-      ],
-      "hypothesisTest": {
-        "pValue": 1,
-        "relation": "equal",
-        "sidedness": "two-sided",
-        "test": "Fisher's exact test without continuity correction"
-      },
-      "comparisonContext": {
-        "comparatorKind": "concurrent-nonrandomized",
-        "adjustment": {
-          "status": "matched",
-          "method": "Age- and stage-matching (6 matched 1:2, 2 matched 1:1; two imperfect stage matches to stage II controls)",
-          "covariates": ["age", "stage"],
-          "balance": "Significant baseline imbalance in RNA-seq PD-L1 (mean 61.5 vs 31, P = 0.04); only 2 of 14 NAC patients received carboplatin; White race 87.5% vs 28.6%"
-        }
-      },
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)"
-      },
-      "context": {
-        "location": "2. Methods › 2.1. Patients and Clinical Data; 2. Methods › 2.5. Data Analyses",
-        "text": "Of the 8 patients that received neoadjuvant pembrolizumab, 6 were matched 1:2 to non-pembrolizumab controls and 2 were matched 1:1.…Treatment response was compared between patient groups using Fisher’s exact test without continuity correction."
-      }
-    },
-    {
-      "kind": "stated-comparison",
-      "id": "p441-seager-os-by-arm",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "Age- and stage-matched stage I to III triple-negative breast cancer cohort (n = 22: 8 NAC+I vs 14 NAC)",
-      "timeOrigin": "not-stated",
-      "groupBasis": "received-treatment",
-      "nAnalysed": 22,
-      "groups": [
-        { "group": "Neoadjuvant chemotherapy and pembrolizumab (NAC+I)", "n": 8 },
-        { "group": "Neoadjuvant chemotherapy alone (NAC)", "n": 14 }
-      ],
-      "direction": "No statistically significant difference in overall survival between the NAC+I and NAC treatment groups (no survival estimates, event counts, follow-up duration, or p-value printed)",
-      "testNamed": "Kaplan-Meier analysis",
-      "statedSignificance": "not-significant",
-      "source": {
-        "section": "full-text",
-        "location": "3. Results › 3.1. Cohort Characteristics and Clinical Outcomes",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "A significant difference was also not observed in the overall or recurrence-free survival between the two treatment groups."
-      },
-      "context": {
-        "location": "Abstract; 2. Methods › 2.5. Data Analyses",
-        "text": "22 stage I-III TNBC patients (14 patients treated with neoadjuvant chemotherapy alone (NAC) and 8 treated with neoadjuvant chemotherapy combined with pembrolizumab (NAC+I)).…Kaplan–Meier (KM) analysis was used for survival analysis of overall and recurrence-free survival data."
-      }
-    },
-    {
-      "kind": "stated-comparison",
-      "id": "p441-seager-rfs-by-arm",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Recurrence-free survival",
-      "endpointType": "clinical",
-      "population": "Age- and stage-matched stage I to III triple-negative breast cancer cohort (n = 22: 8 NAC+I vs 14 NAC)",
-      "timeOrigin": "not-stated",
-      "groupBasis": "received-treatment",
-      "nAnalysed": 22,
-      "groups": [
-        { "group": "Neoadjuvant chemotherapy and pembrolizumab (NAC+I)", "n": 8 },
-        { "group": "Neoadjuvant chemotherapy alone (NAC)", "n": 14 }
-      ],
-      "direction": "No statistically significant difference in recurrence-free survival between the NAC+I and NAC treatment groups (no survival estimates, event counts, follow-up duration, or p-value printed)",
-      "testNamed": "Kaplan-Meier analysis",
-      "statedSignificance": "not-significant",
-      "source": {
-        "section": "full-text",
-        "location": "3. Results › 3.1. Cohort Characteristics and Clinical Outcomes",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "A significant difference was also not observed in the overall or recurrence-free survival between the two treatment groups."
-      },
-      "context": {
-        "location": "Abstract; 2. Methods › 2.5. Data Analyses",
-        "text": "22 stage I-III TNBC patients (14 patients treated with neoadjuvant chemotherapy alone (NAC) and 8 treated with neoadjuvant chemotherapy combined with pembrolizumab (NAC+I)).…Kaplan–Meier (KM) analysis was used for survival analysis of overall and recurrence-free survival data."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-baseline-pdl1",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Baseline PD-L1 expression assessed by RNA-seq",
-      "endpointType": "biomarker",
-      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
-      "groupBasis": "received-treatment",
-      "measure": "PD-L1 RNA-seq percentile rank (0 to 100 reference population)",
-      "measureUnit": "percentile rank",
-      "timepoint": "Pre-treatment FFPE tumour biopsy",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC)", "n": 14, "summary": { "statistic": "mean", "value": 31 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "n": 8, "summary": { "statistic": "mean", "value": 61.5 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
-      "hypothesisTest": {
-        "pValue": 0.04,
-        "relation": "equal",
-        "sidedness": "two-sided",
-        "test": "Wilcoxon Rank-Sum test"
-      },
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "PD-L1 (assessed by RNA-seq) | 42.1 | 31 | 61.5 | 0.04 (WRS)"
-      },
-      "context": {
-        "location": "Table 1 footnote",
-        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-baseline-tigs",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Baseline tumour immunogenic score (TIGS)",
-      "endpointType": "biomarker",
-      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
-      "groupBasis": "received-treatment",
-      "measure": "Tumour immunogenic score (TIGS)",
-      "timepoint": "Pre-treatment FFPE tumour biopsy",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC)", "n": 14, "summary": { "statistic": "mean", "value": 51.3 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "n": 8, "summary": { "statistic": "mean", "value": 63 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
-      "hypothesisTest": {
-        "pValue": 0.3,
-        "relation": "equal",
-        "sidedness": "two-sided",
-        "test": "Wilcoxon Rank-Sum test"
-      },
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Gene Expression Biomarkers * | Tumor immunogenic score (TIGS) | 55.6 | 51.3 | 63 | 0.3 (WRS)"
-      },
-      "context": {
-        "location": "Table 1 footnote",
-        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-baseline-cp",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Baseline cell proliferation (CP) gene expression score",
-      "endpointType": "biomarker",
-      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
-      "groupBasis": "received-treatment",
-      "measure": "Cell proliferation (CP) score",
-      "timepoint": "Pre-treatment FFPE tumour biopsy",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC)", "n": 14, "summary": { "statistic": "mean", "value": 50.9 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "n": 8, "summary": { "statistic": "mean", "value": 61.6 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
-      "hypothesisTest": {
-        "pValue": 0.3,
-        "relation": "equal",
-        "sidedness": "two-sided",
-        "test": "Wilcoxon Rank-Sum test"
-      },
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Cell Proliferation (CP) | 54.8 | 50.9 | 61.6 | 0.3 (WRS)"
-      },
-      "context": {
-        "location": "Table 1 footnote",
-        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-baseline-ctab",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Baseline cancer testis antigen burden (CTAB)",
-      "endpointType": "biomarker",
-      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
-      "groupBasis": "received-treatment",
-      "measure": "Cancer testis antigen burden (CTAB; sum of 17 CTA gene ranks, 0 to 1700)",
-      "timepoint": "Pre-treatment FFPE tumour biopsy",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC)", "n": 14, "summary": { "statistic": "mean", "value": 185.6 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "n": 8, "summary": { "statistic": "mean", "value": 145.5 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
-      "hypothesisTest": {
-        "pValue": 0.81,
-        "relation": "equal",
-        "sidedness": "two-sided",
-        "test": "Wilcoxon Rank-Sum test"
-      },
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Cancer Testis Antigen Burden (CTAB) | 171 | 185.6 | 145.5 | 0.81 (WRS)"
-      },
-      "context": {
-        "location": "Table 1 footnote",
-        "text": "* Continuous variables (average value in each category shown).…Statistical tests used to compute each p-value indicated (WRS = Wilcoxon Rank-Sum test, FET = Fisher’s exact test)."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-rdi-doxorubicin",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Doxorubicin relative dose intensity (RDI)",
-      "endpointType": "safety",
-      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
-      "groupBasis": "received-treatment",
-      "measure": "Doxorubicin relative dose intensity",
-      "measureUnit": "percent",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC)", "n": 14, "summary": { "statistic": "mean", "value": 91.5 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "n": 8, "summary": { "statistic": "mean", "value": 67 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
-      "statedSignificance": "trend",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Chemotherapy RDI * | Doxorubicin | 82.2 | 91.5 | 67 | "
-      },
-      "context": {
-        "location": "3. Results › 3.4. Therapy Dose and pCR; Table 1 footnote",
-        "text": "Recognizing the limitations imposed by the small cohort size, we observed two notable, though non-significant, trends in the treatment dose and response data. Doxorubicin (Figure 3A) and cyclophosphamide both trended toward lower relative dose intensity (RDI) in the NAC+I group compared to the NAC group.…* Continuous variables (average value in each category shown)."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-rdi-cyclophosphamide",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Cyclophosphamide relative dose intensity (RDI)",
-      "endpointType": "safety",
-      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
-      "groupBasis": "received-treatment",
-      "measure": "Cyclophosphamide relative dose intensity",
-      "measureUnit": "percent",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC)", "n": 14, "summary": { "statistic": "mean", "value": 89.7 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "n": 8, "summary": { "statistic": "mean", "value": 69.1 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
-      "statedSignificance": "trend",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Cyclophosphamide | 81.8 | 89.7 | 69.1 | "
-      },
-      "context": {
-        "location": "3. Results › 3.4. Therapy Dose and pCR; Table 1 footnote",
-        "text": "Doxorubicin (Figure 3A) and cyclophosphamide both trended toward lower relative dose intensity (RDI) in the NAC+I group compared to the NAC group.…* Continuous variables (average value in each category shown)."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-rdi-paclitaxel",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Paclitaxel relative dose intensity (RDI)",
-      "endpointType": "safety",
-      "population": "Age- and stage-matched stage I to III TNBC cohort (n = 22)",
-      "groupBasis": "received-treatment",
-      "measure": "Paclitaxel relative dose intensity",
-      "measureUnit": "percent",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC)", "n": 14, "summary": { "statistic": "mean", "value": 93.6 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "n": 8, "summary": { "statistic": "mean", "value": 95.4 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC)",
-      "statedSignificance": "not-significant",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Paclitaxel | 94.3 | 93.6 | 95.4 | "
-      },
-      "context": {
-        "location": "3. Results › 3.4. Therapy Dose and pCR; Table 1 footnote",
-        "text": "While this trend is not observable for paclitaxel (Figure 3C) or carboplatin (Figure 3D), the average RDI for all drugs appears to follow this trend as well (Figure 3E).…* Continuous variables (average value in each category shown)."
-      }
-    },
-    {
-      "kind": "continuous-summary",
-      "id": "p441-seager-rdi-carboplatin",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Carboplatin relative dose intensity (RDI)",
-      "endpointType": "safety",
-      "population": "Age- and stage-matched stage I to III TNBC cohort receiving carboplatin (only 2 patients in NAC received carboplatin)",
-      "groupBasis": "received-treatment",
-      "measure": "Carboplatin relative dose intensity",
-      "measureUnit": "percent",
-      "groups": [
-        { "group": "Neoadjuvant Chemotherapy (NAC; only 2 received carboplatin)", "n": 2, "summary": { "statistic": "mean", "value": 85.3 } },
-        { "group": "Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I)", "summary": { "statistic": "mean", "value": 88.9 } }
-      ],
-      "referenceGroup": "Neoadjuvant Chemotherapy (NAC; only 2 received carboplatin)",
-      "statedSignificance": "not-significant",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "All Patients (NAC and NAC+I); n = 22 | Neoadjuvant Chemotherapy (NAC); n = 14 | Neoadjuvant Chemotherapy and Pembrolizumab (NAC+I); n = 8"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Carboplatin **** | 88.2 | 85.3 | 88.9 | "
-      },
-      "context": {
-        "location": "Table 1 footnote",
-        "text": "* Continuous variables (average value in each category shown).…**** Only two patients in the NAC group received carboplatin."
-      }
-    },
-    {
-      "kind": "differential-expression",
-      "assay": "rna-seq",
-      "comparison": "pCR versus non-pCR within neoadjuvant chemotherapy alone (NAC) group",
-      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy alone (n = 14: 10 pCR, 4 non-pCR)",
-      "groupBasis": "observed-outcome",
-      "featuresTested": 395,
-      "thresholds": "negative binomial Wald test, fold change > 2, unadjusted p < 0.05 (bold genes > 10-fold)",
-      "highlightedFeatures": [
-        { "feature": "IL12B", "direction": "up" },
-        { "feature": "IL13", "direction": "up" },
-        { "feature": "ADGRE5", "direction": "up" },
-        { "feature": "MAPK14", "direction": "down" },
-        { "feature": "IL1B", "direction": "down" },
-        { "feature": "RB1", "direction": "down" }
-      ],
-      "contextHeader": {
-        "location": "Table 2",
-        "text": "Treatment Group | Response Group | Upregulated Genes (FC > 2, p < 0.05)"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 2",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "NAC pCR IL12B, IL13, ADGRE5 Non-pCR MAPK14, IL1B, RB1"
-      },
-      "context": {
-        "location": "2. Methods › 2.4. Genomic and Immune Profiling; 3. Results › 3.3. Gene Expression and pCR",
-        "text": "RNA sequencing was used to measure gene expression, assessing 395 transcripts on all samples…In the NAC treatment group, IL12B and IL13 were both significantly associated with pCR and had a gene expression fold change of greater than 10 between pCR and non-pCR groups."
-      }
-    },
-    {
-      "kind": "differential-expression",
-      "assay": "rna-seq",
-      "comparison": "pCR versus non-pCR within neoadjuvant chemotherapy plus pembrolizumab (NAC+I) group",
-      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy plus pembrolizumab (n = 8: 6 pCR, 2 non-pCR)",
-      "groupBasis": "observed-outcome",
-      "featuresTested": 395,
-      "thresholds": "negative binomial Wald test, fold change > 2, unadjusted p < 0.05 (bold genes > 10-fold)",
-      "highlightedFeatures": [
-        { "feature": "LCK", "direction": "up" },
-        { "feature": "TP63", "direction": "up" },
-        { "feature": "CEACAM1", "direction": "up" },
-        { "feature": "HERC6", "direction": "up" },
-        { "feature": "TCF7", "direction": "up" },
-        { "feature": "CXCL1", "direction": "up" },
-        { "feature": "CXCR5", "direction": "up" },
-        { "feature": "ISG20", "direction": "up" },
-        { "feature": "MX1", "direction": "up" },
-        { "feature": "IFIT2", "direction": "up" },
-        { "feature": "OAS3", "direction": "up" },
-        { "feature": "IDO1", "direction": "up" },
-        { "feature": "IFI44L", "direction": "up" },
-        { "feature": "EIF2AK2", "direction": "up" },
-        { "feature": "IKZF3", "direction": "up" },
-        { "feature": "IL7R", "direction": "up" },
-        { "feature": "PTPN11", "direction": "down" },
-        { "feature": "CD63", "direction": "down" },
-        { "feature": "ITGB1", "direction": "down" },
-        { "feature": "LRP1", "direction": "down" },
-        { "feature": "NRP1", "direction": "down" },
-        { "feature": "FOXO1", "direction": "down" },
-        { "feature": "GUSB", "direction": "down" },
-        { "feature": "IKZF4", "direction": "down" },
-        { "feature": "LAMP1", "direction": "down" },
-        { "feature": "TNFSF4", "direction": "down" },
-        { "feature": "MADCAM1", "direction": "down" },
-        { "feature": "NOTCH3", "direction": "down" },
-        { "feature": "EGR2", "direction": "down" },
-        { "feature": "AXL", "direction": "down" }
-      ],
-      "contextHeader": {
-        "location": "Table 2",
-        "text": "Treatment Group | Response Group | Upregulated Genes (FC > 2, p < 0.05)"
-      },
-      "source": {
-        "section": "full-text",
-        "location": "Table 2",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "NAC+I pCR LCK, TP63, CEACAM1, HERC6, TCF7, CXCL1, CXCR5, ISG20, MX1, IFIT2, OAS3, IDO1, IFI44L, EIF2AK2, IKZF3, IL7R Non-pCR PTPN11, CD63, ITGB1, LRP1, NRP1, FOXO1, GUSB, IKZF4, LAMP1, TNFSF4, MADCAM1, NOTCH3, EGR2, AXL"
-      },
-      "context": {
-        "location": "2. Methods › 2.4. Genomic and Immune Profiling; 3. Results › 3.3. Gene Expression and pCR",
-        "text": "RNA sequencing was used to measure gene expression, assessing 395 transcripts on all samples…In the NAC+I group, LCK and TP63 were similarly significantly associated with pCR and had a gene expression fold change of greater than 10 between pCR and non-pCR groups."
-      }
-    },
-    {
-      "kind": "stated-comparison",
-      "id": "p441-seager-cp-pcr-naci",
-      "cohort": "p441-seager-tnbc-naci",
-      "endpoint": "Cell proliferation (CP) signature and pCR within NAC+I",
-      "endpointType": "biomarker",
-      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy plus pembrolizumab (n = 8: 6 pCR, 2 non-pCR)",
-      "groupBasis": "measured-characteristic",
-      "groups": [
-        { "group": "NAC+I patients achieving pCR", "n": 6 },
-        { "group": "NAC+I patients without pCR", "n": 2 }
-      ],
-      "direction": "Patients achieving pCR in the NAC+I group trended toward greater cell proliferation than those without pCR",
-      "numbersIn": "Figure 1A",
-      "statedSignificance": "trend",
-      "biomarkerRole": {
-        "supports": "single-regimen-association",
-        "describedAs": "predictive",
-        "limitStated": false
-      },
-      "source": {
-        "section": "full-text",
-        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "First, patients who achieved pCR in the NAC+I group had greater cell proliferation than those without pCR (Figure 1A)."
-      },
-      "context": {
-        "location": "Table 1",
-        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
-      }
-    },
-    {
-      "kind": "stated-comparison",
-      "id": "p441-seager-tigs-pcr-both",
-      "cohort": "p441-seager-tnbc-all",
-      "endpoint": "Tumour inflammation (TIGS) signature and pCR in NAC and NAC+I",
-      "endpointType": "biomarker",
-      "population": "Stage I to III TNBC patients treated with NAC (n = 14) or NAC+I (n = 8)",
-      "groupBasis": "measured-characteristic",
-      "groups": [
-        { "group": "Patients achieving pCR", "n": 16 },
-        { "group": "Patients without pCR", "n": 6 }
-      ],
-      "direction": "In both treatment groups, patients exhibiting pCR trended toward higher tumour inflammation (TIGS) than non-pCR patients",
-      "numbersIn": "Figure 1B",
-      "statedSignificance": "trend",
-      "biomarkerRole": {
-        "supports": "single-regimen-association",
-        "describedAs": "predictive",
-        "limitStated": false
-      },
-      "source": {
-        "section": "full-text",
-        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Second, in both treatment groups, patients with high tumor inflammation achieved pCR (Figure 1B)."
-      },
-      "context": {
-        "location": "Table 1",
-        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
-      }
-    },
-    {
-      "kind": "stated-comparison",
-      "id": "p441-seager-ctab-pcr-nac",
-      "cohort": "p441-seager-tnbc-nac",
-      "endpoint": "Cancer testis antigen burden (CTAB) and pCR within NAC",
-      "endpointType": "biomarker",
-      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy alone (n = 14: 10 pCR, 4 non-pCR)",
-      "groupBasis": "measured-characteristic",
-      "groups": [
-        { "group": "NAC patients achieving pCR", "n": 10 },
-        { "group": "NAC patients without pCR", "n": 4 }
-      ],
-      "direction": "Patients achieving pCR in the NAC group trended toward lower cancer testis antigen expression than non-pCR patients",
-      "numbersIn": "Figure 1C",
-      "statedSignificance": "trend",
-      "biomarkerRole": {
-        "supports": "single-regimen-association",
-        "describedAs": "predictive",
-        "limitStated": false
-      },
-      "source": {
-        "section": "full-text",
-        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Third, patients who achieved pCR in the NAC group had lower CTA expression than non-pCR patients (Figure 1C)."
-      },
-      "context": {
-        "location": "Table 1",
-        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
-      }
-    },
-    {
-      "kind": "stated-comparison",
-      "id": "p441-seager-pdl1-pcr-naci",
-      "cohort": "p441-seager-tnbc-naci",
-      "endpoint": "PD-L1 RNA-seq expression and pCR within NAC+I",
-      "endpointType": "biomarker",
-      "population": "Stage I to III TNBC patients treated with neoadjuvant chemotherapy plus pembrolizumab (n = 8: 6 pCR, 2 non-pCR)",
-      "groupBasis": "measured-characteristic",
-      "groups": [
-        { "group": "NAC+I patients achieving pCR", "n": 6 },
-        { "group": "NAC+I patients without pCR", "n": 2 }
-      ],
-      "direction": "Patients achieving pCR in the NAC+I group trended toward higher PD-L1 expression, whereas in the NAC group pCR patients had higher or lower than average PD-L1 expression",
-      "numbersIn": "Figure 1D",
-      "statedSignificance": "trend",
-      "biomarkerRole": {
-        "supports": "single-regimen-association",
-        "describedAs": "predictive",
-        "limitStated": false
-      },
-      "source": {
-        "section": "full-text",
-        "location": "3. Results › 3.2. Tumor Microenvironmental Biomarkers and pCR",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122407/",
-        "text": "Finally, patients with pCR in the NAC+I group had higher than average PD-L1 expression, while pCR patients in the NAC group had higher or lower than average PD-L1 expression (Figure 1D)."
-      },
-      "context": {
-        "location": "Table 1",
-        "text": "Response ** | Pathological Complete Response (pCR) | 16 (72.7%) | 10 (71.4%) | 6 (75.0%) | 1 (FET)…No Pathological Complete Response (Non-pCR) | 6 (27.3%) | 4 (28.6%) | 2 (25.0%) | 1 (FET)"
       }
     }
   ]

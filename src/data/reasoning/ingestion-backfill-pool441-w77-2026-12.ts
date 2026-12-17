@@ -272,7 +272,7 @@ const limits = {
   elliottPreop:
     "Only 38 of 100 participants had preoperative plasma samples collected (largely during COVID-19 restrictions), giving limited statistical power and no adjustment for subtype, stage or residual disease burden.",
   elliottPostopLandmark:
-    "Only 34 of 100 participants had postoperative landmark samples within 60 days after surgery (only 5 tested positive), yielding a wide confidence interval (1.09 to 49.79) without multivariable adjustment; the DRFI/iDFI clock starts at diagnosis rather than the landmark date, and the study did not test whether intervening on postoperative ctDNA improves survival.",
+    "Only 34 of 100 participants had postoperative landmark samples within 60 days after surgery (only 5 tested positive), yielding a wide confidence interval (1.09 to 49.79) without multivariable adjustment; the paper does not state the time origin for the postoperative landmark survival clock, and the study did not test whether intervening on postoperative ctDNA improves survival.",
   elliottPostopBinary:
     "Binary ever-positive versus never-positive surveillance analysis combines postoperative and follow-up blood draws across sparse COVID-19-era visits without time-dependent modelling and without reporting exact denominator counts; 5 of 24 patients with clinical recurrence lacked postsurgical samples, follow-up was short for ER-positive disease (median 2.9 years), and one baseline-negative patient with positive follow-up ctDNA had not relapsed after 342 days.",
   elliottLeadTime:
@@ -291,7 +291,7 @@ const pcr: Endpoint = "pathologic-complete-response";
 const os: Endpoint = "overall-survival";
 const rfs: Endpoint = "recurrence-free-survival";
 
-const elliott = "In the Elliott et al. Princess Margaret early-stage breast cancer cohort receiving neoadjuvant therapy";
+const elliott = "In the Elliott et al. Princess Margaret early-stage breast cancer cohort of 100 women receiving neoadjuvant therapy";
 const seager = "In the Seager et al. retrospective matched cohort of 22 women with stage I to III triple-negative breast cancer";
 
 export const pool441 = definePool({

@@ -1,4 +1,1235 @@
 {
+  "38350047": [
+    {
+      "id": "p440-pout-dfs-events",
+      "kind": "event-count",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "events": 50
+        },
+        {
+          "group": "Surveillance",
+          "events": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
+      },
+      "context": {
+        "location": "Results, Participants",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
+      },
+      "endpointDefinition": "From randomization to recurrence or death"
+    },
+    {
+      "id": "p440-pout-dfs-5y",
+      "kind": "landmark-rate",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "n": 131,
+          "percent": 62
+        },
+        {
+          "group": "Surveillance",
+          "n": 129,
+          "percent": 45
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
+      },
+      "context": {
+        "location": "Results, Participants",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
+      },
+      "endpointDefinition": "From randomization to recurrence or death"
+    },
+    {
+      "id": "p440-pout-dfs-hr",
+      "kind": "relative-effect",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "measure": "hazard-ratio",
+      "group": "Gemcitabine plus platinum",
+      "referenceGroup": "Surveillance",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.8
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hazards": "non-proportional",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
+      },
+      "context": {
+        "location": "Results, Participants",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
+      },
+      "endpointDefinition": "From randomization to recurrence or death"
+    },
+    {
+      "id": "p440-pout-dfs-adj",
+      "kind": "relative-effect",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "measure": "hazard-ratio",
+      "group": "Gemcitabine plus platinum",
+      "referenceGroup": "Surveillance",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.84
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Nodal status",
+          "Planned chemotherapy regimen",
+          "Margin status",
+          "Pathologic stage"
+        ]
+      },
+      "hazards": "non-proportional",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
+      },
+      "context": {
+        "location": "Results, Participants",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
+      },
+      "endpointDefinition": "From randomization to recurrence or death"
+    },
+    {
+      "id": "p440-pout-dfs-rmst",
+      "kind": "restricted-mean-time",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "restriction": {
+        "value": 9,
+        "unit": "years"
+      },
+      "meanUnit": "months",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "n": 131,
+          "mean": 72
+        },
+        {
+          "group": "Surveillance",
+          "n": 129,
+          "mean": 54
+        }
+      ],
+      "difference": {
+        "value": 18,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 6,
+          "upper": 30
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "Nonproportional hazards were evident, and the RMST for DFS was 72 and 54 months, respectively, an 18-month improvement in the chemotherapy arm (95% CI, 6 to 30, P = .003)."
+      },
+      "context": {
+        "location": "Results, Participants; Methods",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … nonproportional hazards were evident from tests of Schoenfeld residuals,2 restricted mean survival time (RMST) was used to estimate differences between arms in average survival time within a 9-year period without assuming a constant hazard ratio.…There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively."
+      },
+      "endpointDefinition": "From randomization to recurrence or death"
+    },
+    {
+      "id": "p440-pout-dfs-platinum",
+      "kind": "effect-modification-claim",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
+      "modifier": "Planned platinum drug",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Cisplatin",
+        "Carboplatin"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 2A",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "nAnalysed": 260,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "The treatment effect was consistent across subgroups (Fig 2A)."
+      },
+      "context": {
+        "location": "Results, Participants; Abstract",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage."
+      }
+    },
+    {
+      "id": "p440-pout-dfs-stage",
+      "kind": "effect-modification-claim",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
+      "modifier": "Disease stage",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 2A",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "nAnalysed": 260,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "The treatment effect was consistent across subgroups (Fig 2A)."
+      },
+      "context": {
+        "location": "Results, Participants; Table 1; Table 1; Table 1; Abstract",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … T2 | 30 (23.3) | 44 (33.6) | 74 (28.5) … T3 | 88 (68.2) | 83 (63.4) | 171 (65.8) … T4 | 11 (8.5) | 4 (3.1) | 15 (5.8) … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage."
+      }
+    },
+    {
+      "id": "p440-pout-os-events",
+      "kind": "event-count",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "events": 46
+        },
+        {
+          "group": "Surveillance",
+          "events": 60
+        }
+      ],
+      "nEvents": 106,
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Participants; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
+      }
+    },
+    {
+      "id": "p440-pout-os-5y",
+      "kind": "landmark-rate",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "n": 131,
+          "percent": 66
+        },
+        {
+          "group": "Surveillance",
+          "n": 129,
+          "percent": 57
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "nEvents": 106,
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Participants; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
+      }
+    },
+    {
+      "id": "p440-pout-os-hr",
+      "kind": "relative-effect",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal"
+      },
+      "measure": "hazard-ratio",
+      "group": "Gemcitabine plus platinum",
+      "referenceGroup": "Surveillance",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 1
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nEvents": 106,
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Participants; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
+      }
+    },
+    {
+      "id": "p440-pout-os-adj",
+      "kind": "relative-effect",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.17,
+        "relation": "equal"
+      },
+      "measure": "hazard-ratio",
+      "group": "Gemcitabine plus platinum",
+      "referenceGroup": "Surveillance",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 1.12
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nEvents": 106,
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Participants; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
+      }
+    },
+    {
+      "id": "p440-pout-os-rmst",
+      "kind": "restricted-mean-time",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "restriction": {
+        "value": 9,
+        "unit": "years"
+      },
+      "meanUnit": "months",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "n": 131,
+          "mean": 78
+        },
+        {
+          "group": "Surveillance",
+          "n": 129,
+          "mean": 67
+        }
+      ],
+      "difference": {
+        "value": 11,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1,
+          "upper": 21
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.036,
+        "relation": "equal"
+      },
+      "nEvents": 106,
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Participants; Methods; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … nonproportional hazards were evident from tests of Schoenfeld residuals,2 restricted mean survival time (RMST) was used to estimate differences between arms in average survival time within a 9-year period without assuming a constant hazard ratio. … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
+      }
+    },
+    {
+      "id": "p440-pout-os-platinum",
+      "kind": "effect-modification-claim",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
+      "modifier": "Planned platinum drug",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Cisplatin",
+        "Carboplatin"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 2B",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "nAnalysed": 260,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "The treatment effect was consistent across subgroups (Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Participants; Abstract; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage. … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
+      },
+      "nEvents": 106
+    },
+    {
+      "id": "p440-pout-os-stage",
+      "kind": "effect-modification-claim",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
+      "modifier": "Disease stage",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 2B",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "nAnalysed": 260,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "The treatment effect was consistent across subgroups (Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Participants; Table 1; Table 1; Table 1; Abstract; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … T2 | 30 (23.3) | 44 (33.6) | 74 (28.5) … T3 | 88 (68.2) | 83 (63.4) | 171 (65.8) … T4 | 11 (8.5) | 4 (3.1) | 15 (5.8) … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage. … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
+      },
+      "nEvents": 106
+    },
+    {
+      "id": "p440-pout-second",
+      "kind": "event-count",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Second primary bladder tumour",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "events": 40
+        },
+        {
+          "group": "Surveillance",
+          "events": 37
+        }
+      ],
+      "nAnalysed": 260,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, Disease Events",
+        "text": "There was no impact of chemotherapy on TSPB (40 events in 131 patients v 37 events in 129 patients in the surveillance arm; Appendix Fig A1, online only)."
+      },
+      "context": {
+        "location": "Results, Participants",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
+      }
+    },
+    {
+      "id": "p440-pout-dss",
+      "kind": "event-count",
+      "cohort": "p440-pout-itt",
+      "endpoint": "Deaths attributed to upper tract urothelial cancer",
+      "endpointType": "clinical",
+      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 60,
+          "upper": 84
+        }
+      },
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "events": 33
+        },
+        {
+          "group": "Surveillance",
+          "events": 48
+        }
+      ],
+      "nAnalysed": 260,
+      "nEvents": 81,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Results, OS",
+        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2)."
+      },
+      "context": {
+        "location": "Results, Participants; Table A2",
+        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … UTUC | 48 (80.0) | 33 (71.7) | 81 (76.4)"
+      }
+    },
+    {
+      "id": "p440-pout-late-6",
+      "kind": "reported-percentage",
+      "cohort": "p440-pout-late",
+      "endpoint": "Grade 3 to 4 late toxicity",
+      "endpointType": "safety",
+      "population": "POUT, late toxicity by treatment received",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "timeOrigin": "randomization",
+      "assessment": "at month 6",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "percent": 6.5,
+          "numerator": 8,
+          "denominator": 123
+        },
+        {
+          "group": "Surveillance",
+          "percent": 12,
+          "numerator": 14,
+          "denominator": 117
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "nAnalysed": 240,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A3, at month 6",
+        "text": "Grade 3-4 | 14 (12.0) | 8 (6.5) | 22 (9.2)"
+      },
+      "context": {
+        "location": "Table A3",
+        "text": "Month 6 (n = 240) Surveillance (n = 117) Chemotherapy (n = 123)"
+      }
+    },
+    {
+      "id": "p440-pout-late-12",
+      "kind": "reported-percentage",
+      "cohort": "p440-pout-late",
+      "endpoint": "Grade 3 to 5 late toxicity",
+      "endpointType": "safety",
+      "population": "POUT, late toxicity by treatment received",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "timeOrigin": "randomization",
+      "assessment": "at month 12",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "percent": 8.4,
+          "numerator": 10,
+          "denominator": 119
+        },
+        {
+          "group": "Surveillance",
+          "percent": 6.8,
+          "numerator": 7,
+          "denominator": 103
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "nAnalysed": 222,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A3, at month 12",
+        "text": "Grade 3-5 | 7 (6.8) | 10 (8.4) | 17 (7.7)"
+      },
+      "context": {
+        "location": "Table A3",
+        "text": "Month 12 (n = 222) Surveillance (n = 103) Chemotherapy (n = 119)"
+      }
+    },
+    {
+      "id": "p440-pout-late-18",
+      "kind": "reported-percentage",
+      "cohort": "p440-pout-late",
+      "endpoint": "Grade 3 to 4 late toxicity",
+      "endpointType": "safety",
+      "population": "POUT, late toxicity by treatment received",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "timeOrigin": "randomization",
+      "assessment": "at month 18",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "percent": 8.4,
+          "numerator": 9,
+          "denominator": 107
+        },
+        {
+          "group": "Surveillance",
+          "percent": 6.6,
+          "numerator": 6,
+          "denominator": 91
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "nAnalysed": 198,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A3, at month 18",
+        "text": "Grade 3-4 | 6 (6.6) | 9 (8.4) | 15 (7.6)"
+      },
+      "context": {
+        "location": "Table A3",
+        "text": "Month 18 (n = 198) Surveillance (n = 91) Chemotherapy (n = 107)"
+      }
+    },
+    {
+      "id": "p440-pout-late-24",
+      "kind": "reported-percentage",
+      "cohort": "p440-pout-late",
+      "endpoint": "Grade 3 to 4 late toxicity",
+      "endpointType": "safety",
+      "population": "POUT, late toxicity by treatment received",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "timeOrigin": "randomization",
+      "assessment": "at month 24",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "percent": 9.6,
+          "numerator": 9,
+          "denominator": 94
+        },
+        {
+          "group": "Surveillance",
+          "percent": 7.2,
+          "numerator": 6,
+          "denominator": 83
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "nAnalysed": 177,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A3, at month 24",
+        "text": "Grade 3-4 | 6 (7.2) | 9 (9.6) | 15 (8.5)"
+      },
+      "context": {
+        "location": "Table A3",
+        "text": "Month 24 (n = 177) Surveillance (n = 83) Chemotherapy (n = 94)"
+      }
+    },
+    {
+      "id": "p440-pout-late-overall",
+      "kind": "reported-percentage",
+      "cohort": "p440-pout-late",
+      "endpoint": "Grade 3 to 5 late toxicity",
+      "endpointType": "safety",
+      "population": "POUT, late toxicity by treatment received",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "timeOrigin": "randomization",
+      "assessment": "Maximum toxicity between months six and twenty-four",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "percent": 20.3,
+          "numerator": 25,
+          "denominator": 123
+        },
+        {
+          "group": "Surveillance",
+          "percent": 18.8,
+          "numerator": 22,
+          "denominator": 117
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "nAnalysed": 240,
+      "sourceConflict": {
+        "location": "Results, Toxicity",
+        "text": "CTCAE grade ≥3 rates between 6 and 24 months were similar in both groups (40 of 240, 16.7%, Appendix Table A3).",
+        "note": "The narrative gives 40 of 240 (16.7%) for grade 3 or worse. The maximum-grade row gives 47 of 240 (19.6%), consistent with its arm counts. The report does not reconcile the difference."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A3, over the late follow-up period",
+        "text": "Grade 3-5 | 22 (18.8) | 25 (20.3) | 47 (19.6)"
+      },
+      "context": {
+        "location": "Table A3",
+        "text": "Maximum overall (n = 240) Surveillance (n = 117) Chemotherapy (n = 123)"
+      }
+    },
+    {
+      "id": "p440-pout-late-fatal",
+      "kind": "observed-proportion",
+      "cohort": "p440-pout-late",
+      "endpoint": "Grade 5 late toxicity",
+      "endpointType": "safety",
+      "population": "POUT, late toxicity by treatment received",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "timeOrigin": "randomization",
+      "assessment": "Maximum toxicity between months six and twenty-four",
+      "groups": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "denominator": 123,
+          "numerator": 1
+        },
+        {
+          "group": "Surveillance",
+          "denominator": 117,
+          "numerator": 0
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "nAnalysed": 240,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A3, over the late follow-up period",
+        "text": "5 a | 0 (0.0) | 1 (0.8) | 1 (0.4)"
+      },
+      "context": {
+        "location": "Table A3; Table A3 footnote",
+        "text": "Maximum overall (n = 240) Surveillance (n = 117) Chemotherapy (n = 123) … a One grade 5: death because of gastric bleeding."
+      }
+    },
+    {
+      "id": "p440-pout-qol-12",
+      "kind": "score-difference",
+      "cohort": "p440-pout-qol12",
+      "endpoint": "Global health status and quality of life",
+      "endpointType": "patient-reported",
+      "population": "POUT, participants reporting quality of life at one year",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "group": "Gemcitabine plus platinum",
+      "referenceGroup": "Surveillance",
+      "groupSizes": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "n": 83
+        },
+        {
+          "group": "Surveillance",
+          "n": 72
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 global health status",
+      "timepoint": "12 months",
+      "difference": 3.99,
+      "confidenceInterval": {
+        "levelPercent": 99,
+        "lower": -4.53,
+        "upper": 12.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      },
+      "model": {
+        "type": "Analysis of covariance",
+        "covariates": [
+          "Baseline score"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A4",
+        "text": "Functional scales (high scores indicate healthy functioning) | Global health status/QoL | 3.99 | –4.53 to 12.50 | .22 | 4.90 | –5.14 to 14.94 | .20"
+      },
+      "context": {
+        "location": "Table A4; Table A4 footnote",
+        "text": "Quality-of-Life Scale Type | Item | 12 Months a | 24 Months b … a Surveillance (n = 72), chemotherapy (n = 83)."
+      }
+    },
+    {
+      "id": "p440-pout-qol-24",
+      "kind": "score-difference",
+      "cohort": "p440-pout-qol24",
+      "endpoint": "Global health status and quality of life",
+      "endpointType": "patient-reported",
+      "population": "POUT, participants reporting quality of life at two years",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "group": "Gemcitabine plus platinum",
+      "referenceGroup": "Surveillance",
+      "groupSizes": [
+        {
+          "group": "Gemcitabine plus platinum",
+          "n": 73
+        },
+        {
+          "group": "Surveillance",
+          "n": 59
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 global health status",
+      "timepoint": "24 months",
+      "difference": 4.9,
+      "confidenceInterval": {
+        "levelPercent": 99,
+        "lower": -5.14,
+        "upper": 14.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      },
+      "model": {
+        "type": "Analysis of covariance",
+        "covariates": [
+          "Baseline score"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
+        "location": "Table A4",
+        "text": "Functional scales (high scores indicate healthy functioning) | Global health status/QoL | 3.99 | –4.53 to 12.50 | .22 | 4.90 | –5.14 to 14.94 | .20"
+      },
+      "context": {
+        "location": "Table A4; Table A4 footnote",
+        "text": "Quality-of-Life Scale Type | Item | 12 Months a | 24 Months b … b Surveillance (n = 59), chemotherapy (n = 73)."
+      }
+    }
+  ],
   "41606119": [
     {
       "id": "p440-tacito-fas-pfs12",
@@ -1522,1237 +2753,6 @@
       "context": {
         "location": "Results, Safety assessment",
         "text": "Overall, 49 patients (all randomized patients except one patient who withdrew his consent) were included in the safety analysis (Extended Data Table 1)."
-      }
-    }
-  ],
-  "38350047": [
-    {
-      "id": "p440-pout-dfs-events",
-      "kind": "event-count",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Disease-free survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "primary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "events": 50
-        },
-        {
-          "group": "Surveillance",
-          "events": 67
-        }
-      ],
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
-      },
-      "context": {
-        "location": "Results, Participants",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
-      },
-      "endpointDefinition": "From randomization to recurrence or death"
-    },
-    {
-      "id": "p440-pout-dfs-5y",
-      "kind": "landmark-rate",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Disease-free survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "primary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "n": 131,
-          "percent": 62
-        },
-        {
-          "group": "Surveillance",
-          "n": 129,
-          "percent": 45
-        }
-      ],
-      "landmark": {
-        "value": 5,
-        "unit": "years"
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
-      },
-      "context": {
-        "location": "Results, Participants",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
-      },
-      "endpointDefinition": "From randomization to recurrence or death"
-    },
-    {
-      "id": "p440-pout-dfs-hr",
-      "kind": "relative-effect",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Disease-free survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "primary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "hypothesisTest": {
-        "pValue": 0.001,
-        "relation": "equal"
-      },
-      "measure": "hazard-ratio",
-      "group": "Gemcitabine plus platinum",
-      "referenceGroup": "Surveillance",
-      "estimate": 0.55,
-      "confidenceInterval": {
-        "levelPercent": 95,
-        "lower": 0.38,
-        "upper": 0.8
-      },
-      "adjustment": "unadjusted",
-      "model": {
-        "type": "cox"
-      },
-      "hazards": "non-proportional",
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
-      },
-      "context": {
-        "location": "Results, Participants",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
-      },
-      "endpointDefinition": "From randomization to recurrence or death"
-    },
-    {
-      "id": "p440-pout-dfs-adj",
-      "kind": "relative-effect",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Disease-free survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "primary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "hypothesisTest": {
-        "pValue": 0.004,
-        "relation": "equal"
-      },
-      "measure": "hazard-ratio",
-      "group": "Gemcitabine plus platinum",
-      "referenceGroup": "Surveillance",
-      "estimate": 0.58,
-      "confidenceInterval": {
-        "levelPercent": 95,
-        "lower": 0.4,
-        "upper": 0.84
-      },
-      "adjustment": "adjusted",
-      "model": {
-        "type": "cox",
-        "covariates": [
-          "Nodal status",
-          "Planned chemotherapy regimen",
-          "Margin status",
-          "Pathologic stage"
-        ]
-      },
-      "hazards": "non-proportional",
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "There were 50 and 67 DFS events in the chemotherapy and surveillance groups, respectively. Risk of recurrence or death was reduced in patients allocated to chemotherapy (5-year DFS 62% v 45%; univariable hazard ratio [HR], 0.55 [95% CI, 0.38 to 0.80], P = .001; multivariable HR, 0.58 [95% CI, 0.40 to 0.84], P = .004, adjusted for nodal status, planned chemotherapy regimen, margin status, and pathologic stage; Fig 1A)."
-      },
-      "context": {
-        "location": "Results, Participants",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
-      },
-      "endpointDefinition": "From randomization to recurrence or death"
-    },
-    {
-      "id": "p440-pout-dfs-rmst",
-      "kind": "restricted-mean-time",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Disease-free survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "primary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "restriction": {
-        "value": 9,
-        "unit": "years"
-      },
-      "meanUnit": "months",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "n": 131,
-          "mean": 72
-        },
-        {
-          "group": "Surveillance",
-          "n": 129,
-          "mean": 54
-        }
-      ],
-      "difference": {
-        "value": 18,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 6,
-          "upper": 30
-        }
-      },
-      "hypothesisTest": {
-        "pValue": 0.003,
-        "relation": "equal"
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "Nonproportional hazards were evident, and the RMST for DFS was 72 and 54 months, respectively, an 18-month improvement in the chemotherapy arm (95% CI, 6 to 30, P = .003)."
-      },
-      "context": {
-        "location": "Results, Participants; Methods",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … nonproportional hazards were evident from tests of Schoenfeld residuals,2 restricted mean survival time (RMST) was used to estimate differences between arms in average survival time within a 9-year period without assuming a constant hazard ratio."
-      },
-      "endpointDefinition": "From randomization to recurrence or death"
-    },
-    {
-      "id": "p440-pout-dfs-platinum",
-      "kind": "effect-modification-claim",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Disease-free survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
-      "modifier": "Planned platinum drug",
-      "modifierBasis": "measured-characteristic",
-      "strata": [
-        "Cisplatin",
-        "Carboplatin"
-      ],
-      "claim": "consistent",
-      "support": "stratum-estimates",
-      "numbersIn": "Figure 2A",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "nAnalysed": 260,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "The treatment effect was consistent across subgroups (Fig 2A)."
-      },
-      "context": {
-        "location": "Results, Participants; Abstract",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage."
-      }
-    },
-    {
-      "id": "p440-pout-dfs-stage",
-      "kind": "effect-modification-claim",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Disease-free survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
-      "modifier": "Disease stage",
-      "modifierBasis": "measured-characteristic",
-      "strata": [
-        "T2",
-        "T3",
-        "T4"
-      ],
-      "claim": "consistent",
-      "support": "stratum-estimates",
-      "numbersIn": "Figure 2A",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "nAnalysed": 260,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "The treatment effect was consistent across subgroups (Fig 2A)."
-      },
-      "context": {
-        "location": "Results, Participants; Table 1; Table 1; Table 1; Abstract",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … T2 | 30 (23.3) | 44 (33.6) | 74 (28.5) … T3 | 88 (68.2) | 83 (63.4) | 171 (65.8) … T4 | 11 (8.5) | 4 (3.1) | 15 (5.8) … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage."
-      }
-    },
-    {
-      "id": "p440-pout-os-events",
-      "kind": "event-count",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "events": 46
-        },
-        {
-          "group": "Surveillance",
-          "events": 60
-        }
-      ],
-      "nEvents": 106,
-      "maturity": {
-        "final": true
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
-      },
-      "context": {
-        "location": "Results, Participants; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
-      }
-    },
-    {
-      "id": "p440-pout-os-5y",
-      "kind": "landmark-rate",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "n": 131,
-          "percent": 66
-        },
-        {
-          "group": "Surveillance",
-          "n": 129,
-          "percent": 57
-        }
-      ],
-      "landmark": {
-        "value": 5,
-        "unit": "years"
-      },
-      "nEvents": 106,
-      "maturity": {
-        "final": true
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
-      },
-      "context": {
-        "location": "Results, Participants; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
-      }
-    },
-    {
-      "id": "p440-pout-os-hr",
-      "kind": "relative-effect",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "hypothesisTest": {
-        "pValue": 0.049,
-        "relation": "equal"
-      },
-      "measure": "hazard-ratio",
-      "group": "Gemcitabine plus platinum",
-      "referenceGroup": "Surveillance",
-      "estimate": 0.68,
-      "confidenceInterval": {
-        "levelPercent": 95,
-        "lower": 0.46,
-        "upper": 1
-      },
-      "adjustment": "unadjusted",
-      "model": {
-        "type": "cox"
-      },
-      "nEvents": 106,
-      "maturity": {
-        "final": true
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
-      },
-      "context": {
-        "location": "Results, Participants; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
-      }
-    },
-    {
-      "id": "p440-pout-os-adj",
-      "kind": "relative-effect",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "hypothesisTest": {
-        "pValue": 0.17,
-        "relation": "equal"
-      },
-      "measure": "hazard-ratio",
-      "group": "Gemcitabine plus platinum",
-      "referenceGroup": "Surveillance",
-      "estimate": 0.76,
-      "confidenceInterval": {
-        "levelPercent": 95,
-        "lower": 0.51,
-        "upper": 1.12
-      },
-      "adjustment": "adjusted",
-      "model": {
-        "type": "cox"
-      },
-      "nEvents": 106,
-      "maturity": {
-        "final": true
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
-      },
-      "context": {
-        "location": "Results, Participants; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
-      }
-    },
-    {
-      "id": "p440-pout-os-rmst",
-      "kind": "restricted-mean-time",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "restriction": {
-        "value": 9,
-        "unit": "years"
-      },
-      "meanUnit": "months",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "n": 131,
-          "mean": 78
-        },
-        {
-          "group": "Surveillance",
-          "n": 129,
-          "mean": 67
-        }
-      ],
-      "difference": {
-        "value": 11,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 1,
-          "upper": 21
-        }
-      },
-      "hypothesisTest": {
-        "pValue": 0.036,
-        "relation": "equal"
-      },
-      "nEvents": 106,
-      "maturity": {
-        "final": true
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2). There was a trend toward improved survival in patients allocated to chemotherapy (5-year OS 66% v 57%; univariable HR, 0.68 [95% CI, 0.46 to 1.00], P = .049; multivariable HR, 0.76 [95% CI, 0.51 to 1.12], P = .17) (Fig 1D). The RMST was 78 and 67 months, an 11-month OS improvement with chemotherapy (95% CI, 1 to 21, P = .036). The treatment effect was consistent across subgroups (Fig 2B)."
-      },
-      "context": {
-        "location": "Results, Participants; Methods; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … nonproportional hazards were evident from tests of Schoenfeld residuals,2 restricted mean survival time (RMST) was used to estimate differences between arms in average survival time within a 9-year period without assuming a constant hazard ratio. … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
-      }
-    },
-    {
-      "id": "p440-pout-os-platinum",
-      "kind": "effect-modification-claim",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
-      "modifier": "Planned platinum drug",
-      "modifierBasis": "measured-characteristic",
-      "strata": [
-        "Cisplatin",
-        "Carboplatin"
-      ],
-      "claim": "consistent",
-      "support": "stratum-estimates",
-      "numbersIn": "Figure 2B",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "nAnalysed": 260,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "The treatment effect was consistent across subgroups (Fig 2B)."
-      },
-      "context": {
-        "location": "Results, Participants; Abstract; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage. … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
-      },
-      "nEvents": 106
-    },
-    {
-      "id": "p440-pout-os-stage",
-      "kind": "effect-modification-claim",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Overall survival",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "contrast": "Adjuvant gemcitabine plus platinum versus surveillance",
-      "modifier": "Disease stage",
-      "modifierBasis": "measured-characteristic",
-      "strata": [
-        "T2",
-        "T3",
-        "T4"
-      ],
-      "claim": "consistent",
-      "support": "stratum-estimates",
-      "numbersIn": "Figure 2B",
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "nAnalysed": 260,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "The treatment effect was consistent across subgroups (Fig 2B)."
-      },
-      "context": {
-        "location": "Results, Participants; Table 1; Table 1; Table 1; Abstract; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … T2 | 30 (23.3) | 44 (33.6) | 74 (28.5) … T3 | 88 (68.2) | 83 (63.4) | 171 (65.8) … T4 | 11 (8.5) | 4 (3.1) | 15 (5.8) … Treatment effects were consistent across chemotherapy regimens (carboplatin or cisplatin) and disease stage. … Cause of Death | Surveillance (n = 60), No. (%) | Chemotherapy (n = 46), No. (%) | Total (n = 106), No. (%)"
-      },
-      "nEvents": 106
-    },
-    {
-      "id": "p440-pout-second",
-      "kind": "event-count",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Second primary bladder tumour",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "events": 40
-        },
-        {
-          "group": "Surveillance",
-          "events": 37
-        }
-      ],
-      "nAnalysed": 260,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, Disease Events",
-        "text": "There was no impact of chemotherapy on TSPB (40 events in 131 patients v 37 events in 129 patients in the surveillance arm; Appendix Fig A1, online only)."
-      },
-      "context": {
-        "location": "Results, Participants",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84)."
-      }
-    },
-    {
-      "id": "p440-pout-dss",
-      "kind": "event-count",
-      "cohort": "p440-pout-itt",
-      "endpoint": "Deaths attributed to upper tract urothelial cancer",
-      "endpointType": "clinical",
-      "population": "POUT, intention-to-treat analysis excluding one consent withdrawal",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
-      "followUp": {
-        "statistic": "median",
-        "value": 65,
-        "unit": "months",
-        "spread": {
-          "type": "iqr",
-          "lower": 60,
-          "upper": 84
-        }
-      },
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "events": 33
-        },
-        {
-          "group": "Surveillance",
-          "events": 48
-        }
-      ],
-      "nAnalysed": 260,
-      "nEvents": 81,
-      "contextHeader": {
-        "location": "Table 1",
-        "text": "Characteristic | Surveillance (n = 129) | Chemotherapy (n = 131) | Total (N = 260)"
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Results, OS",
-        "text": "There were 46 and 60 deaths in the chemotherapy and surveillance groups, respectively; 33 of 46 (72%) and 48 of 60 (80%) were due to urothelial cancer (Appendix Table A2)."
-      },
-      "context": {
-        "location": "Results, Participants; Table A2",
-        "text": "By February 2022, the median follow-up was 65 months (IQR, 60-84). … UTUC | 48 (80.0) | 33 (71.7) | 81 (76.4)"
-      }
-    },
-    {
-      "id": "p440-pout-late-6",
-      "kind": "reported-percentage",
-      "cohort": "p440-pout-late",
-      "endpoint": "Grade 3 to 4 late toxicity",
-      "endpointType": "safety",
-      "population": "POUT, late toxicity by treatment received",
-      "groupBasis": "received-treatment",
-      "analysis": "secondary",
-      "analysisSet": "as-treated",
-      "timeOrigin": "randomization",
-      "assessment": "at month 6",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "percent": 6.5,
-          "numerator": 8,
-          "denominator": 123
-        },
-        {
-          "group": "Surveillance",
-          "percent": 12,
-          "numerator": 14,
-          "denominator": 117
-        }
-      ],
-      "adverseEventGrade": {
-        "minimum": 3,
-        "maximum": 4
-      },
-      "nAnalysed": 240,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A3, at month 6",
-        "text": "Grade 3-4 | 14 (12.0) | 8 (6.5) | 22 (9.2)"
-      },
-      "context": {
-        "location": "Table A3",
-        "text": "Month 6 (n = 240) Surveillance (n = 117) Chemotherapy (n = 123)"
-      }
-    },
-    {
-      "id": "p440-pout-late-12",
-      "kind": "reported-percentage",
-      "cohort": "p440-pout-late",
-      "endpoint": "Grade 3 to 5 late toxicity",
-      "endpointType": "safety",
-      "population": "POUT, late toxicity by treatment received",
-      "groupBasis": "received-treatment",
-      "analysis": "secondary",
-      "analysisSet": "as-treated",
-      "timeOrigin": "randomization",
-      "assessment": "at month 12",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "percent": 8.4,
-          "numerator": 10,
-          "denominator": 119
-        },
-        {
-          "group": "Surveillance",
-          "percent": 6.8,
-          "numerator": 7,
-          "denominator": 103
-        }
-      ],
-      "adverseEventGrade": {
-        "minimum": 3,
-        "maximum": 5
-      },
-      "nAnalysed": 222,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A3, at month 12",
-        "text": "Grade 3-5 | 7 (6.8) | 10 (8.4) | 17 (7.7)"
-      },
-      "context": {
-        "location": "Table A3",
-        "text": "Month 12 (n = 222) Surveillance (n = 103) Chemotherapy (n = 119)"
-      }
-    },
-    {
-      "id": "p440-pout-late-18",
-      "kind": "reported-percentage",
-      "cohort": "p440-pout-late",
-      "endpoint": "Grade 3 to 4 late toxicity",
-      "endpointType": "safety",
-      "population": "POUT, late toxicity by treatment received",
-      "groupBasis": "received-treatment",
-      "analysis": "secondary",
-      "analysisSet": "as-treated",
-      "timeOrigin": "randomization",
-      "assessment": "at month 18",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "percent": 8.4,
-          "numerator": 9,
-          "denominator": 107
-        },
-        {
-          "group": "Surveillance",
-          "percent": 6.6,
-          "numerator": 6,
-          "denominator": 91
-        }
-      ],
-      "adverseEventGrade": {
-        "minimum": 3,
-        "maximum": 4
-      },
-      "nAnalysed": 198,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A3, at month 18",
-        "text": "Grade 3-4 | 6 (6.6) | 9 (8.4) | 15 (7.6)"
-      },
-      "context": {
-        "location": "Table A3",
-        "text": "Month 18 (n = 198) Surveillance (n = 91) Chemotherapy (n = 107)"
-      }
-    },
-    {
-      "id": "p440-pout-late-24",
-      "kind": "reported-percentage",
-      "cohort": "p440-pout-late",
-      "endpoint": "Grade 3 to 4 late toxicity",
-      "endpointType": "safety",
-      "population": "POUT, late toxicity by treatment received",
-      "groupBasis": "received-treatment",
-      "analysis": "secondary",
-      "analysisSet": "as-treated",
-      "timeOrigin": "randomization",
-      "assessment": "at month 24",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "percent": 9.6,
-          "numerator": 9,
-          "denominator": 94
-        },
-        {
-          "group": "Surveillance",
-          "percent": 7.2,
-          "numerator": 6,
-          "denominator": 83
-        }
-      ],
-      "adverseEventGrade": {
-        "minimum": 3,
-        "maximum": 4
-      },
-      "nAnalysed": 177,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A3, at month 24",
-        "text": "Grade 3-4 | 6 (7.2) | 9 (9.6) | 15 (8.5)"
-      },
-      "context": {
-        "location": "Table A3",
-        "text": "Month 24 (n = 177) Surveillance (n = 83) Chemotherapy (n = 94)"
-      }
-    },
-    {
-      "id": "p440-pout-late-overall",
-      "kind": "reported-percentage",
-      "cohort": "p440-pout-late",
-      "endpoint": "Grade 3 to 5 late toxicity",
-      "endpointType": "safety",
-      "population": "POUT, late toxicity by treatment received",
-      "groupBasis": "received-treatment",
-      "analysis": "secondary",
-      "analysisSet": "as-treated",
-      "timeOrigin": "randomization",
-      "assessment": "Maximum toxicity between months six and twenty-four",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "percent": 20.3,
-          "numerator": 25,
-          "denominator": 123
-        },
-        {
-          "group": "Surveillance",
-          "percent": 18.8,
-          "numerator": 22,
-          "denominator": 117
-        }
-      ],
-      "adverseEventGrade": {
-        "minimum": 3,
-        "maximum": 5
-      },
-      "nAnalysed": 240,
-      "sourceConflict": {
-        "location": "Results, Toxicity",
-        "text": "CTCAE grade ≥3 rates between 6 and 24 months were similar in both groups (40 of 240, 16.7%, Appendix Table A3).",
-        "note": "The narrative gives 40 of 240 (16.7%) for grade 3 or worse. The maximum-grade row gives 47 of 240 (19.6%), consistent with its arm counts. The report does not reconcile the difference."
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A3, over the late follow-up period",
-        "text": "Grade 3-5 | 22 (18.8) | 25 (20.3) | 47 (19.6)"
-      },
-      "context": {
-        "location": "Table A3",
-        "text": "Maximum overall (n = 240) Surveillance (n = 117) Chemotherapy (n = 123)"
-      }
-    },
-    {
-      "id": "p440-pout-late-fatal",
-      "kind": "observed-proportion",
-      "cohort": "p440-pout-late",
-      "endpoint": "Grade 5 late toxicity",
-      "endpointType": "safety",
-      "population": "POUT, late toxicity by treatment received",
-      "groupBasis": "received-treatment",
-      "analysis": "secondary",
-      "analysisSet": "as-treated",
-      "timeOrigin": "randomization",
-      "assessment": "Maximum toxicity between months six and twenty-four",
-      "groups": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "denominator": 123,
-          "numerator": 1
-        },
-        {
-          "group": "Surveillance",
-          "denominator": 117,
-          "numerator": 0
-        }
-      ],
-      "adverseEventGrade": {
-        "minimum": 5,
-        "maximum": 5
-      },
-      "nAnalysed": 240,
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A3, over the late follow-up period",
-        "text": "5 a | 0 (0.0) | 1 (0.8) | 1 (0.4)"
-      },
-      "context": {
-        "location": "Table A3; Table A3 footnote",
-        "text": "Maximum overall (n = 240) Surveillance (n = 117) Chemotherapy (n = 123) … a One grade 5: death because of gastric bleeding."
-      }
-    },
-    {
-      "id": "p440-pout-qol-12",
-      "kind": "score-difference",
-      "cohort": "p440-pout-qol12",
-      "endpoint": "Global health status and quality of life",
-      "endpointType": "patient-reported",
-      "population": "POUT, participants reporting quality of life at one year",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "evaluable",
-      "timeOrigin": "randomization",
-      "group": "Gemcitabine plus platinum",
-      "referenceGroup": "Surveillance",
-      "groupSizes": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "n": 83
-        },
-        {
-          "group": "Surveillance",
-          "n": 72
-        }
-      ],
-      "instrument": "EORTC QLQ-C30 global health status",
-      "timepoint": "12 months",
-      "difference": 3.99,
-      "confidenceInterval": {
-        "levelPercent": 99,
-        "lower": -4.53,
-        "upper": 12.5
-      },
-      "hypothesisTest": {
-        "pValue": 0.22,
-        "relation": "equal",
-        "test": "Analysis of covariance"
-      },
-      "model": {
-        "type": "Analysis of covariance",
-        "covariates": [
-          "Baseline score"
-        ]
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A4",
-        "text": "Functional scales (high scores indicate healthy functioning) | Global health status/QoL | 3.99 | –4.53 to 12.50 | .22 | 4.90 | –5.14 to 14.94 | .20"
-      },
-      "context": {
-        "location": "Table A4; Table A4 footnote",
-        "text": "Quality-of-Life Scale Type | Item | 12 Months a | 24 Months b … a Surveillance (n = 72), chemotherapy (n = 83)."
-      }
-    },
-    {
-      "id": "p440-pout-qol-24",
-      "kind": "score-difference",
-      "cohort": "p440-pout-qol24",
-      "endpoint": "Global health status and quality of life",
-      "endpointType": "patient-reported",
-      "population": "POUT, participants reporting quality of life at two years",
-      "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
-      "analysisSet": "evaluable",
-      "timeOrigin": "randomization",
-      "group": "Gemcitabine plus platinum",
-      "referenceGroup": "Surveillance",
-      "groupSizes": [
-        {
-          "group": "Gemcitabine plus platinum",
-          "n": 73
-        },
-        {
-          "group": "Surveillance",
-          "n": 59
-        }
-      ],
-      "instrument": "EORTC QLQ-C30 global health status",
-      "timepoint": "24 months",
-      "difference": 4.9,
-      "confidenceInterval": {
-        "levelPercent": 99,
-        "lower": -5.14,
-        "upper": 14.94
-      },
-      "hypothesisTest": {
-        "pValue": 0.2,
-        "relation": "equal",
-        "test": "Analysis of covariance"
-      },
-      "model": {
-        "type": "Analysis of covariance",
-        "covariates": [
-          "Baseline score"
-        ]
-      },
-      "source": {
-        "section": "full-text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095877/",
-        "location": "Table A4",
-        "text": "Functional scales (high scores indicate healthy functioning) | Global health status/QoL | 3.99 | –4.53 to 12.50 | .22 | 4.90 | –5.14 to 14.94 | .20"
-      },
-      "context": {
-        "location": "Table A4; Table A4 footnote",
-        "text": "Quality-of-Life Scale Type | Item | 12 Months a | 24 Months b … b Surveillance (n = 59), chemotherapy (n = 73)."
       }
     }
   ]

@@ -56,7 +56,7 @@ const italyRate: PoolDesign = {
 };
 
 const confounded = {
-  korea: "Carriers and non-carriers were not assigned at random and differed in age, family history and tumour grade, so other differences between the groups may explain part of any gap.",
+  korea: "Carriers and non-carriers were not assigned at random and differed in age, family history and tumour grade, so other differences between the groups may explain part of any gap. Only patients with biobank tissue were tested and those with under 12 months of follow-up were excluded, introducing selection bias.",
   italy: "Carriers and wild-type patients were not assigned at random. The paper reports no significant baseline imbalances, but other differences between the groups could explain part of any gap.",
 };
 const notPrespecified = "The combined carrier group was an added analysis to improve interpretability, and the paper does not describe it as prespecified.";
@@ -111,11 +111,11 @@ export const pool439 = definePool({
   designs: { korea, italyContrast, italyRate },
   limits: {
     cbc:
-      "The paper estimates contralateral cancer with Kaplan-Meier curves and does not describe handling death as a competing event. A higher risk in carriers does not show which operation a patient should choose.",
+      "Only patients with biobank tissue were tested and those with under 12 months of follow-up were excluded. The paper estimates contralateral cancer with Kaplan-Meier curves and does not describe handling death as a competing event. A higher risk in carriers does not show which operation a patient should choose.",
     noDifference:
-      "A difference was not detected, which does not show that carriers and non-carriers do the same. The study was not designed to compare survival, no intervals are printed and treatment changed during the study years.",
+      "Only patients with biobank tissue were tested and those with under 12 months of follow-up were excluded. A difference was not detected, which does not show that carriers and non-carriers do the same. The study was not designed to compare survival, no intervals are printed and treatment changed during the study years.",
     cox:
-      "The model adjusted only for age and stage, was built on a small number of contralateral events, and the paper does not state how many patients entered it. The interval is wide and the ratio is an association.",
+      "Only patients with biobank tissue were tested and those with under 12 months of follow-up were excluded. The model adjusted only for age and stage, was built on a small number of contralateral events, and the paper does not state how many patients entered it. The interval is wide and the ratio is an association.",
     response:
       "Every patient had the same regimen, so the study cannot show that BRCA status changes the benefit of adding pembrolizumab. Complete response at surgery is not survival, and the paper reports no survival results.",
     poolable:
@@ -171,7 +171,11 @@ export const pool439 = definePool({
       const notes: Record<string, string> = {};
       if (row.id === "p439-it-pcr-overall") return notes;
       notes.confounded = row.id.startsWith("p439-it-") ? confounded.italy : confounded.korea;
-      if (row.subgroup && !row.subgroup.prespecified) notes.subgroup = notPrespecified;
+      if (row.subgroup && !row.subgroup.prespecified) {
+        notes.subgroup = row.id === "p439-it-pcr-by-brca-status"
+          ? "Retrospective cohort analysis; the paper does not state that the BRCA subgroup comparison was prespecified."
+          : notPrespecified;
+      }
       if (row.id === "p439-it-pcr-by-brca-status" || row.id === "p439-it-pcr-brca-pooled") notes.imprecise = wideIntervals;
       return notes;
     },

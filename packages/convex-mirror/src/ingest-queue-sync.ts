@@ -379,13 +379,19 @@ export async function resolveIdentifiers(ids: string[], get: Get): Promise<Conve
   const out: Conversion[] = [];
   // Keep URL length well below NCBI's GET limit when batching long DOIs.
   for (const batch of chunks(ids, 40)) {
-    let json: { records?: Conversion[] };
+    let json: { records?: Array<{ pmid?: string | number; pmcid?: string; doi?: string; status?: string }> };
     try {
-      json = (await get(IDCONV + batch.map(encodeURIComponent).join(","))) as { records?: Conversion[] };
+      json = (await get(IDCONV + batch.map(encodeURIComponent).join(","))) as typeof json;
     } catch {
       continue;
     }
-    for (const record of json.records ?? []) if (record.status !== "error") out.push(record);
+    for (const record of json.records ?? []) {
+      if (record.status === "error") continue;
+      const pmid = record.pmid !== undefined && /^\d{1,10}$/.test(String(record.pmid)) ? String(record.pmid) : undefined;
+      const pmcid = typeof record.pmcid === "string" && /^PMC\d{1,10}$/i.test(record.pmcid) ? record.pmcid.toUpperCase() : undefined;
+      const doi = typeof record.doi === "string" ? normalizeDoi(record.doi) : undefined;
+      out.push({ ...(pmid && { pmid }), ...(pmcid && { pmcid }), ...(doi && { doi }) });
+    }
   }
   return out;
 }

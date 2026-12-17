@@ -255,8 +255,11 @@ export type Article = {
   year: string;
   pubType: string;
   isOpenAccess: boolean;
-  sourceKind: "pmc-fulltext" | "abstract-only";
+  sourceKind: "pmc-fulltext" | "abstract-only" | "metadata-only";
   truncated?: boolean;
+  pdfUrl?: string | null;
+  pdfBytes?: number | null;
+  pdfStatus?: "stored" | "unavailable" | "non-oa" | "error" | null;
   externalUrls: { pubmed?: string; pmc?: string; doi?: string };
   abstract: { id: string; heading?: string; text: string }[];
   sections: {

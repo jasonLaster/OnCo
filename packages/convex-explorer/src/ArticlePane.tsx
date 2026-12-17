@@ -271,6 +271,19 @@ export function ArticleReader({
                   </button>
                 ),
             )}
+            {article.pdfUrl && (
+              <a href={article.pdfUrl} target="_blank" rel="noreferrer">
+                PDF
+                {article.pdfBytes
+                  ? ` (${
+                      article.pdfBytes >= 1_048_576
+                        ? (article.pdfBytes / 1_048_576).toFixed(1) + " MB"
+                        : Math.max(1, Math.round(article.pdfBytes / 1024)) + " KB"
+                    })`
+                  : ""}{" "}
+                ↗
+              </a>
+            )}
             {Object.entries(article.externalUrls).map(([key, url]) => (
               <a href={url} key={key} target="_blank" rel="noreferrer">
                 {key === "pubmed" ? "PubMed" : key.toUpperCase()} ↗
@@ -302,7 +315,7 @@ export function ArticleReader({
             </div>
             <h2>{article.title || active.item.paperTitle}</h2>
             <p className="meta">{article.authors}</p>
-            {article.sourceKind === "abstract-only" && (
+            {article.sourceKind !== "pmc-fulltext" && (
               <p className="warn">
                 {article.abstract.length
                   ? "Abstract only. Full text was unavailable from Europe PMC."

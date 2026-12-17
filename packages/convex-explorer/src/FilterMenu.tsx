@@ -440,7 +440,7 @@ export function FilterMenu({
             )}
             <input
               ref={inputRef}
-              type="search"
+              type="text"
               className="filter-popover-input"
               aria-label={
                 activeCategoryMeta

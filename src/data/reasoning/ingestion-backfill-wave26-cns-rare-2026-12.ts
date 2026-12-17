@@ -21,7 +21,12 @@ import { laterLipo, laterLms } from "./soft-tissue-sarcoma/situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
 type Contrast = Pick<ResultBindingInput, "intervention" | "comparator" | "comparatorKind" | "regimen" | "assay">;
-type Reading = { interprets?: string; inference?: Line["inference"]; applicability?: Line["applicability"] };
+type Reading = {
+  interprets?: string;
+  inference?: Line["inference"];
+  applicability?: Line["applicability"];
+  assumptions?: ClaimInput["assumptions"];
+};
 const os = "overall-survival";
 const pfs = "progression-free-survival";
 const orr = "objective-response";
@@ -41,6 +46,7 @@ function report(slice: SliceAddition, prefix: string, population: Situation, con
       id: result, statement, situation: population, intervention, comparator, regimen, assay, outcome: { endpoint },
       kind: safety ? "safety" : reading.interprets ? "translation" : inference.startsWith("randomized") ? "effect" : "rate",
       premises: reading.interprets ? [reading.interprets] : [],
+      ...(reading.assumptions ? { assumptions: reading.assumptions } : {}),
       evidence: [{ result, direction: "supports", inference, applicability: reading.applicability }],
     });
     if (uncontrolled) slice.defeaters.push({
@@ -144,10 +150,32 @@ const byHistology = { ...stratum, interprets: "sts-trab-os" };
 const weighted: Reading = { ...comparison, interprets: "sts-trab-os", applicability: { imprecise, analysis: "Post hoc sensitivity analysis of subsequent treatment." } };
 trab("median", os, "Median survival from randomisation was 13.7 months with trabectedin and 13.1 with dacarbazine. The final analysis showed no clear survival advantage.");
 trab("ipcw", os, "After weighting for censoring at later therapy, the estimated hazard ratio for death was 0.68 with trabectedin versus dacarbazine. As in the primary analysis, the interval included no difference.", weighted);
-trabLms("lms-os", os, "In leiomyosarcoma, median survival was 14.1 months with trabectedin and 13.6 with dacarbazine. The subgroup also showed no clear survival advantage.", byHistology);
+trabLms("lms-os", os, "In leiomyosarcoma, median survival was 14.1 months with trabectedin and 13.6 with dacarbazine. The subgroup also showed no clear survival advantage.", {
+  ...byHistology,
+  assumptions: [{
+    id: "overall-null-os-applies-to-lms",
+    kind: "effect-homogeneity",
+    statement: "The absence of a clear overall survival advantage for trabectedin over dacarbazine across liposarcoma and leiomyosarcoma carries over to the leiomyosarcoma subgroup.",
+    from: ["sts-trab-os"],
+    bridges: ["stsHistology"],
+    carries: "null-effect",
+    failsTo: "unknown-direction",
+  }],
+});
 trabLms("lms-pfs", pfs, "In leiomyosarcoma, median progression-free survival was 4.3 months with trabectedin and 1.6 with dacarbazine.", stratum);
 trabLms("lms-febrile", ae, "In leiomyosarcoma, febrile neutropenia affected 4% on trabectedin and 2% on dacarbazine.");
-trabLps("lps-os", os, "In liposarcoma, median survival was 13.1 months with trabectedin and 12.6 with dacarbazine. The subgroup also showed no clear survival advantage.", byHistology);
+trabLps("lps-os", os, "In liposarcoma, median survival was 13.1 months with trabectedin and 12.6 with dacarbazine. The subgroup also showed no clear survival advantage.", {
+  ...byHistology,
+  assumptions: [{
+    id: "overall-null-os-applies-to-lps",
+    kind: "effect-homogeneity",
+    statement: "The absence of a clear overall survival advantage for trabectedin over dacarbazine across liposarcoma and leiomyosarcoma carries over to the liposarcoma subgroup.",
+    from: ["sts-trab-os"],
+    bridges: ["stsHistology"],
+    carries: "null-effect",
+    failsTo: "unknown-direction",
+  }],
+});
 trabLps("lps-pfs", pfs, "In liposarcoma, median progression-free survival was 3 months with trabectedin and 1.5 with dacarbazine.", stratum);
 trabLps("lps-febrile", ae, "In liposarcoma, febrile neutropenia affected 7% on trabectedin and 2% on dacarbazine.");
 trab("fatal", ae, "Investigators attributed 9 deaths among 378 patients on trabectedin and none among 172 on dacarbazine to treatment.");
@@ -205,11 +233,58 @@ const dnaSafety = { applicability: { ...exploratory.applicability, subgroup: "Th
 const dnaGroup = { ...stratum, ...dnaSafety };
 const uncertainDna = { ...dnaGroup, applicability: { ...dnaGroup.applicability, imprecise } };
 dna("interaction", os, "In the exploratory blood analysis, the survival comparison between ripretinib and sunitinib varied by KIT mutation pattern. The nominal interaction P value of 0.0179 does not establish an overall survival advantage.", { ...exploratory, interprets: "gist-intrigue-os" });
-both("both", pfs, "With resistance mutations in both the binding pocket and activation loop, the hazard ratio for progression or death with ripretinib versus sunitinib was 1.07. The interval included no difference despite the interaction signal.", { ...uncertainDna, interprets: "gist-intrigue-dna-interaction" });
-pocket("pocket-os", os, "With additional mutations confined to the binding pocket, the exploratory hazard ratio for death with ripretinib versus sunitinib was 1.75. The interval included no difference despite the interaction signal.", { ...uncertainDna, interprets: "gist-intrigue-dna-interaction" });
+both("both", pfs, "With resistance mutations in both the binding pocket and activation loop, the hazard ratio for progression or death with ripretinib versus sunitinib was 1.07. The interval included no difference despite the interaction signal.", {
+  ...uncertainDna,
+  interprets: "gist-intrigue-dna-interaction",
+  assumptions: [
+    {
+      id: "interaction-signal-checked-in-mixed-resistance",
+      kind: "effect-homogeneity",
+      statement: "The exploratory ctDNA interaction test across KIT mutation patterns informs the subgroup carrying resistance mutations in both the binding pocket and the activation loop.",
+      from: ["gist-intrigue-dna-interaction"],
+      bridges: ["gistResistance"],
+      carries: "direction-only",
+      failsTo: "source-does-not-apply",
+    },
+    {
+      id: "os-interaction-informs-pfs-reading",
+      kind: "endpoint-equivalence",
+      statement: "The overall survival interaction signal by KIT mutation pattern is read only for direction alongside progression-free survival in this dual-mutation subgroup, not as a progression-free survival effect size.",
+      from: ["gist-intrigue-dna-interaction"],
+      bridges: ["endpoint"],
+      carries: "direction-only",
+      failsTo: "source-does-not-apply",
+    },
+  ],
+});
+pocket("pocket-os", os, "With additional mutations confined to the binding pocket, the exploratory hazard ratio for death with ripretinib versus sunitinib was 1.75. The interval included no difference despite the interaction signal.", {
+  ...uncertainDna,
+  interprets: "gist-intrigue-dna-interaction",
+  assumptions: [{
+    id: "interaction-signal-applies-to-binding-pocket",
+    kind: "effect-homogeneity",
+    statement: "The exploratory ctDNA overall survival interaction across KIT mutation patterns informs the KIT exon 11 subgroup with resistance mutations confined to the binding pocket.",
+    from: ["gist-intrigue-dna-interaction"],
+    bridges: ["gistGenotype", "gistResistance"],
+    carries: "direction-only",
+    failsTo: "source-does-not-apply",
+  }],
+});
 pocket("pocket-orr", orr, "With additional mutations confined to the binding pocket, 9.5% responded on ripretinib and 15% on sunitinib in the exploratory analysis.", dnaGroup);
 pocket("pocket-tox", ae, "With additional mutations confined to the binding pocket, grade 3 or 4 drug-related side effects affected 28.6% on ripretinib and 50% on sunitinib.", dnaSafety);
-loop("loop-os", os, "With additional mutations confined to the activation loop, the exploratory hazard ratio for death with ripretinib versus sunitinib was 0.34. This subgroup signal needs confirmation.", { ...dnaGroup, interprets: "gist-intrigue-dna-interaction" });
+loop("loop-os", os, "With additional mutations confined to the activation loop, the exploratory hazard ratio for death with ripretinib versus sunitinib was 0.34. This subgroup signal needs confirmation.", {
+  ...dnaGroup,
+  interprets: "gist-intrigue-dna-interaction",
+  assumptions: [{
+    id: "interaction-signal-applies-to-activation-loop",
+    kind: "effect-homogeneity",
+    statement: "The exploratory ctDNA overall survival interaction across KIT mutation patterns supports reading the KIT exon 11 activation-loop subgroup separately, though the subgroup signal remains exploratory and needs confirmation.",
+    from: ["gist-intrigue-dna-interaction"],
+    bridges: ["gistGenotype", "gistResistance"],
+    carries: "direction-only",
+    failsTo: "no-effect",
+  }],
+});
 loop("loop-orr", orr, "With additional mutations confined to the activation loop, 44.4% responded on ripretinib and 0% on sunitinib in the exploratory analysis.", dnaGroup);
 loop("loop-tox", ae, "With additional mutations confined to the activation loop, grade 3 or 4 drug-related side effects affected 33.3% on ripretinib and 50% on sunitinib.", dnaSafety);
 limit(stromal, "gist-intrigue-dna-interaction", "The exploratory survival interaction used baseline blood samples from a subset and cannot by itself establish a treatment rule.");
@@ -220,7 +295,18 @@ const exon = report(stromal, "gist-intrigue-final-", gist.eleven(gist.second), d
 const third = report(stromal, "gist-intrigue-final-", gist.second, { ...drugs, regimen: "Earlier randomised assignment among patients who started third-line treatment" });
 const exonNote = { ...stratum, interprets: "gist-intrigue-os", applicability: { imprecise } };
 const selected = { applicability: { analysis: "Exploratory analysis starting at the first dose of subsequent treatment." } };
-exon("eleven", os, "In the KIT exon 11 population, the final hazard ratio for death with ripretinib versus sunitinib was 0.98. As in the full trial, the interval included no difference.", exonNote);
+exon("eleven", os, "In the KIT exon 11 population, the final hazard ratio for death with ripretinib versus sunitinib was 0.98. As in the full trial, the interval included no difference.", {
+  ...exonNote,
+  assumptions: [{
+    id: "overall-null-os-applies-to-kit-exon-11",
+    kind: "effect-homogeneity",
+    statement: "The absence of a clear overall survival difference between ripretinib and sunitinib in the full INTRIGUE trial carries over to the KIT exon 11 subgroup.",
+    from: ["gist-intrigue-os"],
+    bridges: ["gistGenotype"],
+    carries: "null-effect",
+    failsTo: "unknown-direction",
+  }],
+});
 exon("eleven-median", os, "For KIT exon 11 tumours, median survival from randomisation was 35.5 months with ripretinib and 32.8 with sunitinib.");
 intrigue("median", os, "At final analysis, median survival from randomisation was 35.5 months with ripretinib and 31.5 months with sunitinib.");
 third("third-line", pfs, "Among patients starting third-line therapy, the hazard ratio for progression or death was 1.03 by earlier assignment to ripretinib versus sunitinib. The interval included no difference.", selected);

@@ -59,6 +59,17 @@ export const sequencingClaims: ClaimInput[] = [
     intervention: ["ipilimumab", "nivolumab"],
     comparator: ["encorafenib", "binimetinib"],
     premises: ["mel-dreamseq-io-first", "mel-secombit-sequences"],
-    assumption: "That what made immunotherapy first better in DREAMseq belongs to the order of the two drug classes, not to dabrafenib plus trametinib in particular, so another BRAF and MEK pair would lose in the same way when given first.",
+    assumptions: [
+      {
+        id: "braf-mek-class-exchangeability",
+        kind: "exposure-equivalence",
+        statement: "What made immunotherapy first better in DREAMseq belongs to the order of the two drug classes rather than to dabrafenib plus trametinib specifically, so encorafenib plus binimetinib given first would perform similarly.",
+        from: ["mel-dreamseq-io-first"],
+        bridges: ["comparator"],
+        carries: "direction-only",
+        failsTo: "unknown-direction",
+        warrant: ["mel-secombit-sequences"],
+      },
+    ],
   },
 ];

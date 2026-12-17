@@ -46,7 +46,17 @@ export const claims: ClaimInput[] = [
     id: "bcc-cream-schedule", kind: "translation", situation: SUPERFICIAL,
     statement: "The card compresses different trial regimens into daily cream treatment.",
     premises: ["bcc-dutch-schedule", "bcc-sins-control"],
-    assumption: "Readers can infer days off and the different course lengths without an explicit schedule for each cream.",
+    assumptions: [
+      {
+        id: "sins-course-applies-to-superficial-creams",
+        kind: "exposure-equivalence",
+        statement: "The SINS imiquimod course measured across superficial and nodular basal cell carcinoma stands for superficial cream regimens, and readers can infer days off and the different course lengths without an explicit schedule for each cream.",
+        from: ["bcc-sins-control"],
+        bridges: ["bccSubtype"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+    ],
   },
   {
     id: "bcc-dutch-schedule", kind: "practice", situation: SUPERFICIAL,

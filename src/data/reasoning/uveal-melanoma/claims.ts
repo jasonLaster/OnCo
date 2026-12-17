@@ -68,7 +68,17 @@ export const claims: ClaimInput[] = [
   {
     id: id("later-tebentafusp"), kind: "translation", situation: s.a02Later, premises: [id("202-os")], intervention: ["tebentafusp"],
     statement: "For uveal melanoma with the tissue type tebentafusp needs, and already treated after spreading, tebentafusp is an option to discuss, on evidence carried over from untreated people.",
-    assumption: "The randomised trial enrolled only people who had not been treated for spread disease. Applying its result later in the course is an extrapolation.",
+    assumptions: [
+      {
+        id: "untreated-effect-holds-after-prior-therapy",
+        kind: "effect-homogeneity",
+        statement: "Tebentafusp's relative survival advantage over investigator's choice in previously untreated metastatic uveal melanoma (IMCgp100-202) carries over to previously treated people, where no direct randomized comparison against a later-line comparator is cited.",
+        from: [id("202-os")],
+        bridges: ["umPriorTherapy", "comparator"],
+        carries: "relative-effect",
+        failsTo: "no-effect",
+      },
+    ],
   },
   claim("scandium-orr", "In SCANDIUM, tumours responded in 40% with isolated hepatic perfusion and 4.5% with best alternative care.",
     { result: "scandium-orr" }),

@@ -55,16 +55,24 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
    one pairwise comparison per result and binding, with its own `group` and `referenceGroup`.
    Verify tests against their own row and column. Flag caption-only tests the verifier cannot check.
    Preserve shared bounds and rounded p-values without duplicating tests or treating printed zero as exact.
+   For non-inferiority results, always record `testType: "non-inferiority"`, `margin`, and `marginScale` — never
+   a bare `pValue` without the test type and margin.
 2. Overall survival with maturity, events and follow-up. Keep observed and net survival separate. Log-rank tests
    compare curves, so record them separately from single-time rates.
-3. Grade 3 or higher harms and discontinuations by arm. Check the observation window for each outcome.
+3. Grade 3 or higher harms and discontinuations by arm. Check the observation window for each outcome, keep
+   all-cause and treatment-related discontinuations separate, and store structured adverse-event table/row
+   summaries rather than over-atomizing P-only or single-cell fragments.
 4. Subgroups, including null and sensitivity results. Read the Discussion for further breakdowns. Never infer
    intersections from margins or interactions from differing directions. Record untested consistency as an
-   effect-modification claim without a test. For complex analyses, omnibus tests, interactions or joint groups
-   use the worker checklist in `docs/ingestion/COHORT-DEPTH.md` before extraction.
-5. Set `timeOrigin` on every timed result. Use `sequencing` only when follow-up starts there. Use `birth` and
-   `timeScale: "attained-age"` only for an explicit age-zero window (ages 0 through 74 give a 75-year landmark,
-   not follow-up duration). Unknown starts take `not-stated`, which still scores missing.
+   effect-modification claim without a test. When a paper reports both a composite event-free measure and a direct
+   score or endpoint (for example, ENZAMET cognitive deterioration-free survival alongside the direct cognitive
+   functioning score), extract and cite BOTH so the composite cannot hide an opposite direct-score effect. For
+   complex analyses, omnibus tests, interactions or joint groups use the worker checklist in
+   `docs/ingestion/COHORT-DEPTH.md` before extraction.
+5. For every time-to-event and subgroup result, record `n` per arm (or `nAnalysed`), `nEvents` when stated,
+   follow-up duration (`followUp`), and `timeOrigin`. Use `sequencing` only when follow-up starts there. Use
+   `birth` and `timeScale: "attained-age"` only for an explicit age-zero window (ages 0 through 74 give a 75-year
+   landmark, not follow-up duration). Unknown starts take `not-stated`, which still scores missing.
 6. Record cohort sizes and containment with globally unique cohort IDs. Keep clinical and postoperative stage
    distinct. Leave fitted sample sizes unknown unless supported.
 7. For the same trial and endpoint family keep earlier cuts, point `supersedes` from the later result to the
@@ -88,13 +96,15 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
   interim, small adaptive arms and nested populations. Override default randomised-effect rules for descriptive,
   single-arm, prognostic and modifier readings. Mark uncontrolled comparisons with `uncontrolled` (stage 4).
   Cover actual applicability gaps only. Never write `interaction-untested` as a key.
-- Write every claim `statement` (not only decision-cited claims) to stand alone without opening the JSON: name
-  the study or cohort (trial name or first author, without loose digits such as a publication year or numeric
-  protocol suffix absent from the cited quote, since `gates.test.ts` checks every digit against the cited result),
-  disease and clinical setting, intervention or regimen, and the exact verified figure and denominator with proper
-  singular/plural agreement (`1 was`, never `1 were`). When a disposition or analysis-population count conflicts
-  with the abstract (e.g. randomised versus mITT), state that contrast plainly in the statement. Classify
-  discontinuations caused by adverse events or toxicity as `safety` claims (`kind: "safety"`), never mere trial
-  conduct.
+- Write every numeric claim `statement` (not only decision-cited claims) to stand alone without opening the JSON:
+  name the study or cohort (trial name or first author), disease and clinical setting, compared arms or regimen,
+  and the exact primary figure with denominator or 95% CI, using proper singular/plural agreement (`1 was`, never
+  `1 were`). Trial-name digits (`KEYNOTE-355`, `PACIFIC-5`, `CheckMate 227`, `DESTINY-Breast05`, `CBCSG010`) are
+  allowed and skipped by the number gate (`src/lib/reasoning/gates.test.ts:258-260`) — ALWAYS name the trial or
+  cohort in claim statements and never omit trial names out of fear of "loose digits" (only avoid unrelated loose
+  digits such as publication years or numeric protocol suffixes absent from the cited quote). When a disposition
+  or analysis-population count conflicts with the abstract (e.g. randomised versus mITT), state that contrast
+  plainly in the statement. Classify discontinuations caused by adverse events or toxicity as `safety` claims
+  (`kind: "safety"`), never mere trial conduct.
 - Keep signs in claims and avoid loose digits in labels, names and summaries. Follow house style outside
   quotations, including “to” for ranges and glossary-defined abbreviations in summaries. Flag gaps and reasons.

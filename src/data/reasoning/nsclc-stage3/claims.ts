@@ -63,7 +63,7 @@ export const claims: ClaimInput[] = [
     {}, "randomized-comparison", "dose-median"),
   readout("gem-pfs", "In China, consolidation sugemalimab improved progression-free survival versus placebo in a trial combining concurrent and sequential chemoradiotherapy.", interim),
   readout("gem-severe", "Grade three or four treatment-related adverse events occurred in 9% with sugemalimab and 6% with placebo.", {}, "rate-description"),
-  readout("five-pfs", "Durvalumab improved progression-free survival over placebo across the combined chemoradiotherapy schedules in the analysis excluding documented EGFR or ALK alterations."),
+  readout("five-pfs", "In PACIFIC-5, consolidation durvalumab improved progression-free survival over placebo in unresectable stage III non-small-cell lung cancer without documented EGFR or ALK alterations after concurrent or sequential chemoradiotherapy (modified intention-to-treat population n = 381, 252 versus 129; median 14.0 versus 6.5 months; stratified hazard ratio 0.75, 95% CI 0.58 to 0.99, P = 0.038)."),
   readout("five-os", "The interim analysis across both schedules did not establish an overall survival advantage for durvalumab.", { ...interim, ...imprecise }),
   readout("five-sequential", "After sequential chemoradiotherapy alone, the progression-free survival estimate favoured durvalumab but the interval included no benefit.",
     imprecise, "randomized-subgroup"),

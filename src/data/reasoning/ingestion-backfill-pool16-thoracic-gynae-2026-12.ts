@@ -21,12 +21,13 @@ function add(study: Study, endpoint: Endpoint, keys: string[], statement: string
   const single = arms.comparatorKind === "none";
   const association = inference === "prognostic-association";
   const id = prefix + keys[0] + "-claim";
+  const lineInference = inference ?? (single ? "single-arm" : safety ? "rate-description" : "randomized-comparison");
   const evidence: Line[] = keys.map((key, i) => {
     const result = prefix + key;
     lung.bindings.push({ result, population: situation, endpoint, ...arms });
     return {
       result, direction: "supports",
-      inference: inference ?? (single ? "single-arm" : safety ? "rate-description" : "randomized-comparison"),
+      inference: lineInference,
       applicability: i && notes.imprecise ? {} : notes,
       ...(i ? { overlapNote: "These estimates describe the same trial participants." } : {}),
     };
@@ -40,7 +41,7 @@ function add(study: Study, endpoint: Endpoint, keys: string[], statement: string
   });
   const basis = { result: prefix + keys[0] };
   lung.defeaters.push({ id: id + "-limit", target: { claim: id }, basis, kind: "undercutting", status: "residual", statement: limit });
-  if (single) lung.defeaters.push({
+  if (lineInference === "single-arm") lung.defeaters.push({
     id: id + "-no-control", target: { claim: id }, basis, kind: "undercutting", status: "open",
     statement: "This rate has no separate control group and cannot establish a difference between treatments.",
   });
@@ -178,6 +179,10 @@ add(boost, ae, ["boost-fatigue", "boost-fatigue-severe", "boost-pneumonia", "boo
   "Both BOOSTER groups had fatigue and pneumonia attributed to immunotherapy, including severe cases.",
   "The small treated groups give limited information about uncommon risks.");
 const ablated: Study = { ...boost, comparator: [], comparatorKind: "none" };
-const procedure = "These complications were recorded among people whose residual lung lesions could be treated with ablation.";
-add(ablated, ae, ["boost-pneumothorax", "boost-pneumothorax-severe"], "A collapsed lung occurred after ablation in BOOSTER, including a severe case.", procedure);
-add(ablated, ae, ["boost-effusion"], "Some people developed fluid around the lung after ablation in BOOSTER.", procedure);
+const procedure = "BOOSTER is a randomised phase II trial (65 randomised; 42 with ablation and 20 with maintenance immunotherapy alone in the safety set). Procedure-specific ablation complications were reported only among the 42 patients who received ablation, as the control arm did not undergo ablation.";
+add(ablated, ae, ["boost-pneumothorax", "boost-pneumothorax-severe"],
+  "In the randomised phase II BOOSTER trial (advanced NSCLC with oligo-residual disease after first-line immunotherapy), ablation-related pneumothorax occurred in 15 of 42 patients (35.7%) in the ablation plus maintenance immunotherapy arm, including 1 grade 3 event (2.3%).",
+  procedure, {}, "rate-description");
+add(ablated, ae, ["boost-effusion"],
+  "In the randomised phase II BOOSTER trial (advanced NSCLC with oligo-residual disease after first-line immunotherapy), ablation-related pleural effusion occurred in 10 of 42 patients (23.8%) in the ablation plus maintenance immunotherapy arm, with 0 grade 3 or higher events.",
+  procedure, {}, "rate-description");

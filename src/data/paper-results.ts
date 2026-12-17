@@ -372,6 +372,16 @@ for (const [domain, key] of [
     },
   };
 }
+// Bind the existing direct cognitive functioning score-difference row so it is citable alongside the 36-month composite.
+{
+  const rows = byPmid["34928708"];
+  const i = rows.findIndex(r => (r as { endpoint?: string }).endpoint === "Mean difference in cognitive functioning until progression");
+  const row = PaperResultSchema.parse(rows[i]);
+  if (row.kind !== "score-difference" || row.id) {
+    throw new Error("Check ENZAMET direct cognitive functioning score row");
+  }
+  rows[i] = { ...row, id: "p187-enza-cognitive-score", cohort: "p111-enza" };
+}
 // NCT01772004, dose expansion secondary outcomes. Both survival clocks
 // start at first administration. Keep the existing results and their claims.
 for (const id of ["acc-avel-mpfs", "acc-avel-mos", "acc-avel-os-year"]) {

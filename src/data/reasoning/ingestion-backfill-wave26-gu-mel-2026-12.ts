@@ -155,11 +155,16 @@ mono(ae, safety, ["cm914b-mono-g34"],
   "After nephrectomy, grade 3 or 4 events affected 17.2% with nivolumab and 15.0% with placebo.", windowNote);
 combo(ae, safety, ["cm914b-combo-g34"],
   "In part B, grade 3 or 4 events affected 28.9% with nivolumab plus ipilimumab and 15.0% with placebo.", windowNote);
-const stopNote = "The severe-event counts include any cause. The treatment-related counts include any grade. These groups can overlap.";
-mono(stop, safety, ["cm914b-mono-stop-g34", "cm914b-mono-related-stop"],
-  "Grade 3 or 4 events led 6.1% to stop nivolumab and 1.9% to stop placebo. Treatment-related events of any grade led 9.6% and 1.0% to stop.", stopNote);
-combo(stop, safety, ["cm914b-combo-stop-g34", "cm914b-combo-related-stop"],
-  "Grade 3 or 4 events led 17.6% to stop nivolumab plus ipilimumab and 1.9% to stop placebo. Treatment-related events of any grade led 28.4% and 1.0% to stop.", stopNote);
+const allCauseStopNote = "Counts all-cause adverse events through 30 days after the last dose (Table 2), distinct from treatment-related discontinuations of any grade. One additional placebo patient discontinued for a grade 5 all-cause event of disease recurrence.";
+const relatedStopNote = "Counts treatment-related adverse events of any grade through 30 days after the last dose (Results and Data Supplement Table S3), distinct from all-cause grade 3 or 4 discontinuations.";
+mono(stop, safety, ["cm914b-mono-stop-g34"],
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), all-cause grade 3 or 4 adverse events led to discontinuation in 6.1% (25 of 408) with nivolumab versus 1.9% (4 of 207) with placebo; all-cause grade 1 or 2 events led to discontinuation in 5.9% (24 of 408) versus 0.5% (1 of 207).", allCauseStopNote);
+mono(stop, safety, ["cm914b-mono-related-stop"],
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), treatment-related adverse events of any grade led to discontinuation in 9.6% of 408 patients on nivolumab versus 1.0% of 207 patients on placebo.", relatedStopNote);
+combo(stop, safety, ["cm914b-combo-stop-g34"],
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), all-cause grade 3 or 4 adverse events led to discontinuation in 17.6% (36 of 204) with nivolumab plus ipilimumab versus 1.9% (4 of 207) with placebo; all-cause grade 1 or 2 events led to discontinuation in 13.2% (27 of 204) versus 0.5% (1 of 207).", allCauseStopNote);
+combo(stop, safety, ["cm914b-combo-related-stop"],
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), treatment-related adverse events of any grade led to discontinuation in 28.4% of 204 patients on nivolumab plus ipilimumab versus 1.0% of 207 patients on placebo.", relatedStopNote);
 
 const masterkey = comparison(melanoma, { ...MEL_ADVANCED_FIRST, phase: ["metastatic-first-line", "metastatic-later-line"] }, {
   intervention: ["talimogene-laherparepvec", "pembrolizumab"], comparator: ["pembrolizumab"], comparatorKind: "placebo",

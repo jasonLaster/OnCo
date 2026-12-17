@@ -103,22 +103,29 @@ cite("avel-six", adrenal, "progression-free-survival", "single-arm",
   "At 6 months, an estimated 20.9% of patients on avelumab were alive without progression (95% CI 10.6% to 33.5%).",
   "There was no control group. Some patients continued mitotane, so the rate cannot establish the effect of avelumab alone.");
 
+// Overlap note: Pool 111 (p111-enza-*) and Pool 187 (p187-enza-*) both extract ENZAMET HRQL (PMID 34928708, PMC8906451).
+// Specifically, p187-enza-week (arm means 70 vs 72 at week 12) and p111-enza-week-12 (modelled difference 1.9 points at week 12)
+// derive from the same HRQL Over Time paragraph; both IDs are preserved to avoid breaking existing claim references.
 const scores = "The trial was open label. Assessments stopped at progression and required both a baseline and a follow-up questionnaire.";
 cite("enza-mean", prostate, "quality-of-life", "randomized-comparison",
   "Mean overall health and quality-of-life scores until progression were 72 with enzalutamide and 73 with a standard antiandrogen.", scores);
 cite("enza-week", prostate, "quality-of-life", "randomized-comparison",
   "At week 12, mean overall health and quality-of-life scores were 70 with enzalutamide and 72 with a standard antiandrogen.", scores);
+cite("enza-cognitive-score", prostate, "quality-of-life", "randomized-comparison",
+  "In ENZAMET, direct mean self-rated cognitive functioning scores until progression in metastatic hormone-sensitive prostate cancer favoured standard antiandrogen control over enzalutamide by 4.0 points (95% CI 2.5 to 5.5, P < 0.001), below the prespecified 10-point threshold for clinically important deterioration.",
+  scores + " The direct score difference favoured control even though the 36-month deterioration-free survival composite favoured enzalutamide because progression, stopping treatment and death also counted as events.");
 
 // Figure 3 already holds the arm intervals. Keep the figure's assessment
 // window and avoid conflating its tests with those of the mean scores.
 const composite = "Progression, stopping treatment and death also counted as events. Delayed progression can outweigh early worsening of symptoms.";
 const postHoc = "This analysis was post hoc and did not adjust for multiple comparisons. " + composite;
+const cognitiveComposite = postHoc + " Direct mean self-rated cognitive functioning scores until progression favoured control over enzalutamide by 4.0 points (95% CI 2.5 to 5.5, P < 0.001; see p187-enza-cognitive-score-claim).";
 cite("enza-physical", prostate, "quality-of-life", "randomized-comparison",
   "At 36 months, 31% on enzalutamide and 22% on control were event-free on the physical functioning composite.", composite);
 cite("enza-overall", prostate, "quality-of-life", "randomized-comparison",
   "At 36 months, 31% on enzalutamide and 17% on control were event-free on the overall health and quality-of-life composite.", composite);
 cite("enza-cognitive", prostate, "quality-of-life", "randomized-comparison",
-  "At 36 months, 31% on enzalutamide and 20% on control were event-free on the cognitive functioning composite.", postHoc);
+  "In ENZAMET, 36-month event-free rates on the cognitive functioning deterioration-free survival composite were 31% (95% CI 27% to 35%) with enzalutamide versus 20% (95% CI 16% to 24%) with a standard antiandrogen in metastatic hormone-sensitive prostate cancer (log-rank P = 0.001), whereas direct mean cognitive functioning scores until progression favoured control.", cognitiveComposite);
 cite("enza-fatigue", prostate, "quality-of-life", "randomized-comparison",
   "At 36 months, 24% on enzalutamide and 18% on control were event-free on the fatigue composite. The log-rank test gave P = 0.16.", postHoc);
 if (rows.size) throw new Error("Unwired Pool 187 results: " + [...rows.keys()].join(", "));

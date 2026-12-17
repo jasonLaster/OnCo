@@ -434,6 +434,7 @@
       "id": "siii-five-pfs",
       "kind": "relative-effect",
       "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
       "population": "Unresectable stage III NSCLC without progression after concurrent or sequential chemoradiotherapy, excluding documented EGFR or ALK alterations",
       "cohort": "siii-five",
       "groupBasis": "assigned-treatment",
@@ -449,13 +450,21 @@
       "analysis": "primary",
       "timeOrigin": "randomization",
       "analysisSet": "modified-intention-to-treat",
+      "reader": "central",
+      "nAnalysed": 381,
       "hypothesisTest": {
         "pValue": 0.038,
         "relation": "equal"
       },
       "source": {
-        "section": "abstract",
-        "text": "Durvalumab showed statistically significant improvement in PFS versus placebo in the mITT (median [95% confidence interval {CI}], 14.0 [10.9-18.0] vs. 6.5 [5.4-13.8] months; hazard ratio [95% CI], 0.75 [0.58-0.99]; p = 0.038)."
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/",
+        "location": "Results, Efficacy",
+        "text": "Median PFS (95% CI) was 14.0 (10.9–18.0) months with durvalumab versus 6.5 (5.4–13.8) months with placebo (stratified HR, 0.75; 95% CI, 0.58–0.99; p = 0.038)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "All randomised patients were included in the ITT; the mITT comprised 381 patients without EGFR or ALK aberrations who had been randomised to receive durvalumab (n = 252) or placebo (n = 129); and the safety analysis set included 405 patients who had received at least one dose of durvalumab (n = 271) or placebo (n = 134)."
       }
     },
     {

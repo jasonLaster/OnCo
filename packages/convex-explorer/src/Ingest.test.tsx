@@ -140,7 +140,7 @@ describe("queue rows", () => {
     expect(html).toContain("pool 188");
     expect(html).toContain("codex · gpt-5");
     expect(html).toContain("4 results · 2 claims");
-    expect(html).toContain('href="#/claims?q=111"');
+    expect(html).toContain('href="/claims?q=111"');
     expect(html).toContain("Raw PDF: stored");
     expect(html).toContain(">Verified<");
   });

@@ -18,7 +18,7 @@ import {
 import "@fontsource-variable/public-sans";
 import "./style.css";
 import { api } from "./api";
-import { buildHash, useRoute, type Page, type Route } from "./router";
+import { buildUrl, isAppPath, migrateLegacyHash, navigate, useRoute, type Page, type Route } from "./router";
 import { Empty, Skeleton } from "./ui";
 import { Overview } from "./Overview";
 import { Catalog } from "./Catalog";
@@ -53,7 +53,7 @@ function Header({ page }: { page: Page }) {
   return (
     <header>
       <div className="shell bar">
-        <a className="brand" href="#/">
+        <a className="brand" href="/">
           <Network size={26} />
           OnCo <span>Explorer</span>
         </a>
@@ -61,7 +61,7 @@ function Header({ page }: { page: Page }) {
           {tabs.map(([path, title, Icon]) => (
             <a
               key={path}
-              href={buildHash(path)}
+              href={buildUrl(path)}
               aria-current={(page === "entity" ? "catalog" : page) === path ? "page" : undefined}
             >
               <Icon size={16} />
@@ -70,7 +70,7 @@ function Header({ page }: { page: Page }) {
           ))}
         </nav>
         <div className="actions">
-          <a aria-label="Search catalog" href="#/catalog" onClick={() => requestAnimationFrame(focusSearch)}>
+          <a aria-label="Search catalog" href="/catalog" onClick={() => requestAnimationFrame(focusSearch)}>
             <Search size={18} />
           </a>
           <button aria-label={dark ? "Use light mode" : "Use dark mode"} onClick={() => setDark(!dark)}>
@@ -142,7 +142,7 @@ function DataView({ route }: { route: Route }) {
                 {page === "claims" && <Claims stats={stats} params={params} />}
                 {page === "slices" && <Slices stats={stats} id={id} params={params} />}
                 {page === "conflicts" && <Conflicts params={params} />}
-                {page === "ingest" && <Ingest />}
+                {page === "ingest" && <Ingest params={params} />}
               </>
             )
           )}
@@ -174,6 +174,22 @@ class QueryBoundary extends Component<{ children: ReactNode }> {
 function App() {
   const route = useRoute();
   useEffect(() => {
+    migrateLegacyHash();
+    function onLinkClick(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = (e.target instanceof Element ? e.target.closest("a[href]") : null) as HTMLAnchorElement | null;
+      if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
+      const href = anchor.getAttribute("href");
+      if (!href || href.startsWith("#") || /^(?:mailto|tel|javascript):/i.test(href)) return;
+      const dest = new URL(anchor.href, location.origin);
+      if (dest.origin !== location.origin || !isAppPath(dest.pathname)) return;
+      e.preventDefault();
+      navigate(dest.pathname + dest.search);
+    }
+    document.addEventListener("click", onLinkClick);
+    return () => document.removeEventListener("click", onLinkClick);
+  }, []);
+  useEffect(() => {
     window.scrollTo(0, 0);
     if (route.page === "catalog") focusSearch();
     function shortcut(e: KeyboardEvent) {
@@ -188,7 +204,7 @@ function App() {
         return;
       e.preventDefault();
       if (document.querySelector('input[type="search"]')) focusSearch();
-      else location.hash = buildHash("catalog");
+      else navigate(buildUrl("catalog"));
     }
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);

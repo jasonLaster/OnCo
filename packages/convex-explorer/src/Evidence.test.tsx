@@ -42,7 +42,7 @@ describe("evidence rendering", () => {
   });
   it("uses the owning entity ID and retains history access if the body is absent", () => {
     const html = renderToStaticMarkup(<EvidenceCard row={{ ...row, body: null }} />);
-    expect(html).toContain('href="#/entity/paper%2Fa"');
+    expect(html).toContain('href="/entity/paper%2Fa"');
     expect(html).toContain("Revision History");
     expect(html).toContain("Body unavailable");
     expect(html).toContain("Index note");
@@ -51,6 +51,6 @@ describe("evidence rendering", () => {
     const html = renderToStaticMarkup(
       <EvidenceCard row={{ ...row, kind: "claim", entityId: null, body: { statement: "Example" } }} />,
     );
-    expect(html).toContain('href="#/slices/test?kind=claim"');
+    expect(html).toContain('href="/slices/test?kind=claim"');
   });
 });

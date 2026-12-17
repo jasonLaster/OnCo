@@ -114,7 +114,7 @@ export function EntityPage({ id }: { id: string }) {
   if (!data)
     return (
       <Empty>
-        Entity unavailable. <a href="#/catalog">Search the catalog</a>
+        Entity unavailable. <a href="/catalog">Search the catalog</a>
       </Empty>
     );
   const { entity: e, payload: p } = data;

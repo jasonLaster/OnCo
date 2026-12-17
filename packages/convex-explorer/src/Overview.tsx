@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 import type { OverviewData, Stats } from "./api";
 import { count, label } from "./format";
-import { buildHash } from "./router";
+import { buildUrl, navigate } from "./router";
 import { EditionList } from "./Editions";
 import { Heading, SearchBox } from "./ui";
 
@@ -114,7 +114,7 @@ export function Overview({
         className="home-search"
         onSubmit={e => {
           e.preventDefault();
-          location.hash = buildHash("catalog", "", { q: q.trim() });
+          navigate(buildUrl("catalog", "", { q: q.trim() }));
         }}
       >
         <SearchBox value={q} onChange={setQ} placeholder="Keyword, PMID, NCT or entity ID" />
@@ -123,29 +123,29 @@ export function Overview({
         </button>
       </form>
       <div className="metrics panel">
-        <Metric title="Entities" icon={Network} value={s.totalEntities} href="#/catalog" />
-        <Metric title="Evidence rows" icon={Layers3} value={s.totalEvidenceRows} href="#/conflicts?all=1" />
+        <Metric title="Entities" icon={Network} value={s.totalEntities} href="/catalog" />
+        <Metric title="Evidence rows" icon={Layers3} value={s.totalEvidenceRows} href="/conflicts?all=1" />
         <Metric
           title="Paper results"
           icon={FileText}
           value={s.totalPaperResults}
-          href="#/catalog?kind=paper&sort=results"
+          href="/catalog?kind=paper&sort=results"
         >
           <span className="meta">{count(s.fullTextPapers)} full-text papers</span>
         </Metric>
-        <Metric title="Claims" icon={Quote} value={s.totalClaims} href="#/claims" />
+        <Metric title="Claims" icon={Quote} value={s.totalClaims} href="/claims" />
         <Metric
           title="Defeaters"
           icon={ShieldQuestion}
           value={s.totalDefeaters}
-          href="#/conflicts?all=1&kind=defeater"
+          href="/conflicts?all=1&kind=defeater"
         >
           <OpenDefeaters key={s.syncedAt + data.tip.seq} stats={s} />
         </Metric>
-        <Metric title="Source conflicts" icon={CircleAlert} value={s.totalConflicts} href="#/conflicts">
+        <Metric title="Source conflicts" icon={CircleAlert} value={s.totalConflicts} href="/conflicts">
           <span className="meta">{count(s.conflictPapers)} papers</span>
         </Metric>
-        <Metric title="Clinical slices" icon={GitFork} value={s.totalSlices} href="#/slices" />
+        <Metric title="Clinical slices" icon={GitFork} value={s.totalSlices} href="/slices" />
       </div>
       <div className="dashboard">
         <section>
@@ -159,7 +159,7 @@ export function Overview({
             {s.entityCounts.map(({ kind, count: n }) => {
               const Icon = icons[kind] ?? Boxes;
               return (
-                <a className="panel kind" href={buildHash("catalog", "", { kind })} key={kind}>
+                <a className="panel kind" href={buildUrl("catalog", "", { kind })} key={kind}>
                   <Icon size={18} />
                   <span>{label(kind)}</span>
                   <strong>{count(n)}</strong>
@@ -192,7 +192,7 @@ export function Overview({
           <div className="panel pad">
             <div className="spread">
               <h2>Recent editions</h2>
-              <a href="#/editions">Audit trail →</a>
+              <a href="/editions">Audit trail →</a>
             </div>
             <EditionList editions={data.editions.slice(0, 3)} published={seq} compact />
           </div>

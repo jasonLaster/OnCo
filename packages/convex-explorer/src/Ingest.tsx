@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { count } from "./format";
+import { buildUrl, setParams } from "./router";
 import { Heading, SearchBox, Skeleton } from "./ui";
 
 // The ingestion queue: every public article the corpus knows about, and how far each has got.
@@ -297,7 +298,7 @@ export function QueueRowView({ item }: { item: QueueItem }) {
         <span>
           {count(item.resultsCount)} results · {count(item.claimsCount)} claims
         </span>
-        {done && item.pmid && <a href={`#/claims?q=${item.pmid}`}>Inspect results</a>}
+        {done && item.pmid && <a href={buildUrl("claims", "", { q: item.pmid })}>Inspect results</a>}
       </td>
     </tr>
   );
@@ -398,13 +399,22 @@ export function Setup({ children }: { children?: ReactNode }) {
   );
 }
 
-export function Ingest() {
+export function Ingest({ params }: { params?: URLSearchParams } = {}) {
   const data = useQuery(ingest.summary, {});
-  const [q, setQ] = useState("");
-  const [status, setStatus] = useState<StatusFilter>("all");
-  const [bucket, setBucket] = useState<BucketFilter>("all");
-  const [fullText, setFullText] = useState(false);
+  const urlQ = params?.get("q") ?? "";
+  const rawStatus = params?.get("status") ?? "all";
+  const status: StatusFilter = STATUS_FILTERS.some(([v]) => v === rawStatus) ? (rawStatus as StatusFilter) : "all";
+  const rawBucket = params?.get("bucket") ?? "all";
+  const bucket: BucketFilter = BUCKET_FILTERS.some(([v]) => v === rawBucket) ? (rawBucket as BucketFilter) : "all";
+  const fullText = params?.get("fulltext") === "1" || params?.get("fulltext") === "true";
+  const [q, setQ] = useState(urlQ);
+  useEffect(() => {
+    setQ(urlQ);
+  }, [urlQ]);
   const term = useDebounced(q, 250);
+  useEffect(() => {
+    if (params && term !== urlQ) setParams({ q: term || undefined });
+  }, [term, urlQ, params]);
   const args = listArgs({ q: term, status, bucket, fullText });
   return (
     <div className="ingest">
@@ -420,14 +430,24 @@ export function Ingest() {
           <div className="ing-filters">
             <SearchBox value={q} onChange={setQ} placeholder="PMID, DOI, title, journal, pool, wave…" />
             <div className="ing-rows">
-              <Pills name="Status" options={STATUS_FILTERS} value={status} onChange={setStatus} />
-              <Pills name="Source" options={BUCKET_FILTERS} value={bucket} onChange={setBucket} />
+              <Pills
+                name="Status"
+                options={STATUS_FILTERS}
+                value={status}
+                onChange={next => setParams({ status: next === "all" ? undefined : next })}
+              />
+              <Pills
+                name="Source"
+                options={BUCKET_FILTERS}
+                value={bucket}
+                onChange={next => setParams({ bucket: next === "all" ? undefined : next })}
+              />
               <label className="ing-toggle">
                 <input
                   type="checkbox"
                   checked={fullText || status === "ready"}
                   disabled={status === "ready"}
-                  onChange={e => setFullText(e.target.checked)}
+                  onChange={e => setParams({ fulltext: e.target.checked ? "1" : undefined })}
                 />
                 Full-text only
               </label>

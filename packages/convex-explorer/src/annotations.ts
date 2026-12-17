@@ -1,6 +1,6 @@
 import type { ClaimEvidenceItem, ClaimRow, Fields } from "./api";
 import { object, text } from "./format";
-import { parseHash, setParams } from "./router";
+import { parseUrl, setParams } from "./router";
 
 export function evidenceFor(row: ClaimRow): ClaimEvidenceItem[] {
   if (row.evidenceItems?.length) return row.evidenceItems;
@@ -67,7 +67,7 @@ export function preferred(items: Annotation[]) {
 
 export const closedReader = { article: undefined, passage: undefined, annotation: undefined };
 export function openAnnotation(a: Annotation) {
-  const { params } = parseHash(location.hash);
+  const { params } = parseUrl(location.hash.startsWith("#/") ? location.hash : location.pathname + location.search);
   if (
     params.get("article") === a.article &&
     params.get("passage") === a.passage &&

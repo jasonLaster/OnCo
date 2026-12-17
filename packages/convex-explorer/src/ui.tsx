@@ -54,11 +54,19 @@ export function SearchBox({
 export function Tag({ children }: { children: ReactNode }) {
   return <span className="tag">{children}</span>;
 }
-export function HistoryButton({ row, className = "subtle" }: { row: Identity; className?: string }) {
+export function HistoryButton({
+  row,
+  className = "subtle",
+  label: textLabel = "Revision History",
+}: {
+  row: Identity;
+  className?: string;
+  label?: string;
+}) {
   return (
     <button className={className} onClick={() => setParams({ inspect: row.kind, key: row.key })}>
       <History size={15} />
-      Revision History
+      {textLabel}
     </button>
   );
 }

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "convex/react";
 import {
   api,
@@ -12,6 +12,7 @@ import {
 import { count, formatPaperResultEstimate, label, object, text } from "./format";
 import { annotation, annotationsFor, closedReader, evidenceFor, openAnnotation, preferred, type Annotation } from "./annotations";
 import { ArticlePane } from "./ArticlePane";
+import { FilterMenu, type FacetFilterKey, type FilterCategoryId } from "./FilterMenu";
 import { buildHash, setParams } from "./router";
 import { HistoryButton, Raw, Skeleton } from "./ui";
 import {
@@ -19,7 +20,6 @@ import {
   ChevronDownIcon,
   ChevronRightIcon,
   CloseIcon,
-  FACET_ICONS,
   FiltersIcon,
   PresetCircleIcon,
   PresetCrossIcon,
@@ -50,19 +50,6 @@ const SIGNALS = [
   ["safety", "Safety", "Safety"],
   ["conduct", "Trial conduct", "Trial conduct"],
 ] as const;
-
-const FACETS: ReadonlyArray<{ key: Exclude<FilterKey, "sliceId">; title: string; options: keyof ClaimFacets }> = [
-  { key: "cancer", title: "Cancer", options: "cancers" },
-  { key: "subtype", title: "Subtype / biomarker", options: "subtypes" },
-  { key: "setting", title: "Setting / line", options: "settings" },
-  { key: "stage", title: "Stage", options: "stages" },
-  { key: "rcb", title: "RCB / pCR", options: "rcb" },
-  { key: "drug", title: "Drug", options: "drugs" },
-  { key: "target", title: "Target", options: "targets" },
-  { key: "payload", title: "ADC payload", options: "payloads" },
-  { key: "endpoint", title: "Endpoint", options: "endpoints" },
-  { key: "claimKind", title: "Claim kind", options: "claimKinds" },
-];
 
 const PRESETS: ReadonlyArray<{
   title: string;
@@ -95,71 +82,8 @@ const PRESETS: ReadonlyArray<{
   { title: "ADC · SN-38 payload", icon: PresetPairIcon, params: { payload: "sn-38" } },
 ];
 
-const FACET_PREVIEW = 6;
-
 function optionLabel(options: readonly FacetOption[] | undefined, value: string): string {
   return options?.find(o => o.value === value)?.label ?? label(value);
-}
-
-function FacetGroup({
-  facet,
-  value,
-  options,
-  defaultOpen,
-  onChange,
-}: {
-  facet: (typeof FACETS)[number];
-  value: string;
-  options: readonly FacetOption[];
-  defaultOpen: boolean;
-  onChange: (next: string) => void;
-}) {
-  const [toggled, setOpen] = useState<boolean | null>(null);
-  const [all, setAll] = useState(false);
-  const open = toggled ?? (defaultOpen || Boolean(value));
-  const rows: Array<{ value: string; label: string; count?: number }> =
-    !value || options.some(o => o.value === value) ? [...options] : [{ value, label: label(value) }, ...options];
-  const preview = rows.slice(0, FACET_PREVIEW);
-  const current = rows.find(r => r.value === value);
-  const shown = all ? rows : current && !preview.includes(current) ? [...preview, current] : preview;
-  const Icon = FACET_ICONS[facet.key]!;
-  return (
-    <div className={"facet-group" + (open ? " is-open" : "")}>
-      <button type="button" className="facet-trigger" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="facet-trigger-left">
-          <Icon />
-          {facet.title}
-        </span>
-        <ChevronDownIcon className="facet-chevron" />
-      </button>
-      {open && (
-        <div className={"facet-body" + (all ? " is-all" : "")} role="group" aria-label={facet.title}>
-          {!rows.length && <div className="facet-empty">No values</div>}
-          {shown.map(opt => (
-            <label key={opt.value} className="facet-row">
-              <span className="facet-row-left">
-                <input
-                  type="checkbox"
-                  className="facet-checkbox"
-                  checked={value === opt.value}
-                  onChange={e => onChange(e.target.checked ? opt.value : "")}
-                />
-                <span className="facet-label" title={opt.label}>
-                  {opt.label}
-                </span>
-              </span>
-              {opt.count !== undefined && <span className="facet-count">{count(opt.count)}</span>}
-            </label>
-          ))}
-          {rows.length > FACET_PREVIEW && (
-            <button type="button" className="facet-more" onClick={() => setAll(!all)}>
-              {all ? "Show fewer" : `Show all ${count(rows.length)}`}
-            </button>
-          )}
-        </div>
-      )}
-    </div>
-  );
 }
 
 function SourceLink({ url, children = "Source ↗" }: { url: string; children?: ReactNode }) {
@@ -654,9 +578,13 @@ export function ClaimCard({
               Inspect {optionLabel(facets?.drugs, row.drugs[0])} →
             </a>
           )}
-          <HistoryButton row={row} className="btn-secondary btn-sm" />
+          <HistoryButton row={row} className="btn-secondary btn-sm" label="Claim history" />
           {row.evidenceKey && (
-            <HistoryButton row={{ kind: "paper-result", key: row.evidenceKey }} className="btn-secondary btn-sm" />
+            <HistoryButton
+              row={{ kind: "paper-result", key: row.evidenceKey }}
+              className="btn-secondary btn-sm"
+              label="Result history"
+            />
           )}
         </div>
       </div>
@@ -758,30 +686,6 @@ function StudyAccordion({
   );
 }
 
-function Switch({
-  label: title,
-  sage,
-  checked,
-  onChange,
-}: {
-  label: string;
-  sage?: boolean;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <label className="toggle-row">
-      <span className={"toggle-label" + (sage ? " is-sage" : "")}>{title}</span>
-      <span className="switch">
-        <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />
-        <span className="switch-track">
-          <span className="switch-knob" />
-        </span>
-      </span>
-    </label>
-  );
-}
-
 export function Claims({ stats, params }: { stats: Stats; params: URLSearchParams }) {
   const facets = stats.claimFacets;
   const PAGE_SIZE = 60;
@@ -806,7 +710,29 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const sortParam = params.get("sort");
   const sort: ClaimSort | undefined =
     sortParam === "priority" || sortParam === "relevance" || sortParam === "newest" ? sortParam : undefined;
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
+  const [filterCategory, setFilterCategory] = useState<FilterCategoryId | null>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "f" && e.key !== "F") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
+        return;
+      }
+      e.preventDefault();
+      setFilterCategory(null);
+      setFilterMenuOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const openFilterMenu = (cat: FilterCategoryId | null = null) => {
+    setFilterCategory(cat);
+    setFilterMenuOpen(true);
+  };
 
   const active: Record<FilterKey, string> = {
     cancer: params.get("cancer") ?? "",
@@ -968,82 +894,75 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const openDefeaterClaims = items.filter(i => i.openDefeatersCount > 0).length;
   const decisionClaimCount = items.filter(i => i.inDecision).length;
 
-  const chip = (key: string, dim: string, value: ReactNode, onRemove: () => void) => (
-    <span key={key} className="filter-chip">
-      <span className="chip-dim">{dim}:</span> {value}
-      <button type="button" onClick={onRemove} aria-label={`Remove ${dim} filter`} title={`Remove ${dim} filter`}>
+  const chip = (
+    key: string,
+    dim: string,
+    value: ReactNode,
+    onRemove: () => void,
+    editCategory?: FilterCategoryId,
+  ) => (
+    <span key={key} className={"filter-chip" + (editCategory ? " is-editable" : "")}>
+      {editCategory ? (
+        <button
+          type="button"
+          className="chip-edit"
+          onClick={() => openFilterMenu(editCategory)}
+          title={`Change ${dim} filter`}
+        >
+          <span className="chip-dim">{dim}:</span> <span className="chip-val">{value}</span>
+        </button>
+      ) : (
+        <>
+          <span className="chip-dim">{dim}:</span> {value}
+        </>
+      )}
+      <button
+        type="button"
+        className="chip-remove"
+        onClick={onRemove}
+        aria-label={`Remove ${dim} filter`}
+        title={`Remove ${dim} filter`}
+      >
         <CloseIcon small />
       </button>
     </span>
   );
 
-  const rail = (
-    <aside
-      id="claims-filter-rail"
-      className={"filter-rail" + (mobileFiltersOpen ? " is-drawer-open" : "")}
-      aria-label="Filters"
-    >
-      <div className="rail-header-mobile">
-        <strong>Filters</strong>
-        <button type="button" className="btn-secondary btn-sm" onClick={() => setMobileFiltersOpen(false)}>
-          Done
-        </button>
-      </div>
-
-      <div className="rail-section">
-        <h2 className="rail-heading">Clinical signal</h2>
-        <div className="signal-pills" role="group" aria-label="Clinical signal">
-          {SIGNALS.map(([val, title, long]) => (
-            <button
-              key={val || "all"}
-              type="button"
-              className={"signal-pill" + (signal === val ? " is-active" : "")}
-              aria-pressed={signal === val}
-              title={long}
-              onClick={() => changeFilters({ signal: val || undefined, offset: undefined })}
-            >
-              {title}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="rail-section">
-        <h2 className="rail-heading">Scope</h2>
-        <div className="toggle-list">
-          <Switch
-            label="In decision models only"
-            sage
-            checked={inDecision}
-            onChange={on => changeFilters({ inDecision: on ? "1" : undefined, offset: undefined })}
-          />
-          <Switch
-            label="Source conflicts only"
-            checked={hasConflict}
-            onChange={on => changeFilters({ conflict: on ? "1" : undefined, hasConflict: undefined, offset: undefined })}
-          />
-          <Switch
-            label="Hide 0-event rows"
-            checked={hideZero}
-            onChange={on => changeFilters({ hideZero: on ? "1" : undefined, offset: undefined })}
-          />
-        </div>
-      </div>
-
-      <div className="rail-section">
-        <h2 className="rail-heading">Facets</h2>
-        {FACETS.map(f => (
-          <FacetGroup
-            key={f.key}
-            facet={f}
-            value={active[f.key]}
-            options={facets?.[f.options] ?? []}
-            defaultOpen={f.key === "cancer" || f.key === "subtype"}
-            onChange={v => applyFilter(f.key, v)}
-          />
-        ))}
-      </div>
-    </aside>
+  const filterSnapshot = useMemo(
+    () => ({
+      facets: {
+        cancer: active.cancer,
+        subtype: active.subtype,
+        setting: active.setting,
+        stage: active.stage,
+        rcb: active.rcb,
+        drug: active.drug,
+        target: active.target,
+        payload: active.payload,
+        endpoint: active.endpoint,
+        claimKind: active.claimKind,
+      } satisfies Record<FacetFilterKey, string>,
+      signal,
+      inDecision: inDecisionFilter,
+      hasConflict: hasConflictFilter,
+      hideZero,
+    }),
+    [
+      active.cancer,
+      active.subtype,
+      active.setting,
+      active.stage,
+      active.rcb,
+      active.drug,
+      active.target,
+      active.payload,
+      active.endpoint,
+      active.claimKind,
+      signal,
+      inDecisionFilter,
+      hasConflictFilter,
+      hideZero,
+    ],
   );
 
   const resultsSummary = data && items.length > 0 && (
@@ -1091,16 +1010,29 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
 
       <section className="controls-bar" aria-label="Search and filter controls">
         <div className="search-row">
-          <button
-            type="button"
-            className="btn-filter-toggle mobile-filter-toggle"
-            aria-expanded={mobileFiltersOpen}
-            aria-controls="claims-filter-rail"
-            onClick={() => setMobileFiltersOpen(v => !v)}
-          >
-            <FiltersIcon />
-            {mobileFiltersOpen ? "Hide filters" : `Filters${activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}`}
-          </button>
+          <FilterMenu
+            open={filterMenuOpen}
+            initialCategory={filterCategory}
+            facets={facets}
+            active={filterSnapshot}
+            onClose={() => setFilterMenuOpen(false)}
+            onSelectFacet={(key, val) => applyFilter(key, val)}
+            onSelectSignal={val => changeFilters({ signal: val || undefined, offset: undefined })}
+            onSelectScope={changes => changeFilters(changes)}
+            trigger={
+              <button
+                type="button"
+                className={"btn-filter-command" + (activeFilterCount > 0 ? " has-active" : "")}
+                aria-expanded={filterMenuOpen}
+                aria-haspopup="dialog"
+                onClick={() => (filterMenuOpen ? setFilterMenuOpen(false) : openFilterMenu(null))}
+              >
+                <FiltersIcon />
+                <span>Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
+                <kbd className="filter-kbd">F</kbd>
+              </button>
+            }
+          />
           <label className="search-field">
             <SearchIcon />
             <input
@@ -1153,21 +1085,57 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         <div className="meta-bar">
           <div className="active-chips" aria-label="Active filters">
             {resultsSummary}
-            {activeEntries.map(entry => chip(entry.key, entry.dimLabel, entry.text, () => applyFilter(entry.key, "")))}
+            {activeEntries.map(entry =>
+              chip(
+                entry.key,
+                entry.dimLabel,
+                entry.text,
+                () => applyFilter(entry.key, ""),
+                entry.key === "sliceId" ? undefined : (entry.key as FilterCategoryId),
+              ),
+            )}
             {signal &&
-              chip("signal", "Signal", SIGNALS.find(([v]) => v === signal)?.[2] ?? label(signal), () =>
-                changeFilters({ signal: undefined, offset: undefined }),
+              chip(
+                "signal",
+                "Signal",
+                SIGNALS.find(([v]) => v === signal)?.[2] ?? label(signal),
+                () => changeFilters({ signal: undefined, offset: undefined }),
+                "signal",
               )}
             {inDecisionFilter !== undefined &&
-              chip("inDecision", "Decision models", inDecision ? "Only" : "Excluded", () =>
-                changeFilters({ inDecision: undefined, offset: undefined }),
+              chip(
+                "inDecision",
+                "Decision models",
+                inDecision ? "Only" : "Excluded",
+                () => changeFilters({ inDecision: undefined, offset: undefined }),
+                "scope",
               )}
             {hasConflictFilter !== undefined &&
-              chip("conflict", "Source conflicts", hasConflict ? "Only" : "Excluded", () =>
-                changeFilters({ conflict: undefined, hasConflict: undefined, offset: undefined }),
+              chip(
+                "conflict",
+                "Source conflicts",
+                hasConflict ? "Only" : "Excluded",
+                () => changeFilters({ conflict: undefined, hasConflict: undefined, offset: undefined }),
+                "scope",
               )}
             {hideZero &&
-              chip("hideZero", "0-event rows", "Hidden", () => changeFilters({ hideZero: undefined, offset: undefined }))}
+              chip(
+                "hideZero",
+                "0-event rows",
+                "Hidden",
+                () => changeFilters({ hideZero: undefined, offset: undefined }),
+                "scope",
+              )}
+            {activeFilterCount > 0 && (
+              <button
+                type="button"
+                className="chip-add-btn"
+                onClick={() => openFilterMenu(null)}
+                title="Add another filter (F)"
+              >
+                + Add filter
+              </button>
+            )}
           </div>
           <div className="display-toggle" role="group" aria-label="Display mode">
             <button
@@ -1280,7 +1248,6 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   );
   return (
     <div className={"claims-page workspace" + (current ? " is-reader-open" : "")}>
-      {rail}
       {column}
       {current && related && <ArticlePane key={current.article} active={current} annotations={related} />}
     </div>

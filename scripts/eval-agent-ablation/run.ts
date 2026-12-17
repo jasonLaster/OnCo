@@ -36,7 +36,7 @@ async function runOne(task: Task, arm: Arm, model: string, root: string, out: st
   const base = { id: task.id, category: task.category, arm, model, question: task.question };
   // Local Claude login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
-    .map(k => [k, process.env[k]]));
+    .map(k => [k, process.env[k]])) as NodeJS.ProcessEnv;
   try {
     const { stdout } = await execute("claude", cliArgs(arm, model, log, task.question), {
       cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",

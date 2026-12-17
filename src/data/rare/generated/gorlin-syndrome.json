@@ -1,0 +1,1900 @@
+{
+ "hub": "inherited-skin-cancer-syndromes",
+ "orpha": "377",
+ "slug": "gorlin-syndrome",
+ "name": "Gorlin syndrome",
+ "synonyms": [
+  "Basal cell nevus syndrome",
+  "Gorlin-Goltz syndrome",
+  "NBCCS",
+  "Nevoid basal cell carcinoma syndrome"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S3": {
+   "label": "Verkouteren 2022: A guideline for the clinical management of basal cell naevus syndrome (Gorlin-Goltz syndrome)",
+   "url": "https://doi.org/10.1111/bjd.20700",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Kopera 1996: Different treatment modalities for the management of a patient with the nevoid basal cell carcinoma syndrome",
+   "url": "https://doi.org/10.1016/s0190-9622(96)90085-7",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Guerrini-Rousseau 2021: Current recommendations for cancer surveillance in Gorlin syndrome: a report from the SIOPE host genome working group (SIOPE HGWG)",
+   "url": "https://doi.org/10.1007/s10689-021-00247-z",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Basset-Seguin 2014: Consensus recommendations for the treatment of basal cell carcinomas in Gorlin syndrome with topical methylaminolaevulinate-photodynamic therapy",
+   "url": "https://doi.org/10.1111/jdv.12150",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Bitar 2002: Basal cell nevus syndrome: guidelines for early detection",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12086239/",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Pauwels 2011: Topical methyl aminolevulinate photodynamic therapy for management of basal cell carcinomas in patients with basal cell nevus syndrome improves patient's satisfaction and reduces the need for surgical procedures",
+   "url": "https://doi.org/10.1111/j.1468-3083.2010.03854.x",
+   "kind": "guideline"
+  },
+  "S11": {
+   "label": "Bresler 2016: Nevoid Basal Cell Carcinoma Syndrome (Gorlin Syndrome)",
+   "url": "https://doi.org/10.1007/s12105-016-0706-9",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Onodera 2020: Gorlin Syndrome: Recent Advances in Genetic Testing and Molecular and Cellular Biological Research",
+   "url": "https://doi.org/10.3390/ijms21207559",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Ting 2020: Further delineation of CDC45-related Meier-Gorlin syndrome with craniosynostosis and review of literature",
+   "url": "https://doi.org/10.1016/j.ejmg.2019.04.009",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Palacios-Álvarez 2018: Gorlin Syndrome",
+   "url": "https://doi.org/10.1016/j.ad.2017.07.018",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Fernández 2022: Basal cell nevus syndrome: an update on clinical findings",
+   "url": "https://doi.org/10.1111/ijd.15884",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Spadari 2022: Multidisciplinary approach to Gorlin-Goltz syndrome: from diagnosis to surgical treatment of jawbones",
+   "url": "https://doi.org/10.1186/s40902-022-00355-5",
+   "kind": "review"
+  },
+  "S21": {
+   "label": "Skvara 2011: Topical treatment of Basal cell carcinomas in nevoid Basal cell carcinoma syndrome with a smoothened inhibitor",
+   "url": "https://doi.org/10.1038/jid.2011.48",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Tang 2016: Inhibition of the hedgehog pathway in patients with basal-cell nevus syndrome: final results from the multicentre, randomised, double-blind, placebo-controlled, phase 2 trial",
+   "url": "https://doi.org/10.1016/s1470-2045(16)30566-6",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Maytin 2018: Blue light versus red light for photodynamic therapy of basal cell carcinoma in patients with Gorlin syndrome: A bilaterally controlled comparison study",
+   "url": "https://doi.org/10.1016/j.pdpdt.2018.02.009",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Ally 2014: The use of vismodegib to shrink keratocystic odontogenic tumors in patients with basal cell nevus syndrome",
+   "url": "https://doi.org/10.1001/jamadermatol.2013.7444",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Tang 2014: Tazarotene: randomized, double-blind, vehicle-controlled, and open-label concurrent trials for basal cell carcinoma prevention and therapy in patients with basal cell nevus syndrome",
+   "url": "https://doi.org/10.1158/1940-6207.capr-13-0305",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Shah 2011: Quality of life and depression assessment in nevoid basal cell carcinoma syndrome",
+   "url": "https://doi.org/10.1111/j.1365-4632.2010.04658.x",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Huq 2017: Cohort study of Gorlin syndrome with emphasis on standardised phenotyping and quality of life assessment",
+   "url": "https://doi.org/10.1111/imj.13429",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Hong 2016: Heterozygous PTCH1 Mutations Impact the Bone Metabolism in Patients With Nevoid Basal Cell Carcinoma Syndrome Likely by Regulating SPARC Expression",
+   "url": "https://doi.org/10.1002/jbmr.2815",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "Solis 2017: Risk Factors for Basal Cell Carcinoma Among Patients With Basal Cell Nevus Syndrome: Development of a Basal Cell Nevus Syndrome Patient Registry",
+   "url": "https://doi.org/10.1001/jamadermatol.2016.4347",
+   "kind": "study"
+  },
+  "S32": {
+   "label": "Lear 2025: Topical application of the Hedgehog inhibitor patidegib in patients with Gorlin syndrome: a phase II trial",
+   "url": "https://doi.org/10.1093/bjd/ljae444",
+   "kind": "study"
+  },
+  "S35": {
+   "label": "NCT07960719: Pulsed Sonidegib for Better Tolerability in Gorlin Syndrome and Multiple BCC",
+   "url": "https://clinicaltrials.gov/study/NCT07960719",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT06330350: Qualitative Study in Patients With Genodermatoses and Healthcare Professionals on Reproductive Counselling",
+   "url": "https://clinicaltrials.gov/study/NCT06330350",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT05463757: Oral Hedgehog Inhibitors in the Treatment of Basal Cell Carcinoma in the Netherlands: a Prospective Registration Study",
+   "url": "https://clinicaltrials.gov/study/NCT05463757",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "FDA label: Aldara",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c3aed27-7b3f-442e-9f60-f2f5c672c85d",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Gorlin syndrome is a rare condition that runs in families. It raises the chance of a common type of skin cancer called basal cell carcinoma, often from a young age, and of cysts in the jaw. It can also cause small pits on the palms and soles and differences in the bones. Finding it early helps with prevention and regular check-ups.",
+  "evidence": [
+   {
+    "src": "S3",
+    "quote": "BCNS (OMIM #109400), also known as Gorlin–Goltz syndrome, is a rare autosomal dominant disorder"
+   },
+   {
+    "src": "S16",
+    "quote": "Basal cell nevus syndrome is characterized by tumor predisposition, particularly with the development of multiple basal cell carcinomas at an early age, along with odontogenic keratocysts, palmoplantar pits, skeletal abnormalities, and an increased risk of medulloblastoma."
+   },
+   {
+    "src": "S16",
+    "quote": "A high index of suspicion and an early diagnosis is crucial for prevention, surveillance, and the prompt establishment of multidisciplinary medical care."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Gorlin syndrome (basal cell naevus syndrome, BCNS) is a rare autosomal dominant condition. It is most often caused by a heterozygous germline variant in PTCH1, a tumour suppressor in the Hedgehog signalling pathway. SUFU variants account for about 4% of cases. Variants in other pathway genes, including postzygotic mosaicism, are less common.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The most common genetic cause of BCNS is a heterozygous germline mutation in the patched‐1 ( PTCH1 ) gene. This gene encodes the transmembrane glycoprotein PTCH1, a tumour suppressor of the Hedgehog (Hh) signalling pathway."
+    },
+    {
+     "src": "S3",
+     "quote": "The SUFU gene is responsible in approximately 4% of BCNS cases."
+    },
+    {
+     "src": "S3",
+     "quote": "Mutations in other genes of the Hh signalling pathway, either as germline mutation or postzygotic mosaicism, have been described but are less common."
+    }
+   ]
+  },
+  {
+   "text": "The main tumours are basal cell carcinomas (BCCs), odontogenic keratocysts of the jaw and medulloblastoma. Meningiomas, ovarian and cardiac fibromas and sarcomas have also been described. Developmental features include macrocephaly, hypertelorism, skeletal anomalies and palmar or plantar pitting.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Basal cell carcinomas (BCC), odontogenic keratocysts and medulloblastomas are the main tumor types encountered, but meningiomas, ovarian or cardiac fibromas and sarcomas have also been described."
+    },
+    {
+     "src": "S5",
+     "quote": "is an autosomal dominant inherited syndrome characterized by diverse developmental defects including macrocephaly, hypertelorism, skeletal anomalies, palmar and/or plantar pitting and a predisposition to various tumors."
+    }
+   ]
+  },
+  {
+   "text": "Genotype matters for surveillance. Medulloblastoma risk is probably under 2% with PTCH1 variants and is estimated at around 8 to 9% with SUFU variants. Odontogenic keratocysts have not been reported with SUFU variants. These differences are why recent guidelines recommend genotype-based surveillance.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In patients with PTCH1 PVs in whom the risk of medulloblastoma is probably under 2%, the need for screening for medulloblastoma is not obvious."
+    },
+    {
+     "src": "S5",
+     "quote": "In patients with germline SUFU PVs, in whom the risk of medulloblastoma is estimated to be around 8–9%, brain MRIs should be recommended during the first 5 years of life."
+    },
+    {
+     "src": "S3",
+     "quote": "Genotype–phenotype studies revealed that the occurrence of medulloblastomas is higher in patients with a SUFU heterozygous mutation, whereas OKCs do not occur in patients with this genotype."
+    }
+   ]
+  },
+  {
+   "text": "Radiotherapy is relatively contraindicated because of an increased risk of BCCs in the irradiated area. Surgical excision is the standard treatment for BCCs. Oral Hedgehog pathway inhibitors such as vismodegib and sonidegib can be considered for multiple BCCs and are described as very effective, but side effects mean they are not a lifelong option, and BCCs recur when treatment stops. Care by a multidisciplinary team is advised.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Radiotherapy is relatively contraindicated in patients with BCNS, owing to the increased risk of BCCs in the irradiated area."
+    },
+    {
+     "src": "S3",
+     "quote": "Regarding BCCs, treatment with surgical excision is the gold standard."
+    },
+    {
+     "src": "S3",
+     "quote": "Hh pathway inhibitors (HPIs), such as vismodegib and sonidegib, may be indicated in advanced BCC, and are very effective in the treatment of multiple BCNS‐associated BCCs"
+    },
+    {
+     "src": "S3",
+     "quote": "These treatments are not a lifelong option because of side‐effects, and BCCs will recur after treatment discontinuation"
+    },
+    {
+     "src": "S3",
+     "quote": "Treatment with oral HPIs can be considered for the treatment of multiple BCCs."
+    },
+    {
+     "src": "S3",
+     "quote": "To provide optimal care for patients with BCNS we advocate a multidisciplinary approach."
+    }
+   ]
+  },
+  {
+   "text": "The evidence base is thin. Randomised trials are lacking, recommendations are often based on low or very low certainty evidence, and the SIOPE surveillance programme is described as not yet fully evidence based.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "BCNS is a very rare disorder and the literature on specific symptoms is scarce. Randomized controlled trials are lacking and for most recommendations only indirect evidence was available."
+    },
+    {
+     "src": "S3",
+     "quote": "GRADE strength of recommendations (GSoR) are therefore often based on low or very low GRADE evidence certainty (GEC) levels."
+    },
+    {
+     "src": "S5",
+     "quote": "the SIOPE HGWG now proposes a genotype-based surveillance program for patients with GS, but this is not yet fully evidence based."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Each child of a parent with Gorlin syndrome has a 50% chance of inheriting the gene change.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "An autosomal dominant inheritance with 50% chance of passing on the mutated gene to offspring"
+    }
+   ],
+   "value": "50%"
+  },
+  {
+   "text": "In 20 to 40% of people, the gene change is new and was not inherited from a parent.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In 20–40% of patients, the disorder is due to a de novo mutation"
+    }
+   ],
+   "value": "20 to 40% new"
+  },
+  {
+   "text": "One estimate is that about 1 in 14,963 babies is born with Gorlin syndrome.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The estimated birth incidence of clinical GS is 1 in 14,963"
+    }
+   ],
+   "value": "1 in 14,963 births"
+  },
+  {
+   "text": "Jaw cysts (odontogenic keratocysts) are found in 44 to 92% of people with Gorlin syndrome. They usually start to appear around the age of 8.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "OKCs of the jaw are present in 44–92% of patients with BCNS and start to develop around the age of 8 years"
+    }
+   ],
+   "value": "44 to 92%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Growths on the ovaries (ovarian fibromas) can twist the ovary, which is called torsion. Experts say families should know this risk so that a scan can be done urgently if there is tummy pain.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Patients and parents should be informed of the symptoms and especially of risk of torsion so that in case of abdominal pain, imaging evaluation can be performed urgently."
+    },
+    {
+     "src": "S5",
+     "quote": "They are usually revealed by abdominal discomfort due to compression of adjacent organs when they become large or by acute pain due to adnexal torsion."
+    }
+   ],
+   "sign": "Sudden or severe tummy or pelvic pain in a girl or woman"
+  },
+  {
+   "text": "Young children with Gorlin syndrome have a higher chance of a brain tumour called medulloblastoma. If symptoms or neurological signs appear, guidelines advise a prompt brain MRI scan, and families should be told about the risk so that checks can be done urgently.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "these children should be followed clinically with neurological examinations and with a high index of suspicion during the first years of life, leading to prompt brain MRI, if symptoms or neurological signs appear."
+    },
+    {
+     "src": "S5",
+     "quote": "patients/parents and their primary physician should be informed of the tumor risks associated with the syndrome, so that adequate investigation can be performed urgently in case of symptoms."
+    },
+    {
+     "src": "S3",
+     "quote": "In children with a PTCH1 mutation, MRI should be considered when clinical symptoms or abnormal psychomotor development are present."
+    }
+   ],
+   "sign": "A young child with new nervous-system symptoms, or whose movement or thinking development does not seem right"
+  },
+  {
+   "text": "A rare non-cancerous heart growth (cardiac fibroma) can disturb the heart rhythm or lead to heart failure. If heart symptoms appear, the guideline advises repeating the heart ultrasound.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "If a cardiac fibroma results in ventricular outflow obstructions or chamber abolition, it may lead to conduction delays, arrhythmia or heart failure."
+    },
+    {
+     "src": "S3",
+     "quote": "If cardiac symptoms occur in a patient with BCNS, a cardiac ultrasound should be repeated to exclude a late‐onset cardiac tumour."
+    }
+   ],
+   "sign": "Heart symptoms in a person with Gorlin syndrome"
+  }
+ ],
+ "how": [
+  {
+   "text": "The most common cause of Gorlin syndrome is a change in one copy of a gene called PTCH1. This gene normally acts as a brake on cell growth in a signalling system called the Hedgehog pathway.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The most common genetic cause of BCNS is a heterozygous germline mutation in the patched‐1 ( PTCH1 ) gene. This gene encodes the transmembrane glycoprotein PTCH1, a tumour suppressor of the Hedgehog (Hh) signalling pathway."
+    }
+   ]
+  },
+  {
+   "text": "The Hedgehog pathway helps a baby's body develop before birth. It also controls how cells grow and specialise.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In addition to its important role in embryonic development, the Hh signalling pathway is involved in cell proliferation and differentiation."
+    }
+   ]
+  },
+  {
+   "text": "When the brake does not work properly, the pathway stays switched on and cells can keep growing.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The disorder is caused by defects in hedgehog signaling which result in constitutive pathway activity and tumor cell proliferation."
+    }
+   ]
+  },
+  {
+   "text": "Because one copy of the gene is already changed, just one more change in a cell (a 'second hit') can be enough for a growth to start.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Patients with BCNS harbour a germline mutation in a tumour suppressor gene and only one additional mutation (second hit) is necessary for tumorigenesis."
+    }
+   ]
+  },
+  {
+   "text": "The result is a wide mix of developmental differences across the body, together with abnormal growths.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Gorlin syndrome (GS) is a hereditary disease characterized by systemic and diverse developmental abnormalities and neoplastic lesions."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "About 3 to 5% of people develop a non-cancerous heart growth called a cardiac fibroma. It usually causes no symptoms and typically appears in the first month of life. Most are found before birth or in the first years, but a few have been found much later.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Approximately 3–5% of all patients with BCNS develop a cardiac fibroma, a benign and usually asymptomatic cardiac tumour with a mean age of onset of 0–1 month."
+    },
+    {
+     "src": "S5",
+     "quote": "Most patients are diagnosed in utero or during the first years of life, but diagnoses later in life up to 60 years have been reported"
+    }
+   ],
+   "age": "Before birth and first months",
+   "title": "Heart growths"
+  },
+  {
+   "text": "When medulloblastoma, a brain tumour, happens in Gorlin syndrome, it usually develops in the first 3 years of life.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In patients with BCNS, medulloblastomas are mainly of the desmoplastic subtype and usually develop in the first 3 years of life."
+    }
+   ],
+   "age": "First 3 years",
+   "title": "Brain tumour risk is highest"
+  },
+  {
+   "text": "Small pits on the palms and soles become more common with age: 30 to 65% of children under 10 have them, about 80% by age 15 and 85% after age 20. The first basal cell carcinoma can appear in early childhood.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "palmar (70%) and plantar (50%) pits (< 10 years of age, 30–65%; < 15 years of age 80%; > 20 years of age, 85%)"
+    },
+    {
+     "src": "S3",
+     "quote": "The first BCC can develop during early childhood."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Pits on palms and soles; occasional early skin cancer"
+  },
+  {
+   "text": "Jaw cysts usually start around the age of 8, when the baby teeth begin to change. Most first cysts are found in the second decade of life, although some have been found in very young children.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "start to develop around the age of 8 years, when the deciduous teeth begin to change"
+    },
+    {
+     "src": "S5",
+     "quote": "In most series, first odontogenic keratocysts are diagnosed during the second decade of life, but jaw cysts have been diagnosed in young children during the first years of life."
+    }
+   ],
+   "age": "From about 8 years",
+   "title": "Jaw cysts begin"
+  },
+  {
+   "text": "Non-cancerous ovarian growths (fibromas) occur in an estimated 13 to 60% of women with Gorlin syndrome, usually between the ages of 16 and 45.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Ovarian fibromas are estimated to occur in 13–60% of women with BCNS usually between the ages of 16 years and 45 years."
+    }
+   ],
+   "age": "16 to 45 years",
+   "title": "Ovarian growths in women"
+  },
+  {
+   "text": "In a UK series of 202 people, 13% of males and 12% of females had had a basal cell carcinoma by age 20. By age 50, 80% of males and about three-quarters of females had had one.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In a large series from Manchester of 202 patients with Gorlin syndrome, the cumulative incidence of BCC was 13% in males and 12% in females by age 20, 76,5% in females and 80% in males by age 50"
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Skin cancers become common"
+  },
+  {
+   "text": "New jaw cysts have been reported to become less common after the age of 30.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "It has been reported that the development of OKCs tends to decrease after the age of 30 years."
+    }
+   ],
+   "age": "After 30",
+   "title": "Fewer new jaw cysts"
+  },
+  {
+   "text": "Most meningiomas that were not linked to earlier treatment have appeared after the age of 40. They appeared earlier in people previously treated for medulloblastoma.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Most de novo meningiomas described so far occurred after the age of 40, whereas they occurred earlier in patients previously treated for a medulloblastoma."
+    }
+   ],
+   "age": "After 40",
+   "title": "Meningioma"
+  }
+ ],
+ "body": [
+  {
+   "text": "The most common skin problem is many basal cell carcinomas. These can appear on skin that sees the sun and on skin that does not. Some people develop more than 100 in their lifetime.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The most common cutaneous manifestation in patients with BCNS is multiple BCCs, both nonpigmented and pigmented, involving all histological subtypes and occurring on both sun‐exposed and nonsun‐exposed parts of the body. Some patients with BCNS will develop > 100 BCCs during their lifetime."
+    }
+   ],
+   "part": "Skin",
+   "name": "Basal cell carcinomas"
+  },
+  {
+   "text": "Pits on the palms and soles, small white bumps (milia) and skin cysts are harmless and do not need treatment, but they can help doctors make the diagnosis.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Other frequently found skin abnormalities (palmoplantar pits, basaloid follicular hamartomas, facial milia and epidermoid cysts) are benign and do not need treatment, but may be helpful in establishing the diagnosis."
+    }
+   ],
+   "part": "Skin",
+   "name": "Pits, milia and cysts"
+  },
+  {
+   "text": "Jaw cysts are not cancer and at first cause no symptoms. Because they grow slowly, they can push teeth out of place and even lead to a broken jaw. Finding them early helps protect how the jaw works.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "OKCs are benign and initially asymptomatic, but the typically slow progression may result in major tooth dislocation and even fractures of the jaw. Early detection enables adequate treatment, which may be crucial for maintaining jaw function."
+    }
+   ],
+   "part": "Jaw and teeth",
+   "name": "Jaw cysts (odontogenic keratocysts)"
+  },
+  {
+   "text": "Calcium deposits in a fold of tissue in the brain (the falx) are found in more than 90% of people by the age of 20.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "intracranial ectopic calcification of the falx is found in more than 90% of patients by the age of 20"
+    }
+   ],
+   "part": "Brain",
+   "name": "Calcium deposits"
+  },
+  {
+   "text": "Medulloblastoma is a cancer of the back part of the brain. With a PTCH1 change the risk is probably under 2%. With a SUFU change it is estimated at around 8 to 9%.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "A medulloblastoma is a malignant tumour developing from the cerebellum."
+    },
+    {
+     "src": "S5",
+     "quote": "In patients with PTCH1 PVs in whom the risk of medulloblastoma is probably under 2%, the need for screening for medulloblastoma is not obvious."
+    },
+    {
+     "src": "S5",
+     "quote": "In patients with germline SUFU PVs, in whom the risk of medulloblastoma is estimated to be around 8–9%, brain MRIs should be recommended during the first 5 years of life."
+    }
+   ],
+   "part": "Brain",
+   "name": "Medulloblastoma"
+  },
+  {
+   "text": "Meningiomas have been reported in 0.8 to 5% of people in large series. They are probably more common with a SUFU change.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Meningiomas have been reported in 0.8–5% of people in large series’ of GS"
+    },
+    {
+     "src": "S5",
+     "quote": "Meningiomas are probably more frequent in SUFU related GS than in PTCH1 related GS."
+    }
+   ],
+   "part": "Brain",
+   "name": "Meningioma"
+  },
+  {
+   "text": "Possible eye problems include a squint, small eyes, cataract present from birth, a gap in part of the eye (coloboma), wobbling eyes (nystagmus) and glaucoma. Finding these early matters for the development of sight.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "To prevent a disturbance in the development of the visual system and visual loss, early recognition and intervention are important for more common ocular symptoms such as strabismus, microphthalmia, congenital cataract, coloboma of the iris/choroid/optic nerve, nystagmus, anterior segment dysgenesis and glaucoma."
+    }
+   ],
+   "part": "Eyes",
+   "name": "Eye differences"
+  },
+  {
+   "text": "Possible bone differences include a large head, a prominent forehead, a curved spine, a raised shoulder blade (Sprengel deformity), chest wall shape changes, a short fourth finger bone and extra or joined fingers. Rib differences cause no problems. A curved spine and Sprengel deformity may need treatment.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Macrocephaly, frontal bossing, (kypho)scoliosis, Sprengel deformity, pectus deformity, short fourth metacarpal, polydactyly and syndactyly can be observed on direct physical examination. Features such as rib anomalies and frontal bossing do not have clinical consequences but can contribute to the diagnosis. Other bone deformities such as (kypho)scoliosis and Sprengel deformity may require treatment."
+    }
+   ],
+   "part": "Bones and head",
+   "name": "Skeletal differences"
+  },
+  {
+   "text": "About 3 to 5% of people have a non-cancerous heart growth, which usually causes no symptoms. If one blocks blood flow it can disturb the heart rhythm or cause heart failure, and it then needs removing.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Approximately 3–5% of all patients with BCNS develop a cardiac fibroma, a benign and usually asymptomatic cardiac tumour"
+    },
+    {
+     "src": "S3",
+     "quote": "If a cardiac fibroma results in ventricular outflow obstructions or chamber abolition, it may lead to conduction delays, arrhythmia or heart failure. In such cases, excision of the cardiac fibroma is necessary."
+    }
+   ],
+   "part": "Heart",
+   "name": "Cardiac fibroma"
+  },
+  {
+   "text": "Ovarian fibromas are usually symptom-free, do not affect fertility and only rarely twist the ovary.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The ovarian fibromas are usually asymptomatic, do not affect fertility and rarely cause ovarian torsion."
+    }
+   ],
+   "part": "Ovaries",
+   "name": "Ovarian fibromas"
+  },
+  {
+   "text": "Non-cancerous cysts inside the tummy can occur. They usually cause no symptoms and are often found by chance, though some people have had tummy pain.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "(Lympho)mesenteric cysts are benign, intra‐abdominal tumours which are usually asymptomatic and often an occasional finding, although cases with abdominal pain have been reported."
+    }
+   ],
+   "part": "Tummy",
+   "name": "Mesenteric cysts"
+  },
+  {
+   "text": "Children may have a higher chance of developmental delay. Intellectual disability has been seen in 4 to 21% of groups studied.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Children with BCNS may have an increased risk of developmental delay. Intellectual disability has been noted in 4–21% of the BCNS cohorts."
+    }
+   ],
+   "part": "Learning and development",
+   "name": "Developmental delay"
+  }
+ ],
+ "checks": [
+  {
+   "text": "A skin specialist checks all of the skin once a year. After the first basal cell carcinoma, checks become more frequent, up to every 3 to 6 months.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Total body inspection, including nonsun‐exposed sites, is recommended annually until the development of the first BCC. From that moment on, the follow‐up frequency should be intensified to up to every 3–6 months, depending on the number and frequency of new BCCs."
+    }
+   ],
+   "organ": "Skin",
+   "test": "Full skin check, including areas not exposed to the sun",
+   "who": "Dermatologist",
+   "start": "At diagnosis",
+   "repeat": "Annually until the first BCC, then up to every 3 to 6 months depending on the number and frequency of new BCCs"
+  },
+  {
+   "text": "From age 8, people with a PTCH1 change have a jaw scan every 2 years. This becomes yearly after a first cyst. After 22, a dentist can continue the follow-up.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "From the age of 8 years, only patients with a heterozygous PTCH1 mutation should be screened for OKCs every 2 years using an OPG/MRI."
+    },
+    {
+     "src": "S3",
+     "quote": "After the first OKC, follow‐up with an OPG/MRI is recommended annually."
+    },
+    {
+     "src": "S3",
+     "quote": "After the age of 22 years, follow‐up can be continued by the dentist and additional OPGs/MRIs can be performed in cases where there is pain or unexplained positional change of the teeth."
+    }
+   ],
+   "organ": "Jaw",
+   "test": "Panoramic jaw X-ray (orthopantomogram) or MRI",
+   "who": "Oral and maxillofacial surgeon",
+   "start": "Age 8, for people with a PTCH1 change only",
+   "repeat": "Every 2 years; annually after the first jaw cyst; after age 22, by the dentist, with scans if there is pain or teeth move"
+  },
+  {
+   "text": "The European childhood cancer group advises dental checks from age 2, and a yearly jaw X-ray from around age 8 (sooner if teeth come through late), for people with a PTCH1 change only.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Odontogenic keratocyst screening, based on odontologic examination, should begin at age 2 with annual orthopantogram beginning around age 8 for PTCH1 PV carriers only."
+    },
+    {
+     "src": "S5",
+     "quote": "Current recommendations, which combine yearly clinical examination to follow dental eruption beginning around age 2 and annual orthopanthogram using digital imaging starting at age 8, or sooner in cases of late dental eruption, have been limited to PTCH1 PV carriers."
+    }
+   ],
+   "organ": "Teeth and jaw",
+   "test": "Dental examination, then yearly jaw X-ray",
+   "who": "Dentist",
+   "start": "Age 2 for dental checks; around age 8 for jaw X-rays (PTCH1 only)",
+   "repeat": "Yearly"
+  },
+  {
+   "text": "Children with a SUFU change, or whose diagnosis has not been confirmed by a genetic test, have regular brain scans in early childhood. Routine scans are not advised for children with a PTCH1 change.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In cases where there is a clinical diagnosis without genetic testing or in children with an SUFU mutation, a baseline MRI is recommended and should be repeated every 4 months until the age of 3 years and twice per year until the age of 5 years."
+    },
+    {
+     "src": "S3",
+     "quote": "In children with a PTCH1 mutation, MRI should be considered when clinical symptoms or abnormal psychomotor development are present. However, routine MRI is not indicated."
+    }
+   ],
+   "organ": "Brain",
+   "test": "Brain MRI",
+   "who": "Neurologist",
+   "start": "At diagnosis, for children with a SUFU change or a diagnosis without genetic testing",
+   "repeat": "Every 4 months until the age of 3 years and twice per year until the age of 5 years"
+  },
+  {
+   "text": "For people with a SUFU change, a European group suggests brain scans every 3 to 5 years from age 30.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In SUFU PV carriers in whom the incidence is much higher, brain MRI every 3–5 years could be proposed, beginning at age 30 years for patients with no previous medulloblastoma."
+    }
+   ],
+   "organ": "Brain",
+   "test": "Brain MRI for meningioma",
+   "who": "Not specified",
+   "start": "Age 30, for people with a SUFU change and no previous medulloblastoma",
+   "repeat": "Every 3 to 5 years"
+  },
+  {
+   "text": "Everyone has a heart scan when the condition is diagnosed. The scan is repeated if heart symptoms appear.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "A baseline cardiac ultrasound should be performed at the time of diagnosis of GS, ideally within the first 6 months of life."
+    },
+    {
+     "src": "S3",
+     "quote": "If cardiac symptoms occur in a patient with BCNS, a cardiac ultrasound should be repeated to exclude a late‐onset cardiac tumour."
+    }
+   ],
+   "organ": "Heart",
+   "test": "Heart ultrasound (echocardiogram)",
+   "who": "Cardiologist",
+   "start": "At diagnosis, ideally within the first 6 months of life",
+   "repeat": "Repeat if heart symptoms occur"
+  },
+  {
+   "text": "An eye specialist examines the eyes, including measuring eye pressure where possible, when the condition is diagnosed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In patients with BCNS, suspicion of BCNS or patients at risk, a baseline ophthalmological examination, including an ocular pressure measurement if possible, is recommended."
+    },
+    {
+     "src": "S3",
+     "quote": "Ophthalmological examination including ocular pressure measurement At time of diagnosis At time of diagnosis At time of diagnosis Repeat if indicated Repeat if indicated Repeat if indicated"
+    }
+   ],
+   "organ": "Eyes",
+   "test": "Eye examination including eye pressure measurement",
+   "who": "Ophthalmologist",
+   "start": "At diagnosis",
+   "repeat": "Repeat if indicated"
+  },
+  {
+   "text": "A European cancer group recommends at least one pelvic scan at about 18 for women with a PTCH1 change. For girls with a SUFU change, scans start at 10.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "For females with GS associated with a PTCH1 PV in whom the risk is probably around 5%, we recommend at least one pelvic ultrasound performed at the end of adolescence (18y). In patients with a SUFU PV, a first pelvic ultrasound is recommended at 10 years of age and subsequent follow-up depends on the findings. Pelvic ultrasound every 3 years is recommended if the first was normal."
+    }
+   ],
+   "organ": "Ovaries",
+   "test": "Pelvic ultrasound",
+   "who": "Gynaecologist",
+   "start": "PTCH1: end of adolescence (18); SUFU: age 10",
+   "repeat": "PTCH1: at least once; SUFU: every 3 years if the first was normal"
+  },
+  {
+   "text": "Doctors look for bone differences at diagnosis so that treatment can start early if needed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Physicians should identify bone deformities via physical examination at diagnosis to make early intervention possible when needed."
+    }
+   ],
+   "organ": "Bones",
+   "test": "Physical examination for bone differences",
+   "who": "Not specified",
+   "start": "At diagnosis",
+   "repeat": "At diagnosis"
+  },
+  {
+   "text": "Doctors should keep an eye on how children with Gorlin syndrome are developing.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Physicians should be aware of the possible increased risk of developmental delay and monitor the development of children with BCNS."
+    }
+   ],
+   "organ": "Development",
+   "test": "Developmental monitoring",
+   "who": "Not specified",
+   "start": "Childhood",
+   "repeat": "Monitor the development of children"
+  },
+  {
+   "text": "Everyone, along with their family, is offered a psychological assessment for support after diagnosis. Doctors should watch for distress at later visits.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Psychological evaluation for support and counselling after the diagnosis is recommended for all patients (and their families). During follow‐up, physicians should pay attention to psychological distress and address the possibility of a psychological consultation."
+    }
+   ],
+   "organ": "Mind and wellbeing",
+   "test": "Psychological evaluation",
+   "who": "Psychologist",
+   "start": "After diagnosis",
+   "repeat": "At diagnosis, continue if indicated"
+  },
+  {
+   "text": "A yearly review checks for other features, explains warning signs and makes sure all screening has been done.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In all cases, patients should be followed annually by a medical geneticist or pediatric/adult oncologist familiar with the syndrome to check for non-tumoral manifestation of the syndromes, educate on alarming symptoms and to ensure that all screening procedures have been performed."
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Review by a specialist familiar with the syndrome",
+   "who": "Medical geneticist or paediatric/adult oncologist",
+   "start": "Not specified",
+   "repeat": "Annually"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Doctors diagnose Gorlin syndrome from a list of 'major' and 'minor' signs. Under the most recent criteria, the diagnosis can be made with one major sign plus a genetic test result, two major signs, or one major sign plus two minor signs. Major signs include basal cell carcinomas before age 20 or many of them, jaw cysts before 20, pits on the palms or soles, calcium in the falx of the brain, medulloblastoma, and a parent, brother, sister or child with the condition.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "According to the most recent publication, the diagnosis of BCNS can be established based on: (i) one major criterion and genetic confirmation; (ii) two major criteria or (iii) one major criterion and two minor criteria"
+    },
+    {
+     "src": "S3",
+     "quote": "Major criteria (1) BCCs prior to age 20 years or multiple BCCs (4) Lamellar calcification of the falx cerebri (2) OKCs prior to age 20 years (5) Medulloblastoma (desmoplastic variant) (3) Palmar or plantar pitting (6) First‐degree relative with BCNS"
+    }
+   ]
+  },
+  {
+   "text": "Genetic testing is recommended for everyone suspected of having the condition. PTCH1 is tested first, then SUFU. If both are normal but suspicion is high, DNA from at least two skin cancers can be tested to look for a change present in only some of the body's cells (mosaicism).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "If possible, we recommend performing genetic testing in all patients with suspected BCNS."
+    },
+    {
+     "src": "S3",
+     "quote": "We recommend a stepwise approach that first includes genetic testing of the PTCH1 gene. If no mutation is found, but the clinical suspicion is high, we advise testing for mutations in SUFU ."
+    },
+    {
+     "src": "S3",
+     "quote": "If again no variant is found in the presence of a high clinical suspicion, DNA from at least two different BCCs can be isolated and genetically tested for PTCH1 and SMO using sensitive next‐generation sequencing technologies to examine the possibility of postzygotic mosaicism."
+    }
+   ]
+  },
+  {
+   "text": "A normal gene test does not rule the condition out. In a UK group of 193 people who met the clinical criteria, 48 (24.9%) had no gene change found. Standard tests can miss some kinds of change in PTCH1.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Current testing in Manchester of patients meeting GS clinical criteria show that 134/193 (69.4%) patients have an identifiable germline PTCH1 PV, 11/193 (5.7%) have an identifiable SUFU PV and 48 (24.9%) have no identifiable PV in SUFU, PTCH1 or PTCH2 ."
+    },
+    {
+     "src": "S3",
+     "quote": "Standard genetic tests are not capable of detecting genomic rearrangments or deep intronic variants causing cryptic splicing in PTCH1 ."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis can be delayed because the condition varies so much between people. People with a SUFU change often have milder features, and many never meet the diagnostic criteria.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "The striking phenotypic variability of the syndrome may lead to a delayed diagnosis"
+    },
+    {
+     "src": "S5",
+     "quote": "GS clinical features are less prominent in people with germline SUFU PV and many will not meet GS criteria even in later life"
+    }
+   ]
+  },
+  {
+   "text": "Several jaw cysts on their own should make doctors think of Gorlin syndrome. Experts also advise gene testing for every child with a certain type of medulloblastoma (SHH type), especially those diagnosed before 5.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "In particular, if multiple KCOTs are observed, it is necessary to suspect GS even if there are no other symptoms."
+    },
+    {
+     "src": "S5",
+     "quote": "experts recommend a germline PTCH1 and SUFU PVs screening for all children with SHH-MB, especially those diagnosed before the age of 5."
+    }
+   ]
+  },
+  {
+   "text": "X-rays done only to tick off diagnostic signs, with no effect on treatment, should be avoided as far as possible.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Radiological examination for diagnostic criteria without therapeutic consequences should be avoided as much as possible."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This is a different condition despite the similar name. It causes short stature, small ears and small or absent kneecaps, and it is usually inherited in a recessive way, meaning a child gets a gene change from both parents.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Meier-Gorlin syndrome (MGS) is a rare autosomal recessive disorder characterized by the triad of short stature, microtia and absent or small patellae."
+    }
+   ],
+   "name": "Meier-Gorlin syndrome"
+  },
+  {
+   "text": "Jaw cysts can also occur on their own in people who do not have Gorlin syndrome. Having several cysts points towards Gorlin syndrome.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "KCOT is a major symptom of GS or as a sporadic lesion"
+    },
+    {
+     "src": "S12",
+     "quote": "In particular, if multiple KCOTs are observed, it is necessary to suspect GS even if there are no other symptoms."
+    }
+   ],
+   "name": "Jaw cysts without Gorlin syndrome"
+  },
+  {
+   "text": "Basal cell carcinoma also occurs in people without Gorlin syndrome. Doctors count it as a major sign of Gorlin syndrome when it appears before age 20, or when there are more than 5, out of proportion to sun exposure and skin type.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Many sporadic—non-familial—BCC showed mutations in the PTCH allele"
+    },
+    {
+     "src": "S5",
+     "quote": "Clinical diagnostic criteria for Gorlin syndrome Major criteria Minor criteria (1) BCC prior to 20 years of age or excessive numbers of BCCs (> 5 BCC) out of proportion to prior sun exposure and skin type"
+    }
+   ],
+   "name": "Ordinary basal cell carcinoma"
+  },
+  {
+   "text": "Early basal cell carcinomas can look like small dark spots and are often mistaken for moles.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The initial symptoms are the appearance of small black spots that are often mistaken for moles."
+    }
+   ],
+   "name": "Moles"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "The US label covers biopsy-confirmed, primary superficial basal cell carcinomas up to 2.0 cm on the trunk (not the genital or anal area), neck, or limbs (not hands or feet), in adults with a normal immune system, when surgery is less appropriate. The label says its safety and effectiveness have not been established in people with basal cell naevus (Gorlin) syndrome.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "ALDARA Cream is indicated for the topical treatment of biopsy-confirmed, primary superficial basal cell carcinoma (sBCC) in immunocompetent adults, with a maximum tumor diameter of 2.0 cm, located on the trunk (excluding anogenital skin), neck, or extremities (excluding hands and feet), only when surgical methods are medically less appropriate and patient follow-up can be reasonably assured."
+    },
+    {
+     "src": "S38",
+     "quote": "The efficacy and safety of ALDARA Cream have not been established for patients with Basal Cell Nevus Syndrome or Xeroderma Pigmentosum."
+    },
+    {
+     "src": "S38",
+     "quote": "Intense local inflammatory reactions including skin weeping or erosion can occur after a few applications of ALDARA Cream and may require an interruption of dosing"
+    },
+    {
+     "src": "S38",
+     "quote": "Exposure to sunlight (including sunlamps) should be avoided or minimized during use of ALDARA Cream because of concern for heightened sunburn susceptibility."
+    }
+   ],
+   "name": "Imiquimod cream (Aldara)",
+   "use": "Small primary superficial basal cell carcinomas in adults, when surgery is less suitable",
+   "watch": "Strong skin reactions such as weeping or broken skin; sunlight should be avoided during use.",
+   "standing": "In use"
+  },
+  {
+   "text": "Cutting out the cancer is the standard treatment. On the face and other sensitive areas, a specialised method called Mohs micrographic surgery is preferred.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Regarding BCCs, treatment with surgical excision is the gold standard."
+    },
+    {
+     "src": "S3",
+     "quote": "When localized in functionally/cosmetically sensitive areas such as the face, Mohs micrographic surgery is preferred."
+    },
+    {
+     "src": "S3",
+     "quote": "As multiple excisions lead to many scars and can have a high psychological impact, noninvasive topical treatments can be useful alternatives."
+    }
+   ],
+   "name": "Surgical removal, including Mohs surgery",
+   "use": "Removing basal cell carcinomas",
+   "watch": "Many operations leave many scars and can weigh heavily on wellbeing; non-surgical creams can be useful alternatives.",
+   "standing": "In use"
+  },
+  {
+   "text": "Vismodegib is a tablet that blocks the Hedgehog pathway. It was developed to treat advanced basal cell carcinoma and has US FDA approval. In a trial of 41 people with Gorlin syndrome (26 on vismodegib, 15 on a dummy tablet), people taking vismodegib had about two new basal cell carcinomas needing surgery per year, compared with 34 on the dummy tablet.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The US Food and Drug Administration (FDA) approval for vismodegib (Erivedge ® ) was obtained in January 2012."
+    },
+    {
+     "src": "S12",
+     "quote": "Vismodegib (Erivedge ® ) is a breakthrough drug developed for the treatment of advanced BCC"
+    },
+    {
+     "src": "S22",
+     "quote": "The primary endpoint of the trial of 41 patients was to compare the effect of oral vismodegib (150 mg/day) versus placebo on the incidence of new surgically eligible basal-cell carcinomas after 3 months of treatment."
+    },
+    {
+     "src": "S22",
+     "quote": "Patients treated with vismodegib (n=26) had a mean reduced rate of new surgically eligible basal-cell carcinomas compared with patients randomly assigned to placebo (n=15; two [SD 0·12] new surgically eligible basal-cell carcinomas per patient per year vs 34 [1·32] new surgically eligible basal-cell carcinomas per patient per year"
+    },
+    {
+     "src": "S12",
+     "quote": "However, more than half of GS patients who received vismodegib treatment were discontinued due to treatment-related adverse events such as muscle cramps, hair loss, weight loss, and fatigue"
+    },
+    {
+     "src": "S22",
+     "quote": "Adverse events associated with vismodegib frequently led to interruption of treatment, which is followed by basal-cell carcinoma recurrence."
+    },
+    {
+     "src": "S3",
+     "quote": "These treatments are not a lifelong option because of side‐effects, and BCCs will recur after treatment discontinuation"
+    }
+   ],
+   "name": "Vismodegib (tablet)",
+   "use": "Many basal cell carcinomas; advanced basal cell carcinoma",
+   "watch": "Side effects such as muscle cramps, hair loss, weight loss and tiredness led more than half of people to stop. Skin cancers come back after stopping, so it is not a lifelong option.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of four men and two women taking vismodegib, jaw cysts shrank in four people and did not change in two. No new jaw cysts developed.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "Four men and 2 women had pretreatment KCOTs"
+    },
+    {
+     "src": "S24",
+     "quote": "Four patients experienced a size reduction and 2 had no change."
+    },
+    {
+     "src": "S24",
+     "quote": "We observed no enlargement of existing KCOTs or new KCOT development."
+    },
+    {
+     "src": "S24",
+     "quote": "Further studies assessing long-term efficacy and optimal maintenance regimens should be performed."
+    }
+   ],
+   "name": "Vismodegib for jaw cysts",
+   "use": "Shrinking jaw cysts",
+   "watch": "Very small study; longer-term studies are needed.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Sonidegib is another tablet that blocks the Hedgehog pathway. It has been approved for advanced basal cell carcinoma in the United States and Europe. One guideline says these tablets are very effective for many basal cell carcinomas linked to Gorlin syndrome.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Sonidegib has been approved for treatment of advanced BCC in the United States and Europe"
+    },
+    {
+     "src": "S3",
+     "quote": "Hh pathway inhibitors (HPIs), such as vismodegib and sonidegib, may be indicated in advanced BCC, and are very effective in the treatment of multiple BCNS‐associated BCCs"
+    },
+    {
+     "src": "S3",
+     "quote": "These treatments are not a lifelong option because of side‐effects, and BCCs will recur after treatment discontinuation"
+    },
+    {
+     "src": "S15",
+     "quote": "their efficacy is limited by adverse effects and the development of resistance."
+    }
+   ],
+   "name": "Sonidegib (tablet)",
+   "use": "Many basal cell carcinomas; advanced basal cell carcinoma",
+   "watch": "Side effects mean it is not a lifelong option, and skin cancers come back after stopping. Resistance can develop.",
+   "standing": "In use"
+  },
+  {
+   "text": "A phase II trial is recruiting adults with Gorlin syndrome to test the effectiveness and safety of sonidegib given in an on-and-off pattern.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "Pulsed Sonidegib for Better Tolerability in Gorlin Syndrome and Multiple BCC. Status: RECRUITING. Phase: PHASE2."
+    },
+    {
+     "src": "S35",
+     "quote": "Ages: 18 Years to any."
+    },
+    {
+     "src": "S35",
+     "quote": "the investigators propose a Phase II study in the NBCCS population and in sporadic patients with EADO Stage IIb BCC to evaluate the efficacy and safety of sonidegib administered at intermittent"
+    }
+   ],
+   "name": "Pulsed (on-off) sonidegib trial",
+   "use": "Testing whether taking sonidegib on and off is easier to tolerate",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Photodynamic therapy with methyl aminolevulinate is approved for superficial and nodular basal cell carcinomas in Canada and several European countries. A panel of 7 skin specialists, who had treated 83 people with Gorlin syndrome this way, judged it generally effective and safe. In a small study of seven people, the average number of operations fell from 4.4 in the 6 months before treatment to 0.57 afterwards.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Methylaminolevulinate-photodynamic therapy (MAL-PDT) is approved for the treatment of superficial and nodular BCCs in Canada and several European countries."
+    },
+    {
+     "src": "S6",
+     "quote": "The Gorlin consensus panel was comprised of 7 dermatologists who had treated a total of 83 patients with Gorlin syndrome using MAL-PDT."
+    },
+    {
+     "src": "S6",
+     "quote": "The experts considered MAL-PDT a generally effective and safe therapy for treatment of BCC in Gorlin syndrome."
+    },
+    {
+     "src": "S8",
+     "quote": "Seven patients were evaluated"
+    },
+    {
+     "src": "S8",
+     "quote": "The mean number of surgical excisions was 4.4 during the 6 months before the first session of PDT and 0.57 after."
+    },
+    {
+     "src": "S4",
+     "quote": "The value of different therapeutic options was assessed in a patient with multiple, disfiguring nevoid BCC syndrome."
+    },
+    {
+     "src": "S4",
+     "quote": "Photodynamic therapy led to healing of flat lesions; small papules within the treated areas, however, did not respond to this type of management."
+    }
+   ],
+   "name": "Photodynamic therapy with methyl aminolevulinate (MAL-PDT)",
+   "use": "Superficial and nodular basal cell carcinomas",
+   "watch": "In one person's case, small raised spots did not respond; it suited flat lesions.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a pilot study of three people with 141 basal cell carcinomas, 98% cleared with blue light and 93% with red light. Blue light was reported to be less painful.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Photodynamic therapy (PDT) is a non-scarring alternative for treating basal cell carcinoma (BCC) in patients with Basal Cell Nevus Syndrome (BCNS)"
+    },
+    {
+     "src": "S23",
+     "quote": "In a pilot study of three patients with 141 BCC lesions"
+    },
+    {
+     "src": "S23",
+     "quote": "Clearance rates after blue light (98%) were slightly better than after red light (93%), with blue light shown to be statistically non-inferior to red light."
+    },
+    {
+     "src": "S23",
+     "quote": "Blue light PDT was reportedly less painful."
+    },
+    {
+     "src": "S23",
+     "quote": "Further studies to evaluate long-term clearance after blue light PDT are needed."
+    }
+   ],
+   "name": "Photodynamic therapy with blue or red light",
+   "use": "Treating many basal cell carcinomas without scarring",
+   "watch": "Very small study; long-term results after blue light still need study.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one person, raised (nodular) basal cell carcinomas treated with CO2 laser disappeared and had not come back after 2 years. The laser lets many lesions be treated in one session when surgery is not practical for all of them.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The value of different therapeutic options was assessed in a patient with multiple, disfiguring nevoid BCC syndrome."
+    },
+    {
+     "src": "S4",
+     "quote": "Nodular lesions vaporized with the CO2 laser disappeared and showed no recurrence after 2 years of follow up."
+    },
+    {
+     "src": "S4",
+     "quote": "Our experience indicates that CO2 laser vaporization of BCCs allows the treatment of a large number of lesions in a single session, and is indicated when surgical treatment is not feasible for all lesions."
+    }
+   ],
+   "name": "CO2 laser",
+   "use": "Treating many basal cell carcinomas in one session",
+   "watch": "Reported in single patients only.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small trial in the UK, the gel was put on the whole face twice a day for 6 months. Later analyses suggested fewer new basal cell carcinomas needing surgery, with few side effects.",
+   "evidence": [
+    {
+     "src": "S32",
+     "quote": "We conducted a small randomized double-blinded phase IIA trial at two sites in the UK, to assess the clinical and molecular efficacy and adverse effects of 6 months of twice-daily application of patidegib topical gel to the entire face"
+    },
+    {
+     "src": "S32",
+     "quote": "Post hoc analyses suggested that patidegib topical gel reduced the number of new, surgically eligible BCCs and the level of HH signalling, with minimal adverse effects."
+    },
+    {
+     "src": "S32",
+     "quote": "Patidegib topical gel warrants further clinical development."
+    }
+   ],
+   "name": "Patidegib gel",
+   "use": "Reducing new basal cell carcinomas, using a gel on the skin",
+   "watch": "Small trial; more study is needed.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In 8 people with 27 basal cell carcinomas treated for 4 weeks, 13 lesions got the active cream. Of these, 3 cleared, 9 partly shrank and 1 did not respond. The cream did not irritate the skin.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "a total of 8 NBCCS patients presenting 27 BCCs were treated twice daily with 0.75% LDE225 cream or vehicle for 4 weeks."
+    },
+    {
+     "src": "S21",
+     "quote": "Of 13 LDE225-treated BCCs, 3 showed a complete, 9 a partial, and only 1 no clinical response."
+    },
+    {
+     "src": "S21",
+     "quote": "Application of 0.75% LDE225 cream was well tolerated and showed no skin irritation."
+    }
+   ],
+   "name": "LDE225 cream (a Hedgehog-blocking cream)",
+   "use": "Shrinking basal cell carcinomas",
+   "watch": "Very small, short study.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Trials of this retinoid cream found no evidence that it prevented or treated basal cell carcinomas in Gorlin syndrome. Only 6% of people had a preventive response.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "We found that only 6% of patients had a chemopreventive response and that only 6% of treated BCC target lesions were clinically cured. Our studies provide no evidence for either chemopreventive or chemotherapeutic effect of tazarotene against BCCs in patients with BCNS."
+    }
+   ],
+   "name": "Tazarotene cream",
+   "use": "Preventing or treating basal cell carcinomas",
+   "watch": "No benefit shown.",
+   "standing": "In trials"
+  },
+  {
+   "text": "One guideline says radiotherapy should generally be avoided in Gorlin syndrome, because of a higher risk of new basal cell carcinomas in the treated area. People who have had radiotherapy need longer, careful follow-up.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "For general medulloblastoma, combination therapy involving surgical resection, chemotherapy, and radiation therapy is often followed"
+    },
+    {
+     "src": "S3",
+     "quote": "Radiotherapy is relatively contraindicated in patients with BCNS, owing to the increased risk of BCCs in the irradiated area."
+    },
+    {
+     "src": "S5",
+     "quote": "Follow-up of patients treated with radiotherapy should be prolonged and thorough because of the risk of secondary malignancies."
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "Used for some cancers, such as medulloblastoma",
+   "watch": "Raised risk of new tumours in the treated area.",
+   "standing": "In use"
+  },
+  {
+   "text": "Options include removing the cyst, scraping the bone, opening the cyst to let it shrink, and in some cases removing part of the bone. Finding cysts early limits how much surgery affects the growing face and jaw.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "we performed a review regarding the existing jawbone protocols, treating simple enucleation, enucleation with bone curettage in association or not with topical use of cytotoxic chemicals, and \"en bloc\" resection followed by possible bone reconstruction, marsupialization, decompression, and cryotherapy."
+    },
+    {
+     "src": "S5",
+     "quote": "Even though these tumors grow slowly, their early detection is important in order to limit the impact of surgery on the growth and development of the maxillofacial complex."
+    },
+    {
+     "src": "S12",
+     "quote": "Notably, keratocystic odontogenic tumors have a particularly high risk of recurrence"
+    },
+    {
+     "src": "S24",
+     "quote": "Surgery frequently causes facial disfigurement and is not always curative."
+    },
+    {
+     "src": "S29",
+     "quote": "surgical procedures on syndromic-associated KCOTs should be performed with consideration of the weaker bone mass in such patients."
+    }
+   ],
+   "name": "Jaw cyst surgery",
+   "use": "Removing or shrinking jaw cysts",
+   "watch": "Cysts often come back, and surgery can affect how the face looks. Bone strength may be lower, which surgeons should take into account.",
+   "standing": "In use"
+  },
+  {
+   "text": "If a heart fibroma blocks blood flow and causes rhythm problems or heart failure, it needs to be removed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "If a cardiac fibroma results in ventricular outflow obstructions or chamber abolition, it may lead to conduction delays, arrhythmia or heart failure. In such cases, excision of the cardiac fibroma is necessary."
+    }
+   ],
+   "name": "Heart growth removal",
+   "use": "Cardiac fibromas that block blood flow",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Surgery is not advised when there are no symptoms. If surgery is needed and the woman hopes to have children, minimally invasive (keyhole) methods should be discussed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In the absence of gynaecological symptoms, surgical treatment is not advised as it may result in decreased fertility or early menopause by reducing the amount of viable ovarian tissue."
+    },
+    {
+     "src": "S3",
+     "quote": "When surgical treatment is indicated in patients with a fertility desire, they should be counselled about minimally invasive methods in order to maintain future reproductive options."
+    }
+   ],
+   "name": "Ovarian fibroma surgery",
+   "use": "Ovarian growths that cause symptoms",
+   "watch": "Surgery may reduce fertility or bring on an early menopause.",
+   "standing": "In use"
+  },
+  {
+   "text": "A recruiting registration study in the Netherlands is looking at how well vismodegib and sonidegib work, including in people with Gorlin syndrome, and is comparing the two.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "Oral Hedgehog Inhibitors in the Treatment of Basal Cell Carcinoma in the Netherlands: a Prospective Registration Study. Status: RECRUITING."
+    },
+    {
+     "src": "S37",
+     "quote": "The aim of this study is 1) to evaluate the effectiveness of oral HHIs in the treatment of laBCC, mBCC and BCNS patients and 2) to compare the oral HHIs vismodegib and sonidegib."
+    }
+   ],
+   "name": "Dutch registry of Hedgehog tablets",
+   "use": "Comparing vismodegib and sonidegib in real-world use",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Each child of a parent with Gorlin syndrome has a 50% chance of inheriting the gene change. Everyone who inherits it shows some signs, but how much it affects them varies a lot, even within one family.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "An autosomal dominant inheritance with 50% chance of passing on the mutated gene to offspring"
+    },
+    {
+     "src": "S7",
+     "quote": "Basal cell nevus syndrome is an autosomal dominant condition with complete penetrance and variable expressivity."
+    }
+   ],
+   "q": "Could our other children or future children have it?"
+  },
+  {
+   "text": "In 20 to 40% of people, the gene change is new and was not passed on by a parent.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In 20–40% of patients, the disorder is due to a de novo mutation"
+    }
+   ],
+   "q": "Neither parent has it. How did our child get it?"
+  },
+  {
+   "text": "Once the family's gene change is known, relatives can be tested, even before they have any symptoms. Which gene is involved (PTCH1 or SUFU) also changes the check-up plan. If a young child has a SUFU change, testing matters for relatives, especially brothers and sisters.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Knowing the causal familial mutation is helpful in providing (pre)symptomatic testing for family members. Furthermore, the specific gene involved ( PTCH1 or SUFU ) warrants a different follow‐up regime."
+    },
+    {
+     "src": "S5",
+     "quote": "identifying SUFU PVs in these young patients may have a major impact on familial genetic counseling and surveillance of young relatives carrying the PV, especially siblings"
+    }
+   ],
+   "q": "Can relatives be tested?"
+  },
+  {
+   "text": "Genetic counselling can include gene testing during pregnancy and is offered again when families are planning children.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Mutation analysis including prenatal testing Repeat at time of family planning decisions"
+    }
+   ],
+   "q": "Is testing during pregnancy possible?"
+  },
+  {
+   "text": "Testing is offered, not required. Some people choose 'not to know', which is an important right. Families should be offered time to think, and psychological support should be available.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "it is important to keep in mind that genetic testing remains offered to families, who might be willing to know but others can also prefer “not to know” which is a important right to defend."
+    },
+    {
+     "src": "S5",
+     "quote": "Finding such information can be stressful for children and their parents, and psychological support has to be proposed."
+    },
+    {
+     "src": "S5",
+     "quote": "Families should also be offered time to think about genetic issues before launching genetic tests"
+    }
+   ],
+   "q": "Do we have to be tested?"
+  },
+  {
+   "text": "Testing before symptoms can have social consequences, for example when taking out life insurance.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "presymptomatic testing can have social consequences (for example, when patients are taking out a life insurance policy)"
+    }
+   ],
+   "q": "Are there practical downsides to testing?"
+  },
+  {
+   "text": "As far as possible, children, even young ones, should be included in decisions about their genetic testing, with information suited to their age.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "As far as possible, children, even young ones, should be involved in the process of their genetic research, with information and precautions appropriate to their age."
+    }
+   ],
+   "q": "Should our child be involved?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Sunscreen can help prevent basal cell carcinomas (a common, slow-growing skin cancer) in Gorlin syndrome, and sun protection should be discussed at every visit. In a registry of 141 people, more sunburns were linked to how severe their basal cell carcinomas were over their lifetime.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Sunscreen use must be discussed frequently, as it can prevent the development of BCCs in patients with BCNS."
+    },
+    {
+     "src": "S3",
+     "quote": "Adequate sun‐protective measures are very important and should be discussed during every visit."
+    },
+    {
+     "src": "S31",
+     "quote": "A consecutive sample of the first 141 participants was included"
+    },
+    {
+     "src": "S31",
+     "quote": "Age and number of sunburns were significantly associated with the severity of lifetime BCC."
+    }
+   ],
+   "title": "Sun protection"
+  },
+  {
+   "text": "Care is needed even with X-rays used for diagnosis. X-ray tests that would not change treatment should be avoided as much as possible.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Therefore, it is necessary to be careful even when exposing the patients to radiation for diagnosis."
+    },
+    {
+     "src": "S3",
+     "quote": "Radiological examination for diagnostic criteria without therapeutic consequences should be avoided as much as possible."
+    }
+   ],
+   "title": "X-rays and radiation"
+  },
+  {
+   "text": "Many hospital visits and repeated operations can affect quality of life, and people often feel misunderstood by others. In a small survey of 18 people, half had significant depressive symptoms. In another small group of 19 people, quality of life was worse in those with more basal cell carcinomas. Psychological support and counselling after diagnosis is recommended for everyone with the condition and their families.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "patients will require many hospital visits and will undergo multiple (mutilating) surgical procedures. This can have a substantial impact on quality of life."
+    },
+    {
+     "src": "S3",
+     "quote": "Furthermore, patients often feel misunderstood by society, their employer and friends or family."
+    },
+    {
+     "src": "S26",
+     "quote": "Depressive symptomatology was determined with the Center for Epidemiological Studies Depression Scale (CES-D), completed by 18 participants."
+    },
+    {
+     "src": "S26",
+     "quote": "suggested that 50% of participants had significant depressive symptomatology"
+    },
+    {
+     "src": "S27",
+     "quote": "The median number of BCC in the 19 individuals studied was 17.5"
+    },
+    {
+     "src": "S27",
+     "quote": "The QoL is adversely correlated with increased BCC burden."
+    },
+    {
+     "src": "S3",
+     "quote": "Psychological evaluation for support and counselling after the diagnosis is recommended for all patients (and their families)."
+    }
+   ],
+   "title": "Mental health"
+  },
+  {
+   "text": "Children may have a higher chance of developmental delay, so their development should be watched. Spotting delay early means support can be put in place when needed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Children with BCNS may have an increased risk of developmental delay."
+    },
+    {
+     "src": "S3",
+     "quote": "Physicians should be aware of the possible increased risk of developmental delay and monitor the development of children with BCNS."
+    },
+    {
+     "src": "S3",
+     "quote": "Early recognition of developmental delay can ensure that adequate intervention and/or support is available when needed."
+    }
+   ],
+   "title": "School and development"
+  },
+  {
+   "text": "Ovarian growths usually do not affect fertility. Surgery when there are no symptoms is not advised, because it may reduce fertility. A study is now asking people with inherited skin conditions about their needs when deciding about having children.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The ovarian fibromas are usually asymptomatic, do not affect fertility and rarely cause ovarian torsion."
+    },
+    {
+     "src": "S3",
+     "quote": "In the absence of gynaecological symptoms, surgical treatment is not advised as it may result in decreased fertility or early menopause by reducing the amount of viable ovarian tissue."
+    },
+    {
+     "src": "S36",
+     "quote": "The goal of this observational study is to understand the perspectives and needs of patients with genodermatoses and their partners who wish to have children, regarding their decision-making process and their consideration of reproductive options."
+    }
+   ],
+   "title": "Fertility and pregnancy"
+  },
+  {
+   "text": "Care from a team of specialists, ideally in one centre, reduces the number of hospital trips. A case manager can help make sure no check-up is missed. In one UK survey, only 15% of people had their care managed by such a team.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Multidisciplinary care in the same (academic) centre decreases the burden of multiple visits to the hospital. Moreover, a case manager can play an important role in counselling patients and can ensure that patients receive all the necessary surveillance appointments."
+    },
+    {
+     "src": "S3",
+     "quote": "In a national survey in the UK, the care of only 15% of patients with BCNS was managed by a multidisciplinary team."
+    }
+   ],
+   "title": "Organising care"
+  },
+  {
+   "text": "Skin cancers become more common with age, while new jaw cysts tend to become less common after 30. From age 22, jaw follow-up can move to the dentist.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "the cumulative incidence of BCC was 13% in males and 12% in females by age 20, 76,5% in females and 80% in males by age 50"
+    },
+    {
+     "src": "S3",
+     "quote": "It has been reported that the development of OKCs tends to decrease after the age of 30 years."
+    },
+    {
+     "src": "S3",
+     "quote": "After the age of 22 years, follow‐up can be continued by the dentist"
+    }
+   ],
+   "title": "Getting older"
+  },
+  {
+   "text": "One laboratory and bone-density study found weaker bones in people with Gorlin syndrome than in people of the same age and sex. Its authors suggest checking bone density to help prevent osteoporosis.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "bone mineral density tests showed that patients with NBCCS exhibit weak bone mass compared with sex- and age-matched controls."
+    },
+    {
+     "src": "S29",
+     "quote": "Thus, bone mineral density monitoring is critical for patients with NBCCS for prevention of osteoporosis."
+    }
+   ],
+   "title": "Bone strength"
+  }
+ ],
+ "differ": [
+  {
+   "q": "How many signs are needed for a diagnosis?",
+   "a": {
+    "text": "One guideline accepts one major sign plus a genetic result, two major signs, or one major plus two minor signs.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "the diagnosis of BCNS can be established based on: (i) one major criterion and genetic confirmation; (ii) two major criteria or (iii) one major criterion and two minor criteria"
+     }
+    ]
+   },
+   "b": {
+    "text": "The European childhood cancer group lists two major signs plus one minor, or one major plus three minor, or a confirmed PTCH1 or SUFU gene change.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "discussed during a workshop of the Host Genome Working Group of the European branch of the International Society of Pediatric Oncology (SIOPE HGWG)"
+     },
+     {
+      "src": "S5",
+      "quote": "Diagnosis of Gorlin syndrome requires Two major diagnostic criteria and one minor diagnostic criterion or one major and three minor diagnostic criteria Identification of a heterozygous germline PTCH1 or SUFU pathogenic variant on molecular genetic testing"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How often should jaw X-rays be done?",
+   "a": {
+    "text": "One guideline advises checking for jaw cysts with an X-ray or MRI every 2 years from age 8, only for people with a PTCH1 change.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "From the age of 8 years, only patients with a heterozygous PTCH1 mutation should be screened for OKCs every 2 years using an OPG/MRI."
+     }
+    ]
+   },
+   "b": {
+    "text": "The European childhood cancer group advises dental checks starting at age 2 and a yearly jaw X-ray from around age 8, for people with a PTCH1 change only.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "discussed during a workshop of the Host Genome Working Group of the European branch of the International Society of Pediatric Oncology (SIOPE HGWG)"
+     },
+     {
+      "src": "S5",
+      "quote": "Odontogenic keratocyst screening, based on odontologic examination, should begin at age 2 with annual orthopantogram beginning around age 8 for PTCH1 PV carriers only."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should women without symptoms have pelvic scans?",
+   "a": {
+    "text": "One guideline does not strictly advise ovarian scans for women without symptoms. It recommends a scan if there is tummy pain or irregular periods.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "Gynaecological ultrasound examination and surveillance in nonsymptomatic patients is not strictly advised. In cases of abdominal complaints such as pain or menstrual irregularities, female patients should undergo gynaecological ultrasound examination to investigate the presence of an ovarian fibroma."
+     }
+    ]
+   },
+   "b": {
+    "text": "The European childhood cancer group recommends at least one pelvic scan at about 18 for women with a PTCH1 change, and a first scan at age 10 for girls with a SUFU change.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "discussed during a workshop of the Host Genome Working Group of the European branch of the International Society of Pediatric Oncology (SIOPE HGWG)"
+     },
+     {
+      "src": "S5",
+      "quote": "For females with GS associated with a PTCH1 PV in whom the risk is probably around 5%, we recommend at least one pelvic ultrasound performed at the end of adolescence (18y). In patients with a SUFU PV, a first pelvic ultrasound is recommended at 10 years of age"
+     }
+    ]
+   }
+  },
+  {
+   "q": "When should skin checks start?",
+   "a": {
+    "text": "One guideline advises a yearly full skin check, including skin not exposed to the sun, until the first basal cell carcinoma appears. It notes the first one can appear in early childhood.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "The first BCC can develop during early childhood."
+     },
+     {
+      "src": "S3",
+      "quote": "Total body inspection, including nonsun‐exposed sites, is recommended annually until the development of the first BCC."
+     }
+    ]
+   },
+   "b": {
+    "text": "The European childhood cancer group advises yearly skin checks from age 10 with a PTCH1 change and from age 20 with a SUFU change.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "discussed during a workshop of the Host Genome Working Group of the European branch of the International Society of Pediatric Oncology (SIOPE HGWG)"
+     },
+     {
+      "src": "S5",
+      "quote": "a yearly skin examination by an experienced dermatologist should be offered in both groups of patients. The age of starting should be 10 years for PTCH1 -PV carriers and 20 years for patients with SUFU PVs."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How often does gene testing find a PTCH1 change?",
+   "a": {
+    "text": "One guideline says a PTCH1 change is found in 50 to 70% of people.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "A mutation in the PTCH1 gene can be detected in 50–70% of patients, depending on the clinical symptoms specified."
+     }
+    ]
+   },
+   "b": {
+    "text": "A review says PTCH1 detection rates were over 90%.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "The detection rates of PTCH1 mutations were over 90%"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How high is the brain tumour risk with a SUFU change?",
+   "a": {
+    "text": "A review says medulloblastoma (a childhood brain tumour) was found in 33% of people with a SUFU change, compared with under 2% of people with a PTCH1 change.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "The prevalence of medulloblastoma in GS is significantly higher in patients with the SUFU gene mutation (33%) than in patients with the patched 1 ( PTCH1 ) gene mutation (<2%)"
+     }
+    ]
+   },
+   "b": {
+    "text": "The European childhood cancer group estimates the risk at around 8 to 9%, and notes that most SUFU changes were found in children who already had this tumour.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "discussed during a workshop of the Host Genome Working Group of the European branch of the International Society of Pediatric Oncology (SIOPE HGWG)"
+     },
+     {
+      "src": "S5",
+      "quote": "In patients with germline SUFU PVs, in whom the risk of medulloblastoma is estimated to be around 8–9%"
+     },
+     {
+      "src": "S5",
+      "quote": "whereas most SUFU variants described so far were identified in young children with medulloblastoma"
+     }
+    ]
+   }
+  },
+  {
+   "q": "When was vismodegib first approved in the US?",
+   "a": {
+    "text": "One review gives January 2012.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "The US Food and Drug Administration (FDA) approval for vismodegib (Erivedge ® ) was obtained in January 2012."
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review gives 2013.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "leading in 2013 to FDA approval of the first hedgehog pathway-targeted small molecule, vismodegib"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Just after diagnosis",
+   "qs": [
+    "Which gene change does our child have, and how does that change the check-up plan?",
+    "Which specialists will we see, and can appointments be grouped on the same day?",
+    "Who should we contact if we notice something worrying between appointments?",
+    "Can we be referred for psychological support as a family?"
+   ]
+  },
+  {
+   "when": "Planning check-ups and treatment",
+   "qs": [
+    "Which scans does our child need, and how can X-rays be kept to a minimum?",
+    "Will brain scans need sedation or anaesthesia, and what does that involve?",
+    "What are the options for treating skin cancers other than surgery, and which suit our situation?",
+    "Are there any clinical trials we could consider?"
+   ]
+  },
+  {
+   "when": "Growing up and family planning",
+   "qs": [
+    "How should we talk with our child about the condition at different ages?",
+    "How will care change when our child moves to adult services?",
+    "Should brothers, sisters or other relatives be offered testing?",
+    "What options are there if we or our child want to have children in future?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is still unclear how much low-dose X-rays add to DNA damage in people with Gorlin syndrome.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, the extent to which low‐dose radiation (such as X‐rays, < 0·05 Gy) contributes to DNA damage is still unclear."
+    }
+   ]
+  },
+  {
+   "text": "It has not been shown that finding medulloblastoma early through scans improves outcomes. These scans often need a general anaesthetic in young children, and the risks of anaesthesia to young children's development are still debated.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The impact of early detection of medulloblastoma on the outcome of these tumors has not been demonstrated thus far."
+    },
+    {
+     "src": "S3",
+     "quote": "Screening for medulloblastoma using magnetic resonance imaging (MRI) often requires general anaesthesia in young children."
+    },
+    {
+     "src": "S3",
+     "quote": "The risks related to general anaesthesia in global development in young children are still under debate."
+    }
+   ]
+  },
+  {
+   "text": "The risk of basal cell carcinoma in adults with a SUFU change has not yet been estimated.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The risk of BCC in adult patients with germline SUFU mutations has not been estimated yet."
+    }
+   ]
+  },
+  {
+   "text": "Whether the current check-up schedules actually work still needs to be studied.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Prospective evaluation of evidence of the effectiveness of these surveillance recommendations is required."
+    }
+   ]
+  },
+  {
+   "text": "Results from an international trial comparing them with a dummy treatment are needed to know whether Hedgehog-blocking creams and gels work and are safe.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Topical HPIs have been developed, but results of an international placebo‐controlled trial are required in order to be able to make claims about the efficacy and safety of this new medication."
+    }
+   ]
+  },
+  {
+   "text": "It is not known whether removing tummy (mesenteric) cysts eases tummy symptoms.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Surgical excision of cysts has been performed, but it is unknown whether this leads to a decrease in abdominal complaints."
+    }
+   ]
+  },
+  {
+   "text": "Whether screening for meningiomas that cause no symptoms does more good than harm is still debated.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The benefit and harms of screening for asymptomatic meningioma is still a matter of debate"
+    }
+   ]
+  },
+  {
+   "text": "Other, rarer tumours such as sarcomas have been reported. How much their risk is increased in Gorlin syndrome has not been established.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "A wide spectrum of other tumors has been reported, such as sarcomas, including rhabdomyosarcomas"
+    },
+    {
+     "src": "S5",
+     "quote": "Due to their extreme rarity, the relative risk of these tumors in patients with GS has not been established."
+    }
+   ]
+  }
+ ]
+}

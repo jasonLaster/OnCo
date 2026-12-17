@@ -1,0 +1,1367 @@
+{
+ "hub": "tenosynovial-giant-cell-tumour",
+ "orpha": "66627",
+ "slug": "tenosynovial-giant-cell-tumor",
+ "name": "Tenosynovial giant cell tumor",
+ "synonyms": [
+  "Diffuse-type GCT",
+  "Diffuse-type giant cell tumor",
+  "TGCT",
+  "TSGCT"
+ ],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:66627",
+   "url": "https://www.orpha.net/en/disease/detail/66627",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Healey 2020: Management of Tenosynovial Giant Cell Tumor: A Neoplastic and Inflammatory Disease",
+   "url": "https://doi.org/10.5435/jaaosglobal-d-20-00028",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Vaynrub 2022: Pexidartinib in the Management of Advanced Tenosynovial Giant Cell Tumor: Focus on Patient Selection and Special Considerations",
+   "url": "https://doi.org/10.2147/ott.s345878",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Chandra 2021: Arthroscopic Versus Open Management of Diffuse-Type Tenosynovial Giant Cell Tumor of the Knee: A Meta-analysis of Retrospective Cohort Studies",
+   "url": "https://doi.org/10.5435/jaaosglobal-d-21-00217",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Bernthal 2022: Complementary Effects of Surgery and Pexidartinib in the Management of Patients with Complex Diffuse-Tenosynovial Giant Cell Tumor",
+   "url": "https://doi.org/10.1155/2022/7768764",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Bredell 2015: Tenosynovial, diffuse type giant cell tumor of the temporomandibular joint, diagnosis and management of a rare tumor",
+   "url": "https://doi.org/10.14740/jocmr1872w",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Palmerini 2025: Medical Management of Tenosynovial Giant Cell Tumor",
+   "url": "https://doi.org/10.1007/s11912-025-01679-x",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Bakota-Morrison 2023: [Diagnosis and management of tenosynovial giant cell tumor]",
+   "url": "https://doi.org/10.53738/revmed.2023.19.854.2330",
+   "kind": "guideline"
+  },
+  "S11": {
+   "label": "Gouin 2017: Localized and diffuse forms of tenosynovial giant cell tumor (formerly giant cell tumor of the tendon sheath and pigmented villonodular synovitis)",
+   "url": "https://doi.org/10.1016/j.otsr.2016.11.002",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Brahmi 2016: Current Systemic Treatment Options for Tenosynovial Giant Cell Tumor/Pigmented Villonodular Synovitis: Targeting the CSF1/CSF1R Axis",
+   "url": "https://doi.org/10.1007/s11864-015-0385-x",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Monestime 2020: Pexidartinib (TURALIO™): The First FDA-Indicated Systemic Treatment for Tenosynovial Giant Cell Tumor",
+   "url": "https://doi.org/10.1007/s40268-020-00314-3",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Robert 2022: Update on Tenosynovial Giant Cell Tumor, an Inflammatory Arthritis With Neoplastic Features",
+   "url": "https://doi.org/10.3389/fimmu.2022.820046",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Siegel 2021: Treatment, recurrence rates and follow-up of Tenosynovial Giant Cell Tumor (TGCT) of the foot and ankle-A systematic review and meta-analysis",
+   "url": "https://doi.org/10.1371/journal.pone.0260795",
+   "kind": "review"
+  },
+  "S19": {
+   "label": "Tap 2019: Pexidartinib versus placebo for advanced tenosynovial giant cell tumour (ENLIVEN): a randomised phase 3 trial",
+   "url": "https://doi.org/10.1016/s0140-6736(19)30764-0",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Ehrenstein 2017: Tenosynovial Giant Cell Tumor: Incidence, Prevalence, Patient Characteristics, and Recurrence. A Registry-based Cohort Study in Denmark",
+   "url": "https://doi.org/10.3899/jrheum.160816",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Gelderblom 2024: CSF1R Inhibition in Patients with Advanced Solid Tumors or Tenosynovial Giant Cell Tumor: A Phase I Study of Vimseltinib",
+   "url": "https://doi.org/10.1158/1078-0432.ccr-24-0103",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Healey 2023: Pexidartinib Provides Modest Pain Relief in Patients With Tenosynovial Giant Cell Tumor: Results From ENLIVEN",
+   "url": "https://doi.org/10.1097/corr.0000000000002335",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Van 2021: Pexidartinib improves physical functioning and stiffness in patients with tenosynovial giant cell tumor: results from the ENLIVEN randomized clinical trial",
+   "url": "https://doi.org/10.1080/17453674.2021.1922161",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Wagner 2025: Long-term efficacy and safety of pexidartinib in patients with tenosynovial giant cell tumor: final results of the ENLIVEN study",
+   "url": "https://doi.org/10.1093/oncolo/oyae345",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Palmerini 2023: Tenosynovial Giant Cell Tumor Observational Platform Project (TOPP) Registry: A 2-Year Analysis of Patient-Reported Outcomes and Treatment Strategies",
+   "url": "https://doi.org/10.1093/oncolo/oyad011",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Desai 2025: A phase 4, multicenter, global clinical study to evaluate discontinuation and rechallenge of pexidartinib in patients with tenosynovial giant cell tumor previously treated with pexidartinib",
+   "url": "https://doi.org/10.1002/cncr.35634",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "NCT07315841: Accuracy of Indocyanine Green (ICG) Fluorescence Imaging in Tenosynovial Giant Cell Tumor Surgery",
+   "url": "https://clinicaltrials.gov/study/NCT07315841",
+   "kind": "trial"
+  },
+  "S34": {
+   "label": "NCT07707882: Neoadjuvant Pimicotinib Combined With Surgery Versus Upfront Surgery for Diffuse Tenosynovial Giant Cell Tumor",
+   "url": "https://clinicaltrials.gov/study/NCT07707882",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "FDA label: Turalio",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b0ec4bf-b2ac-49ee-96af-7740ad3f2e16",
+   "kind": "label"
+  },
+  "S43": {
+   "label": "FDA label: ROMVIMZA",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f73c7a62-9601-4df0-810f-100f515d79ea",
+   "kind": "label"
+  },
+  "S44": {
+   "label": "FDA label: PIMJETMI",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17b6ec50-69c8-4849-802d-cf0a6e425373",
+   "kind": "label"
+  },
+  "S45": {
+   "label": "FDA label: Turalio",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24c5a6f1-b640-4d14-b44b-dd293ed002b1",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Tenosynovial giant cell tumour (TGCT) is a rare, usually non-cancerous growth in the lining of joints, bursae (small fluid sacs) and tendon sheaths. It causes pain, swelling and stiffness. Surgery is the main treatment, but the diffuse (spread-out) form often comes back. Some medicines are approved in the United States for when surgery is not a good option.",
+  "evidence": [
+   {
+    "src": "S5",
+    "quote": "Tenosynovial giant cell tumor (TGCT) is a rare, usually benign neoplasm derived from the synovium. TGCT affects joints, bursae, and tendon sheaths causing symptoms that include pain, inflammation, and joint stiffness"
+   },
+   {
+    "src": "S7",
+    "quote": "Surgery is the primary treatment option for tenosynovial giant cell tumor (TGCT), but there is a high risk of recurrence and associated morbidity, particularly for patients with advanced D-TGCT."
+   },
+   {
+    "src": "S7",
+    "quote": "For an alternative to surgery, the CSF1R inhibitors pexidartinib and vimseltinib are approved in the United States for TGCT"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "TGCT is a rare, locally aggressive and typically benign tumour of joints, bursae and tendon sheaths. Since the 2013 WHO reclassification it has been split into localised TGCT (a single nodule; formerly giant cell tumour of tendon sheath) and diffuse TGCT (multiple nodules throughout the synovium; formerly pigmented villonodular synovitis). The localised form makes up 80 to 90% of cases and most often affects the tendon sheaths of the radial three digits. The diffuse form makes up 10 to 20% and mainly affects large joints, most commonly the knee, hip and ankle.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Tenosynovial giant cell tumors (TGCTs) are rare, locally aggressive, typically benign neoplasms of joints, bursae, and tendon sheaths."
+    },
+    {
+     "src": "S3",
+     "quote": "In 2013, the World Health Organization reclassified diffuse pigmented villonodular synovitis (PVNS) as “diffuse-type giant cell tumor” and what was formerly known as giant cell tumor of tendon sheath (GCT-TS) as localized TGCT. Put concretely, localized TGCT presents as a single nodule, while diffuse TGCT manifests as multiple nodules throughout the synovial layer."
+    },
+    {
+     "src": "S3",
+     "quote": "Diffuse TGCT typically impacts larger joints—most commonly the knee, hip, and ankle—and constitutes 10–20% of TGCT cases."
+    },
+    {
+     "src": "S3",
+     "quote": "Significantly more common is localized TGCT, which accounts for 80–90% of all TGCT cases and is most frequently observed in the tendon sheaths of radial three digits."
+    }
+   ]
+  },
+  {
+   "text": "The disease is driven by overexpression of colony-stimulating factor 1 (CSF1), most often caused by the t(1;2) (CSF1;COL6A3) translocation. Only 2 to 16% of tumour cells overexpress CSF1. Most of the tumour mass is made up of non-neoplastic CSF1R-expressing macrophages recruited by those cells (a 'landscape effect'). This is the reason for treatments that block CSF1R.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "TGCT has been found to overexpress colony-stimulating factor 1 (CSF1), most commonly as a result of the chromosomal translocation t(1;2) (CSF1;COL6A3)."
+    },
+    {
+     "src": "S3",
+     "quote": "However, the tumor consists chiefly of non-neoplastic macrophages that express the CSF1 receptor (CSF1R); only 2–16% of tumor cells overexpress CSF1, suggesting that the immune infiltrate recruited by CSF1 makes up most of the tumor mass."
+    },
+    {
+     "src": "S4",
+     "quote": "Overexpression of CSF-1 has been purported to recruit CSF1R-expressing macrophages, thus creating a “landscape” effect of tumor proliferation from nonneoplastic cells."
+    },
+    {
+     "src": "S3",
+     "quote": "The role of CSF1 as the neoplastic driver makes inhibition of the CSF1 pathway an opportune target for pharmacological control of this disease."
+    }
+   ]
+  },
+  {
+   "text": "In a Danish registry study of 2087 people with localised and 574 with diffuse TGCT, incidence was 30.3 and 8.4 per million person-years respectively. Median age at diagnosis was 47 years. The ten-year risk of recurrence was 9.8% after localised and 19.1% after diffuse disease.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "We identified 2087 patients with L-TGCT and 574 patients with D-TGCT. Their incidence rates per million person-years were 30.3 (95% CI 29.1-31.7) and 8.4 (95% CI 7.7-9.1), respectively."
+    },
+    {
+     "src": "S20",
+     "quote": "Median age at diagnosis was 47 years. Ten-year risk of recurrence was 9.8% (95% CI 8.4-11.3%) after L-TGCT and 19.1% (95% CI 15.7-22.7%) after D-TGCT."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Orphanet, a European rare disease database, estimates that between 1 and 5 in every 10 000 people in Europe have it at any one time.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Europe: 1-5 / 10 000."
+    }
+   ],
+   "value": "1-5 / 10 000"
+  },
+  {
+   "text": "Most people (80 to 90%) have the localised form, a single lump. Only about 10 to 20% have the diffuse form, which spreads through the joint lining and more often comes back after surgery.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Significantly more common is localized TGCT, which accounts for 80–90% of all TGCT cases"
+    },
+    {
+     "src": "S3",
+     "quote": "Diffuse TGCT typically impacts larger joints—most commonly the knee, hip, and ankle—and constitutes 10–20% of TGCT cases."
+    },
+    {
+     "src": "S3",
+     "quote": "Put concretely, localized TGCT presents as a single nodule, while diffuse TGCT manifests as multiple nodules throughout the synovial layer."
+    },
+    {
+     "src": "S9",
+     "quote": "Currently, the primary treatment approach is surgical, yielding satisfactory results with low recurrence rates in the localized forms, whereas the diffuse type displays high recurrence rates."
+    }
+   ],
+   "value": "10 to 20% diffuse"
+  },
+  {
+   "text": "Most people are diagnosed between the ages of 20 and 50. Men and women are affected about equally, but the diffuse form is more common in younger people and in women.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Most TGCTs are diagnosed in individuals between the ages of 20 and 50, and they occur at roughly the same frequency in men and women. However, diffuse TGCT tends to appear more commonly among younger patients and females."
+    }
+   ],
+   "value": "Ages 20 to 50"
+  },
+  {
+   "text": "The knee is the joint affected most often, in more than 70% of cases. Common signs are pain, fluid in the joint and the joint not working well.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The knee is the most affected joint (>70% of the cases); patients commonly present with pain, effusion, and joint dysfunction."
+    }
+   ],
+   "value": ">70% knee"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "The US label warns that pexidartinib can cause serious and possibly fatal liver injury, and that this can include severe itching. Among the first 609 people treated under its safety programme, 32 (5.3%) had a liver problem of concern, all within 71 days of their first dose. Liver blood tests are checked before starting, weekly for the first 8 weeks, and then less often.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "Hepatotoxicity, including liver failure and life-threatening vanishing bile duct syndrome (VBDS), ductopenia, and symptomatic cholestasis (including severe pruritus) can occur in patients treated with TURALIO and can occur despite monitoring and prompt drug cessation."
+    },
+    {
+     "src": "S42",
+     "quote": "Of the first 609 patients who received TURALIO under the REMS program, 32 (5.3%) developed a liver injury event of concern"
+    },
+    {
+     "src": "S42",
+     "quote": "These 32 patients developed liver toxicity within 71 days of the first dose of TURALIO"
+    },
+    {
+     "src": "S42",
+     "quote": "TURALIO can cause serious and potentially fatal liver injury"
+    },
+    {
+     "src": "S42",
+     "quote": "Monitor liver tests, including AST, ALT, total bilirubin, direct bilirubin, ALP, and gamma-glutamyl transferase (GGT) prior to initiation of TURALIO, weekly for the first 8 weeks, every 2 weeks for the next month and every 3 months thereafter."
+    }
+   ],
+   "sign": "Severe itching while taking pexidartinib (Turalio), especially in the first few months"
+  }
+ ],
+ "how": [
+  {
+   "text": "In a small number of cells in the joint lining, a change in the chromosomes (most often swapped pieces of chromosomes 1 and 2) makes the cells produce too much of a signal called CSF1.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "TGCT has been found to overexpress colony-stimulating factor 1 (CSF1), most commonly as a result of the chromosomal translocation t(1;2) (CSF1;COL6A3)."
+    },
+    {
+     "src": "S3",
+     "quote": "only 2–16% of tumor cells overexpress CSF1"
+    }
+   ]
+  },
+  {
+   "text": "This signal draws in immune cells called macrophages, as well as giant cells and bone-dissolving cells. These drawn-in cells make up most of the tumour.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "These immune cells, along with giant cells and osteoclasts, are recruited to the tumor by neoplastic cells that overexpress CSF1."
+    },
+    {
+     "src": "S3",
+     "quote": "However, the tumor consists chiefly of non-neoplastic macrophages that express the CSF1 receptor (CSF1R); only 2–16% of tumor cells overexpress CSF1, suggesting that the immune infiltrate recruited by CSF1 makes up most of the tumor mass."
+    }
+   ]
+  },
+  {
+   "text": "When CSF1 attaches to its receptor (CSF1R) on these cells, the tumour grows and the joint becomes inflamed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Subsequent interaction of CSF1 and CSF1R promotes the phenotypic shift from monocyte to macrophage, leading to further tumor growth and inflammation."
+    }
+   ]
+  },
+  {
+   "text": "The joint lining overgrows. Over time this can wear away cartilage and bone.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "a rare benign synovial neoplasm, which leads to overgrowth of the synovium lining joints, eventually resulting in cartilage loss and bone erosion"
+    }
+   ]
+  },
+  {
+   "text": "People notice pain, stiffness and swelling. There may be bleeding into the joint and, later, wear-and-tear arthritis (osteoarthritis).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Characteristic symptomatology and pathophysiologic changes include pain and stiffness in the affected joint, swelling, hemorrhagic joint effusions, periarticular erosions, cartilage degradation, and secondary osteoarthritis"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "TGCT can start in childhood or the teenage years. In one large analysis of the knee, the youngest person was 6 years old.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adolescent, Adult, Childhood."
+    },
+    {
+     "src": "S2",
+     "quote": "TGCTs have a wide clinical spectrum and affect patients of all ages."
+    },
+    {
+     "src": "S4",
+     "quote": "The mean age of our cohort was 38.8 years (range 6.0 to 83.0)."
+    }
+   ],
+   "age": "Childhood and adolescence",
+   "title": "Childhood and teenage years"
+  },
+  {
+   "text": "This is when most people are diagnosed. One source gives a median age of 40, and the diffuse form tends to appear at younger ages.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Most TGCTs are diagnosed in individuals between the ages of 20 and 50"
+    },
+    {
+     "src": "S5",
+     "quote": "This disease has a wide clinical spectrum capable of affecting patients of all ages but most commonly occurs in young adult females with a median age of 40 years"
+    },
+    {
+     "src": "S3",
+     "quote": "However, diffuse TGCT tends to appear more commonly among younger patients and females."
+    }
+   ],
+   "age": "About 20 to 50 years",
+   "title": "Young and middle adulthood"
+  },
+  {
+   "text": "In the diffuse form, wear-and-tear arthritis can develop over time. This can come from the disease itself or from repeated operations. The tumour can also come back years after treatment.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Diffuse TGCT frequently occurs concurrently with secondary osteoarthritis as a consequence of associated disease pathology or of the surgical management strategies themselves."
+    },
+    {
+     "src": "S16",
+     "quote": "recurrences occurred between 3 and 144 months, the vast majority (86%) within the first 5 years following intervention"
+    }
+   ],
+   "age": "Later adulthood",
+   "title": "Over the following years"
+  }
+ ],
+ "body": [
+  {
+   "text": "Joint pain affects most people. Swelling, stiffness, reduced movement and bleeding into the joint are also frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Arthralgia: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Joint swelling: Frequent (79-30%). Joint stiffness: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Joint hemorrhage: Frequent (79-30%)."
+    }
+   ],
+   "part": "Joints in general",
+   "name": "Pain, swelling, stiffness and bleeding"
+  },
+  {
+   "text": "In the knee, it often starts as swelling that comes and goes on its own and slowly becomes more painful.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "TGCT of the knee often presents as intermittent, spontaneous swelling that gradually progresses and becomes more painful."
+    }
+   ],
+   "part": "Knee",
+   "name": "Swelling that comes and goes"
+  },
+  {
+   "text": "In the hand, people usually notice a lump that is painless at first. It can grow and press painfully on nearby structures.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For TGCT of the hand, patients will commonly observe an initially painless mass that eventually grows and painfully impinges on surrounding anatomy."
+    }
+   ],
+   "part": "Hand and fingers",
+   "name": "A lump"
+  },
+  {
+   "text": "The diffuse form often affects large joints such as the hip, ankle and elbow, as well as the knee.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "D-TGCT frequently involves large joints such as the hip, ankle, elbow, or most commonly, the knee"
+    }
+   ],
+   "part": "Hip, ankle, elbow and other large joints",
+   "name": "Diffuse disease in large joints"
+  },
+  {
+   "text": "The tumour can wear away bone next to the joint. This is frequent. It can also damage cartilage and lead to wear-and-tear arthritis.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Joint stiffness: Frequent (79-30%). Osteolysis: Frequent (79-30%). Abnormality of the knee: Frequent (79-30%)."
+    },
+    {
+     "src": "S3",
+     "quote": "Characteristic symptomatology and pathophysiologic changes include pain and stiffness in the affected joint, swelling, hemorrhagic joint effusions, periarticular erosions, cartilage degradation, and secondary osteoarthritis"
+    }
+   ],
+   "part": "Bone and cartilage",
+   "name": "Erosion and arthritis"
+  },
+  {
+   "text": "Occasionally it affects the ear canal, and some people have hearing loss caused by sound not passing through properly (conductive hearing loss).",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of the auditory canal: Occasional (29-5%). Conductive hearing impairment: Occasional (29-5%)."
+    }
+   ],
+   "part": "Ear",
+   "name": "Hearing"
+  },
+  {
+   "text": "Very rarely it affects the jaw joint. In one reported case it caused swelling and difficulty opening the mouth.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Tenosynovial diffuse type giant cell tumor of the temporomandibular joint is very rare."
+    },
+    {
+     "src": "S6",
+     "quote": "Clinical presentation was swelling in the right condylar area and limited mouth opening"
+    }
+   ],
+   "part": "Jaw joint",
+   "name": "Jaw (temporomandibular joint)"
+  },
+  {
+   "text": "Rarely, TGCT takes a cancerous (malignant) form that can spread to lymph nodes and the lungs.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "It is important to note that TGCT can present, albeit rarely, in malignant form, with risk for metastasis to lymph nodes and the lungs."
+    }
+   ],
+   "part": "Lymph nodes and lungs",
+   "name": "Rare spread"
+  }
+ ],
+ "checks": [
+  {
+   "text": "In one report of three people, follow-up visits with a scan about 3 months after the main treatment, then MRI about every 6 months 'in accordance with current recommendations', were enough to pick up any regrowth. Extra visits may be needed if symptoms or side effects appear.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "After baseline intervention, these cases were followed with clinical and radiological MRI follow-up occurring approximately 3 months later."
+    },
+    {
+     "src": "S5",
+     "quote": "Thereafter and in accordance with current recommendations [], MRI follow-up visits occurred approximately every 6 months, which was sufficient for detection of any potential recurrences."
+    },
+    {
+     "src": "S5",
+     "quote": "Exceptions to these scheduled visits are dependent upon specific clinical presentations and/or patient complaints"
+    }
+   ],
+   "organ": "Affected joint",
+   "test": "Clinical review and MRI scan",
+   "who": "People who have had treatment for diffuse TGCT",
+   "start": "About 3 months after the main treatment",
+   "repeat": "approximately every 6 months"
+  },
+  {
+   "text": "After 3 to 6 months on a medicine, the team should check again whether surgery is now an option. If the disease is getting worse or symptoms are not improving, surgery should be reconsidered.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "After 3–6 months of systemic therapy, the patient should be re-evaluated for surgical candidacy; if the disease is progressing or symptoms are not improving, reconsideration of surgery is warranted."
+    }
+   ],
+   "organ": "Affected joint",
+   "test": "Review of whether surgery has become possible",
+   "who": "People taking a medicine such as pexidartinib",
+   "start": "After 3 to 6 months of medicine",
+   "repeat": "Not stated in the sources"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "An MRI scan is the main test. It shows a thickened joint lining with finger-like growths and dark patches caused by deposits from old bleeding. MRI is sometimes enough on its own to make the diagnosis.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "MRI is the benchmark for evaluating the disease, demonstrating a diffusely thickened synovium with villous finger-like projections."
+    },
+    {
+     "src": "S4",
+     "quote": "The synovium may show areas of hypointensity on T1-weighted and T2-weighted images from hemosiderin deposition"
+    },
+    {
+     "src": "S11",
+     "quote": "MRI is necessary and sometimes sufficient for diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "When the picture is unclear, a biopsy (taking a small sample of tissue) is needed. Examples are localised disease, disease in more than one part of a joint, or a scan that lacks the typical dark 'blooming' appearance.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In cases of uncertainty, such as localized disease or the presence of multiple diseases around a joint (eg, in the anterior and posterior knee compartments), or in the absence of a blooming artefact from MRI sequences (eg, susceptibility-weighted imaging or gradient echo and low B-value diffusion weighted imaging) a biopsy is needed to confirm diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "Under the microscope, the tissue shows large cells with many nuclei (giant cells) and immune cells with a foamy or pigmented look.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "On histologic evaluation, D-TGCT demonstrates multinucleated osteoclast-like giant cells, foamy macrophages, and hemosiderin-laden macrophages."
+    }
+   ]
+  },
+  {
+   "text": "It can be missed. In one reported jaw case, a fine-needle sample did not give the answer and an open biopsy was needed. In one reported knee case, the swelling was first treated as a cyst with fluid drainage and steroid injections, and TGCT was confirmed only about two years later.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Fine needle aspiration did not lead to a diagnosis and an open biopsy had to be performed."
+    },
+    {
+     "src": "S5",
+     "quote": "A 55-year-old male patient initially presented 2 years prior (at age 53 in 2017) with painful knee swelling and radiographs showing loose bodies. The patient was treated by aspirations of the cyst followed by subsequent cortisone injections, resulting in short-term improvement."
+    },
+    {
+     "src": "S5",
+     "quote": "Three weeks later, a left knee arthroscopy with total synovectomy confirmed D-TGCT"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "TGCT shares clinical, tissue and genetic features with rheumatoid arthritis. One difference is that TGCT usually affects a single joint.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "TGCT shows clinical, histological and genetic similarities with RA but affecting a single joint."
+    }
+   ],
+   "name": "Rheumatoid arthritis"
+  },
+  {
+   "text": "In one reported foot case of diffuse TGCT, a bone erosion near the big toe joint led doctors to consider gout as well. A needle biopsy showed TGCT.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "One month later, radiographs showed an erosion with associated edema and enhancement involving the medial first metatarsal head, and gout is also within the differential"
+    },
+    {
+     "src": "S5",
+     "quote": "In March of 2019, a core needle biopsy showed D-TGCT."
+    }
+   ],
+   "name": "Gout"
+  },
+  {
+   "text": "In one reported case, painful knee swelling with a cyst was treated by draining the cyst and steroid injections, which helped only for a short time. Keyhole surgery on the joint later confirmed TGCT.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "A 55-year-old male patient initially presented 2 years prior (at age 53 in 2017) with painful knee swelling and radiographs showing loose bodies."
+    },
+    {
+     "src": "S5",
+     "quote": "The patient was treated by aspirations of the cyst followed by subsequent cortisone injections, resulting in short-term improvement."
+    },
+    {
+     "src": "S5",
+     "quote": "Three weeks later, a left knee arthroscopy with total synovectomy confirmed D-TGCT"
+    }
+   ],
+   "name": "Knee cyst (Baker's cyst)"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "A tablet that blocks CSF1R. The US FDA approved it in August 2019. In the ENLIVEN trial of 120 people, the tumour shrank by a set amount in 39% of those on pexidartinib by week 25, compared with none on placebo. Physical function and stiffness also improved more than on placebo. In longer follow-up of 91 people, the response rate rose to 60.4%.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "TURALIO is indicated for the treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) associated with severe morbidity or functional limitations and not amenable to improvement with surgery."
+    },
+    {
+     "src": "S13",
+     "quote": "In August 2019, the FDA approved pexidartinib (TURALIO™, Daiichi Sankyo), the first systemic treatment option for adult patients with symptomatic tenosynovial giant cell tumor"
+    },
+    {
+     "src": "S13",
+     "quote": "Pexidartinib is an oral tyrosine kinase inhibitor with selective inhibition of colony-stimulating factor 1 receptor"
+    },
+    {
+     "src": "S19",
+     "quote": "The proportion of patients who achieved overall response was higher for pexidartinib than placebo at week 25 by RECIST (24 [39%] of 61 vs none of 59; absolute difference 39% [95% CI 27-53]"
+    },
+    {
+     "src": "S19",
+     "quote": "120 patients were randomly assigned to, and received, pexidartinib (n=61) or placebo (n=59)"
+    },
+    {
+     "src": "S23",
+     "quote": "Between baseline and week 25, greater improvements in physical function and stiffness were experienced by patients receiving pexidartinib than patients receiving placebo"
+    },
+    {
+     "src": "S24",
+     "quote": "Overall, 91 patients received pexidartinib. With a median follow-up of 31.2 (range: 2-66) months, ORR was 60.4% and 68.1% by RECIST and TVS, respectively."
+    },
+    {
+     "src": "S42",
+     "quote": "TURALIO can cause serious and potentially fatal liver injury and is available only through a restricted program under a Risk Evaluation and Mitigation Strategy (REMS)"
+    },
+    {
+     "src": "S45",
+     "quote": "Monitor liver tests, including AST, ALT, total bilirubin, direct bilirubin, ALP and gamma-glutamyl transferase (GGT), prior to initiation of TURALIO, weekly for the first 8 weeks, every 2 weeks for the next month and every 3 months thereafter."
+    },
+    {
+     "src": "S45",
+     "quote": "Administer TURALIO on an empty stomach, either 1 hour before or 2 hours after a meal or snack"
+    },
+    {
+     "src": "S2",
+     "quote": "Hair color changes (67% versus 3%)"
+    }
+   ],
+   "name": "Pexidartinib (Turalio)",
+   "use": "Adults with symptomatic TGCT that causes severe problems or limits function, and that surgery cannot improve.",
+   "watch": "It can cause serious, possibly fatal liver injury. It is only available through a restricted safety programme (REMS), with frequent liver blood tests. It must be taken on an empty stomach. Hair colour change is very common.",
+   "standing": "Approved"
+  },
+  {
+   "text": "A medicine that blocks CSF1R, taken twice a week, and approved in the United States for TGCT. In an early study of 32 people with TGCT unsuitable for surgery, the tumour shrank by a set amount in 72%. It was given for a median of 25.1 months.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "ROMVIMZA is indicated for treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) for which surgical resection will potentially cause worsening functional limitation or severe morbidity."
+    },
+    {
+     "src": "S7",
+     "quote": "the CSF1R inhibitors pexidartinib and vimseltinib are approved in the United States for TGCT"
+    },
+    {
+     "src": "S43",
+     "quote": "All patients received ROMVIMZA twice weekly until disease progression or unacceptable toxicity."
+    },
+    {
+     "src": "S21",
+     "quote": "This first-in-human, multicenter, open-label phase I/II study of vimseltinib in patients with malignant solid tumors (N = 37) or TGCT not amenable to surgery (N = 32)"
+    },
+    {
+     "src": "S21",
+     "quote": "In patients with TGCT, the median treatment duration was 25.1 months (range, 0.7-46.9), and the objective response rate as assessed by independent radiological review using RECIST version 1.1 was 72%."
+    },
+    {
+     "src": "S43",
+     "quote": "Hepatotoxicity: Elevated AST and ALT can occur. Evaluate liver tests prior to initiation of treatment and during treatment."
+    },
+    {
+     "src": "S43",
+     "quote": "Serious and fatal liver injury have not been observed with ROMVIMZA."
+    },
+    {
+     "src": "S43",
+     "quote": "Most common adverse reactions (incidence ≥20%), including laboratory abnormalities are increased AST, periorbital edema, fatigue, rash"
+    }
+   ],
+   "name": "Vimseltinib (Romvimza)",
+   "use": "Adults with symptomatic TGCT where surgery could make function worse or cause severe harm.",
+   "watch": "Raised liver enzymes can occur, so liver tests are needed before and during treatment. Serious or fatal liver injury has not been seen with this medicine. Common side effects include swelling around the eyes, tiredness and rash.",
+   "standing": "Approved"
+  },
+  {
+   "text": "A once-daily medicine that blocks CSF1R and has a US FDA label for TGCT. In the MANEUVER trial, which included 63 people on the medicine, the tumour shrank by a set amount in 54% of people whose tumours could not be removed.",
+   "evidence": [
+    {
+     "src": "S44",
+     "quote": "PIMJETMI is indicated for the treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) for which surgical resection may cause worsening functional limitations or severe morbidity."
+    },
+    {
+     "src": "S44",
+     "quote": "All patients received PIMJETMI 50 mg daily until disease progression or unacceptable toxicity."
+    },
+    {
+     "src": "S44",
+     "quote": "The safety of PIMJETMI was evaluated in 63 adult patients with TGCT in MANEUVER"
+    },
+    {
+     "src": "S34",
+     "quote": "The phase III MANEUVER trial has verified its prominent tumor shrinkage effect and symptomatic improvement in patients with unresectable, symptomatic TGCT, with an objective response rate (ORR) of 54%."
+    },
+    {
+     "src": "S44",
+     "quote": "Hepatotoxicity : Elevated AST and ALT can occur. Evaluate liver tests prior to initiation of treatment and during treatment."
+    },
+    {
+     "src": "S44",
+     "quote": "The most common (>20%) adverse reactions were pruritus, rash, face edema, periorbital edema, fatigue, nausea, headache, and peripheral edema."
+    }
+   ],
+   "name": "Pimicotinib (Pimjetmi)",
+   "use": "Adults with symptomatic TGCT where surgery could make function worse or cause severe harm.",
+   "watch": "Raised liver enzymes can occur, so liver tests are needed before and during treatment. Common side effects include itching, rash, swelling of the face and around the eyes, tiredness, nausea and headache.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Surgery can cure TGCT. The localised form usually does well, with low rates of regrowth. The diffuse form often comes back: in 966 people with diffuse disease of large joints, 44% had regrowth after surgery.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Surgical resection continues to be the mainstay of treatment for patients with localized and diffuse TGCT."
+    },
+    {
+     "src": "S3",
+     "quote": "Otherwise, surgical excision should be pursued in cases in which a total or near total resection is possible."
+    },
+    {
+     "src": "S3",
+     "quote": "Surgical excision of TGCT can be curative. However, surgical intervention can be invasive and morbid for the patient and, especially in diffuse TGCT, does not eliminate the risk of recurrence."
+    },
+    {
+     "src": "S9",
+     "quote": "Currently, the primary treatment approach is surgical, yielding satisfactory results with low recurrence rates in the localized forms, whereas the diffuse type displays high recurrence rates."
+    },
+    {
+     "src": "S3",
+     "quote": "966 patients with histologically proven diffuse-type TGCT of large joint who were treated with surgery in 31 sarcoma reference centers between 1990 and 2017"
+    },
+    {
+     "src": "S3",
+     "quote": "Tumor recurred in 44% of patients by follow up"
+    },
+    {
+     "src": "S3",
+     "quote": "Complete synovectomy is generally the first-choice method, although it often results in significant postoperative scarring and joint stiffness, particularly after an open approach. Additional postoperative morbidity may include hemarthrosis, joint instability, neurologic injury, thromboembolic disease, and wound healing complications."
+    },
+    {
+     "src": "S3",
+     "quote": "An international multicenter review by Mastboom et al found that 12% of TGCT patients treated with surgery experienced surgical complications"
+    }
+   ],
+   "name": "Surgery to remove the tumour (excision or synovectomy)",
+   "use": "The main treatment, especially when all or nearly all of the tumour can be removed.",
+   "watch": "Removing the joint lining often leaves scarring and stiffness. Other risks include bleeding into the joint, nerve injury, blood clots and wound problems. In a large multicentre review, 12% had surgical complications.",
+   "standing": "In use"
+  },
+  {
+   "text": "Studies suggest that replacing the joint while removing all of the lining leads to less regrowth than surgery alone. Even so, regrowth remains common.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Studies suggest that joint replacement combined with complete synovectomy is associated with lower recurrence rates than surgery alone"
+    },
+    {
+     "src": "S3",
+     "quote": "Nevertheless, the recurrence rate after joint replacement and synovectomy remains high"
+    },
+    {
+     "src": "S3",
+     "quote": "prostheses implantation in the setting of diffuse TGCT has been linked with subsequent joint stiffness and high rates of revision"
+    }
+   ],
+   "name": "Joint replacement with removal of the joint lining",
+   "use": "Diffuse TGCT, replacing the joint and removing all of its lining in the same operation.",
+   "watch": "In diffuse TGCT, joint replacements have been linked with later stiffness and high rates of repeat surgery.",
+   "standing": "In use"
+  },
+  {
+   "text": "Radiotherapy after surgery has been linked with high rates of control in several reports. For example, 94% control was reported in one group with severe or recurrent disease, and 100% in a small group of 7 people.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Radiotherapies such as radiosynoviorthesis (RSO) and external beam radiotherapy (EBRT) have been employed as adjuncts to surgery."
+    },
+    {
+     "src": "S3",
+     "quote": "Postoperative radiotherapy is associated with high rates of local control: Griffin et al observed a 94% local control rate among patients with severe or recurrent TGCT; Berger et al reported a 100% local control rate in 7 patients at a mean follow-up of 29 months"
+    },
+    {
+     "src": "S3",
+     "quote": "Downstream sequelae and complications of EBRT include dermatological reactions, impaired wound healing, stiffness, and malignant transformation. The nature of these risks suggests that EBRT should be reserved for cases of symptomatic and recurrent diffuse TGCT for which other treatments are contraindicated or ineffectual"
+    }
+   ],
+   "name": "External beam radiotherapy",
+   "use": "Used alongside surgery, mainly for diffuse TGCT that keeps coming back.",
+   "watch": "Possible effects include skin reactions, slow wound healing, stiffness and a change to a cancer. Experts suggest keeping it for diffuse TGCT that keeps coming back when other treatments are unsuitable or have not worked.",
+   "standing": "In use"
+  },
+  {
+   "text": "Two knee studies found similar regrowth rates with and without it. One found no difference in physical or mental health, pain or satisfaction after an average of 7.3 years.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Both studies of adjuvant 90 yttrium RSO , reported similar rates of recurrence with and without RSO treatment in patients with diffuse disease in the knee"
+    },
+    {
+     "src": "S2",
+     "quote": "One of these studies also found no significant differences in overall physical health and mental health scores, perception of pain, and patient satisfaction after a mean follow-up of 7.3 years."
+    },
+    {
+     "src": "S3",
+     "quote": "The applicability of this approach is limited by its invasive nature, by the financial burden it poses, and by the associated risk of early onset arthritis, avascular necrosis, and healing complications."
+    }
+   ],
+   "name": "Radiosynoviorthesis (radioactive yttrium-90 injected into the joint)",
+   "use": "Sometimes added after surgery for diffuse disease.",
+   "watch": "It can bring early arthritis, bone death (avascular necrosis) and healing problems, and it is invasive and costly.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a look back at 62 people, the tumour shrank in 31% and stayed stable in 65%. A US cancer guideline (NCCN) lists it as an option.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "A retrospective cohort study (n = 62) reported a 31% ORR, including 4% CR and 27% PR, and 65% SD with once-daily oral imatinib in patients with advanced or recurrent diffuse TGCT."
+    },
+    {
+     "src": "S2",
+     "quote": "its administration to patients with TGCT would be off-label"
+    },
+    {
+     "src": "S2",
+     "quote": "As of August 2019, the National Comprehensive Cancer Network clinical practice guidelines for soft tissue sarcoma list only two systemic therapy agents for TGCT: pexidartinib as a category 1 recommendation and imatinib as a category 2A recommendation."
+    },
+    {
+     "src": "S2",
+     "quote": "The most commonly reported AEs were fatigue (50%), edema/fluid retention (48%), and nausea (34%)."
+    }
+   ],
+   "name": "Imatinib",
+   "use": "Advanced or recurring diffuse TGCT. Use for TGCT is off-label (not one of its approved uses).",
+   "watch": "Common side effects were tiredness (50%), swelling or fluid build-up (48%) and nausea (34%).",
+   "standing": "In use"
+  },
+  {
+   "text": "In a phase 2 study of 56 people, no tumours shrank by the required amount, but 90% stayed stable.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Gelderblom et al (n = 56; n = 51 evaluable for efficacy)"
+    },
+    {
+     "src": "S2",
+     "quote": "A phase 2 study of twice-daily oral nilotinib yielded no CRs or PRs, but a 90% rate of stable disease (SD) among patients with inoperable progressive or relapsing PVNS"
+    },
+    {
+     "src": "S2",
+     "quote": "Many patients (41%) had AEs requiring treatment modification and 11% of patients had various grade 3 or higher AEs deemed to be related to nilotinib treatment."
+    }
+   ],
+   "name": "Nilotinib",
+   "use": "Tested in diffuse TGCT that could not be operated on or kept coming back.",
+   "watch": "41% needed their treatment changed because of side effects.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Experts suggest pexidartinib before surgery may be used to try to reduce regrowth. A report of three people showed tumour shrinkage and symptom improvement when it was combined with surgery. This is very limited evidence.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The combined use of neoadjuvant pexidartinib therapy and surgical resection can be implemented in the algorithm above in an attempt to reduce the likelihood of recurrence."
+    },
+    {
+     "src": "S5",
+     "quote": "As demonstrated in the 3 cases reported here, pexidartinib treatment was effective in decreasing tumor size and improving symptoms"
+    },
+    {
+     "src": "S12",
+     "quote": "Another possible application of CSF1R inhibitors could be used either as a preoperative or postoperative therapy for patients with operable TGCT. However, we currently lack sufficient follow-up to adequately address these questions which will each require specific trial designs."
+    }
+   ],
+   "name": "Medicine before and/or after surgery",
+   "use": "Combined with surgery, to try to lower the chance of the tumour coming back.",
+   "watch": "There is not yet enough follow-up to know how well this works, and specific trials are needed.",
+   "standing": "In use"
+  },
+  {
+   "text": "Some people with few symptoms and no inflammatory joint changes can be watched rather than treated straight away.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Observation may be elected for patients with less-than-severe symptoms whose disease is not rapidly progressive."
+    },
+    {
+     "src": "S3",
+     "quote": "Watchful monitoring may be pursued in some patients who have minimal symptoms and lack inflammatory joint changes."
+    },
+    {
+     "src": "S3",
+     "quote": "The risk of monitoring without active intervention is irreversible destruction of articular and periarticular structures, with progressive pain and impairment, that may eventually necessitate joint replacement or, rarely, amputation."
+    }
+   ],
+   "name": "Watchful monitoring",
+   "use": "People with milder symptoms whose disease is not growing quickly.",
+   "watch": "Without treatment there is a risk of permanent damage to the joint and the tissues around it. Over time this may mean a joint replacement or, rarely, amputation.",
+   "standing": "In use"
+  },
+  {
+   "text": "A phase 2 trial, not yet recruiting, will compare pimicotinib followed by surgery with surgery alone.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "Neoadjuvant Pimicotinib Combined With Surgery Versus Upfront Surgery for Diffuse Tenosynovial Giant Cell Tumor. Status: NOT_YET_RECRUITING. Phase: PHASE2."
+    },
+    {
+     "src": "S34",
+     "quote": "Tests: Pimicotinib, Tumor resection surgery. Ages: 18 Years to any."
+    }
+   ],
+   "name": "Trial: pimicotinib before surgery versus surgery first",
+   "use": "Adults aged 18 and over with diffuse TGCT.",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A recruiting study is testing how accurately a dye given into a vein before surgery shows TGCT under a special camera during the operation.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "Accuracy of Indocyanine Green (ICG) Fluorescence Imaging in Tenosynovial Giant Cell Tumor Surgery. Status: RECRUITING."
+    },
+    {
+     "src": "S31",
+     "quote": "This study evaluates the diagnostic accuracy of Indocyanine Green (ICG) fluorescence imaging in visualizing Tenosynovial Giant Cell Tumor (TGCT) lesions during surgery."
+    },
+    {
+     "src": "S31",
+     "quote": "Patients diagnosed with TGCT will receive an intravenous injection of ICG prior to the operation to label tumor tissues."
+    },
+    {
+     "src": "S31",
+     "quote": "During the procedure, surgeons will use a near-infrared fluorescence imaging system to visualize the tumor and potential residual lesions in the surgical bed."
+    }
+   ],
+   "name": "Trial: fluorescent dye (ICG) to show tumour during surgery",
+   "use": "Helping surgeons see tumour and leftover tissue during an operation.",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A Japanese placebo-controlled phase 2 trial is testing this anti-inflammatory medicine.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "an ongoing Japanese randomized placebo-controlled double-blind phase 2 trial that is evaluating the nonsteroidal anti-inflammatory drug zaltoprofen in patients with diffuse TGCT and unresectable localized TGCT"
+    }
+   ],
+   "name": "Trial: zaltoprofen (an anti-inflammatory painkiller)",
+   "use": "Diffuse TGCT, and localised TGCT that cannot be removed.",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Men and women are affected at about the same rate overall. The diffuse form is more common in younger people and women.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "they occur at roughly the same frequency in men and women. However, diffuse TGCT tends to appear more commonly among younger patients and females."
+    }
+   ],
+   "q": "Who tends to get it?"
+  },
+  {
+   "text": "Yes, it can start in childhood. The medicines with US labels for TGCT are for adults, and the vimseltinib label says safety and effectiveness in children have not been established.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adolescent, Adult, Childhood."
+    },
+    {
+     "src": "S42",
+     "quote": "TURALIO is indicated for the treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) associated with severe morbidity or functional limitations and not amenable to improvement with surgery."
+    },
+    {
+     "src": "S43",
+     "quote": "ROMVIMZA is indicated for treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) for which surgical resection will potentially cause worsening functional limitation or severe morbidity."
+    },
+    {
+     "src": "S44",
+     "quote": "PIMJETMI is indicated for the treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) for which surgical resection may cause worsening functional limitations or severe morbidity."
+    },
+    {
+     "src": "S43",
+     "quote": "The safety and effectiveness of ROMVIMZA in pediatric patients have not been established."
+    }
+   ],
+   "q": "Can children have it?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Based on animal studies, pexidartinib may harm an unborn baby. Women who could become pregnant are advised to use non-hormonal contraception during treatment and for 1 month after, because it can stop hormonal contraception working. Breastfeeding is not advised during treatment and for at least 1 week after. Animal studies suggest it may affect fertility in men and women.",
+   "evidence": [
+    {
+     "src": "S45",
+     "quote": "Based on animal studies and its mechanism of action, TURALIO may cause fetal harm when administered to a pregnant woman."
+    },
+    {
+     "src": "S45",
+     "quote": "Advise females of reproductive potential to use effective non-hormonal contraception during treatment with TURALIO and for 1 month after the final dose. Counsel patients to use non-hormonal method(s) of contraception, since TURALIO can render hormonal contraceptives ineffective"
+    },
+    {
+     "src": "S45",
+     "quote": "advise women not to breastfeed during treatment with TURALIO and for at least 1 week after the final dose"
+    },
+    {
+     "src": "S3",
+     "quote": "Animal studies suggest a potential risk of infertility in both males and females, as well as a risk of fetal injury."
+    }
+   ],
+   "title": "Pregnancy, contraception and breastfeeding on pexidartinib"
+  },
+  {
+   "text": "Diffuse TGCT can have a real effect on daily life. A registry of 176 people, followed for 2 years, highlighted its impact on quality of life. Repeated operations can lower quality of life and sometimes cost some joint function. Patient support groups have helped raise awareness.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "This analysis describes the impact of D-TGCT at 2-year follow-up based on treatment strategies."
+    },
+    {
+     "src": "S27",
+     "quote": "A total of 176 patients (mean age: 43.5 years) were included in the full analysis set."
+    },
+    {
+     "src": "S27",
+     "quote": "These findings highlight the impact D-TGCT has on patient quality of life"
+    },
+    {
+     "src": "S12",
+     "quote": "Nevertheless, patients might have a significant decline in their quality of life due to multiple operations, which may sometimes result in a partial loss of function of the affected joint"
+    },
+    {
+     "src": "S7",
+     "quote": "Increased D-TGCT awareness and support through patient advocacy groups have helped to reshape the patient journey."
+    }
+   ],
+   "title": "Quality of life and wellbeing"
+  },
+  {
+   "text": "In the ENLIVEN trial, people on pexidartinib reported better physical function and less stiffness than those on placebo. The improvements lasted after 50 weeks of treatment.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Between baseline and week 25, greater improvements in physical function and stiffness were experienced by patients receiving pexidartinib than patients receiving placebo"
+    },
+    {
+     "src": "S23",
+     "quote": "Improvements were sustained after 50 weeks of pexidartinib treatment."
+    }
+   ],
+   "title": "Movement and function"
+  },
+  {
+   "text": "A small study followed thirty-two people who were benefiting from pexidartinib. The twenty-one who kept taking it did not get worse. Of the eleven who stopped, 54.5% saw the disease grow within 2 years. Three restarted, and restarting was safe and effective in them.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "In this small phase 4 study designed to evaluate outcomes in patients who stopped and restarted pexidartinib"
+    },
+    {
+     "src": "S29",
+     "quote": "This was a global, multicenter, phase 4 study that enrolled patients with TGCT who were experiencing clinical benefit from pexidartinib"
+    },
+    {
+     "src": "S29",
+     "quote": "Thirty-two patients were followed for 2 years: 21 chose to continue pexidartinib and did not experience disease progression, while 11 chose to stop pexidartinib; 54.5% of them had disease progression within 2 years. Three patients who stopped pexidartinib restarted treatment after their tumor size increased or their symptoms worsened. Restarting pexidartinib was safe and effective in these patients."
+    }
+   ],
+   "title": "Long-term medicine: stopping and restarting"
+  },
+  {
+   "text": "Diffuse TGCT can come back years later. In a review of foot and ankle TGCT that included 212 people with the diffuse form, diffuse disease came back in 21%, between 3 and 144 months after treatment, mostly within 5 years. Care is best given by a team experienced in this rare disease, often at specialist sarcoma centres.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Of these, 212 patients had a diffuse (dTGCT) and 170 a localized (lTGCT) TGCT."
+    },
+    {
+     "src": "S16",
+     "quote": "The overall complication rate was 24% in dTGCT, irrespective of the therapeutic procedure; the mean follow-up was 37.9±27.4 months with a recurrence rate of 21%, and recurrences occurred between 3 and 144 months, the vast majority (86%) within the first 5 years following intervention."
+    },
+    {
+     "src": "S16",
+     "quote": "Diffuse TGCTs of the foot and ankle region have a remarkable recurrence rate irrespective of therapeutic procedures, and most lesions reoccurred within 5"
+    },
+    {
+     "src": "S5",
+     "quote": "the best management of patients with D-TGCT involves a multidisciplinary therapeutic approach, which is most efficiently provided at sarcoma referral centers that will see a larger volume of patients with this rare disease"
+    }
+   ],
+   "title": "Getting older and long-term follow-up"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is open surgery better than keyhole (arthroscopic) surgery for diffuse TGCT of the knee?",
+   "a": {
+    "text": "A meta-analysis of 16 studies (1143 people) of diffuse TGCT of the knee found keyhole surgery carried 1.56 times the risk of regrowth compared with open surgery.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "A total of 16 studies evaluating 1143 patients with D-TGCT of the knee were included"
+     },
+     {
+      "src": "S4",
+      "quote": "Arthroscopic surgical management of D-TGCT of the knee in our study resulted in a 1.56 times risk of recurrence as compared with the open approach."
+     }
+    ]
+   },
+   "b": {
+    "text": "One review noted that in the two largest cohort studies, the apparent advantage of open surgery disappeared once other factors were taken into account.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "The two largest TGCT cohort studies , included in our review (and not included in previous systematic reviews) noted that the statistically significant improvements in LRFS associated with open versus arthroscopic surgery observed by univariate analyses disappeared following multivariate analyses."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Do the benefits of pexidartinib outweigh its liver risk?",
+   "a": {
+    "text": "The US FDA approved pexidartinib in 2019, and it is also approved in Taiwan and Korea.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "In August 2019, the FDA approved pexidartinib (TURALIO™, Daiichi Sankyo), the first systemic treatment option for adult patients with symptomatic tenosynovial giant cell tumor"
+     },
+     {
+      "src": "S24",
+      "quote": "Pexidartinib is approved in the US, Taiwan, and Korea for adults with symptomatic tenosynovial giant cell tumor (TGCT)"
+     }
+    ]
+   },
+   "b": {
+    "text": "The European medicines committee refused authorisation. It cited the liver risk and judged the symptom benefits not large enough and of unknown duration.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "However, the European Medicines Agency’s Committee for Medicinal Products for Human Use refused authorization for pexidartinib, citing the risk of hepatotoxicity and the committee’s belief that the symptomatic benefits were of insufficient degree and unknown duration."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does pexidartinib relieve pain?",
+   "a": {
+    "text": "One review described improvements in joint movement and pain across pexidartinib studies as encouraging.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "Rates of improvement in joint mobility, pain, and recurrence-free survival across studies of pexidartinib have been encouraging."
+     }
+    ]
+   },
+   "b": {
+    "text": "A detailed look at pain in the ENLIVEN trial found only a modest reduction in pain with pexidartinib. It said this was not enough to justify routine use for pain relief.",
+    "evidence": [
+     {
+      "src": "S22",
+      "quote": "The current study included planned primary and exploratory assessments of patient-assessed worst pain at the site of the tumor in the ENLIVEN trial."
+     },
+     {
+      "src": "S22",
+      "quote": "a modest reduction in pain, just larger than the MCID, may be an added benefit of pexidartinib in these patients, although the findings are insufficient to justify the routine use of pexidartinib for pain relief"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does adding radioactive joint injections (radiosynoviorthesis) after surgery reduce regrowth?",
+   "a": {
+    "text": "One review reported lower regrowth rates after surgery plus these injections (23 to 44%) than after surgery alone (44 to 72%).",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "Case reviews found that patients treated with RSO after surgery experienced a recurrence rate of 23–44%, compared with the 44–72% rate observed in patients treated with surgery only."
+     }
+    ]
+   },
+   "b": {
+    "text": "Radioactive yttrium put into the joint has been used alongside surgery. Two knee studies found similar regrowth rates in diffuse disease with and without it.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "Radiotherapies such as radiosynoviorthesis (RSO) and external beam radiotherapy (EBRT) have been employed as adjuncts to surgery."
+     },
+     {
+      "src": "S3",
+      "quote": "RSO most commonly involves implantation of colloid labeled with 90 yttrium into the target joint."
+     },
+     {
+      "src": "S2",
+      "quote": "Both studies of adjuvant 90 yttrium RSO , reported similar rates of recurrence with and without RSO treatment in patients with diffuse disease in the knee"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Just after diagnosis",
+   "qs": [
+    "Is this the localised or the diffuse form, and what does that mean for us?",
+    "Do we need a biopsy, or is the MRI enough to be sure?",
+    "Is there a specialist team experienced in this tumour that we should be referred to?",
+    "What are the options for us right now, including watching and waiting?"
+   ]
+  },
+  {
+   "when": "When deciding on treatment",
+   "qs": [
+    "Would open surgery, keyhole surgery or a combination be best for this joint, and why?",
+    "What are the chances it comes back after surgery, and what would we do then?",
+    "Would a tablet medicine be suitable, and what would the monitoring involve?",
+    "How might treatment affect plans for pregnancy, contraception or breastfeeding?"
+   ]
+  },
+  {
+   "when": "During follow-up",
+   "qs": [
+    "How often will we have check-ups and scans, and for how many years?",
+    "Which symptoms should make us get in touch before the next appointment?",
+    "Would physiotherapy help with stiffness and strength?",
+    "Are there clinical trials we could consider?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The best type of surgery has not been worked out, and it probably depends on where the tumour is.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The most appropriate form of surgery has not been identified and probably differs by tumor site and location."
+    }
+   ]
+  },
+  {
+   "text": "No study has yet directly compared medicines with surgery, and the best order and combination of treatments is still unclear.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "none have compared the outcomes with systemic treatment versus surgery"
+    },
+    {
+     "src": "S2",
+     "quote": "Questions remain regarding the optimal combination and sequencing of available therapies."
+    }
+   ]
+  },
+  {
+   "text": "How long to take pexidartinib, and the best long-term dosing schedule to avoid side effects that limit treatment, are not yet known.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "the appropriate long-term dosing schedule to avoid treatment-limiting toxicity has not yet been developed"
+    },
+    {
+     "src": "S3",
+     "quote": "As the risks associated with this medication are well-documented, the optimal duration of use is unknown"
+    }
+   ]
+  },
+  {
+   "text": "Why pexidartinib causes a particular kind of liver injury is unknown, and it cannot be predicted who will get it.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "The mechanism of cholestatic hepatotoxicity is unknown and its occurrence cannot be predicted."
+    }
+   ]
+  },
+  {
+   "text": "The natural course of TGCT varies and is not well studied, so it is hard to predict how it will behave without treatment.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "the variable course of TGCT and the lack of good data on its natural history make formulating accurate predictions difficult"
+    }
+   ]
+  }
+ ]
+}

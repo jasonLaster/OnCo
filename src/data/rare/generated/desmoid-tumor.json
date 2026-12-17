@@ -1,0 +1,1432 @@
+{
+ "hub": "desmoid-tumour",
+ "orpha": "873",
+ "slug": "desmoid-tumor",
+ "name": "Desmoid tumor",
+ "synonyms": [
+  "Aggressive fibromatosis",
+  "Desmoid type fibromatosis"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:873",
+   "url": "https://www.orpha.net/en/disease/detail/873",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Kasper 2017: An update on the management of sporadic desmoid-type fibromatosis: a European Consensus Initiative between Sarcoma PAtients EuroNet (SPAEN) and European Organization for Research and Treatment of Cancer (EORTC)/Soft Tissue and Bone Sarcoma Group (STBSG)",
+   "url": "https://doi.org/10.1093/annonc/mdx323",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Kasper 2015: Management of sporadic desmoid-type fibromatosis: a European consensus approach based on patients' and professionals' expertise - a sarcoma patients EuroNet and European Organisation for Research and Treatment of Cancer/Soft Tissue and Bone Sarcoma Group initiative",
+   "url": "https://doi.org/10.1016/j.ejca.2014.11.005",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Braschi-Amirfarzan 2016: Role of Imaging in Management of Desmoid-type Fibromatosis: A Primer for Radiologists",
+   "url": "https://doi.org/10.1148/rg.2016150153",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Riedel 2022: Evolving strategies for management of desmoid tumor",
+   "url": "https://doi.org/10.1002/cncr.34332",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Duazo-Cassin 2019: Breast desmoid tumor management in France: toward a new strategy",
+   "url": "https://doi.org/10.1007/s10549-019-05245-5",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Janssen 2017: Meta-analysis of the influence of surgical margin and adjuvant radiotherapy on local recurrence after resection of sporadic desmoid-type fibromatosis",
+   "url": "https://doi.org/10.1002/bjs.10477",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Garcia-Ortega 2020: Desmoid-Type Fibromatosis",
+   "url": "https://doi.org/10.3390/cancers12071851",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Skubitz 2017: Biology and Treatment of Aggressive Fibromatosis or Desmoid Tumor",
+   "url": "https://doi.org/10.1016/j.mayocp.2017.02.012",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Federman 2022: Molecular pathogenesis of desmoid tumor and the role of γ-secretase inhibition",
+   "url": "https://doi.org/10.1038/s41698-022-00308-1",
+   "kind": "review"
+  },
+  "S20": {
+   "label": "Kummar 2017: Clinical Activity of the γ-Secretase Inhibitor PF-03084014 in Adults With Desmoid Tumors (Aggressive Fibromatosis)",
+   "url": "https://doi.org/10.1200/jco.2016.71.1994",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Penel 2017: Surgical versus non-surgical approach in primary desmoid-type fibromatosis patients: A nationwide prospective cohort from the French Sarcoma Group",
+   "url": "https://doi.org/10.1016/j.ejca.2017.06.017",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Skapek 2013: Safety and efficacy of high-dose tamoxifen and sulindac for desmoid tumor in children: results of a Children's Oncology Group (COG) phase II study",
+   "url": "https://doi.org/10.1002/pbc.24457",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Keus 2013: Results of a phase II pilot study of moderate dose radiotherapy for inoperable desmoid-type fibromatosis--an EORTC STBSG and ROG study (EORTC 62991-22998)",
+   "url": "https://doi.org/10.1093/annonc/mdt254",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Constantinidou 2009: Pegylated liposomal doxorubicin, an effective, well-tolerated treatment for refractory aggressive fibromatosis",
+   "url": "https://doi.org/10.1016/j.ejca.2009.08.016",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Jo 2014: A prospective multicenter phase II study of sunitinib in patients with advanced aggressive fibromatosis",
+   "url": "https://doi.org/10.1007/s10637-013-0059-0",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Cassidy 2020: Association of MRI T2 Signal Intensity With Desmoid Tumor Progression During Active Observation: A Retrospective Cohort Study",
+   "url": "https://doi.org/10.1097/sla.0000000000003073",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "NCT01898416: Safety and Efficacy Study Using 5-ALA Oral Administration as an Adjuvant Therapy on the Rate of Local Tumor Recurrence in Patients Who Have Desmoids Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT01898416",
+   "kind": "trial"
+  },
+  "S32": {
+   "label": "NCT05949099: Study of Cryoablation and Nirogacestat for Desmoid Tumor",
+   "url": "https://clinicaltrials.gov/study/NCT05949099",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "NCT06355921: A Prospective Clinical Study on the Safety and Efficacy of Radiofrequency Ablation for the Treatment of Patients With Desmoid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT06355921",
+   "kind": "trial"
+  },
+  "S35": {
+   "label": "NCT04871282: A Study of AL102 in Patients With Progressing Desmoid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT04871282",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT07541430: A Study in Adults With Desmoid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07541430",
+   "kind": "trial"
+  },
+  "S39": {
+   "label": "NCT06081400: Cryoablation Versus Medical Therapy in Desmoid Tumors Progressing After Watchful Waiting",
+   "url": "https://clinicaltrials.gov/study/NCT06081400",
+   "kind": "trial"
+  },
+  "S40": {
+   "label": "FDA label: OGSIVEO",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f172e6ff-3190-41b0-b95a-58a7ef9e9e1e",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "A desmoid tumour is a rare growth of fibrous, scar-like tissue. It can grow into nearby tissue but does not spread to distant parts of the body. Some grow, some stay the same and some shrink on their own, so most people now start with close watching and pain care.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "Desmoid-type fibromatosis is a rare and locally aggressive monoclonal, fibroblastic proliferation characterized by a variable and often unpredictable clinical course."
+   },
+   {
+    "src": "S5",
+    "quote": "is a clonal fibroblastic proliferation arising in deep soft tissue and is characterized by infiltrative growth and a tendency toward recurrence but an inability to metastasize"
+   },
+   {
+    "src": "S11",
+    "quote": "Macroscopically DT are firm and gray or whitish, resembling scar tissue."
+   },
+   {
+    "src": "S4",
+    "quote": "ranging from indolent tumors that can undergo spontaneous regression to aggressive tumors with a tendency toward local invasion and recurrence"
+   },
+   {
+    "src": "S5",
+    "quote": "because spontaneous regressions are known to occur without treatment. Consequently, active surveillance in conjunction with pain management is now recommended for most patients."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Desmoid tumour (also called aggressive fibromatosis or desmoid-type fibromatosis) is a clonal fibroblastic proliferation of deep soft tissue. It grows into surrounding tissue and tends to come back locally, but it cannot metastasise. Estimated incidence is 5 to 6 per million per year. It is most common at age 30 to 40, and about 70% of cases are in women.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Also called: Aggressive fibromatosis; Desmoid type fibromatosis."
+    },
+    {
+     "src": "S5",
+     "quote": "is a clonal fibroblastic proliferation arising in deep soft tissue and is characterized by infiltrative growth and a tendency toward recurrence but an inability to metastasize"
+    },
+    {
+     "src": "S11",
+     "quote": "Estimated incidence is 5–6 cases per 1,000,000 habitants per year and is more prevalent in 30–40 year-old patients."
+    },
+    {
+     "src": "S5",
+     "quote": "DTs occur predominantly in women (approximately 70% of cases)"
+    }
+   ]
+  },
+  {
+   "text": "About 85 to 90% of tumours carry a mutation in the β-catenin gene (CTNNB1). T41A, S45F and S45P make up roughly 50%, 25% and 9% of these. About 5 to 10% of cases arise in familial adenomatous polyposis (FAP). β-catenin and APC mutations appear to be mutually exclusive, so a β-catenin wild-type tumour should raise suspicion of FAP and prompt further work-up such as colonoscopy. In four independent studies, S45F was linked to a higher risk of recurrence after resection.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Approximately 85%–90% of DF harbors mutations in the β -catenin gene, leading to nuclear accumulation of β -catenin protein"
+    },
+    {
+     "src": "S2",
+     "quote": "activating mutations in CTNNB1 (the gene encoding β -catenin ) were confined to DF"
+    },
+    {
+     "src": "S2",
+     "quote": "Although T41A and S45F are by far the most common mutations in DF accounting for roughly 50% and 25%, respectively, S45P is the third most common mutation at around 9%"
+    },
+    {
+     "src": "S2",
+     "quote": "Approximately 5%–10% arises in the context of familial adenomatous polyposis (FAP)"
+    },
+    {
+     "src": "S2",
+     "quote": "Catenin mutations and APC mutations appear to be mutually exclusive in DF, thus, detection of a somatic β -catenin mutation may help to exclude a syndromal condition"
+    },
+    {
+     "src": "S2",
+     "quote": "β -catenin wildtype status in DF should raise suspicion for FAP, with more extensive diagnostic clinical work-up (e.g. colonoscopy)."
+    },
+    {
+     "src": "S2",
+     "quote": "A significant correlation between β -catenin S45F mutation and an increased risk of recurrence after resection was observed in four independent studies"
+    }
+   ]
+  },
+  {
+   "text": "Before any treatment, the diagnosis must be confirmed on tissue, using a core needle biopsy rather than an open biopsy. Some reference centres report misdiagnosis rates of 30 to 40% at first work-up. An expert soft tissue pathologist should confirm the diagnosis, with mutation analysis in uncertain cases. MRI is the main imaging test.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The histopathologic confirmation of DF is mandatory before initiating treatment. A diagnosis of DF can be readily established on core biopsies using 14G or 16G needles, while neither incisional nor excisional biopsy is recommended as the initial diagnostic modality."
+    },
+    {
+     "src": "S2",
+     "quote": "some reference centers have reported rates of misdiagnosed cases as high as 30%–40% during initial work-up"
+    },
+    {
+     "src": "S2",
+     "quote": "we strongly recommend that DF diagnosis should be confirmed by an expert soft tissue pathologist and ideally mutational analysis should be strongly considered in diagnostically equivocal or uncertain cases"
+    },
+    {
+     "src": "S2",
+     "quote": "MRI is the mainstay of imaging in DF and can be used for diagnosis, local staging and follow-up"
+    }
+   ]
+  },
+  {
+   "text": "Consensus guidance makes watch-and-wait the first approach for newly diagnosed patients. Spontaneous regression is seen in 20 to 30% of cases. Treatment usually starts when the tumour is shown to be growing on several scans in a row, for example three. A multidisciplinary expert team should make these decisions.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "There is clear consensus that a conservative watch and wait strategy should be the front-line approach to newly diagnosed patients, irrespective of existing pain or other clinical symptoms"
+    },
+    {
+     "src": "S2",
+     "quote": "Spontaneous regressions are observed in as many as 20%–30% of cases"
+    },
+    {
+     "src": "S2",
+     "quote": "In most cases, the strategy is switched to a definitive treatment in the case of an objective tumor size progression in multiple (e.g. three) consecutive images"
+    },
+    {
+     "src": "S3",
+     "quote": "all patients should be discussed in a multidisciplinary setting in centres or professional networks with a specific expertise in the disease"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "About 5 to 6 people in every million are diagnosed each year, so it is rare.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Estimated incidence is 5–6 cases per 1,000,000 habitants per year and is more prevalent in 30–40 year-old patients."
+    }
+   ],
+   "value": "5 to 6 per million"
+  },
+  {
+   "text": "It is most often found in people in their thirties.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Estimated incidence is 5–6 cases per 1,000,000 habitants per year and is more prevalent in 30–40 year-old patients."
+    }
+   ],
+   "value": "30 to 40 years"
+  },
+  {
+   "text": "Most people with desmoid tumours are women. The risk of a tumour starting or growing seems higher during and after pregnancy.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "DTs occur predominantly in women (approximately 70% of cases), and the risk of DT development or progression appears to increase during and after pregnancy."
+    }
+   ],
+   "value": "About 70% women"
+  },
+  {
+   "text": "In up to 20 to 30% of cases, the tumour shrinks on its own without treatment.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Spontaneous regressions are observed in as many as 20%–30% of cases"
+    }
+   ],
+   "value": "20 to 30%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Tumours inside the tummy can grow without symptoms until they are large. They can then block the bowel, cut off its blood supply, or rarely tear the bowel or bleed. Complications like a blockage or a tear can need an operation straight away, so get urgent medical help.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Those in the intra-abdominal location grow asymptomatic until they reach large dimensions, causing intestinal obstruction, ischemia, and rarely even perforations or bleeding"
+    },
+    {
+     "src": "S2",
+     "quote": "In distinct clinical situations such as complications (occlusion, perforation etc. with or without systematic resection of all the mass) or major cosmetic issues patients can be operated upfront."
+    }
+   ],
+   "sign": "Signs of a blocked bowel or bleeding from the gut in someone with a desmoid tumour inside the tummy"
+  },
+  {
+   "text": "Diarrhoea can happen with this medicine and is sometimes severe. The team can treat it with anti-diarrhoea medicine and may change the dose.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "Diarrhea, sometimes severe, can occur in patients treated with OGSIVEO"
+    },
+    {
+     "src": "S40",
+     "quote": "Monitor patients and manage using antidiarrheal medications. Modify dose as recommended"
+    }
+   ],
+   "sign": "Severe diarrhoea while taking nirogacestat (OGSIVEO)"
+  }
+ ],
+ "how": [
+  {
+   "text": "Most desmoid tumours occur on their own (sporadic) and have a change in a gene called CTNNB1. A smaller number follow a hereditary pattern linked to a change in a gene called APC. Both lead to a build-up of a protein called β-catenin inside the cells.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Most cases present in a sporadic pattern and are characterized by a mutation in the CTNNB1 gene; while 5-15% show a hereditary pattern associated with APC gene mutation, both resulting in abnormal β-catenin accumulation within the cell."
+    }
+   ]
+  },
+  {
+   "text": "Either change makes a protein called β-catenin build up inside the cells. This switches on genes that help the cells multiply.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "When mutated, abnormal stabilization and accumulation of β-catenin results, which in turn binds to the TBL1/TBLR1 protein, stimulating the expression of genes in the Wnt/APC/β-catenin pathway, including proliferation factors such as S100A4 or CTHRC1."
+    },
+    {
+     "src": "S11",
+     "quote": "In FAP associated DT, a non-functional APC gene is generated resulting in the excessive accumulation of intracellular β catenin. It stimulates genes such as cyclin-D1 or c-MYC that provoke cell proliferation and differentiation that culminate in the development of DT"
+    }
+   ]
+  },
+  {
+   "text": "The extra cells and the tough fibres (collagen) they make form a firm lump, a bit like a wound in the middle of healing. Injury and pregnancy have been linked to these tumours.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "DTF shows a poorly circumscribed proliferation of myofibroblast-like cells with variable collagen deposition, similar to the proliferative phase of wound healing, and DTF has been associated with trauma and pregnancy."
+    },
+    {
+     "src": "S11",
+     "quote": "Macroscopically DT are firm and gray or whitish, resembling scar tissue."
+    }
+   ]
+  },
+  {
+   "text": "The lump can grow into nearby muscle, organs and bone, and press on blood vessels and nerves.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "They may infiltrate adjacent organs, compress blood vessels and nerves, erode bones, invade muscle, and cause bowel obstructions."
+    }
+   ]
+  },
+  {
+   "text": "The symptoms depend on where the tumour is, how big it is and how fast it grows.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The variety of symptoms is in direct relation to the site, size, and progression speed."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Desmoid tumours can start in the teenage years. In one children's study, 78% of patients were aged 10 to 18.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adolescent, Adult."
+    },
+    {
+     "src": "S22",
+     "quote": "Fifty-nine eligible patients were enrolled from 2004 to 2009; 78% were 10-18 years old."
+    }
+   ],
+   "age": "Adolescence",
+   "title": "Teenage years"
+  },
+  {
+   "text": "In people with FAP, desmoid tumours often come earlier, up to 10 years earlier. They also tend to be larger, more numerous and more active.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "FAP-related DTs commonly face a more aggressive course and present with larger, multifocal tumors up to 10 years earlier than the sporadic variant"
+    }
+   ],
+   "age": "Up to 10 years earlier than usual",
+   "title": "Earlier in people with FAP"
+  },
+  {
+   "text": "This is the age when desmoid tumours are most often found.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Estimated incidence is 5–6 cases per 1,000,000 habitants per year and is more prevalent in 30–40 year-old patients."
+    }
+   ],
+   "age": "30 to 40 years",
+   "title": "Young adulthood"
+  },
+  {
+   "text": "In women of childbearing age, tumours seem to grow faster than in men or in women after the menopause. The risk of a tumour starting or growing appears higher during and after pregnancy.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Women of childbearing age appear to have greater DT growth rates than men or postmenopausal women, and menopause as well as tamoxifen have previously been associated with DT regression."
+    },
+    {
+     "src": "S5",
+     "quote": "DTs occur predominantly in women (approximately 70% of cases), and the risk of DT development or progression appears to increase during and after pregnancy."
+    }
+   ],
+   "age": "Women of childbearing age",
+   "title": "Childbearing years and pregnancy"
+  },
+  {
+   "text": "When a tumour grows, it usually does so in the first months of watching, and rarely after three years. About half settle down, on average after 14 to 19 months.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Approximately 50% of the cases enter a stabilization period in an average of 14 to 19 months. When progressive disease presents, it is usually in the first months of observation and is rarely seen after three years of follow-up."
+    }
+   ],
+   "age": "First years after diagnosis",
+   "title": "The first years after diagnosis"
+  },
+  {
+   "text": "The menopause has been linked to desmoid tumours shrinking.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Women of childbearing age appear to have greater DT growth rates than men or postmenopausal women, and menopause as well as tamoxifen have previously been associated with DT regression."
+    }
+   ],
+   "age": "Menopause onwards",
+   "title": "After the menopause"
+  }
+ ],
+ "body": [
+  {
+   "text": "Tumours in the arms or legs usually cause symptoms, especially near nerves and blood vessels. These can include pain, pins and needles, and less movement in a joint, which can make walking harder.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Tumors located in the limbs usually are symptomatic, especially when they grow nearby or infiltrate the neurovascular bundle, generating paresthesias, pain or polyneuropathies."
+    },
+    {
+     "src": "S5",
+     "quote": "Those with DT in the extremities may have pain and a limited range of motion that causes ambulatory difficulties."
+    }
+   ],
+   "part": "Arms and legs",
+   "name": "Pain, tingling and stiff joints"
+  },
+  {
+   "text": "Tumours inside the tummy may cause no symptoms until they are big. They can then block the bowel or, rarely, cause bleeding or a tear. Tummy pain is common.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Those in the intra-abdominal location grow asymptomatic until they reach large dimensions, causing intestinal obstruction, ischemia, and rarely even perforations or bleeding"
+    },
+    {
+     "src": "S1",
+     "quote": "Abdominal pain: Frequent (79-30%)."
+    }
+   ],
+   "part": "Inside the tummy",
+   "name": "Bowel problems"
+  },
+  {
+   "text": "Orphanet lists swelling of a kidney (hydronephrosis) as an occasional sign.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Signs and how often they occur: Hydronephrosis: Occasional (29-5%)."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Hydronephrosis"
+  },
+  {
+   "text": "A tumour can wear away nearby bone.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "They may infiltrate adjacent organs, compress blood vessels and nerves, erode bones, invade muscle, and cause bowel obstructions."
+    }
+   ],
+   "part": "Bones",
+   "name": "Bone damage"
+  },
+  {
+   "text": "Desmoid tumours can grow in the breast. In a French study of 17 people whose breast tumours were watched at first, 15 needed no other treatment.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "ASG included 17 patients (27%). Their median follow-up was 42.2 (0-214) months, and 15 patients (88.2%) did not require any additional treatment."
+    }
+   ],
+   "part": "Breast",
+   "name": "Breast desmoid tumours"
+  },
+  {
+   "text": "Desmoid tumours can affect every part of life. People can feel anxious from diagnosis onwards because of uncertainty about the choices.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Patients with this disease are affected in all spheres (physical, social, cognitive and emotional). In addition, they are susceptible to periods of anxiety from diagnosis and during treatment due to uncertainty about therapeutic options"
+    }
+   ],
+   "part": "Mind and wellbeing",
+   "name": "Anxiety and quality of life"
+  }
+ ],
+ "checks": [
+  {
+   "text": "During watch-and-wait, the European consensus recommends a first check within 8 to 12 weeks. After that, checks are every 3 months in the first year, every 6 months to year five, then once a year. Scans should preferably be MRI with contrast.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The first clinical and/or radiologic re-evaluation should be done within 8–12 weeks, then every 3 months in the first year, then 6 monthly up to the fifth year, and yearly thereafter."
+    },
+    {
+     "src": "S2",
+     "quote": "The time interval for a watch and wait approach could be 1–2 years and patients should be closely followed, preferably using contrast enhanced MRI."
+    },
+    {
+     "src": "S3",
+     "quote": "all patients should be discussed in a multidisciplinary setting in centres or professional networks with a specific expertise in the disease"
+    }
+   ],
+   "organ": "The tumour",
+   "test": "Clinical check and scan, preferably MRI with contrast",
+   "who": "Specialist multidisciplinary desmoid/sarcoma team",
+   "start": "Within 8 to 12 weeks of diagnosis",
+   "repeat": "Every 3 months in the first year, then 6 monthly up to the fifth year, and yearly thereafter"
+  },
+  {
+   "text": "A newer guidance review suggests checks every 3 to 6 months for at least 2 to 3 years, then every 6 to 12 months. Checks are more often if the tumour is in a critical place such as the head and neck or the mesentery (the tissue holding the bowel).",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Patients should be monitored by clinical symptoms and MRI (or CT if MRI is not possible) at 3‐month to 6‐month intervals for at least 2–3 years and every 6–12 months thereafter, with shorter intervals if tumors are located at critical sites such as head and neck or mesentery."
+    }
+   ],
+   "organ": "The tumour",
+   "test": "Symptom check and MRI (CT if MRI is not possible)",
+   "who": "Specialist multidisciplinary team",
+   "start": "From diagnosis",
+   "repeat": "At 3‐month to 6‐month intervals for at least 2 to 3 years and every 6 to 12 months thereafter, with shorter intervals at critical sites"
+  },
+  {
+   "text": "If the tumour does not have the usual CTNNB1 change, the consensus says FAP should be suspected. More tests should follow, such as a camera test of the bowel (colonoscopy).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "β -catenin wildtype status in DF should raise suspicion for FAP, with more extensive diagnostic clinical work-up (e.g. colonoscopy)."
+    }
+   ],
+   "organ": "Bowel",
+   "test": "Further checks for FAP, such as colonoscopy",
+   "who": "Specialist team",
+   "start": "If the tumour does not carry a CTNNB1 change",
+   "repeat": "Not stated"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "A tissue sample must confirm the diagnosis before any treatment. It is best taken with a core needle, not by cutting the lump open or removing it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The histopathologic confirmation of DF is mandatory before initiating treatment. A diagnosis of DF can be readily established on core biopsies using 14G or 16G needles, while neither incisional nor excisional biopsy is recommended as the initial diagnostic modality."
+    }
+   ]
+  },
+  {
+   "text": "It is often mistaken for something else at first. Some specialist centres report 30 to 40% of cases misdiagnosed at first, which can mean a long wait for the right diagnosis. An expert soft tissue pathologist should confirm it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "some reference centers have reported rates of misdiagnosed cases as high as 30%–40% during initial work-up"
+    },
+    {
+     "src": "S2",
+     "quote": "DF diagnosis is often hampered by misdiagnosis resulting in a long timeframe from first symptoms until correct diagnosis."
+    },
+    {
+     "src": "S2",
+     "quote": "we strongly recommend that DF diagnosis should be confirmed by an expert soft tissue pathologist and ideally mutational analysis should be strongly considered in diagnostically equivocal or uncertain cases"
+    }
+   ]
+  },
+  {
+   "text": "A stain for β-catenin can also be positive in other tumours. Testing the tumour for a CTNNB1 change is more specific. Very sensitive gene testing (next-generation sequencing) is preferred, but cost and access can limit its use.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Noteworthy, nuclear accumulation of β -catenin on immunostaining has been observed in non-DF soft tissue neoplasms as well, while activating mutations in CTNNB1 (the gene encoding β -catenin ) were confined to DF in the differential diagnostic setting compared with other soft tissue neoplasms"
+    },
+    {
+     "src": "S5",
+     "quote": "Next‐generation sequencing is preferable to Sanger sequencing, and all of codons 32 through 49 should be sequenced. In practice, however, access or financial considerations often limit its use."
+    }
+   ]
+  },
+  {
+   "text": "MRI is the main scan. CT is often used to follow tumours inside the tummy, and ultrasound is the scan of choice in pregnancy. Scans alone cannot tell a desmoid tumour apart from other soft tissue tumours.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "MRI is the mainstay of imaging in DF and can be used for diagnosis, local staging and follow-up"
+    },
+    {
+     "src": "S11",
+     "quote": "CT is considered the study of choice in the follow-up of patients with intra-abdominal desmoid tumors"
+    },
+    {
+     "src": "S11",
+     "quote": "Ultrasound (US) serves as the initial evaluation especially for tumors in the extremities or abdominal wall. It is the study of choice for pregnant patients and to guide biopsies."
+    },
+    {
+     "src": "S5",
+     "quote": "Imaging alone cannot distinguish DTs from other soft tissue tumors."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Sarcoma is a cancer of soft tissue that can look similar. An expert soft tissue pathologist needs to look at a tissue sample to tell them apart.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "An analysis of a biopsy specimen by an expert soft tissue pathologist is needed to distinguish DT from other neoplasms, such as lymphoma or sarcoma."
+    }
+   ],
+   "name": "Sarcoma"
+  },
+  {
+   "text": "Lymphoma is a cancer of the immune system that can also be confused with a desmoid tumour. A tissue sample checked by an expert pathologist tells them apart.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "An analysis of a biopsy specimen by an expert soft tissue pathologist is needed to distinguish DT from other neoplasms, such as lymphoma or sarcoma."
+    }
+   ],
+   "name": "Lymphoma"
+  },
+  {
+   "text": "In people with FAP, a PET-CT scan may help tell a returning cancer, which usually takes up more tracer, from a desmoid tumour, which takes up less.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Plain radiography and positron emission tomography CT have very limited roles in DT diagnosis. The latter may be helpful in patients with FAP to distinguish recurrent cancers (moderate uptake) from DT (mild uptake)."
+    }
+   ],
+   "name": "Returning cancer in people with FAP"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Nirogacestat (OGSIVEO) is a medicine taken by mouth that blocks an enzyme called gamma secretase. It has an FDA label for adults with progressing desmoid tumours who need medicine treatment. In a small early study, five people had their tumours shrink partly and stayed on treatment for over 2 years. Its safety was checked in 69 people in a larger trial called DeFi.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "OGSIVEO is a gamma secretase inhibitor indicated for adult patients with progressing desmoid tumors who require systemic treatment."
+    },
+    {
+     "src": "S40",
+     "quote": "Patients received OGSIVEO 150 mg orally twice daily or placebo orally twice daily until disease progression or unacceptable toxicity."
+    },
+    {
+     "src": "S15",
+     "quote": "Two GSIs, nirogacestat (PF-03084014) and AL102 are in later-stage clinical development"
+    },
+    {
+     "src": "S20",
+     "quote": "Sixteen patients (94%) were evaluable for response; five (29%) experienced a confirmed partial response and have been on study for more than 2 years."
+    },
+    {
+     "src": "S40",
+     "quote": "The safety of OGSIVEO was evaluated in 69 patients enrolled in DeFi with progressing desmoid tumor"
+    },
+    {
+     "src": "S40",
+     "quote": "In DeFi, diarrhea occurred in 84% of patients treated with OGSIVEO, and included Grade 3 events in 16% of patients."
+    },
+    {
+     "src": "S40",
+     "quote": "Female reproductive function and fertility may be impaired in patients being treated with OGSIVEO."
+    },
+    {
+     "src": "S40",
+     "quote": "Monitor liver function tests regularly"
+    },
+    {
+     "src": "S40",
+     "quote": "New non-melanoma skin cancers can occur in patients treated with OGSIVEO."
+    },
+    {
+     "src": "S40",
+     "quote": "Based on findings from animal studies and its mechanism of action, OGSIVEO can cause fetal harm or loss of pregnancy when administered to a pregnant woman"
+    },
+    {
+     "src": "S40",
+     "quote": "The safety and effectiveness of OGSIVEO have not been established in pediatric patients."
+    }
+   ],
+   "name": "Nirogacestat (OGSIVEO)",
+   "use": "Adults with progressing desmoid tumours who need medicine treatment",
+   "watch": "Diarrhoea (84% in DeFi), effects on the ovaries and fertility, liver changes, new skin cancers, and harm to an unborn baby. Not established for children.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The tumour is watched with regular check-ups and scans rather than treated straight away. European consensus makes this the first approach. In a French study of 771 people, results at 2 years were similar whether people first had an operation or were watched.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "There is clear consensus that a conservative watch and wait strategy should be the front-line approach to newly diagnosed patients, irrespective of existing pain or other clinical symptoms"
+    },
+    {
+     "src": "S21",
+     "quote": "We conducted a prospective study of 771 confirmed cases of DTF."
+    },
+    {
+     "src": "S21",
+     "quote": "Overall, the 2-year EFS was 56%; this value did not differ between patients undergoing an operation and those managed by the wait-and-see approach (53% versus 58%, p = 0.415)."
+    },
+    {
+     "src": "S11",
+     "quote": "Patients who have tumors in life-threatening locations as well as those with severe pain may avoid the surveillance period."
+    }
+   ],
+   "name": "Active surveillance (watch and wait)",
+   "use": "First approach for most newly diagnosed people",
+   "watch": "People with tumours in life-threatening places, or with severe pain, may not have a watching period.",
+   "standing": "In use"
+  },
+  {
+   "text": "Surgery used to be the first treatment but no longer is. It remains an option when the expected harm from the operation is low and the person has been carefully counselled.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Immediate surgery is no more the standard treatment of DF."
+    },
+    {
+     "src": "S5",
+     "quote": "Surgical resection, however, remains an option in patients with symptomatic, disabling, or progressive DT when expected postsurgical morbidity is low and patients are carefully counselled."
+    },
+    {
+     "src": "S11",
+     "quote": "the 5-year recurrence rate was high, ranging from 25% to 60%, and extensive or disabling procedures were common."
+    }
+   ],
+   "name": "Surgery",
+   "use": "Tumours that cause symptoms, disability or growth, when the operation would cause little harm",
+   "watch": "Tumours often came back after surgery (25% to 60% at 5 years in older series), and extensive or disabling operations were common.",
+   "standing": "In use"
+  },
+  {
+   "text": "The consensus dose is 56 Gy given in 28 daily sessions. In a trial in people whose tumours could not be operated on, the tumour was controlled at 3 years in 81.5%. The effect is slow, and tumours kept shrinking even after 3 years.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Radiotherapy to a dose of 56 Gy in 28 once-daily fractions of 2 Gy has been shown to provide adequate local control in the majority of progressive patients"
+    },
+    {
+     "src": "S23",
+     "quote": "To determine the activity of radiotherapy in patients with inoperable desmoid-type fibromatosis (DF) a multicenter prospective phase II trial was carried out."
+    },
+    {
+     "src": "S23",
+     "quote": "The 3-year local control rate was 81.5%"
+    },
+    {
+     "src": "S23",
+     "quote": "Response after radiation therapy is slow with continuing regression seen even after 3 years."
+    },
+    {
+     "src": "S5",
+     "quote": "late toxic effects, including skin toxicity (41%), lymphedema (23%), and pain (18%), were reported."
+    },
+    {
+     "src": "S11",
+     "quote": "Indications for its use in DT are debated due to its toxicity, especially in the young population."
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "Growing tumours, especially when surgery is not possible",
+   "watch": "Later skin problems, swelling from fluid build-up (lymphoedema) and pain were reported. There is debate about its use in young people because of side effects.",
+   "standing": "In use"
+  },
+  {
+   "text": "A review of studies covering 1295 people found no clear benefit after complete removal. After incomplete removal it appeared to lower the chance of the tumour coming back, especially for tumours that had already come back before.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Sixteen reports were included, consisting of a total of 1295 patients with DF."
+    },
+    {
+     "src": "S10",
+     "quote": "Adjuvant radiotherapy after surgery with negative margins had no detectable benefit on recurrence."
+    },
+    {
+     "src": "S10",
+     "quote": "Adjuvant radiotherapy appears to reduce the risk of recurrence after incomplete surgical resection, particularly in patients with recurrent tumours."
+    },
+    {
+     "src": "S2",
+     "quote": "careful consideration on the morbidity of salvage surgery in case of local recurrence after surgery only compared with late morbidity of adjuvant radiotherapy is mandatory in every individual case"
+    }
+   ],
+   "name": "Radiotherapy after surgery",
+   "use": "After an operation that could not remove all of the tumour",
+   "watch": "The team weighs the later side effects of radiotherapy against the harm of another operation if the tumour returns.",
+   "standing": "In use"
+  },
+  {
+   "text": "Sorafenib is a tablet from a group of medicines called tyrosine kinase inhibitors (TKIs). In a trial of 87 people, 81% on sorafenib had no tumour growth at 2 years, compared with 36% on a dummy tablet. It is not approved by a regulator for this condition but is recommended in guidelines.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Gounder et al. conducted a phase 3, double-blind study in 87 patients with DT and progressive, symptomatic or recurrent disease."
+    },
+    {
+     "src": "S11",
+     "quote": "The 2-year progression-free survival rate was 81% in the sorafenib group and 36% in the placebo group."
+    },
+    {
+     "src": "S5",
+     "quote": "Although not approved by any regulatory agency, based on available evidence, TKIs have been recommended in guidelines as a systemic treatment option for patients with progressive DT."
+    },
+    {
+     "src": "S11",
+     "quote": "Among the patients receiving sorafenib, the most frequently reported adverse events were grade 1 or 2 events, namely rash (73%), fatigue (67%), hypertension (55%), and diarrhea (51%)."
+    },
+    {
+     "src": "S5",
+     "quote": "TKIs could potentially result in permanent hypertension or thyroid dysfunction, which is of potential concern in younger patients."
+    }
+   ],
+   "name": "Sorafenib",
+   "use": "Growing, troublesome or returning tumours",
+   "watch": "Rash, tiredness, high blood pressure and diarrhoea. TKIs might cause lasting high blood pressure or thyroid problems.",
+   "standing": "In use"
+  },
+  {
+   "text": "Sunitinib is another TKI. In a small study, 26.3% of people had their tumours shrink partly and 42.1% had stable tumours.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Nineteen patients with pathologically proven AF were recruited"
+    },
+    {
+     "src": "S27",
+     "quote": "five patients (26.3 %) achieved a partial response and eight (42.1 %) had stable disease."
+    },
+    {
+     "src": "S11",
+     "quote": "Agents used include imatinib, nilotinib, sorafenib, sunitinib, and pazopanib."
+    },
+    {
+     "src": "S27",
+     "quote": "In 3 of 12 patients with mesenteric AF, mesenteric mass bleeding (n = 1), bowel perforation (n = 1), and bowel fistula (n = 1) with tumor mass necrosis were observed early during sunitinib treatment."
+    },
+    {
+     "src": "S27",
+     "quote": "sunitinib showed potential antitumor activity and may be useful for the management of non-mesenteric AF."
+    }
+   ],
+   "name": "Sunitinib",
+   "use": "Advanced tumours",
+   "watch": "In 3 of 12 people with tumours in the mesentery, there was bleeding, a tear in the bowel, or an abnormal channel from the bowel early in treatment. The authors suggest it may be more useful for tumours outside the mesentery.",
+   "standing": "In use"
+  },
+  {
+   "text": "This is standard-dose chemotherapy, usually given for 6 to 8 cycles. It is linked with high response rates.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Conventional dose chemotherapy using anthracycline-based regimes is another option if more rapid response is desired (e.g. for intra-abdominal or head and neck DF)"
+    },
+    {
+     "src": "S11",
+     "quote": "The anthracycline-based regimen is similar to the one used in sarcomas and is associated with high response rates. It is administered for 6–8 cycles"
+    },
+    {
+     "src": "S2",
+     "quote": "It is usually administered for six to eight cycles, i.e. until the maximum tolerated dose of anthracycline is reached"
+    }
+   ],
+   "name": "Anthracycline chemotherapy (doxorubicin)",
+   "use": "When a quicker response is needed, for example for tumours inside the tummy or in the head and neck",
+   "watch": "It can only be given until the highest dose the body can tolerate is reached.",
+   "standing": "In use"
+  },
+  {
+   "text": "This is a form of doxorubicin wrapped in tiny fat bubbles. In a small study of 12 people, 4 of 11 had their tumours shrink partly. Many had less pain or could move better.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "Twelve patients with AF received PLD between February 2006 and May 2009."
+    },
+    {
+     "src": "S24",
+     "quote": "Objective response (PR) was achieved in 4 (36%) of 11 patients."
+    },
+    {
+     "src": "S24",
+     "quote": "Clinical benefit in terms of pain relief, improved mobility or cosmesis was observed in 11 patients."
+    },
+    {
+     "src": "S24",
+     "quote": "The most severe toxicities observed were palmar-plantar erythema (4) and mucositis (3). In 6 cases (55%) toxicity resulted in dose reduction."
+    }
+   ],
+   "name": "Pegylated liposomal doxorubicin",
+   "use": "Tumours that have not responded to other treatment",
+   "watch": "Sore, red hands and feet, and mouth sores. More than half needed a lower dose.",
+   "standing": "In use"
+  },
+  {
+   "text": "Guidelines no longer routinely recommend hormone therapy. In a children's trial, tamoxifen with sulindac caused few serious side effects but showed relatively little effect.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Therefore, treatment guidelines no longer routinely recommend hormone therapies."
+    },
+    {
+     "src": "S22",
+     "quote": "Tamoxifen and sulindac caused few serious side effects in children with DT, although ovarian cysts were common. However, the combination showed relatively little activity as measured by response and PFS rates."
+    },
+    {
+     "src": "S22",
+     "quote": "Twelve (40%) of 30 females developed ovarian cysts, which were asymptomatic in 11 cases."
+    }
+   ],
+   "name": "Hormone therapy (such as tamoxifen), with or without sulindac",
+   "use": "Previously used as a gentle first medicine",
+   "watch": "Ovarian cysts were common in girls in the children's trial, though most caused no symptoms.",
+   "standing": "In use"
+  },
+  {
+   "text": "NSAIDs such as sulindac, indomethacin and celecoxib are not thought to change the course of the disease. Guidelines recommend them for pain only.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "To date, however, no randomized, prospective studies of NSAIDs in DT have been reported, and NSAIDs are not currently deemed to be disease‐modifying agents. Guidelines now recommend their use for pain control only."
+    }
+   ],
+   "name": "Anti-inflammatory painkillers (NSAIDs)",
+   "use": "Pain control",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "High doses of medicine (TNF-alpha and melphalan) are given only to the affected limb. In 25 people followed for a median of 7 years, 90% had disease control, though 40% of these later had growth.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In patients with progressive, locally advanced extremity DF, where resection would result in important functional sacrifice, isolated limb perfusion (ILP) with tumor necrosis factor alpha and melphalan seems to be a very effective treatment option"
+    },
+    {
+     "src": "S2",
+     "quote": "With a median follow-up of 7 years, 90% of 25 patients had disease control; of these, 40% developed disease progression after a median of 2 years"
+    },
+    {
+     "src": "S2",
+     "quote": "This modality can be followed by substantial side effects"
+    },
+    {
+     "src": "S2",
+     "quote": "Of note, both approaches are not available in every center and do require particular expertise."
+    }
+   ],
+   "name": "Isolated limb perfusion",
+   "use": "Growing tumours in an arm or leg where an operation would badly affect function",
+   "watch": "There can be substantial side effects, and it is not available in every centre.",
+   "standing": "In use"
+  },
+  {
+   "text": "Case series report it as an effective alternative for small and medium-sized tumours outside the tummy. Trials are comparing it with medicines and testing it together with nirogacestat.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Cryoablation has been reported in case series to be an effective alternative treatment of small and moderately sized extra-abdominal DF. It is of limited use in patients with larger tumors that can only be partially treated due to the involvement of vital structures."
+    },
+    {
+     "src": "S39",
+     "quote": "Cryoablation Versus Medical Therapy in Desmoid Tumors Progressing After Watchful Waiting. Status: RECRUITING."
+    },
+    {
+     "src": "S32",
+     "quote": "Study of Cryoablation and Nirogacestat for Desmoid Tumor. Status: RECRUITING."
+    },
+    {
+     "src": "S2",
+     "quote": "Of note, both approaches are not available in every center and do require particular expertise."
+    }
+   ],
+   "name": "Cryoablation (freezing treatment)",
+   "use": "Small to medium tumours outside the tummy",
+   "watch": "Of limited use for larger tumours near vital structures, and it needs special expertise.",
+   "standing": "In use"
+  },
+  {
+   "text": "In 111 people, HIFU shrank tumour volume by 36% at 3 months.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In 111 patients with DTs, ultrasound‐guided HIFU provided a 36% 3‐month tumor volume reduction rate with the most common adverse events (AEs) being pain (14%; all Grade 1 or 2) and bone reaction (10%; all Grade 1)."
+    }
+   ],
+   "name": "High-intensity focused ultrasound (HIFU)",
+   "use": "Destroying tumour tissue with focused ultrasound heat",
+   "watch": "Pain and a reaction in nearby bone were the most common side effects, mostly mild.",
+   "standing": "In use"
+  },
+  {
+   "text": "AL102 is another gamma secretase inhibitor. It is being tested against a dummy tablet in a later-stage trial.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "A Study of AL102 in Patients With Progressing Desmoid Tumors. Status: ACTIVE_NOT_RECRUITING. Phase: PHASE2/PHASE3. Tests: AL102, Placebo. Ages: 12 Years to any."
+    },
+    {
+     "src": "S15",
+     "quote": "AL102 is being evaluated in a phase 2/3, dose-finding (part A) and placebo-controlled (part B) trial"
+    }
+   ],
+   "name": "AL102 (trial)",
+   "use": "Growing desmoid tumours, age 12 and over",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing nirogacestat in children and young people.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "A Phase 2 trial (ClinicalTrials.gov identifier NCT04195399 ) is evaluating nirogacestat in patients aged 1–18 years with DT not amenable to surgery."
+    }
+   ],
+   "name": "Nirogacestat in children (trial)",
+   "use": "Children and young people aged 1 to 18 whose tumours cannot be operated on",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A mid-stage trial is recruiting adults with desmoid tumours to test how well a medicine called ES014 works and how safe it is.",
+   "evidence": [
+    {
+     "src": "S36",
+     "quote": "A Study in Adults With Desmoid Tumors. Status: RECRUITING. Phase: PHASE2."
+    },
+    {
+     "src": "S36",
+     "quote": "This is an open-label, multicenter, single-arm phase 2 clinical study designed to evaluate the efficacy, safety, tolerability, patient-reported outcomes (PROs), pharmacokinetics (PK), anti-drug antibody (ADA) and pharmacodynamics (PD) of ES014 in adult desmoid tumor patients."
+    }
+   ],
+   "name": "ES014 (trial)",
+   "use": "Adults with desmoid tumours",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing whether a medicine taken before surgery, followed by red laser light on the area during the operation, lowers the chance of the tumour returning.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "The purpose of this study is to evaluate the efficacy of preoperative 5-ALA oral administration and subsequently intraoperative tumor bed phototherapy with red light laser, as an adjuvant therapy on the 3 years rate of local tumor recurrence in patients with desmoid tumors."
+    }
+   ],
+   "name": "5-ALA with light treatment during surgery (trial)",
+   "use": "Lowering the chance of the tumour coming back after an operation",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A planned study will look at the safety and effect of radiofrequency ablation.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "A Prospective Clinical Study on the Safety and Efficacy of Radiofrequency Ablation for the Treatment of Patients With Desmoid Tumors. Status: NOT_YET_RECRUITING."
+    },
+    {
+     "src": "S5",
+     "quote": "Radiofrequency ablation uses local tissue heating through an electrode to cause thermal necrosis but requires CT guidance of the probe, which may not clearly distinguish muscle from tumor."
+    }
+   ],
+   "name": "Radiofrequency ablation (trial)",
+   "use": "Destroying tumour tissue with heat",
+   "watch": "It needs CT to guide the probe, which may not clearly separate muscle from tumour.",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "About 90% of desmoid tumours are not inherited. About 5 to 10% happen as part of familial adenomatous polyposis (FAP), an inherited condition.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Even though about 90% percent of these tumors are sporadic, the remaining 5–10% present a hereditary pattern related to FAP."
+    }
+   ],
+   "q": "Is it inherited?"
+  },
+  {
+   "text": "Tumours in people with FAP carry an APC change. CTNNB1 and APC changes do not occur together, so finding a CTNNB1 change in the tumour rules out FAP. If no CTNNB1 change is found, FAP should be suspected and checked for, for example with a colonoscopy.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In patients with FAP, DTs harbor germline mutations in the APC gene"
+    },
+    {
+     "src": "S5",
+     "quote": "Because mutations in these two genes are mutually exclusive, the finding of CTNNB1 mutation rules out FAP, and APC mutation rules out sporadic DT."
+    },
+    {
+     "src": "S2",
+     "quote": "β -catenin wildtype status in DF should raise suspicion for FAP, with more extensive diagnostic clinical work-up (e.g. colonoscopy)."
+    }
+   ],
+   "q": "How can doctors tell whether it is linked to FAP?"
+  },
+  {
+   "text": "People with FAP are about 1000 times more likely to get a desmoid tumour. Between 5% and 16% of people with FAP develop one.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Patients with FAP have a 1000 times greater risk of developing DTs, and of the total number of patients with FAP, 5–16% will develop a DT"
+    }
+   ],
+   "q": "What does FAP mean for desmoid risk?"
+  },
+  {
+   "text": "Experts recommend that the first assessment is done by a team that includes geneticists.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Initial evaluation by a multidisciplinary team with expertise in the management of DT, including medical oncologists, radiation oncologists, radiologists, pathologists, surgeons, and geneticists, is recommended."
+    }
+   ],
+   "q": "Should a geneticist be involved?"
+  }
+ ],
+ "living": [
+  {
+   "text": "If the tumour was stable before pregnancy, it is most likely to shrink again afterwards.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "After 1 year of follow-up DF patients should not be discouraged to become pregnant. There may be a risk of tumor development during or after pregnancy. However, if the tumor has been stable before pregnancy, it is most likely to regress again afterwards"
+    }
+   ],
+   "title": "After pregnancy"
+  },
+  {
+   "text": "With nirogacestat, a pregnancy test is needed before starting. Both women and men need effective contraception during treatment and for 1 week after. Women using hormonal contraception are advised to add a barrier method, such as condoms.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "Verify the pregnancy status of females of reproductive potential prior to initiating OGSIVEO"
+    },
+    {
+     "src": "S40",
+     "quote": "Advise females of reproductive potential to use effective contraception during treatment with OGSIVEO and for 1 week after the last dose."
+    },
+    {
+     "src": "S40",
+     "quote": "Advise males with female partners of reproductive potential to use effective contraception during treatment with OGSIVEO and for 1 week after the last dose."
+    },
+    {
+     "src": "S40",
+     "quote": "Addition of a barrier method is recommended for females using hormonal contraceptives."
+    }
+   ],
+   "title": "Medicines, pregnancy and contraception"
+  },
+  {
+   "text": "Uncertainty about diagnosis, treatment and the tumour coming back often means people need psychological support. Anxiety levels are similar to those of people with sarcoma. Experts may suggest getting in touch with other patients to ease feelings of isolation.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Uncertainty in diagnosis, treatment and possible recurrence often requires psychologic support."
+    },
+    {
+     "src": "S11",
+     "quote": "Patients with desmoid tumors have comparable levels of anxiety as sarcoma patients and as such they should be offered tools for distress and symptom screening and treatment."
+    },
+    {
+     "src": "S2",
+     "quote": "Experts may recommend getting in touch with other patients to relieve the feeling of isolation and to help to restore a sense of normality."
+    }
+   ],
+   "title": "Feelings and support"
+  },
+  {
+   "text": "Because it often affects people around their mid-thirties, people can feel they are losing independence just as they gain it. Experts call for physical, psychological and social support, especially for teenagers.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Considering the peak age of ∼35 years, patients often feel they are losing their independence just at the time they are starting to gain it. Comprehensive programs especially for adolescents are needed including physical, psychologic and social support."
+    }
+   ],
+   "title": "Young people and independence"
+  },
+  {
+   "text": "Tumours in the arms or legs can cause pain and limit movement, making walking harder. Pain affects quality of life, so a good pain plan is part of watching the tumour.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Those with DT in the extremities may have pain and a limited range of motion that causes ambulatory difficulties."
+    },
+    {
+     "src": "S5",
+     "quote": "Of note, because pain caused by DT affects patient QoL, active surveillance requires an effective pain management strategy"
+    }
+   ],
+   "title": "Movement and pain"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is hormone therapy a good first medicine?",
+   "a": {
+    "text": "One review describes hormone medicines as generally the first medicine because they are well tolerated, though responses are usually poor.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "They are generally the first line of treatment due to their good tolerance and low toxicity profile. Unfortunately, response is usually poor"
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer review says guidelines no longer routinely recommend hormone therapies.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Therefore, treatment guidelines no longer routinely recommend hormone therapies."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does leaving some tumour at the edge of an operation raise the chance of it coming back?",
+   "a": {
+    "text": "In people treated with surgery alone, a review of studies found the risk of the tumour coming back was almost twice as high when tumour cells were left at the edge of what was removed.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "In patients treated by surgical resection alone, the risk of local recurrence was almost twofold higher for those with microscopically positive resection margins"
+     }
+    ]
+   },
+   "b": {
+    "text": "The European consensus says the edge result does not consistently predict whether the tumour comes back.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Surgical margins, however, do not consistently correlate with recurrence"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does age affect the chance of the tumour growing?",
+   "a": {
+    "text": "One review lists being younger than 37 as linked to the tumour growing sooner.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Factors significantly associated with shorter progression‐free survival (PFS) include age (younger than 37 years)"
+     }
+    ]
+   },
+   "b": {
+    "text": "One study found older age (over 50) was a risk factor for growth. A small study of 37 people found no link with age.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "They recorded older age (> 50 years old) as a risk factor for progression when compared with younger patients"
+     },
+     {
+      "src": "S28",
+      "quote": "Although PFS was not associated with size, site, or age"
+     },
+     {
+      "src": "S28",
+      "quote": "37 of these had serial MRI available for review"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Has any medicine been approved by a regulator for desmoid tumours?",
+   "a": {
+    "text": "One review said that, at the time it was written, no medicine had received regulatory approval for desmoid tumours.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "although, at this time, no medication has received regulatory approval for the treatment of DT"
+     }
+    ]
+   },
+   "b": {
+    "text": "The newer FDA label for OGSIVEO (nirogacestat) gives an indication for adults with progressing desmoid tumours who need medicine treatment.",
+    "evidence": [
+     {
+      "src": "S40",
+      "quote": "OGSIVEO is indicated for adult patients with progressing desmoid tumors who require systemic treatment."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Has an expert soft tissue pathologist reviewed the biopsy?",
+    "Has the tumour been tested for a gene change, and what does the result mean for us?",
+    "Should we be checked for FAP?",
+    "Is our team linked to a specialist desmoid or sarcoma centre?"
+   ]
+  },
+  {
+   "when": "While watching the tumour",
+   "qs": [
+    "How often will scans be done, and which type?",
+    "What would make you suggest starting treatment?",
+    "What is the plan for managing pain?",
+    "Who do we contact if new symptoms appear between appointments?"
+   ]
+  },
+  {
+   "when": "If treatment is needed",
+   "qs": [
+    "Which options suit this tumour's place and size, and why?",
+    "What side effects should we watch for, and how will they be checked?",
+    "How might this treatment affect fertility, pregnancy or growth?",
+    "Is there a clinical trial we could consider?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "At diagnosis, doctors cannot yet tell who will need treatment and who will not.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "No significant prognostic factors identified patients who do not need treatment from those who need active therapy at diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "There are no forward-looking studies yet on whether the tumour's gene change at diagnosis predicts how it will behave. Studies are ongoing.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "However, to date there are no prospective data on the prognostic value of β -catenin ( CTNNB1 ) mutation status at the time of first diagnosis, but studies addressing this point are ongoing."
+    }
+   ]
+  },
+  {
+   "text": "The best order in which to try medicines is not known, and no tests yet predict who will respond to which treatment.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Due to the lack of randomized data, we are still not in the situation to propose a definitive sequence of the existing systemic treatment options."
+    },
+    {
+     "src": "S5",
+     "quote": "biomarkers predicting response to treatment have not been identified"
+    }
+   ]
+  },
+  {
+   "text": "How well TKIs are tolerated over long periods, and their effects on growth and fertility, have not been fully studied. The long-term effects of nirogacestat on fertility are not established.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In addition, the tolerability of long‐term TKI use has not been fully assessed, nor have potential effects of TKIs on growth and fertility been explored"
+    },
+    {
+     "src": "S40",
+     "quote": "The long-term effects of OGSIVEO on fertility have not been established."
+    }
+   ]
+  },
+  {
+   "text": "The exact role of hormones in desmoid tumours is not fully understood.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Some factors like trauma, surgery, pregnancy, and oral contraceptives have been associated with the appearance and progression of DTs, however the exact role of hormonal influence is not fully understood"
+    }
+   ]
+  },
+  {
+   "text": "The best way to manage pain while a tumour is being watched still needs research.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Of note, because pain caused by DT affects patient QoL, active surveillance requires an effective pain management strategy; however, further research is urgently needed to elucidate optimal approaches."
+    }
+   ]
+  }
+ ]
+}

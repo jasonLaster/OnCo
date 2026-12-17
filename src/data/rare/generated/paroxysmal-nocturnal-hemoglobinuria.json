@@ -1,0 +1,1503 @@
+{
+ "orpha": "447",
+ "slug": "paroxysmal-nocturnal-hemoglobinuria",
+ "name": "Paroxysmal nocturnal hemoglobinuria",
+ "synonyms": [
+  "Marchiafava-Micheli disease",
+  "PNH"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:447",
+   "url": "https://www.orpha.net/en/disease/detail/447",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Borowitz 2010: Guidelines for the diagnosis and monitoring of paroxysmal nocturnal hemoglobinuria and related disorders by flow cytometry",
+   "url": "https://doi.org/10.1002/cyto.b.20525",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Parker 2016: Update on the diagnosis and management of paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1182/asheducation-2016.1.208",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Sutherland 2012: Practical guidelines for the high-sensitivity detection and monitoring of paroxysmal nocturnal hemoglobinuria clones by flow cytometry",
+   "url": "https://doi.org/10.1002/cyto.b.21023",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Ray 2000: Paroxysmal nocturnal hemoglobinuria and the risk of venous thrombosis: review and recommendations for management of the pregnant and nonpregnant patient",
+   "url": "https://doi.org/10.1159/000022532",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Patriquin 2019: How we treat paroxysmal nocturnal hemoglobinuria: A consensus statement of the Canadian PNH Network and review of the national registry",
+   "url": "https://doi.org/10.1111/ejh.13176",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Risitano 2019: Anti-complement Treatment for Paroxysmal Nocturnal Hemoglobinuria: Time for Proximal Complement Inhibition? A Position Paper From the SAAWP of the EBMT",
+   "url": "https://doi.org/10.3389/fimmu.2019.01157",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Brodsky 2021: How I treat paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1182/blood.2019003812",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Sun 2020: Secondary myelodysplastic syndrome and leukemia in acquired aplastic anemia and paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1182/blood.2019000940",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Stern 2019: Ravulizumab: a novel C5 inhibitor for the treatment of paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1177/2040620719874728",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Risitano 2018: Toward complement inhibition 2.0: Next generation anticomplement agents for paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1002/ajh.25016",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Miyasaka 2016: Pregnancy outcomes of patients with paroxysmal nocturnal hemoglobinuria treated with eculizumab: a Japanese experience and updated review",
+   "url": "https://doi.org/10.1007/s12185-016-1946-x",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Risitano 2023: The complement alternative pathway in paroxysmal nocturnal hemoglobinuria: From a pathogenic mechanism to a therapeutic target",
+   "url": "https://doi.org/10.1111/imr.13137",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Griffin 2017: Management of thrombosis in paroxysmal nocturnal hemoglobinuria: a clinician's guide",
+   "url": "https://doi.org/10.1177/2040620716681748",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Hillmen 2006: The complement inhibitor eculizumab in paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1056/nejmoa061648",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Hillmen 1995: Natural history of paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1056/nejm199511093331904",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Brodsky 2008: Multicenter phase 3 study of the complement inhibitor eculizumab for the treatment of patients with paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1182/blood-2007-06-094136",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Hillmen 2007: Effect of the complement inhibitor eculizumab on thromboembolism in patients with paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1182/blood-2007-06-095646",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Kelly 2011: Long-term treatment with eculizumab in paroxysmal nocturnal hemoglobinuria: sustained efficacy and improved survival",
+   "url": "https://doi.org/10.1182/blood-2011-02-333997",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Hillmen 2021: Pegcetacoplan versus Eculizumab in Paroxysmal Nocturnal Hemoglobinuria",
+   "url": "https://doi.org/10.1056/nejmoa2029073",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Kelly 2015: Eculizumab in Pregnant Patients with Paroxysmal Nocturnal Hemoglobinuria",
+   "url": "https://doi.org/10.1056/nejmoa1502950",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Schrezenmeier 2014: Baseline characteristics and disease burden in patients in the International Paroxysmal Nocturnal Hemoglobinuria Registry",
+   "url": "https://doi.org/10.3324/haematol.2013.093161",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Hillmen 2010: Long-term effect of the complement inhibitor eculizumab on kidney function in patients with paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1002/ajh.21757",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Schrezenmeier 2020: Baseline clinical characteristics and disease burden in patients with paroxysmal nocturnal hemoglobinuria (PNH): updated analysis from the International PNH Registry",
+   "url": "https://doi.org/10.1007/s00277-020-04052-z",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Röth 2020: The complement C5 inhibitor crovalimab in paroxysmal nocturnal hemoglobinuria",
+   "url": "https://doi.org/10.1182/blood.2019003399",
+   "kind": "study"
+  },
+  "S38": {
+   "label": "NCT07187401: A First-in-Human Safety and Efficacy Study of ALN-CFB, a Small Interfering RNA (siRNA) Targeting Complement Factor B, in Adult Participants With Paroxysmal Nocturnal Hemoglobinuria With Persistent Anemia on a C5 Inhibitor",
+   "url": "https://clinicaltrials.gov/study/NCT07187401",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "NCT06411626: Home Reported Outcomes in PNH",
+   "url": "https://clinicaltrials.gov/study/NCT06411626",
+   "kind": "trial"
+  },
+  "S51": {
+   "label": "NCT07177859: A Phase III Study of NTQ5082 Capsules in the Treatment of Paroxysmal Nocturnal Hemoglobinuria Patients",
+   "url": "https://clinicaltrials.gov/study/NCT07177859",
+   "kind": "trial"
+  },
+  "S53": {
+   "label": "NCT06934967: Study to Assess the Pharmacokinetics, Safety, and Tolerability of Iptacopan in Pediatric PNH Patients",
+   "url": "https://clinicaltrials.gov/study/NCT06934967",
+   "kind": "trial"
+  },
+  "S54": {
+   "label": "NCT03520647: Haplo-identical Transplantation for Severe Aplastic Anemia, Hypo-plastic MDS and PNH Using Peripheral Blood Stem Cells and Post-transplant Cyclophosphamide for GVHD Prophylaxis",
+   "url": "https://clinicaltrials.gov/study/NCT03520647",
+   "kind": "trial"
+  },
+  "S55": {
+   "label": "FDA label: SOLIRIS",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ebcd67fa-b4d1-4a22-b33d-ee8bf6b9c722",
+   "kind": "label"
+  },
+  "S56": {
+   "label": "FDA label: Ultomiris",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a9a590d9-0217-43c7-908d-e62a71279791",
+   "kind": "label"
+  },
+  "S57": {
+   "label": "FDA label: Empaveli",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c23d89e9-b00b-4520-e053-2995a90a95af",
+   "kind": "label"
+  },
+  "S58": {
+   "label": "FDA label: FABHALTA",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a76b5845-6e21-4d3b-ad07-cd8df1b60bee",
+   "kind": "label"
+  },
+  "S59": {
+   "label": "FDA label: Voydeya",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab8d1cbd-a28b-4d49-82ab-5c7460719ac7",
+   "kind": "label"
+  },
+  "S60": {
+   "label": "FDA label: Piasky",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2597efc2-a97b-487c-b500-a67fd282a73b",
+   "kind": "label"
+  },
+  "S61": {
+   "label": "FDA label: BKEMV",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=002f9748-b0e8-4b6e-a38b-56930a839491",
+   "kind": "label"
+  },
+  "S62": {
+   "label": "FDA label: EPYSQLI",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1fa1aa80-1c59-44d4-9841-b6c52882651b",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Paroxysmal nocturnal haemoglobinuria (PNH) is a rare blood condition that is not inherited. It starts with a gene change in blood-forming stem cells. This leaves blood cells without their protection from part of the immune system called complement. It can cause red cells to break down, blood clots and bone marrow failure.",
+  "evidence": [
+   {
+    "src": "S15",
+    "quote": "Paroxysmal nocturnal hemoglobinuria (PNH) is a rare clonal, not malignant, hematological disease characterized by intravascular hemolysis, thrombophilia and bone marrow failure."
+   },
+   {
+    "src": "S7",
+    "quote": "Its phenotype is due to absent or reduced expression of GPI-linked complement regulators and subsequent sensitivity of hematopoietic cells to complement-mediated damage and lysis."
+   },
+   {
+    "src": "S12",
+    "quote": "PNH arises when a somatic mutation in the phosphatidylinositol glycan class A ( PIGA ) gene develops in a self-renewing, hematopoietic stem cell."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "PNH is an acquired, non-malignant clonal disorder of haematopoietic stem cells. A somatic PIGA mutation causes a deficiency of GPI-anchored proteins on the cell membrane. Because the GPI-linked complement regulators are missing, cells become sensitive to complement-mediated damage and lysis.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Paroxysmal nocturnal hemoglobinuria (PNH) is a rare hematopoietic stem cell disorder characterized by a somatic mutation in the PIGA gene, leading to a deficiency of proteins linked to the cell membrane via glycophosphatidylinositol (GPI) anchors."
+    },
+    {
+     "src": "S3",
+     "quote": "PNH is an acquired, nonmalignant clonal disease of the hematopoietic stem cells"
+    },
+    {
+     "src": "S7",
+     "quote": "Its phenotype is due to absent or reduced expression of GPI-linked complement regulators and subsequent sensitivity of hematopoietic cells to complement-mediated damage and lysis."
+    }
+   ]
+  },
+  {
+   "text": "The clinical picture varies a great deal. Some patients have florid intravascular haemolysis. In others, bone marrow failure dominates and there is little or no haemolysis. This variety is due to the close, but incompletely understood, relationship between PNH and immune-mediated marrow failure. It can delay recognition of the disease.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "But PNH is clinically heterogeneous, with some patients having a disease process characterized by florid intravascular, complement-mediated hemolysis, whereas in others, bone marrow failure dominates the clinical picture with modest or even no evidence of hemolysis observed."
+    },
+    {
+     "src": "S3",
+     "quote": "The clinical heterogeneity is due to the close, though incompletely understood, relationship between PNH and immune-mediated bone marrow failure"
+    },
+    {
+     "src": "S7",
+     "quote": "One of the most important is increasing awareness of the heterogeneity with which patients can present, which can lead to significant delays in recognition."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis depends on peripheral blood flow cytometry showing GPI-anchor protein-deficient cells. Consensus guidelines distinguish routine analysis, which detects populations of 1% or more, from high-sensitivity analysis, which detects PNH cells down to 0.01%. PNH should be considered in any patient with haemolytic anaemia, thrombosis or bone marrow failure.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Once suspected, the diagnosis of paroxysmal nocturnal hemoglobinuria (PNH) is straightforward when flow cytometric analysis of the peripheral blood reveals a population of glycosyl phosphatidylinositol anchor protein-deficient cells."
+    },
+    {
+     "src": "S2",
+     "quote": "We distinguish between routine analysis (defined as identifying an abnormal population of 1% or more) and high-sensitivity analysis (in which as few as 0.01% PNH cells are detected)."
+    },
+    {
+     "src": "S12",
+     "quote": "PNH should be considered any time a patient presents with hemolytic anemia, thrombosis or bone marrow failure."
+    }
+   ]
+  },
+  {
+   "text": "Terminal (C5) complement inhibition is highly effective against intravascular haemolysis and virtually eliminates the risk of thrombosis. It does not treat bone marrow failure, and it cannot address extravascular haemolysis. Upstream (proximal) inhibitors of C3, factor B or factor D may also prevent C3-mediated extravascular haemolysis, possibly improving haematological responses.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Terminal complement inhibition is highly effective for treating intravascular hemolysis from PNH and virtually eliminates the risk of thrombosis, but is not effective for treating bone marrow failure."
+    },
+    {
+     "src": "S23",
+     "quote": "C5 inhibition controls intravascular hemolysis in untreated PNH but cannot address extravascular hemolysis."
+    },
+    {
+     "src": "S13",
+     "quote": "Upstream complement inhibitors include the anti-C3 small peptide compstatin (and its derivatives), and small inhibitors of complement factor D or complement factor B. This class of compounds anticipates a possible efficacy in prevention of C3-mediated extravascular hemolysis, in addition to inhibition of intravascular hemolysis, eventually leading to improved hematological responses."
+    }
+   ]
+  },
+  {
+   "text": "Bone marrow transplantation is the only curative treatment. It is rarely performed because of transplant-related morbidity and mortality. PNH also carries a small risk of developing into MDS or AML: 2% to 6% of patients by 10 years of follow-up.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The only curative treatment was, and continues to be, a bone marrow transplant, and this is rarely performed due to the risks of transplant-related morbidity and mortality."
+    },
+    {
+     "src": "S11",
+     "quote": "Approximately 15% to 20% of AA patients and 2% to 6% of PNH patients go on to develop secondary MDS/AML by 10 years of follow-up."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "In Europe, between 1 and 9 in every 100 000 people have PNH at any one time.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Europe: 1-9 / 100 000."
+    }
+   ],
+   "value": "1-9 / 100 000"
+  },
+  {
+   "text": "PNH can be found at any age, including in teenagers, but it is most often diagnosed in young adults. The middle age at diagnosis is in the early 30s.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "While it has been diagnosed in patients of all ages (including children primarily in their teenage years), PNH most often affects individuals in young adulthood with a median age of diagnosis in the early 30s."
+    }
+   ],
+   "value": "Early 30s"
+  },
+  {
+   "text": "PNH is acquired, not inherited. The gene change happens during life in a blood-forming stem cell. It affects men and women equally.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "PNH is an acquired, nonmalignant clonal disease of the hematopoietic stem cells"
+    },
+    {
+     "src": "S12",
+     "quote": "PNH arises when a somatic mutation in the phosphatidylinositol glycan class A ( PIGA ) gene develops in a self-renewing, hematopoietic stem cell."
+    },
+    {
+     "src": "S12",
+     "quote": "It affects men and women in equal proportions and has no clear ethnic or geographic preferences."
+    }
+   ],
+   "value": "Acquired"
+  },
+  {
+   "text": "Blood clots are a major concern in PNH. One guide reported that 29 to 44% of people with PNH had at least one clot.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "29-44% of patients had at least one thrombosis."
+    }
+   ],
+   "value": "29-44%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Complement-blocking medicines raise the risk of serious meningococcal infection (blood poisoning or meningitis), even in people who have been vaccinated. This infection can become life-threatening quickly if it is not treated early. The labels say patients should get medical care straight away if signs appear.",
+   "evidence": [
+    {
+     "src": "S55",
+     "quote": "SOLIRIS, a complement inhibitor, increases a patient's susceptibility to serious, life-threatening, or fatal infections caused by meningococcal bacteria (septicemia and/or meningitis) in any serogroup, including non-groupable strains."
+    },
+    {
+     "src": "S55",
+     "quote": "Life-threatening and fatal meningococcal infections have occurred in both vaccinated and unvaccinated patients treated with complement inhibitors."
+    },
+    {
+     "src": "S55",
+     "quote": "Inform patients of these signs and symptoms and instruct patients to seek immediate medical care if these signs and symptoms occur."
+    },
+    {
+     "src": "S55",
+     "quote": "Meningococcal infection may become rapidly life-threatening or fatal if not recognized and treated early."
+    }
+   ],
+   "sign": "Any signs of a serious infection in someone taking a complement-blocking medicine"
+  },
+  {
+   "text": "Blood clots are described as the most serious complication of PNH. In older studies, most clots in veins formed inside the abdomen, mainly in the veins of the liver and gut. Clots can also form in the blood vessels of the brain.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Notably, eculizumab also reduced the thromboembolic risk (), the most serious complication in PNH"
+    },
+    {
+     "src": "S5",
+     "quote": "The majority of venous thromboembolic events were intra-abdominal, principally within the hepatic and mesenteric veins."
+    },
+    {
+     "src": "S12",
+     "quote": "the thrombophilia in PNH, which disproportionately results in thrombosis in the intra-abdominal or cerebral vasculatures"
+    }
+   ],
+   "sign": "Signs of a possible blood clot"
+  }
+ ],
+ "how": [
+  {
+   "text": "A change (mutation) in a gene called PIGA happens by chance in one blood-forming stem cell in the bone marrow.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "PNH arises when a somatic mutation in the phosphatidylinositol glycan class A ( PIGA ) gene develops in a self-renewing, hematopoietic stem cell."
+    }
+   ]
+  },
+  {
+   "text": "Because of this change, the cell cannot make an 'anchor' (called GPI) that holds certain proteins on the cell surface. All the blood cells made from that stem cell lack these proteins.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The PIGA genetic lesion impairs the biosynthesis of the glycosylphosphatidylinositol (GPI) anchor, and as a consequence all GPI-linked proteins are not expressed on affected HSC and their mature progeny blood cells"
+    }
+   ]
+  },
+  {
+   "text": "The affected cells grow in number when the immune system damages the normal blood-forming cells but leaves the PNH cells alone.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "However, the expansion of the mutated HSCs, which is essential to develop the disease, presumes a concomitant immune-mediated damage of normal hematopoiesis, from which PIGA mutated HSCs are spared"
+    }
+   ]
+  },
+  {
+   "text": "Two missing proteins, CD55 and CD59, normally protect red cells from complement, a part of the immune system. Without them, complement keeps breaking down red cells inside the blood vessels. Infections, inflammation and surgery can make this worse.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "CD55 and CD59 are specifically responsible for protecting red blood cells from complement-mediated lysis."
+    },
+    {
+     "src": "S12",
+     "quote": "In patients with PNH, the absence of CD55 and CD59 results in increased C3 convertase activity, uncontrolled MAC formation, and continual complement-mediated intravascular hemolysis."
+    },
+    {
+     "src": "S12",
+     "quote": "In the setting of infection, inflammation, or surgery, all of which increase complement activation, the rate of hemolysis further rises."
+    }
+   ]
+  },
+  {
+   "text": "The main effects of PNH include anaemia, dark urine (haemoglobin in the urine), blood clots, kidney disease and bone marrow failure. Lower levels of nitric oxide can also cause tummy pain, swallowing problems and erection problems.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The primary clinical manifestations of PNH include anemia, thrombosis, smooth muscle dystonia, chronic kidney disease, hemoglobinuria and bone marrow failure."
+    },
+    {
+     "src": "S12",
+     "quote": "The decrease in nitric oxide also leads to smooth muscle dystonia and abdominal pain, esophageal spasm, dysphagia and erectile dysfunction."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "PNH can start at any age. When children are diagnosed, it is mainly in their teenage years.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: All ages."
+    },
+    {
+     "src": "S12",
+     "quote": "While it has been diagnosed in patients of all ages (including children primarily in their teenage years)"
+    }
+   ],
+   "age": "Any age, including teenagers",
+   "title": "Children and teenagers"
+  },
+  {
+   "text": "PNH most often shows up in young adults. The middle age at diagnosis is in the early 30s.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "PNH most often affects individuals in young adulthood with a median age of diagnosis in the early 30s."
+    }
+   ],
+   "age": "Young adulthood",
+   "title": "Most common time of diagnosis"
+  },
+  {
+   "text": "PNH often affects middle-aged adults, including women of childbearing age.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "often affecting middle-aged adults, including women of reproductive age"
+    }
+   ],
+   "age": "Middle age and childbearing years",
+   "title": "Adults, including women who may become pregnant"
+  },
+  {
+   "text": "Over the course of the illness, about 40% of people with PNH develop significant aplastic anaemia, a form of bone marrow failure. A small number, 2% to 6%, develop a bone marrow cancer (MDS or AML) within 10 years. In an older study, some people's PNH went away on its own over time.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "About 40% of PNH patients develop meaningful AA during their disease course"
+    },
+    {
+     "src": "S11",
+     "quote": "2% to 6% of PNH patients go on to develop secondary MDS/AML by 10 years of follow-up"
+    },
+    {
+     "src": "S18",
+     "quote": "A spontaneous long-term remission can occur, which must be taken into account when considering potentially dangerous treatments, such as bone marrow transplantation."
+    }
+   ],
+   "age": "Over the years",
+   "title": "Changes over time"
+  }
+ ],
+ "body": [
+  {
+   "text": "Anaemia (too few red cells) from red cells breaking down is very frequent, in 80 to 99% of people with PNH. The anaemia can also come from bone marrow failure.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hemolytic anemia: Very frequent (99-80%)."
+    },
+    {
+     "src": "S12",
+     "quote": "The anemia in PNH, for example, results from a combination of a Coombs-negative intravascular hemolysis, C3- and opson-mediated extravascular hemolysis and bone marrow failure."
+    }
+   ],
+   "part": "Blood",
+   "name": "Anaemia from red cell breakdown"
+  },
+  {
+   "text": "When red cells break down in the blood, the haemoglobin from them can turn the urine dark. In a registry of 1610 people, 62% reported this.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hemoglobinuria: Very frequent (99-80%)."
+    },
+    {
+     "src": "S26",
+     "quote": "Here we report the characteristics of the first 1610 patients enrolled."
+    },
+    {
+     "src": "S26",
+     "quote": "Frequently reported symptoms included fatigue (80%), dyspnea (64%), hemoglobinuria (62%), abdominal pain (44%), and chest pain (33%)."
+    }
+   ],
+   "part": "Urine",
+   "name": "Dark urine (haemoglobinuria)"
+  },
+  {
+   "text": "In the same registry of 1610 people, 80% reported tiredness and 64% reported breathlessness. Chest pain (33%) was also common.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "Here we report the characteristics of the first 1610 patients enrolled."
+    },
+    {
+     "src": "S26",
+     "quote": "Frequently reported symptoms included fatigue (80%), dyspnea (64%), hemoglobinuria (62%), abdominal pain (44%), and chest pain (33%)."
+    }
+   ],
+   "part": "Energy and breathing",
+   "name": "Tiredness and breathlessness"
+  },
+  {
+   "text": "Clots in veins are frequent. They tend to form in the abdomen, including the liver (Budd-Chiari syndrome), and in the brain. Clots in arteries, such as stroke or heart attack, are occasional.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Venous thrombosis: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Budd-Chiari syndrome: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Stroke: Occasional (29-5%). Myocardial infarction: Occasional (29-5%)."
+    },
+    {
+     "src": "S12",
+     "quote": "the thrombophilia in PNH, which disproportionately results in thrombosis in the intra-abdominal or cerebral vasculatures"
+    }
+   ],
+   "part": "Blood vessels",
+   "name": "Blood clots"
+  },
+  {
+   "text": "Kidney damage is linked to iron build-up in the kidneys and to tiny clots. In one large study, 65% of people had some kidney damage at the start. Of 195 people with kidney damage at the start, 40 (21%) were no longer classed as having it after 18 months of eculizumab.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "Renal damage in PNH is associated with chronic hemosiderosis and/or microvascular thrombosis."
+    },
+    {
+     "src": "S28",
+     "quote": "Renal dysfunction or damage was observed in 65% of the study population at baseline"
+    },
+    {
+     "src": "S28",
+     "quote": "Overall, 40 (21%) of 195 patients who demonstrated renal dysfunction or damage at baseline were no longer classified as such after 18 months of treatment."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney damage"
+  },
+  {
+   "text": "Lower nitric oxide can make the smooth muscle in the gut tighten. This can cause tummy pain, spasms of the gullet and difficulty swallowing. In men it can cause erection problems.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The decrease in nitric oxide also leads to smooth muscle dystonia and abdominal pain, esophageal spasm, dysphagia and erectile dysfunction."
+    }
+   ],
+   "part": "Gut and swallowing",
+   "name": "Tummy pain and swallowing problems"
+  },
+  {
+   "text": "PNH is closely tied to bone marrow failure, where the marrow does not make enough blood cells. About 40% of people develop significant aplastic anaemia during their illness. A small number develop MDS or leukaemia.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "About 40% of PNH patients develop meaningful AA during their disease course"
+    },
+    {
+     "src": "S9",
+     "quote": "PNH harbors a risk, albeit a low one, of evolution into myeloid malignancies such as myelodysplastic syndromes and acute leukemia"
+    }
+   ],
+   "part": "Bone marrow",
+   "name": "Bone marrow failure"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Flow cytometry is the method of choice for finding PNH cells and is needed for the diagnosis. International guidelines cover its use for both diagnosing and monitoring PNH.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "While flow cytometry is the method of choice for identifying cells deficient in GPI-linked proteins and is, therefore, necessary for the diagnosis of PNH"
+    },
+    {
+     "src": "S4",
+     "quote": "Guidelines for the diagnosis and monitoring of PNH by flow cytometry were recently published by the International Clinical Cytometry Society (ICCS)."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Flow cytometry (a lab test that looks for blood cells missing GPI-linked proteins)",
+   "who": "People suspected of having PNH, and people with PNH being monitored",
+   "start": "When PNH is suspected",
+   "repeat": "Not stated in these sources"
+  },
+  {
+   "text": "A European expert position paper says bone marrow function must be checked continuously in everyone with haemolytic PNH who is on anti-complement treatment.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Thus, continuous evaluation of bone marrow function is mandatory in all hemolytic PNH patients receiving anti-complement treatment."
+    }
+   ],
+   "organ": "Bone marrow",
+   "test": "Assessment of bone marrow function",
+   "who": "People with haemolytic PNH on anti-complement treatment",
+   "start": "During anti-complement treatment",
+   "repeat": "Continuous"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Once PNH is suspected, a blood test called flow cytometry finds it by showing cells that are missing GPI-linked proteins.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Once suspected, the diagnosis of paroxysmal nocturnal hemoglobinuria (PNH) is straightforward when flow cytometric analysis of the peripheral blood reveals a population of glycosyl phosphatidylinositol anchor protein-deficient cells."
+    }
+   ]
+  },
+  {
+   "text": "The test uses antibodies and a special reagent called FLAER. For a diagnosis, the missing proteins should be seen in at least two different types of blood cell.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Diagnostic flow cytometry for PNH utilizes monoclonal antibodies and a special reagent (FLAER) which binds directly to the glycan portion of the GPI anchor to detect a severe deficiency or absence of GPI-linked proteins."
+    },
+    {
+     "src": "S12",
+     "quote": "For the diagnosis of PNH, a severe deficiency or absence of GPI-linked proteins should be present in at least two different cell lineages."
+    }
+   ]
+  },
+  {
+   "text": "Routine testing finds PNH cell groups of 1% or more. High-sensitivity testing can find PNH cells as rare as 0.01%. Small PNH cell groups can be missed unless a high-sensitivity test is used.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We distinguish between routine analysis (defined as identifying an abnormal population of 1% or more) and high-sensitivity analysis (in which as few as 0.01% PNH cells are detected)."
+    }
+   ]
+  },
+  {
+   "text": "Doctors should think of PNH whenever someone has red cell breakdown, a blood clot or bone marrow failure. Because PNH can look so different from person to person, it can take a long time to be recognised.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "PNH should be considered any time a patient presents with hemolytic anemia, thrombosis or bone marrow failure."
+    },
+    {
+     "src": "S7",
+     "quote": "One of the most important is increasing awareness of the heterogeneity with which patients can present, which can lead to significant delays in recognition."
+    }
+   ]
+  },
+  {
+   "text": "Even small PNH cell groups matter. In an international registry of 4439 people, many with small groups of PNH cells had still had blood clots or other serious problems with their blood vessels.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "A total of 4439 patients were included"
+    },
+    {
+     "src": "S29",
+     "quote": "Although larger GPI-deficient granulocyte clone sizes were associated with higher disease burden, a substantial proportion of patients with smaller clone sizes had history of MAVEs/TEs."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Aplastic anaemia is a form of bone marrow failure that is closely related to PNH. Both are linked to the immune system (T cells) attacking the body. Flow cytometry, a blood test, shows whether PNH cells are present.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Acquired aplastic anemia (AA) and paroxysmal nocturnal hemoglobinuria (PNH) are pathogenically related nonmalignant bone marrow failure disorders linked to T-cell-mediated autoimmunity"
+    },
+    {
+     "src": "S3",
+     "quote": "Once suspected, the diagnosis of paroxysmal nocturnal hemoglobinuria (PNH) is straightforward when flow cytometric analysis of the peripheral blood reveals a population of glycosyl phosphatidylinositol anchor protein-deficient cells."
+    }
+   ],
+   "name": "Aplastic anaemia"
+  },
+  {
+   "text": "Other conditions also cause red cells to break down. In PNH, the red cell breakdown inside the blood vessels is described as Coombs-negative, which refers to the result of a standard antibody test on red cells.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The anemia in PNH, for example, results from a combination of a Coombs-negative intravascular hemolysis, C3- and opson-mediated extravascular hemolysis and bone marrow failure."
+    }
+   ],
+   "name": "Other causes of haemolytic anaemia"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Eculizumab is an antibody that blocks a complement protein called C5. It was approved in the US in March 2007 and in Europe in June 2007. In a placebo-controlled trial, haemoglobin became stable without transfusions in 21 of 43 people on eculizumab and in 0 of 44 on placebo. Across 195 people in the early studies, the rate of blood clots fell by 85% compared with before treatment. It is given as a drip into a vein every 2 weeks.",
+   "evidence": [
+    {
+     "src": "S55",
+     "quote": "SOLIRIS is indicated for the treatment of patients with paroxysmal nocturnal hemoglobinuria (PNH) to reduce hemolysis."
+    },
+    {
+     "src": "S17",
+     "quote": "eculizumab, a humanized monoclonal antibody against terminal complement protein C5 that inhibits terminal complement activation"
+    },
+    {
+     "src": "S12",
+     "quote": "eculizumab was granted US FDA approval in March 2007 and European Medicines Agency approval in June 2007."
+    },
+    {
+     "src": "S17",
+     "quote": "Stabilization of hemoglobin levels in the absence of transfusions was achieved in 49% (21 of 43) of the patients assigned to eculizumab and none (0 of 44) of those assigned to placebo"
+    },
+    {
+     "src": "S21",
+     "quote": "Clinical trial participants included all patients in the 3 eculizumab PNH clinical studies, which recruited patients between 2002 and 2005 (n = 195)"
+    },
+    {
+     "src": "S21",
+     "quote": "The TE event rate with eculizumab treatment was 1.07 events/100 patient-years compared with 7.37 events/100 patient-years (P < .001) prior to eculizumab treatment (relative reduction, 85%; absolute reduction, 6.3 TE events/100 patient-years)."
+    },
+    {
+     "src": "S12",
+     "quote": "half-life of approximately 11 days necessitates indefinite intravenous dosing of eculizumab every 2 weeks."
+    },
+    {
+     "src": "S55",
+     "quote": "SOLIRIS, a complement inhibitor, increases a patient's susceptibility to serious, life-threatening, or fatal infections caused by meningococcal bacteria (septicemia and/or meningitis) in any serogroup, including non-groupable strains."
+    },
+    {
+     "src": "S55",
+     "quote": "Vaccination does not eliminate the risk of serious meningococcal infections, despite development of antibodies following vaccination."
+    },
+    {
+     "src": "S55",
+     "quote": "Complete or update meningococcal vaccination (for serogroups A, C, W, Y and B) at least 2 weeks prior to administration of the first dose of SOLIRIS"
+    }
+   ],
+   "name": "Eculizumab (Soliris)",
+   "use": "To reduce red cell breakdown (haemolysis) in PNH",
+   "watch": "Higher risk of serious meningococcal infection, even after vaccination. Vaccination is needed at least 2 weeks before the first dose.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Ravulizumab is a version of eculizumab made to last longer in the body, and is given every 8 weeks. It was approved in the US on 21 December 2018. In a trial of 244 adults new to this kind of treatment, it was found to be no worse than eculizumab: 73.6% avoided transfusion with ravulizumab, compared with 66.1% with eculizumab.",
+   "evidence": [
+    {
+     "src": "S56",
+     "quote": "ULTOMIRIS is indicated for the treatment of adult and pediatric patients one month of age and older with paroxysmal nocturnal hemoglobinuria (PNH)."
+    },
+    {
+     "src": "S12",
+     "quote": "Ravulizumab, an eculizumab-like monoclonal antibody engineered to have a longer half-life, is intended to provide the same benefits as eculizumab but with a more convenient and effective dosing schedule."
+    },
+    {
+     "src": "S12",
+     "quote": "ravulizumab was approved by the US FDA on 21 December 2018"
+    },
+    {
+     "src": "S12",
+     "quote": "The first study, the 301 study ( ClinicalTrials.gov identifier: NCT02946463 ), assessed the non-inferiority of ravulizumab compared with eculizumab in adult patients with PNH naïve to complement inhibitors."
+    },
+    {
+     "src": "S12",
+     "quote": "The 301 study enrolled a total of 244 participants"
+    },
+    {
+     "src": "S12",
+     "quote": "Ravulizumab was found to be non-inferior to eculizumab for both coprimary endpoints"
+    },
+    {
+     "src": "S12",
+     "quote": "In the ravulizumab arm, 73.6% of participants avoided transfusion and 53.6% of participants had normalization of LDH."
+    },
+    {
+     "src": "S12",
+     "quote": "In contrast, in the eculizumab arm, 66.1% of participants avoided transfusion and 49.4% of participants had normalization of LDH."
+    },
+    {
+     "src": "S12",
+     "quote": "With a dosing frequency of every 8 weeks, ravulizumab is likely to be less burdensome therapy for patients with PNH and may be associated with a decreased rate of breakthrough hemolysis."
+    },
+    {
+     "src": "S56",
+     "quote": "ULTOMIRIS, a complement inhibitor, increases a patient's susceptibility to serious, life-threatening, or fatal infections caused by meningococcal bacteria (septicemia and/or meningitis) in any serogroup, including non-groupable strains."
+    },
+    {
+     "src": "S56",
+     "quote": "Vaccination does not eliminate the risk of meningococcal infections, despite development of antibodies following vaccination."
+    }
+   ],
+   "name": "Ravulizumab (Ultomiris)",
+   "use": "Treatment of PNH in adults and children aged one month and older",
+   "watch": "Higher risk of serious meningococcal infection, even after vaccination.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Pegcetacoplan blocks complement earlier in the chain, at C3, and is given as an injection under the skin. It was tested in adults whose haemoglobin stayed low despite eculizumab: 41 were given pegcetacoplan alone and 39 were given eculizumab. After 16 weeks, the rise in haemoglobin was on average 3.84 g per decilitre greater with pegcetacoplan.",
+   "evidence": [
+    {
+     "src": "S57",
+     "quote": "EMPAVELI ® is indicated for the treatment of adult patients with paroxysmal nocturnal hemoglobinuria (PNH)."
+    },
+    {
+     "src": "S23",
+     "quote": "Pegcetacoplan, a pegylated peptide targeting proximal complement protein C3, potentially inhibits both intravascular and extravascular hemolysis."
+    },
+    {
+     "src": "S23",
+     "quote": "We conducted a phase 3 open-label, controlled trial to assess the efficacy and safety of pegcetacoplan as compared with eculizumab in adults with PNH and hemoglobin levels lower than 10.5 g per deciliter despite eculizumab therapy."
+    },
+    {
+     "src": "S23",
+     "quote": "we randomly assigned patients to subcutaneous pegcetacoplan monotherapy (41 patients) or intravenous eculizumab (39 patients)"
+    },
+    {
+     "src": "S23",
+     "quote": "Pegcetacoplan was superior to eculizumab with respect to the change in hemoglobin level from baseline to week 16, with an adjusted (least squares) mean difference of 3.84 g per deciliter"
+    },
+    {
+     "src": "S57",
+     "quote": "EMPAVELI, a complement inhibitor, increases a patient's susceptibility to serious, life-threatening, or fatal infections caused by encapsulated bacteria"
+    },
+    {
+     "src": "S57",
+     "quote": "Advise female patients of reproductive potential to use effective contraception during treatment with EMPAVELI and for 40 days after the last dose."
+    }
+   ],
+   "name": "Pegcetacoplan (Empaveli)",
+   "use": "Treatment of adults with PNH",
+   "watch": "Higher risk of serious infections from encapsulated bacteria. The label advises effective contraception during treatment and for 40 days after the last dose.",
+   "standing": "In use"
+  },
+  {
+   "text": "Iptacopan is a medicine taken by mouth that blocks complement factor B. Its label is based on two 24-week trials (APPLY-PNH and APPOINT-PNH). In these, 62 and 40 adults took iptacopan. Its safety and effect in children have not been established.",
+   "evidence": [
+    {
+     "src": "S58",
+     "quote": "FABHALTA is indicated for the treatment of adults with paroxysmal nocturnal hemoglobinuria (PNH)."
+    },
+    {
+     "src": "S58",
+     "quote": "FABHALTA is a complement factor B inhibitor"
+    },
+    {
+     "src": "S42",
+     "quote": "including those receiving orally administered iptacopan"
+    },
+    {
+     "src": "S58",
+     "quote": "The data described below reflects the exposure in adults with PNH who received FABHALTA (n = 62) or anti-C5 treatment (US-approved and non-US-approved eculizumab product or US-approved and non-US-approved ravulizumab product, n = 35) in APPLY-PNH [NCT04558918] and adults who received FABHALTA (n = 40) in APPOINT-PNH [NCT04820530] at the recommended dosing regimen for 24 weeks."
+    },
+    {
+     "src": "S58",
+     "quote": "Safety and effectiveness in pediatric patients with PNH, IgAN, or C3G have not been established."
+    },
+    {
+     "src": "S58",
+     "quote": "Life-threatening and fatal infections with encapsulated bacteria have occurred in both vaccinated and unvaccinated patients treated with complement inhibitors."
+    },
+    {
+     "src": "S58",
+     "quote": "Hyperlipidemia: Monitor serum lipid parameters periodically during treatment and initiate cholesterol-lowering medication, if indicated."
+    },
+    {
+     "src": "S58",
+     "quote": "Monitor for signs of hemolysis after discontinuation."
+    }
+   ],
+   "name": "Iptacopan (Fabhalta)",
+   "use": "Treatment of adults with PNH",
+   "watch": "Serious infections from encapsulated bacteria, raised blood fats, and red cell breakdown if the medicine is stopped.",
+   "standing": "In use"
+  },
+  {
+   "text": "Danicopan blocks complement factor D. It is only for use alongside ravulizumab or eculizumab, because it has not been shown to work on its own. Its safety was studied in 86 adults.",
+   "evidence": [
+    {
+     "src": "S59",
+     "quote": "VOYDEYA is indicated as add-on therapy to ravulizumab or eculizumab for the treatment of extravascular hemolysis (EVH) in adults with paroxysmal nocturnal hemoglobinuria (PNH)."
+    },
+    {
+     "src": "S59",
+     "quote": "VOYDEYA has not been shown to be effective as monotherapy and should only be prescribed as an add-on to ravulizumab or eculizumab."
+    },
+    {
+     "src": "S59",
+     "quote": "The safety of VOYDEYA was evaluated in 86 adults with PNH in Study ALXN2040-PNH-301"
+    },
+    {
+     "src": "S59",
+     "quote": "Hepatic Enzyme Increases: Assess liver enzymes before treatment initiation and periodically during treatment."
+    },
+    {
+     "src": "S59",
+     "quote": "Hyperlipidemia: Monitor serum lipids periodically during treatment and initiate cholesterol-lowering medication if indicated"
+    },
+    {
+     "src": "S59",
+     "quote": "VOYDEYA, a complement inhibitor, increases a patient's susceptibility to serious, life-threatening, or fatal infections caused by encapsulated bacteria"
+    }
+   ],
+   "name": "Danicopan (Voydeya)",
+   "use": "Add-on to ravulizumab or eculizumab for red cell breakdown outside the blood vessels (extravascular haemolysis) in adults",
+   "watch": "Raised liver enzymes (liver tests are needed before and during treatment), raised blood fats and serious infections from encapsulated bacteria.",
+   "standing": "In use"
+  },
+  {
+   "text": "Crovalimab blocks C5. It can be given as a small injection under the skin once every 4 weeks. In an early trial with twenty-nine patients (a small study), it fully and steadily blocked the complement pathway.",
+   "evidence": [
+    {
+     "src": "S60",
+     "quote": "PIASKY is indicated for the treatment of adult and pediatric patients 13 years and older with paroxysmal nocturnal hemoglobinuria (PNH) and body weight of at least 40 kg."
+    },
+    {
+     "src": "S60",
+     "quote": "PIASKY is a complement C5 inhibitor"
+    },
+    {
+     "src": "S30",
+     "quote": "Twenty-nine patients were included in part 2 (n = 10) and part 3 (n = 19)."
+    },
+    {
+     "src": "S30",
+     "quote": "Subcutaneous crovalimab (680 mg; 4 mL), administered once every 4 weeks, provides complete and sustained terminal complement pathway inhibition in patients with PNH"
+    },
+    {
+     "src": "S60",
+     "quote": "PIASKY, a complement inhibitor, increases a patient's susceptibility to serious, life-threatening, or fatal infections caused by meningococcal bacteria (meningococcemia and/or meningitis) in any serogroup, including non-groupable strains."
+    },
+    {
+     "src": "S60",
+     "quote": "Monitor patients switching from another C5 inhibitor to PIASKY or from PIASKY to another C5 inhibitor as they are at risk of Type III hypersensitivity reactions related to the formation of drug-target-drug complexes"
+    }
+   ],
+   "name": "Crovalimab (Piasky)",
+   "use": "Treatment of PNH in people aged 13 and over who weigh at least 40 kg",
+   "watch": "Serious meningococcal infection. People switching to or from another C5 blocker are at risk of a type of allergic-like reaction (Type III hypersensitivity).",
+   "standing": "In use"
+  },
+  {
+   "text": "BKEMV is another eculizumab product with its own US label for PNH.",
+   "evidence": [
+    {
+     "src": "S61",
+     "quote": "BKEMV is indicated for the treatment of patients with paroxysmal nocturnal hemoglobinuria (PNH) to reduce hemolysis."
+    },
+    {
+     "src": "S61",
+     "quote": "Eculizumab products, complement inhibitors, increase a patient's susceptibility to serious, life-threatening, or fatal infections caused by meningococcal bacteria (septicemia and/or meningitis) in any serogroup, including non-groupable strains."
+    }
+   ],
+   "name": "BKEMV (eculizumab product)",
+   "use": "To reduce red cell breakdown in PNH",
+   "watch": "Higher risk of serious meningococcal infection.",
+   "standing": "In use"
+  },
+  {
+   "text": "EPYSQLI is another eculizumab product with its own US label for PNH.",
+   "evidence": [
+    {
+     "src": "S62",
+     "quote": "EPYSQLI is indicated for the treatment of patients with paroxysmal nocturnal hemoglobinuria (PNH) to reduce hemolysis."
+    },
+    {
+     "src": "S62",
+     "quote": "Eculizumab products, complement inhibitors, increase a patient's susceptibility to serious, life-threatening, or fatal infections caused by meningococcal bacteria (septicemia and/or meningitis) in any serogroup, including non-groupable strains."
+    }
+   ],
+   "name": "EPYSQLI (eculizumab product)",
+   "use": "To reduce red cell breakdown in PNH",
+   "watch": "Higher risk of serious meningococcal infection.",
+   "standing": "In use"
+  },
+  {
+   "text": "A transplant is the only treatment that can cure PNH. It is rarely done because of its risks. It is the best option for people with haemolytic PNH who cannot get eculizumab. It is not recommended for most people whose blood counts respond only partly to complement-blocking medicines.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The only curative treatment was, and continues to be, a bone marrow transplant, and this is rarely performed due to the risks of transplant-related morbidity and mortality."
+    },
+    {
+     "src": "S9",
+     "quote": "BMT remains the best treatment option for hemolytic PNH for patients who have no access to eculizumab treatment, which is the case for many developing countries."
+    },
+    {
+     "src": "S9",
+     "quote": "Thus, BMT is not recommended for the majority of hemolytic PNH patients with unsatisfactory hematological response"
+    }
+   ],
+   "name": "Bone marrow (stem cell) transplant",
+   "use": "The only cure for PNH",
+   "watch": "Serious complications from the transplant itself.",
+   "standing": "In use"
+  },
+  {
+   "text": "Having PNH cells does not change how severe aplastic anaemia is treated. People under 40 with a matched family donor are advised to have a transplant. Otherwise, medicines that calm the immune system are the preferred first treatment.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "the presence of a PNH clone in the context of severe AA (SAA) does not change the management of SAA: patients younger than 40 years with a matched related donor should proceed to bone marrow transplantation (BMT)"
+    },
+    {
+     "src": "S9",
+     "quote": "immunosuppression (horse anti-thymocyte globulin and cyclosporine) is the preferred first-line treatment for patients older than 40 years, or lacking a matched related donor"
+    }
+   ],
+   "name": "Immunosuppression (horse anti-thymocyte globulin and ciclosporin)",
+   "use": "For severe aplastic anaemia alongside PNH",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Blood thinners have long been used to treat clots in PNH and sometimes to prevent them. There were no randomised studies to support using them for prevention.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "In addition, while anticoagulation was used prophylactically to prevent the development of thromboses, there were no randomized, prospective studies to support this practice."
+    },
+    {
+     "src": "S12",
+     "quote": "Treatment options included corticosteroids to manage hemolysis flares, androgen therapy, iron supplementation and red blood cell transfusions to alleviate anemia, and anticoagulation to treat thromboembolic disease."
+    }
+   ],
+   "name": "Anticoagulation (blood thinners)",
+   "use": "To prevent or treat blood clots",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Red cell transfusions and iron have been used to ease anaemia. Steroids were used for flares, but long-term steroid use is now discouraged because it does not work well and has unacceptable side effects.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Treatment options included corticosteroids to manage hemolysis flares, androgen therapy, iron supplementation and red blood cell transfusions to alleviate anemia, and anticoagulation to treat thromboembolic disease."
+    },
+    {
+     "src": "S9",
+     "quote": "The chronic use of steroids has been discouraged because of inefficacy and unacceptable side effects"
+    },
+    {
+     "src": "S9",
+     "quote": "some possible complications have emerged, such as iron overload, especially in patients still requiring transfusions"
+    }
+   ],
+   "name": "Supportive care: transfusions and iron",
+   "use": "To ease anaemia",
+   "watch": "Iron overload, especially in people who still need transfusions.",
+   "standing": "In use"
+  },
+  {
+   "text": "A phase 3 trial that is recruiting is checking whether iptacopan is safe and well tolerated in young people with PNH aged 2 to 18.",
+   "evidence": [
+    {
+     "src": "S53",
+     "quote": "Status: RECRUITING. Phase: PHASE3. Tests: LNP023. Ages: 2 Years to 18 Years."
+    },
+    {
+     "src": "S53",
+     "quote": "to assess whether iptacopan is safe and well tolerated when used for the treatment of pediatric paroxysmal nocturnal hemoglobinuria (PNH)"
+    }
+   ],
+   "name": "Iptacopan in children (trial)",
+   "use": "Testing iptacopan in children and teenagers with PNH",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "ALN-CFB is an experimental medicine that targets complement factor B. A first-in-human study that is recruiting is testing it.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "A First-in-Human Safety and Efficacy Study of ALN-CFB, a Small Interfering RNA (siRNA) Targeting Complement Factor B, in Adult Participants With Paroxysmal Nocturnal Hemoglobinuria With Persistent Anemia on a C5 Inhibitor. Status: RECRUITING."
+    }
+   ],
+   "name": "ALN-CFB (trial)",
+   "use": "For people who remain anaemic on a C5 blocker",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "NTQ5082 is a capsule that blocks complement factor B. A phase 3 trial comparing it with eculizumab is planned but not yet recruiting.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "Status: NOT_YET_RECRUITING. Phase: PHASE3. Tests: NTQ5082 capsules 200 mg, Eculizumab Injection."
+    },
+    {
+     "src": "S51",
+     "quote": "NTQ5082 capsules are a small molecule CFB inhibitor."
+    }
+   ],
+   "name": "NTQ5082 (trial)",
+   "use": "Treatment of PNH",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial that is recruiting is looking at how safe and effective transplants are when they use blood stem cells from a family member plus chemotherapy.",
+   "evidence": [
+    {
+     "src": "S54",
+     "quote": "Status: RECRUITING. Phase: PHASE2."
+    },
+    {
+     "src": "S54",
+     "quote": "To see how safely and effectively SAA, MDS and PNH are treated using peripheral blood hematopoietic stem cells from a family member plus chemotherapy."
+    }
+   ],
+   "name": "Transplant from a family member (trial)",
+   "use": "Testing stem cell transplants from a family member",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "No. PNH is acquired, not inherited. The gene change happens during life in a blood-forming stem cell.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "PNH is an acquired, nonmalignant clonal disease of the hematopoietic stem cells"
+    },
+    {
+     "src": "S9",
+     "quote": "PNH is due to the expansion of hematopoietic stem cells (HSCs) bearing somatic loss-of-function mutations in the phosphatidylinositol N-acetylglucosaminyltransferase subunit A ( PIGA ) gene"
+    }
+   ],
+   "q": "Can PNH be passed on to children or run in families?"
+  },
+  {
+   "text": "PNH affects men and women equally, with no clear link to ethnic background or where people live.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "It affects men and women in equal proportions and has no clear ethnic or geographic preferences."
+    }
+   ],
+   "q": "Is anyone in the family more likely to get it?"
+  },
+  {
+   "text": "Yes, in a few people. Rarely, an inherited variant of the C5 protein stops eculizumab from binding to it, so the medicine works poorly. One review put this at about 3.2% of patients.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Intrinsic resistance to eculizumab has been reported, albeit very rare, and it is associated with inherited polymorphism of C5 which prevents eculizumab binding"
+    },
+    {
+     "src": "S12",
+     "quote": "a small cohort of patients (~3.2%) have been found to have a single missense mutation on C5 that blocks eculizumab binding and results in a poor therapeutic response to eculizumab therapy."
+    }
+   ],
+   "q": "Can genes we are born with affect how treatment works?"
+  },
+  {
+   "text": "In severe aplastic anaemia with PNH, people under 40 who have a matched donor in the family are advised to have a bone marrow transplant.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "patients younger than 40 years with a matched related donor should proceed to bone marrow transplantation (BMT)"
+    }
+   ],
+   "q": "Could a brother or sister help with treatment?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Pregnancy with PNH carries significant risks, including clots. A study of 75 pregnancies in 61 women on eculizumab found that the dose often had to be increased: in 54% of pregnancies that went past the first trimester. Blood-thinning injections (low-molecular-weight heparin) were used in 88%, and 29% of births were premature. Planning a pregnancy with the care team matters.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Pregnancy with paroxysmal nocturnal hemoglobinuria (PNH) is associated with significant risk of complications, such as life-threatening thrombosis."
+    },
+    {
+     "src": "S25",
+     "quote": "Data on 75 pregnancies in 61 women with PNH were evaluated."
+    },
+    {
+     "src": "S25",
+     "quote": "In 54% of pregnancies that progressed past the first trimester, the dose or the frequency of use of eculizumab had to be increased."
+    },
+    {
+     "src": "S25",
+     "quote": "Low-molecular-weight heparin was used in 88% of the pregnancies."
+    },
+    {
+     "src": "S25",
+     "quote": "A total of 22 births (29%) were premature."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "In one study, eculizumab was not found in any of 10 breast-milk samples. Advice differs between medicines: the pegcetacoplan label says to stop breastfeeding during treatment and for 40 days after the last dose.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "the drug was not detected in any of the 10 breast-milk samples"
+    },
+    {
+     "src": "S57",
+     "quote": "breastfeeding should be discontinued during treatment and for 40 days after the last dose"
+    }
+   ],
+   "title": "Breastfeeding"
+  },
+  {
+   "text": "In a registry of 1610 people, 17% said PNH was why they were not working or were working less. Having eculizumab infusions every 2 weeks has been shown to strain relationships and the ability to work.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "Here we report the characteristics of the first 1610 patients enrolled."
+    },
+    {
+     "src": "S26",
+     "quote": "17% stated that paroxysmal nocturnal hemoglobinuria was the reason they were not working or were working less."
+    },
+    {
+     "src": "S12",
+     "quote": "half-life of approximately 11 days necessitates indefinite intravenous dosing of eculizumab every 2 weeks. This dosing schedule is burdensome for patients and has been shown to cause psychosocial strain for patients with PNH both in their relationships with friends and family and in their ability to function in the workplace."
+    }
+   ],
+   "title": "Work and daily life"
+  },
+  {
+   "text": "In a study of ninety-seven people, eculizumab improved tiredness scores and quality of life in general.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Ninety-seven patients at 33 international sites were enrolled."
+    },
+    {
+     "src": "S19",
+     "quote": "Baseline fatigue scores in the FACIT-Fatigue instrument improved by 12.2 +/- 1.1 points (P < .001)."
+    },
+    {
+     "src": "S19",
+     "quote": "Quality of life measures were also broadly improved with eculizumab treatment."
+    }
+   ],
+   "title": "Tiredness and quality of life"
+  },
+  {
+   "text": "Infections, including common seasonal viruses, and surgery can switch on complement more strongly. In PNH, infection, inflammation or surgery can make red cell breakdown go up further.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The most frequent causes triggering this massive complement activation are infectious events (both bacterial and viral, such as common seasonal viruses) or any event leading to inflammation (i.e., surgery, possible comorbidities)."
+    },
+    {
+     "src": "S12",
+     "quote": "In the setting of infection, inflammation, or surgery, all of which increase complement activation, the rate of hemolysis further rises."
+    }
+   ],
+   "title": "Illness and operations"
+  },
+  {
+   "text": "In a small trial of seven children who were diagnosed with PNH between the ages of 11 and 17, eculizumab fully stopped red cell breakdown in all of them.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "in a prospective trial of eculizumab therapy in seven children diagnosed with PNH between ages 11–17, treatment with eculizumab led to complete inhibition of hemolysis and normalization of LDH levels in all seven children."
+    }
+   ],
+   "title": "Children and teenagers"
+  },
+  {
+   "text": "Having PNH for longer is one of the factors linked to developing MDS or AML. Experts say bone marrow function must be checked continuously in people with PNH who are having complement-blocking treatment for red cell breakdown.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Factors associated with progression to secondary MDS/AML include longer duration of disease, increased telomere attrition, presence of adverse prognostic mutations, and multiple mutations"
+    },
+    {
+     "src": "S9",
+     "quote": "Thus, continuous evaluation of bone marrow function is mandatory in all hemolytic PNH patients receiving anti-complement treatment."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should everyone with PNH take long-term blood thinners?",
+   "a": {
+    "text": "A study from the era before eculizumab, which followed 80 people, concluded that long-term blood thinners should be considered for everyone with PNH.",
+    "evidence": [
+     {
+      "src": "S18",
+      "quote": "We have followed a group of 80 consecutive patients with PNH"
+     },
+     {
+      "src": "S18",
+      "quote": "long-term anticoagulation therapy should be considered for all patients."
+     }
+    ]
+   },
+   "b": {
+    "text": "A later study of 79 people on eculizumab found that twenty-one people with no previous clot stopped warfarin and had no clots afterwards.",
+    "evidence": [
+     {
+      "src": "S22",
+      "quote": "We evaluated 79 consecutive patients treated with eculizumab in Leeds between May 2002 and July 2010."
+     },
+     {
+      "src": "S22",
+      "quote": "Twenty-one patients with no previous thrombosis discontinued warfarin on eculizumab with no thrombotic sequelae."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Can PNH turn into leukaemia?",
+   "a": {
+    "text": "In an older study of 80 people, none developed leukaemia.",
+    "evidence": [
+     {
+      "src": "S18",
+      "quote": "We have followed a group of 80 consecutive patients with PNH"
+     },
+     {
+      "src": "S18",
+      "quote": "Leukemia did not develop in any of the patients."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer review reports that 2% to 6% of people with PNH develop MDS or AML within 10 years.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "2% to 6% of PNH patients go on to develop secondary MDS/AML by 10 years of follow-up"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common are blood clots in PNH?",
+   "a": {
+    "text": "A review pooling thirteen older studies found clots in veins in 14.4% of people overall, and in 30.3% in Western countries.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Thirteen retrospective studies of paroxysmal nocturnal hemoglobinuria in nonpregnant individuals were found."
+     },
+     {
+      "src": "S5",
+      "quote": "The rates of venous thrombosis varied considerably, but were reported to affect 14.4% of all individuals"
+     },
+     {
+      "src": "S5",
+      "quote": "Among patients from western nations, venous thromboembolism seemed to develop at a higher rate (30.3%"
+     }
+    ]
+   },
+   "b": {
+    "text": "A clinician's guide reports that 29 to 44% of people had at least one clot.",
+    "evidence": [
+     {
+      "src": "S16",
+      "quote": "29-44% of patients had at least one thrombosis."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "After diagnosis",
+   "qs": [
+    "How large is the PNH cell population, and what does that mean for us?",
+    "Is the bone marrow working well, or is there also bone marrow failure?",
+    "Which kind of flow cytometry test was used, and will it be repeated?",
+    "Which symptoms should make us contact you, and how quickly?"
+   ]
+  },
+  {
+   "when": "When choosing treatment",
+   "qs": [
+    "Which complement-blocking medicine would suit this situation, and why?",
+    "Which vaccines are needed before starting, and what should we do if an infection is suspected?",
+    "How will we know whether the treatment is working?",
+    "Is a transplant something to think about in this case?"
+   ]
+  },
+  {
+   "when": "Looking ahead",
+   "qs": [
+    "What should we plan for if a pregnancy is being considered?",
+    "How should illnesses or operations be handled?",
+    "How often will blood and bone marrow be checked over the years?",
+    "Are there clinical trials or registries we could join?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "Experts do not fully understand how PNH and immune-driven bone marrow failure are linked.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "close, though incompletely understood, relationship between PNH and immune-mediated bone marrow failure"
+    }
+   ]
+  },
+  {
+   "text": "It is still poorly understood what decides whether a particular person's PNH will change into a bone marrow cancer.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Factors determining an individual patient's risk of malignant transformation remain poorly defined."
+    }
+   ]
+  },
+  {
+   "text": "It is not fully clear how eculizumab prevents clots. It is also unknown whether a partial blood-count response to it affects clot prevention.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "It is not entirely clear how eculizumab mechanistically prevents thromboembolism in PNH"
+    },
+    {
+     "src": "S9",
+     "quote": "at the moment there is no clear evidence about the possible impact (if any) of a suboptimal hematological response to eculizumab on its prevention of thrombosis"
+    }
+   ]
+  },
+  {
+   "text": "There are no data on ravulizumab in pregnancy to show whether it carries risks to the baby or the mother.",
+   "evidence": [
+    {
+     "src": "S56",
+     "quote": "There are no available data on ULTOMIRIS use in pregnant women to inform a drug-associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes."
+    }
+   ]
+  },
+  {
+   "text": "The effect of this ongoing anaemia on quality of life and on long-term organ damage has not been properly studied.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The clinical impact of this chronic anemia on quality of life (e.g., possible differences in distinct hematological response categories) and long-term organ damage has not been systematically investigated"
+    }
+   ]
+  }
+ ]
+}

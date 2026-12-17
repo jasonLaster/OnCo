@@ -1,0 +1,1136 @@
+{
+ "orpha": "902",
+ "slug": "werner-syndrome",
+ "name": "Werner syndrome",
+ "synonyms": [
+  "Adult progeria",
+  "WS"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:902",
+   "url": "https://www.orpha.net/en/disease/detail/902",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Yu 1997: Mutations in the consensus helicase domains of the Werner syndrome gene. Werner's Syndrome Collaborative Group",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9012406/",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Kubota 2021: Management guideline for Werner syndrome 2020. 6. Skin ulcers associated with Werner syndrome: Prevention and non-surgical and surgical treatment",
+   "url": "https://doi.org/10.1111/ggi.14096",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Takemoto 2021: Management guideline for Werner syndrome 2020. 3. Diabetes associated with Werner syndrome",
+   "url": "https://doi.org/10.1111/ggi.14083",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Motegi 2021: Management guideline for Werner syndrome 2020. 7. Skin ulcer associated with Werner syndrome: Dermatological treatment",
+   "url": "https://doi.org/10.1111/ggi.14077",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Kuzuya 2021: Management guideline for Werner syndrome 2020. 2. Sarcopenia associated with Werner syndrome",
+   "url": "https://doi.org/10.1111/ggi.14076",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Oshima 2017: Werner syndrome: Clinical features, pathogenesis and potential therapeutic interventions",
+   "url": "https://doi.org/10.1016/j.arr.2016.03.002",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Shamanna 2017: Recent Advances in Understanding Werner Syndrome",
+   "url": "https://doi.org/10.12688/f1000research.12110.1",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Mukherjee 2018: Werner Syndrome Protein and DNA Replication",
+   "url": "https://doi.org/10.3390/ijms19113442",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Orren 2024: Response to Replication Stress and Maintenance of Genome Stability by WRN, the Werner Syndrome Protein",
+   "url": "https://doi.org/10.3390/ijms25158300",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Paccosi 2026: Genetic and Epigenetic Insights into Werner Syndrome",
+   "url": "https://doi.org/10.1159/000544118",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Tsuge 2022: Research on Werner Syndrome: Trends from Past to Present and Future Prospects",
+   "url": "https://doi.org/10.3390/genes13101802",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Gudmundsrud 2021: Crosstalk among DNA Damage, Mitochondrial Dysfunction, Impaired Mitophagy, Stem Cell Attrition, and Senescence in the Accelerated Ageing Disorder Werner Syndrome",
+   "url": "https://doi.org/10.1159/000516386",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Aumailley 2021: The Impact of Vitamin C on Different System Models of Werner Syndrome",
+   "url": "https://doi.org/10.1089/ars.2020.8147",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Koshizaka 2020: Time gap between the onset and diagnosis in Werner syndrome: a nationwide survey and the 2020 registry in Japan",
+   "url": "https://doi.org/10.18632/aging.202441",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Kamath-Loeb 2017: Homozygosity for the WRN Helicase-Inactivating Variant, R834C, does not confer a Werner syndrome clinical phenotype",
+   "url": "https://doi.org/10.1038/srep44081",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Maeda 2023: Renal dysfunction, malignant neoplasms, atherosclerotic cardiovascular diseases, and sarcopenia as key outcomes observed in a three-year follow-up study using the Werner Syndrome Registry",
+   "url": "https://doi.org/10.18632/aging.204681",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Shoji 2025: Nicotinamide Riboside Supplementation Benefits in Patients With Werner Syndrome: A Double-Blind Randomized Crossover Placebo-Controlled Trial",
+   "url": "https://doi.org/10.1111/acel.70093",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Kitagawa 2023: Quality of life in Werner syndrome and associated subjective foot/ankle symptoms: A cross-sectional survey",
+   "url": "https://doi.org/10.1111/ggi.14541",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Aono 2024: Less frequent skin ulcers among patients with Werner syndrome treated with pioglitazone: findings from the Japanese Werner Syndrome Registry",
+   "url": "https://doi.org/10.18632/aging.206161",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "NCT05847179: Phase 2, Open-Label Study to Evaluate the Safety and Tolerability of Progerinin in Werner Syndrome",
+   "url": "https://clinicaltrials.gov/study/NCT05847179",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Werner syndrome is a rare inherited condition in which some signs of ageing, such as greying hair, cataracts (cloudy lenses in the eye), diabetes and thin bones, appear much earlier than usual. Children usually develop normally, and the first sign is often a missing growth spurt in the teenage years.",
+  "evidence": [
+   {
+    "src": "S9",
+    "quote": "Individuals with WS develop normally until their first decade, and the first clinical sign of the syndrome appears as lack of the pubertal growth spurt during their teen years."
+   },
+   {
+    "src": "S13",
+    "quote": "Werner syndrome is a rare autosomal recessive disease that demonstrates early onset and/or higher frequency of certain phenotypes normally associated with human aging, including graying and loss of hair, cataracts, atherosclerosis, osteoporosis, and increased cancers and diabetes mellitus type II"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Werner syndrome (WS, sometimes called adult progeria) is an autosomal recessive segmental progeroid syndrome. It is caused by null mutations in WRN, which encodes a RECQ-family DNA helicase that also has an exonuclease domain. Mutation studies suggest the disease results from complete loss of function of the WRN gene product.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Werner syndrome. ORPHA:902. Also called: Adult progeria; WS."
+    },
+    {
+     "src": "S2",
+     "quote": "Werner syndrome (WS) is an autosomal recessive disease with a complex phenotype that is suggestive of accelerated aging."
+    },
+    {
+     "src": "S8",
+     "quote": "Werner syndrome (WS) is a prototypical segmental progeroid syndrome characterized by multiple features consistent with accelerated aging. It is caused by null mutations of the WRN gene, which encodes a member of the RECQ family of DNA helicases. A unique feature of the WRN helicase is the presence of an exonuclease domain in its N-terminal region."
+    },
+    {
+     "src": "S2",
+     "quote": "suggests that WS is the result of complete loss of function of the WRN gene product."
+    }
+   ]
+  },
+  {
+   "text": "Patients are normal at birth with no early developmental abnormalities. The first sign is absence of the adolescent growth spurt. Skin atrophy, loss of subcutaneous fat and greying or loss of hair follow in the twenties. Cataracts appear in the twenties and thirties in essentially all cases, mostly in both eyes. Osteoporosis, atherosclerosis, gonadal atrophy and cancers increase from the thirties.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "WS patients are normal at birth and show no early developmental abnormalities"
+    },
+    {
+     "src": "S13",
+     "quote": "The first manifestation of being born with two non-functional alleles of WRN is lack of an adolescent growth spurt. Skin atrophy and loss of subcutaneous fat appear in WS patients in their twenties, as does loss and graying of hair. Cataracts, a cardinal symptom of WS, appear in their twenties and thirties, occur in essentially all cases, and are mostly observed in both eyes. Other features associated with normal aging begin to appear in their thirties, including osteoporosis, atherosclerosis, gonadal atrophy, and an increased frequency of cancers."
+    }
+   ]
+  },
+  {
+   "text": "The metabolic picture includes diabetes with marked insulin resistance and visceral fat accumulation despite a low BMI, as well as abnormal lipid metabolism and fatty liver. A management guideline reports that thiazolidinediones and metformin are effective for glycaemic control. Reduced skeletal muscle mass is frequent, and resistance exercise may help prevent sarcopenia.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "This type of diabetes is marked by accumulated visceral fat and high insulin resistance, despite low body mass index. Thiazolidine derivatives and metformin are effective for glycemic control."
+    },
+    {
+     "src": "S9",
+     "quote": "Bilateral cataracts, abnormal glucose and lipid metabolism, hypogonadism, skin ulcers, and bone deformity appear by the fourth decade. Fatty liver, osteoporosis, and calcification of the Achilles tendon are also predominantly observed."
+    },
+    {
+     "src": "S7",
+     "quote": "The decrease in skeletal muscle mass frequently occurs in patients with Werner syndrome. However, resistance exercise may prevent the appearance of sarcopenia and requires early intervention in patients with Werner syndrome."
+    }
+   ]
+  },
+  {
+   "text": "Skin ulcers are refractory (hard to heal) and lead to reduced quality of life. They often arise from hyperkeratotic lesions and from pressure points such as the plantar region, and are often found on the distal third of the lower legs. A guideline names callosities as an important target for preventing ulcers. In a registry of 51 patients, higher systolic blood pressure was a risk factor for ulcers, and patients given pioglitazone had fewer ulcers.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Skin ulcers in Werner's syndrome often arise from hyperkeratotic lesions and trauma to pressure points such as the plantar region"
+    },
+    {
+     "src": "S3",
+     "quote": "The reported ulcers were often located at the distal one-third of the lower legs."
+    },
+    {
+     "src": "S3",
+     "quote": "Skin ulcers in Werner syndrome are refractory, and they lead to reduced quality of life of patients. A callosity in Werner syndrome is an important therapeutic target for the prevention of ulcers."
+    },
+    {
+     "src": "S23",
+     "quote": "We analyzed the data of 51 patients with WS enrolled in the Japanese Werner Syndrome Registry between 2016 and 2022."
+    },
+    {
+     "src": "S23",
+     "quote": "Logistic regression analysis adjusted for age showed that higher SBP remained a significant risk factor for skin ulcers. Patients administered pioglitazone had lower ulcer morbidity."
+    }
+   ]
+  },
+  {
+   "text": "Cancer risk is raised, with a relative excess of mesenchymal tumours such as sarcomas. In a 3-year registry follow-up, malignancies appeared from the fifth decade of life and renal function may decline rapidly. The authors advise detailed examinations and care over drug type and dose.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "There is a higher percentage of tumors of mesenchymal origin, including sarcomas and osteosarcomas, than in the normal population."
+    },
+    {
+     "src": "S20",
+     "quote": "Malignant neoplasms were observed from the fifth decade of life (mean onset: 49.7 years) and were observed in approximately 30% of patients during the 3-year survey period."
+    },
+    {
+     "src": "S20",
+     "quote": "The prevalence of malignant neoplasms is high, and renal function may decline rapidly. It is, therefore, necessary to carry out active and detailed examinations and pay attention to the type and dose of the drugs used."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis is often late. In a Japanese registry, mean onset was 26.1 years but mean diagnosis was 42.5 years. There is no cure. A double-blind randomised crossover trial of nicotinamide riboside reported improved arterial stiffness and smaller ulcer area, and a phase 2 study of progerinin for bone density loss is recruiting.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "A Japanese nationwide survey was conducted to establish a registry that could clarify the disease profile of patients with Werner syndrome."
+    },
+    {
+     "src": "S18",
+     "quote": "The mean onset age was 26.1±9.5 years, but the mean age at diagnosis was 42.5±8.6 years."
+    },
+    {
+     "src": "S14",
+     "quote": "for which, to date, there is no cure"
+    },
+    {
+     "src": "S21",
+     "quote": "we conducted a double-blind, randomized, crossover, placebo-controlled trial in patients with WS to evaluate the safety and efficacy of the NAD + precursor, nicotinamide riboside (NR)."
+    },
+    {
+     "src": "S21",
+     "quote": "Importantly, CAVI improved, the skin ulcer area decreased, and heel pad thinning showed a declining trend."
+    },
+    {
+     "src": "S21",
+     "quote": "NR treatment significantly improved arterial stiffness, as indicated by CAVI, and likely suppressed renal functional decline in patients with WS."
+    },
+    {
+     "src": "S24",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: Progerinin."
+    },
+    {
+     "src": "S24",
+     "quote": "A Phase 2, Open-Label Study to Evaluate the Safety and Tolerability of Progerinin for the Treatment of Bone Mineral Density (BMD) Loss in Subjects with Typical Werner Syndrome."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Werner syndrome is caused by changes in one gene, called WRN.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "It is caused by null mutations of the WRN gene, which encodes a member of the RECQ family of DNA helicases."
+    }
+   ],
+   "value": "WRN gene"
+  },
+  {
+   "text": "It is rare. Worldwide, it is estimated to occur in between 1 in 1,000,000 and 1 in 10,000,000 births. It is more common in Japan, at about 1 in 100,000 births.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "WS is caused by mutations in the WRN gene and has an estimated global incidence ranging between 1 in 1,000,000 and 1 in 10,000,000 births; however, the incidence is higher in Japan at 1 in 100,000 births ."
+    }
+   ],
+   "value": "1 in 100,000 (Japan)"
+  },
+  {
+   "text": "Cataracts (clouding of the lens of the eye) happen in almost everyone with Werner syndrome, usually in both eyes.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Cataracts, a cardinal symptom of WS, appear in their twenties and thirties, occur in essentially all cases, and are mostly observed in both eyes."
+    }
+   ],
+   "value": "Almost all"
+  },
+  {
+   "text": "Diagnosis often comes years after the first signs. In a Japanese registry, signs began at 26.1 years of age on average, but diagnosis came at 42.5 years.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "A Japanese nationwide survey was conducted to establish a registry that could clarify the disease profile of patients with Werner syndrome."
+    },
+    {
+     "src": "S18",
+     "quote": "The mean onset age was 26.1±9.5 years, but the mean age at diagnosis was 42.5±8.6 years."
+    }
+   ],
+   "value": "Diagnosed at 42.5 years on average"
+  }
+ ],
+ "urgent": [],
+ "how": [
+  {
+   "text": "A person with Werner syndrome has two copies of the WRN gene that do not work.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "The first manifestation of being born with two non-functional alleles of WRN is lack of an adolescent growth spurt."
+    }
+   ]
+  },
+  {
+   "text": "The gene changes are thought to mean the body cannot make any working WRN protein.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "suggests that WS is the result of complete loss of function of the WRN gene product."
+    }
+   ]
+  },
+  {
+   "text": "The WRN protein normally helps cells copy and repair their DNA (the genetic instructions inside each cell). It also helps look after telomeres, the protective caps on the ends of chromosomes.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Biochemical and cell biological studies during the past decade have demonstrated involvements of the WRN protein in multiple DNA transactions, including DNA repair, recombination, replication and transcription. A role of the WRN protein in telomere maintenance could explain many of the WS phenotypes."
+    }
+   ]
+  },
+  {
+   "text": "One idea is that, without it, more cells die or stop dividing. Over time, this may make tissues less able to renew themselves, and may add to signs that look like early ageing.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "In another scenario, genomic changes cause increased occurrence of either cell death or cell senescence in cells lacking WRN function. Cumulative cell death and cell senescence over time can reduce the proliferative and regenerative capacity of tissues and contribute to age-related phenotypes."
+    }
+   ]
+  },
+  {
+   "text": "The same DNA damage can also make it more likely that a cell turns into a cancer cell.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "In one readily understood scenario, increased genomic changes (in this case, chromosomal alterations) at the cellular level lead to a higher probability of cell transformation and increased susceptibility to cancer development, as has been demonstrated for many genomic instability syndromes."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Children with Werner syndrome are normal at birth and usually develop normally in the early years.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "WS patients are normal at birth and show no early developmental abnormalities, as opposed to Hutchinson–Guilford progeria and most other segmental progeroid syndromes."
+    },
+    {
+     "src": "S9",
+     "quote": "Individuals with WS develop normally until their first decade"
+    }
+   ],
+   "age": "Birth and early years",
+   "title": "Childhood"
+  },
+  {
+   "text": "The first sign is usually that the normal growth spurt of puberty does not happen.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "the first clinical sign of the syndrome appears as lack of the pubertal growth spurt during their teen years."
+    }
+   ],
+   "age": "Teens",
+   "title": "Teenage years"
+  },
+  {
+   "text": "The skin can become thin and lose the fat underneath it. Hair may turn grey or thin out. Cataracts often begin in the twenties or thirties.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Skin atrophy and loss of subcutaneous fat appear in WS patients in their twenties, as does loss and graying of hair. Cataracts, a cardinal symptom of WS, appear in their twenties and thirties"
+    }
+   ],
+   "age": "Twenties",
+   "title": "Twenties"
+  },
+  {
+   "text": "By the fourth decade of life (the thirties), cataracts in both eyes, changes in blood sugar and blood fats, underactive sex glands, skin ulcers and changes in bone shape appear. Thin bones (osteoporosis) and hardening of the arteries also start to appear in the thirties.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Bilateral cataracts, abnormal glucose and lipid metabolism, hypogonadism, skin ulcers, and bone deformity appear by the fourth decade."
+    },
+    {
+     "src": "S13",
+     "quote": "Other features associated with normal aging begin to appear in their thirties, including osteoporosis, atherosclerosis, gonadal atrophy, and an increased frequency of cancers."
+    }
+   ],
+   "age": "Thirties",
+   "title": "Thirties"
+  }
+ ],
+ "body": [
+  {
+   "text": "Cataracts (cloudy lenses) happen in almost everyone with Werner syndrome, usually in both eyes. Changes in the colouring of the retina, the light-sensing layer at the back of the eye, are also common.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Cataracts, a cardinal symptom of WS, appear in their twenties and thirties, occur in essentially all cases, and are mostly observed in both eyes."
+    },
+    {
+     "src": "S1",
+     "quote": "Abnormality of retinal pigmentation: Frequent (79-30%)."
+    }
+   ],
+   "part": "Eyes",
+   "name": "Cataracts"
+  },
+  {
+   "text": "Open sores (ulcers) are common and are hard to heal. They often start from thick, hardened skin or from pressure on the soles of the feet. In two sets of case reports, ulcers were recorded in 43% and 40% of people, often on the lower third of the legs.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Records on skin ulcers were found in 27 (43%) out of 63 patients and 22 (40%) out of 56 patients from the Japanese and English reports, respectively. The reported ulcers were often located at the distal one-third of the lower legs."
+    },
+    {
+     "src": "S6",
+     "quote": "Skin ulcers in Werner's syndrome often arise from hyperkeratotic lesions and trauma to pressure points such as the plantar region, and are more difficult to treat than wound healing in healthy individuals."
+    }
+   ],
+   "part": "Skin and feet",
+   "name": "Skin ulcers and hard skin"
+  },
+  {
+   "text": "Many things make ulcers slow to heal. These include thin and stiff skin, loss of fat under the skin, poor blood flow, calcium deposits and extra pressure from changes in bone and joint shape.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Multiple factors contribute to the intractable skin ulcers in Werner's syndrome, including skin thinning, sclerosis, fatty tissue loss, impaired blood flow, calcification, and excessive pressure due to osteoarticular deformity."
+    }
+   ],
+   "part": "Skin and feet",
+   "name": "Why ulcers heal slowly"
+  },
+  {
+   "text": "In a Japanese registry, 15% of people had had part of a foot removed by surgery.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Overall, 15% of patients had a history of foot amputation."
+    }
+   ],
+   "part": "Skin and feet",
+   "name": "Foot amputation"
+  },
+  {
+   "text": "Early greying and thinning of scalp hair are very common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Sparse scalp hair: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Premature graying of hair: Very frequent (99-80%)."
+    }
+   ],
+   "part": "Hair",
+   "name": "Greying and hair loss"
+  },
+  {
+   "text": "Diabetes is very common. The body responds poorly to insulin, and fat builds up around the organs even when the person is slim.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Prevalence of diabetes is extremely high in Werner syndrome."
+    },
+    {
+     "src": "S4",
+     "quote": "This type of diabetes is marked by accumulated visceral fat and high insulin resistance, despite low body mass index."
+    }
+   ],
+   "part": "Metabolism",
+   "name": "Diabetes"
+  },
+  {
+   "text": "Problems with blood sugar and blood fats were found in more than 60% of people in a Japanese registry. Fatty liver is also often seen.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "More than 60% of patients presented with glycolipid abnormalities."
+    },
+    {
+     "src": "S9",
+     "quote": "Fatty liver, osteoporosis, and calcification of the Achilles tendon are also predominantly observed."
+    }
+   ],
+   "part": "Metabolism",
+   "name": "Blood fats and fatty liver"
+  },
+  {
+   "text": "Osteoporosis (thin, weaker bones) is very common. Calcium deposits in the Achilles tendon at the back of the heel are also often seen.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Osteoporosis: Very frequent (99-80%)."
+    },
+    {
+     "src": "S9",
+     "quote": "Fatty liver, osteoporosis, and calcification of the Achilles tendon are also predominantly observed."
+    }
+   ],
+   "part": "Bones and joints",
+   "name": "Thin bones and calcium deposits"
+  },
+  {
+   "text": "Muscle mass is often low. In a Japanese registry, average grip strength, walking speed and muscle mass met the criteria for sarcopenia, which means low muscle mass together with weakness.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "The average grip strength, walking speed, and skeletal muscle mass index met the diagnostic criteria for sarcopenia."
+    },
+    {
+     "src": "S7",
+     "quote": "Sarcopenia is defined as a condition that combines decreased skeletal muscle mass with weakness or decreased physical function."
+    }
+   ],
+   "part": "Muscles",
+   "name": "Muscle loss (sarcopenia)"
+  },
+  {
+   "text": "Hardening and narrowing of the arteries (atherosclerosis), heart attacks and heart failure are all frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Congestive heart failure: Frequent (79-30%). Myocardial infarction: Frequent (79-30%). Rocker bottom foot: Frequent (79-30%). Atherosclerosis: Frequent (79-30%)."
+    }
+   ],
+   "part": "Heart and blood vessels",
+   "name": "Hardening of the arteries"
+  },
+  {
+   "text": "In a registry study, kidney function fell quickly between the first and fourth years. The authors advise careful checks and care over which medicines are used and at what dose.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "In longitudinal analysis, the average eGFRcre for the first and fourth years was 74.8 and 63.4 mL/min/1.73 m 2 , showing a rapid decline."
+    },
+    {
+     "src": "S20",
+     "quote": "It is, therefore, necessary to carry out active and detailed examinations and pay attention to the type and dose of the drugs used."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney function"
+  },
+  {
+   "text": "Cancers are more common. The most common include thyroid cancer, melanoma (a skin cancer), meningioma (a growth on the lining of the brain), sarcomas (cancers of soft tissue or bone), breast cancer and leukaemias.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The most common neoplasia in patients with WS are thyroid cancer, malignant melanoma, meningioma, soft tissue sarcoma, osteosarcoma, breast cancer, and leukemias"
+    }
+   ],
+   "part": "Cancer",
+   "name": "Higher cancer risk"
+  },
+  {
+   "text": "Underactive sex glands (hypogonadism) are very common, and fertility is often reduced.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hypogonadism: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Decreased fertility: Frequent (79-30%)."
+    }
+   ],
+   "part": "Hormones and fertility",
+   "name": "Underactive sex glands"
+  },
+  {
+   "text": "Other features include short height, a 'beaked' look to the face, a high-pitched voice, thin limbs and flat feet.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Other features not usually associated with normal aging are short stature, unique “beaked” facial appearance, a high-pitched voice, thin limbs, and flat feet."
+    }
+   ],
+   "part": "Build, face and voice",
+   "name": "Body shape and voice"
+  },
+  {
+   "text": "Early loss of brain cells linked to dementia has not been reported in people with Werner syndrome.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "no early neurodegeneration associated with dementia has been reported in the central nervous system of patients with WS"
+    }
+   ],
+   "part": "Brain",
+   "name": "Brain usually unaffected"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "Doctors use set diagnostic criteria, which were first proposed in 1994 and have since been updated.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Diagnostic criteria for WS were proposed in 1994 and recently updated"
+    }
+   ]
+  },
+  {
+   "text": "A genetic test can confirm the diagnosis by finding changes in the WRN gene. At least 87 different changes have been found in people with Werner syndrome. Most of them cut short or badly change the WRN protein.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "we evaluated several authentic clinical cases of genetically diagnosed patients."
+    },
+    {
+     "src": "S13",
+     "quote": "At least 87 different WRN gene mutations have been identified in WS patients"
+    },
+    {
+     "src": "S13",
+     "quote": "Curiously, the vast majority of these are nonsense, frameshift, splice-site mutations that either prematurely truncate or otherwise drastically alter the encoded WRN protein."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis is often missed for many years. In a Japanese registry, signs began at 26.1 years on average, but diagnosis came at 42.5 years. The authors say greater awareness is needed, as there are chances for earlier diagnosis and care.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "A Japanese nationwide survey was conducted to establish a registry that could clarify the disease profile of patients with Werner syndrome."
+    },
+    {
+     "src": "S18",
+     "quote": "The mean onset age was 26.1±9.5 years, but the mean age at diagnosis was 42.5±8.6 years."
+    },
+    {
+     "src": "S18",
+     "quote": "The registry revealed that there are opportunities for early diagnosis and intervention; therefore, sensitization about the disease is needed."
+    }
+   ]
+  },
+  {
+   "text": "Not every change in the WRN gene causes the syndrome. In one study, people with two copies of a variant called R834C, which greatly lowers one activity of the WRN protein, had none of the signs of Werner syndrome.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "variant rs3087425 (c. 2500C > T) that results in an arginine to cysteine substitution at residue 834 (R834C) and up to 90% reduction of WRN helicase activity."
+    },
+    {
+     "src": "S19",
+     "quote": "but none of the clinical findings associated with Werner syndrome."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "People with Werner syndrome in their 20s and 30s can show features like those of older people, such as greying hair, cataracts and diabetes. These are similar but not identical to normal ageing, and they come decades early.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "WS patients in their 20s and 30s display features similar but not identical to those of normal older individuals, including skin atrophy, graying and loss of hair, wrinkles, loss of fat, cataracts, atherosclerosis, and diabetes"
+    }
+   ],
+   "name": "Normal ageing"
+  },
+  {
+   "text": "Unlike Hutchinson-Gilford progeria and most other early-ageing syndromes, babies with Werner syndrome are normal at birth and develop normally in early childhood.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "WS patients are normal at birth and show no early developmental abnormalities, as opposed to Hutchinson–Guilford progeria and most other segmental progeroid syndromes."
+    }
+   ],
+   "name": "Hutchinson-Gilford progeria"
+  },
+  {
+   "text": "Cells from people with these conditions also show more chromosome damage. But they are separate conditions, each with its own features.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Although chromosomal abnormalities are increased in cells derived from each of these diseases, WS, BS, RTS/RAPADILINO, and RECON are different syndromes with distinct characteristics, suggesting at least some non-overlapping functions."
+    }
+   ],
+   "name": "Bloom syndrome, Rothmund-Thomson syndrome and RECON syndrome"
+  },
+  {
+   "text": "Some people have a Werner-like picture caused by changes in other genes.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Recent discoveries of new progeroid loci found in atypical Werner cases continue to support the concept of genomic instability as a major mechanism of biological aging."
+    }
+   ],
+   "name": "Atypical Werner syndrome"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "A Japanese guideline says these medicines work well for controlling blood sugar in people with Werner syndrome.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Thiazolidine derivatives and metformin are effective for glycemic control."
+    }
+   ],
+   "name": "Metformin and thiazolidinediones (such as pioglitazone)",
+   "use": "Controlling blood sugar in diabetes",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "The guideline says these newer medicines could possibly help, but it gives no results for them in Werner syndrome.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "New antidiabetic drugs, such as dipeptidyl peptidase-4 inhibitors and glucagon-like peptide-1 receptor agonists, could be potentially beneficial for patients with Werner syndrome."
+    }
+   ],
+   "name": "Newer diabetes medicines (DPP-4 inhibitors, GLP-1 receptor agonists)",
+   "use": "Diabetes",
+   "watch": "Benefit in Werner syndrome is not yet shown.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a Japanese registry of 51 people, those taking pioglitazone had fewer skin ulcers. The authors say it may help prevent ulcers.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "We analyzed the data of 51 patients with WS enrolled in the Japanese Werner Syndrome Registry between 2016 and 2022. A cross-sectional analysis was performed to determine the association with skin ulcers at baseline."
+    },
+    {
+     "src": "S23",
+     "quote": "Patients administered pioglitazone had lower ulcer morbidity."
+    },
+    {
+     "src": "S23",
+     "quote": "Moreover, pioglitazone treatment may prevent skin ulcers."
+    }
+   ],
+   "name": "Pioglitazone for skin ulcer prevention",
+   "use": "Possibly lowering the chance of skin ulcers",
+   "watch": "This comes from looking at a registry at one point in time, not from a trial, so it does not prove the medicine caused the difference.",
+   "standing": "In use"
+  },
+  {
+   "text": "The guideline says diet and exercise programmes for Werner syndrome are needed.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Furthermore, the establishment of diet therapy as well as exercise therapy is warranted."
+    }
+   ],
+   "name": "Diet and exercise",
+   "use": "Diabetes and general health",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In one small group of 7 people, the only one with normal muscle mass was a man who kept doing strength exercise. The guideline says this exercise may prevent muscle loss and should start early.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "in our 7 Werner syndrome patients, their appendicular skeletal muscle indexes were below the standard value except for one male patient who had continued resistance exercise."
+    },
+    {
+     "src": "S7",
+     "quote": "However, resistance exercise may prevent the appearance of sarcopenia and requires early intervention in patients with Werner syndrome."
+    }
+   ],
+   "name": "Resistance (strength) exercise",
+   "use": "Preventing muscle loss",
+   "watch": "Based on very small numbers.",
+   "standing": "In use"
+  },
+  {
+   "text": "Care includes creams that soften thick skin around the ulcer, cleaning the wound, removing dead or infected tissue, and dressings that keep the wound moist. Care of hard skin (calluses) on the feet is an important way to prevent ulcers.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Treatment includes topical application of a keratolytic agent for keratosis around the ulcer."
+    },
+    {
+     "src": "S6",
+     "quote": "if the ulcer is associated with infection and necrotic tissue, surgical debridement with a scalpel or scissors should be performed as much as possible after washing with saline or mildly warm water or with an antibacterial agent."
+    },
+    {
+     "src": "S6",
+     "quote": "Dressings to maintain a moist environment in the wound may also be useful."
+    },
+    {
+     "src": "S3",
+     "quote": "A callosity in Werner syndrome is an important therapeutic target for the prevention of ulcers."
+    },
+    {
+     "src": "S3",
+     "quote": "A skin ulcer in Werner syndrome is generally intractable."
+    }
+   ],
+   "name": "Skin care for ulcers and hard skin",
+   "use": "Treating skin ulcers",
+   "watch": "Ulcers in Werner syndrome are usually hard to heal.",
+   "standing": "In use"
+  },
+  {
+   "text": "If a wound does not improve, surgery should be considered. Newer wound-healing techniques can close hard-to-treat ulcers with smaller operations.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "If the wound does not improve with conservative treatment, surgical treatment should be considered."
+    },
+    {
+     "src": "S3",
+     "quote": "By adopting a recently advanced technique to facilitate wound healing, the cases of ulcers that were difficult to treat and those requiring major operations can be closed with minimally invasive surgery."
+    },
+    {
+     "src": "S3",
+     "quote": "Weight-bearing ulcers or callosity should be critically assessed in surgical procedures because they have effects on patient pain and gait."
+    }
+   ],
+   "name": "Surgery for ulcers",
+   "use": "Ulcers that do not heal with other care",
+   "watch": "Ulcers on weight-bearing areas affect pain and walking, so they need careful assessment before surgery.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a placebo-controlled trial, people took NR 1000 mg daily for 26 weeks and a placebo (dummy capsule) for another 26 weeks. While on NR, their arteries were less stiff and their skin ulcers were smaller. No serious side effects were seen.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "NR (1000 mg) or placebo capsules were self-administered once daily for 26 weeks, followed by a crossover to the opposite arm for another 26 weeks."
+    },
+    {
+     "src": "S21",
+     "quote": "No serious adverse events were observed during NR treatment. Importantly, CAVI improved, the skin ulcer area decreased, and heel pad thinning showed a declining trend."
+    }
+   ],
+   "name": "Nicotinamide riboside (NR)",
+   "use": "Under study for artery stiffness, skin ulcers and kidney function",
+   "watch": "This is still a research treatment. The number of people in the trial is not given in the source.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A small phase 2 study is recruiting adults with typical Werner syndrome who have loss of bone density. Up to 5 people will take progerinin twice a day for about a year, mainly to check its safety.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "A Phase 2, Open-Label Study to Evaluate the Safety and Tolerability of Progerinin for the Treatment of Bone Mineral Density (BMD) Loss in Subjects with Typical Werner Syndrome."
+    },
+    {
+     "src": "S24",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: Progerinin. Ages: 18 Years to any."
+    },
+    {
+     "src": "S24",
+     "quote": "There will be up to 5 subjects that will receive treatment with Progerinin twice daily for approximately 1 year."
+    }
+   ],
+   "name": "Progerinin",
+   "use": "Under study for loss of bone density",
+   "watch": "A very small, open-label study (everyone knows what they are taking).",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Werner syndrome is autosomal recessive. This means a person has it when both of their copies of the WRN gene do not work.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Werner syndrome (WS) is an autosomal recessive disease with a complex phenotype that is suggestive of accelerated aging."
+    },
+    {
+     "src": "S13",
+     "quote": "The first manifestation of being born with two non-functional alleles of WRN is lack of an adolescent growth spurt."
+    }
+   ],
+   "q": "How is it inherited?"
+  },
+  {
+   "text": "In a Japanese registry, about 30% of people with Werner syndrome had parents who were related to each other (for example, cousins).",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "A Japanese nationwide survey was conducted to establish a registry that could clarify the disease profile of patients with Werner syndrome."
+    },
+    {
+     "src": "S18",
+     "quote": "Approximately 30% of the patients' parents had a consanguineous marriage."
+    }
+   ],
+   "q": "Does it matter if the parents are related?"
+  },
+  {
+   "text": "The WRN gene is on chromosome 8.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "the Werner syndrome gene ( WRN ), which is located on chromosome 8"
+    }
+   ],
+   "q": "Where is the gene?"
+  },
+  {
+   "text": "The different gene changes seem to cause the same features, which develop in a similar way.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "The different mutations that cause WS appear to lead to the same clinical phenotypes with similar progression, consistent with loss of complete function of the WRN protein"
+    }
+   ],
+   "q": "Do different gene changes cause different illness?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In a small survey of 12 adults, quality of life was low on the physical side. On the mental side, it was low only in men. People with ulcers had more pain.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Data from 12 patients with an average age of 54 ± 8.6 years were analyzed."
+    },
+    {
+     "src": "S22",
+     "quote": "In WS, the general health-related quality of life was low overall in the physical domain and low only in men for the mental domain, whereas it was low in the social domain when foot/ankle health-related quality of life was low."
+    },
+    {
+     "src": "S22",
+     "quote": "Patients with ulcers had significantly more pain and low general health perception."
+    }
+   ],
+   "title": "Quality of life and wellbeing"
+  },
+  {
+   "text": "Strength exercise may help prevent muscle loss, and the guideline advises starting early.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "However, resistance exercise may prevent the appearance of sarcopenia and requires early intervention in patients with Werner syndrome."
+    }
+   ],
+   "title": "Movement and exercise"
+  },
+  {
+   "text": "Ulcers and hard skin on weight-bearing areas can affect pain and walking. Caring for hard skin is an important way to prevent ulcers.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Weight-bearing ulcers or callosity should be critically assessed in surgical procedures because they have effects on patient pain and gait."
+    },
+    {
+     "src": "S3",
+     "quote": "A callosity in Werner syndrome is an important therapeutic target for the prevention of ulcers."
+    }
+   ],
+   "title": "Looking after feet"
+  },
+  {
+   "text": "Fertility is often reduced, and miscarriage happens in some cases.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Decreased fertility: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Spontaneous abortion: Occasional (29-5%)."
+    }
+   ],
+   "title": "Fertility and pregnancy"
+  },
+  {
+   "text": "Because cancers can appear from the forties and kidney function may fall, researchers advise detailed check-ups and care over medicine choice and dose.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Malignant neoplasms were observed from the fifth decade of life (mean onset: 49.7 years)"
+    },
+    {
+     "src": "S20",
+     "quote": "The prevalence of malignant neoplasms is high, and renal function may decline rapidly. It is, therefore, necessary to carry out active and detailed examinations and pay attention to the type and dose of the drugs used."
+    }
+   ],
+   "title": "Getting older and medicines"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Do cells from people with Werner syndrome have shorter telomeres?",
+   "a": {
+    "text": "One review says shorter telomeres (the protective caps on chromosome ends) are routinely reported in skin cells from people with Werner syndrome.",
+    "evidence": [
+     {
+      "src": "S9",
+      "quote": "Although it is routinely reported that skin cells from patients with WS have shorter telomere length"
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review says the average telomere length did not shorten faster in these skin cells. Instead, telomeres were lost now and then on single chromosomes.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "However, mean telomere lengths measured in cell populations did not appear to shorten faster in WS fibroblasts compared to normal fibroblasts []. Instead, subsequent studies showed that cells lacking WRN function had occasional stochastic telomere deletions on isolated chromosomes while telomeres on the remaining chromosomes appeared to be normal"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Do different WRN gene changes lead to different illness?",
+   "a": {
+    "text": "One review says the different gene changes seem to cause the same features.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "The different mutations that cause WS appear to lead to the same clinical phenotypes with similar progression"
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer review says some link between gene change and features has been found, especially for the risk of certain cancers.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "a certain genotype/phenotype correlation has been identified, especially regarding the predisposition to certain type of malignant disease"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "After diagnosis",
+   "qs": [
+    "Which specialists should be part of our care team?",
+    "How was the diagnosis confirmed, and what did the genetic test show?",
+    "Should other family members be offered testing or genetic counselling?",
+    "Are there patient groups or registries we could join?"
+   ]
+  },
+  {
+   "when": "At regular check-ups",
+   "qs": [
+    "Which check-ups do you recommend, and how often?",
+    "How should we look after the skin on the feet to help prevent ulcers?",
+    "What kind of exercise would be safe and helpful?",
+    "Do any of the current medicines need their dose checked?"
+   ]
+  },
+  {
+   "when": "When thinking about treatments and research",
+   "qs": [
+    "Which treatments are available to us, and what are their risks?",
+    "Are there clinical trials we might be able to join?",
+    "What signs mean we should contact you straight away?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "There is no cure for Werner syndrome yet.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "for which, to date, there is no cure"
+    }
+   ]
+  },
+  {
+   "text": "Why the foot ulcers develop is not yet understood.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "patients with WS suffer from severe intractable foot ulcers; however, the underlying pathology has yet to be understood."
+    }
+   ]
+  },
+  {
+   "text": "How the cataracts develop is not yet known.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Cataracts are another cardinal feature found in patients with WS, but the mechanism or mechanisms instigating cataracts in patients with WS have to be identified."
+    }
+   ]
+  },
+  {
+   "text": "What drives the wider metabolic problems in Werner syndrome is not yet clear.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Defective DNA repair resulting from mutations in WRN explain the majority of the clinical features of WS, but the underlying mechanisms driving the larger metabolic dysfunction remain elusive."
+    }
+   ]
+  },
+  {
+   "text": "Vitamin C counteracted some ageing-like changes in cells and laboratory models. It is still unclear whether taking it would help people with Werner syndrome.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Most importantly, vitamin C counteracts these age-related cellular phenotypes in these systems."
+    },
+    {
+     "src": "S17",
+     "quote": "Moreover, it is still unclear whether a short- or long-term vitamin C supplementation in human WS patients who already display aging-related phenotypes will have a beneficial impact."
+    }
+   ]
+  },
+  {
+   "text": "Treatments that tackle the root cause, such as gene therapy, are still being sought.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Radical treatments are yet to be sought; gene therapy using the WRN gene or the hTERT gene, or the development of compounds that induce endogenous hTERT expression should be pursued."
+    }
+   ]
+  }
+ ]
+}

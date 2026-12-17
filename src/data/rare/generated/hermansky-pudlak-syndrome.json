@@ -1,0 +1,1350 @@
+{
+ "orpha": "79430",
+ "slug": "hermansky-pudlak-syndrome",
+ "name": "Hermansky-Pudlak syndrome",
+ "synonyms": [
+  "HPS"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:79430",
+   "url": "https://www.orpha.net/en/disease/detail/79430",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "DePinho 1985: The Hermansky-Pudlak syndrome. Report of three cases and review of pathophysiology and management considerations",
+   "url": "https://doi.org/10.1097/00005792-198505000-00004",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "El-Chemaly 2018: Clinical management and outcomes of patients with Hermansky-Pudlak syndrome pulmonary fibrosis evaluated for lung transplantation",
+   "url": "https://doi.org/10.1371/journal.pone.0194193",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Mora 2011: The management of gastrointestinal disease in Hermansky-Pudlak syndrome",
+   "url": "https://doi.org/10.1097/mcg.0b013e3181fd2742",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Loredana 2017: Hermansky-Pudlak syndrome: Report of two patients with updated genetic classification and management recommendations",
+   "url": "https://doi.org/10.1111/pde.13266",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Bachmann 2014: Neonatal and maternal risk in Hermansky-Pudlak syndrome: peripartum management-brief report and review of literature",
+   "url": "https://doi.org/10.1007/s00404-013-3110-7",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Wax 2001: DNA diagnosis and management of Hermansky-Pudlak syndrome in pregnancy",
+   "url": "https://doi.org/10.1055/s-2001-14528",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Minkin 2015: Management of tooth extraction in a patient with a rare bleeding disorder associated with Hermansky-Pudlak syndrome: a case report",
+   "url": "https://doi.org/10.1016/j.joms.2014.08.037",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Bowman 2019: The road to lysosome-related organelles: Insights from Hermansky-Pudlak syndrome and other rare diseases",
+   "url": "https://doi.org/10.1111/tra.12646",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Vicary 2016: Pulmonary Fibrosis in Hermansky-Pudlak Syndrome",
+   "url": "https://doi.org/10.1513/annalsats.201603-186fr",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "El-Chemaly 2016: Hermansky-Pudlak Syndrome",
+   "url": "https://doi.org/10.1016/j.ccm.2016.04.012",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "De 2020: Hermansky-Pudlak Syndrome",
+   "url": "https://doi.org/10.1055/s-0040-1708088",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Li 2022: New insights into the pathogenesis of Hermansky-Pudlak syndrome",
+   "url": "https://doi.org/10.1111/pcmr.13030",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Velázquez-Díaz 2021: Hermansky-Pudlak Syndrome and Lung Disease: Pathogenesis and Therapeutics",
+   "url": "https://doi.org/10.3389/fphar.2021.644671",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Boeckelmann 2021: A Novel Likely Pathogenic Variant in the BLOC1S5 Gene Associated with Hermansky-Pudlak Syndrome Type 11 and an Overview of Human BLOC-1 Deficiencies",
+   "url": "https://doi.org/10.3390/cells10102630",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Botero 2018: Hermansky-Pudlak syndrome subtype 5 (HPS-5) novel mutation in a 65 year-old with oculocutaneous hypopigmentation and mild bleeding diathesis: The importance of recognizing a subtle phenotype",
+   "url": "https://doi.org/10.1080/09537104.2017.1361019",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Gahl 2002: Effect of pirfenidone on the pulmonary fibrosis of Hermansky-Pudlak syndrome",
+   "url": "https://doi.org/10.1016/s1096-7192(02)00044-6",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Zhou 2015: Chitinase 3-like-1 and its receptors in Hermansky-Pudlak syndrome-associated lung disease",
+   "url": "https://doi.org/10.1172/jci79792",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "O'Brien 2011: Pirfenidone for the treatment of Hermansky-Pudlak syndrome pulmonary fibrosis",
+   "url": "https://doi.org/10.1016/j.ymgme.2011.02.003",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "O'Brien 2021: Inflammatory bowel disease in Hermansky-Pudlak syndrome: a retrospective single-centre cohort study",
+   "url": "https://doi.org/10.1111/joim.13224",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Cordova 2005: Poor response to desmopressin acetate (DDAVP) in children with Hermansky-Pudlak syndrome",
+   "url": "https://doi.org/10.1002/pbc.20210",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "McKeown 1998: Platelet von Willebrand factor in Hermansky-Pudlak syndrome",
+   "url": "https://doi.org/10.1002/(sici)1096-8652(199810)59:2<115::aid-ajh3>3.0.co;2-0",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Yusuf 2016: Hermansky-Pudlak syndrome in pregnancy: A case report",
+   "url": "https://doi.org/10.1177/1753495x16662580",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "NCT00001456: Clinical and Basic Investigations Into Hermansky-Pudlak Syndrome",
+   "url": "https://clinicaltrials.gov/study/NCT00001456",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Hermansky-Pudlak syndrome (HPS) is a rare inherited condition. It causes pale skin, hair and eyes (albinism) and a tendency to bleed. In some types it can also scar the lungs, inflame the bowel or weaken the immune system.",
+  "evidence": [
+   {
+    "src": "S12",
+    "quote": "Hermansky-Pudlak syndrome (HPS) is an autosomal recessive disorder that is associated with oculocutaneous albinism, bleeding diatheses, granulomatous colitis, and highly penetrant pulmonary fibrosis in some subtypes, including HPS-1, HPS-2, and HPS-4."
+   },
+   {
+    "src": "S16",
+    "quote": "Some patients with different types of HPS can develop additional complications and symptoms like pulmonary fibrosis, granulomatous colitis, and immunodeficiency."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "HPS is an autosomal recessive disorder in which lysosome-related organelles (LROs) do not form properly. These include melanosomes and platelet dense (delta) granules. Eleven human subtypes have now been identified at the molecular level. The proteins involved form the BLOC-1, BLOC-2 and BLOC-3 complexes and the AP-3 complex.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Eleven HPS subtypes in humans and at least 15 subtypes in mice have been molecularly identified."
+    },
+    {
+     "src": "S16",
+     "quote": "All HPS genes are involved in the biogenesis of four ubiquitously expressed multi-subunits complexes: BLOC-1 (biogenesis of lysosome-related organelles complex-1), BLOC-2, BLOC-3 and AP-3 (adaptor protein-3) []."
+    },
+    {
+     "src": "S5",
+     "quote": "Hermansky-Pudlak syndrome (HPS) is a rare autosomal recessive disorder caused by mutations in one of nine genes involved in the packaging and formation of specialized lysosomes, including melanosomes and platelet-dense granules."
+    }
+   ]
+  },
+  {
+   "text": "Every subtype causes oculocutaneous albinism and a platelet storage pool deficiency. How severe the condition is depends on the subtype. BLOC-3 subtypes (HPS-1 and HPS-4) have the most severe complications. BLOC-1 and BLOC-2 subtypes cause milder albinism and little or no lung fibrosis. HPS-2 and HPS-10 (AP-3 defects) also cause immunodeficiency.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "All HPS subtypes result in OCA and a platelet storage pool deficiency ()."
+    },
+    {
+     "src": "S15",
+     "quote": "Mutations found in the same BLOCs result in similar phenotypes with BLOC-3-related HPS subtypes having the most severe complications including the development of HPS-PF (; ; )."
+    },
+    {
+     "src": "S15",
+     "quote": "Individuals with a BLOC-1 and BLOC-2 related mutations present with milder OCA symptoms, and little to no pulmonary fibrosis when compared to individuals with mutations in HPS1 and HPS4 (BLOC-3 related) (; )."
+    },
+    {
+     "src": "S16",
+     "quote": "Interestingly, patients with an HPS-2 or HPS-10 defect suffer from immunodeficiency in addition to OCA and bleeding diathesis [,,]."
+    }
+   ]
+  },
+  {
+   "text": "The bleeding problem comes from absent platelet delta granules, which can be seen on whole-mount electron microscopy. Routine tests are often normal, including platelet count, PT and aPTT. Bleeding time may be prolonged, and secondary aggregation may be abnormal.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Routine hematology test results are often normal, including platelet counts, prothrombin time and activated partial thromboplastin time. Bleeding time can be prolonged, and in vitro platelet analysis can demonstrate an abnormal secondary aggregation response in HPS []."
+    },
+    {
+     "src": "S3",
+     "quote": "Analysis of platelets by whole mount electron microscopy demonstrates absent delta granules"
+    }
+   ]
+  },
+  {
+   "text": "Pulmonary fibrosis occurs in HPS-1, HPS-2 and HPS-4; in Puerto Rico, one review reports that 100% of patients with HPS-1 develop it. Onset is earlier than in idiopathic pulmonary fibrosis, often at 30 to 40 years of age, and in HPS-2 it can begin in childhood. Diagnosis is by HRCT (high-resolution chest CT).",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Patients with HPS-1, HPS-2, and HPS-4 tend to develop pulmonary fibrosis in Puerto Rico; 100% of patients with HPS-1 develop HPS-PF."
+    },
+    {
+     "src": "S11",
+     "quote": "However, in contrast to idiopathic pulmonary fibrosis, HPS-PF manifests much earlier, often at 30-40 years of age."
+    },
+    {
+     "src": "S16",
+     "quote": "HPS-2 patients carry the risk of developing pulmonary fibrosis with an onset in childhood []."
+    },
+    {
+     "src": "S15",
+     "quote": "The diagnosis of pulmonary fibrosis is performed with a high-resolution computed tomography of the chest (HRCT)."
+    }
+   ]
+  },
+  {
+   "text": "Inflammatory bowel disease resembling Crohn's disease affected 37 of 261 patients in one cohort. The median age of onset was 17 years. It was seen with biallelic variants in HPS1, HPS3, HPS4 and HPS6.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "IBD affected 37 (14.2%; 12 male, 25 female) of 261 patients with HPS. Median age of onset was 17 years; range was 1 to 52 years."
+    },
+    {
+     "src": "S21",
+     "quote": "Genotyping showed that patients with biallelic variants in HPS1, HPS3, HPS4 or HPS6 were diagnosed with IBD."
+    },
+    {
+     "src": "S21",
+     "quote": "IBD resembling Crohn's disease affects some patients with HPS; genetic heterogeneity is a feature of HPS IBD."
+    }
+   ]
+  },
+  {
+   "text": "No FDA-approved therapy exists for HPS or HPS pulmonary fibrosis. Pirfenidone trials gave inconclusive results. Lung transplantation remains the only available therapy for advanced fibrosis. In one series, two patients who had received blood products became alloimmunised and did not receive transplants; limiting alloimmunisation is advised to keep patients eligible for transplant.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "No therapeutic interventions are currently approved by the U.S. Food and Drug Administration for the treatment of HPS and HPS-PF."
+    },
+    {
+     "src": "S15",
+     "quote": "The results of these trials are inconclusive if pirfenidone is a beneficial treatment for HPS-PF patients."
+    },
+    {
+     "src": "S15",
+     "quote": "Lung transplantation remains the only available therapy for patients with HPS-PF."
+    },
+    {
+     "src": "S3",
+     "quote": "However, two other patients with HPS pulmonary fibrosis who previously received blood products developed alloimmunization and did not receive lung transplants."
+    },
+    {
+     "src": "S3",
+     "quote": "Alloimmunization in HPS patients is an important and potentially preventable barrier to lung transplantation; interventions to limit alloimmunization should be implemented in HPS patients at risk of pulmonary fibrosis to optimize their candidacy for future lung transplants."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "HPS is passed on in an autosomal recessive way.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Hermansky-Pudlak syndrome (HPS) is an autosomal recessive disorder characterized by oculocutaneous albinism (OCA), platelet storage pool deficiency, and ceroid lipofuscin deposition."
+    }
+   ],
+   "value": "Autosomal recessive"
+  },
+  {
+   "text": "Worldwide, HPS affects about 1 in 500,000 to 1,000,000 people. It is much more common in people with Puerto Rican heritage, at about 1 in 1,800.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "HPS is an orphan disease occurring in 1 in 500,000 to 1,000,000 individuals worldwide, though the prevalence is 1 in 1,800 in individuals with Puerto Rican heritage."
+    }
+   ],
+   "value": "1 in 500,000 to 1,000,000"
+  },
+  {
+   "text": "Eleven different types of HPS have been found in humans. The types can differ a lot in how serious they are.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Eleven HPS subtypes in humans and at least 15 subtypes in mice have been molecularly identified."
+    },
+    {
+     "src": "S15",
+     "quote": "Given how the severity of HPS clinical symptoms can vary depending on the HPS subtype"
+    }
+   ],
+   "value": "11 types"
+  },
+  {
+   "text": "In one study, bowel inflammation affected 37 of 261 people with HPS. It resembled Crohn's disease.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "IBD affected 37 (14.2%; 12 male, 25 female) of 261 patients with HPS."
+    },
+    {
+     "src": "S21",
+     "quote": "IBD resembling Crohn's disease affects some patients with HPS; genetic heterogeneity is a feature of HPS IBD."
+    }
+   ],
+   "value": "14.2%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "In HPS the platelets (the blood cells that help clots form) do not work properly. Sources say a platelet transfusion may be needed for severe bleeding, so this needs hospital care.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "platelet transfusions may be required in the case of severe bleeding episodes or surgical procedures"
+    },
+    {
+     "src": "S22",
+     "quote": "platelet transfusion should remain the treatment of choice for a major bleeding episode or surgical procedure."
+    }
+   ],
+   "sign": "Bleeding that is heavy or will not stop, for example after an injury, or during or after an operation"
+  },
+  {
+   "text": "The risk of major bleeding is high at delivery. Bleeding around the time of birth is one of the most common emergencies in obstetrics.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "This has consequences for major bleeding, the risk of which is high at delivery."
+    },
+    {
+     "src": "S6",
+     "quote": "Challenges of modern medicine are peripartum bleeding complications as one of the most frequent cases of emergency in obstetrics"
+    }
+   ],
+   "sign": "Heavy bleeding during or after giving birth"
+  },
+  {
+   "text": "In people with HPS lung scarring, breathing can decline quickly and without warning. In one reported case, the person needed a machine to take over the work of the lungs.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The patient experienced an unexpected, rapid decline in pulmonary status, received veno-venous extracorporeal membrane oxygenation"
+    }
+   ],
+   "sign": "Breathing suddenly getting much worse in someone with lung scarring"
+  }
+ ],
+ "how": [
+  {
+   "text": "HPS is caused by changes in one of the HPS genes and is inherited in an autosomal recessive way.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Hermansky-Pudlak syndrome is an autosomal recessive disease caused by mutations in one of 10 reported HPS genes"
+    }
+   ]
+  },
+  {
+   "text": "These genes make proteins that work together in groups. The groups build small specialised compartments inside cells: pigment stores in skin cells, granules in platelets, surfactant stores in the lungs, and granules in some immune cells.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "These HPS genes encode proteins that form Biogenesis of Lysosome-related Organelles Complexes (BLOCs), which are essential for the synthesis of LROs such as melanosomes, platelet dense bodies, lamellar bodies, and lytic granules of cytotoxic T lymphocytes"
+    }
+   ]
+  },
+  {
+   "text": "The pigment stores (melanosomes) do not work properly, so the skin, hair and eyes are paler than usual. The platelet granules are missing, so blood does not clot as well.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "melanosomes that provide pigment to our eyes and skin"
+    },
+    {
+     "src": "S15",
+     "quote": "Defects in these LROs result in hypopigmentation and platelet storage deficiencies observed in all patients with HPS ()."
+    }
+   ]
+  },
+  {
+   "text": "In some types, lung cells cannot handle surfactant (a substance that keeps the air sacs open) properly. Over time this can lead to scarring of the lungs.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "AT2 cells lacking Rab38 have enlarged lamellar bodies with altered surfactant contents, leading to the progressive lung fibrosis seen in patients with subtypes HPS-1 and HPS-4."
+    }
+   ]
+  },
+  {
+   "text": "In some types, immune cells are also affected, which can weaken the body's defence against infection.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Interestingly, patients with an HPS-2 or HPS-10 defect suffer from immunodeficiency in addition to OCA and bleeding diathesis [,,]."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Signs usually begin at birth or in infancy. The bleeding tendency often appears in infancy and lasts for life. In Puerto Rico, babies are often identified soon after birth because of their pale colouring, although how pale they are varies a lot.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Infancy, Neonatal."
+    },
+    {
+     "src": "S15",
+     "quote": "The HPS platelet storage pool deficiency causes bleeding diathesis and often manifests in infancy and persists throughout life."
+    },
+    {
+     "src": "S11",
+     "quote": "In Puerto Rico, patients with HPS are often identified shortly after birth by their albinism, although the degree of hypopigmentation is highly variable."
+    }
+   ],
+   "age": "Birth and infancy",
+   "title": "Albinism and bleeding can show early"
+  },
+  {
+   "text": "Almost all children with HPS have nystagmus (wobbling eye movements). Nosebleeds usually happen in childhood and become less common after the teenage years. The risk of sun damage to the skin is highest in childhood. In HPS-2, lung scarring can start in childhood.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The eyes in almost all children with HPS have nystagmus and periodic alternating nystagmus which cause wandering eye movements and lack of visual attention ()."
+    },
+    {
+     "src": "S15",
+     "quote": "Epistaxis usually occurs in childhood and diminishes after adolescence ()."
+    },
+    {
+     "src": "S15",
+     "quote": "The risk of UV-associated skin damage in patients with HPS is highest in childhood ()."
+    },
+    {
+     "src": "S16",
+     "quote": "HPS-2 patients carry the risk of developing pulmonary fibrosis with an onset in childhood []."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Eyes, nosebleeds and sun"
+  },
+  {
+   "text": "In one study of 261 people with HPS, 37 had bowel inflammation. It started at a median age of 17 years, but could start at any age between 1 and 52 years. Six children had it very early in life.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "IBD affected 37 (14.2%; 12 male, 25 female) of 261 patients with HPS. Median age of onset was 17 years; range was 1 to 52 years."
+    },
+    {
+     "src": "S21",
+     "quote": "Six children had very early-onset IBD."
+    }
+   ],
+   "age": "Teenage years",
+   "title": "Bowel inflammation"
+  },
+  {
+   "text": "Lung scarring in HPS often starts at 30 to 40 years of age. In HPS-1 it can start in young adults, and in HPS-4 in middle age. Some people develop it at 50 to 60 years.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "However, in contrast to idiopathic pulmonary fibrosis, HPS-PF manifests much earlier, often at 30-40 years of age."
+    },
+    {
+     "src": "S16",
+     "quote": "Patients with HPS-1 and HPS-4 are at risk of developing pulmonary fibrosis with an onset as young adults or middle age, respectively [,,,,]."
+    },
+    {
+     "src": "S15",
+     "quote": "Onset usually occurs at 30–40 or 50–60 years of age, depending on the individual’s genetic makeup and response to inflammation ()."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Lung scarring in some types"
+  }
+ ],
+ "body": [
+  {
+   "text": "The eyes have less pigment. This can affect sharpness of vision and cause wobbling eye movements (nystagmus), a less developed central part of the retina, and changes in the nerve pathways from the eyes. Squint and sensitivity to light are common.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Consequently, patients with HPS often develop oculocutaneous albinism (OCA), which results in hypopigmentation of hair, skin, and eyes, iris transilluminations, visual acuity, congenital nystagmus, foveal hypoplasia, and increased optic nerve decussation (; )."
+    },
+    {
+     "src": "S1",
+     "quote": "Strabismus: Frequent (79-30%). Cataract: Frequent (79-30%). Myopia: Frequent (79-30%). Abnormal optic nerve morphology: Frequent (79-30%). Photophobia: Frequent (79-30%)."
+    }
+   ],
+   "part": "Eyes",
+   "name": "Albinism of the eyes"
+  },
+  {
+   "text": "Hair can be anything from white to brown and may darken with age. Pale skin raises the risk of sunburn, sun damage and skin cancers, including squamous cell carcinoma, basal cell carcinoma and melanoma.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Hair color in HPS patients ranges from white to brown and can also darken with age."
+    },
+    {
+     "src": "S15",
+     "quote": "Patients with hypopigmentation of the skin are at increased risk of solar keratosis, photo-aging of the skin, sunburn, and 3 major forms of cutaneous malignancy: squamous cell carcinoma, basal cell carcinoma, and melanoma ()."
+    }
+   ],
+   "part": "Skin and hair",
+   "name": "Pale colouring and sun damage"
+  },
+  {
+   "text": "People with HPS may have bruising, bleeding gums, nosebleeds, bleeding from the bowel and heavy bleeding after childbirth. Bleeding can follow minor skin injuries, tooth extraction, dental cleaning, and periods.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Affected individuals with bleeding diathesis may experience variable bruising, gingival bleeding, postpartum hemorrhage, colonic bleeding, and epistaxis ()."
+    },
+    {
+     "src": "S15",
+     "quote": "Bleeding can occur with simple trauma to the skin, dental extractions or dental cleanings, and menstrual bleeding for many women with HPS ()."
+    }
+   ],
+   "part": "Blood",
+   "name": "Bleeding tendency"
+  },
+  {
+   "text": "In HPS-1, HPS-2 and HPS-4, the lungs can slowly scar. As it gets worse, people become breathless and their blood oxygen levels fall.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Patients with HPS-1, HPS-2, and HPS-4 most commonly experience associated PF."
+    },
+    {
+     "src": "S11",
+     "quote": "The progression of HPS-PF is characterized by the development of dyspnea and increasingly debilitating hypoxemia."
+    }
+   ],
+   "part": "Lungs",
+   "name": "Pulmonary fibrosis (lung scarring)"
+  },
+  {
+   "text": "The bowel can become inflamed in a way that looks like Crohn's disease. The most common signs are blood in the stool, tummy pain and loose stools. Patients with HPS-3 had milder bowel disease.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The granulomatous inflammation in the bowel of patients with HPS resembles that of Crohn’s disease both clinically and pathologically ()."
+    },
+    {
+     "src": "S21",
+     "quote": "The most common symptoms of HPS IBD were hematochezia, abdominal pain and loose stools."
+    },
+    {
+     "src": "S21",
+     "quote": "Patients with HPS-3 had mild manifestations of IBD."
+    }
+   ],
+   "part": "Bowel",
+   "name": "Granulomatous colitis"
+  },
+  {
+   "text": "HPS-2 and HPS-10 weaken the immune system. In HPS-2 there can be a low count of neutrophils, a type of white blood cell that fights infection. People with HPS-1 are generally not more prone to infections.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Interestingly, patients with an HPS-2 or HPS-10 defect suffer from immunodeficiency in addition to OCA and bleeding diathesis [,,]."
+    },
+    {
+     "src": "S15",
+     "quote": "Neutropenia, an abnormally low neutrophil count, has been associated with AP-3-deficient HPS-2 patients"
+    },
+    {
+     "src": "S15",
+     "quote": "HPS-1 patients are generally not immunodeficient and are not predisposed to infections"
+    }
+   ],
+   "part": "Immune system",
+   "name": "Immunodeficiency in some types"
+  },
+  {
+   "text": "HPS can sometimes affect how well the kidneys or heart work.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "The disease can cause poor functioning of the lungs, intestine, kidneys, or heart."
+    }
+   ],
+   "part": "Kidneys and heart",
+   "name": "Kidney and heart problems"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Experts recommend that people at risk of lung scarring see a haematologist and get a personal plan for managing bleeding. The aim is to limit the build-up of antibodies from transfusions, so that a future lung transplant stays possible.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Given the potential need for blood product transfusions throughout their lives, patients with HPS at risk for pulmonary fibrosis should be evaluated by hematologists to develop individual plans for management of bleeding issues that limit alloimmunization and optimize their candidacy for potential future lung transplants."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Review by a haematologist (blood specialist) to plan how bleeding will be managed in a way that limits transfusions",
+   "who": "People with HPS at risk of lung scarring",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the sources"
+  },
+  {
+   "text": "Genetic testing is important because it shows which people with HPS are at high risk of lung scarring.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "demonstrate the importance of performing genetic testing to identify patients with HPS at high risk for pulmonary fibrosis"
+    }
+   ],
+   "organ": "Lungs",
+   "test": "Genetic testing to find out who is at high risk of lung scarring",
+   "who": "People with HPS",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the sources"
+  },
+  {
+   "text": "People with HPS lung scarring should be referred to a lung transplant centre for assessment early in the disease.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "HPS-PF patients should be referred for lung transplant evaluation in the early stages of the disease ()."
+    },
+    {
+     "src": "S3",
+     "quote": "these cases of HPS pulmonary fibrosis indicate that early referral to lung transplantation centers is prudent"
+    }
+   ],
+   "organ": "Lungs",
+   "test": "Referral to a lung transplant centre",
+   "who": "People with HPS lung scarring",
+   "start": "Early in the lung disease",
+   "repeat": "Not stated in the sources"
+  },
+  {
+   "text": "Women of north-western Puerto Rican descent who have albinism should be offered testing for HPS. Knowing the diagnosis helps doctors plan a safer birth.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Women of northwestern Puerto Rican descent with OCA should be offered testing for HPS. Identification of affected individuals may permit optimal obstetric management."
+    }
+   ],
+   "organ": "Whole body (pregnancy)",
+   "test": "Testing for HPS",
+   "who": "Women of north-western Puerto Rican descent who have albinism",
+   "start": "In pregnancy",
+   "repeat": "Not stated in the sources"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "The diagnosis can be confirmed with a special microscope test of the platelets, which shows the missing granules, and with a genetic test.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The diagnosis of HPS was confirmed by platelet whole mount electron microscopy, which demonstrated absent platelet delta granules, and by molecular testing, which identified genetic mutations in HPS1 []."
+    }
+   ]
+  },
+  {
+   "text": "Routine blood tests are often normal, including the platelet count and standard clotting tests. This means the bleeding problem can be missed if only these tests are done.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Routine hematology test results are often normal, including platelet counts, prothrombin time and activated partial thromboplastin time."
+    }
+   ]
+  },
+  {
+   "text": "Genetic tests that look at many genes at once (gene panels) have helped diagnose more people. Even so, not everyone with HPS has a gene change that can be found.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Next-generation sequencing in particular has increased the number of diagnosed patients, since molecular genetic analysis can assess a multi-gene panel much faster than gene-by-gene direct sequencing."
+    },
+    {
+     "src": "S11",
+     "quote": "Genetic testing plays a growing role in diagnosis; however, not all patients with HPS have identified genetic mutations."
+    }
+   ]
+  },
+  {
+   "text": "Milder types are easy to miss. One man was only diagnosed with a platelet storage problem at 38 years, after bleeding inside the head, because his pale colouring was subtle. In another person, the bleeding tendency was not noticed until after the genetic diagnosis.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "We describe a patient diagnosed with platelet dense granule storage pool deficiency (DG-SPD) at age 38 years after he presented with spontaneous intracranial hemorrhage. His mild oculocutaneous hypopigmentation was subtle."
+    },
+    {
+     "src": "S16",
+     "quote": "the French Flanders patient’s bleeding diathesis was not apparent until the molecular genetic diagnosis was made"
+    }
+   ]
+  },
+  {
+   "text": "Lung scarring is diagnosed with a detailed chest CT scan (HRCT). For following how HPS lung scarring changes over time, this is more sensitive than an ordinary chest X-ray.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The diagnosis of pulmonary fibrosis is performed with a high-resolution computed tomography of the chest (HRCT)."
+    },
+    {
+     "src": "S15",
+     "quote": "HRCT is more sensitive than chest radiography in the evaluation of the progression of HPS-PF"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Mild HPS can look like ordinary albinism. One study suggested that 35% of people with albinism in Germany could have mild HPS. Checking for a bleeding problem and doing genetic tests can help tell them apart.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "One study has shown that 35% of the German albino population are candidates for having mild HPS (; )."
+    },
+    {
+     "src": "S17",
+     "quote": "This case underscores the importance of recognizing the mild clinical phenotype of HPS-5 and utilization of both laboratory and molecular testing for diagnosis"
+    }
+   ],
+   "name": "Other forms of albinism"
+  },
+  {
+   "text": "HPS lung scarring looks very similar to idiopathic pulmonary fibrosis (lung scarring with no known cause), but it starts at a younger age.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "HPS pulmonary fibrosis shows many of the clinical, radiologic, and histologic features found in idiopathic pulmonary fibrosis, but occurs at a younger age."
+    }
+   ],
+   "name": "Idiopathic pulmonary fibrosis"
+  },
+  {
+   "text": "The bowel inflammation in HPS looks like Crohn's disease or ulcerative colitis, both in symptoms and under the microscope.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Granulomatous colitis, which affects approximately 15% of patients with HPS, has similar clinical and pathological presentations as chronic ulcerative colitis and Crohn’s disease"
+    }
+   ],
+   "name": "Crohn's disease and ulcerative colitis"
+  },
+  {
+   "text": "Doctors may check the genes for these related conditions when deciding whether someone has HPS.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "In addition, NGS did not reveal pathogenic/likely pathogenic variants in the genes associated with Griscelli syndrome type 1-3 ( MYO5A , RAB27A , MLPH ) or Chediak–Higashi syndrome ( LYST )."
+    }
+   ],
+   "name": "Griscelli syndrome and Chediak-Higashi syndrome"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Pirfenidone is an anti-scarring medicine. It is not approved for HPS, but one review lists it as an option for HPS lung scarring. In a small trial of 21 adults, it seemed to slow lung decline in people who still had a good amount of lung function. A later trial of thirty-five people with HPS-1 was stopped early because it showed no difference. A long-term follow-up of only three people found improvement in two of them.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Treatment options for individuals with HPS-PF include pirfenidone and lung transplantation."
+    },
+    {
+     "src": "S11",
+     "quote": "No therapeutic interventions are currently approved by the U.S. Food and Drug Administration for the treatment of HPS and HPS-PF."
+    },
+    {
+     "src": "S18",
+     "quote": "We investigated the safety and efficacy of an antifibrotic agent, pirfenidone (800 mg, t.i.d.), in treating 21 adult Puerto Rican HPS patients"
+    },
+    {
+     "src": "S18",
+     "quote": "Pirfenidone appears to slow the progression of pulmonary fibrosis in HPS patients who have significant residual lung function."
+    },
+    {
+     "src": "S20",
+     "quote": "There is no effective treatment for the pulmonary fibrosis except lung transplantation, but an initial trial using pirfenidone, an anti-fibrotic agent, showed promising results."
+    },
+    {
+     "src": "S20",
+     "quote": "Thirty-five subjects with HPS-1 pulmonary fibrosis were enrolled during a 4-year interval"
+    },
+    {
+     "src": "S20",
+     "quote": "showed no statistical difference between the placebo and pirfenidone groups, and the study was stopped due to futility"
+    },
+    {
+     "src": "S15",
+     "quote": "Overall, long-term pirfenidone treatment demonstrated positive improvement in the results of serial pulmonary function tests and HRCT scans in 2 out of 3 patients."
+    },
+    {
+     "src": "S20",
+     "quote": "Both groups experienced similar side effects, especially gastroesophageal reflux."
+    },
+    {
+     "src": "S15",
+     "quote": "Patients experienced comparatively few and mild side effects such as photosensitivity rash which was treatable"
+    }
+   ],
+   "name": "Pirfenidone",
+   "use": "Slowing lung scarring (pulmonary fibrosis)",
+   "watch": "Side effects in trials were similar to placebo, especially acid reflux. A sun-sensitive rash was reported.",
+   "standing": "In use"
+  },
+  {
+   "text": "A lung transplant is the only available therapy for advanced HPS lung scarring. In a small report of six people, three received new lungs. Up to 6 years later, the scarring had not come back.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Lung transplantation remains the only available therapy for patients with HPS-PF."
+    },
+    {
+     "src": "S3",
+     "quote": "Three of six patients received bilateral lung transplants; they did not have a history of excessive bleeding."
+    },
+    {
+     "src": "S3",
+     "quote": "No evidence of chronic lung allograft dysfunction or recurrence of HPS pulmonary fibrosis was detected up to 6 years post-transplant in these three lung transplant recipients."
+    },
+    {
+     "src": "S3",
+     "quote": "Alloimmunization in HPS patients is an important and potentially preventable barrier to lung transplantation"
+    },
+    {
+     "src": "S3",
+     "quote": "HPS is a rare disorder, and the small number of patients in this report is a limitation."
+    }
+   ],
+   "name": "Lung transplant",
+   "use": "Advanced lung scarring",
+   "watch": "Antibodies built up from earlier blood or platelet transfusions can make it hard to find a matching donor. The report was small.",
+   "standing": "In use"
+  },
+  {
+   "text": "Desmopressin is used to prevent bleeding problems in HPS, and it has reduced bleeding in some people.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Instead, desmopressin can be used to prevent these bleeding complications."
+    },
+    {
+     "src": "S3",
+     "quote": "However, desmopressin has been reported to ameliorate bleeding in some patients with HPS."
+    },
+    {
+     "src": "S3",
+     "quote": "the clinical response to desmopressin in patients with HPS can be variable"
+    },
+    {
+     "src": "S22",
+     "quote": "Nineteen pediatric Puerto Rican patients with HPS and prolonged bleeding time (BT) were tested for response to administration of DDAVP."
+    },
+    {
+     "src": "S22",
+     "quote": "The BT following DDAVP administration improved in two cases (11%)"
+    },
+    {
+     "src": "S22",
+     "quote": "Patients with the HPS 1 gene mutation had a statistically significant correlation with the poor response following DDAVP (P = 0.03)."
+    }
+   ],
+   "name": "Desmopressin (DDAVP)",
+   "use": "Preventing or reducing bleeding",
+   "watch": "How well it works varies. In a study of nineteen Puerto Rican children, bleeding time improved in only two, and the poor response was linked to the HPS-1 gene change.",
+   "standing": "In use"
+  },
+  {
+   "text": "Giving healthy platelets is the treatment of choice for a major bleed or an operation. Experts recommend that platelets are ready for every person with HPS having surgery.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "platelet transfusion should remain the treatment of choice for a major bleeding episode or surgical procedure."
+    },
+    {
+     "src": "S3",
+     "quote": "We recommend that platelets be immediately available for all patients with HPS in anticipation of possible peri-operative bleeding, even for those who receive desmopressin for prophylaxis."
+    },
+    {
+     "src": "S3",
+     "quote": "Clinical approaches to avoid alloimmunization include minimizing blood product transfusions through the use of procoagulant drugs, transfusing leukoreduced single donor platelets or blood products, and, in certain situations, transfusing HLA-matched platelets [, ]."
+    }
+   ],
+   "name": "Platelet transfusion",
+   "use": "Major bleeding and operations",
+   "watch": "Repeated transfusions can lead to antibodies that later make a lung transplant harder. Ways to limit this include fewer transfusions and specially prepared or matched platelets.",
+   "standing": "In use"
+  },
+  {
+   "text": "A review says people with HPS wear medical alert bracelets and should avoid blood-thinning medicines such as ibuprofen, aspirin and warfarin.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Patients with HPS wear medical alert bracelets: due to bleeding diathesis complications, blood-thinning medications such as ibuprofen, aspirin, and warfarin should be avoided."
+    }
+   ],
+   "name": "Avoiding blood-thinning medicines and wearing a medical alert bracelet",
+   "use": "Lowering bleeding risk",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In one reported birth, a woman with HPS received tranexamic acid along with platelets. Her blood loss was moderate and she recovered well.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "She had a normal vaginal delivery under platelet cover and also received tranexamic acid at the time of cord clamping."
+    },
+    {
+     "src": "S26",
+     "quote": "Her blood loss was moderate and her haemoglobin dropped from 115 to 97 g/L. She recovered well."
+    }
+   ],
+   "name": "Tranexamic acid",
+   "use": "Reducing bleeding at childbirth",
+   "watch": "This comes from a single case.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one man having a tooth taken out, desmopressin, matched platelets and a clotting dressing placed in the tooth socket stopped the bleeding, and the area healed well.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "This report describes the case of a 27-year-old man who had been diagnosed with Hermansky-Pudlak syndrome shortly after birth."
+    },
+    {
+     "src": "S9",
+     "quote": "Treatment with DDAVP, HLA-matched platelets, and local application of a packing with Avitene and Gelfoam resulted in sustained hemostasis and an excellent healing response."
+    }
+   ],
+   "name": "Combined bleeding protection for tooth extraction",
+   "use": "Dental extractions",
+   "watch": "This comes from a single case.",
+   "standing": "In use"
+  },
+  {
+   "text": "HPS colitis is treated much like Crohn's disease. In one study, 7 of 13 people given anti-TNF medicines (a group that includes infliximab) had a lasting response. Surgery is a last resort.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Treatment of HPS-related colitis entails a similar treatment to Crohn’s disease with anti-inflammatory drugs, immunosuppressants, and infliximab (; )."
+    },
+    {
+     "src": "S21",
+     "quote": "7 of 13 patients receiving anti-tumor necrosis factor alpha therapy had prolonged clinical responses"
+    },
+    {
+     "src": "S15",
+     "quote": "Surgery is the last resort for patients with further complications ()."
+    }
+   ],
+   "name": "Anti-inflammatory medicines, immune-suppressing medicines and infliximab",
+   "use": "Bowel inflammation (colitis)",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "ECMO (extracorporeal membrane oxygenation) can be used as short-term support for some people with end-stage lung scarring.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "extracorporeal membrane oxygenation can be used as a temporizing therapeutic intervention"
+    },
+    {
+     "src": "S3",
+     "quote": "extracorporeal membrane oxygenation with anti-coagulation could be considered as temporary therapy for suitable patients with end-stage HPS pulmonary fibrosis"
+    },
+    {
+     "src": "S3",
+     "quote": "Given the functional platelet defect related to HPS, consultation with a hematologist is recommended to address hematologic issues that may be associated with utilizing extracorporeal membrane oxygenation in patients with HPS."
+    }
+   ],
+   "name": "Extracorporeal membrane oxygenation (ECMO)",
+   "use": "Short-term support for failing lungs",
+   "watch": "It is used with blood-thinning treatment, so a haematologist should be consulted because of the platelet problem.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one report, tinted glasses that also corrected sight helped reduce sensitivity to glare.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Tinted corrective glasses, 20% for inside use and 80% for outside, helped to reduce glare sensitivity."
+    }
+   ],
+   "name": "Tinted glasses",
+   "use": "Glare sensitivity",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In one older report, two siblings with HPS took vitamin E by mouth and their bleeding was much reduced.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Three Puerto Rican siblings with the Hermansky-Pudlak syndrome are described"
+    },
+    {
+     "src": "S2",
+     "quote": "Two of the patients were treated with oral vitamin E. Bleeding symptoms in both were markedly reduced, although major changes in platelet aggregation were not seen."
+    },
+    {
+     "src": "S2",
+     "quote": "Vitamin E therapy did not appear to affect the progression of lung disease in the patient with fatal restrictive lung disease."
+    }
+   ],
+   "name": "Vitamin E",
+   "use": "Bleeding",
+   "watch": "It did not seem to affect lung disease. The evidence comes from only two people.",
+   "standing": "In use"
+  },
+  {
+   "text": "A US National Institutes of Health study is recruiting people aged 1 month to 115 years. It is not a drug trial. It studies the complications of HPS and their causes.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "Status: RECRUITING. Phase: not a drug trial. Tests: . Ages: 1 Month to 115 Years."
+    },
+    {
+     "src": "S28",
+     "quote": "The purpose of this study is to perform research into the medical complications of HPS and begin to understand what causes these complications."
+    }
+   ],
+   "name": "NIH research study (NCT00001456)",
+   "use": "Research into the medical complications of HPS",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "HPS is inherited in an autosomal recessive way. In one reported family, two affected brothers had parents who were related to each other and who had darker colouring than their children.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Hermansky-Pudlak syndrome (HPS) is an autosomal recessive disorder characterized by oculocutaneous albinism (OCA), platelet storage pool deficiency, and ceroid lipofuscin deposition."
+    },
+    {
+     "src": "S16",
+     "quote": "The patients (P1 and P2) are two brothers from Uzbekistan who presented with OCA and bleeding symptoms in our outpatient clinic about 10 years ago during a visit to Germany."
+    },
+    {
+     "src": "S16",
+     "quote": "The parents are related and have black hair and darker skin color than their 2 children."
+    }
+   ],
+   "q": "How is HPS passed on?"
+  },
+  {
+   "text": "Yes. Reports describe several affected siblings in the same family.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Three Puerto Rican siblings with the Hermansky-Pudlak syndrome are described"
+    }
+   ],
+   "q": "Can brothers and sisters both be affected?"
+  },
+  {
+   "text": "In north-west Puerto Rico, 1 in 21 people carry the same gene change (a founder mutation), and 1 in 1800 have HPS-1. HPS-3 is found in central Puerto Rico.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "In the northwest region of Puerto Rico, 1 in 1800 suffer from subtype HPS-1, and 1 in 21 are a carrier of the founder mutation, a 16 base pair (bp) duplication in exon 15 of HPS1 ()."
+    },
+    {
+     "src": "S15",
+     "quote": "In central Puerto Rico, 1 in 4000 people are affected by subtype HPS-3 (; )."
+    }
+   ],
+   "q": "Why is it so common in Puerto Rico?"
+  },
+  {
+   "text": "A genetic diagnosis is essential for genetic counselling. It also shows which type a person has, and the type affects the risk of lung scarring.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Molecular diagnosis is essential for genetic counseling."
+    },
+    {
+     "src": "S3",
+     "quote": "demonstrate the importance of performing genetic testing to identify patients with HPS at high risk for pulmonary fibrosis"
+    }
+   ],
+   "q": "Why does knowing the exact gene matter?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Pregnancies in women with HPS are treated as high risk because of bleeding. Reports stress close teamwork between obstetricians, anaesthetists and haematologists.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Pregnancies have to be managed as high risk because of the bleeding diathesis ()."
+    },
+    {
+     "src": "S6",
+     "quote": "In conclusion, decisive factor for patients with bleeding disorders is a close interdisciplinary cooperation between obstetrician and anesthesiologist."
+    },
+    {
+     "src": "S26",
+     "quote": "During this pregnancy, she was managed in a multidisciplinary setting involving obstetrics, haematology, anaesthesia and neonatology."
+    }
+   ],
+   "title": "Pregnancy and birth"
+  },
+  {
+   "text": "The risk of sun damage to the skin is highest in childhood. In one report, skin care was part of the better care people received once they were diagnosed.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The risk of UV-associated skin damage in patients with HPS is highest in childhood ()."
+    },
+    {
+     "src": "S16",
+     "quote": "led to a better understanding of their symptoms, and therefore, to better care for them (skin and eye care, awareness of a bleeding disorder concerning possible surgery)"
+    }
+   ],
+   "title": "Sun and skin care"
+  },
+  {
+   "text": "In one report, poor eyesight that had not been treated was the most serious problem. Tinted glasses that corrected sight helped reduce glare.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "The most serious problem was the untreated visual defect. Tinted corrective glasses, 20% for inside use and 80% for outside, helped to reduce glare sensitivity."
+    }
+   ],
+   "title": "Sight at school and work"
+  },
+  {
+   "text": "Dental cleaning and tooth extraction can cause bleeding. With the right bleeding precautions, extractions appear to be safe.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Bleeding can occur with simple trauma to the skin, dental extractions or dental cleanings"
+    },
+    {
+     "src": "S9",
+     "quote": "Surgical and routine extractions appear to be safe procedures in patients with Hermansky-Pudlak syndrome when appropriate local and systemic hemostatic measures are used."
+    }
+   ],
+   "title": "Dental care"
+  },
+  {
+   "text": "Bleeding with periods affects many women with HPS. In one woman, heavy periods improved with contraception.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Bleeding can occur with simple trauma to the skin, dental extractions or dental cleanings, and menstrual bleeding for many women with HPS ()."
+    },
+    {
+     "src": "S16",
+     "quote": "The female patient originating from Slovenia suffered from epistaxis, easy or unexplained bruising, and excessive blood loss after deliveries, surgery, and dental extraction. Menorrhagia improved via contraception."
+    }
+   ],
+   "title": "Periods"
+  },
+  {
+   "text": "HPS-5 can be mild. In one man with HPS-5, no severe bleeding or lung or bowel problems developed over the following 27 years.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "This case underscores the importance of recognizing the mild clinical phenotype of HPS-5"
+    },
+    {
+     "src": "S17",
+     "quote": "In the following 27 years, he did not develop severe bleeding nor pulmonary or gastrointestinal complications."
+    }
+   ],
+   "title": "Getting older with a milder type"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Does desmopressin help bleeding in HPS?",
+   "a": {
+    "text": "A review says desmopressin can be used to prevent bleeding problems in HPS. A transplant report says it has reduced bleeding in some patients.",
+    "evidence": [
+     {
+      "src": "S15",
+      "quote": "Instead, desmopressin can be used to prevent these bleeding complications."
+     },
+     {
+      "src": "S3",
+      "quote": "However, desmopressin has been reported to ameliorate bleeding in some patients with HPS."
+     }
+    ]
+   },
+   "b": {
+    "text": "A study of nineteen Puerto Rican children found that desmopressin seldom improved their bleeding time. It recommended platelets for major bleeds and operations.",
+    "evidence": [
+     {
+      "src": "S22",
+      "quote": "Nineteen pediatric Puerto Rican patients with HPS and prolonged bleeding time (BT) were tested for response to administration of DDAVP."
+     },
+     {
+      "src": "S22",
+      "quote": "DDAVP seldom improves the BT of Puerto Rican children with HPS. Response to DDAVP should be determined individually and platelet transfusion should remain the treatment of choice for a major bleeding episode or surgical procedure."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does pirfenidone slow HPS lung scarring?",
+   "a": {
+    "text": "A small trial of 21 adults found pirfenidone seemed to slow lung decline in people who still had a good amount of lung function.",
+    "evidence": [
+     {
+      "src": "S18",
+      "quote": "We investigated the safety and efficacy of an antifibrotic agent, pirfenidone (800 mg, t.i.d.), in treating 21 adult Puerto Rican HPS patients"
+     },
+     {
+      "src": "S18",
+      "quote": "Pirfenidone appears to slow the progression of pulmonary fibrosis in HPS patients who have significant residual lung function."
+     }
+    ]
+   },
+   "b": {
+    "text": "After an earlier trial showed promising results, a later trial in people with mild to moderate lung scarring found no difference compared with placebo and was stopped early.",
+    "evidence": [
+     {
+      "src": "S20",
+      "quote": "There is no effective treatment for the pulmonary fibrosis except lung transplantation, but an initial trial using pirfenidone, an anti-fibrotic agent, showed promising results."
+     },
+     {
+      "src": "S20",
+      "quote": "The current, randomized, placebo-controlled, prospective, double-blind trial investigated the safety and efficacy of pirfenidone for mild to moderate HPS-1 and 4 pulmonary fibrosis."
+     },
+     {
+      "src": "S20",
+      "quote": "showed no statistical difference between the placebo and pirfenidone groups, and the study was stopped due to futility"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How often are the kidneys affected?",
+   "a": {
+    "text": "Orphanet lists kidney failure as frequent, seen in 30 to 79% of people.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Renal insufficiency: Frequent (79-30%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "A guidance report says kidney problems have rarely been described.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "Rarely have cardiomyopathy and renal dysfunction been described."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Just after diagnosis",
+   "qs": [
+    "Which type of HPS does my child have, and what does that type usually involve?",
+    "Which specialists should be part of my child's care team?",
+    "Should my child carry a medical alert card or bracelet?",
+    "Should other family members be offered genetic testing or counselling?"
+   ]
+  },
+  {
+   "when": "Before any operation, dental work or birth",
+   "qs": [
+    "What is the plan to prevent and treat bleeding during this procedure?",
+    "Will platelets be ready if they are needed?",
+    "How can we keep blood and platelet transfusions to a minimum?",
+    "Which medicines should we avoid, including painkillers bought over the counter?"
+   ]
+  },
+  {
+   "when": "At routine follow-up",
+   "qs": [
+    "Is my child's type linked to lung or bowel problems, and what signs should we look out for?",
+    "How should we protect skin and eyes from the sun?",
+    "What help with vision is available at school?",
+    "Are there research studies we could take part in?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is still not known exactly how HPS causes lung scarring.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "To date, the pathogenesis of PF in HPS remains unknown"
+    }
+   ]
+  },
+  {
+   "text": "It is not known why the immune system is weak in HPS-2.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The mechanisms that contribute to the defective immune system in HPS-2 patients remain unknown."
+    }
+   ]
+  },
+  {
+   "text": "It is not known how lung transplants turn out for people with HPS who have a history of severe bleeding.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, the outcome of patients with HPS and a history of severe bleeding is unknown."
+    }
+   ]
+  },
+  {
+   "text": "In a study of 30 people with HPS, levels of von Willebrand factor (a clotting protein) did not predictably match how much most of them bled.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "we have measured the platelet vWF activity and antigen levels in 30 HPS patients and have attempted to correlate their clinical bleeding with these values"
+    },
+    {
+     "src": "S23",
+     "quote": "In correlating the platelet and plasma vWF values with the bleeding histories, we were not able to show a predictable relationship in the majority of the patients."
+    }
+   ]
+  },
+  {
+   "text": "Researchers think gene transfer and gene editing may one day become a treatment. The biggest hurdle is getting genes into the lining cells of the lung precisely and efficiently.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Gene transfer and editing approaches have potential to be a major alternative therapeutic strategy, but delivering the genes specifically and efficiently to lung epithelium remains the biggest hurdle."
+    }
+   ]
+  },
+  {
+   "text": "Not yet known: a blood protein called CHI3L1 is being studied as a possible way to measure how severe HPS lung scarring is and how fast it is getting worse.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "suggest CHI3L1 as a potential biomarker for pulmonary fibrosis progression and severity in HPS"
+    }
+   ]
+  }
+ ]
+}

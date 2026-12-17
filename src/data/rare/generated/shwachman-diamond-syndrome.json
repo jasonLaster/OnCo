@@ -1,0 +1,1207 @@
+{
+ "hub": "shwachman-diamond-syndrome",
+ "orpha": "811",
+ "slug": "shwachman-diamond-syndrome",
+ "name": "Shwachman-Diamond syndrome",
+ "synonyms": [
+  "Pancreatic insufficiency and bone marrow dysfunction",
+  "SDS",
+  "Shwachman syndrome",
+  "Shwachman-Bodian-Diamond syndrome"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:811",
+   "url": "https://www.orpha.net/en/disease/detail/811",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Dror 2011: Draft consensus guidelines for diagnosis and treatment of Shwachman-Diamond syndrome",
+   "url": "https://doi.org/10.1111/j.1749-6632.2011.06349.x",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Cesaro 2022: Stem Cell Transplantation in Patients Affected by Shwachman-Diamond Syndrome: Expert Consensus and Recommendations From the EBMT Severe Aplastic Anaemia Working Party",
+   "url": "https://doi.org/10.1016/j.jtct.2022.07.010",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Morecroft 2024: Chemotherapy-induced neutropenia management in a patient with metastatic breast cancer and Shwachman-Diamond syndrome (SDS): a case report",
+   "url": "https://doi.org/10.21037/tbcr-24-13",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Warren 2018: Molecular basis of the human ribosomopathy Shwachman-Diamond syndrome",
+   "url": "https://doi.org/10.1016/j.jbior.2017.09.002",
+   "kind": "review"
+  },
+  "S7": {
+   "label": "Bezzerri 2019: Shwachman-Diamond Syndrome: Molecular Mechanisms and Current Perspectives",
+   "url": "https://doi.org/10.1007/s40291-018-0368-2",
+   "kind": "review"
+  },
+  "S8": {
+   "label": "Reilly 2023: Predisposition to myeloid malignancies in Shwachman-Diamond syndrome: biological insights and clinical advances",
+   "url": "https://doi.org/10.1182/blood.2022017739",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Thompson 2022: Shwachman Diamond syndrome: narrow genotypic spectrum and variable clinical features",
+   "url": "https://doi.org/10.1038/s41390-022-02009-8",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Cesaro 2020: Long-term outcome after allogeneic hematopoietic stem cell transplantation for Shwachman-Diamond syndrome: a retrospective analysis and a review of the literature by the Severe Aplastic Anemia Working Party of the European Society for Blood and Marrow Transplantation (SAAWP-EBMT)",
+   "url": "https://doi.org/10.1038/s41409-020-0863-z",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Han 2023: Clinical features, epidemiology, and treatment of Shwachman-Diamond syndrome: a systematic review",
+   "url": "https://doi.org/10.1186/s12887-023-04324-3",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Lawal 2020: Liver and Cardiac Involvement in Shwachman-Diamond Syndrome: A Literature Review",
+   "url": "https://doi.org/10.7759/cureus.6676",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Ikuse 2018: Shwachman-Diamond syndrome: Nationwide survey and systematic review in Japan",
+   "url": "https://doi.org/10.1111/ped.13601",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Bou 2021: Shwachman-Diamond syndrome and solid tumors: Three new patients from the French Registry for Severe Chronic Neutropenia and literature review",
+   "url": "https://doi.org/10.1002/pbc.29071",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Ginzberg 1999: Shwachman syndrome: phenotypic manifestations of sibling sets and isolated cases in a large patient cohort are similar",
+   "url": "https://doi.org/10.1016/s0022-3476(99)70332-x",
+   "kind": "study"
+  },
+  "S16": {
+   "label": "Donadieu 2012: Classification of and risk factors for hematologic complications in a French national cohort of 102 patients with Shwachman-Diamond syndrome",
+   "url": "https://doi.org/10.3324/haematol.2011.057489",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Myers 2014: Variable clinical presentation of Shwachman-Diamond syndrome: update from the North American Shwachman-Diamond Syndrome Registry",
+   "url": "https://doi.org/10.1016/j.jpeds.2013.11.039",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Myers 2020: Clinical features and outcomes of patients with Shwachman-Diamond syndrome and myelodysplastic syndrome or acute myeloid leukaemia: a multicentre, retrospective, cohort study",
+   "url": "https://doi.org/10.1016/s2352-3026(19)30206-6",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Ip 2002: Serum pancreatic enzymes define the pancreatic phenotype in patients with Shwachman-Diamond syndrome",
+   "url": "https://doi.org/10.1067/mpd.2002.125849",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Toiviainen-Salo 2009: The natural history of Shwachman-Diamond syndrome-associated liver disease from childhood to adulthood",
+   "url": "https://doi.org/10.1016/j.jpeds.2009.06.047",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Alter 1999: Pregnancy in bone marrow failure syndromes: Diamond-Blackfan anaemia and Shwachman-Diamond syndrome",
+   "url": "https://doi.org/10.1046/j.1365-2141.1999.01668.x",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Cipolli 2019: Normative growth charts for Shwachman-Diamond syndrome from Italian cohort of 0-8 years old",
+   "url": "https://doi.org/10.1136/bmjopen-2018-022617",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Perobelli 2012: Further characterization of Shwachman-Diamond syndrome: psychological functioning and quality of life in adult and young patients",
+   "url": "https://doi.org/10.1002/ajmg.a.35211",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "NCT06056908: Shwachman Diamond Syndrome Registry and Study",
+   "url": "https://clinicaltrials.gov/study/NCT06056908",
+   "kind": "trial"
+  },
+  "S29": {
+   "label": "NCT06999954: Shwachman-Diamond Syndrome Global Patient Survey and Partnering Platform",
+   "url": "https://clinicaltrials.gov/study/NCT06999954",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Shwachman-Diamond syndrome (SDS) is a rare inherited condition. It mainly affects the bone marrow, where blood cells are made, and the pancreas, which makes juices that digest food. It often affects bones and learning too, and it raises the chance of certain blood cancers.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "Shwachman-Diamond syndrome (SDS) is an autosomal recessive disorder characterized by pancreatic exocrine insufficiency and bone marrow failure, often associated with neurodevelopmental and skeletal abnormalities."
+   },
+   {
+    "src": "S5",
+    "quote": "Shwachman-Diamond syndrome (SDS, OMIM # 260400 ) is a fascinating autosomal recessive disorder associated with bone marrow failure and an increased risk of transformation to myelodysplastic syndrome (MDS) and acute myeloid leukaemia (AML)."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "SDS is an autosomal recessive condition. Its main features are exocrine pancreatic insufficiency and bone marrow failure, and it is often accompanied by neurodevelopmental and skeletal abnormalities. Biallelic SBDS variants account for more than 90% of cases. Variants in DNAJC21, SRP54 and other genes have also been reported.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Shwachman-Diamond syndrome (SDS) is an autosomal recessive disorder characterized by pancreatic exocrine insufficiency and bone marrow failure, often associated with neurodevelopmental and skeletal abnormalities."
+    },
+    {
+     "src": "S9",
+     "quote": "Biallelic pathogenic variants (PV) in SBDS account for >90% of SDS."
+    },
+    {
+     "src": "S11",
+     "quote": "Mutations in SBDS, DNAJC21, SRP54, ELF6, and ELF1 have been reported."
+    }
+   ]
+  },
+  {
+   "text": "SDS is a ribosomopathy. When SBDS is deficient, the anti-association factor eIF6 cannot be released from the 60S ribosomal subunit, so ribosomes do not mature properly.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The pathobiology of SDS results from impaired ribosomal maturation due to the deficiency of SBDS and the inability to evict the antiassociation factor eIF6 from the 60S ribosomal subunit."
+    }
+   ]
+  },
+  {
+   "text": "Patients present in many different ways. In the NCI cohort, every tested patient had neutropenia (45/45), most had pancreatic insufficiency (41/43) and bony abnormalities (29/36), and developmental delay was common (20/34). In the North American registry, only 51% presented with the classic combination of neutropenia and steatorrhoea.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Most patients had the SDS hallmark features of neutropenia (45/45, 100%), pancreatic insufficiency (41/43, 95.3%), and/or bony abnormalities (29/36, 80.6%). Developmental delay was common (20/34, 58.8%)."
+    },
+    {
+     "src": "S18",
+     "quote": "Neutropenia was the most common hematologic abnormality at presentation (30/37, 81%); however, only 51% (19/37) of patients presented with the classic combination of neutropenia and steatorrhea."
+    }
+   ]
+  },
+  {
+   "text": "Myeloid malignancy is a major risk. In a French cohort of 102 patients, the cumulative incidence of MDS/AML was 18.8% at 20 years and 36.1% at 30 years. Symptoms starting before 3 months of age, and low blood counts at diagnosis or during follow-up, were linked to severe haematological complications. Most myeloid malignancies in SDS carry biallelic loss-of-function TP53 mutations.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In a French cohort of 102 SDS patients, the cumulative incidence of MDS/AML was 18.8% at 20 years and 36.1% at 30 years of age"
+    },
+    {
+     "src": "S16",
+     "quote": "Young age at first symptoms (<3 months) and low hematologic parameters both at diagnosis of the disease and during the follow-up were associated with severe hematologic complications (P<0.001)."
+    },
+    {
+     "src": "S8",
+     "quote": "Genomic analysis revealed that most myeloid malignancies in patients with SDS have biallelic loss-of-function TP53 mutations."
+    }
+   ]
+  },
+  {
+   "text": "About 10% to 20% of patients need haematopoietic stem cell transplantation (HSCT). The EBMT consensus stresses structured haematological follow-up, reduced-intensity conditioning, limiting total body irradiation, and early recognition of clonal evolution. The best approach to surveillance and to timing HSCT is not yet clearly established.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Overall, 10% to 20% of Shwachman-Diamond patients need hematopoietic stem cell transplantation (HSCT), but most centers have a limited experience and different approaches."
+    },
+    {
+     "src": "S3",
+     "quote": "the importance of regular and structured hematologic follow-up, the potential reduction of transplant-related mortality by using reduced-intensity conditioning regimens, the limitation of total body irradiation, particularly for non-malignant severe cytopenia/bone marrow failure, the early diagnosis of clonal malignant evolution and early recognition of an indication for HSCT"
+    },
+    {
+     "src": "S8",
+     "quote": "However, the optimal approach to hematologic surveillance and the timing of HSCT for patients with SDS is not clearly established."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "SDS is rare. One estimate of how common it is gives about 1 in 77,000 births.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "registry data indicate that the phenotypic spectrum of this rare disease (estimated prevalence of 1 in 77,000 births) is broad"
+    }
+   ],
+   "value": "1 in 77,000"
+  },
+  {
+   "text": "In more than 90% of people with SDS, the cause is changes in both copies of a gene called SBDS.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Biallelic pathogenic variants (PV) in SBDS account for >90% of SDS."
+    }
+   ],
+   "value": ">90%"
+  },
+  {
+   "text": "Low levels of neutrophils (white blood cells that fight infection) are very common. In one group studied, all 45 people with this information had them.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Most patients had the SDS hallmark features of neutropenia (45/45, 100%)"
+    }
+   ],
+   "value": "45 of 45"
+  },
+  {
+   "text": "In a French group of 102 people with SDS, 18.8% had developed a bone marrow disorder (MDS) or leukaemia (AML) by age 20, and 36.1% by age 30.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In a French cohort of 102 SDS patients, the cumulative incidence of MDS/AML was 18.8% at 20 years and 36.1% at 30 years of age"
+    }
+   ],
+   "value": "36.1% by age 30"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Low neutrophils make infections more likely. These can range from skin infections to infections affecting the whole body.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "As the bone-marrow suppression usually leads to neutropenia with reduced mobility of the neutrophils, patients are susceptible to various infections ranging from systemic to cutaneous"
+    }
+   ],
+   "sign": "Fever or other signs of infection"
+  },
+  {
+   "text": "In SDS, the ribs can be short and unusually shaped, and this can cause breathing difficulty (respiratory distress) in newborn babies. Very rarely, a narrowed airway below the voice box causes shortness of breath.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "unlike the dysplasia of the short ribs with anterior ends that are cupped and flared, which is also associated with this disease and appears in the neonatal period, which causes respiratory distress"
+    },
+    {
+     "src": "S12",
+     "quote": "an SDS patient who presented with dyspnea due to subglottic stenosis []. It is an extension of the skeletal system complication that is extremely rare."
+    }
+   ],
+   "sign": "A newborn baby struggling to breathe"
+  }
+ ],
+ "how": [
+  {
+   "text": "A child inherits changes in both copies of a gene, most often SBDS.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Biallelic pathogenic variants (PV) in SBDS account for >90% of SDS."
+    }
+   ]
+  },
+  {
+   "text": "The SBDS protein helps with the last step in building ribosomes, the tiny machines that make proteins in every cell.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "SBDS functions as a cofactor for elongation factor-like GTPase 1 (EFL1) in removing the anti-association factor eIF6 from the subunit joining face of the large (60S) ribosomal subunit in the final step of late cytoplasmic maturation"
+    }
+   ]
+  },
+  {
+   "text": "With fewer working ribosomes, the parts of the body hit hardest are probably those where cells grow and divide quickly at certain stages of development.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In summary, the tissue proclivity of the SDS phenotype likely reflects the consequences of the reduced availability of actively translating ribosomes (either through reduced subunit joining or impaired ribosome recycling), particularly when the proliferative rates of affected tissues are high during specific stages of developmental."
+    }
+   ]
+  },
+  {
+   "text": "In the pancreas, the cells that make digestive juices are greatly reduced. This can lead to poor absorption of food, fatty stools and poor growth, though some children have no symptoms.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The pathophysiologic mechanism in the exocrine pancreas involves a severe reduction in the pancreatic acinar cells, which leads to various clinical gastrointestinal manifestations, ranging from being asymptomatic to severe malabsorption symptoms such as abdominal cramps, steatorrhea, and even failure to thrive."
+    }
+   ]
+  },
+  {
+   "text": "In the bone marrow, fewer infection-fighting neutrophils are made. Most blood cancers of the myeloid type in people with SDS carry changes in both copies of a gene called TP53.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "As the bone-marrow suppression usually leads to neutropenia with reduced mobility of the neutrophils, patients are susceptible to various infections"
+    },
+    {
+     "src": "S8",
+     "quote": "Genomic analysis revealed that most myeloid malignancies in patients with SDS have biallelic loss-of-function TP53 mutations."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Signs can begin before birth or in the newborn period. In one review, 26 of 58 babies with a recorded birth weight weighed under 2.5 kg. Rib problems can cause breathing difficulty in newborns.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Antenatal, Childhood, Infancy, Neonatal."
+    },
+    {
+     "src": "S11",
+     "quote": "Birth weight(< 2.5 kg) 45(26/58)"
+    },
+    {
+     "src": "S12",
+     "quote": "appears in the neonatal period, which causes respiratory distress"
+    }
+   ],
+   "age": "Before birth and newborn",
+   "title": "Early signs"
+  },
+  {
+   "text": "In a review of 156 people, symptoms started at a median age of 0.16 years, which is early infancy. Diagnosis came later, at a median of 1.3 years. Digestive symptoms, when present, tend to begin in the first year. By the first birthday, more than half of children are below the third percentile for height and weight.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The clinical features of 156 patients with SDS were summarized."
+    },
+    {
+     "src": "S11",
+     "quote": "The median age of onset was 0.16 years (range, 0–32 years); however, the diagnostic age lagged, with a median age of 1.3 years (range 0–49 years)."
+    },
+    {
+     "src": "S12",
+     "quote": "ranging from being asymptomatic to severe malabsorption symptoms such as abdominal cramps, steatorrhea, and even failure to thrive. These manifestations tend to occur within the first year of life."
+    },
+    {
+     "src": "S25",
+     "quote": "by the first birthday, >50% of patients drop below the third percentile for height and weight."
+    }
+   ],
+   "age": "Infancy",
+   "title": "First symptoms"
+  },
+  {
+   "text": "Pancreas problems can ease by preschool age, and children older than 4 more often have a pancreas that works well enough. In a small study of 12 people, an enlarged liver and raised liver tests were common early on, but these returned to normal by age 5.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Pancreatic exocrine dysfunction is usually more pronounced in infants but can improve by preschool age."
+    },
+    {
+     "src": "S15",
+     "quote": "Patients older than 4 years more often had pancreatic sufficiency."
+    },
+    {
+     "src": "S22",
+     "quote": "Retrospective and cross-sectional liver imaging, biochemical and histologic data of 12 patients (age range 2.1 to 37 years) with SBDS mutations were analyzed."
+    },
+    {
+     "src": "S22",
+     "quote": "Hepatomegaly and aminotransaminase elevation was observed in most of the patients with SDS at an early age; values normalized by age 5 years and remained normal over extended follow-up."
+    }
+   ],
+   "age": "Early childhood",
+   "title": "Some things can improve"
+  },
+  {
+   "text": "In a French group of 102 people, the chance of severe low blood counts by age 20 was 24.3%. By age 20, 18.8% had developed MDS or AML.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "The 20-year cumulative risk of severe cytopenia was 24.3% (95% confidence interval: 15.3%-38.5%)."
+    },
+    {
+     "src": "S5",
+     "quote": "In a French cohort of 102 SDS patients, the cumulative incidence of MDS/AML was 18.8% at 20 years"
+    }
+   ],
+   "age": "Childhood to young adulthood",
+   "title": "Blood problems"
+  },
+  {
+   "text": "In a French group of 102 people, 36.1% had developed MDS or AML by age 30. Other cancers (solid tumours) are uncommon in SDS and are mostly found in adults.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In a French cohort of 102 SDS patients, the cumulative incidence of MDS/AML was 18.8% at 20 years and 36.1% at 30 years of age"
+    },
+    {
+     "src": "S14",
+     "quote": "we can merely advance that this complication is predominantly diagnosed in adults"
+    },
+    {
+     "src": "S9",
+     "quote": "a low risk of solid tumors in patients with SDS"
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Later risks"
+  }
+ ],
+ "body": [
+  {
+   "text": "In a review of 156 people, almost all had low blood counts. Low neutrophils was the most common (133 of 151), then low platelets, which help blood clot (85 of 151), then anaemia, meaning low red cells (77 of 151).",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "In total. 151 cases (96.8%,151/156) had peripheral blood cytopenia; neutropenia (88.1%,133/151), other thrombocytopenia (85 cases, 56.3%,85/151) and anemia (51.0%,77/151) accounted for more than 50%."
+    }
+   ],
+   "part": "Blood and bone marrow",
+   "name": "Low blood counts"
+  },
+  {
+   "text": "Most people (130 of 156 in one review) had a pancreas that did not make enough digestive juices. This can show as diarrhoea, low pancreatic enzymes on blood tests, or fat in the pancreas on scans. In another group, 57 of 66 had fatty stools (steatorrhoea).",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Regarding pancreatic lesions, 130 patients (83.3%,130/156) presented with pancreatic exocrine dysfunction; clinical manifestations included diarrhea, decreased pancreatic enzymes (lipase and/or amylase) on auxiliary examination, or fatty changes in the pancreas on imaging."
+    },
+    {
+     "src": "S15",
+     "quote": "Steatorrhea was present in 86% (57 of 66)"
+    }
+   ],
+   "part": "Pancreas and gut",
+   "name": "Poor digestion"
+  },
+  {
+   "text": "Bone changes can affect the growing ends of long bones (metaphyseal chondrodysplasia) and the rib cage, and bones can be thin (osteopenia). Poor growth and short stature are frequent. Special growth charts were made from 106 Italian children followed from birth to age 8: the 50th percentile on these SDS charts matches the 3rd percentile for healthy children.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "skeletal abnormalities (including metaphyseal chondrodysplasia, rib cage dysplasia and osteopenia)"
+    },
+    {
+     "src": "S25",
+     "quote": "Patients frequently present failure to thrive and susceptibility to short stature."
+    },
+    {
+     "src": "S25",
+     "quote": "This retrospective observational study includes 106 patients (64 M) with available information from birth to 8 years, selected among the 122 patients included in the Italian National Registry of SDS"
+    },
+    {
+     "src": "S25",
+     "quote": "The 50th and 3rd percentiles of weight and height of the healthy population (WHO standard references) respectively correspond to the 97th and 50th percentiles of the SDS population (SDS specific growth charts), while the difference is less evident for the BMI."
+    }
+   ],
+   "part": "Bones and growth",
+   "name": "Skeleton and height"
+  },
+  {
+   "text": "In a small study of 12 people with SDS, most had an enlarged liver and raised liver blood tests when young. These went back to normal by age 5 and stayed normal. 7 of the 12 had mildly or moderately raised bile acids (substances made by the liver).",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Retrospective and cross-sectional liver imaging, biochemical and histologic data of 12 patients (age range 2.1 to 37 years) with SBDS mutations were analyzed."
+    },
+    {
+     "src": "S22",
+     "quote": "Hepatomegaly and aminotransaminase elevation was observed in most of the patients with SDS at an early age; values normalized by age 5 years and remained normal over extended follow-up. Mild to moderate serum bile acid elevation was noted in 7 patients (58%)."
+    }
+   ],
+   "part": "Liver",
+   "name": "Liver changes"
+  },
+  {
+   "text": "Heart involvement in SDS is not well documented. In one small study of 17 people, 33% had reduced pumping function of the heart (systolic dysfunction).",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Cardiac involvement in SDS is not well documented."
+    },
+    {
+     "src": "S12",
+     "quote": "A retrospective and prospective study carried out by Ryan et al. on 17 cases, which were first analyzed retrospectively based on their data and then followed up for a period of time to document their cardiac changes using echocardiographic measures, showed that there was abnormal systolic dysfunction in 33% of these patients"
+    }
+   ],
+   "part": "Heart",
+   "name": "Heart function"
+  },
+  {
+   "text": "Developmental delay is common, found in 20 of 34 people in one group. In a study that assessed 34 children with SDS, about one in five met the criteria for intellectual disability.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Developmental delay was common (20/34, 58.8%)."
+    },
+    {
+     "src": "S12",
+     "quote": "a systemic neuropsychological assessment carried out on 34 children from the US and Canada were compared with 13 siblings and 20 cystic fibrosis patients"
+    },
+    {
+     "src": "S12",
+     "quote": "They established that one in every five SDS patients met the criteria for diagnosing intellectual disability"
+    }
+   ],
+   "part": "Brain and learning",
+   "name": "Development and learning"
+  },
+  {
+   "text": "Skin problems such as rashes, eczema and dry, scaly skin were seen in 31 of 71 people. Eye problems such as sensitivity to light, watery eyes and styes were seen in 13 of 56.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Other abnormalities, such as mucocutaneous lesions (rashes, papules, eczema, ulcers, bruises, skin infections, pigmentation, and ichthyosis), were identified in 43.7% (31/71) of patients. Further, ophthalmic abnormalities (photophobia, epiphora, blepharitis, keratoconjunctivitis, episcleritis, chalazion, and styes) were observed in 23.2% (13/56) of patients with SDS."
+    }
+   ],
+   "part": "Skin and eyes",
+   "name": "Skin and eye problems"
+  },
+  {
+   "text": "Tooth decay happens in some people with SDS. Late arrival of teeth is very rare.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Carious teeth: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Delayed eruption of teeth: Very rare (<4-1%)."
+    }
+   ],
+   "part": "Teeth",
+   "name": "Dental problems"
+  }
+ ],
+ "checks": [
+  {
+   "text": "A European expert consensus says regular, structured blood follow-up is important, so that changes in the bone marrow are found early. In one study, 6 of 15 people with follow-up data developed MDS even though their blood counts were stable.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "the importance of regular and structured hematologic follow-up"
+    },
+    {
+     "src": "S3",
+     "quote": "the early diagnosis of clonal malignant evolution and early recognition of an indication for HSCT"
+    },
+    {
+     "src": "S19",
+     "quote": "Six (40%) of 15 patients with available longitudinal data developed myelodysplastic syndrome in the setting of stable blood counts."
+    }
+   ],
+   "organ": "Blood and bone marrow",
+   "test": "Structured haematology follow-up",
+   "who": "Haematology team",
+   "start": "Not stated in the sources",
+   "repeat": "regular and structured"
+  },
+  {
+   "text": "For people with SDS who take G-CSF (a medicine that raises neutrophils) all the time, yearly bone marrow checks are recommended.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Annual bone marrow surveillance is recommended for SDS patients who receive continuous G-CSF."
+    }
+   ],
+   "organ": "Bone marrow",
+   "test": "Bone marrow surveillance",
+   "who": "Haematology team",
+   "start": "When G-CSF is given continuously",
+   "repeat": "Annual"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Blood tests for two pancreatic enzymes (trypsinogen and isoamylase) can help confirm SDS. In SDS, isoamylase stays low at all ages, while trypsinogen is low in young children and tends to rise with age.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "For patients with SDS, serum trypsinogen values were low in young patients and tended to increase with age, whereas serum isoamylase values remained low at all ages."
+    },
+    {
+     "src": "S20",
+     "quote": "Serum pancreatic enzymes are useful for determining the pancreatic phenotype and confirming the diagnosis of SDS."
+    }
+   ]
+  },
+  {
+   "text": "Genetic testing finds a cause in most people: 125 of 132 tested in one review. However, 5 to 10% of people diagnosed with SDS from their symptoms have no SBDS change.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Genetic analyses were performed in 132 cases and revealed genetic mutations in 125 cases (94.7%,125/132)."
+    },
+    {
+     "src": "S5",
+     "quote": "As 5–10% of patients clinically diagnosed with SDS are negative for SBDS mutations"
+    }
+   ]
+  },
+  {
+   "text": "Normal results do not rule SDS out. A pancreas that looks normal on a scan, a normal stool elastase test (a test of pancreatic enzymes) and normal bone X-rays can all happen in SDS.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Absence of pancreatic lipomatosis on ultrasound or computed tomography scan, normal fecal elastase levels, and normal skeletal survey do not rule out the diagnosis of SDS."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis can be missed or delayed if doctors only look for the classic signs. Helpful clues include low blood counts with an underactive bone marrow, birth differences, a family history, and particular marrow changes.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Reliance on classic clinical criteria for SDS would miss or delay diagnosis of a significant subset of patients with SDS."
+    },
+    {
+     "src": "S18",
+     "quote": "Clues to the underlying diagnosis of SDS included cytopenias with a hypocellular marrow, congenital anomalies, family history, and myelodysplasia with clonal abnormalities frequently found in SDS."
+    }
+   ]
+  },
+  {
+   "text": "People may first be seen by a family doctor or by gut, bone or blood specialists. Some adults are only found to have SDS when they develop a bone marrow disorder: 4% of young adults having a transplant for MDS in one registry had SDS that had mostly not been diagnosed.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Patients may first present to primary care, gastroenterology, orthopedic, and/or hematology clinics."
+    },
+    {
+     "src": "S5",
+     "quote": "Among young adults (18–40 years old) transplanted for MDS who were enrolled in the Center for International Blood and Marrow Transplant Research (CIBMTR) repository between 2005 and 14, 4% were discovered to have germline compound heterozygous mutations in the SBDS gene"
+    },
+    {
+     "src": "S5",
+     "quote": "These SDS patients, who were mostly undiagnosed prior to transplant"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Cystic fibrosis is the most common condition affecting the digestive pancreas, and SDS is the second most common. In SDS, pancreas problems typically come together with bone marrow problems.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "SDS is currently recognized as the second most common disease of exocrine pancreas with cystic fibrosis being first"
+    },
+    {
+     "src": "S2",
+     "quote": "characterized by pancreatic exocrine insufficiency and bone marrow failure"
+    }
+   ],
+   "name": "Cystic fibrosis"
+  },
+  {
+   "text": "This is another inherited ribosome condition. It is usually passed on in a different way (autosomal dominant), and it classically affects red blood cells in the first year of life. In SDS, low neutrophils are the most common blood problem.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Diamond-Blackfan anaemia (DBA; OMIM # 105650 , https://www.ncbi.nlm.nih.gov/books/NBK7047/ ) is a rare, clinically and genetically heterogeneous autosomal dominant disorder that classically presents within the first year of life with normochromic, macrocytic anaemia, reticulocytopenia and reduced or absent erythroid precursors in the bone marrow."
+    },
+    {
+     "src": "S11",
+     "quote": "Neutropenia was the most common hematological abnormality among SDS patients."
+    }
+   ],
+   "name": "Diamond-Blackfan anaemia"
+  },
+  {
+   "text": "This condition shares some features with SDS, including short limbs, changes at the ends of the bones, anaemia and immune problems. It is caused by a different gene, RMRP.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Cartilage Hair Hypoplasia RMRP RNA component of RNase MRP; endonucleolytic cleavage that separates the 18S rRNA from the 5.8S–28S portion of the rRNA precursor Short limb dwarfism, metaphyseal dysplasia, hypoplastic anaemia, defective B and T cell-mediated immunity, variable intestinal aganglionosis"
+    }
+   ],
+   "name": "Cartilage-hair hypoplasia"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "These are enzymes taken by mouth. In a review, 54 of 71 people received them, and all of those had better symptoms.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Fat-soluble vitamin supplementation and oral pancreatic enzymes are used for the exocrine pancreatic defect"
+    },
+    {
+     "src": "S11",
+     "quote": "Of the 71 relevant patients, 54 (76.1%) underwent pancreatic enzyme replacement treatment, all of whom showed an improvement in symptoms."
+    },
+    {
+     "src": "S13",
+     "quote": "but it is not clear whether this treatment improves the prognosis of malabsorption."
+    }
+   ],
+   "name": "Pancreatic enzyme replacement",
+   "use": "Helping digestion when the pancreas does not make enough enzymes",
+   "watch": "It is not clear whether this treatment improves the longer-term outlook of the digestion problems.",
+   "standing": "In use"
+  },
+  {
+   "text": "These supplements are used for the pancreas problem. Low levels of vitamins A, D, E and K are frequent in SDS.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Fat-soluble vitamin supplementation and oral pancreatic enzymes are used for the exocrine pancreatic defect"
+    },
+    {
+     "src": "S1",
+     "quote": "Low levels of vitamin A: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Low levels of vitamin K: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Low levels of vitamin D: Frequent (79-30%). Low levels of vitamin E: Frequent (79-30%)."
+    },
+    {
+     "src": "S12",
+     "quote": "a case of severe hepatic failure requiring transplant due to fibrosis with portal hypertension leading to hepatopulmonary syndrome in toxicity with Vitamin A"
+    }
+   ],
+   "name": "Fat-soluble vitamin supplements",
+   "use": "Replacing vitamins A, D, E and K, which are often low",
+   "watch": "One case report describes severe liver damage linked to too much vitamin A.",
+   "standing": "In use"
+  },
+  {
+   "text": "G-CSF is used to help prevent infection. In a review, 34 of 53 people received it, and 10 of them had a good response.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Granulocyte colony-stimulating factor (G-CSF) is used to prevent infection. In our cohort, we identified 34 patients (64.2%, 34/53) treated with G-CSF(3–5 μg/kg/d), among which 10 cases showed a good response."
+    },
+    {
+     "src": "S4",
+     "quote": "While G-CSF can correct neutropenia in patients with SDS, it may accelerate progression to MDS or AML in altered hematopoietic stem cells by rescuing malignant clones that would have otherwise undergone apoptosis"
+    }
+   ],
+   "name": "G-CSF (granulocyte colony-stimulating factor)",
+   "use": "Raising neutrophils to lower the risk of infection",
+   "watch": "G-CSF may speed up progress to MDS or AML when blood-forming cells have already changed.",
+   "standing": "In use"
+  },
+  {
+   "text": "Antibiotics given to prevent infection, along with G-CSF, are used to lower infection risk in people with low neutrophils and during procedures such as dental treatment.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Prophylactic antibiotics and granulocyte-colony stimulating factor (G-CSF) are used to decrease the risk of infections in neutropenias and during complex procedures (e.g., dental procedures)."
+    }
+   ],
+   "name": "Preventive antibiotics",
+   "use": "Lowering infection risk when neutrophils are low, and during procedures such as dental work",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Blood transfusions are used for anaemia, and platelet transfusions for low platelets.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "blood and platelet transfusion in anemia and thrombocytopenia respectively"
+    }
+   ],
+   "name": "Blood and platelet transfusions",
+   "use": "Treating anaemia and low platelets",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A transplant replaces the bone marrow with stem cells from a donor, and it can cure the blood problems. About 10% to 20% of people with SDS need one. In the largest series, 74 people had a transplant, and the new marrow started working in 84% of them.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Allogeneic hematopoietic stem cell transplantation (HSCT) is a curative procedure in patients with Shwachman-Diamond syndrome (SDS) with bone marrow abnormalities. The results of 74 patients with SDS (6 acute myeloid leukemia, 7 myelodysplastic syndrome, and 61 bone marrow failure) treated with HSCT between 1988 and 2016 are reported."
+    },
+    {
+     "src": "S3",
+     "quote": "Overall, 10% to 20% of Shwachman-Diamond patients need hematopoietic stem cell transplantation (HSCT)"
+    },
+    {
+     "src": "S10",
+     "quote": "Neutrophil engraftment was achieved in 84% of patients after a median time of 17.5 days. Graft failure occurred in 15% of HSCTs. Grades I-IV acute and chronic GVHD were observed in 55% and 20% of patients, respectively."
+    },
+    {
+     "src": "S12",
+     "quote": "Hematopoietic stem cell transplant (HSCT) is reserved for patients with severe pancytopenia, MDS and for those who develop AML, although such patients are at increased risk of hepatic and cardiac failure due to the cardio-toxic drugs used in such procedure."
+    },
+    {
+     "src": "S3",
+     "quote": "the potential reduction of transplant-related mortality by using reduced-intensity conditioning regimens, the limitation of total body irradiation, particularly for non-malignant severe cytopenia/bone marrow failure"
+    }
+   ],
+   "name": "Haematopoietic stem cell transplant (HSCT)",
+   "use": "Severe bone marrow failure, MDS or AML",
+   "watch": "The graft failed in 15%. Graft-versus-host disease, where donor cells attack the body, happened in 55% (short-term) and 20% (long-term). Risks to the liver and heart are higher. Experts advise milder preparation treatment (reduced-intensity conditioning) and limiting whole-body radiation.",
+   "standing": "In use"
+  },
+  {
+   "text": "This is a recruiting registry, not a drug trial. It is open to people with SDS or SDS-like conditions of any age.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "Status: RECRUITING. Phase: not a drug trial. Tests: . Ages: any to any."
+    },
+    {
+     "src": "S28",
+     "quote": "the SDS Registry was formed to collect clinical data from medical records and to bank biological samples with the goal of understanding SDS/SDS-Like diseases to develop better treatments and improve the health of patients with these conditions."
+    }
+   ],
+   "name": "SDS Registry and Study (NCT06056908)",
+   "use": "Collecting medical information and samples to develop better treatments",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "This is a recruiting online survey, not a drug trial. Families anywhere in the world can join, and they get early information about new clinical trials.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "Status: RECRUITING. Phase: not a drug trial."
+    },
+    {
+     "src": "S29",
+     "quote": "is an opportunity for patients and their families - from anywhere in the world - to share their experience living with SDS via a safe, secure, and convenient online platform"
+    },
+    {
+     "src": "S29",
+     "quote": "By joining, participants will receive early access to relevant information about new clinical trials and other research opportunities (such as clinical registries) based on their profile"
+    }
+   ],
+   "name": "SDS Global Patient Survey (NCT06999954)",
+   "use": "Families sharing their experience online and hearing about new research",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "SDS is passed on in an autosomal recessive way. It mostly comes from changes in both copies of the SBDS gene. Most parents of children with SDS are carriers. About 10% of SBDS changes arise new rather than being inherited.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "is inherited in an autosomal recessive manner"
+    },
+    {
+     "src": "S4",
+     "quote": "The syndrome primarily results from biallelic germline variants of the Shwachman-Bodian-Diamond syndrome ( SBDS ) gene"
+    },
+    {
+     "src": "S5",
+     "quote": "Although most parents of children with SDS are carriers, about 10% of SBDS mutations arise de novo"
+    }
+   ],
+   "q": "How is SDS passed on?"
+  },
+  {
+   "text": "Brothers and sisters can have SDS without symptoms. In one registry, 2 siblings with no symptoms were diagnosed after their brother or sister was found to have SDS. Several families with more than one affected child have been reported.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "SDS was diagnosed in 2 asymptomatic siblings of SDS probands."
+    },
+    {
+     "src": "S12",
+     "quote": "Several cases among siblings have been reported."
+    }
+   ],
+   "q": "Should brothers and sisters be checked?"
+  },
+  {
+   "text": "How SDS shows itself varies from person to person and with age. Affected siblings, as a group, look similar to people who are the only one affected in their family. The exact gene change has not been shown to predict how serious the blood problems will be.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Clinical features among patients with Shwachman syndrome varied between patients and with age. Similarities in phenotype between isolated cases and affected sibling sets support the hypothesis that Shwachman syndrome is a single disease entity."
+    },
+    {
+     "src": "S16",
+     "quote": "Genotype analysis showed no discernible prognostic value."
+    }
+   ],
+   "q": "Will affected siblings be affected in the same way?"
+  },
+  {
+   "text": "Other genes, such as DNAJC21 and EFL1, can cause SDS or a very similar condition. In two studies, changes in DNAJC21 were linked to a disease of the retina, the back of the eye.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "the discovery of mutations in the 60S ribosome assembly factor DNAJC21 (yeast JJJ1 ) in SDS (, ) reveals genetic heterogeneity in this disorder"
+    },
+    {
+     "src": "S5",
+     "quote": "Interestingly, the two studies suggest an association between biallelic DNAJC21 mutations and retinal dystrophy."
+    },
+    {
+     "src": "S5",
+     "quote": "Homozygous EFL1 mutations phenocopy Shwachman-Diamond syndrome"
+    },
+    {
+     "src": "S5",
+     "quote": "Interestingly, the clinical phenotype does indeed have features of classical SDS, including pancytopenia, exocrine pancreatic insufficiency and skeletal defects."
+    }
+   ],
+   "q": "What if no SBDS change is found?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In a study of people in the Italian SDS Registry, some degree of learning difficulty (from mild to severe) was reported in 65% of young people. Parents reported attention problems in 29%.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "all patients 3 years old and over included in the Italian SDS Registry were investigated"
+    },
+    {
+     "src": "S27",
+     "quote": "Different levels (from mild to severe) of cognitive impairment were reported by 76% of the adults and by 65% of the young patients."
+    },
+    {
+     "src": "S27",
+     "quote": "As reported by parents at CBCL, young SDS patients show more \"social problems\" (in the clinical area 31% SDS vs. 6% CF), \"attention deficits disorder\" (29% SDS vs. 0%CF)"
+    }
+   ],
+   "title": "School and learning"
+  },
+  {
+   "text": "In the same study, people with SDS reported more limits on physical activity and more body pain than a group with cystic fibrosis matched for age and sex. Social and emotional wellbeing was affected for most. An early check of learning and development can help support start sooner.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Results were compared with those of a Cystic Fibrosis (CF) patient group, matched for age and sex."
+    },
+    {
+     "src": "S27",
+     "quote": "Both groups present low scores in the emotional and mental health evaluations at SF-36, but SDS patients reported significantly more limitations in physical functioning (PF) and more body pain (BP) experiences."
+    },
+    {
+     "src": "S27",
+     "quote": "Psychosocial functioning is impaired in the majority of SDS patients, significantly more than in patients affected by CF."
+    },
+    {
+     "src": "S12",
+     "quote": "early neurocognitive assessment should be carried out to establish an early intervention"
+    }
+   ],
+   "title": "Feelings and wellbeing"
+  },
+  {
+   "text": "In the Italian study, all but one adult lived with their parents, 24% had their own income, and 57% had a driving licence.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "All but one adult patient lived with their parents, 24% had independent income, and 57% had a driver's license."
+    }
+   ],
+   "title": "Adult life"
+  },
+  {
+   "text": "Pregnancy in bone marrow failure conditions carries risks for mother and baby. One report described a woman with SDS whose blood counts were fine until week 38, when her platelets dropped and she had a caesarean section. Care from an obstetric team experienced in high-risk pregnancy, working with a haematologist, is advised.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "Pregnancy in bone marrow failure syndromes has risk to mother and fetus."
+    },
+    {
+     "src": "S24",
+     "quote": "We report two DBA and one SD cases."
+    },
+    {
+     "src": "S24",
+     "quote": "Her blood counts were adequate until week 38, when the platelet count dropped and a C-section was performed. Pregnancy management in marrow failure disorders requires obstetricians with expertise in high-risk pregnancies, and haematologists with experience with marrow failure syndromes."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Growth charts made just for SDS, based on 106 Italian children, give a fairer way to follow growth up to age 8.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "This retrospective observational study includes 106 patients (64 M) with available information from birth to 8 years"
+    },
+    {
+     "src": "S25",
+     "quote": "Specific SDS growth charts obtained through our analysis enable a more appropriate classification of patients based on auxological parameters, representing a useful reference tool for evaluating their growth during childhood."
+    }
+   ],
+   "title": "Growth"
+  },
+  {
+   "text": "Other cancers (solid tumours) are rare in SDS, and they have mostly been found in adults.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "a low risk of solid tumors in patients with SDS"
+    },
+    {
+     "src": "S14",
+     "quote": "we can merely advance that this complication is predominantly diagnosed in adults"
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Does liver disease in SDS stay mild?",
+   "a": {
+    "text": "A small study of 12 people found no major liver problems developing over long follow-up into adulthood.",
+    "evidence": [
+     {
+      "src": "S22",
+      "quote": "Retrospective and cross-sectional liver imaging, biochemical and histologic data of 12 patients (age range 2.1 to 37 years) with SBDS mutations were analyzed."
+     },
+     {
+      "src": "S22",
+      "quote": "No major hepatic abnormalities developed during extended follow-up to adulthood."
+     }
+    ]
+   },
+   "b": {
+    "text": "A literature review notes a few reports of severe liver scarring and liver failure.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "However, a few articles highlighted a severe involvement of the liver by fibrosis and hepatic failure."
+     }
+    ]
+   }
+  },
+  {
+   "q": "At what age do solid tumours appear?",
+   "a": {
+    "text": "One review says a small number of case reports describe solid tumours at a young age.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "a limited number of case reports have highlighted a range of solid tumours presenting at a young age in individuals with SDS"
+     }
+    ]
+   },
+   "b": {
+    "text": "A French registry review says they are mainly diagnosed in adults. Another report says they usually appear after age 30.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "we can merely advance that this complication is predominantly diagnosed in adults"
+     },
+     {
+      "src": "S4",
+      "quote": "these malignancies typically manifest after the age of 30"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should G-CSF be used to raise neutrophils?",
+   "a": {
+    "text": "A review says G-CSF, along with preventive antibiotics, is used to lower the risk of infection in people with low neutrophils.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "Prophylactic antibiotics and granulocyte-colony stimulating factor (G-CSF) are used to decrease the risk of infections in neutropenias"
+     }
+    ]
+   },
+   "b": {
+    "text": "A case report says its use in SDS is debated because of concerns it might speed up blood cancers, and it should be decided for each person.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "Although controversial due to concerns about accelerating progression to hematologic malignancies, especially in patients with TP53 mutations"
+     },
+     {
+      "src": "S4",
+      "quote": "G-CSF use should be considered on an individual basis based on the risk-to-benefit ratio in each patient with SDS in the context of treatment decision-making."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Which gene change does our child have, and what does that mean for us?",
+    "Should brothers, sisters or other relatives be tested?",
+    "Which specialists will be in our child's team, and who coordinates care?",
+    "Which SDS growth charts will you use to follow our child?"
+   ]
+  },
+  {
+   "when": "Day-to-day care",
+   "qs": [
+    "What should we do if our child has a fever, and who do we call?",
+    "How will we know whether the enzymes and vitamins are working?",
+    "Is G-CSF or antibiotic cover needed for dental work or other procedures?",
+    "What support is available for learning, attention or behaviour at school?"
+   ]
+  },
+  {
+   "when": "Planning ahead",
+   "qs": [
+    "How often will blood counts and bone marrow tests be done for our child?",
+    "What changes would make you think about a transplant?",
+    "Are there registries or studies we could join?",
+    "How will care be handed over when our child becomes an adult?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The best way to monitor the blood, and the best time for a transplant, have not been clearly worked out.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "However, the optimal approach to hematologic surveillance and the timing of HSCT for patients with SDS is not clearly established."
+    }
+   ]
+  },
+  {
+   "text": "Apart from bone marrow transplant, no gene-based treatment for SDS has been developed yet.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Unfortunately, besides bone marrow transplantation, no gene-based therapy for SDS has yet been developed."
+    }
+   ]
+  },
+  {
+   "text": "It is not known why a gene change that affects every cell causes problems mainly in certain parts of the body.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "A key remaining challenge is to explain how mutations that affect protein synthesis in all cells cause such tissue-specific abnormalities."
+    }
+   ]
+  },
+  {
+   "text": "Treatment for poor absorption of food can improve fat absorption and stools, but it is not clear whether it improves the longer-term course of the absorption problem.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "medical treatment for malabsorption due to SDS should be performed to improve fat absorption and stool condition, but it is not clear whether this treatment improves the prognosis of malabsorption."
+    }
+   ]
+  },
+  {
+   "text": "Experts have not agreed on what heart involvement in SDS means over time.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "there is no consensus as to the exact outcome of cardiac involvement in SDS"
+    }
+   ]
+  },
+  {
+   "text": "Because SDS is rare, much of the evidence comes from individual case reports.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "as with other rare diseases, the data on SDS are often anecdotal"
+    }
+   ]
+  }
+ ]
+}

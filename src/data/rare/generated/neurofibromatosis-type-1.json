@@ -1,0 +1,1799 @@
+{
+ "hub": "neurofibromatosis-type-1",
+ "orpha": "636",
+ "slug": "neurofibromatosis-type-1",
+ "name": "Neurofibromatosis type 1",
+ "synonyms": [
+  "Nonmosaic NF1",
+  "Nonmosaic neurofibromatosis type 1",
+  "Von Recklinghausen disease"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:636",
+   "url": "https://www.orpha.net/en/disease/detail/636",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Legius 2021: Revised diagnostic criteria for neurofibromatosis type 1 and Legius syndrome: an international consensus recommendation",
+   "url": "https://doi.org/10.1038/s41436-021-01170-5",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Listernick 2007: Optic pathway gliomas in neurofibromatosis-1: controversies and recommendations",
+   "url": "https://doi.org/10.1002/ana.21107",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Ferner 2013: Neurofibromatosis type 1 (NF1): diagnosis and management",
+   "url": "https://doi.org/10.1016/b978-0-444-52902-2.00053-9",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Fisher 2022: Management of neurofibromatosis type 1-associated plexiform neurofibromas",
+   "url": "https://doi.org/10.1093/neuonc/noac146",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Tonsgard 2006: Clinical manifestations and management of neurofibromatosis type 1",
+   "url": "https://doi.org/10.1016/j.spen.2006.01.005",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Carton 2023: ERN GENTURIS tumour surveillance guidelines for individuals with neurofibromatosis type 1",
+   "url": "https://doi.org/10.1016/j.eclinm.2022.101818",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Kahn 2014: Radiation therapy in management of sporadic and neurofibromatosis type 1-associated malignant peripheral nerve sheath tumors",
+   "url": "https://doi.org/10.3389/fonc.2014.00324",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Gutmann 2017: Neurofibromatosis type 1",
+   "url": "https://doi.org/10.1038/nrdp.2017.4",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Tamura 2021: Current Understanding of Neurofibromatosis Type 1, 2, and Schwannomatosis",
+   "url": "https://doi.org/10.3390/ijms22115850",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Miller 2019: Health Supervision for Children With Neurofibromatosis Type 1",
+   "url": "https://doi.org/10.1542/peds.2019-0660",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Campen 2018: Optic Pathway Gliomas in Neurofibromatosis Type 1",
+   "url": "https://doi.org/10.1177/0883073817739509",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Cimino 2018: Neurofibromatosis type 1",
+   "url": "https://doi.org/10.1016/b978-0-444-64076-5.00051-x",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "de 2022: MEK inhibitors for neurofibromatosis type 1 manifestations: Clinical evidence and consensus",
+   "url": "https://doi.org/10.1093/neuonc/noac165",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Dombi 2016: Activity of Selumetinib in Neurofibromatosis Type 1-Related Plexiform Neurofibromas",
+   "url": "https://doi.org/10.1056/nejmoa1605943",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Listernick 1994: Natural history of optic pathway tumors in children with neurofibromatosis type 1: a longitudinal study",
+   "url": "https://doi.org/10.1016/s0022-3476(94)70122-9",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Robertson 2012: Imatinib mesylate for plexiform neurofibromas in patients with neurofibromatosis type 1: a phase 2 trial",
+   "url": "https://doi.org/10.1016/s1470-2045(12)70414-x",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Wolkenstein 2001: Quality-of-life impairment in neurofibromatosis type 1: a cross-sectional study of 128 cases",
+   "url": "https://doi.org/10.1001/archderm.137.11.1421",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Créange 1999: Neurological complications of neurofibromatosis type 1 in adulthood",
+   "url": "https://doi.org/10.1093/brain/122.3.473",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Mautner 2002: Treatment of ADHD in neurofibromatosis type 1",
+   "url": "https://doi.org/10.1017/s0012162201001876",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Weiss 2015: Sirolimus for progressive neurofibromatosis type 1-associated plexiform neurofibromas: a neurofibromatosis Clinical Trials Consortium phase II study",
+   "url": "https://doi.org/10.1093/neuonc/nou235",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Moertel 2025: ReNeu: A Pivotal, Phase IIb Trial of Mirdametinib in Adults and Children With Symptomatic Neurofibromatosis Type 1-Associated Plexiform Neurofibroma",
+   "url": "https://doi.org/10.1200/jco.24.01034",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Dugoff 1996: Neurofibromatosis type 1 and pregnancy",
+   "url": "https://doi.org/10.1002/(sici)1096-8628(19961202)66:1<7::aid-ajmg2>3.0.co;2-r",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Graf 2006: Quality of life and psychological adjustment in children and adolescents with neurofibromatosis type 1",
+   "url": "https://doi.org/10.1016/j.jpeds.2006.04.025",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "NCT04201457: A Trial of Dabrafenib, Trametinib and Hydroxychloroquine for Patients With Recurrent LGG or HGG With a BRAF Aberration",
+   "url": "https://clinicaltrials.gov/study/NCT04201457",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "NCT06541847: A Phase 2, Open-Label Study to Evaluate the Safety and Effects of HLX-1502 in Patients With Neurofibromatosis Type 1",
+   "url": "https://clinicaltrials.gov/study/NCT06541847",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT05309668: Pharmacokinetics, Safety and Efficacy of the Selumetinib Granule Formulation in Children Aged ≥1 to <7 Years With NF1-related Symptomatic, Inoperable PN",
+   "url": "https://clinicaltrials.gov/study/NCT05309668",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT00924196: Natural History Study of Patients With Neurofibromatosis Type I",
+   "url": "https://clinicaltrials.gov/study/NCT00924196",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "FDA label: KOSELUGO",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d042c61-f28f-4ab5-ab10-d7558c0d49ff",
+   "kind": "label"
+  },
+  "S39": {
+   "label": "FDA label: Gomekli",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c41bf90-5fa7-4935-a95c-e047ea6bbf8e",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Neurofibromatosis type 1 (NF1) is an inherited condition. It causes light-brown skin patches, freckling in the skin folds and growths on nerves that are usually not cancer. It can affect any part of the body, and how much it affects someone varies a lot, even within one family.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "Neurofibromatosis type 1 (NF1; OMIM 613113), inherited in an autosomal dominant pattern, is characterized by multiple café-au-lait macules (CALMs), skinfold freckling (more correctly termed lentiginous macules since they occur in non–sun exposed areas), iris Lisch nodules, tumors of the nervous system, and other features."
+   },
+   {
+    "src": "S2",
+    "quote": "Disease manifestations can occur in any body system."
+   },
+   {
+    "src": "S4",
+    "quote": "the hallmark lesion is the neurofibroma, a benign peripheral nerve sheath tumor"
+   },
+   {
+    "src": "S14",
+    "quote": "affected individuals can be variably affected, even within the same family"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "NF1 is an autosomal dominant condition caused by changes in the NF1 gene on chromosome 17q11.2. The gene makes neurofibromin, which controls cell growth by regulating Ras. The estimated birth incidence is one in 2000 to 2500. About half of patients inherit it from a parent, and the other half have a new (de novo) variant.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The gene for NF1 was cloned on chromosome 17q11.2 and neurofibromin, the NF1 protein, controls cell growth and proliferation by regulating the proto-oncogene Ras and cyclic adenosine monophosphate (AMP)."
+    },
+    {
+     "src": "S8",
+     "quote": "Neurofibromatosis type 1 (NF1) is an autosomal dominant inherited disorder with an estimated birth incidence of one in 2000–2500. Approximately half of the patients with NF1 have inherited the disorder from their parents, while the other half acquired a de novo pathogenic variant in the NF1 gene."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis uses revised international consensus criteria. These added genetic testing and choroidal abnormalities (changes at the back of the eye). If only pigmentary findings are present, clinicians should consider other conditions, including Legius syndrome, Noonan syndrome with multiple lentigines and constitutional mismatch repair deficiency (CMMRD).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The revised criteria for NF1 incorporate new clinical features and genetic testing, whereas the criteria for LGSS were created to differentiate the two conditions."
+    },
+    {
+     "src": "S2",
+     "quote": "Choroidal abnormalities were added as an ophthalmologic criterion because of the high specificity and sensitivity for NF1"
+    },
+    {
+     "src": "S2",
+     "quote": "if only pigmentary findings are present, clinicians should consider alternative diagnoses, including, but not limited to, LGSS, Noonan syndrome with multiple lentigines, and CMMRD."
+    }
+   ]
+  },
+  {
+   "text": "NF1 predisposes to benign and malignant tumours. These include peripheral nerve sheath tumours, gliomas, phaeochromocytomas and paragangliomas, GISTs, breast cancer, glomus tumours of the digits and juvenile myelomonocytic leukaemia. The estimated lifetime cancer risk is 59.6%, compared with 30.8% in the general population.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "NF1 predisposes to the development of benign and malignant tumours such as peripheral nerve sheath tumours, brain tumours, phaeochromocytomas, paragangliomas, gastrointestinal stromal tumours (GISTs), breast cancer, glomus tumours of the digits and a specific type of leukaemia."
+    },
+    {
+     "src": "S8",
+     "quote": "The lifetime risk of cancer in patients with NF1 was estimated to be 59.6%, compared to 30.8% in the general population."
+    },
+    {
+     "src": "S8",
+     "quote": "The typical malignant manifestations associated with NF1 include MPNSTs, HGGs, juvenile myelomonocytic leukaemia (JMML) and breast cancer."
+    }
+   ]
+  },
+  {
+   "text": "Problems with learning and thinking are common. They include learning disability, ADHD, autism spectrum disorder and behavioural problems. NF1 can also cause blood vessel changes, including moyamoya-type vasculopathy, and several bone and skeleton problems.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "An additional common manifestation associated with NF1 is neurocognitive impairment, such as learning disability, attention-deficit hyperactivity disorder, autism spectrum disorder, behavioural problems and specific learning difficulties."
+    },
+    {
+     "src": "S8",
+     "quote": "Furthermore, patients with NF1 may experience other organ specific manifestations such as vascular changes (amongst others moyamoya type vasculopathy , ), and several skeletal defects."
+    }
+   ]
+  },
+  {
+   "text": "The ERN GENTURIS guideline advises regular clinical assessment by NF1 experts. Children should be seen at least once a year up to age 10 and at least every two years after that. Adults should be seen at least every three years. It also advises whole-body MRI at least once at the move to adulthood, and breast screening, preferably with yearly breast MRI, from age 30.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "systematic clinical assessment by NF1 experts at regular intervals is advised: - with a minimum of annually in children up to 10 years - with a minimum of once every two years in children older than 10 years - with a minimum of once every 3 years in adults"
+    },
+    {
+     "src": "S8",
+     "quote": "Additionally, screening for breast cancer in patients with NF1, preferably with annual breast MRI, should begin at 30 years"
+    },
+    {
+     "src": "S8",
+     "quote": "Monitoring for plexiform neurofibromas should exist of WB-MRI imaging at least once at transition from childhood to adulthood to evaluate internal tumour burden as a predictor for MPNSTs."
+    }
+   ]
+  },
+  {
+   "text": "Selumetinib, a MEK inhibitor, was the first medical therapy approved for inoperable plexiform neurofibromas that cause symptoms in children with NF1. Its current US label covers patients aged 1 year and older with symptomatic, inoperable plexiform neurofibromas. Mirdametinib has a US label for patients aged 2 and older with symptomatic plexiform neurofibromas that cannot be completely removed by surgery.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "The recent regulatory approvals of the MEKi selumetinib for inoperable symptomatic plexiform neurofibromas in children with NF1 have made it the first medical therapy approved for this indication in the United States, the European Union, and elsewhere."
+    },
+    {
+     "src": "S38",
+     "quote": "KOSELUGO is indicated for the treatment of adult and pediatric patients 1 year of age and older with neurofibromatosis type 1 (NF1) who have symptomatic, inoperable plexiform neurofibromas (PN)"
+    },
+    {
+     "src": "S39",
+     "quote": "GOMEKLI is indicated for the treatment of adult and pediatric patients 2 years of age and older with neurofibromatosis type 1 (NF1) who have symptomatic plexiform neurofibromas (PN) not amenable to complete resection"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "This is roughly how many babies are born with NF1.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Neurofibromatosis type 1 (NF1) is an autosomal dominant inherited disorder with an estimated birth incidence of one in 2000–2500."
+    }
+   ],
+   "value": "1 in 2000 to 2500"
+  },
+  {
+   "text": "About half of people with NF1 inherited it from a parent. In the other half, the gene change happened for the first time in them.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Approximately half of the patients with NF1 have inherited the disorder from their parents, while the other half acquired a de novo pathogenic variant in the NF1 gene."
+    }
+   ],
+   "value": "About half"
+  },
+  {
+   "text": "More than 95% of people with NF1 develop growths that start within the skin, called cutaneous neurofibromas, during their lifetime.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "More than 95% of the NF1 population will develop cutaneous neurofibromas during their lifetime."
+    },
+    {
+     "src": "S8",
+     "quote": "Cutaneous neurofibromas are tumours that originate from within the skin."
+    }
+   ],
+   "value": "More than 95%"
+  },
+  {
+   "text": "Up to 15% of children with NF1 develop a tumour on the optic nerves or the nearby optic pathway (optic pathway glioma). Many may never cause signs or symptoms.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The incidence of OPGs is as high as 15% in children with NF1"
+    },
+    {
+     "src": "S3",
+     "quote": "Although many OPG may remain indolent and never cause signs or symptoms, others lead to vision loss, proptosis, or precocious puberty."
+    }
+   ],
+   "value": "Up to 15%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Most cancers called malignant peripheral nerve sheath tumours (MPNST) start in these deeper lumps. Rapid growth, new pain that won't settle or comes at night, or a hard knot in a lump that used to be soft should all be checked. A guideline says waiting and watching is not right for this cancer, so tell your team promptly.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Most MPNSTs develop from pre-existing plexiform neurofibromas"
+    },
+    {
+     "src": "S8",
+     "quote": "In case of pain, change in texture or sudden increase in growth, the plexiform neurofibroma should be evaluated for possible malignant transformation."
+    },
+    {
+     "src": "S8",
+     "quote": "• Pain: new and persistent, nocturnal, substantial pain/pain that is difficult to control."
+    },
+    {
+     "src": "S8",
+     "quote": "• Tumour consistency: development of hard nodule in a previously soft plexiform neurofibroma. People with NF1 and any of the above should be investigated for MPNST."
+    },
+    {
+     "src": "S8",
+     "quote": "There is no place for watchful waiting in MPNST and urgent surgical resection should be the mainstay for treatment (if possible), with post-operative assessment for recurrence."
+    }
+   ],
+   "sign": "A deep lump (plexiform neurofibroma) suddenly grows, starts to hurt or becomes hard"
+  },
+  {
+   "text": "These can be signs of a cancer called MPNST. The guideline says people with NF1 who have them should be investigated. One study says people with NF1 whose lumps grow quickly need to be checked without delay.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "• New motor deficit, sensory deficit associated with any neurofibroma or peripheral nerve. This includes bladder function, bowel disturbance, swallowing problems and breathing difficulty."
+    },
+    {
+     "src": "S8",
+     "quote": "People with NF1 and any of the above should be investigated for MPNST."
+    },
+    {
+     "src": "S9",
+     "quote": "suggest that the need for expeditious evaluation in patients with NF1 with rapidly growing lesions"
+    }
+   ],
+   "sign": "New weakness, numbness, or problems with bladder, bowels, swallowing or breathing"
+  },
+  {
+   "text": "These can be signs of an optic pathway glioma. New vision problems should be checked by an eye doctor. A child with a glioma that is causing symptoms should be referred urgently to a specialist unit.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Symptoms may include visual signs such as squint or strabismus, visual loss, proptosis, papilledema and nystagmus as well as precocious puberty or raised intracranial pressure."
+    },
+    {
+     "src": "S8",
+     "quote": "Diagnostic evaluation by an ophthalmologist is also indicated in those with new visual symptoms."
+    },
+    {
+     "src": "S8",
+     "quote": "Any patient with NF1 diagnosed with a symptomatic OPG should receive an urgent referral to a unit with expertise"
+    }
+   ],
+   "sign": "Changes in a child's sight, a new squint, or an eye that bulges forward"
+  },
+  {
+   "text": "These can be signs of a brain tumour. Families should be told what to look out for. If there is concern about a brain tumour, doctors should arrange a brain scan.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Families with children with NF1 should be educated about possible symptoms and signs of brain tumours."
+    },
+    {
+     "src": "S8",
+     "quote": "Clinical assessment should take the form of patient history taking and examination for signs of brain tumours (amongst others new onset or change in seizures, unusual or concerning headache, endocrine problems related to hypothalamic dysfunction, focal neurological deficits, neuropsychological deficits) and should be repeated at every clinical visit from diagnosis."
+    },
+    {
+     "src": "S8",
+     "quote": "in a child with clinical concern for a brain tumour, e.g. in the presence of symptoms or endocrine dysfunction, then investigative imaging should be recommended."
+    },
+    {
+     "src": "S3",
+     "quote": "others lead to vision loss, proptosis, or precocious puberty"
+    }
+   ],
+   "sign": "New or changed seizures (fits), unusual headaches, new weakness, or very early signs of puberty"
+  }
+ ],
+ "how": [
+  {
+   "text": "NF1 is caused by a change in the NF1 gene on chromosome 17. This gene makes a protein called neurofibromin.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The gene for NF1 was cloned on chromosome 17q11.2 and neurofibromin, the NF1 protein, controls cell growth and proliferation by regulating the proto-oncogene Ras and cyclic adenosine monophosphate (AMP)."
+    }
+   ]
+  },
+  {
+   "text": "Neurofibromin normally works like a brake on a growth signal inside cells, called the RAS pathway.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "neurofibromin, the NF1 gene product, largely operates as a GTPase-activating protein (GAP) that negatively regulates the RAS/MAPK pathway activity"
+    }
+   ]
+  },
+  {
+   "text": "Without enough working neurofibromin, the growth signal stays switched on too much.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "NF1 gene deficiency leads to Ras hyperactivation, leading to the subsequent activation of the AKT/mTOR and Raf/MEK/ERK pathways"
+    }
+   ]
+  },
+  {
+   "text": "Growths and skin patches usually appear when the second, working copy of the gene is also lost in some cells. This is called a 'second hit'.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Somatic second hit NF1 PVs are typically identified in every NF1 -associated tumor such as cutaneous and plexiform neurofibromas as well as in tissues from distinctive nontumor lesions such as CALMs"
+    }
+   ]
+  },
+  {
+   "text": "This leads to growths called neurofibromas along nerves throughout the body.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Nonfunctional neurofibromin protein influences the growth of neurofibromas along the nerves of the whole body."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Some features can be there at birth, but most appear as a child grows. NF1 is usually recognised in early childhood, when the skin patches show up.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The condition is usually recognized in early childhood, when pigmentary manifestations emerge."
+    },
+    {
+     "src": "S12",
+     "quote": "Some features of NF1 can be present at birth, but most manifestations emerge with age"
+    }
+   ],
+   "age": "From birth and early childhood",
+   "title": "First signs"
+  },
+  {
+   "text": "Gliomas elsewhere in the brain affect about 4 to 5% of people with NF1. They usually appear in childhood, a little later than the eye-nerve tumours, at an average age of 7.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Approximately 4–5% of all individuals with NF1 presents with non-OPG brain gliomas."
+    },
+    {
+     "src": "S8",
+     "quote": "they tend to arise somewhat later than OPGs (mean age seven years)"
+    }
+   ],
+   "age": "Around age 7",
+   "title": "Other brain gliomas"
+  },
+  {
+   "text": "Learning difficulties and ADHD are common. In one study, about half of 93 children with NF1 met the criteria for ADHD.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "An additional common manifestation associated with NF1 is neurocognitive impairment, such as learning disability, attention-deficit hyperactivity disorder, autism spectrum disorder, behavioural problems and specific learning difficulties."
+    },
+    {
+     "src": "S24",
+     "quote": "Forty-six of 93 children with neurofibromatosis type 1 (NF1) were found to satisfy the diagnostic criteria for attention-deficit-hyperactivity disorder (ADHD)."
+    }
+   ],
+   "age": "School age",
+   "title": "Learning and attention"
+  },
+  {
+   "text": "Small lumps in the skin (cutaneous neurofibromas) usually start to appear around puberty. More tend to appear through life.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Cutaneous neurofibromas typically start developing in puberty and increase in number throughout life."
+    }
+   ],
+   "age": "Puberty onwards",
+   "title": "Skin lumps"
+  },
+  {
+   "text": "The lifetime chance of developing an MPNST is 8 to 16%. It is most often found between ages 20 and 40.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Patients with NF1 have an 8–16% lifetime risk of developing MPNSTs at any age; however, it is usually diagnosed between the age of 20–40 years."
+    }
+   ],
+   "age": "20 to 40 years",
+   "title": "Nerve sheath cancer risk"
+  },
+  {
+   "text": "Women with NF1 have a higher chance of breast cancer. The extra risk was limited to women aged 30 to 50.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Interestingly the increased incidence of breast cancer was limited to women between the age of 30 and 50 years"
+    }
+   ],
+   "age": "30 to 50 years",
+   "title": "Breast cancer risk in women"
+  },
+  {
+   "text": "In studies of adults with NF1, tumours called phaeochromocytoma and paraganglioma were found in 1 to 5% of people. The typical age at diagnosis was 40 to 50.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "In cross sectional studies of adults with NF1, phaeochromocytoma and paraganglioma have been reported to be present in 1–5% of patients with NF1 at a median age of 40–50 years at diagnosis"
+    }
+   ],
+   "age": "Around 40 to 50 years",
+   "title": "Phaeochromocytoma and paraganglioma"
+  }
+ ],
+ "body": [
+  {
+   "text": "Nearly everyone with NF1 develops pigment changes, such as light-brown patches (café-au-lait spots) and freckles in skin folds, and lumps in the skin (neurofibromas). The skin lumps are not life threatening, but they can be uncomfortable, change appearance and affect quality of life.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Nearly all individuals with neurofibromatosis type 1 develop pigmentary lesions (café-au-lait macules, skinfold freckling and Lisch nodules) and dermal neurofibromas."
+    },
+    {
+     "src": "S8",
+     "quote": "Although they are not life threatening, they do have a negative impact on the quality of life and can cause significant discomfort and or disfigurement."
+    }
+   ],
+   "part": "Skin",
+   "name": "Skin patches, freckling and skin lumps"
+  },
+  {
+   "text": "These are larger, non-cancerous growths along nerves. They are found in about 40 to 60% of people with NF1; the figure depends on whether whole-body scans are used. They can cause pain, change how part of the body looks, cause weakness, or cause problems with the bladder, bowels, breathing or swallowing.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Plexiform neurofibromas are benign, diffuse or nodular growing tumours of the nerve sheath arising in approximately 40–60% of patients with NF1, depending on the use of WB-MRI to identify clinically undetectable plexiform neurofibromas"
+    },
+    {
+     "src": "S8",
+     "quote": "symptomatic plexiform neurofibromas are: persistent pain not responsive to treatment in regional pain centre, disfigurement, functional deficit or potential deficit including neurological deficit, bladder, bowel, respiratory or swallowing problems or haemorrhage."
+    }
+   ],
+   "part": "Nerves",
+   "name": "Plexiform neurofibromas"
+  },
+  {
+   "text": "Most of these cancers grow from an existing plexiform neurofibroma. They can be hard to tell apart from non-cancerous growths.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Most MPNSTs develop from pre-existing plexiform neurofibromas and are difficult to differentiate from ANNUBPs."
+    }
+   ],
+   "part": "Nerves",
+   "name": "Malignant peripheral nerve sheath tumour (MPNST)"
+  },
+  {
+   "text": "Tumours on the nerves that carry sight from the eyes can affect vision. Of children who have one, 40 to 50% develop symptoms, but only 15 to 20% need treatment. Growths around the eye socket affect fewer than 10% of children with NF1 and can lead to poor vision or glaucoma (raised pressure in the eye).",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "About 40–50% of children develop symptoms due to their OPG, but only 15–20% of all patients with OPG are treated due to progressive symptoms."
+    },
+    {
+     "src": "S8",
+     "quote": "Plexiform neurofibromas involving the eyelid, orbit, and periorbital structures have been labelled orbital and periorbital plexiform neurofibromas and have an incidence of less than 10% in children with NF1. Orbital and periorbital plexiform neurofibromas frequently cause vision loss secondary to deprivational or anisometropic amblyopia as well as glaucoma"
+    }
+   ],
+   "part": "Eyes",
+   "name": "Optic pathway glioma and eye-area growths"
+  },
+  {
+   "text": "Most low-grade (slower-growing) gliomas develop in childhood. Adults are more likely to get high-grade gliomas. Bright spots are often seen on brain MRI scans, but their meaning is not known.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "As most LGGs develop in childhood, , adults with NF1 are more likely to develop high-grade gliomas (HGGs)"
+    },
+    {
+     "src": "S6",
+     "quote": "High-intensity signals on brain magnetic resonance imaging are a frequent finding without known clinical significance."
+    }
+   ],
+   "part": "Brain",
+   "name": "Brain tumours and bright spots on scans"
+  },
+  {
+   "text": "In a hospital series of 158 people with NF1, 55% had at least one neurological problem. These included headache in 28 people and epilepsy in 5.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "we studied a hospital-based series of 158 patients"
+    },
+    {
+     "src": "S22",
+     "quote": "One or several neurological manifestations have been observed in 55% of patients (adults and children) (n = 87). These included: headache (28 patients); hydrocephalus (7); epilepsy (5);"
+    }
+   ],
+   "part": "Brain",
+   "name": "Headache, epilepsy and other nerve problems"
+  },
+  {
+   "text": "Learning difficulties, ADHD, autism spectrum disorder and behavioural problems are common in NF1.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "An additional common manifestation associated with NF1 is neurocognitive impairment, such as learning disability, attention-deficit hyperactivity disorder, autism spectrum disorder, behavioural problems and specific learning difficulties."
+    }
+   ],
+   "part": "Learning and behaviour",
+   "name": "Learning, attention and social skills"
+  },
+  {
+   "text": "Some people get a curved spine (scoliosis) or bone problems around the eye socket. Some children have a lower leg bone that bows forwards and outwards. This may or may not go on to break and fail to heal properly (pseudarthrosis).",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Some individuals develop skeletal abnormalities (scoliosis, tibial pseudarthrosis and orbital dysplasia)"
+    },
+    {
+     "src": "S2",
+     "quote": "most children present with anterolateral bowing of the lower limb and on X-ray have medullary canal narrowing and cortical thickening at the apex of the curve in the tibia and/or fibula. The bowing may or may not progress to fracture and pseudarthrosis."
+    }
+   ],
+   "part": "Bones",
+   "name": "Spine and leg bones"
+  },
+  {
+   "text": "NF1 can cause changes in blood vessels, including a type called moyamoya and narrowing of arteries. Stroke is listed among its possible nerve-related problems.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Furthermore, patients with NF1 may experience other organ specific manifestations such as vascular changes (amongst others moyamoya type vasculopathy"
+    },
+    {
+     "src": "S1",
+     "quote": "Arterial stenosis: Occasional (29-5%)."
+    },
+    {
+     "src": "S6",
+     "quote": "deafness; hydrocephalus; and stroke"
+    }
+   ],
+   "part": "Blood vessels",
+   "name": "Narrowed arteries"
+  },
+  {
+   "text": "About half of these tumours cause symptoms such as headache, a pounding heartbeat, sweating or high blood pressure.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "About 50% of phaeochromocytomas and paragangliomas become symptomatic, typical symptoms being headache, palpitations, sweating or high blood pressure."
+    }
+   ],
+   "part": "Hormones and blood pressure",
+   "name": "Phaeochromocytoma and paraganglioma"
+  },
+  {
+   "text": "Women with NF1 have a higher chance of breast cancer before age 50.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "There is a significantly increased risk of certain cancers, including female breast cancer <50 years, malignant peripheral nerve sheath tumors (MPNSTs), and brain tumors."
+    }
+   ],
+   "part": "Breast",
+   "name": "Breast cancer"
+  },
+  {
+   "text": "These gut tumours are seen more often in adults with NF1.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "others are seen more commonly in adults such as malignant peripheral nerve sheath tumours (MPNSTs), phaeochromocytomas and GISTs"
+    }
+   ],
+   "part": "Gut",
+   "name": "Gastrointestinal stromal tumours (GIST)"
+  },
+  {
+   "text": "These are small, non-cancerous tumours in the fingers or toes. They cause tenderness in one spot, bouts of severe pain and sensitivity to cold. They are often missed, which can lead to long-term pain.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Glomus tumours of the digits are small benign tumours of the glomus body located in the thermoregulatory apparatus of the fingers and toes."
+    },
+    {
+     "src": "S8",
+     "quote": "The typical symptoms include localised tenderness, severe paroxysmal pain and sensitivity to cold"
+    },
+    {
+     "src": "S8",
+     "quote": "Glomus tumours of the digits are often under-recognized, thereby delaying the diagnosis and leading to chronic pain in patients."
+    }
+   ],
+   "part": "Fingers and toes",
+   "name": "Glomus tumours"
+  },
+  {
+   "text": "This rare childhood leukaemia is more common in children with NF1, but the added risk is almost certainly less than 1%.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "At this time the increased risk for JMML in NF1 is not clear, and is almost certainly <1%."
+    }
+   ],
+   "part": "Blood",
+   "name": "Juvenile myelomonocytic leukaemia (JMML)"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Regular check-ups with an NF1 expert to look for complications, at least once a year up to age 10.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "systematic clinical assessment by NF1 experts at regular intervals is advised: - with a minimum of annually in children up to 10 years"
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Check-up with history and examination",
+   "who": "NF1 experts",
+   "start": "From diagnosis, in children",
+   "repeat": "a minimum of annually in children up to 10 years"
+  },
+  {
+   "text": "Check-ups at least every two years for children over 10. More frequent check-ups may be needed during the move from teenage years to adulthood.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "with a minimum of once every two years in children older than 10 years"
+    },
+    {
+     "src": "S8",
+     "quote": "During transition from adolescence to adulthood more frequent systematic clinical assessment (than the above mentioned) may be warranted."
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Check-up with history and examination",
+   "who": "NF1 experts",
+   "start": "Over age 10",
+   "repeat": "a minimum of once every two years in children older than 10 years"
+  },
+  {
+   "text": "Adults should have a check-up at least every three years.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "with a minimum of once every 3 years in adults"
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Check-up with history and examination",
+   "who": "NF1 experts",
+   "start": "Adulthood",
+   "repeat": "a minimum of once every 3 years in adults"
+  },
+  {
+   "text": "Children up to age 8 without a known optic pathway glioma should have regular eye checks by an eye specialist experienced in NF1.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Clinical assessment for OPG should begin immediately after diagnosis or suspicion of NF1 in childhood. Baseline ophthalmology assessment should be done at presentation whatever the age."
+    },
+    {
+     "src": "S8",
+     "quote": "Clinical assessment for OPG should take the form of examination by trained paediatric ophthalmologists or neuro-ophthalmologists or equivalent with experience in the assessment of NF1 related visual changes."
+    },
+    {
+     "src": "S8",
+     "quote": "For children until the age of 8 years without known OPG, ophthalmological assessment (see recommendation 1–3) should be repeated at least every year (every six months if feasible)."
+    }
+   ],
+   "organ": "Eyes",
+   "test": "Full eye examination (sight, visual fields, pupils, eye movements, optic nerve)",
+   "who": "Trained paediatric ophthalmologist or neuro-ophthalmologist",
+   "start": "As soon as NF1 is diagnosed or suspected in childhood",
+   "repeat": "at least every year (every six months if feasible)"
+  },
+  {
+   "text": "Children over 8 without a known optic pathway glioma should have a formal vision check every year until adulthood.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "In children >8 years without known OPG formal annual visual screening is advised until adulthood."
+    }
+   ],
+   "organ": "Eyes",
+   "test": "Formal vision screening",
+   "who": "Not specified",
+   "start": "Over age 8",
+   "repeat": "annual"
+  },
+  {
+   "text": "At every visit, the doctor should ask about and look for signs of a brain tumour. Routine scans to look for brain or spine gliomas other than optic pathway gliomas are not advised in children who are well.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Clinical assessment should take the form of patient history taking and examination for signs of brain tumours (amongst others new onset or change in seizures, unusual or concerning headache, endocrine problems related to hypothalamic dysfunction, focal neurological deficits, neuropsychological deficits) and should be repeated at every clinical visit from diagnosis."
+    },
+    {
+     "src": "S8",
+     "quote": "Routine diagnostic imaging screening for non-OPG, in children who are well (see previous recommendation), is not indicated."
+    }
+   ],
+   "organ": "Brain",
+   "test": "Questions and examination for signs of brain tumours",
+   "who": "Clinical team",
+   "start": "From diagnosis",
+   "repeat": "at every clinical visit"
+  },
+  {
+   "text": "Skin lumps and deeper nerve growths should be checked at every visit.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Clinical assessment consisting of visual inspection and palpation should begin when NF1 is diagnosed and should be repeated at every clinical visit."
+    },
+    {
+     "src": "S8",
+     "quote": "Clinical assessment should be by observation, palpation and neurological examination and should be performed by clinicians with NF1 expertise."
+    },
+    {
+     "src": "S8",
+     "quote": "Clinical assessment for plexiform neurofibroma should start at diagnosis or birth and should be carried out at every clinical visit."
+    }
+   ],
+   "organ": "Skin and nerves",
+   "test": "Looking at and feeling the skin and any plexiform neurofibromas, with a nerve examination",
+   "who": "Clinicians with NF1 expertise",
+   "start": "At diagnosis or birth",
+   "repeat": "at every clinical visit"
+  },
+  {
+   "text": "A whole-body MRI scan at least once, when moving into adulthood, to look for internal growths. If none are found, check-ups alone are enough.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Imaging by whole body MRI (WB-MRI) to monitor for plexiform neurofibromas should be performed at least at transition from childhood to adulthood"
+    },
+    {
+     "src": "S8",
+     "quote": "In absence of internal neurofibromas at WB-MRI at transition age to adulthood clinical assessment only is required."
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Whole-body MRI",
+   "who": "Multidisciplinary team",
+   "start": "At transition from childhood to adulthood",
+   "repeat": "at least at transition from childhood to adulthood"
+  },
+  {
+   "text": "A brain MRI should be considered for everyone with NF1 when moving into adulthood.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Imaging screening for gliomas should be considered at the age of transition from childhood to adulthood for all patients with NF1 and should take the form of brain MRI with contrast."
+    }
+   ],
+   "organ": "Brain",
+   "test": "Brain MRI with contrast",
+   "who": "Not specified",
+   "start": "At transition from childhood to adulthood",
+   "repeat": "should be considered at the age of transition from childhood to adulthood"
+  },
+  {
+   "text": "Women should have a breast MRI every year from about age 30 until 50. After that, they follow the national screening programme.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Screening with annual breast MRI should be the primary approach, mammography being second best alternative when MRI is not available. Age at commencement of screening in NF1 should begin as soon after the age of 30 years as feasible in the local health system context."
+    },
+    {
+     "src": "S8",
+     "quote": "Screening should continue until 50 years after which time, screening should be according to national guidelines for the general population."
+    }
+   ],
+   "organ": "Breast",
+   "test": "Breast MRI (mammogram if MRI is not available)",
+   "who": "Not specified",
+   "start": "Age 30, for women",
+   "repeat": "annual"
+  },
+  {
+   "text": "Routine testing is not advised. Testing is advised for women planning a pregnancy or already pregnant, and for anyone with high blood pressure that has no other explanation.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Routine biochemical screening for phaeochromocytoma and paraganglioma is not recommended in people with NF1 except for all women with NF1 who are contemplating pregnancy or are already pregnant."
+    },
+    {
+     "src": "S8",
+     "quote": "Biochemical testing for phaeochromocytoma and paraganglioma should be conducted in any person with NF1 who has raised blood pressure unexplained by other medical reason."
+    }
+   ],
+   "organ": "Adrenal glands",
+   "test": "Blood or urine tests for phaeochromocytoma",
+   "who": "Not specified",
+   "start": "When planning a pregnancy, during pregnancy, or if blood pressure is raised",
+   "repeat": "On indication"
+  },
+  {
+   "text": "Teenagers and adults should be asked about and examined for signs of gut tumours at each visit.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Gastrointestinal stromal tumour Clinical examination + history taking Every visit Adolescence and adults Moderate"
+    }
+   ],
+   "organ": "Gut",
+   "test": "Examination and questions for gut tumours (GIST)",
+   "who": "Clinical team",
+   "start": "Adolescence",
+   "repeat": "Every visit"
+  },
+  {
+   "text": "Emotional wellbeing and thinking skills should be checked at every visit.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Psychosocial needs Psychosocial wellbeing and neuropsychological functioning Every visit All ages Weak"
+    }
+   ],
+   "organ": "Mind and wellbeing",
+   "test": "Emotional wellbeing and thinking skills",
+   "who": "Clinical team",
+   "start": "All ages",
+   "repeat": "Every visit"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "NF1 is diagnosed when someone without an affected parent has two or more of these: six or more café-au-lait spots of a certain size; freckles in the armpits or groin; two or more neurofibromas or one plexiform neurofibroma; an optic pathway glioma; two or more Lisch nodules (tiny spots on the coloured part of the eye) or two or more changes at the back of the eye seen on special scans; a typical bone problem; or a disease-causing NF1 gene change found at a level of 50% in normal tissue such as white blood cells.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The diagnostic criteria for NF1 are met in an individual who does not have a parent diagnosed with NF1 if two or more of the following are present: • Six or more café-au-lait macules over 5 mm in greatest diameter in prepubertal individuals and over 15 mm in greatest diameter in postpubertal individuals"
+    },
+    {
+     "src": "S2",
+     "quote": "• Freckling in the axillary or inguinal region a (Supplementary Fig. ) • Two or more neurofibromas of any type or one plexiform neurofibroma (Supplementary Fig. ) • Optic pathway glioma (Supplementary Fig. )"
+    },
+    {
+     "src": "S2",
+     "quote": "Two or more iris Lisch nodules identified by slit lamp examination or two or more choroidal abnormalities (CAs)—defined as bright, patchy nodules imaged by optical coherence tomography (OCT)/near-infrared reflectance (NIR) imaging"
+    },
+    {
+     "src": "S2",
+     "quote": "• A distinctive osseous lesion such as sphenoid dysplasia, b anterolateral bowing of the tibia, or pseudarthrosis of a long bone (Supplementary Fig. ) • A heterozygous pathogenic NF1 variant with a variant allele fraction of 50% in apparently normal tissue such as white blood cells"
+    }
+   ]
+  },
+  {
+   "text": "If a parent has NF1, a child needs only one of these features to be diagnosed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "A child of a parent who meets the diagnostic criteria specified in A merits a diagnosis of NF1 if one or more of the criteria in A are present"
+    }
+   ]
+  },
+  {
+   "text": "Young children can be missed because signs appear gradually. In a group of 1,098 children under 7 tested for NF1 or Legius syndrome, the older clinical criteria picked up only 58.2% of those with a gene change. This rose to 85.3% at age 7 and over. Genetic testing can help in young children.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The current clinical diagnostic criteria have low sensitivity in children since diagnostic signs appear progressively over time."
+    },
+    {
+     "src": "S2",
+     "quote": "In the subset of 1,098 individuals (45%) younger than seven years of age, the NIH criteria showed sensitivity of 58.2% and specificity of 88.6% for the diagnosis of a PV in NF1 or SPRED1 (groups lumped together)."
+    },
+    {
+     "src": "S2",
+     "quote": "At ≥7 years, the sensitivity of the NIH criteria increased to 85.3%"
+    },
+    {
+     "src": "S2",
+     "quote": "To increase the diagnostic rate in the age group <7 years and in the subgroup with only CALMs and skinfold freckling (with or without a family history) and no other clinical criteria, molecular diagnosis could be considered to confirm a diagnosis of NF1 or LGSS."
+    }
+   ]
+  },
+  {
+   "text": "Genetic testing finds the gene change in about 90% of people with typical NF1, and 95 to 97% when an extra RNA-based method is used. A negative test does not completely rule out NF1, because the change may be present in only some of the body's cells (mosaicism).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "A comprehensive approach, using dosage analysis to detect copy-number variants, and DNA -based sequencing, detects a PV in ~90% of classic (i.e., having pigmentary features as well as neurofibromas) well characterized nonfounder (i.e., second generation) NF1 patients. Detection rate and specificity is increased to 95–97% when an RNA-based sequencing approach, in addition to dosage analysis, is applied."
+    },
+    {
+     "src": "S11",
+     "quote": "However, a negative test does not completely exclude the diagnosis as it may also represent mosaicism for a pathogenic variant."
+    }
+   ]
+  },
+  {
+   "text": "Finding an NF1 gene change on its own is not enough for a diagnosis. Further checks are needed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "NF1 experts agreed that identification of an NF1 variant alone does not suffice to make a diagnosis of NF1 but does require further clinical and genetic evaluation"
+    }
+   ]
+  },
+  {
+   "text": "Biopsies or examinations under general anaesthetic are not recommended just to confirm the diagnosis. Without a gene test, watching how things develop over time confirms NF1 in most people.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "it is not recommended to perform biopsies or examinations under general anesthesia only to confirm diagnostic criteria. In the absence of molecular testing, serial observation will confirm whether NF1 is present in most affected individuals."
+    }
+   ]
+  },
+  {
+   "text": "Optic pathway gliomas are often silent. In one clinic study, 25 of the children found to have one (76%) had no symptoms at the time. Six children had reduced sight that no one had noticed.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Thirty-three children (19%) were found to have OPT at a median age of 4.2 years."
+    },
+    {
+     "src": "S19",
+     "quote": "25 children (76%) were free of symptoms at the time of diagnosis"
+    },
+    {
+     "src": "S19",
+     "quote": "six children, all with chiasmal tumors, had previously unrecognized decreased visual acuity"
+    }
+   ]
+  },
+  {
+   "text": "Some problems are easily missed. The nerve sheath cancer MPNST is often mistaken for an ordinary neurofibroma, and glomus tumours in the fingers or toes are often overlooked.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The diagnosis of MPNST in patients with NF1 is difficult to establish clinically without biopsy because they are often mistaken for neurofibromas and therefore present at a later stage"
+    },
+    {
+     "src": "S8",
+     "quote": "Glomus tumours of the digits are easily missed and therefore clinical suspicion is essential to make a diagnosis of glomus tumours of the digits."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This condition causes similar café-au-lait spots and freckling but is caused by a different gene, SPRED1. People with Legius syndrome have not developed Lisch nodules, neurofibromas or other NF1 complications. A gene test can tell the two apart, and so can choroidal changes at the back of the eye.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "LGSS, inherited in an autosomal dominant pattern, is characterized by multiple CALMs similar to NF1 with or without skinfold freckling, caused by heterozygous PVs in SPRED1"
+    },
+    {
+     "src": "S2",
+     "quote": "No individuals with LGSS have developed Lisch nodules, neurofibromas, or other complications of NF1."
+    },
+    {
+     "src": "S2",
+     "quote": "Choroidal abnormalities were added as an ophthalmologic criterion because of the high specificity and sensitivity for NF1 , and for the ability to differentiate NF1 from LGSS."
+    }
+   ],
+   "name": "Legius syndrome"
+  },
+  {
+   "text": "If someone has only skin patches and freckles, doctors should think about these conditions too. CMMRD should be considered especially when brothers and sisters are affected but neither parent is.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "if only pigmentary findings are present, clinicians should consider alternative diagnoses, including, but not limited to, LGSS, Noonan syndrome with multiple lentigines, and CMMRD."
+    },
+    {
+     "src": "S2",
+     "quote": "Sibling was deleted because if only siblings are affected, one should consider a diagnosis of CMMRD."
+    }
+   ],
+   "name": "Noonan syndrome with multiple lentigines and constitutional mismatch repair deficiency (CMMRD)"
+  },
+  {
+   "text": "Here the gene change is in only some of the body's cells, not all of them. Skin findings may be limited to one side of the body. To diagnose NF1, at least one of the two skin findings (café-au-lait spots or freckling) should be on both sides of the body.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "These mosaic patients therefore carry the first hit NF1 variant only in a subpopulation, as opposed to all body cells"
+    },
+    {
+     "src": "S2",
+     "quote": "However, it highlights the possibility of mosaic NF1 when pigmentary findings are localized to one side of the body."
+    },
+    {
+     "src": "S2",
+     "quote": "At least one of the two pigmentary findings (café-au-lait macules or freckling) should be bilateral."
+    }
+   ],
+   "name": "Mosaic NF1"
+  },
+  {
+   "text": "These are separate, rarer conditions. NF2 typically causes hearing loss and balance problems. Schwannomatosis causes intense pain.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Characterized by tumors originating from Schwann cells, NF2 and SWN are rare compared to NF1, occurring in 3% and <1%, respectively. NF2 typically causes hearing loss and vestibular dysfunction [,]. Whereas, SWN causes intense pain"
+    }
+   ],
+   "name": "NF2-related schwannomatosis and schwannomatosis"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "The US FDA approved selumetinib in April 2020 for children with NF1 and symptomatic plexiform neurofibromas. Its current label covers people aged 1 year and older. In an early, small study of 24 children, the growths shrank by at least 20% in 17 (71%).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In April 2020, selumetinib was approved by the US Food and Drug Administration for treatment of children with NF1-related symptomatic plexiform neurofibroma."
+    },
+    {
+     "src": "S38",
+     "quote": "KOSELUGO is indicated for the treatment of adult and pediatric patients 1 year of age and older with neurofibromatosis type 1 (NF1) who have symptomatic, inoperable plexiform neurofibromas (PN)"
+    },
+    {
+     "src": "S17",
+     "quote": "Treatment with selumetinib resulted in confirmed partial responses (tumor volume decreases from baseline of ≥20%) in 17 of the 24 children (71%)"
+    },
+    {
+     "src": "S38",
+     "quote": "Left Ventricular Dysfunction : Assess ejection fraction prior to initiating treatment, every 3 months during the first year, then every 6 months thereafter and as clinically indicated."
+    },
+    {
+     "src": "S38",
+     "quote": "Ocular Toxicity : Conduct ophthalmic assessments prior to initiating KOSELUGO, at regular intervals during treatment and for new or worsening visual changes."
+    },
+    {
+     "src": "S38",
+     "quote": "Most common adverse reactions in pediatric patients (≥ 40%) are: vomiting, diarrhea, increased creatine phosphokinase, dry skin, paronychia, nausea, dermatitis acneiform, and pyrexia."
+    },
+    {
+     "src": "S38",
+     "quote": "Embryo-Fetal Toxicity: Can cause fetal harm."
+    }
+   ],
+   "name": "Selumetinib (Koselugo)",
+   "use": "Plexiform neurofibromas that cause symptoms and cannot be removed by surgery, in children and adults aged 1 year and over",
+   "watch": "Can affect the heart's pumping and the eyes, so heart and eye checks are needed before and during treatment. Common side effects in children include vomiting, diarrhoea, dry skin, nail-fold infections and acne-like rash. It can harm an unborn baby.",
+   "standing": "Approved"
+  },
+  {
+   "text": "It has a US FDA label for this use. In the ReNeu trial, the main growth shrank by at least 20% in 24 of 58 adults (41%) and 29 of 56 children (52%). Pain and quality of life also improved.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "GOMEKLI is indicated for the treatment of adult and pediatric patients 2 years of age and older with neurofibromatosis type 1 (NF1) who have symptomatic plexiform neurofibromas (PN) not amenable to complete resection"
+    },
+    {
+     "src": "S28",
+     "quote": "proportion of patients with a ≥20% reduction of target PN volume from baseline on consecutive scans"
+    },
+    {
+     "src": "S28",
+     "quote": "Twenty-four of 58 adults (41%) and 29 of 56 children (52%) had a BICR-confirmed objective response during the 24-cycle treatment phase"
+    },
+    {
+     "src": "S28",
+     "quote": "Both cohorts reported significant and clinically meaningful improvement in patient- or parent proxy-reported outcome measures of worst tumor pain severity, pain interference, and health-related quality of life (HRQOL) that began early and were sustained during treatment."
+    },
+    {
+     "src": "S39",
+     "quote": "GOMEKLI can cause ocular toxicity including retinal vein occlusion (RVO), retinal pigment epithelium detachment (RPED), and blurred vision."
+    },
+    {
+     "src": "S39",
+     "quote": "Conduct comprehensive ophthalmic assessments prior to initiating GOMEKLI, at regular intervals during treatment"
+    },
+    {
+     "src": "S39",
+     "quote": "Left Ventricular Dysfunction : Assess ejection fraction by echocardiogram prior to initiating GOMEKLI, every 3 months during the first year, then as clinically indicated thereafter."
+    },
+    {
+     "src": "S39",
+     "quote": "Pediatric patients: The most common adverse reactions (>25%) were rash, diarrhea, musculoskeletal pain, abdominal pain, vomiting, headache, paronychia, left ventricular dysfunction, and nausea."
+    },
+    {
+     "src": "S39",
+     "quote": "Embryo-Fetal Toxicity : Can cause fetal harm."
+    }
+   ],
+   "name": "Mirdametinib (Gomekli)",
+   "use": "Plexiform neurofibromas that cause symptoms and cannot be completely removed by surgery, in people aged 2 years and over",
+   "watch": "Can affect the eyes, including blurred vision, and the heart's pumping, so eye and heart checks are advised before and during treatment. In children, rash and diarrhoea are among the most common side effects. It can harm an unborn baby.",
+   "standing": "In use"
+  },
+  {
+   "text": "Surgery is the only treatment that can potentially cure these growths, and it should be considered.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "For symptomatic plexiform neurofibroma, surgery is the only treatment that can potentially cure the tumour. Plexiform neurofibroma surgery should be considered."
+    },
+    {
+     "src": "S11",
+     "quote": "Surgery is the principal mode of treatment for neurofibromas, but comes with a high recurrence rate after partial removal of large plexiform neurofibromas."
+    }
+   ],
+   "name": "Surgery for plexiform neurofibromas",
+   "use": "Plexiform neurofibromas that cause symptoms",
+   "watch": "Growths often come back after only part of a large plexiform neurofibroma is removed.",
+   "standing": "In use"
+  },
+  {
+   "text": "Discomfort is the main reason to treat. Lumps can be removed by laser, surgery, electrodesiccation (burning with an electric current) or radiofrequency ablation (heat).",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Discomfort for the patient should be the primary indication for treatment."
+    },
+    {
+     "src": "S8",
+     "quote": "Removal should be by laser, surgery, electrodessication or radiofrequency ablation."
+    }
+   ],
+   "name": "Removal of skin neurofibromas",
+   "use": "Skin lumps that cause discomfort or distress",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Carboplatin with vincristine is the most commonly used chemotherapy for optic nerve gliomas. Gliomas with no or mild symptoms can be watched with scans instead.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Regimens involving carboplatin and vincristine are the most frequently used chemotherapy for optic nerve glioma"
+    },
+    {
+     "src": "S8",
+     "quote": "For inoperable symptomatic gliomas needing treatment, chemotherapy is recommended, and radiotherapy should be avoided."
+    },
+    {
+     "src": "S8",
+     "quote": "Asymptomatic LGGs and those with mild symptoms can be followed over time with imaging, a watch-and-wait approach is recommended."
+    },
+    {
+     "src": "S13",
+     "quote": "Unfortunately, despite tumor stabilization following chemotherapy, vision does not improve in most children."
+    }
+   ],
+   "name": "Chemotherapy (carboplatin and vincristine) for gliomas",
+   "use": "Optic pathway and other low-grade gliomas that cause symptoms and cannot be removed",
+   "watch": "Even when the tumour stops growing, sight does not improve in most children. Radiotherapy should be avoided for low-grade gliomas.",
+   "standing": "In use"
+  },
+  {
+   "text": "Urgent surgery to remove the whole tumour is the main treatment where possible. Chemotherapy and radiotherapy might be considered in some cases.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "There is no place for watchful waiting in MPNST and urgent surgical resection should be the mainstay for treatment (if possible), with post-operative assessment for recurrence."
+    },
+    {
+     "src": "S8",
+     "quote": "The mainstay of treatment for MPNSTs is complete excision with wide margins; however, chemotherapy and radiotherapy might be considered in specific situations"
+    },
+    {
+     "src": "S9",
+     "quote": "Even with aggressive surgery and negative surgical margins, local and distant recurrence occurs frequently."
+    }
+   ],
+   "name": "Surgery for MPNST",
+   "use": "Malignant peripheral nerve sheath tumour",
+   "watch": "The cancer often comes back, even after major surgery.",
+   "standing": "In use"
+  },
+  {
+   "text": "Surgery should be considered. The preferred operation removes the tumour while keeping part of the adrenal gland.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "As in any phaeochromocytoma and paraganglioma predisposition syndrome surgery should be considered for symptomatic or biochemically active lesions."
+    },
+    {
+     "src": "S8",
+     "quote": "A cortical-sparing adrenalectomy should be the preferred approach due to the risk of metachronous contralateral adrenal tumour."
+    }
+   ],
+   "name": "Adrenal surgery (cortical-sparing adrenalectomy)",
+   "use": "Phaeochromocytoma or paraganglioma that causes symptoms or makes hormones",
+   "watch": "This approach is preferred because a tumour can later appear in the other adrenal gland.",
+   "standing": "In use"
+  },
+  {
+   "text": "The tumour is cut out under local anaesthetic.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Treatment consists of excision under local anaesthesia"
+    },
+    {
+     "src": "S8",
+     "quote": "Patients with NF1 are more likely to present with multifocal tumours, and recurrence after surgical resection was also reported in NF1 GTs."
+    }
+   ],
+   "name": "Removal of glomus tumours",
+   "use": "Painful glomus tumours in fingers or toes",
+   "watch": "In people with NF1, there may be several tumours, and they have been reported to come back after surgery.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of 20 children with NF1 and ADHD, low doses improved scores on an attention test.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "Detailed comparisons were made among 20 children with NF1 and ADHD"
+    },
+    {
+     "src": "S24",
+     "quote": "By administrating low doses (5 to 15 mg) of methylphenidate to the NF1-ADHD group, significantly improved TOVA scores were obtained."
+    }
+   ],
+   "name": "Methylphenidate",
+   "use": "ADHD in children with NF1",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a small trial, 6 of 36 people (17%) had their growth shrink by at least 20%. The researchers said a larger trial is needed.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Six of 36 patients (17%, 95% CI 6-33), enrolled on an intention-to-treat basis, had an objective response to imatinib mesylate, with a 20% or more decrease in tumour volume."
+    },
+    {
+     "src": "S20",
+     "quote": "A multi-institutional clinical trial is warranted to confirm these results."
+    },
+    {
+     "src": "S20",
+     "quote": "The most common adverse events were skin rash (five patients) and oedema with weight gain (six). More serious adverse events included reversible grade 3 neutropenia (two), grade 4 hyperglycaemia (one), and grade 4 increases in aminotransferase concentrations (one)."
+    }
+   ],
+   "name": "Imatinib",
+   "use": "Plexiform neurofibromas",
+   "watch": "Rash and swelling with weight gain were common. Some people had more serious effects on white blood cells, blood sugar or the liver.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing a granule form of selumetinib for young children, to work out the right dose and check safety.",
+   "evidence": [
+    {
+     "src": "S36",
+     "quote": "This study is designed to define a dosing regimen and assess the pharmacokinetics(PK) and safety of the granule formulation"
+    },
+    {
+     "src": "S36",
+     "quote": "children aged ≥ 1 to \\< 7 years with NF1 related symptomatic, inoperable PN"
+    }
+   ],
+   "name": "Selumetinib granules for young children",
+   "use": "Plexiform neurofibromas that cause symptoms and cannot be removed, in children aged 1 to under 7",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A phase 2 trial is testing this medicine mainly in people aged 16 and over, with a small group aged 12 to 15.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "The trial will be an open label, single arm, phase 2 study to assess the tolerability and efficacy of HLX-1502 in participants with NF1 that are 16 years or older in age with progressive and/or symptomatic PN. This study will also investigate the safety and efficacy of HLX-1502 in a small cohort of 12 to 15 year olds."
+    }
+   ],
+   "name": "HLX-1502",
+   "use": "Plexiform neurofibromas that are growing or causing symptoms",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early-phase trial is testing whether adding hydroxychloroquine to dabrafenib and/or trametinib helps children whose brain tumours were already treated with similar drugs.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "This phase I/II trial is designed to study the side effects, best dose and efficacy of adding hydroxychloroquine to dabrafenib and/or trametinib in children with low grade or high grade brain tumors previously treated with similar drugs that did not respond completely (progressive) or tumors that came back while receiving a similar agent (recurrent)."
+    },
+    {
+     "src": "S31",
+     "quote": "Patients must also have specific genetic mutations including BRAF V600 mutations or BRAF fusion/duplication, with or without neurofibromatosis type 1."
+    }
+   ],
+   "name": "Dabrafenib, trametinib and hydroxychloroquine",
+   "use": "Brain tumours in children with specific BRAF gene changes that kept growing or came back despite similar drugs, with or without NF1",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "NF1 is inherited in an autosomal dominant way. About half of people with NF1 got it from a parent. For the other half, it is a new gene change.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Approximately half of the patients with NF1 have inherited the disorder from their parents, while the other half acquired a de novo pathogenic variant in the NF1 gene."
+    },
+    {
+     "src": "S11",
+     "quote": "Although NF1 is inherited via autosomal dominance, 50% of detected mutations are de novo"
+    }
+   ],
+   "q": "How is NF1 inherited?"
+  },
+  {
+   "text": "Not necessarily. NF1 can vary a lot, even between relatives with the same gene change. A positive gene test does not predict how severe it will be.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "NF1 is noted for the considerable inter and intrafamilial variation observed in the clinical phenotype, even in patients who share the same germline mutation."
+    },
+    {
+     "src": "S11",
+     "quote": "Meanwhile, a positive NF1 mutation does not predict the severity of the disease."
+    }
+   ],
+   "q": "Will family members be affected in the same way?"
+  },
+  {
+   "text": "A person with mosaic NF1 has a less than 50% chance of passing it on. If it is passed on, the child will have the change in all their cells and usually more features.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The risk for transmission to the next generation is <50% for an individual with mosaic NF1; however, if the NF1 variant is transmitted to the next generation, offspring will carry the variant in the germline and the overall clinical presentation will usually be more severe."
+    }
+   ],
+   "q": "What if a parent has the mosaic form?"
+  },
+  {
+   "text": "Some do. One specific change is linked with a milder form. A guideline counts people with certain other changes, including a deletion affecting the SUZ12 gene and some changes in a particular part of the NF1 gene, as being at high risk of MPNST.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The c.2970–2972 delAAT (p.M992del) mutation is associated with a mild phenotype"
+    },
+    {
+     "src": "S8",
+     "quote": "The following groups of people with NF1 should be considered at high risk of MPNST: • NF1 microdeletion affecting SUZ12 • missense variants affecting codons 844-848"
+    }
+   ],
+   "q": "Do particular gene changes matter?"
+  },
+  {
+   "text": "Genetic testing can help check other family members. If the exact gene change in the family is known, a baby can be tested during pregnancy using amniocentesis or chorionic villus sampling. Experts also agreed that testing is recommended when two children are affected but neither parent seems to be.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Genetic testing can be performed to confirm the diagnosis and to assist the direct screening of family members"
+    },
+    {
+     "src": "S11",
+     "quote": "Amniocentesis or chorionic villus sampling can be performed to obtain a sample for genotyping the fetus if the precise mutation of an affected NF1 family member is detected"
+    },
+    {
+     "src": "S2",
+     "quote": "recommending genetic testing for patients with segmental clinical findings, for families with two affected siblings and clinically unaffected parents"
+    }
+   ],
+   "q": "Can relatives or a pregnancy be tested?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Most children with NF1 grow and develop within the normal range. A small study of children and teenagers aged 7 to 16 found more difficulties with movement, thinking and social skills than in other children. Good family relationships were linked with better wellbeing.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Although NF1 is associated with marked clinical variability, most children affected follow patterns of growth and development within the normal range."
+    },
+    {
+     "src": "S30",
+     "quote": "Forty-six patients with NF1 were investigated between the ages of 7 and 16 years (mean, 11.6 years), with children and parents used as informants."
+    },
+    {
+     "src": "S30",
+     "quote": "Deviations in the NF1 group were an impairment of motor, cognitive, and social functioning and a reduction of positive and negative emotions."
+    },
+    {
+     "src": "S30",
+     "quote": "Good family relationships positively affected both QoL and psychological adjustment."
+    }
+   ],
+   "title": "Growing up and school"
+  },
+  {
+   "text": "A study of 128 adults found that NF1 affects quality of life through both health and appearance. Guidelines say people with visible neurofibromas should be offered psychological support.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "A total of 128 adult patients with neurofibromatosis type 1."
+    },
+    {
+     "src": "S21",
+     "quote": "Neurofibromatosis type 1 has a significant impact on QoL through alteration of health and appearance."
+    },
+    {
+     "src": "S8",
+     "quote": "Given the burden of the visible manifestations in NF1 with cutaneous neurofibroma, patients with cutaneous neurofibroma should be offered psychological support"
+    }
+   ],
+   "title": "Feelings and appearance"
+  },
+  {
+   "text": "An older study of 105 women with NF1 (247 pregnancies) found more caesarean births (36%) but no increase in pre-eclampsia, early birth or miscarriage. 60% noticed new neurofibromas during pregnancy. Women planning a pregnancy or already pregnant should be tested for adrenal tumours.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "This study presents data on pregnancy outcome in 105 women with NF-1."
+    },
+    {
+     "src": "S29",
+     "quote": "The 105 women had a total of 247 pregnancies"
+    },
+    {
+     "src": "S29",
+     "quote": "The cesarean section rate in our series (36%) was greater than the general population rate (9.1-23.5%)."
+    },
+    {
+     "src": "S29",
+     "quote": "The study did not show the previously reported increased incidence of preeclampsia, preterm delivery, intrauterine growth restriction, pregnancy-induced hypertension, stillbirth, spontaneous abortion, or perinatal mortality."
+    },
+    {
+     "src": "S29",
+     "quote": "Sixty-four (60%) of the one hundred five women reported growth of new neurofibromas during pregnancy"
+    },
+    {
+     "src": "S8",
+     "quote": "Routine biochemical screening for phaeochromocytoma and paraganglioma is not recommended in people with NF1 except for all women with NF1 who are contemplating pregnancy or are already pregnant."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Selumetinib and mirdametinib can harm an unborn baby. People taking them are advised to use effective contraception and not to breastfeed.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Embryo-Fetal Toxicity: Can cause fetal harm. Advise patients of reproductive potential of the potential risk to a fetus and to use effective contraception"
+    },
+    {
+     "src": "S38",
+     "quote": "Lactation: Advise not to breastfeed."
+    },
+    {
+     "src": "S39",
+     "quote": "Embryo-Fetal Toxicity : Can cause fetal harm. Advise patients of reproductive potential of the potential risk to a fetus and to use effective contraception."
+    },
+    {
+     "src": "S39",
+     "quote": "Lactation: Advise not to breastfeed."
+    }
+   ],
+   "title": "Medicines and pregnancy"
+  },
+  {
+   "text": "MRI is the guideline's preferred scan. People with NF1 already have a higher cancer risk, so radiation from scans should be limited, and CT scans should be avoided in children where possible.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Throughout the guideline the use of MRI is recommended and is the preferred method for imaging screening."
+    },
+    {
+     "src": "S8",
+     "quote": "Since the population with NF1 already has an increased risk of developing cancer, limiting diagnostic radiation exposure in this population is recommended. Therefore, the use of CT should be avoided in children with NF1 when possible and when used should be carefully considered."
+    }
+   ],
+   "title": "Scans and radiation"
+  },
+  {
+   "text": "In adulthood, the risk of several tumours rises, including MPNST, breast cancer, GIST and adrenal tumours. Adults should keep having check-ups at least every three years. In one hospital series, long-term pain and MPNST were the main nerve-related problems in adults.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "In adulthood the risk of developing MPNSTs, atypical neurofibromatous neoplasms of uncertain biologic potential (ANNUBPs, formally called atypical neurofibromas), cutaneous neurofibromas, breast cancer, GISTs, glomus tumours of the digits, phaeochromocytomas and paragangliomas increases."
+    },
+    {
+     "src": "S8",
+     "quote": "This guideline recommends that adults with NF1 should be assessed clinically, at least once every three years"
+    },
+    {
+     "src": "S22",
+     "quote": "In this series, the predominant neurological features of adults with NF1 were chronic pain and malignant peripheral nerve sheath tumours."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "How common is NF1?",
+   "a": {
+    "text": "The European guideline gives a birth incidence of one in 2000 to 2500. The diagnostic consensus paper gives 1/2,000 to 1/3,000.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "Neurofibromatosis type 1 (NF1) is an autosomal dominant inherited disorder with an estimated birth incidence of one in 2000–2500."
+     },
+     {
+      "src": "S2",
+      "quote": "compared to 1/2,000–1/3,000 for NF1"
+     }
+    ]
+   },
+   "b": {
+    "text": "Two reviews give lower figures: 1 in 3000 to 4000 people worldwide, and a population figure of about 1 in 3000.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "NF1 occurs in 1 in 3000–4000 people worldwide."
+     },
+     {
+      "src": "S12",
+      "quote": "Its population prevalence is approximately 1 in 3000."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How many people get plexiform neurofibromas?",
+   "a": {
+    "text": "A European guideline says about 40 to 60%. The figure is higher when whole-body MRI is used to find growths that cannot be felt.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "Plexiform neurofibromas are benign, diffuse or nodular growing tumours of the nerve sheath arising in approximately 40–60% of patients with NF1, depending on the use of WB-MRI to identify clinically undetectable plexiform neurofibromas"
+     }
+    ]
+   },
+   "b": {
+    "text": "A trial report says they arise in about one-third of people with NF1.",
+    "evidence": [
+     {
+      "src": "S26",
+      "quote": "Plexiform neurofibromas (PNs) are benign peripheral nerve sheath tumors that arise in one-third of individuals with neurofibromatosis type 1 (NF1)."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How often is intellectual disability seen?",
+   "a": {
+    "text": "Orphanet lists mild intellectual disability as very frequent (80 to 99%).",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Intellectual disability, mild: Very frequent (99-80%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "A children's health review says most children with NF1 grow and develop within the normal range.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "Although NF1 is associated with marked clinical variability, most children affected follow patterns of growth and development within the normal range."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Which features did you use to diagnose NF1, and would a genetic test add anything for us?",
+    "Who will lead our child's care, and how often will they be seen?",
+    "Which signs should make us contact you quickly, and who do we call?",
+    "Should other family members be checked?"
+   ]
+  },
+  {
+   "when": "At regular check-ups",
+   "qs": [
+    "When is the next eye check, and who will do it?",
+    "Has anything changed in any lumps since last time, and do we need any scans?",
+    "Is there support at school for learning or attention?",
+    "Can we be referred for emotional or psychological support?"
+   ]
+  },
+  {
+   "when": "If treatment is being discussed",
+   "qs": [
+    "What is the aim of this treatment, and what happens if we wait?",
+    "What side effects should we look out for, and what tests are needed during treatment?",
+    "How will we know if it is working, and how long would it continue?",
+    "Are there clinical trials that might suit us?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is still unclear how the NF1 gene change causes café-au-lait spots and learning difficulties.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "However, it currently remains unclear how NF1 gene mutations cause café-au-lait spots and learning disabilities."
+    }
+   ]
+  },
+  {
+   "text": "There is no agreed definition of a plexiform neurofibroma, no agreed way to monitor them, and no clear rules on when to start treatment or which treatment to choose.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "At present, there is no agreed upon PN definition, diagnostic evaluation, surveillance strategy, or clear indications for when to initiate treatment and selection of treatment modality."
+    }
+   ]
+  },
+  {
+   "text": "How NF1 changes over a person's life is still poorly understood. One study aims to follow people with NF1 over 10 years to learn more.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "The natural course of NFI over time is poorly understood."
+    },
+    {
+     "src": "S37",
+     "quote": "To evaluate people with NF1 over 10 years in order to better understand the natural history of the disease."
+    }
+   ]
+  },
+  {
+   "text": "How much NF1 raises the risk of the childhood leukaemia JMML is not clear.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "At this time the increased risk for JMML in NF1 is not clear, and is almost certainly <1%."
+    }
+   ]
+  },
+  {
+   "text": "There are no NF1-specific treatments yet for high-grade gliomas. The role of radiotherapy in MPNST is still being worked out.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "there are currently no NF1-specific treatments for HGGs"
+    },
+    {
+     "src": "S9",
+     "quote": "The role of radiation therapy in MPNST is still in evolution."
+    }
+   ]
+  },
+  {
+   "text": "Experts expect the diagnostic criteria to need further refinement. Some possible signs were left out because there was not enough data.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "However, it is likely that refinement of these diagnostic criteria will be necessary in the future."
+    },
+    {
+     "src": "S2",
+     "quote": "Some possible diagnostic criteria were not incorporated into the revised criteria because of insufficient data on specificity and/or sensitivity or other reasons."
+    }
+   ]
+  }
+ ]
+}

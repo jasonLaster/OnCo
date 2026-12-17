@@ -6,13 +6,50 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 14 December 2026
+- Rare disease pages: ring 3, 146 rare blood and immune diseases
+- chore: draft change proposals that need review (#577)
+
+### 13 December 2026
+- Ring 3 gates: a short word (numeral, gene) tells two names apart, so factor VII and XI deficiency are not one disease; the anaemia pattern no longer fires inside methaemoglobinaemia
+- Rare disease pages: ring 3, 17 more found by searching each disease by its cause
+- Rare batch: rewrite the page list before the first disease, so a held page cannot break the corpus
+- Rare pipeline: hold back a page that rests on Orphanet alone; seven ring 3 pages held
+- Rare disease pages: ring 3, the first 136 rare blood and immune diseases
+- Rare pipeline: search a disease by its cause when Orphanet names it by its effect, and fail loudly when a source cannot be reached
+- Rare pipeline: ring 3 queued, 475 rare blood and immune diseases from Orphanet, commoner first
+- chore: draft change proposals that need review (#576)
+- chore: EU regional rows read from the EMA register pages (#575)
+
+### 12 December 2026
+- Rare disease pages: ring 2, 247 rare tumours and growths; a drug's class is searchable
+- Search: a drug's class is searchable, so a question about menin inhibitors finds the menin inhibitors
+- Ring 2 gates: a one-letter word tells two names apart (B-cell and T-cell ALL), the nail pattern no longer fires inside hobnail, and the Wikipedia gauge counts the rare-disease terms
+- Rare disease pages: ring 2, 247 rare tumours and growths from Orphanet, guidelines, reviews and FDA labels
+- Rare pipeline: never take a boxed-warning heading for a medicine's name
+- chore: draft change proposals that need review (#574)
+- chore: EU regional rows read from the EMA register pages (#573)
+
+### 11 December 2026
+- Rare pipeline: ring 2 queued, commoner first; diseases with a curated cancer page are skipped, and nothing is paid for without three published sources
+- Rare disease pages: the rest of the cancer-connected batch, 78 pages
+- Rare disease pages: the rest of the cancer-connected batch, 78 pages from Orphanet, guidelines, reviews and FDA labels
+- Rare disease pages: hand-built NF1, systemic mastocytosis and VHL, and the first pages from the cancer-connected batch
+- Rare disease pages find a check-up schedule by their record as well as their address; VHL's belongs to its record
+- Systemic mastocytosis: a hand-built page; the rare pipeline mends a rejected claim twice and knows a medicine by its first name
+- Von Hippel-Lindau disease: a hand-built page with its check-up schedule and where guidelines differ
+- Neurofibromatosis type 1: a hand-built page with the 2023 European and 2024 US check-up schedules
+- Rare disease pipeline: finds every approved medicine, reads each disease's own Orphanet entry, builds on records OnCo already holds, and runs a queue of 81 diseases
+- chore: draft change proposals that need review (#570)
+- chore: EU regional rows read from the EMA register pages (#569)
+
 ### 10 December 2026
-- Faster deploys
 - chore: refresh institution research output from OpenAlex (#564)
 - chore: draft change proposals that need review (#562)
 - chore: EU regional rows read from the EMA register pages (#561)
 
 ### 9 December 2026
+- Faster deploys
 - Faster deploys: the similar-records step runs four times faster with identical output, the checks run side by side, and the live check asks every 10 seconds
 - Clarida Foundation
 - Clarida Foundation, a Denver nonprofit planning patient-centred cancer treatment and an open data commons

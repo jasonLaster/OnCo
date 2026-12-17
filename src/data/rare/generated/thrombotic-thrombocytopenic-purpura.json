@@ -1,0 +1,1626 @@
+{
+ "hub": "ttp",
+ "orpha": "54057",
+ "slug": "thrombotic-thrombocytopenic-purpura",
+ "name": "Thrombotic thrombocytopenic purpura",
+ "synonyms": [
+  "Moschcowitz disease",
+  "TTP"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:54057",
+   "url": "https://www.orpha.net/en/disease/detail/54057",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Scully 2017: Consensus on the standardization of terminology in thrombotic thrombocytopenic purpura and related thrombotic microangiopathies",
+   "url": "https://doi.org/10.1111/jth.13571",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Zheng 2020: ISTH guidelines for treatment of thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1111/jth.15010",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Zheng 2020: ISTH guidelines for the diagnosis of thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1111/jth.15006",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Scully 2014: Thrombotic thrombocytopenic purpura and pregnancy: presentation, management, and subsequent pregnancy outcomes",
+   "url": "https://doi.org/10.1182/blood-2014-02-553131",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Sukumar 2021: Thrombotic Thrombocytopenic Purpura: Pathophysiology, Diagnosis, and Management",
+   "url": "https://doi.org/10.3390/jcm10030536",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Blombery 2014: Management of thrombotic thrombocytopenic purpura: current perspectives",
+   "url": "https://doi.org/10.2147/jbm.s46458",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Joly 2017: Thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1182/blood-2016-10-709857",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Kremer 2017: Thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1038/nrdp.2017.20",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Sadler 2017: Pathophysiology of thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1182/blood-2017-04-636431",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Alwan 2019: Characterization and treatment of congenital thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1182/blood-2018-11-884700",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Saha 2017: Thrombotic thrombocytopenic purpura: pathogenesis, diagnosis and potential novel therapeutics",
+   "url": "https://doi.org/10.1111/jth.13764",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Coppo 2019: Thrombotic thrombocytopenic purpura: Toward targeted therapy and precision medicine",
+   "url": "https://doi.org/10.1002/rth2.12160",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Owattanapanich 2019: Comparison of the Long-Term Remission of Rituximab and Conventional Treatment for Acquired Thrombotic Thrombocytopenic Purpura: A Systematic Review and Meta-Analysis",
+   "url": "https://doi.org/10.1177/1076029618825309",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Rock 1991: Comparison of plasma exchange with plasma infusion in the treatment of thrombotic thrombocytopenic purpura. Canadian Apheresis Study Group",
+   "url": "https://doi.org/10.1056/nejm199108083250604",
+   "kind": "study"
+  },
+  "S17": {
+   "label": "Scully 2019: Caplacizumab Treatment for Acquired Thrombotic Thrombocytopenic Purpura",
+   "url": "https://doi.org/10.1056/nejmoa1806311",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Vesely 2003: ADAMTS13 activity in thrombotic thrombocytopenic purpura-hemolytic uremic syndrome: relation to presenting features and clinical outcomes in a prospective cohort of 142 patients",
+   "url": "https://doi.org/10.1182/blood-2003-01-0193",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Scully 2011: A phase 2 study of the safety and efficacy of rituximab with plasma exchange in acute acquired thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1182/blood-2011-03-341131",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Scully 2017: Recombinant ADAMTS-13: first-in-human pharmacokinetics and safety in congenital thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1182/blood-2017-06-788026",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Reese 2013: Children and adults with thrombotic thrombocytopenic purpura associated with severe, acquired Adamts13 deficiency: comparison of incidence, demographic and clinical features",
+   "url": "https://doi.org/10.1002/pbc.24612",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Moatti-Cohen 2012: Unexpected frequency of Upshaw-Schulman syndrome in pregnancy-onset thrombotic thrombocytopenic purpura",
+   "url": "https://doi.org/10.1182/blood-2012-02-408914",
+   "kind": "study"
+  },
+  "S32": {
+   "label": "NCT07513948: Daratumumab in Immune-mediated Thrombotic Thrombocytopenic Purpura",
+   "url": "https://clinicaltrials.gov/study/NCT07513948",
+   "kind": "trial"
+  },
+  "S35": {
+   "label": "NCT01257269: Genotype and Phenotype Correlation in Hereditary Thrombotic Thrombocytopenic Purpura (Upshaw-Schulman Syndrome)",
+   "url": "https://clinicaltrials.gov/study/NCT01257269",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT06831058: A Pilot Study of Efgartigimod for Immune-mediated Thrombotic Thrombocytopenic Purpura (iTTP)",
+   "url": "https://clinicaltrials.gov/study/NCT06831058",
+   "kind": "trial"
+  },
+  "S48": {
+   "label": "FDA label: Ticlopidine",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f96e04b-436f-477f-98b3-8668c7ee84ee",
+   "kind": "label"
+  },
+  "S49": {
+   "label": "FDA label: ADZYNMA",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=22728e96-efa0-46c1-bdd1-ad89a796d5e3",
+   "kind": "label"
+  },
+  "S50": {
+   "label": "FDA label: Cablivi",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2348f06e-8004-4040-832e-e9e86a39f905",
+   "kind": "label"
+  },
+  "S51": {
+   "label": "FDA label: Octaplas",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32e71c00-2953-73eb-974e-dd5be6c9f00f",
+   "kind": "label"
+  },
+  "S52": {
+   "label": "FDA label: Ticlid",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64845475-3686-42ba-9ed5-6c4f39385648",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "TTP (thrombotic thrombocytopenic purpura) is a rare blood disorder in which tiny clots form in small blood vessels, using up platelets and damaging red blood cells. It happens when an enzyme called ADAMTS13 is very low, usually because the immune system attacks it, and sometimes because of an inherited gene change. It is a medical emergency that needs prompt treatment.",
+  "evidence": [
+   {
+    "src": "S6",
+    "quote": "Thrombotic thrombocytopenic purpura (TTP) is a rare thrombotic microangiopathy characterized by microangiopathic hemolytic anemia, severe thrombocytopenia, and ischemic end organ injury due to microvascular platelet-rich thrombi."
+   },
+   {
+    "src": "S6",
+    "quote": "ADAMTS13 deficiency is most commonly acquired due to anti-ADAMTS13 autoantibodies. It can also be inherited in the congenital form as a result of biallelic mutations in the ADAMTS13 gene."
+   },
+   {
+    "src": "S6",
+    "quote": "TTP is a clinical emergency and in patients with suspected TTP treatment should be initiated promptly"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "TTP is a rare thrombotic microangiopathy defined by microangiopathic haemolytic anaemia, severe thrombocytopenia and ischaemic organ injury from platelet-rich microthrombi. It is caused by severe deficiency of the VWF-cleaving protease ADAMTS13, with diagnosis confirmed by activity below 10%. Deficiency is most often caused by autoantibodies (immune TTP, iTTP); congenital TTP (cTTP) results from biallelic ADAMTS13 variants.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Thrombotic thrombocytopenic purpura (TTP) is a rare thrombotic microangiopathy characterized by microangiopathic hemolytic anemia, severe thrombocytopenia, and ischemic end organ injury due to microvascular platelet-rich thrombi. TTP results from a severe deficiency of the specific von Willebrand factor (VWF)-cleaving protease, ADAMTS13"
+    },
+    {
+     "src": "S6",
+     "quote": "The diagnosis is confirmed by a severe deficiency (<10%) of ADAMTS13 activity"
+    },
+    {
+     "src": "S6",
+     "quote": "ADAMTS13 deficiency is most commonly acquired due to anti-ADAMTS13 autoantibodies. It can also be inherited in the congenital form as a result of biallelic mutations in the ADAMTS13 gene."
+    }
+   ]
+  },
+  {
+   "text": "iTTP accounts for about 90% of cases and typically presents in adults, with an adult annual incidence of 1.5 to 6 per million; women are two to three times more often affected. Inherited deficiency accounts for about 3 to 5% of TTP, but cTTP made up 33% of cases in children and 34% of obstetric cases in the cohorts reported.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "iTTP typically presents in adulthood, accounting for 90% of cases"
+    },
+    {
+     "src": "S6",
+     "quote": "The annual incidence is 1.5–6 cases per million per year in adults"
+    },
+    {
+     "src": "S6",
+     "quote": "Women are two to three times more likely to develop iTTP"
+    },
+    {
+     "src": "S6",
+     "quote": "An inherited deficiency of ADAMTS13 due to mutations in the ADAMTS13 gene occurs in approximately 3–5% of patients with TTP"
+    },
+    {
+     "src": "S6",
+     "quote": "cTTP accounts for a significant proportion of TTP cases in children and obstetrical TTP patients, consisting of 33% and 34% of all cases in those cohorts respectively"
+    }
+   ]
+  },
+  {
+   "text": "Thrombocytopenia with MAHA and no alternative explanation should prompt consideration of TTP; fewer than 10% of patients show the full classic pentad. The ISTH diagnostic guideline emphasises ADAMTS13 testing (activity and anti-ADAMTS13 IgG or inhibitor) and assessing pretest probability clinically or with the PLASMIC or French score. Confirmation should not delay treatment.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Today, the presence of thrombocytopenia and MAHA alone, without an alternative explanation, should prompt serious consideration of the diagnosis of TTP or another TMA."
+    },
+    {
+     "src": "S6",
+     "quote": "Large cohort studies from various registries worldwide indicate that less than 10% of patients with acute TTP present with all five symptoms"
+    },
+    {
+     "src": "S4",
+     "quote": "The panel agreed on three recommendations covering the initial diagnosis with emphasis on the importance of ADAMTS13 testing (eg, activity, anti-ADAMTS13 IgG or inhibitor) and assessment of the pretest probability of TTP by clinical assessment and/or the risk assessment models like the PLASMIC or French score."
+    },
+    {
+     "src": "S6",
+     "quote": "Severe ADAMTS13 deficiency is still required to confirm the diagnosis but should not delay the initiation of treatment"
+    }
+   ]
+  },
+  {
+   "text": "For a first episode or relapse of iTTP, the ISTH treatment guideline strongly recommends adding corticosteroids to therapeutic plasma exchange (TPE), and conditionally recommends adding rituximab and caplacizumab. For iTTP in remission with low ADAMTS13 activity, it conditionally recommends rituximab outside pregnancy and prophylactic TPE during pregnancy. The certainty of evidence behind these recommendations ranged from very low to moderate.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For first acute episode and relapses of iTTP, the panel made a strong recommendation for adding corticosteroids to therapeutic plasma exchange (TPE) and a conditional recommendation for adding rituximab and caplacizumab. For asymptomatic iTTP with low plasma ADAMTS13 activity, the panel made a conditional recommendation for the use of rituximab outside of pregnancy, but prophylactic TPE during pregnancy."
+    },
+    {
+     "src": "S3",
+     "quote": "The panel agreed on 11 recommendations based on evidence ranging from very low to moderate certainty."
+    }
+   ]
+  },
+  {
+   "text": "For cTTP without symptoms, ISTH strongly recommends prophylactic plasma infusion during pregnancy, and conditionally recommends either plasma infusion or watchful waiting outside pregnancy. Recombinant ADAMTS13 (ADZYNMA) carries an FDA label for prophylactic or on-demand enzyme replacement in adults and children with cTTP.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For asymptomatic cTTP, the panel made a strong recommendation for prophylactic plasma infusion during pregnancy, and a conditional recommendation for plasma infusion or a wait and watch approach outside of pregnancy."
+    },
+    {
+     "src": "S49",
+     "quote": "ADZYNMA is indicated for prophylactic or on demand enzyme replacement therapy (ERT) in adult and pediatric patients with congenital thrombotic thrombocytopenic purpura (cTTP)"
+    }
+   ]
+  },
+  {
+   "text": "Long-term follow-up matters. ADAMTS13 activity below 10 to 20% during remission suggests a higher risk of relapse. Survivors have higher rates of stroke, hypertension, mood disorders and cognitive impairment, and people with iTTP have a higher risk of other autoimmune diseases.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Severely deficient ADAMTS13 activity (<10–20%) in remission suggests an increased risk of relapse"
+    },
+    {
+     "src": "S6",
+     "quote": "Many adverse health sequelae are seen in TTP survivors, including higher rates of obesity, stroke, hypertension, mood disorders, cognitive impairment, and reduced quality of life"
+    },
+    {
+     "src": "S13",
+     "quote": "iTTP is associated with an increased risk for other autoimmune diseases (mostly systemic lupus erythematosus and Sjögren's syndrome)"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Each year, roughly 1 to 9 people in every million worldwide develop TTP.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Annual incidence, Worldwide: 1-9 / 1 000 000."
+    }
+   ],
+   "value": "1-9 per million"
+  },
+  {
+   "text": "In about 95% of people, TTP happens because the immune system makes an antibody against the ADAMTS13 enzyme. In the rest, it is caused by changes in the ADAMTS13 gene that are present from birth.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The severe ADAMTS13 deficiency in TTP is either the result of an autoantibody which binds to ADAMTS13 and impairs its function (approximately 95% of cases), or a congenital deficiency in ADAMTS13 due to mutations present in the ADAMTS13 gene"
+    }
+   ],
+   "value": "About 95%"
+  },
+  {
+   "text": "Women are two to three times more likely than men to get the immune form of TTP.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Women are two to three times more likely to develop iTTP"
+    }
+   ],
+   "value": "2 to 3 times"
+  },
+  {
+   "text": "The diagnosis is confirmed when a blood test shows that ADAMTS13 enzyme activity is below 10% of normal.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Severe ADAMTS13 deficiency, which is defined by an activity level <10%, is required to confirm the diagnosis of TTP"
+    }
+   ],
+   "value": "Below 10%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "These can mean tiny clots are affecting the brain. TTP is an emergency, and doctors say treatment should start promptly, because delay can cause serious harm. Get emergency help straight away.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "central nervous system (eg, confusion, visual disturbance, seizure, focal neurological signs [eg, aphasia, hemiparesis] and coma)"
+    },
+    {
+     "src": "S6",
+     "quote": "TTP is a clinical emergency and in patients with suspected TTP treatment should be initiated promptly as delays in therapy may result in significant morbidity and mortality."
+    }
+   ],
+   "sign": "Sudden confusion, a fit (seizure), trouble speaking, weakness on one side, changes in eyesight, or being hard to wake"
+  },
+  {
+   "text": "Low platelets can cause bleeding, and yellow skin can come from red blood cells breaking down. People with TTP can get worse suddenly and quickly, so seek urgent medical help the same day. Do not wait.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Common symptoms and signs include bruising, petechiae, menorrhagia, epistaxis, hematuria, and gastrointestinal hemorrhage."
+    },
+    {
+     "src": "S7",
+     "quote": "Other clinical features that may be seen in patients with TTP include nonspecific abdominal pain (possibly the result of microvascular ischemia of the gastrointestinal tract), nausea, nonspecific constitutional symptoms, fever, and jaundice (related to hemolysis)."
+    },
+    {
+     "src": "S7",
+     "quote": "Patients with acute TTP display clinical instability and often have sudden, rapid, and unpredictable clinical deterioration."
+    }
+   ],
+   "sign": "Unexplained bruising, tiny red or purple spots on the skin, nosebleeds, heavy periods or blood in the urine, especially with yellowing skin, tummy pain or feeling generally unwell"
+  },
+  {
+   "text": "Breathlessness is very common in TTP, and TTP can affect the heart, including heart attack, heart failure and dangerous heart rhythms. TTP is a medical emergency, so get help straight away.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Dyspnea: Very frequent (99-80%)."
+    },
+    {
+     "src": "S13",
+     "quote": "In recent years, clinicians have become increasingly aware of cardiac involvement including infarction, congestive heart failure, arrhythmias, cardiogenic shock, and sudden cardiac arrest."
+    },
+    {
+     "src": "S6",
+     "quote": "TTP is a clinical emergency and in patients with suspected TTP treatment should be initiated promptly"
+    }
+   ],
+   "sign": "New breathlessness, especially with other signs of TTP"
+  },
+  {
+   "text": "This medicine raises the risk of bleeding, which can be serious. If significant bleeding happens, treatment is paused, so contact the medical team at once.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "Hemorrhage: Serious and fatal bleeding can occur."
+    },
+    {
+     "src": "S50",
+     "quote": "If clinically significant bleeding occurs, interrupt treatment."
+    }
+   ],
+   "sign": "Bleeding that is heavy or will not stop while taking caplacizumab (Cablivi)"
+  },
+  {
+   "text": "Pregnancy can trigger TTP, most often late in pregnancy or after birth. Doctors need to recognise it quickly and tell it apart from pre-eclampsia, because the risks to mother and baby are high if it is missed. Seek urgent help.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "TTP presented primarily in the third trimester/postpartum"
+    },
+    {
+     "src": "S6",
+     "quote": "Prompt recognition and differentiation from preeclampsia or HELLP syndrome followed by appropriate treatment is critical, as maternal/fetal morbidity and mortality are high if unrecognized"
+    },
+    {
+     "src": "S7",
+     "quote": "Common symptoms and signs include bruising, petechiae, menorrhagia, epistaxis, hematuria, and gastrointestinal hemorrhage."
+    }
+   ],
+   "sign": "Bruising, confusion or tummy pain during pregnancy or in the weeks after birth"
+  }
+ ],
+ "how": [
+  {
+   "text": "Normally, an enzyme called ADAMTS13 cuts very large strands of a sticky blood protein, von Willebrand factor (VWF), into smaller pieces.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The in vivo role of ADAMTS13 is to cleave highly hemostatically active ultralarge von Willebrand factor (ULvWF) multimers into smaller protein fragments."
+    }
+   ]
+  },
+  {
+   "text": "In TTP, ADAMTS13 is missing or blocked. In inherited TTP, both copies of the ADAMTS13 gene are changed. In immune TTP, the body makes antibodies that block the enzyme or clear it from the blood.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Congenital TTP (Upshaw-Schulman syndrome) is the result of homozygous or compound heterozygous mutations in ADAMTS13, whereas acquired TTP is an autoimmune disorder caused by circulating anti-ADAMTS13 autoantibodies, which inhibit the enzyme or increase its clearance."
+    }
+   ]
+  },
+  {
+   "text": "The uncut VWF strands catch platelets, forming tiny clots that partly block small blood vessels and starve organs of blood.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "In the presence of severely decreased ADAMTS13 activity, accumulation of excessive amounts of ULvWF multimers bind to platelets in the circulation resulting in platelet aggregation and organ ischemia as a result of partial vessel occlusion by platelet-rich thrombi."
+    }
+   ]
+  },
+  {
+   "text": "Low ADAMTS13 alone may not be enough. Doctors think a second trigger, such as an infection or pregnancy, is usually needed to set off an episode.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "suggesting that another stressor in conjunction with severe deficiency of ADAMTS13 activity is usually required to develop clinical TTP"
+    },
+    {
+     "src": "S7",
+     "quote": "whereas others will only require treatment in the context of inciting factors like pregnancy or infection"
+    }
+   ]
+  },
+  {
+   "text": "The clots use up platelets (causing bruising and bleeding), break red blood cells (causing anaemia) and injure tissues such as the brain, heart and kidneys.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Inherited or acquired ADAMTS13 deficiency allows the unrestrained growth of microthrombi that are composed of von Willebrand factor and platelets, which account for the thrombocytopenia, hemolytic anemia, schistocytes, and tissue injury that characterize TTP."
+    },
+    {
+     "src": "S9",
+     "quote": "variable degree of ischaemic organ damage, particularly affecting the brain, heart and kidneys"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Inherited TTP often first shows before age 10. In a UK review, the typical age at diagnosis in childhood was 3.5 years.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "cTTP often presents in childhood prior to 10 years of age"
+    },
+    {
+     "src": "S11",
+     "quote": "We reviewed the largest cohort of cTTP cases, diagnosed in the United Kingdom"
+    },
+    {
+     "src": "S11",
+     "quote": "Two presentation peaks were seen: childhood (median diagnosis age, 3.5 years) and adulthood, typically related to pregnancy (median diagnosis age, 31 years)."
+    }
+   ],
+   "age": "Babies and young children",
+   "title": "Inherited TTP often starts early"
+  },
+  {
+   "text": "Only about 10% of immune TTP cases start in childhood. When it does, the features are similar to those in adults.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Childhood-onset iTTP is considerably less common, comprising approximately 10% of all cases"
+    },
+    {
+     "src": "S27",
+     "quote": "The demographic and clinical features of these children are similar to the features of adults with TTP."
+    }
+   ],
+   "age": "Children and teenagers",
+   "title": "Immune TTP is uncommon in children"
+  },
+  {
+   "text": "The first episode usually happens in adulthood, mostly caused by antibodies against ADAMTS13. It often starts suddenly, but flu-like warning signs such as tiredness, joint or muscle aches and tummy or back pain are common beforehand.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The first acute episode of TTP usually occurs during adulthood, with a predominant anti-ADAMTS13 autoimmune etiology."
+    },
+    {
+     "src": "S13",
+     "quote": "While the onset of disease is typically sudden, prodromic manifestations including fatigue, arthralgias, myalgias, and abdominal and/or lumbar pain suggestive of a flu‐like illness are frequent."
+    }
+   ],
+   "age": "Adults",
+   "title": "Immune TTP usually first appears in adulthood"
+  },
+  {
+   "text": "Inherited TTP has a second peak in adulthood, usually linked to pregnancy (typical age at diagnosis 31 years). In a French registry, 10 of 42 women whose TTP began in pregnancy had the inherited form.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "adulthood, typically related to pregnancy (median diagnosis age, 31 years)"
+    },
+    {
+     "src": "S28",
+     "quote": "we performed a cross-sectional analysis of the national registry of the French Reference Center for Thrombotic Microangiopathies from 2000-2010 to identify all women who were pregnant at their initial TTP presentation"
+    },
+    {
+     "src": "S28",
+     "quote": "the proportion of USS patients (n = 10 of 42 patients [24%]; confidence interval, 13%-39%) with pregnancy-onset TTP was much higher than that in adulthood-onset TTP in general"
+    }
+   ],
+   "age": "Pregnancy",
+   "title": "Pregnancy can trigger a first episode"
+  },
+  {
+   "text": "Large registries report that about 10% of inherited TTP cases are found after age 40.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "large registries have reported that 10% of cases occur after the age of 40"
+    }
+   ],
+   "age": "Over 40",
+   "title": "Inherited TTP can be found late"
+  },
+  {
+   "text": "Immune TTP can come back many years after the first episode, so experts advise follow-up with no end date, including a yearly ADAMTS13 test.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Because of the risk for relapse many years after the initial episode, indefinite follow‐up with annual measurement of ADAMTS13 activity is important."
+    }
+   ],
+   "age": "Years after an episode",
+   "title": "Relapse can happen much later"
+  }
+ ],
+ "body": [
+  {
+   "text": "Almost everyone with acute TTP has very low platelets and anaemia caused by red blood cells being broken up in small vessels.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Acute TTP almost uniformly presents with severe thrombocytopenia (typically <30 × 10 9 /L) and microangiopathic hemolytic anemia, often with evidence of erythrocyte fragmentation on the peripheral blood smear"
+    }
+   ],
+   "part": "Blood",
+   "name": "Low platelets and anaemia"
+  },
+  {
+   "text": "TTP can cause bruising, small red or purple spots (petechiae), nosebleeds and heavy periods.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Common symptoms and signs include bruising, petechiae, menorrhagia, epistaxis, hematuria, and gastrointestinal hemorrhage."
+    }
+   ],
+   "part": "Skin",
+   "name": "Bruising and bleeding"
+  },
+  {
+   "text": "More than 60% of people have symptoms affecting the brain. These range from mild confusion to stroke, seizures or coma.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "More than 60% of patients have neurological manifestations which range broadly from mild confusion or altered sensorium to stroke, seizures, or coma"
+    }
+   ],
+   "part": "Brain",
+   "name": "Nervous system problems"
+  },
+  {
+   "text": "About 35% of people have reduced blood flow to the gut, which can cause tummy pain, sickness and diarrhoea.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Gastrointestinal ischemia is present in 35% of patients and can result in abdominal pain, nausea, and diarrhea"
+    }
+   ],
+   "part": "Gut",
+   "name": "Tummy symptoms"
+  },
+  {
+   "text": "About a quarter of people show signs of reduced blood flow to the heart, most often a raised troponin blood test. Heart failure or heart attack can also occur.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Evidence of myocardial ischemia is present in a quarter of acute TTP patients and can be characterized by an abnormal electrocardiogram, or more commonly, elevated cardiac troponin-I measurements. Cardiac symptoms consistent with congestive heart failure or myocardial infarction can also be seen"
+    }
+   ],
+   "part": "Heart",
+   "name": "Heart strain"
+  },
+  {
+   "text": "The most common kidney signs are blood and protein in the urine. Kidney failure needing dialysis is quite rare in immune TTP.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Renal injury is not uncommon in TTP, though acute renal failure requiring renal replacement therapy is quite rare in iTTP. Hematuria and proteinuria are the most commonly seen renal manifestations."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney effects"
+  },
+  {
+   "text": "After recovery, some people have problems with thinking, concentration and stamina, or with mood.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "patients report minor cognitive abnormalities as well as problems with concentration and endurance, possibly resulting from posttraumatic stress disorder"
+    },
+    {
+     "src": "S6",
+     "quote": "Many adverse health sequelae are seen in TTP survivors, including higher rates of obesity, stroke, hypertension, mood disorders, cognitive impairment, and reduced quality of life"
+    }
+   ],
+   "part": "Mind and mood",
+   "name": "Longer-term effects"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Very low ADAMTS13 during remission suggests a higher chance of relapse, so the level is checked regularly.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Severely deficient ADAMTS13 activity (<10–20%) in remission suggests an increased risk of relapse"
+    },
+    {
+     "src": "S6",
+     "quote": "Therefore, serial ADAMTS13 activity should be monitored in patients after remission. This is routinely accompanied by a chemistry panel, complete blood count, and measurement of LDH level. After resolution of an acute episode, ADAMTS13 activity can be measured monthly for 3 months, then every 3 months for 1 year, then every 6–12 months if stable. If ADAMTS13 activity consistently decreases, then more frequent monitoring may be appropriate"
+    }
+   ],
+   "organ": "Blood",
+   "test": "ADAMTS13 activity, with a full blood count, a chemistry panel and LDH (a marker of red cell breakdown)",
+   "who": "People in remission after an acute episode",
+   "start": "After the acute episode has settled",
+   "repeat": "Monthly for 3 months, then every 3 months for 1 year, then every 6 to 12 months if stable; more often if ADAMTS13 keeps falling"
+  },
+  {
+   "text": "Very low ADAMTS13 during pregnancy appears to predict a relapse of immune TTP.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "In remission after any acute episode, iTTP patients who are pregnant or could become pregnant should have ADAMTS13 monitored periodically. Severely deficient ADAMTS13 activity in pregnancy appears to uniformly predict relapse of iTTP"
+    }
+   ],
+   "organ": "Blood",
+   "test": "ADAMTS13 activity",
+   "who": "Women with past immune TTP who are pregnant or could become pregnant",
+   "start": "After any acute episode",
+   "repeat": "Periodically"
+  },
+  {
+   "text": "One specialist centre checks levels often during pregnancy and treats if ADAMTS13 keeps dropping.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "We actively monitor pregnant women that have had a previous TTP episode with frequent ADAMTS13 levels throughout pregnancy and intervene with steroids with or without azathioprine if a consistent drop in ADAMTS13 activity is seen."
+    }
+   ],
+   "organ": "Blood",
+   "test": "ADAMTS13 levels",
+   "who": "Pregnant women who have had TTP before",
+   "start": "During pregnancy",
+   "repeat": "Frequently throughout pregnancy"
+  },
+  {
+   "text": "These tests are routinely done at diagnosis to look for effects on the brain and heart.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The other investigations that are routinely performed in a patient with newly diagnosed TTP include:"
+    },
+    {
+     "src": "S7",
+     "quote": "CT/MRI brain, echocardiogram, electrocardiogram"
+    }
+   ],
+   "organ": "Brain and heart",
+   "test": "Brain scan (CT or MRI), heart ultrasound (echocardiogram) and heart tracing (ECG)",
+   "who": "People newly diagnosed with TTP",
+   "start": "At diagnosis",
+   "repeat": "At diagnosis"
+  },
+  {
+   "text": "These look for conditions that can sit behind TTP or affect its treatment.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The other investigations that are routinely performed in a patient with newly diagnosed TTP include:"
+    },
+    {
+     "src": "S7",
+     "quote": "HIV serology, hepatitis B and C serology Pregnancy testing"
+    },
+    {
+     "src": "S7",
+     "quote": "Autoantibody screen (eg, antinuclear antibodies, rheumatoid factor, lupus anticoagulant testing)"
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Blood tests for HIV and hepatitis B and C, a pregnancy test, and an autoantibody screen",
+   "who": "People newly diagnosed with TTP",
+   "start": "At diagnosis",
+   "repeat": "At diagnosis"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Doctors suspect TTP when blood tests show low platelets together with broken red blood cells and there is no other explanation. The full 'classic' set of five symptoms is found in fewer than 10% of people, so its absence does not rule TTP out.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Today, the presence of thrombocytopenia and MAHA alone, without an alternative explanation, should prompt serious consideration of the diagnosis of TTP or another TMA."
+    },
+    {
+     "src": "S6",
+     "quote": "Large cohort studies from various registries worldwide indicate that less than 10% of patients with acute TTP present with all five symptoms"
+    }
+   ]
+  },
+  {
+   "text": "The key test is ADAMTS13 activity. A level below 10% confirms TTP. Results can take three to six days because the test is often only done in specialist labs, so a blood sample is taken straight away and treatment starts without waiting.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Severe ADAMTS13 deficiency, which is defined by an activity level <10%, is required to confirm the diagnosis of TTP"
+    },
+    {
+     "src": "S6",
+     "quote": "the turnaround time for results can be three to six days as it is typically performed only in reference centers"
+    },
+    {
+     "src": "S6",
+     "quote": "A blood sample for ADAMTS13 activity testing should immediately be obtained from a patient with TMA and frontline therapy can then commence based on clinical presentation alone."
+    }
+   ]
+  },
+  {
+   "text": "While waiting, doctors may use scoring tools such as the PLASMIC or French score to estimate how likely TTP is. These scores help decisions but do not replace the ADAMTS13 test.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "assessment of the pretest probability of TTP by clinical assessment and/or the risk assessment models like the PLASMIC or French score"
+    },
+    {
+     "src": "S6",
+     "quote": "Importantly, these scores are not meant to replace ADAMTS13 testing but to aid decision making until test results are available."
+    }
+   ]
+  },
+  {
+   "text": "Next, a test looks for antibodies against ADAMTS13, which point to immune TTP. If ADAMTS13 is very low and no antibody is found, inherited TTP is suspected and can be confirmed by reading the whole ADAMTS13 gene.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "After a severe decrease in ADAMTS13 activity has been demonstrated, the next step in investigation is the detection of autoantibodies directed against ADAMTS13, thereby confirming the diagnosis of acquired (primary or secondary) TTP."
+    },
+    {
+     "src": "S7",
+     "quote": "A severe deficiency of ADAMTS13 activity (<10%) without a demonstrable autoantibody should raise the suspicion of congenital TTP. Congenital TTP may be subsequently confirmed by sequencing of the ADAMTS13 gene."
+    }
+   ]
+  },
+  {
+   "text": "Things can be missed. Standard antibody tests only find free antibodies, not those already stuck to the enzyme. Commercial kits gave differing results in 12% of cases. Some people with ADAMTS13 at or above 10% still have well-documented TTP.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "assays only detect free autoantibodies whereas those bound to ADAMTS13 (immune complexes) are not detected by standard assays"
+    },
+    {
+     "src": "S13",
+     "quote": "Moreover, commercial kits may provide discrepant results in 12% of cases."
+    },
+    {
+     "src": "S13",
+     "quote": "It is important to recognize that some patients with ADAMTS13 ≥ 10% activity may have well documented TTP."
+    }
+   ]
+  },
+  {
+   "text": "In pregnancy, inherited TTP is found more often than immune TTP, and the two must be told apart with ADAMTS13 testing.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "cTTP presents more frequently than acquired TTP during pregnancy and must be differentiated by ADAMTS13 analysis."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "These can look very like TTP, but ADAMTS13 is normal or only moderately low (above 10%). TTP tends to cause very low platelets with milder kidney effects.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Normal to moderately reduced plasma ADAMTS-13 activity (> 10 IU dL -1 ) in a similar clinical context supports an alternative diagnosis such as atypical hemolytic uremic syndrome (aHUS) or other types of TMA."
+    },
+    {
+     "src": "S13",
+     "quote": "severe acquired ADAMTS13 deficiency is associated with specific clinical features, such as mild renal involvement and severe thrombocytopenia compared with other TMAs"
+    }
+   ],
+   "name": "Atypical haemolytic uraemic syndrome (aHUS) and other thrombotic microangiopathies"
+  },
+  {
+   "text": "This is the most common cause of this pattern of blood changes. It shows abnormal clotting tests, which are not badly disturbed in TTP.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The most common cause is disseminated intravascular coagulation, which may be differentiated by abnormal coagulation."
+    },
+    {
+     "src": "S6",
+     "quote": "coagulation parameters are not severely deranged in TTP"
+    }
+   ],
+   "name": "Disseminated intravascular coagulation (DIC)"
+  },
+  {
+   "text": "In pregnancy, these conditions should be ruled out first before TTP or related conditions are considered.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "In obstetric patients with TMA, hemolysis, elevated liver enzyme, and low platelet (HELLP) syndrome and preeclampsia should be ruled out prior to evaluating for other conditions such as iTTP, cTTP, or complement-mediated hemolytic-uremic syndrome (CM-HUS)"
+    }
+   ],
+   "name": "Pre-eclampsia and HELLP syndrome"
+  },
+  {
+   "text": "TTP can be mistaken for these. If treatment for ITP or Evans syndrome is not working, repeated blood films should be checked for broken red cells. In TTP, the Coombs test is usually negative.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "patients with an apparent diagnosis of immune thrombocytopenia (ITP) or Evan's syndrome who are not responding to the usual therapies should be investigated for schistocytes on repeated blood smears to revisit the diagnosis"
+    },
+    {
+     "src": "S6",
+     "quote": "Coombs’ testing is usually negative"
+    }
+   ],
+   "name": "Immune thrombocytopenia (ITP) or Evans syndrome"
+  },
+  {
+   "text": "Many medicines and cancers can cause a similar picture, but these rarely come with severe ADAMTS13 deficiency.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Many drugs have also been implicated in secondary TMA but are only rarely accompanied by ADAMTS13 deficiency, indicating that they mostly represent a separate drug-induced TMA (DI-TMA) and not TTP"
+    },
+    {
+     "src": "S7",
+     "quote": "Other thrombotic microangiopathic processes can clinically and pathologically mimic TTP (eg, thrombotic microangiopathy associated with malignancy and atypical hemolytic uremic syndrome); however, while these processes are occasionally associated with decreased ADAMTS13 activity, they are not associated with severe deficiency of ADAMTS13 (<10%)"
+    }
+   ],
+   "name": "Drug-related or cancer-related thrombotic microangiopathy"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Blood plasma is removed and replaced with donor plasma, which supplies ADAMTS13 and removes the antibodies. It is the foundation of first treatment. In a randomised trial, after the first treatment cycle 24 of 51 people having plasma exchange had responded, compared with 13 of 51 given plasma infusion alone. After six months the figures were 40 of 51 and 25 of 51.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Therapeutic plasma exchange (TPE) with fresh frozen plasma (FFP) replacement is the foundation of front-line therapy for TTP"
+    },
+    {
+     "src": "S6",
+     "quote": "The proposed mechanism of TPE is that it supplies adequate levels of ADAMTS13 while removing circulating anti-ADAMTS13 autoantibodies."
+    },
+    {
+     "src": "S16",
+     "quote": "At the end of the first treatment cycle patients receiving plasma exchange had a higher rate of response as defined by an increase in the platelet count (24 of 51 patients) than those who received plasma infusion (13 of 51, P = 0.025)."
+    },
+    {
+     "src": "S16",
+     "quote": "After six months the outcome in the plasma-exchange group was still superior, with a response observed in 40 of 51 patients, whereas 25 of 51 patients in the plasma-infusion group responded"
+    },
+    {
+     "src": "S13",
+     "quote": "TPE and catheter placement represent a cumbersome procedure associated with major complications including infection, bleeding, catheter‐associated thrombosis, toxicities of plasma infusion, and death"
+    }
+   ],
+   "name": "Therapeutic plasma exchange (TPE)",
+   "use": "Main emergency treatment for an acute episode of immune TTP",
+   "watch": "Plasma exchange and the central line it needs can cause complications such as infection, bleeding, clots around the line and reactions to plasma.",
+   "standing": "In use"
+  },
+  {
+   "text": "The ISTH guideline strongly recommends adding steroids to plasma exchange for a first episode or relapse. One small randomised trial found prednisone worked better than ciclosporin as an add-on to plasma exchange.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For first acute episode and relapses of iTTP, the panel made a strong recommendation for adding corticosteroids to therapeutic plasma exchange (TPE)"
+    },
+    {
+     "src": "S6",
+     "quote": "A small prospective randomized controlled trial comparing prednisone with cyclosporine A as an adjunct to TPE demonstrated that prednisone was superior in the initial treatment of iTTP"
+    },
+    {
+     "src": "S6",
+     "quote": "Though corticosteroids may confer some risks if given during the first trimester, these are largely outweighed by the potential benefits in this clinical context."
+    }
+   ],
+   "name": "Corticosteroids (steroids such as prednisone or methylprednisolone)",
+   "use": "To calm the immune attack in immune TTP, given with plasma exchange",
+   "watch": "Steroids may carry some risk in the first three months of pregnancy, though experts judge the benefits to largely outweigh this.",
+   "standing": "In use"
+  },
+  {
+   "text": "It stops VWF sticking to platelets, which blocks new tiny clots. In a trial of 145 people, a combined measure of TTP-related death, return of TTP or a major clot was 74% lower with caplacizumab than with placebo (12% vs 49%). It is described as the first medicine approved specifically for TTP.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "CABLIVI is indicated for the treatment of adult and pediatric patients 12 years of age and older with acquired thrombotic thrombocytopenic purpura (aTTP), in combination with plasma exchange and immunosuppressive therapy."
+    },
+    {
+     "src": "S6",
+     "quote": "caplacizumab, a humanized immunoglobulin originally from llamas, targeting the A1 domain of VWF and thereby preventing its interaction with platelets is the first medication approved specifically to treat TTP"
+    },
+    {
+     "src": "S17",
+     "quote": "we randomly assigned 145 patients with TTP to receive caplacizumab"
+    },
+    {
+     "src": "S17",
+     "quote": "Key secondary outcomes included a composite of TTP-related death, recurrence of TTP, or a thromboembolic event during the trial treatment period"
+    },
+    {
+     "src": "S17",
+     "quote": "The percentage of patients with a composite outcome event was 74% lower with caplacizumab than with placebo (12% vs. 49%"
+    },
+    {
+     "src": "S50",
+     "quote": "Overall, bleeding events occurred in approximately 58% of patients on CABLIVI versus 43% of patients on placebo."
+    },
+    {
+     "src": "S50",
+     "quote": "Hemorrhage: Serious and fatal bleeding can occur."
+    },
+    {
+     "src": "S13",
+     "quote": "Because caplacizumab does not target the ongoing autoimmune response, increased relapses were observed in both trials shortly after withdrawal of caplacizumab."
+    },
+    {
+     "src": "S6",
+     "quote": "Routine use of caplacizumab is not recommended given the theoretical risk of fetal hemorrhage."
+    }
+   ],
+   "name": "Caplacizumab (Cablivi)",
+   "use": "Acquired (immune) TTP in adults and children aged 12 and over, given together with plasma exchange and immunosuppression",
+   "watch": "Raises the risk of bleeding, which can be serious; bleeding occurred in about 58% on the drug against 43% on placebo. It does not stop the antibodies, so TTP can return soon after stopping it. Routine use in pregnancy is not recommended.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The ISTH guideline conditionally recommends adding it. In a study of 40 people given rituximab early, about one in ten relapsed, compared with 57% of 40 earlier patients who did not have it. A pooled analysis of 9 studies (570 people) found fewer relapses with rituximab given during the acute phase.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "a conditional recommendation for adding rituximab and caplacizumab"
+    },
+    {
+     "src": "S22",
+     "quote": "Clinical outcomes were compared to historical controls (n = 40) who had not received rituximab. Within the trial group, 15 of 40 required ICU admission"
+    },
+    {
+     "src": "S22",
+     "quote": "Ten percent of trial cases relapsed, median, 27 months (17-31 months), compared to 57% in historical controls"
+    },
+    {
+     "src": "S15",
+     "quote": "A total of 570 patients from 9 eligible studies were included in the meta-analysis"
+    },
+    {
+     "src": "S15",
+     "quote": "Patients receiving rituximab in an acute phase to induce disease remission had a significantly lower relapse rate than those given conventional treatment"
+    },
+    {
+     "src": "S7",
+     "quote": "Patients who have prior hepatitis B exposure (regardless of the current carrier status) are at risk for potentially fatal hepatitis B reactivation in the context of B-cell depletion with rituximab therapy."
+    },
+    {
+     "src": "S7",
+     "quote": "Rituximab is not advocated during pregnancy due to unknown risks to the developing fetus."
+    }
+   ],
+   "name": "Rituximab during an acute episode",
+   "use": "To reduce the antibody-making cells in immune TTP and lower the chance of relapse",
+   "watch": "People who have had hepatitis B can have it reactivate, which can be dangerous. It is not advised during pregnancy because the risks to the baby are unknown.",
+   "standing": "In use"
+  },
+  {
+   "text": "The ISTH guideline conditionally recommends it outside pregnancy. Pooled studies found fewer relapses in people treated this way than in people who were not.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For asymptomatic iTTP with low plasma ADAMTS13 activity, the panel made a conditional recommendation for the use of rituximab outside of pregnancy"
+    },
+    {
+     "src": "S15",
+     "quote": "Similarly, the relapse rate in the rituximab group for preemptive therapy to prevent clinical relapse was also significantly lower than in the control group"
+    },
+    {
+     "src": "S13",
+     "quote": "However, in up to 50% of patients, ADAMTS13 recovery is transient and drops again with peripheral B‐cell reconstitution, typically 12 months later."
+    },
+    {
+     "src": "S13",
+     "quote": "Consequently, further rituximab infusions may be required to maintain a detectable ADAMTS13 activity and prevent clinical relapse."
+    }
+   ],
+   "name": "Pre-emptive rituximab in remission",
+   "use": "To prevent relapse in people with immune TTP who are well but whose ADAMTS13 has fallen low",
+   "watch": "In up to 50% of people the rise in ADAMTS13 does not last, typically dropping again about 12 months later, so further doses may be needed.",
+   "standing": "In use"
+  },
+  {
+   "text": "Episodes of inherited TTP can be treated with plasma infusions. In a UK review, people having regular preventive treatment had fewer strokes (2% vs 17%). The common every-3-weeks plasma schedule was not enough for 70%, who needed weekly or fortnightly infusions. ISTH strongly recommends preventive plasma during pregnancy.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Acute episodes in patients with known cTTP can be successfully treated with plasma infusions (FFP, 10–15 mL/kg/day)."
+    },
+    {
+     "src": "S11",
+     "quote": "We reviewed the largest cohort of cTTP cases, diagnosed in the United Kingdom"
+    },
+    {
+     "src": "S11",
+     "quote": "Stroke incidence was significantly reduced in patients receiving prophylactic therapy (2% vs 17%; P = .04)."
+    },
+    {
+     "src": "S11",
+     "quote": "The most common currently used regimen of 3-weekly FFP proved insufficient for 70% of patients and weekly or fortnightly infusions were required."
+    },
+    {
+     "src": "S3",
+     "quote": "the ISTH formed a multidisciplinary guideline panel to issue recommendations about treatment of TTP"
+    },
+    {
+     "src": "S3",
+     "quote": "For asymptomatic cTTP, the panel made a strong recommendation for prophylactic plasma infusion during pregnancy"
+    },
+    {
+     "src": "S7",
+     "quote": "Patients with congenital TTP have a significant lifetime exposure to plasma; therefore, the safest product in regard to viral/prion transmission should be used."
+    }
+   ],
+   "name": "Plasma infusion for inherited TTP",
+   "use": "Replacing ADAMTS13 in inherited TTP, to treat an episode or to prevent one",
+   "watch": "People with inherited TTP receive a lot of plasma over a lifetime, so the safest product for avoiding infections should be used.",
+   "standing": "In use"
+  },
+  {
+   "text": "A laboratory-made version of the missing enzyme. Its safety was studied in 48 people who had previously had plasma. An early study of recombinant ADAMTS13 in 15 people with inherited TTP found it behaved in the body much like ADAMTS13 given in plasma, and showed signs of working.",
+   "evidence": [
+    {
+     "src": "S49",
+     "quote": "ADZYNMA (ADAMTS13, recombinant-krhn) is a human recombinant “A disintegrin and metalloproteinase with thrombospondin motifs 13” (rADAMTS13) indicated for prophylactic or on demand enzyme replacement therapy (ERT) in adult and pediatric patients with congenital thrombotic thrombocytopenic purpura (cTTP)."
+    },
+    {
+     "src": "S49",
+     "quote": "The following adverse reactions have been reported during the post-approval use of ADZYNMA."
+    },
+    {
+     "src": "S49",
+     "quote": "The safety profile of ADZYNMA was evaluated in one, prospective, randomized, active-controlled, open-label, multicenter, two-period crossover study (Study 1) that treated 48 patients who had been previously exposed to ADAMTS13 through plasma-based products."
+    },
+    {
+     "src": "S25",
+     "quote": "were investigated in 15 patients diagnosed with severe congenital ADAMTS-13 deficiency"
+    },
+    {
+     "src": "S25",
+     "quote": "This study demonstrated that pharmacokinetic parameters of BAX 930 were comparable to those estimated in previous plasma infusion studies and provided evidence of pharmacodynamic activity."
+    },
+    {
+     "src": "S49",
+     "quote": "Neutralizing antibodies to ADAMTS13 with serious outcomes including death have been reported in patients with cTTP following administration of ADZYNMA. Monitor all patients, including those who were previously exposed or naïve to plasma-based products, by assessing ADAMTS13 activity and ADAMTS13 neutralizing antibodies prior to initiation of ADZYNMA and periodically during the course of treatment."
+    },
+    {
+     "src": "S49",
+     "quote": "Hypersensitivity reactions including anaphylaxis may occur with ADZYNMA."
+    }
+   ],
+   "name": "ADZYNMA (recombinant ADAMTS13)",
+   "use": "Enzyme replacement to prevent or treat episodes in adults and children with inherited (congenital) TTP",
+   "watch": "Antibodies that stop it working, with serious outcomes including death, have been reported, so ADAMTS13 and antibodies are checked before and during treatment. Allergic reactions, including severe ones, can occur.",
+   "standing": "Approved"
+  },
+  {
+   "text": "A treated, pooled plasma product. It causes fewer allergic reactions than standard plasma, and in the UK it is used for everyone with TTP.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "Plasma exchange in patients with thrombotic thrombocytopenic purpura (TTP)"
+    },
+    {
+     "src": "S7",
+     "quote": "In addition, Octaplas is associated with fewer allergic reactions than FFP/CSP as well as a theoretically favorable ULVWF profile (which is similar to CSP). For these reasons, Octaplas is used for all patients with TTP or using high volumes of plasma in the UK."
+    },
+    {
+     "src": "S51",
+     "quote": "Serious adverse reactions seen in clinical trials were anaphylactic shock, citrate toxicity and severe hypotension."
+    },
+    {
+     "src": "S51",
+     "quote": "Because Octaplas is made from human plasma, it may carry a risk of transmitting infectious agents"
+    }
+   ],
+   "name": "Octaplas (solvent/detergent-treated pooled plasma)",
+   "use": "Replacement plasma used during plasma exchange for TTP",
+   "watch": "Serious reactions in trials included severe allergic reaction (anaphylactic shock), citrate toxicity and severe low blood pressure. As it is made from human plasma, it may carry a risk of passing on infections.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Its labels warn of a risk of life-threatening blood problems including TTP. Of 97 cases of the clotting disorder linked to ticlopidine, 80% had severe ADAMTS13 deficiency, confirming TTP.",
+   "evidence": [
+    {
+     "src": "S48",
+     "quote": "Because ticlopidine is associated with a risk of life-threatening blood dyscrasias including thrombotic thrombocytopenic purpura (TTP), neutropenia/agranulocytosis and aplastic anemia (see BOX WARNING and WARNINGS ), ticlopidine should be reserved for patients who are intolerant or allergic to aspirin therapy or who have failed aspirin therapy."
+    },
+    {
+     "src": "S52",
+     "quote": "TICLID is indicated: to reduce the risk of thrombotic stroke (fatal or nonfatal) in patients who have experienced stroke precursors, and in patients who have had a completed thrombotic stroke."
+    },
+    {
+     "src": "S6",
+     "quote": "Of 97 cases of TMA associated with ticlopidine, 80% had severely deficient ADAMT13 activity confirming the diagnosis of TTP."
+    }
+   ],
+   "name": "Ticlopidine (Ticlid)",
+   "use": "Not a TTP treatment: a medicine to lower the risk of stroke. It is listed here because it can trigger TTP.",
+   "watch": "Can cause TTP. The labels reserve it for people who cannot take aspirin or for whom aspirin has not worked.",
+   "standing": "In use"
+  },
+  {
+   "text": "These can be considered when TTP is refractory (not responding) or relapses.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "in relapsed or refractory cases cyclosporine A, N -acetylcysteine, bortezomib, cyclophosphamide, vincristine, or splenectomy can be considered"
+    },
+    {
+     "src": "S7",
+     "quote": "Agents used in this context include mycophenolate mofetil, cyclosporine, and vincristine. None of these agents have high-quality data regarding their efficacy (especially in the context of rituximab treatment)."
+    }
+   ],
+   "name": "Other immune-lowering medicines (ciclosporin, bortezomib, cyclophosphamide, vincristine, mycophenolate)",
+   "use": "Immune TTP that does not respond to treatment or keeps coming back",
+   "watch": "Ciclosporin, vincristine and mycophenolate do not have high-quality evidence for how well they work.",
+   "standing": "In use"
+  },
+  {
+   "text": "In some case series, 70% of people were still free of relapse 10 years after the operation.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "splenectomy has both a high and a durable response rate in some case series with a 10-year relapse-free survival of 70%"
+    },
+    {
+     "src": "S7",
+     "quote": "The role of splenectomy in the current management of TTP is limited. Historically, it has been performed for relapsing disease; however, there is little good evidence regarding its efficacy and safety."
+    }
+   ],
+   "name": "Splenectomy (removing the spleen)",
+   "use": "Immune TTP that keeps relapsing",
+   "watch": "There is little good evidence on how well it works or how safe it is, and its role today is limited.",
+   "standing": "In use"
+  },
+  {
+   "text": "It helped in some cases of severe and refractory immune TTP, but only a few case reports exist. A phase I trial is in progress.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "NAC has been effective in some cases of severe and refractory iTTP but only a few case reports exist to date"
+    },
+    {
+     "src": "S13",
+     "quote": "A Phase I trial is in progress to assess the possible efficacy of this compound in clinical practice"
+    },
+    {
+     "src": "S6",
+     "quote": "NAC administration was not successful in resolving TTP in either mice or baboons"
+    }
+   ],
+   "name": "N-acetylcysteine",
+   "use": "Being studied for severe or refractory immune TTP",
+   "watch": "In animal studies it did not resolve TTP in mice or baboons.",
+   "standing": "In trials"
+  },
+  {
+   "text": "There is some evidence it may work in immune TTP, and this is being studied.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "There is also evidence that rADAMTS13 may be effective in patients with iTTP, a hypothesis that is presently being prospectively studied as well"
+    }
+   ],
+   "name": "Recombinant ADAMTS13 for immune TTP",
+   "use": "Being studied for immune TTP",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "There is little information on whether it works or is safe. A study is recruiting to collect more evidence.",
+   "evidence": [
+    {
+     "src": "S32",
+     "quote": "Data about efficacy and safety of daratumumab in iTTP refractory or intolerant to standard immunosuppressive treatments are scarce. Therefore, the investigators aim at collecting evidence on a larger number of patients through a collaborative, international study."
+    }
+   ],
+   "name": "Daratumumab",
+   "use": "Immune TTP that has not responded to, or could not tolerate, standard immune treatments",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A small early (phase 2) pilot study is recruiting.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "A Pilot Study of Efgartigimod for Immune-mediated Thrombotic Thrombocytopenic Purpura (iTTP). Status: RECRUITING. Phase: PHASE2."
+    }
+   ],
+   "name": "Efgartigimod",
+   "use": "Immune TTP",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Inherited (congenital) TTP is autosomal recessive. This means both copies of the ADAMTS13 gene are changed in the person who has it.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "cTTP (also known as Upshaw–Schulman syndrome OMIM 274150) is an autosomal recessive condition caused by biallelic mutations in the ADAMTS13 gene located on chromosome 9q34"
+    }
+   ],
+   "q": "How is inherited TTP passed on?"
+  },
+  {
+   "text": "Not necessarily. How inherited TTP shows itself varies a lot, and no clear link between the exact gene change and severity has been found.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "Although considered a monogenic disorder the clinical presentation in Upshaw-Schulman syndrome patients varies considerably without an apparent genotype-phenotype correlation."
+    }
+   ],
+   "q": "Will two people with the same gene change have the same illness?"
+  },
+  {
+   "text": "Immune TTP is acquired: it is caused by antibodies the body makes against ADAMTS13. Some factors make it more likely, including African ancestry and being female. Certain immune-system (HLA) types are also more common in white people with immune TTP.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "iTTP is due to acquired anti-ADAMTS13 autoantibodies"
+    },
+    {
+     "src": "S6",
+     "quote": "Certain factors, such as African ancestry and female sex, predispose to the development of these antibodies"
+    },
+    {
+     "src": "S6",
+     "quote": "Human leukocyte antigen (HLA)-DRB1*11 and HLA-DQB*03:01 alleles are also overrepresented in white iTTP patients"
+    }
+   ],
+   "q": "Is immune TTP inherited?"
+  },
+  {
+   "text": "A careful family history at the first assessment helps spot possible inherited cases.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "identify potential congenital cases via a thorough family history"
+    }
+   ],
+   "q": "Why do doctors ask about family history?"
+  },
+  {
+   "text": "Yes, more often than in adult TTP generally. In a French registry, 10 of 42 women whose TTP began in pregnancy had the inherited form, compared with less than 5% of adult-onset TTP overall.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "the proportion of USS patients (n = 10 of 42 patients [24%]; confidence interval, 13%-39%) with pregnancy-onset TTP was much higher than that in adulthood-onset TTP in general (less than 5%)"
+    }
+   ],
+   "q": "Could TTP that first appears in pregnancy be inherited?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In a UK registry, babies were lost in 16 of 38 pregnancies before inherited TTP was diagnosed, but in none of 15 later pregnancies managed with that knowledge. Plasma infusions are usually needed throughout pregnancy, starting in the first trimester.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Fetal loss occurred in 16/38 pregnancies before cTTP was diagnosed, but in none of the 15 subsequent managed pregnancies."
+    },
+    {
+     "src": "S7",
+     "quote": "Patients with congenital TTP can generally be managed with plasma infusions alone, which are necessary throughout pregnancy, starting in the first trimester."
+    }
+   ],
+   "title": "Pregnancy with inherited TTP"
+  },
+  {
+   "text": "There is a risk of relapse in pregnancy after immune TTP. In the UK registry, 12 women with earlier TTP had 18 later pregnancies that were successfully managed, guided by ADAMTS13 levels.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Relapse of TTP is a risk in patients that have had a previous episode of acquired TTP that become pregnant."
+    },
+    {
+     "src": "S5",
+     "quote": "We also present data on 12 women with a history of nonpregnancy-associated TTP: 18 subsequent pregnancies have been successfully managed, guided by ADAMTS13 levels."
+    }
+   ],
+   "title": "Pregnancy after immune TTP"
+  },
+  {
+   "text": "After recovery, some people notice mild problems with thinking, concentration and stamina, possibly linked to post-traumatic stress. These should be recognised and supported. Mood disorders are also more common.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "patients report minor cognitive abnormalities as well as problems with concentration and endurance, possibly resulting from posttraumatic stress disorder. Such complications need to be recognized and appropriately managed."
+    },
+    {
+     "src": "S6",
+     "quote": "including higher rates of obesity, stroke, hypertension, mood disorders, cognitive impairment, and reduced quality of life"
+    }
+   ],
+   "title": "Thinking, concentration and mood"
+  },
+  {
+   "text": "Some people with inherited TTP need preventive plasma infusions, usually every 2 to 3 weeks. The schedule depends on symptoms, platelet counts and personal preference. Among people with normal blood counts but headaches, tiredness or tummy pain, most said these symptoms went away with preventive treatment.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Treatments are usually given every 2–3 weeks, depending on clinical symptoms, platelet counts, and patient preferences"
+    },
+    {
+     "src": "S11",
+     "quote": "Eighty-eight percent of patients with normal blood counts, but with headaches, lethargy, or abdominal pain, reported symptom resolution with prophylactic therapy."
+    }
+   ],
+   "title": "Regular plasma treatment"
+  },
+  {
+   "text": "People with immune TTP have a higher chance of developing other autoimmune conditions, mainly lupus and Sjögren's syndrome. In one group, this affected 9.9% by 5 years, 13.5% by 10 years and 25.9% by 12 years after diagnosis.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "iTTP is associated with an increased risk for other autoimmune diseases (mostly systemic lupus erythematosus and Sjögren's syndrome)"
+    },
+    {
+     "src": "S13",
+     "quote": "The cumulative incidence of autoimmune disorders after iTTP diagnosis is 9.9% after 5 years, 13.5% after 10 years, and 25.9% after 12 years."
+    }
+   ],
+   "title": "Other autoimmune conditions over time"
+  },
+  {
+   "text": "Survivors have higher rates of high blood pressure and stroke. Lower ADAMTS13 may add to heart and blood vessel risk, though the reason is not known.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Many adverse health sequelae are seen in TTP survivors, including higher rates of obesity, stroke, hypertension"
+    },
+    {
+     "src": "S6",
+     "quote": "While the mechanism for the development of these complications is not known, reduced ADAMTS13 activity may contribute to cardiovascular risk."
+    }
+   ],
+   "title": "Getting older and heart health"
+  },
+  {
+   "text": "The label advises stopping caplacizumab for 7 days before planned surgery, dental procedures or other invasive procedures.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "Withhold CABLIVI for 7 days prior to elective surgery, dental procedures or other invasive interventions."
+    }
+   ],
+   "title": "Operations and dental work on caplacizumab"
+  },
+  {
+   "text": "Some people, including Jehovah's Witnesses, do not accept blood products. Case reports describe treating immune TTP with caplacizumab and immune treatment without plasma exchange in this situation.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Certain groups, including Jehovah’s Witnesses, may not accept exogenous blood products on the basis of religious or other beliefs."
+    },
+    {
+     "src": "S6",
+     "quote": "There are an increasing number of case reports detailing treatment of acute iTTP with caplacizumab and immunosuppression, without TPE, in the context of religious beliefs prohibiting blood products"
+    }
+   ],
+   "title": "If you cannot accept blood products"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is caplacizumab approved for TTP?",
+   "a": {
+    "text": "An earlier review said caplacizumab was not yet approved for TTP in the United States or Europe.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "Caplacizumab is listed as initial treatment although it is not yet approved as treatment for TTP in the United States or Europe."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer guideline calls it the first medicine approved specifically for TTP, and it now has an FDA label for acquired TTP.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "is the first medication approved specifically to treat TTP"
+     },
+     {
+      "src": "S50",
+      "quote": "CABLIVI is indicated for the treatment of adult and pediatric patients 12 years of age and older with acquired thrombotic thrombocytopenic purpura (aTTP)"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does TTP always mean ADAMTS13 below 10%?",
+   "a": {
+    "text": "A UK specialist centre uses the name TTP only when ADAMTS13 activity is below 10%.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "In our practice, the term “TTP” is restricted to cases with severe deficiency of ADAMTS13 activity (<10%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "An older study and a later review say severe deficiency does not pick up everyone who may have TTP, and that some people with ADAMTS13 at or above 10% have well-documented TTP.",
+    "evidence": [
+     {
+      "src": "S20",
+      "quote": "Therefore, severe ADAMTS13 deficiency does not detect all patients who may be appropriately diagnosed with TTP-HUS and who may respond to plasma exchange treatment."
+     },
+     {
+      "src": "S13",
+      "quote": "It is important to recognize that some patients with ADAMTS13 ≥ 10% activity may have well documented TTP."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is removing the spleen a good option for repeated relapses?",
+   "a": {
+    "text": "A newer guideline calls splenectomy a viable option for people who keep relapsing, with durable responses in some case series.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "For the chronically relapsing patient, splenectomy is a viable option."
+     },
+     {
+      "src": "S6",
+      "quote": "splenectomy has both a high and a durable response rate in some case series"
+     }
+    ]
+   },
+   "b": {
+    "text": "An older guideline says its role is limited, with little good evidence, and that rituximab should be the mainstay for relapsing disease.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "The role of splenectomy in the current management of TTP is limited. Historically, it has been performed for relapsing disease; however, there is little good evidence regarding its efficacy and safety. Rituximab should be considered the mainstay of treatment for relapsing disease."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How strong is the case for steroids?",
+   "a": {
+    "text": "The ISTH guideline makes a strong recommendation to add steroids to plasma exchange for immune TTP.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "the ISTH formed a multidisciplinary guideline panel to issue recommendations about treatment of TTP"
+     },
+     {
+      "src": "S3",
+      "quote": "For first acute episode and relapses of iTTP, the panel made a strong recommendation for adding corticosteroids to therapeutic plasma exchange (TPE)"
+     }
+    ]
+   },
+   "b": {
+    "text": "Other sources note there are no randomised trials comparing plasma exchange with and without steroids, and that the evidence is limited.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "Though there are no randomized clinical trials comparing TPE with steroids vs. TPE alone, there is high biological plausibility for concurrent immunosuppression given the autoimmune nature of the condition."
+     },
+     {
+      "src": "S13",
+      "quote": "Given the autoimmune nature of iTTP, there is a rationale for the use of corticosteroids, although evidence is limited"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis or in hospital",
+   "qs": [
+    "Is this the immune form or the inherited form, and how will you find out?",
+    "When will the ADAMTS13 results come back, and what happens while we wait?",
+    "Which treatments are you planning, and why these for us?",
+    "What signs should we tell the nurses about straight away?"
+   ]
+  },
+  {
+   "when": "After going home",
+   "qs": [
+    "How often will ADAMTS13 and blood counts be checked, and who will tell us the results?",
+    "What signs of relapse should we watch for, and who do we call?",
+    "Is preventive treatment something we should talk about if levels fall?",
+    "What help is there for tiredness, memory, concentration or low mood?"
+   ]
+  },
+  {
+   "when": "Family, pregnancy and the future",
+   "qs": [
+    "Should other family members be tested?",
+    "What should we plan before a pregnancy, and who will look after us during it?",
+    "Are there clinical trials or registries we could join?",
+    "How will this affect school, work or sport, and what support can you put in place?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "There is not enough evidence to compare the main treatments (plasma exchange, steroids, rituximab, caplacizumab) directly with each other. High-quality studies are needed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "There was insufficient evidence for further comparing different treatment approaches (eg, TPE, corticosteroids, rituximab, and caplacizumab, etc.), for which high quality studies are needed."
+    }
+   ]
+  },
+  {
+   "text": "It is not yet clear how best to monitor ADAMTS13 during remission and act on the results. A low level does not always lead to relapse.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Future research should focus on how to monitor and act on ADAMTS13 levels during remission."
+    },
+    {
+     "src": "S6",
+     "quote": "However, ADAMTS13 activity is not a perfect predictive biomarker and not all patients with severely deficient activity go on to relapse"
+    }
+   ]
+  },
+  {
+   "text": "How common inherited TTP is remains uncertain, and there is no agreed treatment approach for it.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The exact prevalence of cTTP is uncertain"
+    },
+    {
+     "src": "S11",
+     "quote": "There are limited data on genotype-phenotype correlation; there is no consensus on treatment."
+    }
+   ]
+  },
+  {
+   "text": "Why long-term problems happen after TTP is not known.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "While the mechanism for the development of these complications is not known"
+    }
+   ]
+  },
+  {
+   "text": "Rituximab has not been studied in pregnant women with immune TTP, and no standard preventive plan for pregnancy has been agreed.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Further immunosuppression with rituximab has not been studied in pregnant iTTP patients and its use is not standard."
+    },
+    {
+     "src": "S6",
+     "quote": "No standard prophylactic regimen has yet been determined for this indication."
+    }
+   ]
+  },
+  {
+   "text": "There are no data on whether ADZYNMA causes blocking antibodies in people who have never had plasma.",
+   "evidence": [
+    {
+     "src": "S49",
+     "quote": "There are no data on immunogenicity with ADZYNMA in previously untreated patients (subjects naïve to plasma-based products)"
+    }
+   ]
+  }
+ ]
+}

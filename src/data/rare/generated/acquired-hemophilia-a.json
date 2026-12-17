@@ -1,0 +1,1631 @@
+{
+ "orpha": "599480",
+ "slug": "acquired-hemophilia-a",
+ "name": "Acquired hemophilia A",
+ "synonyms": [
+  "AHA",
+  "Acquired F8 deficiency",
+  "Acquired factor VIII deficiency"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S2": {
+   "label": "Tiede 2020: International recommendations on the diagnosis and treatment of acquired hemophilia A",
+   "url": "https://doi.org/10.3324/haematol.2019.230771",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Baudo 2012: Management of bleeding in acquired hemophilia A: results from the European Acquired Haemophilia (EACH2) Registry",
+   "url": "https://doi.org/10.1182/blood-2012-02-408930",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Collins 2010: Consensus recommendations for the diagnosis and treatment of acquired hemophilia A",
+   "url": "https://doi.org/10.1186/1756-0500-3-161",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Mingot-Castellano 2021: Management of acquired hemophilia A: results from the Spanish registry",
+   "url": "https://doi.org/10.1182/bloodadvances.2021004626",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Charlebois 2018: Management of acquired hemophilia A: Review of current evidence",
+   "url": "https://doi.org/10.1016/j.transci.2018.10.011",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Pfrepper 2024: Emicizumab for the Treatment of Acquired Hemophilia A: Consensus Recommendations from the GTH-AHA Working Group",
+   "url": "https://doi.org/10.1055/a-2197-9738",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Knöbl 2018: Prevention and Management of Bleeding Episodes in Patients with Acquired Hemophilia A",
+   "url": "https://doi.org/10.1007/s40265-018-1027-y",
+   "kind": "guideline"
+  },
+  "S12": {
+   "label": "Pishko 2022: Acquired Hemophilia A: Current Guidance and Experience from Clinical Practice",
+   "url": "https://doi.org/10.2147/jbm.s284804",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Pasca 2023: Emicizumab in acquired hemophilia A: pros and cons of a new approach to the prevention and treatment of bleeding",
+   "url": "https://doi.org/10.2450/2023.0247-22",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Knoebl 2012: Demographic and clinical data in acquired hemophilia A: results from the European Acquired Haemophilia Registry (EACH2)",
+   "url": "https://doi.org/10.1111/j.1538-7836.2012.04654.x",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Collins 2012: Immunosuppression for acquired hemophilia A: results from the European Acquired Haemophilia Registry (EACH2)",
+   "url": "https://doi.org/10.1182/blood-2012-02-409185",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Lottenberg 1987: Acquired hemophilia. A natural history study of 16 patients with factor VIII inhibitors receiving little or no therapy",
+   "url": "https://doi.org/10.1001/archinte.147.6.1077",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Stasi 2004: Selective B-cell depletion with rituximab for the treatment of patients with acquired hemophilia",
+   "url": "https://doi.org/10.1182/blood-2003-11-4075",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Shima 2023: A prospective, multicenter, open-label phase III study of emicizumab prophylaxis in patients with acquired hemophilia A",
+   "url": "https://doi.org/10.1016/j.jtha.2022.10.004",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Schep 2021: Treatment of acquired hemophilia A, a balancing act: results from a 27-year Dutch cohort study",
+   "url": "https://doi.org/10.1002/ajh.26009",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Shima 2025: Final Analysis Results from the AGEHA Study: Emicizumab Prophylaxis for Acquired Hemophilia A with or without Immunosuppressive Therapy",
+   "url": "https://doi.org/10.1055/a-2384-3585",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Ma 2016: Use of recombinant activated factor VII for acute bleeding episodes in acquired hemophilia: final analysis from the Hemostasis and Thrombosis Research Society Registry acquired hemophilia study",
+   "url": "https://doi.org/10.1097/mbc.0000000000000471",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "NCT06461533: A Survey of Susoctocog Alfa (Genetical Recombination) in Participants With Acquired Haemophilia A",
+   "url": "https://clinicaltrials.gov/study/NCT06461533",
+   "kind": "trial"
+  },
+  "S32": {
+   "label": "NCT06550882: A Study of OBIZUR in Adults With Acquired Hemophilia A (AHA) in South Korea",
+   "url": "https://clinicaltrials.gov/study/NCT06550882",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "NCT07789587: A Study of Bometase Alfa for Bleeding Control in Acquired Hemophilia A",
+   "url": "https://clinicaltrials.gov/study/NCT07789587",
+   "kind": "trial"
+  },
+  "S34": {
+   "label": "FDA label: OBIZUR",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a69ccbb3-7648-4978-8c6d-7ca6b95a9b01",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Acquired haemophilia A is a rare bleeding disorder. The body's immune system makes antibodies against factor VIII, a protein the blood needs to clot. It appears in people with no past bleeding problems, mostly older adults and sometimes women around childbirth. Treatment aims to stop bleeding and to switch off the antibodies.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "Acquired hemophilia A (AHA), a rare bleeding disorder caused by neutralizing autoantibodies against coagulation factor VIII (FVIII), occurs in both men and women without a previous history of bleeding."
+   },
+   {
+    "src": "S12",
+    "quote": "This disorder is rare and occurs mainly in adults over 60 years of age or in the postpartum period."
+   },
+   {
+    "src": "S12",
+    "quote": "Treatment involves both hemostatic therapies to decrease bleeding and immune modulation strategies to re-establish immune tolerance to FVIII."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Acquired haemophilia A (AHA) is caused by neutralising autoantibodies against factor VIII (FVIII). It occurs in men and women with no previous bleeding history. Estimated incidence is about 1.5 per million per year. Incidence peaks in older age (over 60) and around pregnancy. About half of patients have a linked condition, most often another autoimmune disorder or cancer.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Acquired hemophilia A (AHA), a rare bleeding disorder caused by neutralizing autoantibodies against coagulation factor VIII (FVIII), occurs in both men and women without a previous history of bleeding."
+    },
+    {
+     "src": "S5",
+     "quote": "AHA has an estimated incidence of 1.5/million/year and predominantly affects older patients"
+    },
+    {
+     "src": "S2",
+     "quote": "Two peaks in AHA incidence are typically observed; one associated with pregnancy, and another with older age (>60 years old). Approximately half of patients with AHA have concomitant disorders, most often other autoimmune disorders or malignancy."
+    }
+   ]
+  },
+  {
+   "text": "Subcutaneous bleeding is the most common presentation (80%). It is followed by muscle (45%), gastrointestinal (21%), genitourinary (9%) and retroperitoneal (9%) bleeding. Joint bleeds are much less common than in congenital haemophilia. About 10% of patients do not present with bleeding. Neither FVIII activity nor inhibitor titre predicts how severely a patient will bleed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The bleeding pattern in AHA is characteristic of the disease, with subcutaneous bleeds being most common (observed in 80% of patients), followed by muscle, gastrointestinal, genitourinary, and retroperitoneal bleeds (in 45%, 21%, 9% and 9% of patients, respectively). Joint bleeds, the hallmark of congenital hemophilia, are much less common in AHA."
+    },
+    {
+     "src": "S2",
+     "quote": "Approximately 10% of patients do not present with bleeding"
+    },
+    {
+     "src": "S5",
+     "quote": "The FVIII level and autoantibody titer are not reliable predictors of bleeding risk or response to treatment."
+    }
+   ]
+  },
+  {
+   "text": "The typical finding is an isolated prolonged APTT. Diagnosis is confirmed by measuring FVIII activity and the inhibitor, using the Bethesda assay and/or an anti-FVIII ELISA. A mixing study that is not incubated may correct and miss the diagnosis. A lupus anticoagulant does not exclude AHA.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Patients typically present with an isolated prolonged activated partial thromboplastin time due to FVIII deficiency."
+    },
+    {
+     "src": "S2",
+     "quote": "We recommend confirming a diagnosis of AHA by testing FVIII activity and inhibitor concentration using the Bethesda assay and/or an anti-FVIII ELISA (GRADE 1B) ."
+    },
+    {
+     "src": "S5",
+     "quote": "A mixing study performed without incubation for 1-2 hours or at a lower temperature may result in correction of the aPTT and the diagnosis of AHA potentially missed."
+    },
+    {
+     "src": "S2",
+     "quote": "Note that the presence of lupus anticoagulant does not exclude acquired hemophilia A."
+    }
+   ]
+  },
+  {
+   "text": "For clinically relevant bleeding, international recommendations advise rFVIIa, APCC or recombinant porcine FVIII rather than human FVIII or desmopressin. In matched EACH2 registry data, bleeding control was 93.3% with bypassing agents and 68.3% with FVIII or desmopressin. Haemostatic treatment carries a risk of thrombosis, particularly in elderly patients.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend the use of rFVIIa, APCC or rpFVIII instead of human FVIII concentrates or desmopressin for the treatment of clinically relevant bleeding in patients with AHA (GRADE 1B) ."
+    },
+    {
+     "src": "S3",
+     "quote": "Propensity score matching was applied to allow unbiased comparison between treatment groups. Bleeding control was significantly higher in patients treated with bypassing agents versus FVIII/DDAVP (93.3% vs 68.3%; P = .003)."
+    },
+    {
+     "src": "S2",
+     "quote": "Any hemostatic treatment is associated with a risk of arterial and thrombotic events, particularly in elderly patients and those with risk factors or recent thromboembolic events."
+    }
+   ]
+  },
+  {
+   "text": "Immunosuppression is recommended for all patients, with caution in frail patients. Steroids alone are suggested when FVIII is at least 1 IU/dL and the inhibitor is no more than 20 BU. Steroids plus rituximab or a cytotoxic agent are suggested otherwise. Median time to remission is 5 weeks. Relapse occurred in 12 to 18% of EACH2 patients.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend IST in all patients with AHA. However, particular caution should be exercised in frail patients (GRADE 1B) ."
+    },
+    {
+     "src": "S2",
+     "quote": "We suggest that patients with FVIII ≥1 IU/dL and inhibitor titer ≤20 BU at baseline receive first-line treatment with corticosteroids alone for 3−4 weeks (GRADE 2B) . We suggest combining corticosteroids with rituximab or a cyto toxic agent for first-line therapy in patients with FVIII <1 IU/dL or inhibitor titer >20 BU (GRADE 2B) ."
+    },
+    {
+     "src": "S2",
+     "quote": "The median time to remission is 5 weeks, with considerable interindividual variation."
+    },
+    {
+     "src": "S2",
+     "quote": "Relapse occurred in 12−18% of EACH2 patients after a median time of 138 days."
+    }
+   ]
+  },
+  {
+   "text": "Emicizumab prophylaxis is an emerging option. In a trial of 12 patients on immunosuppression, no major bleeds occurred during emicizumab treatment. A German and Austrian expert consensus advises considering it from diagnosis. International recommendations had advised use only within clinical trials.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "12 patients on immunosuppressive therapy were enrolled, and 11 of them (91.7%) completed emicizumab treatment."
+    },
+    {
+     "src": "S22",
+     "quote": "During emicizumab treatment, no major bleeds occurred in any patient."
+    },
+    {
+     "src": "S8",
+     "quote": "A Delphi procedure was conducted among 33 experts from 16 German and Austrian hemophilia care centers."
+    },
+    {
+     "src": "S8",
+     "quote": "Strong consensus was reached that emicizumab is effective for bleed prophylaxis and should be considered from the time of diagnosis (100% consensus)."
+    },
+    {
+     "src": "S2",
+     "quote": "However, the safety and efficacy of emicizumab in AHA is unknown and so this antibody should not be used in this group of patients outside of clinical trials."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "AHA is rare. It is estimated that about 1.5 people in every million develop it each year.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "AHA has an estimated incidence of 1.5/million/year and predominantly affects older patients"
+    }
+   ],
+   "value": "1.5 per million a year"
+  },
+  {
+   "text": "It mostly affects older people. In a large European registry, people were a median of 73.9 years old when it was diagnosed.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "At diagnosis, patients were a median of 73.9 years."
+    }
+   ],
+   "value": "73.9 years"
+  },
+  {
+   "text": "Bleeding under the skin, seen as large bruises, is the most common sign. It happens in about 80% of people.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "with subcutaneous bleeds being most common (observed in 80% of patients)"
+    }
+   ],
+   "value": "80%"
+  },
+  {
+   "text": "About half of people with AHA have another condition linked to it, most often another autoimmune condition or a cancer. In the other half, no cause is found.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Approximately half of patients with AHA have concomitant disorders, most often other autoimmune disorders or malignancy."
+    },
+    {
+     "src": "S7",
+     "quote": "It is idiopathic in 50% of cases"
+    }
+   ],
+   "value": "About half"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "These can be the first sign of AHA. Serious bleeding can happen even when the first bleeding seems mild. Guidelines say a haemophilia centre should be contacted as soon as possible.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Subcutaneous hematomas are characteristic of AHA and can be the first indication of the disease."
+    },
+    {
+     "src": "S5",
+     "quote": "patients remain at risk of spontaneous, life-threatening bleeding until the inhibitor has been eradicated [], even if the initial presentation is associated with mild or no bleeding."
+    },
+    {
+     "src": "S5",
+     "quote": "We recommend that physicians managing a patient with suspected or confirmed acquired hemophilia A, with or without bleeding, consult a hemophilia centre with expertise in managing inhibitors as soon as possible ."
+    }
+   ],
+   "sign": "New, large or spreading bruises, or bleeding that is hard to explain, in someone with no past bleeding problems"
+  },
+  {
+   "text": "This may be bleeding into a muscle. That can press on nerves and blood vessels (compartment syndrome). Early treatment to stop the bleeding may prevent this.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Compartment syndromes associated with neurovascular injury are also seen"
+    },
+    {
+     "src": "S2",
+     "quote": "Early hemostatic therapy may prevent compartment syndrome in most patients or even reverse symptoms of developing compartment syndrome."
+    }
+   ],
+   "sign": "A swollen, tense, painful arm or leg"
+  },
+  {
+   "text": "AHA can come back. Doctors are advised to ask people to watch for this while treatment is being reduced. People should know how to reach specialist services at any time of day or night.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Given the relapse rate, clinicians should counsel patients during weaning of immunosuppression to monitor for increased bruising or other signs of bleeding."
+    },
+    {
+     "src": "S5",
+     "quote": "Patients should be educated about how to report relevant symptoms and access specialist services on a 24-hour basis."
+    }
+   ],
+   "sign": "More bruising or other signs of bleeding while treatment is being reduced or after it has stopped"
+  },
+  {
+   "text": "These can be early signs of an allergic reaction that may become severe (anaphylaxis). The infusion should be stopped straight away and treatment given.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "Early signs of allergic reactions, which can progress to anaphylaxis, include angioedema, chest-tightness, dyspnea, hypotension, wheezing, urticaria, and pruritus. Immediately discontinue administration and initiate appropriate treatment if allergic or anaphylactic-type reactions occur."
+    }
+   ],
+   "sign": "Swelling, tight chest, breathlessness, wheezing, hives or itching during an OBIZUR infusion"
+  }
+ ],
+ "how": [
+  {
+   "text": "For reasons that are not yet known, the immune system starts making antibodies against the person's own factor VIII.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "AHA is caused by an autoimmune process during which autoantibodies directed against functional epitopes of coagulation factor VIII are formed."
+    },
+    {
+     "src": "S12",
+     "quote": "The precise trigger for the spontaneous production of neutralizing IgG antibodies to FVIII in patients with AHA is currently unknown."
+    }
+   ]
+  },
+  {
+   "text": "In about half of people no cause is found. In the rest it is linked to an autoimmune condition, cancer, pregnancy, infection or certain medicines.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "It is idiopathic in 50% of cases and is associated with autoimmune disease, malignancy, pregnancy, infection or certain medications in the other 50%."
+    }
+   ]
+  },
+  {
+   "text": "The antibodies block factor VIII, or make the body clear it faster. This leaves too little working factor VIII to form clots.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The autoantibodies partially or completely neutralize the activation or function, or accelerate the clearance, of factor VIII."
+    }
+   ]
+  },
+  {
+   "text": "Bleeding can then happen without an injury, usually into the skin and soft tissues.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Typically, bleeding episodes occur spontaneously and present with skin or soft-tissue bleeding in individuals with no personal or family history of bleeding."
+    }
+   ]
+  },
+  {
+   "text": "A blood clotting test called the APTT takes longer than normal. This often gives the first clue.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Patients typically present with an isolated prolonged activated partial thromboplastin time due to FVIII deficiency."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "AHA has been reported in children, but rarely: an estimated 0.045 cases per million per year. In a review of 42 children with acquired clotting antibodies, 28 had antibodies against factor VIII. Children respond to treatment more often than adults, and some get better on their own, for example when it is linked to an infection or antibiotics.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "pediatric cases have been reported with an estimated incidence of 0.045 per million per year."
+    },
+    {
+     "src": "S12",
+     "quote": "In a systematic review of 42 pediatric cases of acquired coagulation inhibitors, 28 were directed against FVIII"
+    },
+    {
+     "src": "S12",
+     "quote": "Pediatric patients have a higher response rate than adults, and some have spontaneous resolution (eg, when associated with infection or antibiotic use)."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Very rare in children"
+  },
+  {
+   "text": "About 1 to 5% of cases are diagnosed during pregnancy or within a year of giving birth. Common signs are bleeding into soft tissues and muscles, and vaginal bleeding.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In approximately 1−5% of cases, AHA is diagnosed during pregnancy or within 1 year following childbirth."
+    },
+    {
+     "src": "S12",
+     "quote": "In post-partum AHA, soft-tissue, muscular, and vaginal bleeding are the common presentations."
+    }
+   ],
+   "age": "Pregnancy and the year after birth",
+   "title": "Around childbirth"
+  },
+  {
+   "text": "AHA becomes more common with age. Each year it affects about 0.3 per million people aged 16 to 64, 9 per million aged 65 to 84, and 15 per million aged 85 and older.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The incidence per million per year increases with age from 0.3 in 16-64 year olds to 9 in 65-84 year olds and 15 in those aged 85 and older"
+    }
+   ],
+   "age": "Adults, especially 65 and over",
+   "title": "Most common in older adults"
+  }
+ ],
+ "body": [
+  {
+   "text": "Bleeding under the skin is the most common sign, seen in about 80% of people. Even a routine blood test from a vein can leave a large bruise.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "with subcutaneous bleeds being most common (observed in 80% of patients)"
+    },
+    {
+     "src": "S5",
+     "quote": "venipuncture commonly results in extensive subcutaneous bleeding"
+    }
+   ],
+   "part": "Skin",
+   "name": "Large bruises"
+  },
+  {
+   "text": "Bleeding into muscles happens in about 45% of people. Large muscle bleeds can press on nerves and blood vessels.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "followed by muscle, gastrointestinal, genitourinary, and retroperitoneal bleeds (in 45%, 21%, 9% and 9% of patients, respectively)"
+    },
+    {
+     "src": "S5",
+     "quote": "Compartment syndromes associated with neurovascular injury are also seen"
+    }
+   ],
+   "part": "Muscles",
+   "name": "Muscle bleeds"
+  },
+  {
+   "text": "Bleeding in the stomach or bowel happens in about 21% of people.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "followed by muscle, gastrointestinal, genitourinary, and retroperitoneal bleeds (in 45%, 21%, 9% and 9% of patients, respectively)"
+    }
+   ],
+   "part": "Gut",
+   "name": "Bleeding in the gut"
+  },
+  {
+   "text": "Bleeding from the urinary or genital tract happens in about 9% of people. Blood in the urine can be troublesome.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "followed by muscle, gastrointestinal, genitourinary, and retroperitoneal bleeds (in 45%, 21%, 9% and 9% of patients, respectively)"
+    },
+    {
+     "src": "S20",
+     "quote": "Hematuria may be troublesome."
+    }
+   ],
+   "part": "Urinary and genital tract",
+   "name": "Blood in the urine"
+  },
+  {
+   "text": "Bleeding deep in the back of the abdomen (retroperitoneal bleeding) happens in about 9% of people.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "followed by muscle, gastrointestinal, genitourinary, and retroperitoneal bleeds (in 45%, 21%, 9% and 9% of patients, respectively)"
+    }
+   ],
+   "part": "Back of the abdomen",
+   "name": "Retroperitoneal bleeding"
+  },
+  {
+   "text": "Nosebleeds, and even bleeding in the brain, can happen. In AHA these are more common than joint bleeds.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Extensive skin hematomas, severe muscle bleeding, retroperitoneal bleeding, epistaxis, hematuria, gastrointestinal bleeding, and even intracerebral bleeds are more frequent than joint bleeding."
+    }
+   ],
+   "part": "Nose and brain",
+   "name": "Nosebleeds and bleeding in the brain"
+  },
+  {
+   "text": "Unlike inherited haemophilia, bleeding into joints is much less common in AHA.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Joint bleeds, the hallmark of congenital hemophilia, are much less common in AHA."
+    }
+   ],
+   "part": "Joints",
+   "name": "Joint bleeds are uncommon"
+  },
+  {
+   "text": "When AHA happens around childbirth, the antibodies can pass across the placenta. This may cause bleeding in the newborn baby.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Transplacental passage of the IgG antibodies may result in bleeding in the neonate."
+    }
+   ],
+   "part": "Newborn baby",
+   "name": "Bleeding in the newborn"
+  }
+ ],
+ "checks": [
+  {
+   "text": "AHA can come back, so international recommendations advise regular factor VIII checks after remission. Factor VIII picks up a return better than the APTT test.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend follow-up after complete remission, using FVIII:C monitoring monthly during the first 6 months, every 2−3 months up to 12 months, and every 6 months during the second year and beyond, if possible (GRADE 1B) ."
+    },
+    {
+     "src": "S2",
+     "quote": "Monitoring of FVIII:C is more sensitive than APTT for detecting recurrence."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Factor VIII activity level",
+   "who": "",
+   "start": "After complete remission",
+   "repeat": "monthly during the first 6 months, every 2−3 months up to 12 months, and every 6 months during the second year and beyond, if possible"
+  },
+  {
+   "text": "Routine monitoring during treatment should include an examination and several blood tests.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Routine monitoring should include physical examination, hemogram, aPTT, FVIII activity and FVIII inhibitor titer assessments."
+    }
+   ],
+   "organ": "Whole body and blood",
+   "test": "Physical examination, blood count, APTT, factor VIII activity and inhibitor level",
+   "who": "Haemophilia specialist team",
+   "start": "During treatment",
+   "repeat": "Not stated"
+  },
+  {
+   "text": "During a sudden bleed, the bleeding should be checked often.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "During episodes of acute bleeding, assessment of bleeding locations and severity should be performed in short intervals (6–12 h)."
+    }
+   ],
+   "organ": "Bleeding sites",
+   "test": "Assessment of where the bleeding is and how severe it is",
+   "who": "Hospital team",
+   "start": "During a sudden bleed",
+   "repeat": "in short intervals (6 to 12 h)"
+  },
+  {
+   "text": "If pig-based factor VIII is a treatment option, testing for antibodies against it is recommended.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend testing for anti-porcine inhibitors using a modified Bethesda assay, if treatment with rpFVIII is an option (GRADE 1B) ."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Antibodies against pig (porcine) factor VIII",
+   "who": "Specialist laboratory",
+   "start": "When OBIZUR (recombinant porcine factor VIII) is being considered",
+   "repeat": "Not stated"
+  },
+  {
+   "text": "Factor VIII levels should be watched closely while this treatment is given.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend close monitoring of FVIII activity during therapy with rpFVIII (GRADE 1B) ."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Factor VIII activity",
+   "who": "Haemophilia specialist team",
+   "start": "During treatment with recombinant porcine factor VIII",
+   "repeat": "close monitoring"
+  },
+  {
+   "text": "These medicines can lower blood cell counts and raise the risk of infection, so close monitoring is needed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Close monitoring for leukopenia, thrombocytopenia, and infections is required during treatment with any cytotoxic agent."
+    }
+   ],
+   "organ": "Blood and immune system",
+   "test": "Checks for low white cells, low platelets and infections",
+   "who": "Haemophilia specialist team",
+   "start": "During treatment with a cytotoxic medicine such as cyclophosphamide",
+   "repeat": "Close monitoring"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Doctors should consider AHA when someone starts bleeding and has an unexplained long APTT clotting time. The other main clotting test, the prothrombin time (PT), is usually normal.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend that the diagnosis of AHA should be considered whenever an acute or recent onset of bleeding is accompanied by an unexplained prolonged APTT (GRADE 1B) ."
+    },
+    {
+     "src": "S5",
+     "quote": "The typical finding in patients with AHA is a prolonged aPTT with a normal prothrombin time (PT)."
+    }
+   ]
+  },
+  {
+   "text": "The diagnosis is confirmed by measuring factor VIII activity and the antibody (inhibitor) level, using the Bethesda test and/or an ELISA blood test.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend confirming a diagnosis of AHA by testing FVIII activity and inhibitor concentration using the Bethesda assay and/or an anti-FVIII ELISA (GRADE 1B) ."
+    }
+   ]
+  },
+  {
+   "text": "About 10% of people have no bleeding at first. So a long APTT (a clotting test) should never be ignored before surgery or other procedures.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Approximately 10% of patients do not present with bleeding and, therefore, a prolonged activated partial thromboplastin time should never be ignored prior to invasive procedures."
+    }
+   ]
+  },
+  {
+   "text": "A 'mixing test' (blending the patient's blood with normal blood) can miss AHA if it is not left for 1 to 2 hours at body temperature.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "A mixing study performed without incubation for 1-2 hours or at a lower temperature may result in correction of the aPTT and the diagnosis of AHA potentially missed."
+    }
+   ]
+  },
+  {
+   "text": "Blood-thinning medicines can also lengthen clotting tests, so their effect should be ruled out first. Many people with AHA are older and may be taking them.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "As most patients are older at diagnosis and probably being treated with anticoagulants for atrial fibrillation or arterial or venous thromboembolism, the effects of anticoagulants should be appropriately ruled out as a first step"
+    }
+   ]
+  },
+  {
+   "text": "The diagnosis is often delayed because many doctors have not seen AHA before. In a large European registry, a delayed diagnosis held up the start of treatment in 33.5% of people.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "AHA usually presents to clinicians without prior experience of the disease, therefore diagnosis is frequently delayed and bleeds under treated."
+    },
+    {
+     "src": "S18",
+     "quote": "Delayed diagnosis significantly impacted treatment initiation in 33.5%."
+    }
+   ]
+  },
+  {
+   "text": "The factor VIII level does not tell you how badly someone will bleed. People with higher levels can still bleed severely.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Risk of bleeding is not associated with factor VIII level; even patients with somewhat higher levels may develop severe bleeding."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Inherited haemophilia is caused by a change in the factor VIII gene. It starts at a young age, and joint bleeds are its hallmark. AHA happens in people without a personal or family history of bleeding, and joint bleeds are much less common.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "It must be distinguished from congenital hemophilia, which is an inherited disorder caused by mutations in the FVIII gene that presents at a young age and is characterized by a distinct bleeding phenotype."
+    },
+    {
+     "src": "S5",
+     "quote": "It is characterized by soft tissue bleeding in patients without a personal or family history of bleeding."
+    },
+    {
+     "src": "S2",
+     "quote": "Joint bleeds, the hallmark of congenital hemophilia, are much less common in AHA."
+    }
+   ],
+   "name": "Inherited (congenital) haemophilia A"
+  },
+  {
+   "text": "These conditions can also cause bleeding with a low factor VIII level, so they must be ruled out.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "However, differential diagnoses of low FVIII:C include von Willebrand disease, congenital hemophilia A and the acquired von Willebrand syndrome."
+    },
+    {
+     "src": "S9",
+     "quote": "Acquired von Willebrand syndrome is also associated with bleeding and low factor VIII levels so must be ruled out."
+    }
+   ],
+   "name": "Von Willebrand disease and acquired von Willebrand syndrome"
+  },
+  {
+   "text": "A lupus anticoagulant can also lengthen the APTT clotting test and can make factor VIII look falsely low. Special tests (the dilute Russell viper venom test and chromogenic factor VIII tests) help tell them apart. The two can also occur together.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Coagulation factor deficiencies or coagulation factor inhibitors, including autoantibodies, LA, or pharmacological anticoagulants, may result in a prolonged APTT."
+    },
+    {
+     "src": "S5",
+     "quote": "Tests for a lupus anticoagulant will be normal in the presence of a FVIII inhibitor, but a lupus anticoagulant may lead to artefactually low factor VIII levels and therefore mimic AHA []."
+    },
+    {
+     "src": "S12",
+     "quote": "The dilute Russell viper venom test (DRVVT) can be used for lupus anticoagulant testing and is not typically affected by FVIII inhibitors. Chromogenic FVIII activity assays are not sensitive to lupus anticoagulants."
+    },
+    {
+     "src": "S2",
+     "quote": "However, it should be noted that AHA and LA are both autoimmune disorders that can co-exist in the same patient."
+    }
+   ],
+   "name": "Lupus anticoagulant"
+  },
+  {
+   "text": "A long APTT is common and usually has other causes. Some, like factor XII deficiency, do not cause bleeding. Measuring factor VIII, IX and XI helps rule out a bleeding disorder.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "A prolonged APTT is not specific to FVIII deficiency; other causes of APTT prolongation are much more common."
+    },
+    {
+     "src": "S2",
+     "quote": "Measuring normal FVIII, factor IX (FIX) or factor XI (FXI) levels will exclude a bleeding diathesis in such cases and testing for conditions that prolong the APTT but do not pose a bleeding risk, such as lupus anticoagulant (LA) and factor XII deficiency, may be performed."
+    }
+   ],
+   "name": "Factor XII deficiency and other causes of a long APTT"
+  },
+  {
+   "text": "Heparin and other blood thinners can lengthen clotting times. Specific tests such as the thrombin clotting time and anti-Xa test show their effect.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "a prolonged thrombin clotting time is always a sign for effects of heparin or direct thrombin inhibitor drugs, and a positive anti-Xa test is a sign for low-molecular-weight heparins, heparinoids, fondaparinux, or direct factor Xa inhibitor drugs."
+    }
+   ],
+   "name": "Effects of blood-thinning medicines"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "A lab-made factor VIII based on the pig (porcine) version, which the antibodies often attack less. It is approved in the USA, Canada and Europe for bleeding in AHA. In the main study of 28 adults with serious bleeds, bleeding was controlled by the final dose in 24 (86%). Its safety and benefit have not been shown when antibodies against pig factor VIII are above 20 BU before treatment.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "OBIZUR, Antihemophilic Factor (Recombinant), Porcine Sequence, is an antihemophilic factor indicated for the on-demand treatment and control of bleeding episodes in adults with acquired hemophilia A."
+    },
+    {
+     "src": "S9",
+     "quote": "A recombinant porcine sequence factor VIII (rpFVIII) concentrate (Obizur ® ) was recently approved in the USA, Canada, and Europe for the treatment of bleeding in AHA [–] based on a prospective, open-label, phase II/III study in 28 adults with serious bleeding []"
+    },
+    {
+     "src": "S2",
+     "quote": "porcine plasma-derived FVIII concentrate was used extensively in the past for the treatment of AHA because anti-FVIII autoantibodies often exhibited low cross-reactivity with porcine FVIII. rpFVIII (susoctocog alfa) was assessed in a prospective, single-arm clinical study."
+    },
+    {
+     "src": "S2",
+     "quote": "The bleeding was controlled at the time of the final dose in 24/28 (86%) patients."
+    },
+    {
+     "src": "S34",
+     "quote": "Safety and efficacy of OBIZUR has not been established in patients with a baseline anti-porcine factor VIII inhibitor titer of greater than 20 BU."
+    },
+    {
+     "src": "S34",
+     "quote": "Development of inhibitory antibodies to OBIZUR has occurred and may result in a lack of efficacy."
+    },
+    {
+     "src": "S34",
+     "quote": "Five of the 19 (26%) developed anti-porcine factor VIII antibodies following exposure to OBIZUR."
+    },
+    {
+     "src": "S34",
+     "quote": "Hypersensitivity reactions, including anaphylaxis, may occur."
+    },
+    {
+     "src": "S34",
+     "quote": "The safety and efficacy of OBIZUR have not been established in pediatric patients."
+    }
+   ],
+   "name": "OBIZUR (recombinant porcine factor VIII, susoctocog alfa)",
+   "use": "Treating and controlling bleeding episodes in adults with AHA",
+   "watch": "New antibodies against it developed in 5 of 19 people in the trial (26%); such antibodies may stop it working. Allergic reactions can occur. Not established in children.",
+   "standing": "Approved"
+  },
+  {
+   "text": "A 'bypassing agent' that helps blood clot without needing factor VIII. It has been approved for many years for acquired haemophilia with inhibitors. In a European registry, bleeding was controlled in 93.0% with either rFVIIa or APCC. In a US registry, bleeding stopped in 85% of bleeding episodes treated with rFVIIa.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Bypassing agents improve hemostasis in patients with hemophilia and inhibitors, as well as in AHA, by bypassing the need for factor VIII to generate sufficient thrombin."
+    },
+    {
+     "src": "S9",
+     "quote": "rhFVIIa has been approved for many years for the treatment of patients with congenital and acquired hemophilia with inhibitors"
+    },
+    {
+     "src": "S3",
+     "quote": "Bleeding control was similar between rFVIIa and aPCC (93.0%; P = 1)."
+    },
+    {
+     "src": "S28",
+     "quote": "Physician-rated efficacy of rFVIIa for each bleeding episode was reported as 'bleeding stopped' in 85% of bleeding episodes"
+    },
+    {
+     "src": "S2",
+     "quote": "In EACH2, thrombotic events were reported in 5/174 (2.9%) patients in association with rFVIIa treatment."
+    },
+    {
+     "src": "S2",
+     "quote": "Any hemostatic treatment is associated with a risk of arterial and thrombotic events, particularly in elderly patients and those with risk factors or recent thromboembolic events."
+    },
+    {
+     "src": "S12",
+     "quote": "Neither rVIIa nor aPCC can be monitored with standard laboratory assays"
+    }
+   ],
+   "name": "Recombinant activated factor VII (rFVIIa, NovoSeven)",
+   "use": "Treating bleeding",
+   "watch": "Blood clots in vessels: reported in 2.9% (5 of 174) of treated people in a European registry, with higher risk in older people. It cannot be checked with standard blood tests.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Another bypassing agent, approved for many years for acquired haemophilia with inhibitors. In a European registry it controlled bleeding as well as rFVIIa (93.0%).",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "APCC has been approved for many years for the treatment of patients with congenital and acquired hemophilia with inhibitors"
+    },
+    {
+     "src": "S3",
+     "quote": "Bleeding control was similar between rFVIIa and aPCC (93.0%; P = 1)."
+    },
+    {
+     "src": "S2",
+     "quote": "In EACH2, thrombotic events with APCC were reported in 3/63 (4.8%) patients."
+    },
+    {
+     "src": "S2",
+     "quote": "APCC is contraindicated in patients with signs of disseminated intravascular coagulation."
+    }
+   ],
+   "name": "Activated prothrombin complex concentrate (APCC, FEIBA)",
+   "use": "Treating bleeding",
+   "watch": "Blood clots: reported in 4.8% (3 of 63) in a European registry. It must not be used with signs of a clotting problem called DIC.",
+   "standing": "Approved"
+  },
+  {
+   "text": "These worked less well than bypassing agents: in a matched European registry comparison, bleeding was controlled in 68.3% compared with 93.3%. Human factor VIII is suggested only if other options are unavailable or not working and the inhibitor level is low.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Propensity score matching was applied to allow unbiased comparison between treatment groups. Bleeding control was significantly higher in patients treated with bypassing agents versus FVIII/DDAVP (93.3% vs 68.3%; P = .003)."
+    },
+    {
+     "src": "S2",
+     "quote": "We suggest the use of recombinant or plasma-derived human FVIII concentrates only if bypassing agents or rpFVIII are unavailable or ineffective and the inhibitor titer is low. We recommend against the use of desmopressin (GRADE 1B) ."
+    },
+    {
+     "src": "S2",
+     "quote": "There may be a risk of fluid overload, heart failure and severe hyponatremia with desmopressin and it should not, therefore, be used in elderly patients."
+    }
+   ],
+   "name": "Human factor VIII concentrates and desmopressin",
+   "use": "Treating bleeding when other options are unavailable",
+   "watch": "International recommendations advise against desmopressin. It may cause fluid overload, heart failure and very low sodium, and should not be used in older people.",
+   "standing": "In use"
+  },
+  {
+   "text": "A medicine called an anti-fibrinolytic. A form put directly on the bleeding area may be used for some types of bleeding.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Some controversy persists regarding the use of anti-fibrinolytic agents in conjunction with bypassing agents."
+    },
+    {
+     "src": "S2",
+     "quote": "We, therefore, suggest caution when combining tranexamic acid with bypassing agents. Topical tranexamic acid may be used as an alternative for some types of bleeding."
+    },
+    {
+     "src": "S12",
+     "quote": "Case reports support the use of the anti-fibrinolytic agent tranexamic acid either in combination with rVIIa or aPCC. However, combination therapy may increase thrombotic risk, and clinicians must consider the risks and benefits for each patient."
+    }
+   ],
+   "name": "Tranexamic acid",
+   "use": "Extra help with bleeding",
+   "watch": "Caution is advised when it is combined with bypassing agents, as the combination may raise the risk of clots.",
+   "standing": "In use"
+  },
+  {
+   "text": "Steroids are one of the immune treatments used to remove the antibodies. They are suggested for up to 4 to 6 weeks and then slowly reduced. In a European registry of 331 people, 48% on steroids alone reached stable complete remission.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Autoantibody eradication can be achieved with immunosuppressive therapy, including corticosteroids, cyclophosphamide and rituximab, or combinations thereof."
+    },
+    {
+     "src": "S2",
+     "quote": "For corticosteroid therapy, we suggest prednisolone or prednisone at a dose of 1 mg/kg/day PO for a maximum of 4−6 weeks (followed by tapered withdrawal)"
+    },
+    {
+     "src": "S19",
+     "quote": "data from 331 patients entered into the prospective EACH2 registry were analyzed"
+    },
+    {
+     "src": "S19",
+     "quote": "Steroids combined with cyclophosphamide resulted in more stable complete remission (70%), defined as inhibitor undetectable, factor VIII more than 70 IU/dL and immunosuppression stopped, than steroids alone (48%) or rituximab-based regimens (59%)."
+    },
+    {
+     "src": "S12",
+     "quote": "Corticosteroids Prednisone 1 mg/kg PO daily, tapered as factor VIII increases -Immunosuppressive, consider PCP prophylaxis with prolonged use -Agitation/mood disorders -Elevated blood glucose"
+    }
+   ],
+   "name": "Corticosteroids (prednisolone or prednisone)",
+   "use": "Calming the immune system to remove the antibodies",
+   "watch": "Can cause agitation or mood changes and raised blood sugar.",
+   "standing": "In use"
+  },
+  {
+   "text": "A stronger immune-suppressing medicine. In a European registry of 331 people, 70% given steroids plus cyclophosphamide reached stable complete remission, compared with 48% on steroids alone. It is suggested with steroids from the start when factor VIII is very low or the inhibitor is high.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Steroids combined with cyclophosphamide resulted in more stable complete remission (70%), defined as inhibitor undetectable, factor VIII more than 70 IU/dL and immunosuppression stopped, than steroids alone (48%) or rituximab-based regimens (59%)."
+    },
+    {
+     "src": "S19",
+     "quote": "data from 331 patients entered into the prospective EACH2 registry were analyzed"
+    },
+    {
+     "src": "S2",
+     "quote": "We suggest combining corticosteroids with rituximab or a cyto toxic agent for first-line therapy in patients with FVIII <1 IU/dL or inhibitor titer >20 BU (GRADE 2B) ."
+    },
+    {
+     "src": "S23",
+     "quote": "A total of 143 patients (median age 73 years; 52.4% male) were included"
+    },
+    {
+     "src": "S23",
+     "quote": "Infections, the most important adverse event, occurred significantly more often with steroid combination therapy compared to steroids alone (38.7% vs 10.6%; P = .001)."
+    },
+    {
+     "src": "S2",
+     "quote": "These agents should not be used in pregnancy or in women who are breastfeeding."
+    },
+    {
+     "src": "S2",
+     "quote": "because of the potential of these drugs to reduce fertility and cause embryotoxicity"
+    }
+   ],
+   "name": "Cyclophosphamide",
+   "use": "Added to steroids to remove the antibodies",
+   "watch": "More infections: in a Dutch study of 143 people, infections were more common with combination treatment (38.7% compared with 10.6% on steroids alone). It should not be used in pregnancy or when breastfeeding, and it may reduce fertility.",
+   "standing": "In use"
+  },
+  {
+   "text": "Not licensed for AHA, but suggested in some situations. In a small study of 10 people given rituximab, 8 reached complete remission. In a European registry, rituximab-based treatment took about twice as long to work as steroids with or without cyclophosphamide.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Although not licensed for the treatment of AHA, we suggest adding rituximab to first-line IST in patients with poor prognostic markers, in those with contraindications against corticosteroids, or as second-line therapy."
+    },
+    {
+     "src": "S21",
+     "quote": "The activity and safety profile of selective B-cell depletion with rituximab, an anti-CD20 monoclonal antibody, were evaluated in 10 patients with acquired hemophilia."
+    },
+    {
+     "src": "S21",
+     "quote": "Eight patients with Factor VIII (FVIII) inhibitor titers between 4 and 96 Bethesda units per milliliter (BU/mL) achieved a complete remission"
+    },
+    {
+     "src": "S19",
+     "quote": "The median time to complete remission was approximately 5 weeks for steroids with or without cyclophosphamide; rituximab-based regimens required approximately twice as long."
+    },
+    {
+     "src": "S12",
+     "quote": "Rituximab* 375 mg/m 2 IV weekly x 4 -Immunosuppression, increased risk of viral infections -Hepatitis B reactivation"
+    }
+   ],
+   "name": "Rituximab",
+   "use": "Removing the antibodies, first-line with steroids in higher-risk people or as second-line",
+   "watch": "Higher risk of viral infections and of hepatitis B becoming active again.",
+   "standing": "In use"
+  },
+  {
+   "text": "A medicine injected under the skin that acts like factor VIII. The US FDA has approved it for moderate to severe inherited (congenital) haemophilia A, not for AHA. In a trial of 12 people with AHA on immune treatment, no major bleeds happened during emicizumab treatment. A German and Austrian expert consensus says it should be considered from diagnosis. It cannot treat a bleed that is already happening.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Emicizumab is Food and Drug Administration (FDA) approved for patients with moderate-severe congenital HA."
+    },
+    {
+     "src": "S12",
+     "quote": "We currently recommend the use of emicizumab in AHA only in the clinical trial setting until more data are available regarding its safety and efficacy in AHA."
+    },
+    {
+     "src": "S8",
+     "quote": "Emicizumab is a bispecific antibody that mimics the function of activated FVIII irrespective of the presence of neutralizing antibodies."
+    },
+    {
+     "src": "S22",
+     "quote": "12 patients on immunosuppressive therapy were enrolled, and 11 of them (91.7%) completed emicizumab treatment."
+    },
+    {
+     "src": "S22",
+     "quote": "During emicizumab treatment, no major bleeds occurred in any patient."
+    },
+    {
+     "src": "S8",
+     "quote": "A Delphi procedure was conducted among 33 experts from 16 German and Austrian hemophilia care centers."
+    },
+    {
+     "src": "S8",
+     "quote": "Strong consensus was reached that emicizumab is effective for bleed prophylaxis and should be considered from the time of diagnosis (100% consensus)."
+    },
+    {
+     "src": "S9",
+     "quote": "Disadvantages include that therapeutic levels are reached after 3 weeks when administered subcutaneously, and acute bleedings cannot be treated this way."
+    },
+    {
+     "src": "S9",
+     "quote": "combination with APCC is strictly contraindicated because of the high risk of (lethal) thrombotic microangiopathy []"
+    },
+    {
+     "src": "S22",
+     "quote": "One asymptomatic, nonserious deep vein thrombosis was discovered"
+    },
+    {
+     "src": "S27",
+     "quote": "Two patients developed anti-emicizumab antibodies, one of whom showed accelerated emicizumab clearance."
+    }
+   ],
+   "name": "Emicizumab",
+   "use": "Preventing bleeds",
+   "watch": "Must never be combined with APCC. One person in the trial had a blood clot in a deep vein that caused no symptoms. Two people developed antibodies against emicizumab.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Reported in a small group of 11 people. Of 7 given it with prednisolone first, 1 had complete and 5 had partial remission.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Recently, the use of mycophenolate mofetil (MMF) was reported in a retrospective collection of 11 AHA patients."
+    },
+    {
+     "src": "S2",
+     "quote": "Among seven patients given MMF together with prednisolone as first-line IST, one complete and five partial remissions were achieved after 4 to 77 weeks"
+    },
+    {
+     "src": "S12",
+     "quote": "Myelosuppression, most commonly neutropenia, which typically resolved with dose-reduction"
+    }
+   ],
+   "name": "Mycophenolate mofetil (MMF)",
+   "use": "Removing the antibodies",
+   "watch": "Can lower blood counts, most often white cells, which usually improved when the dose was lowered.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of 11 people treated with these plus steroids, 10 responded.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Pardos-Gea et al performed a prospective study of 11 patients with AHA treated with calcineurin inhibitors (tacrolimus or cyclosporine) and corticosteroids in the first-line setting."
+    },
+    {
+     "src": "S12",
+     "quote": "They reported responses in 10 out of the 11 patients with one patient experiencing a major side effect (hypertensive posterior progressive encephalopathy)."
+    },
+    {
+     "src": "S12",
+     "quote": "If calcineurin inhibitors are used, clinicians must monitor closely for renal toxicity and hypertensive complications, particularly in elderly patients with AHA."
+    }
+   ],
+   "name": "Calcineurin inhibitors (tacrolimus or ciclosporin)",
+   "use": "Removing the antibodies",
+   "watch": "One person had a major side effect affecting the brain linked to high blood pressure. Kidneys and blood pressure need close watching, especially in older people.",
+   "standing": "In use"
+  },
+  {
+   "text": "A procedure that filters the antibodies out of the blood. In one approach (the modified Bonn-Malmö protocol), it removed the inhibitor in a median of 3 days. It is suggested only for very severe bleeding or when other treatment has not worked.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Inhibitors were eliminated after a median of 3 days. Whether the overall response rate is superior to that achieved with IST alone remains unclear"
+    },
+    {
+     "src": "S2",
+     "quote": "We, therefore, suggest that this protocol is used only in patients with particularly severe bleeding or those who are resistant to other therapy."
+    },
+    {
+     "src": "S9",
+     "quote": "the use of immunoadsorption in AHA has almost ceased in most centers"
+    }
+   ],
+   "name": "Immunoadsorption",
+   "use": "Rapidly removing antibodies from the blood",
+   "watch": "Its use has almost stopped in most centres. It is not clear whether it works better overall than immune treatment alone.",
+   "standing": "In use"
+  },
+  {
+   "text": "Even small procedures can cause serious bleeding. Guidelines recommend giving a bypassing agent or pig-based factor VIII to cover them, and delaying procedures where possible.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend the prophylactic use of bypassing agents or rpFVIII to cover minor or major invasive procedures (GRADE 1B) ."
+    },
+    {
+     "src": "S2",
+     "quote": "therefore, particular caution should be exercised during all procedures and surgery and, if possible, they should be delayed until after the inhibitor has been eradicated."
+    },
+    {
+     "src": "S2",
+     "quote": "Fasciotomy for intramuscular bleeds should be avoided because this can result in uncontrolled bleeding."
+    }
+   ],
+   "name": "Bleeding cover for necessary procedures",
+   "use": "Preventing bleeding during operations or other procedures",
+   "watch": "Cutting open a muscle to relieve pressure (fasciotomy) should be avoided because it can cause uncontrolled bleeding.",
+   "standing": "In use"
+  },
+  {
+   "text": "Once factor VIII is normal again, clot prevention is recommended, following American Society of Hematology guidelines. Blood thinners needed for other reasons can then be started.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend thromboprophylaxis according to ASH guidelines if FVIII:C has returned to normal levels. If indicated, therapy with anti-platelet drugs or oral anticoagulants should be initiated, after normal FVIII:C levels have been achieved (GRADE 1C) ."
+    }
+   ],
+   "name": "Clot prevention after recovery",
+   "use": "Preventing blood clots once factor VIII is back to normal",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A small single-centre study planning to enrol 20 people with AHA who are bleeding. It is not yet recruiting.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "A Study of Bometase Alfa for Bleeding Control in Acquired Hemophilia A. Status: NOT_YET_RECRUITING."
+    },
+    {
+     "src": "S33",
+     "quote": "This is a single-center, prospective, single-arm, exploratory study designed to evaluate the efficacy and safety of Bometase Alfa for the on-demand treatment of bleeding episodes in patients with acquired hemophilia A."
+    },
+    {
+     "src": "S33",
+     "quote": "A total of 20 patients with acquired hemophilia A experiencing bleeding events will be enrolled."
+    },
+    {
+     "src": "S33",
+     "quote": "Treatment will be discontinued once hemostasis is achieved or if symptoms suggestive of arterial thrombosis occur"
+    }
+   ],
+   "name": "Bometase alfa (study)",
+   "use": "Treating bleeding episodes",
+   "watch": "Treatment in the study will stop if signs of a clot in an artery appear.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Two studies are recruiting: a survey of susoctocog alfa in Japan and a study of OBIZUR in South Korea. They look at side effects and how well the medicine controls bleeding. The South Korea study also looks at how it is used in routine practice.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "A Survey of Susoctocog Alfa (Genetical Recombination) in Participants With Acquired Haemophilia A. Status: RECRUITING."
+    },
+    {
+     "src": "S30",
+     "quote": "This study is a survey in Japan of Susoctocog Alfa (Genetical Recombination) intravenous injection used to treat participants with bleeding events of acquired Haemophilia A (AHA)."
+    },
+    {
+     "src": "S30",
+     "quote": "The main aim of the study is to check for side effects related from Susoctocog Alfa (Genetical Recombination) intravenous injection and to check if Susoctocog Alfa (Genetical Recombination) intravenous injection improves bleeding events of AHA."
+    },
+    {
+     "src": "S32",
+     "quote": "A Study of OBIZUR in Adults With Acquired Hemophilia A (AHA) in South Korea. Status: RECRUITING."
+    },
+    {
+     "src": "S32",
+     "quote": "The main aim of the study is to learn how safe OBIZUR is in adults with AHA. Other aims are to see how effective OBIZUR is to control bleeding and how treatment is used in a routine clinical practice setting."
+    }
+   ],
+   "name": "Susoctocog alfa and OBIZUR studies in Japan and South Korea",
+   "use": "Watching side effects and bleeding control",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "'Acquired' means people are not born with this condition and do not have a family history of it. It must be told apart from inherited haemophilia, which is caused by changes in the factor VIII gene.",
+   "evidence": [
+    {
+     "src": "S32",
+     "quote": "Acquired means that people are not born with this condition or have a family history of blood clotting conditions."
+    },
+    {
+     "src": "S5",
+     "quote": "It must be distinguished from congenital hemophilia, which is an inherited disorder caused by mutations in the FVIII gene"
+    }
+   ],
+   "q": "Is it inherited? Can my children get it from me?"
+  },
+  {
+   "text": "Some studies have linked certain gene variations, including immune system (HLA) types, with AHA.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Genetic investigations have associated polymorphisms in CTLA4, non-hemophilic F8 gene variants, and human leukocyte antigen (HLA) DRB1*16 and DQB1*0502 with AHA."
+    }
+   ],
+   "q": "Do genes play any part?"
+  },
+  {
+   "text": "The antibodies can cross the placenta and may cause bleeding in a newborn baby.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Transplacental passage of the IgG antibodies may result in bleeding in the neonate."
+    }
+   ],
+   "q": "Can the baby be affected if it happens around pregnancy?"
+  },
+  {
+   "text": "Among 42 women with pregnancy-related AHA in a European registry, treatment worked about as well as in others, and relapse seemed uncommon (2 women).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Hemostatic therapy and the response to it were similar in 42 women with pregnancy-associated AHA as compared with other patients in the EACH2 registry."
+    },
+    {
+     "src": "S2",
+     "quote": "the risk of relapse appeared to be low (2 patients)"
+    }
+   ],
+   "q": "Does pregnancy-related AHA respond differently to treatment?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Even small procedures can cause serious bleeding, so procedures are avoided unless essential and unable to wait. Injections into muscle should not be given. Blood tests, drips and blood-pressure cuffs should be kept to a minimum.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Patients with AHA should not be subjected to invasive procedures, unless these are essential and cannot be delayed, because uncontrollable bleeding may result from even minor procedures."
+    },
+    {
+     "src": "S5",
+     "quote": "Intramuscular injections are contraindicated."
+    },
+    {
+     "src": "S5",
+     "quote": "Venipuncture, the placement of a venous cannula and measurement of blood pressure may also lead to severe bleeding and should be kept to a minimum."
+    }
+   ],
+   "title": "Avoiding injury and unnecessary procedures"
+  },
+  {
+   "text": "People may be followed up as outpatients, unless they are bleeding or have many other health problems.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Patients may be monitored on an outpatient basis, except in the presence of bleeding or high comorbidity."
+    }
+   ],
+   "title": "Being cared for at home"
+  },
+  {
+   "text": "Cyclophosphamide-type medicines need careful thought in women who may want children, because they may reduce fertility and harm an unborn baby. Emicizumab can cross the placenta, which matters for women thinking about a future pregnancy. There are no data on OBIZUR in pregnancy.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "except for more careful consideration regarding the use of cytotoxic agents in women of childbearing age because of the potential of these drugs to reduce fertility and cause embryotoxicity."
+    },
+    {
+     "src": "S2",
+     "quote": "in women who are considering use of hormonal therapy or future pregnancy, as emicizumab is an IgG4 antibody and may therefore be transferred across the placenta."
+    },
+    {
+     "src": "S34",
+     "quote": "There are no data with OBIZUR use in pregnant women to inform a drug-associated risk."
+    }
+   ],
+   "title": "Pregnancy and fertility"
+  },
+  {
+   "text": "Steroid treatment can cause agitation or mood changes. Immune treatment can have serious side effects, and severe mental health effects (psychosis) have been reported.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Corticosteroids Prednisone 1 mg/kg PO daily, tapered as factor VIII increases -Immunosuppressive, consider PCP prophylaxis with prolonged use -Agitation/mood disorders"
+    },
+    {
+     "src": "S9",
+     "quote": "However, immunosuppression may be associated with severe side effects, which limits the benefits for patients."
+    },
+    {
+     "src": "S9",
+     "quote": "Leukopenia, severe infections and sepsis, thrombocytopenia, steroid-induced diabetes, and psychosis have been reported"
+    }
+   ],
+   "title": "Mood and wellbeing"
+  },
+  {
+   "text": "Being ill and immobile raises the risk of blood clots. In a small emicizumab trial, 6 people started rehabilitation during treatment with no bleeds from it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Acute illness and immobility in bleeding patients with AHA is a risk factor for thromboembolism"
+    },
+    {
+     "src": "S27",
+     "quote": "Six patients started their first rehabilitation sessions during emicizumab treatment and no rehabilitation-related bleeds occurred."
+    }
+   ],
+   "title": "Moving and rehabilitation"
+  },
+  {
+   "text": "Many people with AHA are older and may already take blood thinners. In a Spanish registry, about a third of people were on them when diagnosed. Guidelines say blood thinners that are needed should be started again once factor VIII is back to normal.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Patients with AHA are often elderly; comorbidities and medications, such as antiplatelet agents and anticoagulants, may influence the clinical picture and require an individualized therapeutic approach."
+    },
+    {
+     "src": "S6",
+     "quote": "The Spanish Acquired Hemophilia A (AHA) Registry is intended to update the status of AHA in Spain."
+    },
+    {
+     "src": "S6",
+     "quote": "Thirty-four percent of patients were on antithrombotic therapy at diagnosis."
+    },
+    {
+     "src": "S2",
+     "quote": "If indicated, therapy with anti-platelet drugs or oral anticoagulants should be initiated, after normal FVIII:C levels have been achieved (GRADE 1C) ."
+    }
+   ],
+   "title": "Older age and blood thinners"
+  },
+  {
+   "text": "AHA can come back. After all immune treatment stops, an estimated 25% of people have a relapse, at a median of 14.7 weeks.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "After complete cessation of immunosuppressive therapy, an estimated 25% of patients will experience a relapse with a median time to relapse of 14.7 weeks (IQR 2.9–66.6 weeks)."
+    }
+   ],
+   "title": "After treatment ends"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should everyone have immune-suppressing treatment?",
+   "a": {
+    "text": "International recommendations advise immune treatment for all people with AHA, with extra caution in frail people.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "We recommend IST in all patients with AHA. However, particular caution should be exercised in frail patients (GRADE 1B) ."
+     }
+    ]
+   },
+   "b": {
+    "text": "A small study from one hospital followed 16 people who were given almost no immune treatment. It found the condition can sometimes go away on its own. Its authors argued there is no mandate for immune treatment.",
+    "evidence": [
+     {
+      "src": "S20",
+      "quote": "This study is one institution's results with 16 such patients followed up over an average of 31 months"
+     },
+     {
+      "src": "S20",
+      "quote": "It describes the largest group from a single institution receiving essentially no immunosuppressive agents, yet has one of the better overall results."
+     },
+     {
+      "src": "S20",
+      "quote": "We conclude that this hemorrhagic diathesis is clinically distinct, less fatal than usually perceived, and may undergo spontaneous remission."
+     },
+     {
+      "src": "S20",
+      "quote": "Clearly, there is no mandate for any particular therapeutic regimen, such as immunosuppression, in the attempt to rid the patient of the antibody."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should emicizumab be used outside trials?",
+   "a": {
+    "text": "International recommendations said emicizumab should not be used in AHA outside clinical trials, because its safety and benefit in AHA were unknown.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "However, the safety and efficacy of emicizumab in AHA is unknown and so this antibody should not be used in this group of patients outside of clinical trials."
+     }
+    ]
+   },
+   "b": {
+    "text": "A consensus of German and Austrian experts says emicizumab works to prevent bleeds and should be considered from the time of diagnosis.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "A Delphi procedure was conducted among 33 experts from 16 German and Austrian hemophilia care centers."
+     },
+     {
+      "src": "S8",
+      "quote": "Strong consensus was reached that emicizumab is effective for bleed prophylaxis and should be considered from the time of diagnosis (100% consensus)."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Can desmopressin be used for bleeding?",
+   "a": {
+    "text": "One consensus said desmopressin may help with minor bleeds when the inhibitor level is very low.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Desmopressin (DDAVP) at a dose of 0.3 mcg/kg intravenously may be useful in the context of minor bleeding episodes and very low titer inhibitors"
+     }
+    ]
+   },
+   "b": {
+    "text": "International recommendations advise against desmopressin.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "We recommend against the use of desmopressin (GRADE 1B) ."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Steroids alone or combined treatment first?",
+   "a": {
+    "text": "In a European registry of 331 people, steroids plus cyclophosphamide gave more stable remission than steroids alone.",
+    "evidence": [
+     {
+      "src": "S19",
+      "quote": "data from 331 patients entered into the prospective EACH2 registry were analyzed"
+     },
+     {
+      "src": "S19",
+      "quote": "Propensity score-matched analysis controlling for age, sex, factor VIII level, inhibitor titer, and underlying etiology confirmed that stable remission was more likely with steroids and cyclophosphamide than steroids alone"
+     }
+    ]
+   },
+   "b": {
+    "text": "International recommendations suggest steroids alone for people whose factor VIII is not very low and whose antibody level is not high. This is because the benefit of stronger treatment is uncertain and its infection risk currently outweighs the bleeding risk.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "In all other patients (i.e., those with FVIII ≥1% and inhibitor ≤20 BU), we suggest using steroids alone, because the benefit of more intense regimens is uncertain, and the risk of infectious complications currently exceeds the risk of bleeding."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Are men and women affected equally?",
+   "a": {
+    "text": "One review says males and females are equally affected.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "males and females are equally affected."
+     }
+    ]
+   },
+   "b": {
+    "text": "Another source says men are affected slightly more often than women.",
+    "evidence": [
+     {
+      "src": "S9",
+      "quote": "Male patients have a slightly higher incidence than females."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Is a haemophilia centre involved in our care, and how do we contact them at any time?",
+    "What tests have been done to confirm this, and what other conditions have been ruled out?",
+    "Has anything been found that might have triggered it?",
+    "Which procedures or injections should we avoid or check with you first?"
+   ]
+  },
+  {
+   "when": "During treatment",
+   "qs": [
+    "Which medicine are you using to control bleeding, and why that one?",
+    "What immune treatment do you recommend, and what side effects should we look out for?",
+    "How will we know if the treatment is working?",
+    "What should we do if new bruising, swelling or bleeding appears?"
+   ]
+  },
+  {
+   "when": "After remission",
+   "qs": [
+    "How often will blood tests be needed, and for how long?",
+    "What signs could mean it is coming back?",
+    "When can any blood-thinning medicines be restarted?",
+    "Is there anything we should think about before a future pregnancy or operation?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "What triggers the immune system to make these antibodies is not yet known.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The precise trigger for the spontaneous production of neutralizing IgG antibodies to FVIII in patients with AHA is currently unknown."
+    }
+   ]
+  },
+  {
+   "text": "There are no studies comparing treatments directly, so the best way to remove the antibodies is not known.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Comparative clinical studies to support treatment recommendations for AHA do not exist"
+    },
+    {
+     "src": "S5",
+     "quote": "The optimal strategy for inhibitor eradication is unknown."
+    }
+   ]
+  },
+  {
+   "text": "The best dose and monitoring for pig-based factor VIII still need more study.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The optimal dosing and monitoring of rpFVIII require further study."
+    }
+   ]
+  },
+  {
+   "text": "How often to check blood after remission is not well defined.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The optimal frequency of monitoring PTT and/or FVIII levels following CR is not well defined."
+    }
+   ]
+  },
+  {
+   "text": "There are no studies on preventing blood clots in people recovering from AHA.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "although there are no studies into thromboprophylaxis in the context of patients recovering from AHA."
+    }
+   ]
+  },
+  {
+   "text": "It is not known whether OBIZUR could harm an unborn baby.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "It is also not known whether OBIZUR can cause fetal harm when administered to a pregnant woman or can affect reproduction capacity."
+    }
+   ]
+  }
+ ]
+}

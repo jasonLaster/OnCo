@@ -1,0 +1,1265 @@
+{
+ "orpha": "314419",
+ "slug": "ameloblastoma",
+ "name": "Ameloblastoma",
+ "synonyms": [],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:314419",
+   "url": "https://www.orpha.net/en/disease/detail/314419",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Effiom 2018: Ameloblastoma: current etiopathological concepts and management",
+   "url": "https://doi.org/10.1111/odi.12646",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "McClary 2016: Ameloblastoma: a clinical review and trends in management",
+   "url": "https://doi.org/10.1007/s00405-015-3631-8",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Pogrel 2009: Is there a role for enucleation in the management of ameloblastoma?",
+   "url": "https://doi.org/10.1016/j.ijom.2009.02.018",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Sampson 1999: Management of mandibular ameloblastoma: the clinical basis for a treatment algorithm",
+   "url": "https://doi.org/10.1016/s0278-2391(99)90328-2",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Hendra 2020: Global incidence and profile of ameloblastoma: A systematic review and meta-analysis",
+   "url": "https://doi.org/10.1111/odi.13031",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Hendra 2019: Radical vs conservative treatment of intraosseous ameloblastoma: Systematic review and meta-analysis",
+   "url": "https://doi.org/10.1111/odi.13014",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Almeida 2016: Recurrence rate following treatment for primary multicystic ameloblastoma: systematic review and meta-analysis",
+   "url": "https://doi.org/10.1016/j.ijom.2015.12.016",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Ghai 2022: Ameloblastoma: An Updated Narrative Review of an Enigmatic Tumor",
+   "url": "https://doi.org/10.7759/cureus.27734",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Fuchigami 2021: Molecular biological findings of ameloblastoma",
+   "url": "https://doi.org/10.1016/j.jdsr.2020.12.003",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Neagu 2019: Surgical management of ameloblastoma. Review of literature",
+   "url": "https://doi.org/10.4317/jced.55452",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Chae 2015: Establishing the natural history and growth rate of ameloblastoma with implications for management: systematic review and meta-analysis",
+   "url": "https://doi.org/10.1371/journal.pone.0117241",
+   "kind": "study"
+  },
+  "S17": {
+   "label": "Larsson 1978: Ameloblastoma of the jaws. An analysis of a consecutive series of all cases reported to the Swedish Cancer Registry during 1958--1971",
+   "url": "https://doi.org/10.1111/j.1699-0463.1978.tb02054.x",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Hayashi 2002: Dynamic multislice helical CT of ameloblastoma and odontogenic keratocyst: correlation between contrast enhancement and angiogenesis",
+   "url": "https://doi.org/10.1097/00004728-200211000-00011",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Li 2014: Assessment of quality of life in giant ameloblastoma adolescent patients who have had mandible defects reconstructed with a free fibula flap",
+   "url": "https://doi.org/10.1186/1477-7819-12-201",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Pappalardo 2018: Long-term outcome of patients with or without osseointegrated implants after resection of mandibular ameloblastoma and reconstruction with vascularized bone graft: Functional assessment and quality of life",
+   "url": "https://doi.org/10.1016/j.bjps.2018.03.008",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Zhu 2014: Assessment of quality of life and sociocultural aspects in patients with ameloblastoma after immediate mandibular reconstruction with a fibular free flap",
+   "url": "https://doi.org/10.1016/j.bjoms.2013.10.012",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "de 2022: Surgical Treatment of Ameloblastoma: How Does It Impact the Oral Health-Related Quality of Life? A Systematic Review",
+   "url": "https://doi.org/10.1016/j.joms.2022.03.003",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Gasparro 2024: The Effect of Conservative vs. Radical Treatment of Ameloblastoma on Recurrence Rate and Quality of Life: An Umbrella Review",
+   "url": "https://doi.org/10.3390/jcm13175339",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Lawal 2016: Quality of life of patients surgically treated for ameloblastoma",
+   "url": "https://doi.org/10.4103/0300-1652.182069",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Akinshipo 2025: Time to Recurrence of Ameloblastoma and Associated Factors in a Multi-institutional Black Patient Cohort",
+   "url": "https://doi.org/10.1007/s40615-024-01927-z",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Gordy 1996: Growth of an ameloblastoma during pregnancy: opportunity lost?",
+   "url": "https://doi.org/10.1111/j.1754-4505.1996.tb00860.x",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Leite-Lima 2024: Surgical management of conventional ameloblastoma: a retrospective cohort study over the past 21 years",
+   "url": "https://doi.org/10.1007/s10006-024-01296-1",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Simon 2005: Evaluation of quality of life among patients after extirpation of mandibular ameloblastoma",
+   "url": "https://doi.org/10.4314/eamj.v82i6.9304",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "NCT07306962: Virtual Lesion Segmentation and Mandibular Ameloblastoma Radiographic Safety Margin",
+   "url": "https://clinicaltrials.gov/study/NCT07306962",
+   "kind": "trial"
+  },
+  "S31": {
+   "label": "NCT06653517: Clinical Study of Neoadjuvant Targeted Therapy for Ameloblastoma",
+   "url": "https://clinicaltrials.gov/study/NCT06653517",
+   "kind": "trial"
+  },
+  "S32": {
+   "label": "NCT06819605: Neoadjuvant Therapy With Conservative Surgery vs. Up-front Conservative Surgery for BRAF V600E-Mutated Ameloblastoma",
+   "url": "https://clinicaltrials.gov/study/NCT06819605",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Ameloblastoma is a rare tumour of the jaw that grows from cells involved in making teeth. It is benign (not a cancer) and grows slowly, often as a painless swelling. But it can spread into nearby bone and can come back if it is not fully removed. Surgery is the main treatment.",
+  "evidence": [
+   {
+    "src": "S23",
+    "quote": "Ameloblastoma is a rare, benign, but locally aggressive odontogenic tumor that originates from the epithelial cells involved in tooth development."
+   },
+   {
+    "src": "S11",
+    "quote": "It is a slow-growing but locally invasive tumor that presents with painless swelling of the mandible or maxilla."
+   },
+   {
+    "src": "S3",
+    "quote": "Ameloblastoma is a rare odontogenic neoplasm of the mandible and maxilla, with multiple histologic variants, and high recurrence rates if improperly treated."
+   },
+   {
+    "src": "S11",
+    "quote": "The treatment modality of choice for ameloblastoma is surgery."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Ameloblastoma is a benign epithelial odontogenic tumour of the mandible and maxilla. It grows slowly but invades locally, and recurrence rates are high after inadequate excision. The 2017 WHO classification describes four types: conventional ameloblastoma (91%), unicystic (6%), extraosseous/peripheral (2%) and metastasizing (1%).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Ameloblastoma is a benign odontogenic tumor of epithelial origin."
+    },
+    {
+     "src": "S11",
+     "quote": "It is a slow-growing but locally invasive tumor that presents with painless swelling of the mandible or maxilla."
+    },
+    {
+     "src": "S3",
+     "quote": "high recurrence rates if improperly treated"
+    },
+    {
+     "src": "S11",
+     "quote": "The World Health Organization (WHO) classification of 2017 describes ameloblastomas of the following four types: ameloblastoma; unicystic ameloblastoma; extraosseous/peripheral ameloblastoma; and metastasizing ameloblastoma."
+    },
+    {
+     "src": "S11",
+     "quote": "Ameloblastoma 91% Follicular, Plexiform, Acanthomatous, Granular Cell, Basal Cell, Keratopapillary, Desmoplastic Ameloblastoma, unicystic type 6% Luminal, Mural Ameloblastoma, extraosseous/peripheral type 2% Metastasizing ameloblastoma 1%"
+    }
+   ]
+  },
+  {
+   "text": "A meta-analysis of seven incidence studies, covering only Europe, Africa and Australia, gave a pooled incidence of 0.92 per million person-years, with significant heterogeneity between studies. Profile data on 6,446 patients showed a mean age of 34 years, a peak in the third decade, a slight male excess (53%) and a mandibular predominance.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Seven studies on the incidence rate of ameloblastoma were included in the meta-analysis. These studies only covered Europe, Africa, and Australia. The pooled incidence rate was 0.92 per million person-years (95% CI: 0.57-1.49), with significant heterogeneity between studies."
+    },
+    {
+     "src": "S8",
+     "quote": "Forty-two articles provided profile data of 6,446 ameloblastoma patients. Mean age was 34 years and the peak age incidence in the third decade of life."
+    },
+    {
+     "src": "S8",
+     "quote": "A slight male preference (53%) was found, and the mandible appeared to be the preferred site."
+    }
+   ]
+  },
+  {
+   "text": "Recurrent somatic mutations affect the MAPK and SHH pathways. BRAF V600E is reported in 57% of tumours and SMO mutations in 24%. BRAF-mutant tumours are mostly mandibular (96%) and SMO-mutant tumours mostly maxillary (85%).",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "These tumors have highly recurrent somatic mutations in the signaling pathways of mitogen-activated protein kinase (MAPK) and sonic hedgehog (SHH), which are known to be activated during tooth development. Within the MAPK pathway, the BRAFV600E mutation is found in 57% of ameloblastomas, while within the SHH pathway, Smoothened (SMO) mutations have been identified in 24% of ameloblastomas"
+    },
+    {
+     "src": "S11",
+     "quote": "Interestingly, ameloblastomas with BRAFV600E mutations are predominantly (96%) located in the mandible and ameloblastomas with SMO mutations are predominantly found in the maxilla (85%)."
+    }
+   ]
+  },
+  {
+   "text": "Resection with 1 cm margins is described as the treatment of choice for solid and multicystic tumours. A meta-analysis of 20 studies found pooled recurrence of 8% after radical treatment versus 41% after conservative treatment for solid/multicystic tumours, and 3% versus 21% for unicystic tumours. All of the included studies were retrospective. Tumours larger than 6 cm, or those involving adjacent structures, recur more often whatever surgery is used.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Solid and multicystic ameloblastomas have a high recurrence rate (60-80%) with simple enucleation and require more aggressive treatment. The treatment of choice is resection with 1-cm margins."
+    },
+    {
+     "src": "S9",
+     "quote": "20 studies met the eligibility criteria and were included in the meta-analysis. The pooled recurrence rate of solid/multicystic ameloblastomas following radical treatment was 8%, while conservative treatment caused recurrences in 41%. For unicystic ameloblastomas, these values were 3% and 21%, respectively."
+    },
+    {
+     "src": "S9",
+     "quote": "Unfortunately, since only retrospective studies were available, the evidence is less strong as wished for."
+    },
+    {
+     "src": "S11",
+     "quote": "Tumors that are larger than 6 cm in size or involve adjacent anatomical structures, including soft tissue are associated with a higher recurrence rate irrespective of the type of surgery"
+    }
+   ]
+  },
+  {
+   "text": "Systemic chemotherapy is reserved for metastatic disease. Radiotherapy has a limited role, mainly for residual disease or for people who are not good candidates for surgery. Dual BRAF/MEK inhibition with dabrafenib and trametinib produced a dramatic response in a report of recurrent mandibular disease with lung metastases, but reports are scarce and no large studies exist. A phase 2 neoadjuvant trial of dabrafenib and trametinib is recruiting.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Systemic chemotherapy has no role in the treatment of localized ameloblastoma, however, in metastatic settings, chemotherapy remains the only choice of treatment."
+    },
+    {
+     "src": "S11",
+     "quote": "Similar to chemotherapy, radiotherapy also has a limited role in the management of ameloblastoma. It may be utilized in patients with post-surgical microscopic or gross residual disease, poor surgical candidates, or those with disease not amenable to re-resection"
+    },
+    {
+     "src": "S11",
+     "quote": "In a recent study, multiple recurrent ameloblastomata in the mandible with metastatic masses in both lungs responded dramatically to therapy with a dual BRAF/MEK inhibition by dabrafenib/trametinib"
+    },
+    {
+     "src": "S14",
+     "quote": "However, the reports of the therapeutic effect of BRAF inhibitors on ameloblastoma remains scarce, and no large scale studies have yet reported."
+    },
+    {
+     "src": "S31",
+     "quote": "Clinical Study of Neoadjuvant Targeted Therapy for Ameloblastoma. Status: RECRUITING. Phase: PHASE2. Tests: Dabrafenib, Trametinib."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Ameloblastoma is rare. About 0.92 new cases per million people a year were found when seven studies were pooled. Those studies came only from Europe, Africa and Australia.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Seven studies on the incidence rate of ameloblastoma were included in the meta-analysis. These studies only covered Europe, Africa, and Australia. The pooled incidence rate was 0.92 per million person-years"
+    }
+   ],
+   "value": "0.92 per million"
+  },
+  {
+   "text": "Most ameloblastomas (80%) grow in the lower jaw, usually towards the back.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Most cases of ameloblastoma (80%) occur in the mandible, predominantly in the posterior mandibular region."
+    }
+   ],
+   "value": "80%"
+  },
+  {
+   "text": "In information on 6,446 people with ameloblastoma, the average age was 34. It was found most often in people in their twenties.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Forty-two articles provided profile data of 6,446 ameloblastoma patients. Mean age was 34 years and the peak age incidence in the third decade of life."
+    }
+   ],
+   "value": "34 years"
+  },
+  {
+   "text": "A gene change called BRAF V600E is found inside the tumour in 57% of ameloblastomas. This matters because medicines that block BRAF are being studied.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Within the MAPK pathway, the BRAFV600E mutation is found in 57% of ameloblastomas"
+    },
+    {
+     "src": "S31",
+     "quote": "This study aims to evaluate the tumor shrinkage effect of preoperative targeted induction therapy with dabrafenib and trametinib in patients with conventional ameloblastoma harboring the BRAF V600E mutation."
+    }
+   ],
+   "value": "57%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "If it is left untreated, ameloblastoma can grow very large and put the airway (the breathing passage) at risk.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "if left untreated, ameloblastoma can grow to a huge size and pose a risk to the airway"
+    }
+   ],
+   "sign": "A very large jaw swelling that has not been treated and is affecting breathing"
+  }
+ ],
+ "how": [
+  {
+   "text": "The tumour is thought to start from cells left over from tooth development, or from the bottom layer of the lining on the surface.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "This tumour is thought to arise from the remaining cells of the dental lamina, the epithelial cell rests of Malassez, or the basal cell layer of the epithelial surface"
+    }
+   ]
+  },
+  {
+   "text": "Gene changes arise in these cells. They switch on growth signals (called MAPK and sonic hedgehog) that are normally used when teeth form.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "These tumors have highly recurrent somatic mutations in the signaling pathways of mitogen-activated protein kinase (MAPK) and sonic hedgehog (SHH), which are known to be activated during tooth development."
+    }
+   ]
+  },
+  {
+   "text": "The tumour cells and the cells around them work together to break down bone and to stop new bone forming. This lets the tumour push into the jaw.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "it was suggested that ameloblastoma realize aggressive invasion by promoting bone resorption and suppressing bone formation."
+    },
+    {
+     "src": "S14",
+     "quote": "These findings indicate that tumour cells secrete factors related to bone resorption and invasion, such as MMPs and RANKL, and interact with surrounding stromal components to construct a microenvironment favourable for tumour development in ameloblastoma"
+    }
+   ]
+  },
+  {
+   "text": "The tumour grows slowly and widens the jaw. This usually shows as a painless swelling.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The growth of ameloblastoma occurs in the buccolingual direction, resulting in significant expansion."
+    },
+    {
+     "src": "S11",
+     "quote": "Slow-growing, painless swelling of the mandible or maxilla is the most common presentation of ameloblastoma."
+    }
+   ]
+  },
+  {
+   "text": "Tumour cells can lie in the bone beyond the edge seen on scans. This is why the tumour can come back after surgery.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Recurrence is attributed to the infiltration of tumor cells into the cancellous bone beyond the periphery of radiographic margins"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Ameloblastoma can begin at any age.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: All ages."
+    }
+   ],
+   "age": "Any age",
+   "title": "Can start at any age"
+  },
+  {
+   "text": "Ameloblastoma is considered rare in children. In one Indian series of 256 people, 15% were children. The unicystic type (a single fluid-filled space) is most common in children. In children whose tumour has the BRAF V600E gene change, one review reports that treatment aimed at preserving the face has been possible.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Ameloblastoma in children is considered rare and in an Indian series out of 256 diagnosed cases of ameloblastoma, only 15% occurred in the pediatric age group"
+    },
+    {
+     "src": "S11",
+     "quote": "The unicystic variant of ameloblastoma presents most commonly in the pediatric age group."
+    },
+    {
+     "src": "S11",
+     "quote": "Face preservation therapy could be achieved in pediatric patients presenting with BRAF V600E mutated ameloblastoma"
+    }
+   ],
+   "age": "Childhood",
+   "title": "Uncommon in children"
+  },
+  {
+   "text": "In information on 6,446 people, the average age was 34. Diagnosis was most common in people in their twenties.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Forty-two articles provided profile data of 6,446 ameloblastoma patients. Mean age was 34 years and the peak age incidence in the third decade of life."
+    }
+   ],
+   "age": "Young adults",
+   "title": "Most often found in young adults"
+  },
+  {
+   "text": "Most people are between 30 and 60 when it is found.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "majority of patients are between ages 30 and 60 years"
+    }
+   ],
+   "age": "30 to 60 years",
+   "title": "Common in middle adult life"
+  },
+  {
+   "text": "The peripheral type grows in the gum rather than the bone. It usually shows as a slow-growing, painless gum swelling in adults.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The peripheral variant of ameloblastoma most commonly presents as a slow-growing painless, gingival swelling in adults."
+    }
+   ],
+   "age": "Adults",
+   "title": "Gum type in adults"
+  },
+  {
+   "text": "The rare metastasizing type, which spreads to other parts of the body, is found at an average age of 43 (give or take 16 years).",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The mean age of occurrence of metastasizing ameloblastoma is 43±16 years, with a slight male predilection."
+    }
+   ],
+   "age": "Around age 43",
+   "title": "The rare type that spreads"
+  }
+ ],
+ "body": [
+  {
+   "text": "The usual sign is a slow, painless swelling of the lower or upper jaw. It can also cause a change in face shape, a bite that no longer fits together, or spread into nearby soft tissue.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Slow-growing, painless swelling of the mandible or maxilla is the most common presentation of ameloblastoma."
+    },
+    {
+     "src": "S11",
+     "quote": "Malocclusion, facial deformity, soft tissue invasion, or loosening of teeth are other signs and symptoms of ameloblastoma"
+    }
+   ],
+   "part": "Jaw",
+   "name": "Swelling and change in face shape"
+  },
+  {
+   "text": "Teeth can become loose. In one study of twenty-four people, tooth roots being worn away was found in 37.5% and teeth pushed out of place in 45.8%. The tumour can also be linked with a wisdom tooth that has not come through.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Malocclusion, facial deformity, soft tissue invasion, or loosening of teeth are other signs and symptoms of ameloblastoma"
+    },
+    {
+     "src": "S28",
+     "quote": "Root resorption (37.5%), tooth displacement (45.8%) and cortical perforation (45.8%) were noticed."
+    },
+    {
+     "src": "S28",
+     "quote": "The purpose of this study is to present a cohort of twenty-four patients"
+    },
+    {
+     "src": "S11",
+     "quote": "An un-erupted third molar teeth can also be associated with ameloblastoma."
+    }
+   ],
+   "part": "Teeth",
+   "name": "Loose or moved teeth"
+  },
+  {
+   "text": "If the tumour reaches the nerve inside the lower jaw, it can cause pins and needles or numbness. It can also affect speech.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "It causes invasion of the surrounding soft tissue, producing pain, asymmetry, speech and agglutination, malocclusion, loss of dental pieces, and paresthesia if the lower alveolar nerve is affected"
+    }
+   ],
+   "part": "Nerves",
+   "name": "Numbness or tingling"
+  },
+  {
+   "text": "Pain is not usual. It can happen if there is bleeding inside or next to the tumour.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Pain is an uncommon symptom of ameloblastoma but can occur because of hemorrhage inside or adjacent to the tumor."
+    }
+   ],
+   "part": "Pain",
+   "name": "Pain is uncommon"
+  },
+  {
+   "text": "Tumours in the upper jaw can reach the sinuses, the eye socket or the base of the skull. The bone there is thinner, so these tumours tend to behave more aggressively and come back more often.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "For ameloblastoma arising from the maxilla, an MRI is more useful than CT, as it better characterizes any extension to the skull base, orbit, or paranasal sinuses."
+    },
+    {
+     "src": "S11",
+     "quote": "Generally, maxillary ameloblastomas are more aggressive and prone to higher recurrence than mandibular, mainly due to the thin maxillary cortical bone that provides a weak barrier for the local spread of the tumor."
+    }
+   ],
+   "part": "Upper jaw, sinuses and eye socket",
+   "name": "Spread from the upper jaw"
+  },
+  {
+   "text": "In the rare type that spreads, the lungs are most often affected, followed by the lymph nodes (small glands). Spread is more common from the lower jaw than the upper jaw.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The mandibular cases showed more metastasis than the maxillary cases, and lungs, followed by lymph nodes, are the most commonly affected secondary sites"
+    }
+   ],
+   "part": "Lungs and lymph nodes",
+   "name": "Rare spread"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "Diagnosis needs a scan, usually a CT scan, and a biopsy. A biopsy means taking a small piece of tissue to look at under a microscope. Scans alone cannot confirm it.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The diagnosis of ameloblastoma requires imaging (usually a CT scan) as well as a biopsy."
+    },
+    {
+     "src": "S11",
+     "quote": "Since none of the radiological features are pathognomonic, the definite diagnosis of ameloblastoma is only established by biopsy."
+    }
+   ]
+  },
+  {
+   "text": "It is sometimes found by chance on a dental X-ray taken for another reason. A dental X-ray often does not show how far the tumour has spread into bone or soft tissue.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Occasionally, ameloblastoma is detected incidentally on radiographs taken for other reasons"
+    },
+    {
+     "src": "S11",
+     "quote": "Although ameloblastoma originating within bone is often detected on dental X-rays (orthopantomogram, OPG) or plain film, however, the extent of soft tissue or bone invasion is often not accurately documented."
+    }
+   ]
+  },
+  {
+   "text": "An MRI scan is more useful than CT for tumours in the upper jaw. It shows spread towards the skull base, eye socket or sinuses better.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "For ameloblastoma arising from the maxilla, an MRI is more useful than CT, as it better characterizes any extension to the skull base, orbit, or paranasal sinuses."
+    }
+   ]
+  },
+  {
+   "text": "The unicystic type looks like an ordinary tooth-related cyst, so it is usually only recognised after the removed tissue is examined. Its two subtypes cannot be told apart before surgery.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The unicystic ameloblastoma is usually diagnosed only after a histopathologic examination because it appears like an odontogenic cyst both clinically and radiologically."
+    },
+    {
+     "src": "S4",
+     "quote": "The intraluminal subtype of unicystic ameloblastoma may do well with enucleation, but the intramural subtype may not, and since these cannot be identified preoperatively more aggressive treatment is recommended"
+    }
+   ]
+  },
+  {
+   "text": "The rare type that spreads looks the same as ordinary ameloblastoma under the microscope. It can only be named once spread has happened.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Since histological differentiation from non-metastasizing ameloblastoma is not possible, the diagnosis of metastasizing ameloblastoma can be made only retrospectively, when metastasis has occurred."
+    }
+   ]
+  },
+  {
+   "text": "Mistakes in diagnosis have happened in the past. In an older Swedish study, 49 recorded cases were looked at again. Only thirty-one met the criteria for ameloblastoma: 12 turned out to be other non-cancer lesions and 6 were other cancers.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "All the 49 jaw ameloblastomas reported to the Swedish Cancer Registry during the period 1958--1971 were re-examined"
+    },
+    {
+     "src": "S17",
+     "quote": "Thirty-one cases (63.6%) fulfilled the criteria of simple ameloblastoma, whereas 12 cases were found to be other benign lesions and 6 to be malignant tumors other than ameloblastoma."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "The unicystic type looks like a simple tooth-related cyst on scans and on examination. Examining the removed tissue tells them apart.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The unicystic ameloblastoma is usually diagnosed only after a histopathologic examination because it appears like an odontogenic cyst both clinically and radiologically."
+    }
+   ],
+   "name": "Tooth-related (odontogenic) cysts"
+  },
+  {
+   "text": "Odontogenic keratocyst is another jaw lesion. In a small study of 13 people, a special timed CT scan with contrast dye helped tell ameloblastoma apart from keratocysts, because ameloblastomas lit up more.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Dynamic MS-CT was performed in 13 consecutive patients (8 ameloblastoma cases and 5 odontogenic keratocyst cases)."
+    },
+    {
+     "src": "S18",
+     "quote": "The Enh% in ameloblastomas was significantly higher than that of odontogenic keratocysts"
+    },
+    {
+     "src": "S18",
+     "quote": "Dynamic MS-CT is useful tool for differentiating between ameloblastomas and odontogenic keratocysts on the basis of the contrast enhancement values of intratumoral vascularities during the arterial phase."
+    }
+   ],
+   "name": "Odontogenic keratocyst"
+  },
+  {
+   "text": "Ossifying fibroma, bone infection (osteomyelitis), giant cell tumour, cystic fibrous dysplasia, myeloma and sarcoma can look similar. A biopsy tells them apart.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Histopathology helps in differentiating ameloblastoma from ossifying fibroma, osteomyelitis, giant cell tumor, cystic fibrous dysplasia, myeloma, and sarcoma."
+    }
+   ],
+   "name": "Other bone conditions of the jaw"
+  },
+  {
+   "text": "The desmoplastic subtype has blurred edges and can be mistaken for a fibro-osseous lesion (a lesion where bone is replaced by fibrous tissue). MRI is the preferred scan for it.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "MRI is also the imaging modality of choice for desmoplastic ameloblastoma since it has ill-defined soft tissue borders that can be misdiagnosed as a fibro-osseous lesion"
+    }
+   ],
+   "name": "Fibro-osseous lesions"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "The tumour is removed together with a rim of healthy bone around it, about 1 cm wide. In the lower jaw this may mean removing a section of the jawbone; in the upper jaw, part of the upper jaw. A review that pooled 20 studies found that solid or multicystic tumours came back in 8% of people after this surgery, compared with 41% after more limited surgery. All of those studies looked back at past records, so the evidence is weaker than the authors wished.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Solid and multicystic ameloblastomas have a high recurrence rate (60-80%) with simple enucleation and require more aggressive treatment. The treatment of choice is resection with 1-cm margins. This may require segmental resection in the mandible, and partial maxillectomy in the maxilla."
+    },
+    {
+     "src": "S9",
+     "quote": "20 studies met the eligibility criteria and were included in the meta-analysis. The pooled recurrence rate of solid/multicystic ameloblastomas following radical treatment was 8%, while conservative treatment caused recurrences in 41%."
+    },
+    {
+     "src": "S9",
+     "quote": "Unfortunately, since only retrospective studies were available, the evidence is less strong as wished for."
+    },
+    {
+     "src": "S11",
+     "quote": "However, radical surgery leads to aesthetic deformities, functional impairments, and psychological distress."
+    }
+   ],
+   "name": "Resection with a margin (radical surgery)",
+   "use": "Main treatment for solid or multicystic ameloblastoma",
+   "watch": "It can change the look of the face and how the mouth works, and can cause emotional distress.",
+   "standing": "In use"
+  },
+  {
+   "text": "The tumour is scooped or scraped out of the bone, or opened and drained. Sometimes the surrounding bone is then treated with liquid nitrogen or Carnoy's solution. One review found that solid and multicystic tumours came back in 60-80% of people after simple scooping out alone. A newer umbrella review (a review of reviews) suggests this approach may be a first option for tumours inside the bone that have not reached soft tissue, with check-ups closer together.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "When talking about conservative surgery, we refer to enucleation or marsupialization, combined or not with support techniques such as curettage, Carnoy Solution or liquid nitrogen."
+    },
+    {
+     "src": "S4",
+     "quote": "Solid and multicystic ameloblastomas have a high recurrence rate (60-80%) with simple enucleation and require more aggressive treatment."
+    },
+    {
+     "src": "S23",
+     "quote": "conservative treatment may be recommended as the first-line approach for intraosseous ameloblastoma not involving soft tissue. However, given the expectation of a higher recurrence rate, it is advisable to reduce the interval between follow-up visits."
+    },
+    {
+     "src": "S11",
+     "quote": "However, these conservative approaches lead to a high recurrence rate, which has been reported to be 40% in a recent meta-analysis"
+    }
+   ],
+   "name": "Conservative surgery (enucleation, curettage, marsupialisation)",
+   "use": "Removing the tumour from inside the bone while keeping the jaw",
+   "watch": "The tumour comes back more often. One meta-analysis reported a rate of 40%.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of 26 people with lower-jaw tumours, all 11 treated by scraping out alone had the tumour come back. None of the 9 who had scraping or bone removal plus liquid nitrogen freezing had it come back.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The records of 26 consecutive patients referred for management of mandibular ameloblastoma were reviewed."
+    },
+    {
+     "src": "S6",
+     "quote": "All patients treated with curettage alone developed recurrence (n = 11). No patients treated with either curettage or resection plus liquid nitrogen cryotherapy developed a recurrence (n = 9)."
+    }
+   ],
+   "name": "Liquid nitrogen freezing (cryotherapy) added to surgery",
+   "use": "Treating the bone left behind after removing a lower-jaw tumour",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Because the two subtypes cannot be told apart before surgery, one review recommends more than simple removal. Options are trimming the surrounding bone, or removal followed by treating the bone with liquid nitrogen, Carnoy's solution or something similar.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "For the unicystic ameloblastoma recurrence rates are high for simple enucleation. The intraluminal subtype of unicystic ameloblastoma may do well with enucleation, but the intramural subtype may not, and since these cannot be identified preoperatively more aggressive treatment is recommended, including peripheral ostectomy or enucleation with subsequent treatment of the surrounding bone with liquid nitrogen, Carnoy's solution, or similar physicochemical modality."
+    }
+   ],
+   "name": "Surgery for the unicystic type",
+   "use": "Unicystic ameloblastoma",
+   "watch": "Simple removal alone has a high regrowth rate.",
+   "standing": "In use"
+  },
+  {
+   "text": "The gum type is usually treated by cutting it out with a margin of healthy tissue.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The extraosseous/peripheral ameloblastoma is mostly treated with wide local excision, and a recurrence rate of 9%-20% following treatment has been reported"
+    }
+   ],
+   "name": "Local removal of the gum type",
+   "use": "Peripheral (gum) ameloblastoma",
+   "watch": "It has been reported to come back in 9% to 20% of people.",
+   "standing": "In use"
+  },
+  {
+   "text": "Living bone, usually from the lower leg, is the standard way to rebuild the lower jaw. In a study comparing 32 people who had reconstruction with 32 who did not, those with reconstruction scored better on quality of life.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "For mandibular reconstruction, vascularized free bone grafts (from the fibula, ilium, scapula, or radius) are the standard; the flap of choice is the fibular free flap"
+    },
+    {
+     "src": "S15",
+     "quote": "compares 32 patients treated radically for ameloblastoma and undergoing immediate reconstruction during the same surgical act with 32 patients treated for the same tumor but without any subsequent reconstruction. The patient who went reconstruction had better results in the surveys on the quality of life."
+    },
+    {
+     "src": "S22",
+     "quote": "Across all studies, 283 patients (122 females and 161 males; mean age: 28.13 years) were surgically treated for ameloblastoma. A total of 69 complications were reported, with the most frequent being infection in both the donor and recipient site (18 cases) and graft loss (8 cases)."
+    }
+   ],
+   "name": "Jaw reconstruction with bone from the leg (fibula free flap)",
+   "use": "Rebuilding the lower jaw after part of it is removed",
+   "watch": "Across studies of 283 people, 69 complications were reported. The most common were infection at the place the bone was taken from or placed (18) and loss of the graft (8).",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of thirty-four people, those who had implants had better chewing, better quality of life and fewer emotional effects.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Thirty-four patients were reviewed."
+    },
+    {
+     "src": "S20",
+     "quote": "The results suggested that patients with osseointegrated implants had a significantly better masticatory function, improved quality of life, and less psychological consequences."
+    }
+   ],
+   "name": "Dental implants after reconstruction",
+   "use": "Replacing teeth in a rebuilt jaw",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "The space is lined with a skin graft and fitted with an obturator, a removable plate that fills the gap. This lets the team easily check the area for regrowth.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Reconstruction of maxillary defect is done using a skin graft to line the cavity. An obturator is fitted thus allowing easy access to the resection bed during surveillance."
+    }
+   ],
+   "name": "Upper jaw repair with a skin graft and obturator",
+   "use": "After part of the upper jaw is removed",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Computer planning has made jaw rebuilding more predictable and precise. A recruiting study is testing whether CT-guided computer planning helps remove the whole tumour and prevent regrowth in the lower jaw.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The recent use of virtual 3D surgical planning has further improved outcomes by making reconstructive surgery much more predictable and precise"
+    },
+    {
+     "src": "S30",
+     "quote": "Virtual Lesion Segmentation and Mandibular Ameloblastoma Radiographic Safety Margin. Status: RECRUITING."
+    },
+    {
+     "src": "S30",
+     "quote": "The aim of this study is the utility of VSP guided by CT and confirmation by histopathological analysis in achieving negative margins and preventing recurrence of mandibular ameloblastoma."
+    }
+   ],
+   "name": "Virtual 3D surgical planning",
+   "use": "Planning surgery and jaw rebuilding on a computer before the operation",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Dabrafenib blocks the faulty BRAF signal. In a small report, dabrafenib given before surgery to people whose lower-jaw tumours had come back and had the BRAF change shrank the tumours by more than 90%. Dabrafenib is approved for melanoma (a skin cancer) that has spread and has a BRAF change. A trial testing dabrafenib with trametinib before surgery is recruiting.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "preoperative therapy with dabrafenib was given to patients with recurrent BRAF-mutant mandibular ameloblastoma and that these pretreated ameloblastoma lesions showed a >90% reduction in tumour volume"
+    },
+    {
+     "src": "S14",
+     "quote": "Vemurafenib and dabrafenib, which are selective inhibitors of mutant BRAF, and trametinib, which is a MEK inhibitor, are approved for the treatment of BRAF mutation-positive metastatic melanoma"
+    },
+    {
+     "src": "S31",
+     "quote": "Clinical Study of Neoadjuvant Targeted Therapy for Ameloblastoma. Status: RECRUITING. Phase: PHASE2. Tests: Dabrafenib, Trametinib."
+    },
+    {
+     "src": "S14",
+     "quote": "However, the reports of the therapeutic effect of BRAF inhibitors on ameloblastoma remains scarce, and no large scale studies have yet reported."
+    }
+   ],
+   "name": "Dabrafenib",
+   "use": "Tumours with the BRAF gene change, especially those that have come back",
+   "watch": "Reports are few and no large studies have been published yet.",
+   "standing": "In trials"
+  },
+  {
+   "text": "This combination blocks two steps of the same growth signal. In reports, people whose tumours had the BRAF V600E change responded dramatically after eight weeks. One person with regrowing lower-jaw tumours and spread to both lungs also responded dramatically.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "patients with ameloblastoma with the BRAF V600E mutation were treated with a combination of dabrafenib and trametinib and showed a dramatic response after eight weeks of treatment"
+    },
+    {
+     "src": "S11",
+     "quote": "In a recent study, multiple recurrent ameloblastomata in the mandible with metastatic masses in both lungs responded dramatically to therapy with a dual BRAF/MEK inhibition by dabrafenib/trametinib"
+    },
+    {
+     "src": "S14",
+     "quote": "However, the reports of the therapeutic effect of BRAF inhibitors on ameloblastoma remains scarce, and no large scale studies have yet reported."
+    }
+   ],
+   "name": "Dabrafenib with trametinib",
+   "use": "Tumours with the BRAF V600E gene change, including those that have spread",
+   "watch": "Reports are few and no large studies have been published yet.",
+   "standing": "In trials"
+  },
+  {
+   "text": "This phase 2 study is recruiting adults aged 18 to 65. It will look at how often the medicines shrink the tumour enough that the jawbone can be kept in one piece, or that a tumour which could not be fully removed becomes removable.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: Dabrafenib, Trametinib. Ages: 18 Years to 65 Years."
+    },
+    {
+     "src": "S31",
+     "quote": "The study will assess the proportion of cases where mandibular continuity cannot be preserved that can be converted to cases where mandibular continuity is preserved, as well as the proportion of cases where complete resection is initially not feasible that become resectable."
+    }
+   ],
+   "name": "Trial: dabrafenib and trametinib before surgery (NCT06653517)",
+   "use": "Shrinking BRAF V600E tumours so that less jaw needs to be removed",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "This phase 2/3 study is not yet recruiting and is for people aged 12 and over. It will compare dabrafenib with trametinib followed by conservative surgery against conservative surgery alone. The aim is less regrowth with less surgical damage.",
+   "evidence": [
+    {
+     "src": "S32",
+     "quote": "Neoadjuvant Therapy With Conservative Surgery vs. Up-front Conservative Surgery for BRAF V600E-Mutated Ameloblastoma. Status: NOT_YET_RECRUITING. Phase: PHASE2/PHASE3. Tests: Dabrafenib and trametinib (combination). Ages: 12 Years to any."
+    },
+    {
+     "src": "S32",
+     "quote": "This study aims to reduce the recurrence rate of conservative procedures by using neoadjuvant therapy with dabrafenib combined with trametinib, and to reduce surgical trauma while improving the radical cure effect."
+    }
+   ],
+   "name": "Trial: medicines before conservative surgery versus surgery alone (NCT06819605)",
+   "use": "Lowering regrowth after conservative surgery for BRAF V600E tumours",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A pooled look at three small studies found the tumour was controlled in seven of nine people (78%) treated for visible tumour. It was controlled in all three people treated for tiny traces left after surgery.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "It may be utilized in patients with post-surgical microscopic or gross residual disease, poor surgical candidates, or those with disease not amenable to re-resection"
+    },
+    {
+     "src": "S11",
+     "quote": "In a recent pooled analysis of three studies on radiotherapy for ameloblastoma, local tumor control was achieved in seven of nine (78%) patients irradiated for gross disease and three of three (100%) patients treated for microscopic residual disease after surgery"
+    },
+    {
+     "src": "S11",
+     "quote": "Similar to chemotherapy, radiotherapy also has a limited role in the management of ameloblastoma."
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "Tumour left behind after surgery, or when surgery is not possible",
+   "watch": "It has only a limited role in ameloblastoma.",
+   "standing": "In use"
+  },
+  {
+   "text": "Once the tumour has spread to other parts of the body, chemotherapy is the only choice of treatment. Ameloblastoma may respond to platinum-based drugs.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Systemic chemotherapy has no role in the treatment of localized ameloblastoma, however, in metastatic settings, chemotherapy remains the only choice of treatment."
+    },
+    {
+     "src": "S11",
+     "quote": "Ameloblastoma may be sensitive to platinum-based anticancer agents."
+    }
+   ],
+   "name": "Chemotherapy",
+   "use": "Only when the tumour has spread to other parts of the body",
+   "watch": "It has no role when the tumour is only in the jaw.",
+   "standing": "In use"
+  }
+ ],
+ "family": [
+  {
+   "text": "The gene changes found in ameloblastoma are described as 'somatic' changes found in the tumour. Changes in genes called BRAF and SMO have been reported as specific to ameloblastoma.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "These tumors have highly recurrent somatic mutations in the signaling pathways of mitogen-activated protein kinase (MAPK) and sonic hedgehog (SHH)"
+    },
+    {
+     "src": "S14",
+     "quote": "Recently, gene mutations of BRAF and SMO specific to ameloblastoma have been reported"
+    }
+   ],
+   "q": "Is ameloblastoma inherited?"
+  },
+  {
+   "text": "There is no known way to prevent it, and its cause is not known. Possible triggers have been suggested, such as inflammation, long-term injury, poor nutrition, low vitamins or a possible link with HPV virus. None is proven.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Ameloblastoma has no established preventive measures"
+    },
+    {
+     "src": "S15",
+     "quote": "The pathogenesis is unknown. Different mechanisms such as inflammation, chronic trauma, malnutrition, vitamin deficiency, as well as a possible relationship with HPV have been described as triggers of the process"
+    }
+   ],
+   "q": "Could we have prevented it?"
+  },
+  {
+   "text": "A study of targeted medicines before surgery is looking at people whose tumour has the BRAF V600E gene change.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "This study aims to evaluate the tumor shrinkage effect of preoperative targeted induction therapy with dabrafenib and trametinib in patients with conventional ameloblastoma harboring the BRAF V600E mutation."
+    }
+   ],
+   "q": "Should the tumour be tested for gene changes?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In a small study of 30 people aged 14 to 47, quality of life dropped straight after surgery. It then improved and was better than before surgery by 6 months. The authors say the small size limits firm conclusions.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "A total number of 30 patients were identified as fulfilling the criteria for this study. They included 18 males and 12 females, aged between 14 and 47 years"
+    },
+    {
+     "src": "S24",
+     "quote": "Following surgical treatment of patients for ameloblastoma, the QoL decreased immediately after surgery. It then gradually improved over time and exceeded the preoperative value at 6 months postoperatively."
+    },
+    {
+     "src": "S24",
+     "quote": "The small sample size utilized in this study limits a definitive conclusion."
+    }
+   ],
+   "title": "Recovering after surgery"
+  },
+  {
+   "text": "Chewing is a common worry after jaw surgery. In a study of 33 people who had the jaw rebuilt with leg bone, chewing and activity scored lowest. People who had jaw surgery without rebuilding mostly had problems eating solid foods, with appearance and with speech.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "We assessed the QoL outcomes of 33/45 patients"
+    },
+    {
+     "src": "S21",
+     "quote": "the lowest scores were for \"chewing\" and \"activity\""
+    },
+    {
+     "src": "S29",
+     "quote": "The postoperative problems were mostly associated with eating of solid foods, appearance and speech."
+    },
+    {
+     "src": "S29",
+     "quote": "Patients surgically treated for ameloblastoma without reconstruction."
+    }
+   ],
+   "title": "Eating, speaking and appearance"
+  },
+  {
+   "text": "In a study of teenagers after jaw rebuilding (thirty-five of 54 questionnaires returned), chewing, anxiety and saliva scored worst. Teenagers cared a lot about how their face looked afterwards, and the authors say this should be part of surgical planning.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Thirty-five of the 54 questionnaires were returned (64.81%)."
+    },
+    {
+     "src": "S19",
+     "quote": "the worst three scores related to chewing, anxiety and saliva"
+    },
+    {
+     "src": "S19",
+     "quote": "Adolescent patients pay more attention to postoperative facial appearance; this should be considered in surgical planning."
+    }
+   ],
+   "title": "Teenagers"
+  },
+  {
+   "text": "Large jaw surgery can cause emotional distress. In a study of thirty-four people, those who had their teeth replaced with implants had fewer emotional effects.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "However, radical surgery leads to aesthetic deformities, functional impairments, and psychological distress."
+    },
+    {
+     "src": "S20",
+     "quote": "Thirty-four patients were reviewed."
+    },
+    {
+     "src": "S20",
+     "quote": "The results suggested that patients with osseointegrated implants had a significantly better masticatory function, improved quality of life, and less psychological consequences."
+    }
+   ],
+   "title": "Feelings and mental health"
+  },
+  {
+   "text": "A case report describes a 19-year-old pregnant woman whose lower-jaw tumour was growing. She continued the pregnancy, and the tumour was removed in one piece.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "A 19-year-old pregnant woman presented with an enlarging lesion in the right mandible."
+    },
+    {
+     "src": "S26",
+     "quote": "The patient elected to continue the pregnancy, and an en bloc procedure was used to remove the ameloblastoma."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "More than half of regrowths happen within five years, but regrowth has been reported 21 years after surgery. One author advises scans throughout life. In a study of 115 regrowths, 93.9% had symptoms when found, and the authors say routine check-ups after surgery are essential.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "More than 50% of recurrences occur within five years of the primary surgical intervention"
+    },
+    {
+     "src": "S15",
+     "quote": "presents a patient treated with radical surgery that develops a soft tissue recurrence after 21 years. His recommendation is to carry out radiological follow-up throughout life due to the possibility of very late relapses."
+    },
+    {
+     "src": "S25",
+     "quote": "Among 115 recurrent ameloblastomas identified"
+    },
+    {
+     "src": "S25",
+     "quote": "93.9% were clinically symptomatic at time of presentation while 6.1% non-symptomatic lesions were discovered by routine diagnostic radiology."
+    },
+    {
+     "src": "S25",
+     "quote": "routine post-surgical follow-up is essential"
+    }
+   ],
+   "title": "Long-term follow-up"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should conventional tumours inside the bone be treated first with radical or conservative surgery?",
+   "a": {
+    "text": "One meta-analysis found that multicystic tumours were about three times more likely to come back after conservative surgery. It concluded that removing the affected section of bone is justified.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "The relative risk of recurrence was 3.15-fold greater (95% confidence interval 1.98-5.00) when conservative treatment was performed on primary multicystic ameloblastoma in comparison to radical treatment"
+     },
+     {
+      "src": "S10",
+      "quote": "The findings justify the treatment of primary multicystic ameloblastoma with bone resection."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer umbrella review suggests conservative surgery may be the first option for tumours inside the bone that have not reached soft tissue. Another review notes that one meta-analysis could not prove radical surgery was better.",
+    "evidence": [
+     {
+      "src": "S23",
+      "quote": "conservative treatment may be recommended as the first-line approach for intraosseous ameloblastoma not involving soft tissue"
+     },
+     {
+      "src": "S11",
+      "quote": "However, a recent meta-analysis could not prove the superiority of radical surgery over conservative surgery"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is ameloblastoma more common in males?",
+   "a": {
+    "text": "A meta-analysis of 6,446 people found a slight male excess, at 53%.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "Forty-two articles provided profile data of 6,446 ameloblastoma patients."
+     },
+     {
+      "src": "S8",
+      "quote": "A slight male preference (53%) was found"
+     }
+    ]
+   },
+   "b": {
+    "text": "Two other reviews say it occurs equally in men and women.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "this tumour occurs with equal frequency in men and women"
+     },
+     {
+      "src": "S15",
+      "quote": "It is a benign tumor, which usually occurs between the third and fifth decades, with the same frequency in men and women"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "When the diagnosis is made",
+   "qs": [
+    "Which type of ameloblastoma is it, and what does that mean for treatment?",
+    "What do the scans show about how far it has spread?",
+    "Has the tumour been tested for gene changes, and would the result matter?",
+    "Who will be in the team looking after us?"
+   ]
+  },
+  {
+   "when": "When choosing treatment",
+   "qs": [
+    "What are the pros and cons of more extensive surgery compared with more limited surgery for this tumour?",
+    "Will the jaw need to be rebuilt, and how would that be done?",
+    "How might eating, speaking and appearance change, and what help is available?",
+    "Are there any clinical trials that could be suitable?"
+   ]
+  },
+  {
+   "when": "After treatment",
+   "qs": [
+    "How often will check-ups and scans be needed, and for how long?",
+    "What signs of regrowth should we look out for?",
+    "When could teeth be replaced, for example with implants?",
+    "Who can we talk to about how we are coping emotionally?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "How ameloblastoma first forms, and why its types differ, are still unknown.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "the generating mechanisms of ameloblastoma and the factors that cause the difference in histological type are still unknown"
+    }
+   ]
+  },
+  {
+   "text": "There are still only a few reports on how BRAF-blocking medicines work in ameloblastoma, and no large studies have reported yet.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "However, the reports of the therapeutic effect of BRAF inhibitors on ameloblastoma remains scarce, and no large scale studies have yet reported."
+    }
+   ]
+  },
+  {
+   "text": "Medicines that block SMO have not worked against SMO-changed ameloblastoma in one report. Whether they are useful still needs checking.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "there is a report that vismodegib and itraconazole have been shown to be ineffective at inhibiting the activity of SMO mutants in ameloblastoma"
+    },
+    {
+     "src": "S14",
+     "quote": "Thus, it is necessary to verify the utility of these agents for ameloblastoma."
+    }
+   ]
+  },
+  {
+   "text": "One review found no randomised trials. Another says more forward-looking studies are needed to work out the best treatment and how long follow-up should last.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "No randomized control trials were identified."
+    },
+    {
+     "src": "S23",
+     "quote": "further prospective studies are needed to establish the best treatment choice and follow-up period"
+    }
+   ]
+  },
+  {
+   "text": "Little is known about how the tumour behaves if left alone, because it is usually treated as soon as it is found.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Literature regarding the natural history of ameloblastoma is limited since the tumor is immediately acted upon at its initial detection, unless the patient voluntarily refuses a surgical intervention."
+    }
+   ]
+  },
+  {
+   "text": "How race and ethnicity affect the chance of the tumour coming back is still unclear.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "impact of race and ethnicity on ameloblastoma recurrence are still unclear"
+    }
+   ]
+  }
+ ]
+}

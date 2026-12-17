@@ -1,0 +1,1424 @@
+{
+ "hub": "fanconi-anaemia",
+ "orpha": "84",
+ "slug": "fanconi-anemia",
+ "name": "Fanconi anemia",
+ "synonyms": [
+  "Fanconi pancytopenia"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:84",
+   "url": "https://www.orpha.net/en/disease/detail/84",
+   "kind": "orphanet"
+  },
+  "S3": {
+   "label": "Kutler 2016: Natural history and management of Fanconi anemia patients with head and neck cancer: A 10-year follow-up",
+   "url": "https://doi.org/10.1002/lary.25726",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Ebens 2017: Hematopoietic cell transplantation in Fanconi anemia: current evidence, challenges and recommendations",
+   "url": "https://doi.org/10.1080/17474086.2016.1268048",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Petryk 2015: Endocrine disorders in Fanconi anemia: recommendations for screening and treatment",
+   "url": "https://doi.org/10.1210/jc.2014-4357",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Dufour 2022: Modern management of Fanconi anemia",
+   "url": "https://doi.org/10.1182/hematology.2022000393",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Scheckenbach 2012: Squamous cell carcinomas of the head and neck in Fanconi anemia: risk, prevention, therapy, and the need for guidelines",
+   "url": "https://doi.org/10.1055/s-0032-1308989",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Beddok 2020: Management of Fanconi Anemia patients with head and neck carcinoma: Diagnosis and treatment adaptation",
+   "url": "https://doi.org/10.1016/j.oraloncology.2020.104816",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Smith 2012: Current clinical management of Fanconi anemia",
+   "url": "https://doi.org/10.1586/ehm.12.48",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Michl 2016: Interplay between Fanconi anemia and homologous recombination pathways in genome integrity",
+   "url": "https://doi.org/10.15252/embj.201693860",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Fiesco-Roa 2019: Genotype-phenotype associations in Fanconi anemia: A literature review",
+   "url": "https://doi.org/10.1016/j.blre.2019.100589",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Mamrak 2017: Recent discoveries in the molecular pathogenesis of the inherited bone marrow failure syndrome Fanconi anemia",
+   "url": "https://doi.org/10.1016/j.blre.2016.10.002",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Peake 2022: Fanconi anemia: current insights regarding epidemiology, cancer, and DNA repair",
+   "url": "https://doi.org/10.1007/s00439-022-02462-9",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Lopez-Martinez 2016: Cellular response to DNA interstrand crosslinks: the Fanconi anemia pathway",
+   "url": "https://doi.org/10.1007/s00018-016-2218-x",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Tsui 2019: The Fanconi Anemia Pathway and Fertility",
+   "url": "https://doi.org/10.1016/j.tig.2018.12.007",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Bhattacharjee 2017: DNA damage response and cancer therapeutics through the lens of the Fanconi Anemia DNA repair pathway",
+   "url": "https://doi.org/10.1186/s12964-017-0195-9",
+   "kind": "review"
+  },
+  "S19": {
+   "label": "Kutler 2003: A 20-year perspective on the International Fanconi Anemia Registry (IFAR)",
+   "url": "https://doi.org/10.1182/blood-2002-07-2170",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Butturini 1994: Hematologic abnormalities in Fanconi anemia: an International Fanconi Anemia Registry study",
+   "url": "https://doi.org/10.1182/blood.v84.5.1650.1650",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Auerbach 1989: International Fanconi Anemia Registry: relation of clinical symptoms to diepoxybutane sensitivity",
+   "url": "https://doi.org/10.1182/blood.v73.2.391.391",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Rosenberg 2008: Cancer risks in Fanconi anemia: findings from the German Fanconi Anemia Registry",
+   "url": "https://doi.org/10.3324/haematol.12234",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Río 2019: Successful engraftment of gene-corrected hematopoietic stem cells in non-conditioned patients with Fanconi anemia",
+   "url": "https://doi.org/10.1038/s41591-019-0550-z",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Giampietro 1993: The need for more accurate and timely diagnosis in Fanconi anemia: a report from the International Fanconi Anemia Registry",
+   "url": "https://doi.org/10.1542/peds.91.6.1116",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Kelly 2007: Stem cell collection and gene transfer in Fanconi anemia",
+   "url": "https://doi.org/10.1038/sj.mt.6300033",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "MacMillan 2015: Alternative donor hematopoietic cell transplantation for Fanconi anemia",
+   "url": "https://doi.org/10.1182/blood-2015-02-626002",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "Mehta 2017: Radiation-free, alternative-donor HCT for Fanconi anemia patients: results from a prospective multi-institutional study",
+   "url": "https://doi.org/10.1182/blood-2016-09-743112",
+   "kind": "study"
+  },
+  "S32": {
+   "label": "NCT00542373: Widefield Fluorescence and Reflectance Imaging Systems and Oral Tissue Samples in Monitoring Participants at Risk for Developing Oral Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT00542373",
+   "kind": "trial"
+  },
+  "S34": {
+   "label": "NCT02143830: HSCT for Patients With Fanconi Anemia Using Risk-Adjusted Chemotherapy",
+   "url": "https://clinicaltrials.gov/study/NCT02143830",
+   "kind": "trial"
+  },
+  "S35": {
+   "label": "NCT07408583: Prenatal Transplantation for Fetuses With Fanconi Anemia",
+   "url": "https://clinicaltrials.gov/study/NCT07408583",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT07649031: MRI as Noninvasive Innovative Approach in Detection and Monitoring of Malignant Oral Lesions in Fanconi Anemia Patients",
+   "url": "https://clinicaltrials.gov/study/NCT07649031",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT03206086: Eltrombopag for Fanconi Anemia",
+   "url": "https://clinicaltrials.gov/study/NCT03206086",
+   "kind": "trial"
+  },
+  "S39": {
+   "label": "NCT07901959: Safety and Tolerability of Metformin and Naproxen for Cancer Prevention in Fanconi Anemia",
+   "url": "https://clinicaltrials.gov/study/NCT07901959",
+   "kind": "trial"
+  },
+  "S41": {
+   "label": "NCT05973656: Role of Acetaldehyde in the Development of Oral Cancer",
+   "url": "https://clinicaltrials.gov/study/NCT05973656",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "NCT06744283: Experience and Management of Cancer Screening-Related Anxiety in Fanconi Anemia",
+   "url": "https://clinicaltrials.gov/study/NCT06744283",
+   "kind": "trial"
+  },
+  "S43": {
+   "label": "NCT06648096: Afatinib in Patients With Fanconi Anemia (FA) and Advanced Head and Neck Squamous Cell Carcinoma (HNSCC)",
+   "url": "https://clinicaltrials.gov/study/NCT06648096",
+   "kind": "trial"
+  },
+  "S44": {
+   "label": "NCT07877727: Empowering the Clinical Management of BMFs Through a Biological and Genetically Driven Pediatric and Adult National Network",
+   "url": "https://clinicaltrials.gov/study/NCT07877727",
+   "kind": "trial"
+  },
+  "S45": {
+   "label": "NCT04437771: Long-Term Follow-up of Subjects With Fanconi Anaemia Subtype A Treated With ex Vivo Gene Therapy",
+   "url": "https://clinicaltrials.gov/study/NCT04437771",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Fanconi anemia is a rare inherited condition in which cells cannot properly repair a certain kind of DNA damage. It can cause differences present at birth, a gradual failure of the bone marrow to make blood cells, and a higher chance of some cancers, especially leukaemia and cancers of the head and neck.",
+  "evidence": [
+   {
+    "src": "S7",
+    "quote": "Fanconi anemia (FA) is a rare recessive DNA repair disorder that is clinically characterized by congenital malformations, progressive bone marrow failure, and increased incidence of malignancies, especially acute myeloid leukemia and squamous cell carcinomas of the head and neck (HNSCCs) and the anogenital regions."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Fanconi anemia (FA) is a genomic instability syndrome with predisposition to congenital abnormalities, bone marrow failure and cancer. Pathogenic variants in at least 22 genes of the FA/BRCA DNA repair pathway are implicated. Inheritance is mostly autosomal recessive (biallelic variants), with a monoallelic route for RAD51; FANCB is X-linked.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Fanconi anemia (FA) is a genomic instability syndrome with predisposition to congenital abnormalities, bone marrow failure, and cancer."
+    },
+    {
+     "src": "S11",
+     "quote": "Pathogenic variants in at least 22 genes are associated with FA, which code for proteins that comprise the FA/BRCA DNA repair pathway."
+    },
+    {
+     "src": "S8",
+     "quote": "Fanconi anemia (FA) is a rare genetic disease that is mostly transmitted, according to a recessive model with biallelic germline alterations in one of the 22 genes of the FA pathway, or monoallelic alteration of the 23rd FA gene (RAD51)."
+    },
+    {
+     "src": "S18",
+     "quote": "FANCB is localized on the X chromosome and its mutation has only been observed in males"
+    }
+   ]
+  },
+  {
+   "text": "Haematological disease is near-universal. In an International Fanconi Anemia Registry (IFAR) series of 388 people, 332 developed haematological abnormalities at a median age of 7 years, mainly thrombocytopenia and pancytopenia. The actuarial risk was 98% by age 40. In a later IFAR analysis of 754 people, 601 (80%) developed bone marrow failure, and the cumulative incidence reached 90% by age 40.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "We analyzed data from 388 subjects with Fanconi anemia reported to the International Fanconi Anemia Registry (IFAR). Of those, 332 developed hematologic abnormalities at a median age of 7 years (range, birth to 31 years)."
+    },
+    {
+     "src": "S20",
+     "quote": "Actuarial risk of developing hematopoietic abnormalities was 98% (95% confidence interval, 93% to 99%) by 40 years of age. Common hematologic abnormalities were thrombocytopenia and pancytopenia."
+    },
+    {
+     "src": "S19",
+     "quote": "Of the 754 subjects in this study, 601 (80%) experienced the onset of bone marrow failure (BMF), and 173 (23%) had a total of 199 neoplasms."
+    },
+    {
+     "src": "S19",
+     "quote": "The risk of developing BMF and hematologic and nonhematologic neoplasms increased with advancing age with a 90%, 33%, and 28% cumulative incidence, respectively, by 40 years of age."
+    }
+   ]
+  },
+  {
+   "text": "Cancer risk is very high. In a German registry cohort of 181 patients, the observed-to-expected ratio was 868 for AML and 26 for all solid tumours. Ratios were especially high for oesophageal, vulvar and head and neck cancers. The risk of head and neck squamous cell carcinoma (HNSCC) is 500- to 1000-fold. In a cohort of 35 people with HNSCC, the mean age at diagnosis was 32 years and 74% of cancers started in the mouth.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "We assembled a cohort of 181 patients with Fanconi anemia mostly from Germany."
+    },
+    {
+     "src": "S23",
+     "quote": "The ratio of observed to expected cancers was 44 for all cancers, 26 for all solid tumors, and 868 for acute myeloid leukemia; these increased risks were statistically significant."
+    },
+    {
+     "src": "S23",
+     "quote": "Significantly elevated ratios of observed to expected cancers were observed for esophageal (6281), vulvar (2411), head and neck (240), breast (34) and brain (23) tumors."
+    },
+    {
+     "src": "S8",
+     "quote": "Patients with FA have a 500 to 1000-fold increased risk of developing head and neck squamous cell carcinoma (HNSCC)."
+    },
+    {
+     "src": "S3",
+     "quote": "Thirty-five FA patients were diagnosed with HNSCC at a mean age of 32 years. The most common site of primary cancer was the oral cavity (26 of 35, 74%)."
+    }
+   ]
+  },
+  {
+   "text": "Haematopoietic stem cell transplantation (HSCT) remains the only established therapy for bone marrow failure. Outcomes are best when it is done for moderate cytopenia that is becoming severe, before transfusion dependence and before clonal evolution. Graft failure has fallen from 35 to 40% to under 10%, but HSCT increases the risk of later cancers and brings them on earlier. Gene therapy is still experimental. Cisplatin-based chemoradiotherapy is poorly tolerated, so surgery is the mainstay for HNSCC.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "While several nontransplant treatments are currently under evaluation, hematopoietic stem cell transplantation (HSCT) remains the only therapeutic option for bone marrow failure (BMF)."
+    },
+    {
+     "src": "S6",
+     "quote": "HSCT offers the best outcome when performed in optimal conditions (moderate cytopenia shifting to severe, prior to transfusion dependence and before clonal evolution or myelodysplasia/acute myeloid leukemia); hence, an accurate surveillance program is vital."
+    },
+    {
+     "src": "S4",
+     "quote": "sequential changes to conditioning and graft engineering have significantly improved the expectation of survival after allogeneic hematopoietic cell transplantation (alloHCT) with incidence of graft failure decreased from 35% to 40% to <10%."
+    },
+    {
+     "src": "S6",
+     "quote": "HSCT increases the risk and accelerates the appearance of late malignancies."
+    },
+    {
+     "src": "S6",
+     "quote": "Gene therapy is still experimental"
+    },
+    {
+     "src": "S7",
+     "quote": "Since cisplatin-based chemotherapy in combination with radiotherapy, essential parts of the standard treatment approach for sporadic HNSCCs, cannot be used in FA patients due to therapy-associated toxicities and mortalities even with reduced dosing, surgery is the most important treatment option for HNSCCs, in FA patients and requires an early and efficient detection of malignant lesions."
+    }
+   ]
+  },
+  {
+   "text": "About 80% of people with FA have at least one endocrine abnormality, and a consensus recommends routine endocrine screening. The diagnosis is confirmed when, alongside the clinical picture, cells are shown to be hypersensitive to interstrand crosslinks; diepoxybutane (DEB) remains a major diagnostic tool. In one registry, most patients with congenital malformations were not diagnosed until after haematological abnormalities began, and all siblings of affected children should be tested. Care should be coordinated by expert centres from diagnosis and continue for life.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "About 80% of children and adults with FA have at least one endocrine abnormality"
+    },
+    {
+     "src": "S5",
+     "quote": "Individuals with FA should be routinely screened for endocrine abnormalities"
+    },
+    {
+     "src": "S10",
+     "quote": "FA diagnosis is confirmed when, in addition to this clinical constellation, ICL hypersensitivity is detected at the cellular level."
+    },
+    {
+     "src": "S10",
+     "quote": "most notably diepoxybutane (DEB), which continues to be used in the clinic as a major FA diagnostic tool"
+    },
+    {
+     "src": "S26",
+     "quote": "Thus, the majority of FA patients with congenital malformations were not diagnosed until after the onset of hematologic abnormalities."
+    },
+    {
+     "src": "S26",
+     "quote": "All siblings of affected probands also should have testing, because a lack of concordance of phenotype in affected siblings makes clinical diagnosis unreliable even within sibships."
+    },
+    {
+     "src": "S6",
+     "quote": "Patients with FA need comprehensive monitoring and care plans, coordinated by centers with expertise in FA management, that start at diagnosis and continue throughout life."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Fanconi anemia is rare. One review puts it at about 1 to 5 in every 1,000,000 births.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "FA is a predominantly autosomal recessive disease with an incidence of 1–5 per 1,000,000 births"
+    }
+   ],
+   "value": "1 to 5 per 1,000,000 births"
+  },
+  {
+   "text": "Changes in at least 22 different genes can cause Fanconi anemia. All of them help with the same DNA repair system.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Pathogenic variants in at least 22 genes are associated with FA, which code for proteins that comprise the FA/BRCA DNA repair pathway."
+    }
+   ],
+   "value": "At least 22 genes"
+  },
+  {
+   "text": "A review of published reports looked at 1,101 people with Fanconi anemia. Among those who were checked for physical differences, seventy-nine percent had at least one.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "We reviewed 187 publications and 1101 cases of FA in which the gene or complementation group was identified and analyzed those in whom physical findings were sought."
+    },
+    {
+     "src": "S11",
+     "quote": "Seventy-nine percent of the patients had at least one physical abnormality."
+    }
+   ],
+   "value": "Most"
+  },
+  {
+   "text": "About 80% of children and adults with Fanconi anemia have at least one hormone (endocrine) problem, such as short height, thyroid problems or delayed puberty.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "About 80% of children and adults with FA have at least one endocrine abnormality, including short stature, GH deficiency, abnormal glucose or insulin metabolism, dyslipidemia, hypothyroidism, pubertal delay, hypogonadism, or impaired fertility."
+    }
+   ],
+   "value": "About 80%"
+  }
+ ],
+ "urgent": [],
+ "how": [
+  {
+   "text": "Fanconi anemia is caused by changes in genes that repair a kind of DNA damage called an interstrand crosslink, where the two strands of DNA are stuck together. These genes work in a repair system called the Fanconi anemia pathway.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Fanconi Anemia (FA) is a rare, inherited genomic instability disorder, caused by mutations in genes involved in the repair of interstrand DNA crosslinks (ICLs)."
+    },
+    {
+     "src": "S14",
+     "quote": "ICLs (interstrand crosslinks) are one of the most cytotoxic lesions because the two Watson and Crick strands of DNA are covalently bound together"
+    },
+    {
+     "src": "S10",
+     "quote": "The Fanconi anemia (FA) pathway plays a central role in the repair of DNA interstrand crosslinks (ICLs) and regulates cellular responses to replication stress."
+    }
+   ]
+  },
+  {
+   "text": "This kind of DNA damage can come from things in the environment, from some cancer medicines, and from the substances made when the body breaks down alcohol.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "This pathway coordinates multiple processes and proteins to facilitate the repair of DNA adducts including interstrand crosslinks (ICLs) that are generated by environmental carcinogens, chemotherapeutic crosslinkers, and metabolic products of alcohol."
+    }
+   ]
+  },
+  {
+   "text": "If the damage is not repaired, the DNA breaks and the cell's genetic material becomes unstable.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "If not properly removed and repaired, ICLs cause DNA breaks and lead to genomic instability, a hallmark of cancer."
+    }
+   ]
+  },
+  {
+   "text": "The blood-making stem cells in the bone marrow are thought to be harmed by this unrepaired damage. Over time the marrow makes fewer blood cells.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "the bone marrow failure characteristic of FA patients could be originated from a defect in ICL repair in hematopoietic stem cells exposed to endogenous crosslinking agents such as formaldehyde"
+    }
+   ]
+  },
+  {
+   "text": "The same instability leads to differences in how the body develops, gradual bone marrow failure, and a higher chance of cancer.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Mutations in most FA genes lead to a chromosomal instability disorder characterised by multiple developmental abnormalities, progressive bone marrow failure and cancer predisposition"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Some babies with Fanconi anemia grow more slowly in the womb than expected.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Growth delay: Occasional (29-5%). Intrauterine growth retardation: Occasional (29-5%). Umbilical hernia: Occasional (29-5%)."
+    }
+   ],
+   "age": "Birth",
+   "title": "Before and at birth"
+  },
+  {
+   "text": "Children who have two changed copies of the BRCA2 gene (one rare type of Fanconi anemia) have a high risk of leukaemia in early childhood.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "two more recent studies performed in larger patient cohorts reported that homozygous BRCA2 mutations are associated with high risk of acute leukaemia during early childhood"
+    }
+   ],
+   "age": "Early childhood",
+   "title": "Early childhood (one rare gene type)"
+  },
+  {
+   "text": "Bone marrow failure shows up in 70 to 80% of people during their first ten years. In a registry of 388 people, blood problems began at a median age of 7, but the range was from birth to 31 years.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "bone marrow failure is the primary pathological feature of FA that becomes evident in 70-80% of patients with FA during the first decade of life"
+    },
+    {
+     "src": "S20",
+     "quote": "We analyzed data from 388 subjects with Fanconi anemia reported to the International Fanconi Anemia Registry (IFAR). Of those, 332 developed hematologic abnormalities at a median age of 7 years (range, birth to 31 years)."
+    }
+   ],
+   "age": "Childhood (median about 7 years)",
+   "title": "Childhood: blood counts fall"
+  },
+  {
+   "text": "Hormone problems can delay puberty or affect the ovaries or testes.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "About 80% of children and adults with FA have at least one endocrine abnormality, including short stature, GH deficiency, abnormal glucose or insulin metabolism, dyslipidemia, hypothyroidism, pubertal delay, hypogonadism, or impaired fertility."
+    }
+   ],
+   "age": "Teenage years",
+   "title": "Puberty"
+  },
+  {
+   "text": "Leukaemia tends to come earlier, and some other cancers slightly later. In a group of thirty-five people who developed head and neck cancer, the average age at diagnosis was 32.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "strongly support the concept that Fanconi anemia is a highly penetrant cancer susceptibility syndrome with early onset of acute myeloid leukemia and slightly later onset of specific solid tumors."
+    },
+    {
+     "src": "S3",
+     "quote": "Thirty-five FA patients were diagnosed with HNSCC at a mean age of 32 years."
+    }
+   ],
+   "age": "Young adults",
+   "title": "Young adulthood: solid cancers"
+  },
+  {
+   "text": "In a registry of 754 people, the chances of bone marrow failure, blood cancers and other cancers all rose with age. By 40 they had reached 90%, 33% and 28%.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Of the 754 subjects in this study"
+    },
+    {
+     "src": "S19",
+     "quote": "The risk of developing BMF and hematologic and nonhematologic neoplasms increased with advancing age with a 90%, 33%, and 28% cumulative incidence, respectively, by 40 years of age."
+    }
+   ],
+   "age": "By 40 years",
+   "title": "By age 40"
+  }
+ ],
+ "body": [
+  {
+   "text": "Low platelets (cells that help blood clot), low white cells and anaemia (low red cells) are very common. Over time, the bone marrow often makes fewer cells.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Thrombocytopenia: Very frequent (99-80%). Leukopenia: Very frequent (99-80%). Anemia: Very frequent (99-80%)."
+    },
+    {
+     "src": "S20",
+     "quote": "Common hematologic abnormalities were thrombocytopenia and pancytopenia. These were often associated with decreased bone marrow (BM) cellularity (75% of cases studied)."
+    }
+   ],
+   "part": "Blood and bone marrow",
+   "name": "Low blood counts and marrow failure"
+  },
+  {
+   "text": "Some people develop myelodysplastic syndrome (MDS, where the marrow makes faulty cells) or acute myeloid leukaemia (AML). In a registry of 388 people, the estimated risk was 52% by age 40.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Fifty-nine subjects developed myelodysplastic syndrome (MDS) or acute myelogenous leukemia (AML). Actuarial risk of MDS or AML was 52% (37% to 67%) by 40 years of age."
+    },
+    {
+     "src": "S20",
+     "quote": "We analyzed data from 388 subjects"
+    }
+   ],
+   "part": "Blood and bone marrow",
+   "name": "Myelodysplasia and leukaemia"
+  },
+  {
+   "text": "Changes in skin colour, including darker and lighter patches, are very common. Some people have several café-au-lait spots (light brown patches).",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of skin pigmentation: Very frequent (99-80%). Hypopigmented skin patches: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Irregular hyperpigmentation: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Multiple cafe-au-lait spots: Occasional (29-5%)."
+    }
+   ],
+   "part": "Skin",
+   "name": "Skin colour changes"
+  },
+  {
+   "text": "Differences in the thumbs and a small or missing radius (a forearm bone) are very common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal thumb morphology: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Aplasia/Hypoplasia of the radius: Very frequent (99-80%)."
+    }
+   ],
+   "part": "Hands and arms",
+   "name": "Thumb and forearm differences"
+  },
+  {
+   "text": "Being shorter than expected is very common. Problems with growth hormone, thyroid, blood sugar, blood fats and puberty can also happen.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Short stature: Very frequent (99-80%)."
+    },
+    {
+     "src": "S5",
+     "quote": "About 80% of children and adults with FA have at least one endocrine abnormality, including short stature, GH deficiency, abnormal glucose or insulin metabolism, dyslipidemia, hypothyroidism, pubertal delay, hypogonadism, or impaired fertility."
+    }
+   ],
+   "part": "Growth and hormones",
+   "name": "Short stature and hormone problems"
+  },
+  {
+   "text": "Differences in the shape or position of the kidneys and urinary tract are frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of the urinary system: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Abnormal renal morphology: Frequent (79-30%)."
+    }
+   ],
+   "part": "Kidneys and urinary system",
+   "name": "Kidney and urinary differences"
+  },
+  {
+   "text": "A smaller head size, developmental delay and learning (intellectual) disability are frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Microcephaly: Frequent (79-30%). Intellectual disability: Frequent (79-30%). Global developmental delay: Frequent (79-30%)."
+    }
+   ],
+   "part": "Head, brain and development",
+   "name": "Small head and developmental delay"
+  },
+  {
+   "text": "Differences in the wall between the heart's chambers are frequent. Other heart differences happen occasionally.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal cardiac septum morphology: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Atrial septal defect: Occasional (29-5%). Tetralogy of Fallot: Occasional (29-5%)."
+    }
+   ],
+   "part": "Heart",
+   "name": "Heart differences"
+  },
+  {
+   "text": "A curved spine (scoliosis) is frequent. Lower bone density happens occasionally.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal cardiac septum morphology: Frequent (79-30%). Scoliosis: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Clinodactyly of the 5th finger: Occasional (29-5%). Reduced bone mineral density: Occasional (29-5%)."
+    }
+   ],
+   "part": "Spine and bones",
+   "name": "Scoliosis and bone density"
+  },
+  {
+   "text": "Differences in the eyes, such as small eyes or a squint, and hearing problems happen occasionally.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hearing abnormality: Occasional (29-5%). Hearing impairment: Occasional (29-5%). Choanal atresia: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Astigmatism: Occasional (29-5%). Strabismus: Occasional (29-5%). Abnormal eyelid morphology: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Cataract: Occasional (29-5%). Proptosis: Occasional (29-5%). Microphthalmia: Occasional (29-5%)."
+    }
+   ],
+   "part": "Eyes and ears",
+   "name": "Eye and hearing differences"
+  },
+  {
+   "text": "People with Fanconi anemia have a much higher chance of a type of cancer called squamous cell carcinoma in the head and neck, most often inside the mouth.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Patients with FA have a 500 to 1000-fold increased risk of developing head and neck squamous cell carcinoma (HNSCC)."
+    },
+    {
+     "src": "S3",
+     "quote": "The most common site of primary cancer was the oral cavity (26 of 35, 74%)."
+    }
+   ],
+   "part": "Mouth, head and neck",
+   "name": "Head and neck cancer"
+  },
+  {
+   "text": "Other cancers are also more common, including cancers of the gullet (oesophagus), the vulva, and the liver, brain, skin and kidney.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Significantly elevated ratios of observed to expected cancers were observed for esophageal (6281), vulvar (2411), head and neck (240), breast (34) and brain (23) tumors."
+    },
+    {
+     "src": "S10",
+     "quote": "other tumours including head and neck squamous cell carcinoma, gynaecological squamous cell carcinoma, oesophageal carcinoma, and liver, brain, skin and renal tumours are also associated with FA gene mutations"
+    }
+   ],
+   "part": "Gullet, genitals and other organs",
+   "name": "Other cancers"
+  },
+  {
+   "text": "Reduced fertility is common. It has not been studied much.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "A common but notably understudied clinical feature of the disease is the reduced fertility of individuals with FA."
+    }
+   ],
+   "part": "Reproductive system",
+   "name": "Reduced fertility"
+  }
+ ],
+ "checks": [
+  {
+   "text": "An expert consensus recommends that everyone with Fanconi anemia is screened routinely for hormone problems, with an endocrinologist as part of the care team.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Individuals with FA should be routinely screened for endocrine abnormalities, including evaluation of growth; glucose, insulin, and lipid metabolism; thyroid function; puberty; gonadal function; and bone mineral metabolism."
+    },
+    {
+     "src": "S5",
+     "quote": "Inclusion of an endocrinologist as part of the multidisciplinary patient care team is key to providing comprehensive care for patients with FA."
+    }
+   ],
+   "organ": "Hormones (endocrine system)",
+   "test": "Growth; blood sugar, insulin and blood fats; thyroid function; puberty; ovary or testis function; and bone mineral health",
+   "who": "An endocrinologist (hormone specialist) as part of the care team",
+   "start": "Not stated in the sources",
+   "repeat": "Routinely"
+  },
+  {
+   "text": "Careful monitoring of the blood and marrow helps the team find the best time for a transplant, ideally before transfusions are needed and before the marrow develops faulty cells.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "HSCT offers the best outcome when performed in optimal conditions (moderate cytopenia shifting to severe, prior to transfusion dependence and before clonal evolution or myelodysplasia/acute myeloid leukemia); hence, an accurate surveillance program is vital."
+    },
+    {
+     "src": "S6",
+     "quote": "Patients with FA need comprehensive monitoring and care plans, coordinated by centers with expertise in FA management, that start at diagnosis and continue throughout life."
+    }
+   ],
+   "organ": "Blood and bone marrow",
+   "test": "Surveillance of blood counts and the bone marrow",
+   "who": "Centres with expertise in Fanconi anemia",
+   "start": "At diagnosis",
+   "repeat": "Throughout life"
+  },
+  {
+   "text": "A monitoring plan aims to find cancers, especially head and neck cancers, at a very early stage. Guidelines describe lifelong surveillance for solid cancers as essential.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "A monitoring plan is also important to identify cancers, particularly head and neck carcinomas, in very early phases."
+    },
+    {
+     "src": "S9",
+     "quote": "aggressive lifelong surveillance for solid tumors is essential."
+    },
+    {
+     "src": "S6",
+     "quote": "Patients with FA need comprehensive monitoring and care plans, coordinated by centers with expertise in FA management, that start at diagnosis and continue throughout life."
+    }
+   ],
+   "organ": "Head and neck, and other solid organs",
+   "test": "Cancer surveillance, especially for head and neck cancers",
+   "who": "Centres with expertise in Fanconi anemia",
+   "start": "At diagnosis",
+   "repeat": "Lifelong"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "The diagnosis is confirmed when, alongside the typical signs, a lab test shows that the person's cells are unusually sensitive to chemicals that stick the DNA strands together.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "FA diagnosis is confirmed when, in addition to this clinical constellation, ICL hypersensitivity is detected at the cellular level."
+    }
+   ]
+  },
+  {
+   "text": "The main test is the diepoxybutane (DEB) chromosome breakage test. It is done on a blood sample, and a registry study of 328 samples found it useful for telling Fanconi anemia apart from other conditions.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "most notably diepoxybutane (DEB), which continues to be used in the clinic as a major FA diagnostic tool"
+    },
+    {
+     "src": "S21",
+     "quote": "Data from DEB-induced chromosomal breakage studies of 328 peripheral blood specimens from patients considered at risk for FA were analyzed"
+    },
+    {
+     "src": "S21",
+     "quote": "We conclude that hypersensitivity to the clastogenic effect of DEB is a useful discriminator for FA."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis is often late. In a registry of 370 people, most of those with physical differences were not diagnosed until blood problems began. The average age at diagnosis was 6.6 years for those who had both physical differences and blood problems at diagnosis, compared with 1.1 years for those with physical differences only. The authors call for wider DEB testing in children with physical differences.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "We analyzed data from 370 FA patients enrolled in the American Registry of the International FA Registry."
+    },
+    {
+     "src": "S26",
+     "quote": "(1) patients manifesting both congenital malformations and hematologic abnormalities (159 individuals); (2) patients manifesting congenital malformations only (61 individuals)."
+    },
+    {
+     "src": "S26",
+     "quote": "The mean age of diagnosis was 6.6 years and 1.1 years for Groups 1 and 2, respectively. Thus, the majority of FA patients with congenital malformations were not diagnosed until after the onset of hematologic abnormalities."
+    },
+    {
+     "src": "S26",
+     "quote": "Testing for sensitivity to diepoxybutane to rule out a diagnosis of FA needs to be applied more widely in patients with congenital malformations."
+    }
+   ]
+  },
+  {
+   "text": "Not having the typical physical features does not rule out Fanconi anemia.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "VACTERL-H alone or in combination with PHENOS is highly associated with FA, but the absence of those features does not rule out the diagnosis of FA."
+    }
+   ]
+  },
+  {
+   "text": "Some people have a milder form. When head and neck cancer appears in an unusual setting, such as a young person or someone without the usual risk factors, it may be very useful to look for anaemia or developmental differences, which can reveal Fanconi anemia that had not been found.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Some patients with FA present a milder phenotype, especially in the case of medullary FA gene spontaneous reversion. Therefore, in an unusual context of HNSCC, such as no risk factors or a young age, it may be very useful to search anemia or development abnormalities, that may unravel a yet undiagnosed FA disease."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Researchers think some people diagnosed with aplastic anaemia of unknown cause may in fact have an inherited bone marrow failure condition. Fanconi anemia is confirmed by showing that the cells are unusually sensitive to DNA crosslinks.",
+   "evidence": [
+    {
+     "src": "S44",
+     "quote": "the investigators hypothesize that a number of patients currently diagnosed with idiopathic acquired aplastic anemia (AAA) or idiopathic single-lineage/multilineage bone marrow failure (BMF) may have been misdiagnosed and may actually have an underlying CMF."
+    },
+    {
+     "src": "S10",
+     "quote": "FA diagnosis is confirmed when, in addition to this clinical constellation, ICL hypersensitivity is detected at the cellular level."
+    }
+   ],
+   "name": "Acquired aplastic anaemia (bone marrow failure without a known inherited cause)"
+  },
+  {
+   "text": "This is another inherited bone marrow failure condition. Telomeres (the protective ends of chromosomes) can be shorter in Fanconi anemia, but they are much shorter in dyskeratosis congenita, where the telomeres themselves are badly damaged.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "It is generally accepted, however, that telomere shortening in FA is due to stem cell failure and increased cell proliferation, but not to an intrinsic telomere maintenance defect."
+    },
+    {
+     "src": "S10",
+     "quote": "This is contrary to dyskeratosis congenita, another bone marrow failure syndrome, where the telomere shortening is far more profound and emanates directly from severely damaged telomeres"
+    }
+   ],
+   "name": "Dyskeratosis congenita"
+  },
+  {
+   "text": "The birth differences grouped as VACTERL-H are strongly linked with Fanconi anemia, so a child with them may need testing. DEB testing is recommended more widely in children born with physical differences.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "VACTERL-H alone or in combination with PHENOS is highly associated with FA, but the absence of those features does not rule out the diagnosis of FA."
+    },
+    {
+     "src": "S26",
+     "quote": "Testing for sensitivity to diepoxybutane to rule out a diagnosis of FA needs to be applied more widely in patients with congenital malformations."
+    }
+   ],
+   "name": "VACTERL-H association"
+  },
+  {
+   "text": "Some people with changes in the RAD51C or RAD51 genes have birth or developmental differences like those in Fanconi anemia, but no bone marrow failure. This has been called a Fanconi anemia-like syndrome.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "A carrier of a homozygous mutation (c.773G>A) in RAD51C leading to a single amino acid substitution was reported to exhibit congenital anomalies characteristic of FA"
+    },
+    {
+     "src": "S10",
+     "quote": "However, no bone marrow failure was detected; therefore, RAD51C has been provisionally assigned the FA complementation group O (Table ) and the associated pathology termed an FA‐like syndrome"
+    },
+    {
+     "src": "S10",
+     "quote": "The first patient identified with a RAD51 heterozygous mutation featured developmental abnormalities and ICL sensitivity"
+    },
+    {
+     "src": "S10",
+     "quote": "Lack of bone marrow defects led to classification of the associated disease as an FA‐like syndrome."
+    }
+   ],
+   "name": "Fanconi anemia-like syndrome (for example with RAD51C changes)"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "A transplant replaces the faulty blood-making stem cells with a donor's. It is the only proven cure for the blood problems in Fanconi anemia, though it does not treat the rest of the condition. Results have improved greatly, and graft failure (where the donor cells do not take) has fallen from 35 to 40% to under 10%. Results are best before transfusions are needed and before the marrow develops faulty cells.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Hematopoietic stem cell transplantation is the only proven cure for the hematopoietic manifestations of FA"
+    },
+    {
+     "src": "S31",
+     "quote": "Hematopoietic cell transplantation (HCT) is curative for FA-related marrow failure or leukemia"
+    },
+    {
+     "src": "S4",
+     "quote": "sequential changes to conditioning and graft engineering have significantly improved the expectation of survival after allogeneic hematopoietic cell transplantation (alloHCT) with incidence of graft failure decreased from 35% to 40% to <10%."
+    },
+    {
+     "src": "S6",
+     "quote": "HSCT offers the best outcome when performed in optimal conditions (moderate cytopenia shifting to severe, prior to transfusion dependence and before clonal evolution or myelodysplasia/acute myeloid leukemia)"
+    },
+    {
+     "src": "S6",
+     "quote": "HSCT increases the risk and accelerates the appearance of late malignancies."
+    },
+    {
+     "src": "S4",
+     "quote": "alloHCT impact on endocrine function"
+    }
+   ],
+   "name": "Haematopoietic stem cell transplant (bone marrow transplant)",
+   "use": "Bone marrow failure, and also leukaemia linked to Fanconi anemia",
+   "watch": "A transplant raises the chance of later cancers and brings them on earlier. It can also affect hormone function.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one centre's experience with 130 people, adding a medicine called fludarabine to the preparation made the donor cells three times more likely to take. Half-matched (haploidentical) family transplants are reported to give very good results.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "A total of 130 FA patients (median age, 9.0 years; range, 1-48) underwent alternative donor HCT at the University of Minnesota between 1995 and 2012."
+    },
+    {
+     "src": "S30",
+     "quote": "The addition of FLU enhanced engraftment 3-fold."
+    },
+    {
+     "src": "S6",
+     "quote": "Haploidentical HSCT offers very good outcomes, although long-term effects on malignancies have not been fully explored."
+    }
+   ],
+   "name": "Transplant from an unrelated or partly matched family donor",
+   "use": "Bone marrow failure when there is no matched brother or sister",
+   "watch": "The long-term effect of half-matched transplants on cancer risk is not yet fully known.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one study of forty-five people, the preparation used no radiation and a donor graft with T cells removed. No one developed the most severe form of acute graft-versus-host disease (where donor cells attack the body). A trial is testing whether lower doses of busulfan, and no cyclosporine, can reduce side effects further.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "Forty-five patients (median age, 8.2 years; range 4.3-44) with FA underwent HCT between June 2009 and May 2014."
+    },
+    {
+     "src": "S31",
+     "quote": "In this study, we tested a radiation-free conditioning regimen with a T-cell-depleted graft to eliminate radiation exposure and minimize early and late toxicities of transplant."
+    },
+    {
+     "src": "S31",
+     "quote": "No patients developed acute grade 3-4 GVHD."
+    },
+    {
+     "src": "S31",
+     "quote": "both radiation exposure during transplant and graft-versus-host disease (GVHD) may increase risk of later malignancies of the head and neck and anogenital area"
+    },
+    {
+     "src": "S34",
+     "quote": "The purpose of this study is to determine whether the use of lower doses of busulfan and the elimination of cyclosporine will further reduce transplant-related side effects for patients with Fanconi Anemia (FA)."
+    }
+   ],
+   "name": "Radiation-free transplant preparation",
+   "use": "Lowering the risks of transplant, including later head and neck and genital-area cancers",
+   "watch": "Both radiation and graft-versus-host disease may raise the risk of later cancers of the head and neck and genital area.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A person's own blood stem cells are corrected in the lab and given back, without the usual preparatory chemotherapy. In a clinical study, the corrected cells took hold and grew. In those with the most corrected cells, bone marrow failure stopped getting worse. Results are best when it is given early in marrow failure. People treated are followed for 15 years.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "we demonstrate that lentiviral-mediated hematopoietic gene therapy reproducibly confers engraftment and proliferation advantages of gene-corrected hematopoietic stem cells (HSCs) in non-conditioned patients with FA subtype A."
+    },
+    {
+     "src": "S24",
+     "quote": "Additionally, an arrest of bone marrow failure progression was observed in patients with the highest levels of gene marking."
+    },
+    {
+     "src": "S6",
+     "quote": "Gene therapy is still experimental and offers the most encouraging results when performed in early phases of BMF by infusing high numbers of corrected cells without genotoxic effects."
+    },
+    {
+     "src": "S45",
+     "quote": "After completion of the FANCOLEN-I study, eligible subjects will be followed for a total of 15 years post gene therapy treatment."
+    },
+    {
+     "src": "S27",
+     "quote": "Gene correction was transient, likely owing to the low dose of gene-corrected cells infused."
+    }
+   ],
+   "name": "Gene therapy",
+   "use": "Bone marrow failure in people with the FANCA type (subtype A)",
+   "watch": "Still experimental. In an earlier, older trial, the correction lasted only a short time, probably because too few corrected cells were given.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing whether this medicine improves blood counts in people with Fanconi anemia, and how long it needs to be taken. Results are not given in the sources.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "To find out if a new drug, eltrombopag, is effective in people with Fanconi anemia. To know how long the drug needs to be given to improve blood counts. Eligibility: People at least 6 years old with Fanconi anemia with reduced blood cell counts."
+    }
+   ],
+   "name": "Eltrombopag",
+   "use": "Low blood counts in people aged 6 and over",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early (phase 1) trial is checking whether these two widely used medicines are safe and tolerable for people with Fanconi anemia, and whether they could lower cancer risk. Metformin is a diabetes medicine and naproxen is an anti-inflammatory painkiller.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "Safety and Tolerability of Metformin and Naproxen for Cancer Prevention in Fanconi Anemia. Status: RECRUITING. Phase: PHASE1."
+    },
+    {
+     "src": "S39",
+     "quote": "Metformin is commonly prescribed for type 2 diabetes, while naproxen is a nonsteroidal anti-inflammatory drug (NSAID) frequently used for pain and inflammation."
+    }
+   ],
+   "name": "Metformin and naproxen",
+   "use": "Trying to prevent cancer",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Surgery is the most important treatment for head and neck cancer in people with Fanconi anemia. People can manage complex operations, including reconstruction.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "surgery is the most important treatment option for HNSCCs, in FA patients and requires an early and efficient detection of malignant lesions."
+    },
+    {
+     "src": "S3",
+     "quote": "Fanconi anemia patients can tolerate complex ablative and reconstructive surgeries, but careful postoperative care is required to reduce morbidity."
+    }
+   ],
+   "name": "Surgery for head and neck cancer",
+   "use": "Head and neck squamous cell carcinoma",
+   "watch": "Careful care after the operation is needed to reduce complications. Surgery depends on finding the cancer early.",
+   "standing": "In use"
+  },
+  {
+   "text": "One study suggests radiotherapy should still be used for high-risk head and neck cancers. Another source says the way radiotherapy is given should be adapted for people with Fanconi anemia, because side effects are usually severe.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, radiation should be used for high-risk cancers due to the poor survival in these patients."
+    },
+    {
+     "src": "S8",
+     "quote": "Patients with FA developing an HNSCC, usually have severe radiation toxicities. In this context, the modalities of radiation therapy should be adapted."
+    },
+    {
+     "src": "S3",
+     "quote": "Sixteen patients received radiation therapy with an average radiation dose of 5,050 cGy. The most common toxicities were high-grade mucositis (9 of 16, 56%), hematologic abnormalities (8 of 16, 50%), and dysphagia (8 of 16, 50%)."
+    }
+   ],
+   "name": "Radiotherapy for head and neck cancer",
+   "use": "Higher-risk head and neck cancers",
+   "watch": "Side effects are often severe. In one small study of 16 people given radiotherapy, 9 had severe mouth soreness (mucositis), 8 had blood count problems and 8 had difficulty swallowing.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a very small group, three people given standard chemotherapy had serious complications, while three given the targeted medicine cetuximab had fewer side effects. Cisplatin-based chemotherapy with radiotherapy cannot be used in Fanconi anemia because the side effects are too dangerous, even at lower doses.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Three patients received conventional chemotherapy and had significant complications, whereas three patients who received targeted chemotherapy with cetuximab had fewer toxicities."
+    },
+    {
+     "src": "S7",
+     "quote": "Since cisplatin-based chemotherapy in combination with radiotherapy, essential parts of the standard treatment approach for sporadic HNSCCs, cannot be used in FA patients due to therapy-associated toxicities and mortalities even with reduced dosing"
+    }
+   ],
+   "name": "Cetuximab (targeted cancer medicine) instead of standard chemotherapy",
+   "use": "Head and neck cancer",
+   "watch": "This is based on only six people.",
+   "standing": "In use"
+  },
+  {
+   "text": "A trial is testing whether this targeted medicine, which blocks a growth signal called EGFR, is safe and works for head and neck cancer in people with Fanconi anemia. The idea comes from laboratory evidence.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "designed to determine whether Afatinib is effective and safe in patients with locoregionally unresectable and / or metastatic HNSCC with Fanconi Anemia."
+    },
+    {
+     "src": "S43",
+     "quote": "The main hypothesis, based on preclinical evidence, is that treatment with afatinib, an epithelial growth factor receptor (EGFR) tyrosine kinase inhibitor (TKI), could be an effective treatment option to control cancer for patients with FA - HNSCC."
+    }
+   ],
+   "name": "Afatinib",
+   "use": "Advanced head and neck cancer that cannot be removed by surgery or has spread",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A planned trial, not yet recruiting, will look at the safety and effect of giving a blood stem cell transplant to the baby in the womb.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "Status: NOT_YET_RECRUITING. Phase: PHASE1/PHASE2. Tests: IUHSCT for FA-affected fetuses."
+    },
+    {
+     "src": "S35",
+     "quote": "The investigators aim to evaluate the safety and efficacy of in utero hematopoietic stem cell transplantation (IUHSCT) for the treatment of fetuses diagnosed with Fanconi anemia (FA) during pregnancy."
+    }
+   ],
+   "name": "Stem cell transplant before birth",
+   "use": "Babies diagnosed with Fanconi anemia during pregnancy",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Most often, a child has Fanconi anemia when they inherit a changed copy of the same gene from each parent (recessive inheritance). One type, FANCB, is on the X chromosome and has only been seen in boys. In the rare RAD51 type, one changed copy is enough.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Fanconi anemia (FA) is a rare genetic disease that is mostly transmitted, according to a recessive model with biallelic germline alterations in one of the 22 genes of the FA pathway, or monoallelic alteration of the 23rd FA gene (RAD51)."
+    },
+    {
+     "src": "S18",
+     "quote": "FANCB is localized on the X chromosome and its mutation has only been observed in males"
+    }
+   ],
+   "q": "How is it inherited?"
+  },
+  {
+   "text": "Yes. Experts advise testing all brothers and sisters, because affected siblings can look very different from each other, so signs alone are not a reliable guide.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "All siblings of affected probands also should have testing, because a lack of concordance of phenotype in affected siblings makes clinical diagnosis unreliable even within sibships."
+    }
+   ],
+   "q": "Should brothers and sisters be tested?"
+  },
+  {
+   "text": "Finding Fanconi anemia before blood counts fall allows the right care to be planned and helps parents make informed choices about future pregnancies.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "A more timely diagnosis of FA in the preanemic phase is needed to implement appropriate therapy and to enable parents to make informed reproductive decisions."
+    }
+   ],
+   "q": "Why does an earlier diagnosis matter for the family?"
+  },
+  {
+   "text": "It depends on the gene. Carrying one changed copy of BRCA1, BRCA2 or PALB2 raises the risk of breast cancer, and for BRCA1 and BRCA2 ovarian cancer too. Carriers of a FANCC change have only a modest rise in breast cancer risk.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Mutations in either BRCA1 or BRCA2 lead to higher risk of breast and ovarian cancer []."
+    },
+    {
+     "src": "S10",
+     "quote": "Importantly, monoallelic mutations in PALB2 increase the risk of breast cancer"
+    },
+    {
+     "src": "S10",
+     "quote": "Carriers of monoallelic FANCC mutations have only a modest increase in breast cancer risk"
+    }
+   ],
+   "q": "Do carriers (parents with one changed copy) have health risks?"
+  },
+  {
+   "text": "Only partly. Few firm links between gene and symptoms are known, and symptoms vary a lot from person to person. In one German registry of 181 people, the FANCC and FANCG types had a higher chance of bone marrow failure than the FANCA type.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Very few strict genotype-phenotype associations have been identified and clinical manifestations vary widely from patient to patient, most likely due to modifier genes, environment and chance effects."
+    },
+    {
+     "src": "S23",
+     "quote": "The relative hazard of bone marrow failure was significantly higher in complementation group G versus A (relative hazard=2.2) and in C versus A (relative hazard=5.4)."
+    },
+    {
+     "src": "S23",
+     "quote": "We assembled a cohort of 181 patients with Fanconi anemia mostly from Germany."
+    }
+   ],
+   "q": "Does the gene involved predict what will happen?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Fanconi anemia needs a long-term care plan, coordinated by a centre that knows the condition well. It starts at diagnosis and continues throughout life.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Patients with FA need comprehensive monitoring and care plans, coordinated by centers with expertise in FA management, that start at diagnosis and continue throughout life."
+    }
+   ],
+   "title": "Lifelong care from an expert centre"
+  },
+  {
+   "text": "Developmental delay and learning difficulties are frequent, so some children may need extra support.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Intellectual disability: Frequent (79-30%). Global developmental delay: Frequent (79-30%)."
+    }
+   ],
+   "title": "Learning and development"
+  },
+  {
+   "text": "The constant round of cancer screening visits can cause anxiety. A study is looking at this anxiety in people with Fanconi anemia.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "To screen for these cancers, people with FA may need to pursue many visits with different doctors. This constant need for cancer screening may cause anxiety for people with FA. Objective: To learn more about anxiety related to cancer screenings in people with FA."
+    }
+   ],
+   "title": "Worry about screening"
+  },
+  {
+   "text": "Fertility is often reduced, but this has not been studied much.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "A common but notably understudied clinical feature of the disease is the reduced fertility of individuals with FA."
+    }
+   ],
+   "title": "Fertility"
+  },
+  {
+   "text": "When the body breaks down alcohol it can make a substance called acetaldehyde. Research suggests the Fanconi anemia repair system is needed to repair the damage it causes. A study in which healthy volunteers and people with Fanconi anemia drink a single dose of alcohol is looking at acetaldehyde's role in mouth cancer.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Acetaldehyde can be derived from the metabolism of ethanol."
+    },
+    {
+     "src": "S14",
+     "quote": "It was shown that acetaldehyde poses similar cellular toxicity to FA-deficient cells compared to other crosslinking agents suggesting that the FA pathway is required for the repair of acetaldehyde-derived damage"
+    },
+    {
+     "src": "S41",
+     "quote": "Role of Acetaldehyde in the Development of Oral Cancer."
+    },
+    {
+     "src": "S41",
+     "quote": "This is a minimal risk intervention study where healthy volunteers and individuals with Fanconi anemia will consume a single dose of alcohol"
+    }
+   ],
+   "title": "Alcohol"
+  },
+  {
+   "text": "Hormone problems affect adults as well as children, and people with Fanconi anemia have a high risk of head and neck cancer at an early age. Long-term follow-up is important to catch problems from the condition or its treatment.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "About 80% of children and adults with FA have at least one endocrine abnormality"
+    },
+    {
+     "src": "S3",
+     "quote": "Fanconi anemia patients have a high risk of developing aggressive HNSCC at an early age."
+    },
+    {
+     "src": "S6",
+     "quote": "Such long-term follow-up is essential to detect complications related to the disease or treatment in this setting."
+    }
+   ],
+   "title": "Growing up and adulthood"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should radiotherapy be used for head and neck cancer in Fanconi anemia?",
+   "a": {
+    "text": "One review says cisplatin-based chemotherapy with radiotherapy, part of standard treatment for these cancers in other people, cannot be used in people with Fanconi anemia because of dangerous side effects, even at lower doses. So surgery is the most important treatment.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "Since cisplatin-based chemotherapy in combination with radiotherapy, essential parts of the standard treatment approach for sporadic HNSCCs, cannot be used in FA patients due to therapy-associated toxicities and mortalities even with reduced dosing, surgery is the most important treatment option for HNSCCs, in FA patients"
+     }
+    ]
+   },
+   "b": {
+    "text": "A study of people with Fanconi anemia and head and neck cancer says radiotherapy should still be used for high-risk cancers, even though it is poorly tolerated.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "The treatment of FA-associated HNSCC is difficult secondary to the poor tolerance of radiation and chemotherapy. However, radiation should be used for high-risk cancers due to the poor survival in these patients."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is BRCA1 a true Fanconi anemia gene?",
+   "a": {
+    "text": "One review counts BRCA1 among the newly identified genes that cause Fanconi anemia.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "Within the past two years, five new FA genes have been identified-RAD51/FANCR, BRCA1/FANCS, UBE2T/FANCT, XRCC2/FANCU, and REV7/FANCV-bringing the total number of disease-causing genes to 21."
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review says the evidence is unclear and that BRCA1 changes may be better called a Fanconi anemia-like syndrome.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "Thus, FA pathologies in both cases seem inconclusive and a FA‐like syndrome designation may be more suitable for BRCA1 mutations"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Which gene is involved for our child, and what does that mean for their care?",
+    "Should brothers, sisters or other relatives be tested?",
+    "Which specialists will be part of our child's care team, and who coordinates it?",
+    "What do we need to know before planning another pregnancy?"
+   ]
+  },
+  {
+   "when": "Thinking about blood counts and transplant",
+   "qs": [
+    "How often will our child's blood and bone marrow be checked?",
+    "What signs would tell you it is time to think about a transplant?",
+    "Is there a suitable donor, and what kind of preparation would you use?",
+    "Are there any clinical trials our child could join?"
+   ]
+  },
+  {
+   "when": "Long-term and growing up",
+   "qs": [
+    "How should cancer checks, including mouth checks, be arranged as our child grows up?",
+    "Which hormone, growth and puberty checks are planned, and when?",
+    "What everyday things should we talk to you about to look after our child's health?",
+    "Where can we get support with worry about the condition and repeated check-ups?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "There is no agreed treatment plan for head and neck cancer in people with Fanconi anemia.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "So far, no uniform treatment protocol for the management of HNSCCs in FA patients exists."
+    }
+   ]
+  },
+  {
+   "text": "The long-term effect of half-matched (haploidentical) transplants on cancer risk has not been fully explored.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Haploidentical HSCT offers very good outcomes, although long-term effects on malignancies have not been fully explored."
+    }
+   ]
+  },
+  {
+   "text": "Why symptoms differ so much between people is not fully understood. Some people have a Fanconi anemia-like pattern in their cells but no known gene yet, so more genes are probably still to be found.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "clinical manifestations vary widely from patient to patient, most likely due to modifier genes, environment and chance effects."
+    },
+    {
+     "src": "S18",
+     "quote": "Some patients with FA-like cellular phenotypes are yet to be assigned a FA-subtype indicating that additional FA or FA-associated genes are yet to be identified"
+    }
+   ]
+  },
+  {
+   "text": "Whether carriers of one changed Fanconi anemia gene are more sensitive to radiation has been seen in the lab but not confirmed in people.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Although several in vitro studies showed that normal cells with monoallelic FA gene alteration may have a particular radiosensitivity, these observations have not been confirmed in vivo in FA heterozygotes patients."
+    }
+   ]
+  },
+  {
+   "text": "The causes of reduced fertility in Fanconi anemia have been little studied.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "A common but notably understudied clinical feature of the disease is the reduced fertility of individuals with FA."
+    }
+   ]
+  },
+  {
+   "text": "Better ways to spot early mouth cancer are still being studied, including MRI scans and special light imaging.",
+   "evidence": [
+    {
+     "src": "S36",
+     "quote": "This study being done to learn more about the use of medical Magnetic Resonance Imaging (mMRI) and dedicated dental MRI (ddMRI) as a non-invasive diagnosing tool when evaluating potential oral cancerous and precancerous lesions in Fanconi Anemia patients."
+    },
+    {
+     "src": "S32",
+     "quote": "This clinical trial studies widefield fluorescence and reflectance imaging, fluorescence spectroscopy, and tissue samples in regularly examining (monitoring) participants at risk for developing oral cancer."
+    }
+   ]
+  }
+ ]
+}

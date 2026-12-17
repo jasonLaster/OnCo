@@ -716,6 +716,10 @@ describe("Ask OnCo end to end", () => {
     // travels on the medicine's search document (search-index.ts), so nothing in the browser imports the graph.
     // Measured with scripts/ask-recall.ts: pipe-90 gains and no other benchmark question changes; rubric unchanged.
     { date: "2026-12-12", recall: 0.4294, note: "three missing papers files registered (no change) plus a named medicine's one typed target placed after the named records; extractive rubric 0.6865" },
+    // 12 December 2026: the 247 ring 2 rare-disease pages alone measured 0.425 (heme-45 lost revumenib on an exact
+    // fused tie after the word weights moved). A drug's class indexed with its tags (search-index.ts) restores it and
+    // more. The floor is unchanged.
+    { date: "2026-12-12", recall: 0.433, note: "ring 2 rare-disease pages plus a drug's class searchable; extractive rubric 0.693" },
     // 15 December 2026, on 70c980c11: 0.4260 and 0.6840, under the floor (0.4227 and 0.6790 before 4960d02f8, as its
     // message records). Against 7a25d605e (0.4294), measured question by question with the same path: three questions
     // lost a record and two gained one, and no new record entered a top six by its own name. tech-58 lost

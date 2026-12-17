@@ -1,0 +1,1759 @@
+{
+ "orpha": "848",
+ "slug": "beta-thalassemia",
+ "name": "Beta-thalassemia",
+ "synonyms": [],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:848",
+   "url": "https://www.orpha.net/en/disease/detail/848",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Pinto 2020: Management of Iron Overload in Beta-Thalassemia Patients: Clinical Practice Update Based on Case Series",
+   "url": "https://doi.org/10.3390/ijms21228771",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Karimi 2014: Guidelines for diagnosis and management of Beta-thalassemia intermedia",
+   "url": "https://doi.org/10.3109/08880018.2014.937884",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Pinto 2019: Management of the aging beta-thalassemia transfusion-dependent population - The Italian experience",
+   "url": "https://doi.org/10.1016/j.blre.2019.100594",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Ali 2021: Current status of beta-thalassemia and its treatment strategies",
+   "url": "https://doi.org/10.1002/mgg3.1788",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Musallam 2023: Epidemiology of clinically significant forms of alpha- and beta-thalassemia: A global map of evidence and gaps",
+   "url": "https://doi.org/10.1002/ajh.27006",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Koohi 2019: Cardiac complications and iron overload in beta thalassemia major patients-a systematic review and meta-analysis",
+   "url": "https://doi.org/10.1007/s00277-019-03618-w",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Motta 2020: Beta Thalassemia: New Therapeutic Options Beyond Transfusion and Iron Chelation",
+   "url": "https://doi.org/10.1007/s40265-020-01341-9",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Arian 2019: Health-related quality of life (HRQoL) in beta-thalassemia major (β-TM) patients assessed by 36-item short form health survey (SF-36): a meta-analysis",
+   "url": "https://doi.org/10.1007/s11136-018-1986-1",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "de 2016: Current and future alternative therapies for beta-thalassemia major",
+   "url": "https://doi.org/10.1016/j.bj.2015.10.001",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Fibach 2017: Pathophysiology and treatment of patients with beta-thalassemia - an update",
+   "url": "https://doi.org/10.12688/f1000research.12688.1",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Cappellini 2006: A phase 3 study of deferasirox (ICL670), a once-daily oral iron chelator, in patients with beta-thalassemia",
+   "url": "https://doi.org/10.1182/blood-2005-08-3430",
+   "kind": "study"
+  },
+  "S17": {
+   "label": "Pennell 2006: Randomized controlled trial of deferiprone or deferoxamine in beta-thalassemia major patients with asymptomatic myocardial siderosis",
+   "url": "https://doi.org/10.1182/blood-2005-07-2948",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Collins 1995: Oral sodium phenylbutyrate therapy in homozygous beta thalassemia: a clinical trial",
+   "url": "https://doi.org/10.1182/blood.v85.1.43.bloodjournal85143",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Davis 2000: Long-term outcome of continuous 24-hour deferoxamine infusion via indwelling intravenous catheters in high-risk beta-thalassemia",
+   "url": "https://doi.org/10.1182/blood.v95.4.1229.004k32_1229_1236",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Pennell 2010: Efficacy of deferasirox in reducing and preventing cardiac iron overload in beta-thalassemia",
+   "url": "https://doi.org/10.1182/blood-2009-04-217455",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Wanless 2002: Lack of progressive hepatic fibrosis during long-term therapy with deferiprone in subjects with transfusion-dependent beta-thalassemia",
+   "url": "https://doi.org/10.1182/blood-2002-01-0306",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Fucharoen 1996: Hydroxyurea increases hemoglobin F levels and improves the effectiveness of erythropoiesis in beta-thalassemia/hemoglobin E disease",
+   "url": "https://doi.org/10.1182/blood.v87.3.887.bloodjournal873887",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Cappellini 2007: Prospective evaluation of patient-reported outcomes during treatment with deferasirox or deferoxamine for iron overload in patients with beta-thalassemia",
+   "url": "https://doi.org/10.1016/j.clinthera.2007.05.007",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "NCT06364774: ALS20-101 Lentiviral Gene Therapy for Beta Thalassemia",
+   "url": "https://clinicaltrials.gov/study/NCT06364774",
+   "kind": "trial"
+  },
+  "S31": {
+   "label": "NCT05762510: A Study Evaluating the Safety and Efficacy of LentiRed Drug Product in Transfusion-dependent β-Thalassemia [TDT]",
+   "url": "https://clinicaltrials.gov/study/NCT05762510",
+   "kind": "trial"
+  },
+  "S34": {
+   "label": "NCT06308159: An Open-label Study of a Gene Therapy Product (Vebeglogene Autotemcel) in Transfusion Dependent Beta-Thalassemia",
+   "url": "https://clinicaltrials.gov/study/NCT06308159",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT06734520: Clinical Study of Super Transplantation in the Treatment of Severe β-thalassemia",
+   "url": "https://clinicaltrials.gov/study/NCT06734520",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "FDA label: Zynteglo",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=86931613-c262-47f5-8202-bc31fa69ad3d",
+   "kind": "label"
+  },
+  "S39": {
+   "label": "FDA label: Reblozyl",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82f4d266-3f52-41eb-86ba-0abf3cf468e8",
+   "kind": "label"
+  },
+  "S40": {
+   "label": "FDA label: AQVESME",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d4e2654-1636-0d01-e063-6394a90af303",
+   "kind": "label"
+  },
+  "S41": {
+   "label": "FDA label: TEPADINA",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=559e353c-2dc0-16ba-e054-00144ff8d46c",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Beta-thalassaemia is an inherited blood condition. A change in the beta-globin gene means the body cannot make enough normal haemoglobin, which leads to anaemia (too few healthy red blood cells). Some people need regular blood transfusions plus medicine to remove extra iron. Others need a transfusion only now and then.",
+  "evidence": [
+   {
+    "src": "S9",
+    "quote": "Beta-thalassemia is caused by one or more mutations in the beta-globin gene. The absence or reduced amount of beta-globin chains causes ineffective erythropoiesis which leads to anemia."
+   },
+   {
+    "src": "S2",
+    "quote": "Recent classification has distinguished thalassemic disorders into transfusion-dependent thalassemia (TDT; regular lifelong blood transfusions starting before the age of 2 years) and non-transfusion-dependent thalassemia (NTDT; occasional blood transfusions or limited periods of transfusion, such as for pregnancy or surgery)"
+   },
+   {
+    "src": "S12",
+    "quote": "TDT patients require chronic red blood cell (RBC) transfusions to survive, and iron chelation therapy is necessary to counterbalance the iron intake and prevent iron overload and subsequent organ damage"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Beta-thalassaemia is caused by mutations in the beta-globin gene, resulting in little or no beta-globin. Unpaired globin chains precipitate inside cells. This causes haemolysis, destruction of erythroid precursors in the marrow and a short red-cell lifespan. The chain imbalance leads to ineffective erythropoiesis, with compensatory haemopoietic expansion.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Beta-thalassemia is caused by one or more mutations in the beta-globin gene."
+    },
+    {
+     "src": "S14",
+     "quote": "Beta-thalassemia is a group of frequent genetic disorders resulting in the synthesis of little or no β-globin chains."
+    },
+    {
+     "src": "S15",
+     "quote": "The unpaired globin chains are unstable; they precipitate intracellularly, resulting in hemolysis, premature destruction of red blood cell [RBC] precursors in the bone marrow, and a short life-span of mature RBCs in the circulation."
+    },
+    {
+     "src": "S12",
+     "quote": "The imbalance in the α/β-globin chain ratio leads to ineffective erythropoiesis, chronic hemolytic anemia, and compensatory hemopoietic expansion"
+    }
+   ]
+  },
+  {
+   "text": "Current classification is by transfusion need. Transfusion-dependent thalassaemia (TDT) means regular lifelong transfusions starting before age 2. In non-transfusion-dependent thalassaemia (NTDT), haemoglobin stays at 7 to 10 g/dL without help, and transfusion is needed only occasionally, mainly in pregnancy, surgery or infection. Transfusion need should be reassessed from time to time, because patients can move from NTDT to TDT.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Recent classification has distinguished thalassemic disorders into transfusion-dependent thalassemia (TDT; regular lifelong blood transfusions starting before the age of 2 years) and non-transfusion-dependent thalassemia (NTDT; occasional blood transfusions or limited periods of transfusion, such as for pregnancy or surgery)"
+    },
+    {
+     "src": "S12",
+     "quote": "NTDT patients spontaneously maintain hemoglobin (Hb) values between 7 and 10 g/dL, and may require transfusion occasionally, mainly during pregnancy, surgery, and infections"
+    },
+    {
+     "src": "S2",
+     "quote": "Transfusion requirements should be re-evaluated intermittently because patients can move from NTDT to TDT over time."
+    }
+   ]
+  },
+  {
+   "text": "Iron overload accounts for most complications, particularly in low-resource settings. In TDT it comes mainly from transfusion, with 200 to 250 mg of iron in each unit. In NTDT, hepcidin suppression increases iron absorption from the gut. The iron loads mainly in the liver rather than the heart, and serum ferritin is relatively lower than in TDT. On MRI, a cardiac T2* above 20 ms is not typically linked to heart dysfunction, while a T2* below 10 ms carries a proportionally higher risk.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "However, IOL remains an important issue in these patients, accounting for most complications and cardiac disease, particularly in low-resource settings."
+    },
+    {
+     "src": "S2",
+     "quote": "In TDT, the predominant mechanism of IOL is secondary to transfusion therapy"
+    },
+    {
+     "src": "S2",
+     "quote": "Each unit of transfused packed RBCs (PRBCs) contains 200–250 mg of iron"
+    },
+    {
+     "src": "S2",
+     "quote": "Secondary hepcidin suppression and enhanced intestinal absorption lead to preferential portal and subsequent hepatocyte iron loading and relatively lower levels of serum ferritin compared to TDT patients"
+    },
+    {
+     "src": "S2",
+     "quote": "In NTDT, iron accumulation preferentially occurs in the liver rather than the myocardium"
+    },
+    {
+     "src": "S2",
+     "quote": "Patients with cardiac T2* > 20 ms (no detectable cardiac iron) do not typically develop heart dysfunction, while patients with T2* < 10 ms are at a proportionally higher risk of cardiac dysfunction"
+    }
+   ]
+  },
+  {
+   "text": "Standard care combines transfusion with one of three chelators: deferoxamine, deferiprone or deferasirox. Treatment is tailored using MRI of the liver and heart. Deferasirox is the only chelator specifically approved for NTDT, from age 10, when deferoxamine is contraindicated or inadequate. Combined deferiprone and deferoxamine is the combination most often used for severe cardiac iron.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The three iron chelators, available in different parenteral and oral formulations, are currently used to treat IOL in patients with thalassemia"
+    },
+    {
+     "src": "S2",
+     "quote": "Magnetic resonance imaging (MRI) [,,,,,,,], which can accurately monitor multiorgan iron overload (IOL), has enabled iron chelation therapy to be tailored to the individual patient’s needs."
+    },
+    {
+     "src": "S2",
+     "quote": "DFX is the only iron chelator specifically approved for NTDT patients 10 years and older when deferoxamine therapy is contraindicated or inadequate"
+    },
+    {
+     "src": "S2",
+     "quote": "Combined DFP and DFO chelation therapy is superior to monotherapy in improving iron clearance, and this combination is the one most commonly used in cases of severe cardiac IOL"
+    }
+   ]
+  },
+  {
+   "text": "Newer options have FDA labels. Luspatercept (Reblozyl) treats anaemia in adults who need regular transfusions. Mitapivat (Aqvesme) treats anaemia in adults with alpha- or beta-thalassaemia. Zynteglo is an autologous gene therapy for adults and children who need regular transfusions. Thiotepa (Tepadina) is used in transplant conditioning for children with class 3 disease. Haematopoietic cell transplantation is the established cure, but only a minority of patients can have it.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "REBLOZYL is indicated for the treatment of anemia in adult patients with beta thalassemia who require regular red blood cell (RBC) transfusions."
+    },
+    {
+     "src": "S40",
+     "quote": "AQVESME is indicated for the treatment of anemia in adults with alpha- or beta-thalassemia."
+    },
+    {
+     "src": "S38",
+     "quote": "ZYNTEGLO is an autologous hematopoietic stem cell-based gene therapy indicated for the treatment of adult and pediatric patients with β-thalassemia who require regular red blood cell (RBC) transfusions."
+    },
+    {
+     "src": "S41",
+     "quote": "TEPADINA is indicated to reduce the risk of graft rejection when used in conjunction with high-dose busulfan and cyclophosphamide as a preparative regimen for allogeneic hematopoietic progenitor (stem) cell transplantation (HSCT) for pediatric patients with class 3 beta-thalassemia"
+    },
+    {
+     "src": "S2",
+     "quote": "The only current curative therapy is hematopoietic cell transplantation, but this is only available for a minority of patients"
+    }
+   ]
+  },
+  {
+   "text": "As people with thalassaemia get older, more of them develop osteoporosis, endocrine disorders, liver disease, kidney problems and cancer. Hepatocellular carcinoma and thyroid cancer may be more common than in the general population.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "older patients are more likely to develop multiple disease-related morbidities, including osteoporosis, endocrine disorders, liver disease, renal dysfunction, and cancer."
+    },
+    {
+     "src": "S2",
+     "quote": "The current literature suggests that the prevalence of cancers, particularly hepatocellular carcinoma and thyroid cancer, may be increased in patients with thalassemia compared with the general population"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Reviews describe beta-thalassaemia as a condition passed down in families in an autosomal recessive way.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The thalassemias are characterized by autosomal recessive inherited defects in the production of hemoglobin."
+    }
+   ],
+   "value": "Autosomal recessive"
+  },
+  {
+   "text": "About 1-5% of people worldwide carry a gene change for thalassaemia.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Approximately 1-5% of the global population are carriers for a genetic thalassemia mutation."
+    }
+   ],
+   "value": "1-5%"
+  },
+  {
+   "text": "About 60,000 babies with symptoms of beta-thalassaemia are born around the world each year.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "β-thalassemia is the most prevalent, with approximately 60,000 symptomatic individuals born annually worldwide"
+    }
+   ],
+   "value": "60,000"
+  },
+  {
+   "text": "In a large pooled analysis of 26,893 people with thalassaemia major, about 25% had iron build-up in the heart and 42% had some heart complication.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The total number of patients included was 26,893."
+    },
+    {
+     "src": "S11",
+     "quote": "the overall prevalence of cardiac iron overload/myocardial sidoresis (T2* < 20 ms) and cardiac complications in thalassemia major patients in the worldwide was 25% (95% CI 22-28%) and 42% (95% CI 37-46%), respectively."
+    }
+   ],
+   "value": "25%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Too much iron in the heart can cause heart failure and an irregular heartbeat. Sudden heart failure from heavy heart iron is a medical emergency. It needs treatment straight away at a specialist centre with experience of thalassaemia, and iron-removing treatment should start as soon as possible.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In TDT patients, the most important and historical IOL complication is cardiac siderosis, which is responsible for heart failure and arrhythmias"
+    },
+    {
+     "src": "S2",
+     "quote": "Acute decompensated heart failure with a significant reduction in LVEF due to severe cardiac IOL (T2* < 10 ms) represents a medical emergency that requires treatment at a specialist center experienced in treating heart failure in thalassemia patients to improve cardiac outcomes"
+    },
+    {
+     "src": "S2",
+     "quote": "Appropriate ICT should start as soon as possible to avoid life-threatening delays"
+    }
+   ],
+   "sign": "Signs of heart failure or an irregular heartbeat in someone known to have a lot of iron in the heart"
+  },
+  {
+   "text": "After this gene therapy, the platelets (the cells that help blood clot) can take a while to recover, so the risk of bleeding is higher. Nosebleeds were common in the trials. Any signs of bleeding should be checked with blood tests when they appear.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Delayed platelet engraftment has been observed with ZYNTEGLO treatment."
+    },
+    {
+     "src": "S38",
+     "quote": "Bleeding risk is increased prior to platelet engraftment and may continue after engraftment in patients with prolonged thrombocytopenia"
+    },
+    {
+     "src": "S38",
+     "quote": "Perform blood cell count determination and other appropriate testing whenever clinical symptoms suggestive of bleeding arise."
+    },
+    {
+     "src": "S38",
+     "quote": "The most common adverse reactions (≥ 20%) were mucositis, febrile neutropenia, vomiting, pyrexia (fever), alopecia (hair loss), epistaxis (nose bleed)"
+    }
+   ],
+   "sign": "Bleeding, such as nosebleeds, after Zynteglo gene therapy"
+  },
+  {
+   "text": "Mitapivat can harm the liver, usually within the first 6 months. A few people became seriously unwell and needed hospital care. These symptoms should be reported to the medical team quickly.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "Advise patients to report new or worsening symptoms of loss of appetite, nausea, right upper quadrant abdominal pain, vomiting, scleral icterus, jaundice, or dark urine while on AQVESME treatment."
+    },
+    {
+     "src": "S40",
+     "quote": "In patients with thalassemia treated with AQVESME, liver injury with and without jaundice has been observed within the first 6 months of exposure."
+    },
+    {
+     "src": "S40",
+     "quote": "two had serious liver injury and were hospitalized"
+    }
+   ],
+   "sign": "Yellow skin or eyes, dark urine, loss of appetite, feeling or being sick, or pain in the upper right of the tummy while taking mitapivat (Aqvesme)"
+  },
+  {
+   "text": "Blood clots, including clots in the legs, clots in the lungs and strokes, were reported in 3.6% of adults with beta-thalassaemia who took luspatercept. These need treatment promptly.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "In adult patients with beta thalassemia, thromboembolic events (TEE) were reported in 8/223 (3.6%) REBLOZYL-treated patients. Reported TEEs included deep vein thromboses, pulmonary embolus, portal vein thrombosis, and ischemic strokes."
+    },
+    {
+     "src": "S39",
+     "quote": "Monitor patients receiving REBLOZYL for signs and symptoms of thromboembolic events and institute treatment promptly."
+    }
+   ],
+   "sign": "Signs of a blood clot or stroke while taking luspatercept (Reblozyl)"
+  }
+ ],
+ "how": [
+  {
+   "text": "A change (mutation) in the beta-globin gene means the body makes little or no beta-globin, one of the building blocks of haemoglobin.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Beta-thalassemia is caused by one or more mutations in the beta-globin gene."
+    },
+    {
+     "src": "S14",
+     "quote": "Beta-thalassemia is a group of frequent genetic disorders resulting in the synthesis of little or no β-globin chains."
+    }
+   ]
+  },
+  {
+   "text": "The leftover, unpaired chains are unstable. They clump inside red blood cells and the cells that make them, so these cells are destroyed early.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The unpaired globin chains are unstable; they precipitate intracellularly, resulting in hemolysis, premature destruction of red blood cell [RBC] precursors in the bone marrow, and a short life-span of mature RBCs in the circulation."
+    }
+   ]
+  },
+  {
+   "text": "Making red blood cells becomes inefficient, which causes anaemia. The bone marrow grows to try to make up for it.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The imbalance in the α/β-globin chain ratio leads to ineffective erythropoiesis, chronic hemolytic anemia, and compensatory hemopoietic expansion"
+    }
+   ]
+  },
+  {
+   "text": "Iron builds up in the body. It comes from blood transfusions and from the gut taking in extra iron, and the body has no way to get rid of it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Humans have no physiological mechanism to actively excrete iron, thus extra iron resulting from blood transfusion is stored in body tissues, leading to organ injury."
+    },
+    {
+     "src": "S12",
+     "quote": "Due to chronic anemia, the absorption of iron in the duodenum is increased, and patients develop iron overload, mainly in the liver."
+    }
+   ]
+  },
+  {
+   "text": "Too much iron produces harmful chemicals that can damage the liver, the hormone glands and the blood vessels.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Overloaded iron raises the synthesis of reactive oxygen species (ROS) that are noxious and prompting the injury to the hepatic, endocrine, and vascular system."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Signs usually start in infancy or childhood. In the transfusion-dependent form, regular transfusions begin before the age of 2.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Childhood, Infancy."
+    },
+    {
+     "src": "S2",
+     "quote": "transfusion-dependent thalassemia (TDT; regular lifelong blood transfusions starting before the age of 2 years)"
+    }
+   ],
+   "age": "Infancy",
+   "title": "First signs and starting transfusions"
+  },
+  {
+   "text": "One clinical update advises starting iron-removing medicine (chelation) after age 2, once a child has had 10 transfusions and has a ferritin of 1000 μg/L or a liver iron above 3 mg/g.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Chelation should start after 2 years of age once the patient has received 10 transfusions, with ferritin 1000 μg/L or LIC > 3 mg/g dw."
+    }
+   ],
+   "age": "From about 2 years",
+   "title": "Starting iron-removing medicine"
+  },
+  {
+   "text": "If iron is not well controlled, damage starts quietly in the liver and hormone glands in infancy and childhood, and later reaches the pancreas and heart. In untreated beta-thalassaemia intermedia, children may have bone changes and slow growth.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Iron-related multi-organ damage in minimally chelation adherent TDT starts discreetly from the liver to the endocrine glands in infancy and childhood, and later goes on to involve the pancreas and heart"
+    },
+    {
+     "src": "S5",
+     "quote": "clinical complications like skeletal deformities and growth retardation, splenomegaly, extramedullary hematopoiesis, heart failure, and endocrine disorders may be present in untreated patients"
+    }
+   ],
+   "age": "Childhood",
+   "title": "Where iron damage begins"
+  },
+  {
+   "text": "The teenage years and the move to adult care are a key time when keeping up with treatment can become harder.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Adolescence and the transition to adult care is a critical time for patients and caregivers to maintain optimal adherence."
+    }
+   ],
+   "age": "Teenage years",
+   "title": "Keeping up with treatment"
+  },
+  {
+   "text": "In the non-transfusion-dependent form, iron builds up slowly, so problems mostly show up in older adults. As people get older, bone, hormone, liver and kidney problems become more likely. Kidney function can fall more than usual after age 40.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In NTDT, the less severe but longer duration of iron exposure explains why morbidity is mainly evident in older adults."
+    },
+    {
+     "src": "S6",
+     "quote": "older patients are more likely to develop multiple disease-related morbidities, including osteoporosis, endocrine disorders, liver disease, renal dysfunction, and cancer."
+    },
+    {
+     "src": "S2",
+     "quote": "The renal glomerular or tubular damage related to thalassemia can exacerbate the decline in renal function observed, even in healthy individuals, after the age of 40 years."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Problems that build up over time"
+  }
+ ],
+ "body": [
+  {
+   "text": "Anaemia with small red blood cells (microcytic anaemia), abnormal haemoglobin and pale skin are each very common, found in 80% to 99% of people with the condition.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Pallor: Very frequent (99-80%). Splenomegaly: Very frequent (99-80%). Anemia: Very frequent (99-80%). Microcytic anemia: Very frequent (99-80%). Abnormal hemoglobin: Very frequent (99-80%)."
+    }
+   ],
+   "part": "Blood",
+   "name": "Anaemia"
+  },
+  {
+   "text": "An enlarged spleen is very common, found in 80% to 99% of people with the condition. An enlarged liver is common, found in 30% to 79%.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Pallor: Very frequent (99-80%). Splenomegaly: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Respiratory insufficiency: Frequent (79-30%). Hepatomegaly: Frequent (79-30%)."
+    }
+   ],
+   "part": "Spleen and liver",
+   "name": "Enlarged spleen and liver"
+  },
+  {
+   "text": "Changes to the skeleton are very common, and changes to the shape of the skull are common. Bones can become thin (osteoporosis), even with good care.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of the skeletal system: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Abnormal skull morphology: Frequent (79-30%)."
+    },
+    {
+     "src": "S2",
+     "quote": "Despite optimized management, patients with β-thalassemia major continue to lose bone mass and develop osteoporosis and aging-related precocious sarcopenia"
+    }
+   ],
+   "part": "Bones",
+   "name": "Bone changes and thin bones"
+  },
+  {
+   "text": "Iron in the heart muscle can cause heart failure and an irregular heartbeat. Heart damage caused by iron can be reversed with the right iron-removing treatment.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In TDT patients, the most important and historical IOL complication is cardiac siderosis, which is responsible for heart failure and arrhythmias"
+    },
+    {
+     "src": "S2",
+     "quote": "Toxic iron cardiomyopathy is reversible with the possibility of complete resolution of ventricular dysfunction by appropriate ICT."
+    }
+   ],
+   "part": "Heart",
+   "name": "Iron in the heart"
+  },
+  {
+   "text": "Iron in the liver can lead to scarring (fibrosis and cirrhosis). This is the main organ affected in the non-transfusion-dependent form.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The liver is the target organ of IOL in NTDT patients as result of the increased intestinal iron absorption that leads to preferential portal and hepatocyte iron loading. Iron in the liver is associated with an increased risk of hepatic failure resulting from hepatic fibrosis and cirrhosis."
+    }
+   ],
+   "part": "Liver",
+   "name": "Liver scarring"
+  },
+  {
+   "text": "Hormone problems are much more likely than usual. They include delayed or reduced puberty hormones (hypogonadism), thyroid and parathyroid problems, and trouble controlling blood sugar. Some of these may improve with intensive iron-removing treatment.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Thalassemia is associated with a markedly increased risk of endocrine disorders, hypogonadism, thyroid disorders, hypoparathyroidisms, impaired glucose metabolism, and osteoporosis"
+    },
+    {
+     "src": "S2",
+     "quote": "recent evidence showing that iron-related endocrine damage could be reversible or prevented with intensive ICT"
+    }
+   ],
+   "part": "Hormone glands",
+   "name": "Hormone problems"
+  },
+  {
+   "text": "Anaemia, iron and some iron-removing medicines can all affect the kidneys.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "factors implicated in renal damage that are specific to thalassemia are anemia, IOL, and iron chelators"
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney changes"
+  },
+  {
+   "text": "In the non-transfusion-dependent form, iron exposure is linked to blood clots, high blood pressure in the lungs (pulmonary hypertension) and silent strokes. Vein clots occur in some people.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In NTDT, iron exposure is associated with hepatic fibrosis, risk of hepatocellular carcinoma, risk of developing thrombosis, pulmonary hypertension, silent stroke, hypothyroidism, hypogonadism, osteoporosis, and renal disease"
+    },
+    {
+     "src": "S1",
+     "quote": "Venous thrombosis: Occasional (29-5%)."
+    }
+   ],
+   "part": "Blood vessels and lungs",
+   "name": "Clots and lung blood pressure"
+  },
+  {
+   "text": "Gallstones and skin ulcers happen occasionally, in 5% to 29% of people with the condition. People with thalassaemia intermedia may get leg ulcers.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of iron homeostasis: Frequent (79-30%). Cholelithiasis: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Hepatitis: Occasional (29-5%). Skin ulcer: Occasional (29-5%)."
+    },
+    {
+     "src": "S14",
+     "quote": "Patients with beta-thalassemia intermedia have blood Hb concentrations of 7–10 g/dL and do not require regular transfusion. They may display a broad spectrum of clinical signs, depending on the degree of alpha to non-alpha globin chain imbalance and several genetic and environmental factors. They may suffer from numerous complications, including pulmonary hypertension, thrombotic events, infection, endocrine dysfunction and leg ulcers"
+    }
+   ],
+   "part": "Gallbladder and skin",
+   "name": "Gallstones and skin ulcers"
+  }
+ ],
+ "checks": [
+  {
+   "text": "MRI is a safe scan that measures iron without surgery, and it is considered the standard of care. How often it is repeated depends on how much iron is in the liver.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Magnetic resonance imaging (MRI) − Noninvasive − Safe − Considered the standard of care"
+    },
+    {
+     "src": "S2",
+     "quote": "LIC: Q 2 years if <3 mg/g; Q 1 year if 3–15 mg/g; Q 6 months if >15 mg/g or rapidly increasing trend in serum ferritin/LIC"
+    }
+   ],
+   "organ": "Liver",
+   "test": "MRI scan to measure liver iron",
+   "who": "People being monitored for iron overload",
+   "start": "When iron overload is being assessed",
+   "repeat": "Every 2 years if liver iron is below 3 mg/g; every year if 3 to 15 mg/g; every 6 months if above 15 mg/g or if ferritin or liver iron is rising quickly"
+  },
+  {
+   "text": "This MRI scan checks for iron in the heart. It is repeated more often when the T2* result is lower.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "MRI is increasingly used to diagnose and monitor iron concentrations in the liver and heart for its reliability and safety"
+    },
+    {
+     "src": "S2",
+     "quote": "Cardiac T2*: Q 2 years if ≥30 ms; Q 1 year if ≥10 to <30 ms; Q 6 months if <10 ms"
+    }
+   ],
+   "organ": "Heart",
+   "test": "Cardiac MRI T2* scan to measure heart iron",
+   "who": "People being monitored for iron overload",
+   "start": "When iron overload is being assessed",
+   "repeat": "Every 2 years if T2* is 30 ms or more; every year if 10 to under 30 ms; every 6 months if under 10 ms"
+  },
+  {
+   "text": "Ferritin is a simple blood test for iron levels. Infection, inflammation or liver disease can push it up, so it should not be measured during an infection.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Serum ferritin remains a widely used marker to assess IOL."
+    },
+    {
+     "src": "S2",
+     "quote": "Q 3–4 months (exclude ongoing infections or inflammation at time of measurement)"
+    },
+    {
+     "src": "S2",
+     "quote": "Non-Fe-related conditions (infection, inflammation, liver disease) may influence serum ferritin levels"
+    }
+   ],
+   "organ": "Whole body iron",
+   "test": "Serum ferritin blood test",
+   "who": "People with iron overload or on iron-removing treatment",
+   "start": "During ongoing care",
+   "repeat": "Every 3 to 4 months, not during an infection or inflammation"
+  },
+  {
+   "text": "Deferiprone can cause a sharp drop in the white blood cells that fight infection (agranulocytosis), so one centre checks these every week.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We started weekly white blood cell counts, which is essential to monitor the risk of DFP-related agranulocytosis."
+    }
+   ],
+   "organ": "Blood (white cells)",
+   "test": "White blood cell count",
+   "who": "People taking deferiprone",
+   "start": "When deferiprone is started",
+   "repeat": "Weekly"
+  },
+  {
+   "text": "A kidney monitoring plan checks blood creatinine and urine at the start, after the first month, at 6 months and then every 6 months.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Table 4 Scheme of nephrology monitoring examinations. Tests Baseline 1st Month 6th Month Every 6 Months Nephrology visit X General functional indices Creatinine X X X X Urine test X X X X"
+    }
+   ],
+   "organ": "Kidneys",
+   "test": "Blood creatinine and urine tests",
+   "who": "People on iron-removing treatment",
+   "start": "Before treatment (baseline)",
+   "repeat": "At baseline, at 1 month, at 6 months, then every 6 months"
+  },
+  {
+   "text": "Checking liver iron, heart iron and heart function before pregnancy helps make sure iron levels are lower before conception.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We recommend assessment of LIC, cardiac T2*, and cardiac function as part of family planning to ensure a lower iron burden before conception."
+    }
+   ],
+   "organ": "Liver and heart",
+   "test": "Liver iron, heart T2* and heart function",
+   "who": "People planning a pregnancy",
+   "start": "Before trying to conceive",
+   "repeat": "As part of family planning"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Thalassaemia can be found with a full blood count, a blood smear (looking at blood under a microscope) and DNA testing. It can also be tested for before birth by genetic testing of the fluid around the baby.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Thalassemia can be analyzed and diagnosed via prenatal testing (genetic testing of amniotic fluid), blood smear, complete blood count, and DNA analysis (genetic testing)."
+    }
+   ]
+  },
+  {
+   "text": "How severe it is depends mainly on the person's own haemoglobin level and how well they cope, not only on the exact gene change.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Classification and severity grading are based principally on spontaneous Hb levels and clinical tolerance, regardless of the underlying genotype."
+    }
+   ]
+  },
+  {
+   "text": "Iron levels can be misjudged. Ferritin can rise because of infection or inflammation. In the non-transfusion-dependent form, ferritin can be fairly low even when the liver holds a lot of iron.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Non-Fe-related conditions (infection, inflammation, liver disease) may influence serum ferritin levels"
+    },
+    {
+     "src": "S2",
+     "quote": "Secondary hepcidin suppression and enhanced intestinal absorption lead to preferential portal and subsequent hepatocyte iron loading and relatively lower levels of serum ferritin compared to TDT patients"
+    }
+   ]
+  },
+  {
+   "text": "In an emergency, raised liver tests with tummy pain may come from a struggling heart rather than the liver, and this can be missed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "An increase in liver enzymes accompanied by abdominal pain can also be observed in decompensated heart failure due to liver stasis and Glissonian distension, and can be a cause of misdiagnosis in the emergency room"
+    }
+   ]
+  },
+  {
+   "text": "After Zynteglo gene therapy, some HIV tests can give a false positive result.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Patients who have received ZYNTEGLO are likely to test positive by polymerase chain reaction (PCR) assays for HIV due to integrated BB305 LVV proviral DNA, resulting in a false-positive test for HIV."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Alpha-thalassaemia is a related inherited haemoglobin condition. The difference is which building block of haemoglobin is short: alpha-globin chains in alpha-thalassaemia, and beta-globin chains in beta-thalassaemia.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Thalassemia syndromes are a group of inherited hemoglobin disorders including α-thalassemia, β-thalassemia, and E/β thalassemia."
+    },
+    {
+     "src": "S15",
+     "quote": "due to a partial or complete deficiency in the synthesis of α-globin chains (α-thal) or β-globin chains (β-thal)"
+    }
+   ],
+   "name": "Alpha-thalassaemia"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Regular transfusions reduce the inefficient making of red cells, the bone changes and spleen enlargement, which lowers the need to remove the spleen. Blood is now safer, with less risk of viral infections.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Regular transfusion therapy to maintain values of pre-transfusion hemoglobin (Hb) over 9 mg/dL reduces ineffective erythropoiesis [], related bone dysmorphism, and splenomegaly, decreasing the need for splenectomy []."
+    },
+    {
+     "src": "S2",
+     "quote": "The improved quality and safety of transfused blood components [,] have reduced the risk of blood-borne viral infections."
+    },
+    {
+     "src": "S2",
+     "quote": "Each unit of transfused packed RBCs (PRBCs) contains 200–250 mg of iron"
+    }
+   ],
+   "name": "Regular blood transfusions",
+   "use": "To treat anaemia",
+   "watch": "Each unit of blood adds iron that the body cannot get rid of.",
+   "standing": "In use"
+  },
+  {
+   "text": "Given as a slow infusion under the skin or into a vein. In a study of 17 people, continuous infusion into a vein reversed irregular heartbeats in all 6 people who had them.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "DFO by subcutaneous or intravenous injection"
+    },
+    {
+     "src": "S20",
+     "quote": "We report the outcome over a 16-year period of a continuous 24-hour deferoxamine regimen, with dose adjustment for serum ferritin, delivered via 25 indwelling intravenous lines for 17 patients."
+    },
+    {
+     "src": "S20",
+     "quote": "Cardiac arrhythmias were reversed in 6 of 6 patients"
+    },
+    {
+     "src": "S2",
+     "quote": "DFO has the inconvenience of a parenteral route of administration (infused daily over 8–12 h, 5–7 days per week) and associated poor compliance"
+    },
+    {
+     "src": "S2",
+     "quote": "Reaction at site of infusion, severe allergic reactions, bone abnormalities, growth failure, auditory (hearing loss), ophthalmologic (retinal damage), Yersinia infection"
+    },
+    {
+     "src": "S20",
+     "quote": "The principal catheter-related complications were infection and thromboembolism"
+    }
+   ],
+   "name": "Deferoxamine (desferrioxamine)",
+   "use": "To remove extra iron",
+   "watch": "Infusions take 8 to 12 hours on 5 to 7 days a week, which makes them hard to keep up. Side effects can include reactions where the needle goes in, allergy, bone and growth problems, hearing loss and eye damage. Long-term vein lines can get infected or clot.",
+   "standing": "In use"
+  },
+  {
+   "text": "A tablet or liquid taken by mouth. In a trial of 61 people, heart iron improved more on deferiprone than on deferoxamine over 1 year (27% vs 13%). Liver biopsies from 56 people showed no worsening of liver scarring over long-term use.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "DFO by subcutaneous or intravenous injection, oral DFP tablet or solution, and DFX dispersible tablet for oral suspension or film-coated tablet"
+    },
+    {
+     "src": "S2",
+     "quote": "All three chelators are effective in lowering NTBI/LPI and cardiac iron, but DFP appears to be more effective in cardiac iron clearance"
+    },
+    {
+     "src": "S17",
+     "quote": "A randomized controlled trial was performed in 61 patients previously maintained on subcutaneous deferoxamine."
+    },
+    {
+     "src": "S17",
+     "quote": "The primary end point was the change in myocardial siderosis (myocardial T2(*)) over 1 year in patients maintained on subcutaneous deferoxamine or those switched to oral deferiprone monotherapy."
+    },
+    {
+     "src": "S17",
+     "quote": "The improvement in myocardial T2(*) was significantly greater for deferiprone than deferoxamine (27% vs 13%; P = .023)."
+    },
+    {
+     "src": "S25",
+     "quote": "A panel of 3 pathologists evaluated 112 coded liver biopsies obtained from 56 patients before and after deferiprone therapy."
+    },
+    {
+     "src": "S25",
+     "quote": "demonstrates no evidence of deferiprone-induced progression of hepatic fibrosis during long-term therapy"
+    },
+    {
+     "src": "S17",
+     "quote": "The most frequent adverse events were transient gastrointestinal symptoms for deferiprone-treated patients"
+    },
+    {
+     "src": "S2",
+     "quote": "We started weekly white blood cell counts, which is essential to monitor the risk of DFP-related agranulocytosis."
+    }
+   ],
+   "name": "Deferiprone",
+   "use": "To remove extra iron, especially from the heart",
+   "watch": "Short-lived stomach upset. It can cause a dangerous drop in white blood cells (agranulocytosis), so one centre checks white cell counts weekly.",
+   "standing": "In use"
+  },
+  {
+   "text": "A once-daily tablet. It is approved in several countries, and it is the only chelator specifically approved for the non-transfusion-dependent form from age 10, when deferoxamine is unsuitable or not enough. In a trial comparing it with deferoxamine (296 and 290 people), it lowered liver iron about as well as deferoxamine in people with higher iron. In a study of 192 people, it removed iron from the heart and helped stop it building up. Most people who had used infusions before preferred it.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "Deferasirox is an orally administered iron chelator that has been approved for use in the United States, Switzerland, and other countries."
+    },
+    {
+     "src": "S2",
+     "quote": "DFX is the only iron chelator specifically approved for NTDT patients 10 years and older when deferoxamine therapy is contraindicated or inadequate"
+    },
+    {
+     "src": "S16",
+     "quote": "Patients were randomized and received treatment with deferasirox (n = 296) or deferoxamine (n = 290), with dosing of each according to baseline liver iron concentration (LIC)."
+    },
+    {
+     "src": "S16",
+     "quote": "In both arms, patients with LIC values of 7 mg Fe/g dry weight (dw) or higher had significant and similar dose-dependent reductions in LIC and serum ferritin"
+    },
+    {
+     "src": "S21",
+     "quote": "The efficacy of deferasirox in reducing or preventing cardiac iron overload was assessed in 192 patients with beta-thalassemia in a 1-year prospective, multicenter study."
+    },
+    {
+     "src": "S21",
+     "quote": "This prospective study shows that deferasirox is effective in removing and preventing myocardial iron accumulation."
+    },
+    {
+     "src": "S29",
+     "quote": "Among patients who had received DFO before the study, the majority indicated a preference for deferasirox over DFO."
+    },
+    {
+     "src": "S16",
+     "quote": "The most common adverse events included rash, gastrointestinal disturbances, and mild nonprogressive increases in serum creatinine."
+    },
+    {
+     "src": "S2",
+     "quote": "it is advisable to reduce the dose of iron chelators in patients who develop a significant decrease in renal function during treatment"
+    }
+   ],
+   "name": "Deferasirox",
+   "use": "To remove extra iron, in both transfusion-dependent and non-transfusion-dependent forms",
+   "watch": "Rash, stomach upset and rises in creatinine (a kidney blood test). The dose may need lowering if kidney function drops.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Using deferiprone and deferoxamine together removes iron better than either alone. It is the combination used most often for severe heart iron.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Combined DFP and DFO chelation therapy is superior to monotherapy in improving iron clearance, and this combination is the one most commonly used in cases of severe cardiac IOL"
+    },
+    {
+     "src": "S2",
+     "quote": "In cases like these, with liver and heart unloaded, any attempt to remove the pancreatic overload by increasing ICT puts the patient at risk of over-chelation."
+    }
+   ],
+   "name": "Combined iron-removing medicines",
+   "use": "For severe iron build-up, especially in the heart",
+   "watch": "Too much chelation (over-chelation) is a risk once iron levels come down.",
+   "standing": "In use"
+  },
+  {
+   "text": "An injection under the skin every 3 weeks, approved by the FDA. In a trial of 336 adults, 21.4% on luspatercept compared with 4.5% on placebo cut their transfusion needs by at least 33%.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "REBLOZYL is indicated for the treatment of anemia in adult patients with beta thalassemia who require regular red blood cell (RBC) transfusions."
+    },
+    {
+     "src": "S12",
+     "quote": "It has been recently approved by the FDA for the treatment of TDT patients at the recommended starting dose of 1 mg/kg once every 3 weeks by subcutaneous injection"
+    },
+    {
+     "src": "S12",
+     "quote": "enrolling a total of 336 adult TDT patients (> 18 years) randomized in a 2:1 ratio to receive luspatercept or placebo subcutaneously every 21 days for at least 48 weeks"
+    },
+    {
+     "src": "S12",
+     "quote": "defined as a reduction in the transfusion burden of at least 33% from baseline"
+    },
+    {
+     "src": "S12",
+     "quote": "Forty-eight out of 224 patients (21.4%) in the luspatercept group achieved the primary endpoints compared to the placebo group (5/112 patients: 4.5%)"
+    },
+    {
+     "src": "S39",
+     "quote": "In adult patients with beta thalassemia, thromboembolic events (TEE) were reported in 8/223 (3.6%) REBLOZYL-treated patients."
+    },
+    {
+     "src": "S39",
+     "quote": "Hypertension: Monitor blood pressure (BP) during treatment."
+    },
+    {
+     "src": "S39",
+     "quote": "In adult patients with transfusion dependent beta thalassemia, EMH masses were observed in 3.2% of REBLOZYL-treated patients, with spinal cord compression symptoms due to EMH masses occurring in 1.9% of patients"
+    },
+    {
+     "src": "S39",
+     "quote": "Embryo-Fetal Toxicity: May cause fetal harm."
+    },
+    {
+     "src": "S39",
+     "quote": "REBLOZYL is not indicated for use in patients with non-transfusion dependent beta-thalassemia."
+    }
+   ],
+   "name": "Luspatercept (Reblozyl)",
+   "use": "To treat anaemia in adults who need regular transfusions",
+   "watch": "Blood clots (3.6%), raised blood pressure, and masses of blood-making tissue outside the bone marrow, which sometimes press on the spinal cord. It may harm an unborn baby. It is not for the non-transfusion-dependent form.",
+   "standing": "Approved"
+  },
+  {
+   "text": "A tablet taken twice a day. It has an FDA label for anaemia in adults with thalassaemia. It was given to 301 people in two trials, one in people who need regular transfusions and one in people who do not.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "AQVESME is indicated for the treatment of anemia in adults with alpha- or beta-thalassemia."
+    },
+    {
+     "src": "S40",
+     "quote": "A total of 301 patients with thalassemia received AQVESME, administered at 100 mg orally twice daily, for up to 59.9 weeks in the ENERGIZE trial (N=129) and the ENERGIZE-T trial (N=172)"
+    },
+    {
+     "src": "S40",
+     "quote": "Patients with non-transfusion-dependent thalassemia received AQVESME (N=129) or placebo (N=63)."
+    },
+    {
+     "src": "S40",
+     "quote": "Patients with transfusion-dependent thalassemia received AQVESME (N=172) or placebo (N=85)."
+    },
+    {
+     "src": "S40",
+     "quote": "In patients with thalassemia treated with AQVESME, liver injury with and without jaundice has been observed within the first 6 months of exposure."
+    },
+    {
+     "src": "S40",
+     "quote": "Obtain liver tests (including ALT, AST, alkaline phosphatase, total bilirubin with fractionation) prior to the initiation of AQVESME, then every 4 weeks for the first 24 weeks, and as clinically indicated thereafter."
+    },
+    {
+     "src": "S40",
+     "quote": "Avoid use of AQVESME in patients with cirrhosis."
+    },
+    {
+     "src": "S40",
+     "quote": "AQVESME is available only through a restricted program under a REMS called the AQVESME REMS because of the risk of hepatocellular injury."
+    },
+    {
+     "src": "S40",
+     "quote": "The most common adverse reactions were headache and insomnia."
+    }
+   ],
+   "name": "Mitapivat (Aqvesme)",
+   "use": "To treat anaemia in adults with alpha- or beta-thalassaemia",
+   "watch": "It can cause liver injury, usually in the first 6 months, so liver tests are done every 4 weeks for the first 24 weeks. It should be avoided in people with cirrhosis. It is only available through a restricted safety programme. The most common side effects were headache and trouble sleeping.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The person's own blood stem cells are collected, given a working beta-globin gene and returned. It was approved in Europe in 2019 and has an FDA label. In early trials with the improved version, everyone treated quickly stopped needing transfusions, though those trials were small. The FDA safety data come from 41 patients.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "ZYNTEGLO is an autologous hematopoietic stem cell-based gene therapy indicated for the treatment of adult and pediatric patients with β-thalassemia who require regular red blood cell (RBC) transfusions."
+    },
+    {
+     "src": "S12",
+     "quote": "The first gene addition product approved for TDT in July 2019 in Europe is Lentiglobin BB305 (Zynteglo), by bluebird bio."
+    },
+    {
+     "src": "S14",
+     "quote": "With improvements in the production of LentiGlobin vector BB305, all of the patients treated rapidly became transfusion-independent"
+    },
+    {
+     "src": "S38",
+     "quote": "in which 41 patients with β-thalassemia requiring regular transfusions were treated with ZYNTEGLO"
+    },
+    {
+     "src": "S38",
+     "quote": "In the two trials, serious adverse reactions occurred in 37% of patients as of last follow-up."
+    },
+    {
+     "src": "S38",
+     "quote": "Delayed platelet engraftment has been observed with ZYNTEGLO treatment. Bleeding risk is increased prior to platelet engraftment"
+    },
+    {
+     "src": "S38",
+     "quote": "Monitor for hematologic malignancies with a complete blood count (with differential) at Month 6 and Month 12 and then at least annually for at least 15 years after treatment with ZYNTEGLO"
+    },
+    {
+     "src": "S38",
+     "quote": "Therefore, ZYNTEGLO should not be administered to women who are pregnant"
+    },
+    {
+     "src": "S38",
+     "quote": "Data are available on the risk of infertility with myeloablative conditioning. Advise patients of the option to cryopreserve semen or ova before treatment, if appropriate."
+    }
+   ],
+   "name": "Zynteglo (gene therapy)",
+   "use": "For adults and children who need regular transfusions",
+   "watch": "Strong chemotherapy (conditioning) is needed first, and serious side effects occurred in 37%. Platelets may recover slowly, raising bleeding risk. There is a possible risk of blood cancer, so blood checks are needed for at least 15 years. It is not given in pregnancy, and the chemotherapy can affect fertility.",
+   "standing": "Approved"
+  },
+  {
+   "text": "It is used together with busulfan and cyclophosphamide. Class 3 means a child has all three risk factors: an enlarged liver, liver scarring and a history of irregular iron-removing treatment. Its safety was looked at in a records review of 76 children.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "TEPADINA is indicated to reduce the risk of graft rejection when used in conjunction with high-dose busulfan and cyclophosphamide as a preparative regimen for allogeneic hematopoietic progenitor (stem) cell transplantation (HSCT) for pediatric patients with class 3 beta-thalassemia"
+    },
+    {
+     "src": "S12",
+     "quote": "which stratifies the outcome of transplantation into three classes based on hepatomegaly, portal fibrosis, and irregular chelation history"
+    },
+    {
+     "src": "S12",
+     "quote": "class 3 patients who have all three"
+    },
+    {
+     "src": "S41",
+     "quote": "The safety of TEPADINA was evaluated by retrospective analysis of 76 pediatric patients with class 3 beta-thalassemia"
+    },
+    {
+     "src": "S41",
+     "quote": "is profound myelosuppression occurring in all patients. Do not begin the preparative regimen if a stem cell donor is not available."
+    },
+    {
+     "src": "S41",
+     "quote": "By 1-year after transplantation, chronic graft-versus-host disease was observed in 8 (35%) of 23 evaluable patients in the TEPADINA cohort, and 7 (14%) of 49 evaluable patients in the control cohort."
+    },
+    {
+     "src": "S41",
+     "quote": "Embryo-Fetal toxicity: Can cause fetal harm."
+    }
+   ],
+   "name": "Thiotepa (Tepadina)",
+   "use": "Part of the preparation for stem cell transplant in children with class 3 beta-thalassaemia, to lower the risk of the transplant being rejected",
+   "watch": "It causes a very low blood count in everyone who has it, so a donor must be ready first. Long-term graft-versus-host disease was seen in 35% with thiotepa compared with 14% without. It can harm an unborn baby.",
+   "standing": "Approved"
+  },
+  {
+   "text": "This is the established cure. It should be offered to young people with a matched brother or sister donor before iron damage sets in. Quality of life afterwards can be similar to the general population.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The only current curative therapy is hematopoietic cell transplantation, but this is only available for a minority of patients"
+    },
+    {
+     "src": "S12",
+     "quote": "Thus, HSCT should be offered to a young TDT patient with a matched sibling donor (MSD) before the development of iron overload and subsequent tissue damage."
+    },
+    {
+     "src": "S14",
+     "quote": "HSCT is now widely accepted as a curative treatment resulting in a long-term quality of life similar to that of the general population"
+    },
+    {
+     "src": "S12",
+     "quote": "the availability of a suitable donor, patient fitness, and procedure-related toxicity are the main limitations to the use of hematopoietic stem cell transplantation (HSCT)"
+    }
+   ],
+   "name": "Stem cell (bone marrow) transplant",
+   "use": "To cure the condition",
+   "watch": "It is available to only a minority. Its limits are finding a donor, the person's fitness and the side effects of the procedure.",
+   "standing": "In use"
+  },
+  {
+   "text": "It helps some people with thalassaemia intermedia and reduces transfusions in some people with thalassaemia major. In a small study of 13 people with beta-thalassaemia/Hb E, haemoglobin rose slightly (by 10%).",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "It is also of clinical benefit to some patients with β-thalassemia intermedia and it reduces the need for transfusions in a subset of individuals with β-thalassemia major"
+    },
+    {
+     "src": "S27",
+     "quote": "we examined the hematologic effects of orally administered HU in 13 patients with beta-thalassemia/Hb E"
+    },
+    {
+     "src": "S27",
+     "quote": "there was also a slight (10%) but statistically significant increase in hemoglobin levels"
+    },
+    {
+     "src": "S14",
+     "quote": "side effects have been reported, including cytopenia, hyperpigmentation, weight gain, opportunistic infections, azoospermia in approximately 80% of men (even years after the end of treatment)"
+    },
+    {
+     "src": "S14",
+     "quote": "HU is believed to be teratogenic"
+    }
+   ],
+   "name": "Hydroxyurea (hydroxycarbamide)",
+   "use": "To raise fetal haemoglobin and reduce transfusion needs",
+   "watch": "It works in only some people. It can lower blood counts, and it stopped sperm production in about 80% of men, even years later. It is thought to harm unborn babies.",
+   "standing": "In use"
+  },
+  {
+   "text": "Treatment of thalassaemia intermedia is aimed at symptoms. It can include folic acid supplements and removing the spleen (splenectomy).",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Treatment of thalassemia intermediate is symptomatic; however; it can also be accomplished by folic supplementation and splenectomy."
+    },
+    {
+     "src": "S39",
+     "quote": "Patients with known risk factors for thromboembolism, e.g. splenectomy or concomitant use of hormone replacement therapy, may be at further increased risk of thromboembolic conditions."
+    },
+    {
+     "src": "S19",
+     "quote": "Two splenectomized patients who were not on prophylactic antibiotics developed sepsis while on treatment."
+    }
+   ],
+   "name": "Splenectomy and folic acid",
+   "use": "To help with symptoms in thalassaemia intermedia",
+   "watch": "Having no spleen raises the risk of blood clots. In one drug study, two people without a spleen who were not taking preventive antibiotics developed sepsis (a serious blood infection).",
+   "standing": "In use"
+  },
+  {
+   "text": "In one reported patient with severe osteoporosis and back pain, neridronate was started and the pain was much reduced. This is a single case.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The patient reported frequent self-administration of nonsteroidal anti-inflammatory drugs (NSAIDs) to control her back pain. She had severe osteoporosis (lumbar T-score –4.5)."
+    },
+    {
+     "src": "S2",
+     "quote": "Therefore, we started to treat the patient with neridronate to address the osteoporosis; pain was significantly reduced"
+    }
+   ],
+   "name": "Neridronate (for thin bones)",
+   "use": "To treat osteoporosis",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In a phase 2 study of 16 people with the transfusion-dependent form and 30 with the non-transfusion-dependent form, 63% of the transfusion-dependent group cut their transfusions by at least 20%. It was tolerated by most people.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "A phase 2 study using sotatercept was conducted on 16 TDT patients and 30 NTDT patients across seven centers around the world between November 2012 and November 2014"
+    },
+    {
+     "src": "S12",
+     "quote": "In the TDT group, ten patients (63%) achieved a transfusion burden reduction of ≥ 20% sustained for ≥ 24 weeks"
+    },
+    {
+     "src": "S12",
+     "quote": "Sotatercept exhibited an overall good safety profile, and was tolerated by most patients."
+    }
+   ],
+   "name": "Sotatercept",
+   "use": "To improve anaemia",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "In 30 people, the spleen got smaller, but haemoglobin did not improve, so transfusion needs did not fall. The study did not go on to phase 3.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "A total of 30 TDT patients received ruxolitinib at a starting dose of 10 mg twice daily. A decrease in spleen size from baseline was observed in ruxolitinib-treated patients."
+    },
+    {
+     "src": "S12",
+     "quote": "No clinically significant improvements in pre-transfusion Hb were seen, thus there was no related reduction in transfusion needs."
+    },
+    {
+     "src": "S12",
+     "quote": "For all the above-mentioned reasons, the study did not proceed into phase 3."
+    }
+   ],
+   "name": "Ruxolitinib",
+   "use": "To shrink an enlarged spleen",
+   "watch": "",
+   "standing": "Stopped"
+  },
+  {
+   "text": "Two trials of these medicines were stopped early because they did not work well enough.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The first is a phase 2 study by La Jolla Pharmaceutical Company, using the molecule LJPC-401, for the treatment of myocardial iron overload in adult TDT patients"
+    },
+    {
+     "src": "S12",
+     "quote": "This trial, however, was prematurely terminated, as an interim analysis on the safety and efficacy data showed an absence of efficacy with the protocol treatment regimen"
+    },
+    {
+     "src": "S12",
+     "quote": "Another phase 2 study by Protagonist Therapeutics aimed at assessing efficacy of PTG-300 on TDT and NTDT patients with chronic anemia"
+    },
+    {
+     "src": "S12",
+     "quote": "Due to efficacy issues in the drug, however, this study was recently stopped."
+    }
+   ],
+   "name": "Hepcidin-like medicines (LJPC-401, PTG-300)",
+   "use": "To control iron and anaemia",
+   "watch": "",
+   "standing": "Stopped"
+  },
+  {
+   "text": "It improved anaemia in mice. A phase 2 study in people with the non-transfusion-dependent form was planned.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "In Hbb th3/+ mice, VIT-2763 improved anemia and ameliorated erythropoiesis"
+    },
+    {
+     "src": "S12",
+     "quote": "Based on the data from this study, a phase 2 study by Vifor Pharma will be soon initiated in NTDT patients"
+    },
+    {
+     "src": "S12",
+     "quote": "a phase 1 randomized, double-blind, placebo-controlled, parallel-group, dose-escalation study, comprising a single ascending phase (SAD) and multiple ascending phases (MADs), was performed on healthy male and female volunteers aging between 18 and 65 years"
+    },
+    {
+     "src": "S12",
+     "quote": "The most reported adverse event was headache in both SAD and MAD phases"
+    }
+   ],
+   "name": "VIT-2763 (ferroportin inhibitor)",
+   "use": "To improve anaemia and iron balance in the non-transfusion-dependent form",
+   "watch": "In healthy volunteers, headache was the most reported side effect.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In mice, these medicines lowered iron levels. Early studies in adults with the non-transfusion-dependent form were planned or under way.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "They showed that lipid nanoparticles-TMPRSS6 siRNA treatment of Hbb th3/+ mice induced hepcidin and decreased both tissue and serum iron levels"
+    },
+    {
+     "src": "S12",
+     "quote": "A phase 2a study by Ionis Pharmaceuticals using TMPRSS6 inhibitors will soon be initiated in patients with NTDT ≥ 18 years of age."
+    }
+   ],
+   "name": "TMPRSS6 inhibitors",
+   "use": "To raise hepcidin and reduce iron loading",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Trials are editing people's own blood stem cells, using CRISPR or zinc-finger tools, aiming to switch fetal haemoglobin back on. Longer follow-up is needed to know how well this works.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Most of the products are gene addition-based technologies, while few are gene-editing strategies that aim to reactivate fetal Hb (HbF)."
+    },
+    {
+     "src": "S12",
+     "quote": "The CRISPR Therapeutics approach relies on the use of CRISPR/CAS9 to edit patients’ hematopoietic stem cells (HSC)."
+    },
+    {
+     "src": "S12",
+     "quote": "An additional trial by Sangamo (ClinicalTrials.gov number NCT03432364 ) also uses a zinc-finger nuclease approach to target the enhancer of BCL11A."
+    },
+    {
+     "src": "S12",
+     "quote": "More extended follow-up periods for all these most recent studies are needed to further elucidate the extent of the success of the gene-editing technology for hemoglobinopathies."
+    }
+   ],
+   "name": "Gene editing (CRISPR and zinc-finger)",
+   "use": "To switch fetal haemoglobin back on",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Several early trials are testing new gene therapies. ALS20 is for adults aged 18 to 40 and has not been tried in people before. LentiRed is recruiting people aged 5 to 35. A third, vebeglogene autotemcel, is also being studied.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "Ages: 18 Years to 40 Years."
+    },
+    {
+     "src": "S30",
+     "quote": "This experimental gene therapy has not been tried on human beings before and is not FDA approved."
+    },
+    {
+     "src": "S31",
+     "quote": "Status: RECRUITING. Phase: EARLY_PHASE1. Tests: GMCN-508B (LentiRed). Ages: 5 Years to 35 Years."
+    },
+    {
+     "src": "S34",
+     "quote": "Status: ACTIVE_NOT_RECRUITING. Phase: PHASE1/PHASE2. Tests: Vebeglogene autotemcel."
+    }
+   ],
+   "name": "Other gene therapies in early trials",
+   "use": "To reduce the need for transfusions",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A first-stage (phase 1) study in 3 children aged 7 to 10 is testing a transplant without the usual preparatory treatment.",
+   "evidence": [
+    {
+     "src": "S36",
+     "quote": "super-transplantation in 3 severe β -thalassemia pediatric patients."
+    },
+    {
+     "src": "S36",
+     "quote": "This is a single-arm, open label, phase 1 study in subjects with beta-thalassemia."
+    },
+    {
+     "src": "S36",
+     "quote": "This study will evaluate the safety and efficacy of preconditioning-free super-transplantation on beta-thalassemia pediatric patients."
+    },
+    {
+     "src": "S36",
+     "quote": "Ages: 7 Years to 10 Years."
+    }
+   ],
+   "name": "Super-transplantation without conditioning",
+   "use": "To treat severe beta-thalassaemia in children",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "One review describes thalassaemia as an inherited condition passed on in an autosomal recessive way.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Thalassemia (thal) is an autosomal recessive, hereditary, chronic hemolytic anemia"
+    }
+   ],
+   "q": "How is it passed on?"
+  },
+  {
+   "text": "About 1-5% of people worldwide carry a thalassaemia gene change. It is found at high rates in the Mediterranean, the Middle East, the Indian subcontinent, and East and Southeast Asia.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Approximately 1-5% of the global population are carriers for a genetic thalassemia mutation."
+    },
+    {
+     "src": "S12",
+     "quote": "They are highly prevalent in the Mediterranean, Middle East, Indian subcontinent, and East and Southeast Asia."
+    }
+   ],
+   "q": "How common is being a carrier, and where?"
+  },
+  {
+   "text": "Yes. Testing before birth can be done by genetic testing of the fluid around the baby.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Thalassemia can be analyzed and diagnosed via prenatal testing (genetic testing of amniotic fluid)"
+    }
+   ],
+   "q": "Can it be tested for before birth?"
+  },
+  {
+   "text": "In theory, each brother or sister has a 25% chance of being a tissue match for a stem cell transplant. Embryo testing combined with tissue matching can produce a matched sibling, but success rates are still low.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "One of the main barriers to HSCT with cells from HLA-identical siblings is the limited availability of donors, which is, theoretically, 25% for any single sibling."
+    },
+    {
+     "src": "S14",
+     "quote": "The combined use of pre-implantation genetic diagnosis and HLA matching provides a reliable source of stem cells from healthy siblings, but rates of successful transplantation after ovarian stimulation remain low"
+    }
+   ],
+   "q": "Could a brother or sister be a stem cell donor?"
+  },
+  {
+   "text": "People who inherit a tendency to keep making high levels of fetal haemoglobin have a milder course, and many do not need transfusions.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Beta-thalassemia patients with inherited persistent high levels of HbF production have a milder clinical course than other patients with this disease, and many do not require transfusions"
+    }
+   ],
+   "q": "Why are some people in a family milder than others?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Pregnancy in people with transfusion-dependent thalassaemia is considered high risk, mainly because of the heart. One expert centre recommends stopping iron-removing medicine during pregnancy because of possible harm to the baby, and restarts deferoxamine after the first trimester. The same centre advises heart and liver iron checks before conception.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "Pregnant women with transfusion-dependent thalassemia are considered high risk, with their major complications being cardiac in origin"
+    },
+    {
+     "src": "S2",
+     "quote": "Nevertheless, discontinuing ICT because of teratogenic considerations should be recommended during pregnancy. We restart ICT with DFO after the first trimester, given the increased blood consumption during pregnancy."
+    },
+    {
+     "src": "S2",
+     "quote": "We recommend assessment of LIC, cardiac T2*, and cardiac function as part of family planning to ensure a lower iron burden before conception."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "A review of 26 studies found that people with thalassaemia major have a noticeably lower quality of life than the general population. Psychological and social support throughout life should be part of standard care, from a team that includes psychologists and social workers.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "26 studies were included in this study"
+    },
+    {
+     "src": "S13",
+     "quote": "Patients with BTM had a substantially compromised HRQoL in comparison with the general population."
+    },
+    {
+     "src": "S2",
+     "quote": "Psychosocial support throughout the lifespan should be part of standard care in the management of thalassemia, a chronic disease, with special emphasis on the multidisciplinary team approach, which include physicians, nurses, psychologists, and social workers."
+    }
+   ],
+   "title": "Mental health and quality of life"
+  },
+  {
+   "text": "Not keeping up with treatment is the main reason it fails. Side effects, preparation time, taste, difficulty with infusions and emotional factors can all get in the way. In one trial, people were more satisfied with once-daily tablets than with infusions and found them more convenient.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Poor adherence to the prescribed therapy is the main cause of treatment failure"
+    },
+    {
+     "src": "S2",
+     "quote": "Barriers to optimal adherence are related to practical factors such as intolerance to a chelator (drug-related side effects; i.e., gastrointestinal tolerability), preparation time, palatability, difficulty with DFO infusion, or psychological and psychosocial factors."
+    },
+    {
+     "src": "S29",
+     "quote": "patient-reported satisfaction and convenience were significantly higher for the once-daily, oral ICT deferasirox than for DFO infusions"
+    }
+   ],
+   "title": "Keeping up with treatment"
+  },
+  {
+   "text": "As people get older, bone, hormone, liver and kidney problems become more likely. Back pain is common. Painkillers can add to kidney and liver strain, so it is worth telling the team about all medicines taken.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "older patients are more likely to develop multiple disease-related morbidities, including osteoporosis, endocrine disorders, liver disease, renal dysfunction, and cancer."
+    },
+    {
+     "src": "S2",
+     "quote": "The back pain observed in Case 2 is a common concern in TDT, leading to the use or abuse of analgesic drugs, which may represent a confounding factor in ICT management because of the renal and liver toxicity from both drugs"
+    },
+    {
+     "src": "S2",
+     "quote": "an accurate examination of the patient’s history regarding any medicinal products they take are mandatory"
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "How is beta-thalassaemia inherited?",
+   "a": {
+    "text": "Orphanet lists both autosomal dominant and autosomal recessive inheritance.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Inheritance: Autosomal dominant, Autosomal recessive."
+     }
+    ]
+   },
+   "b": {
+    "text": "Reviews describe the thalassaemias as autosomal recessive.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "The thalassemias are characterized by autosomal recessive inherited defects in the production of hemoglobin."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should deferasirox be paused when ferritin falls below 500?",
+   "a": {
+    "text": "The official product information says deferasirox must be interrupted if ferritin falls below 500 μg/L.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Moreover, Case 2 emphasizes an emergent issue regarding the management of ICT when serum ferritin goes < 500 μg/L: authorized product information states that if this occurs, DFX must be interrupted."
+     }
+    ]
+   },
+   "b": {
+    "text": "One expert team's view is that iron-removing treatment should continue, and not be stopped completely, even when ferritin is below 500 μg/L, so that some medicine is always in the blood.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "In our opinion, ICT should be continued even when ferritin is <500 μg/L and should not be completely stopped in order to maintain NTBI/LPI levels near zero, ensuring that a chelator is in the circulation at all times"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does deferiprone worsen liver scarring?",
+   "a": {
+    "text": "One earlier report concluded that deferiprone may worsen liver scarring.",
+    "evidence": [
+     {
+      "src": "S25",
+      "quote": "One report has concluded that deferiprone may worsen hepatic fibrosis in patients with thalassemia"
+     }
+    ]
+   },
+   "b": {
+    "text": "A study of liver biopsies from 56 people found no evidence that deferiprone worsened liver scarring over long-term use.",
+    "evidence": [
+     {
+      "src": "S25",
+      "quote": "A panel of 3 pathologists evaluated 112 coded liver biopsies obtained from 56 patients before and after deferiprone therapy."
+     },
+     {
+      "src": "S25",
+      "quote": "demonstrates no evidence of deferiprone-induced progression of hepatic fibrosis during long-term therapy"
+     }
+    ]
+   }
+  },
+  {
+   "q": "When should iron-removing treatment start in young children?",
+   "a": {
+    "text": "One clinical update says iron-removing treatment should start after age 2, once a child has had 10 transfusions, with ferritin at 1000 μg/L or liver iron above 3 mg/g.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Chelation should start after 2 years of age once the patient has received 10 transfusions, with ferritin 1000 μg/L or LIC > 3 mg/g dw."
+     }
+    ]
+   },
+   "b": {
+    "text": "One team sometimes starts low-dose deferasirox before age 2, while closely watching the child's development.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "We sometimes start chelation with low-dose DFX before 2 years of age with close monitoring of motor and cognitive development"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "About tests and monitoring",
+   "qs": [
+    "How much iron is in my child's liver and heart right now, and how often will we check it?",
+    "Which blood and urine tests do we need with the current medicine, and how often?",
+    "What changes in our child should make us call you straight away?",
+    "Are we transfusion-dependent or non-transfusion-dependent, and could that change?"
+   ]
+  },
+  {
+   "when": "About treatment",
+   "qs": [
+    "Which iron-removing medicine suits our child best, and why?",
+    "Would our child be suitable for luspatercept, mitapivat, a stem cell transplant or gene therapy?",
+    "What side effects should we look out for with the current treatment?",
+    "Are there any clinical trials we could consider?"
+   ]
+  },
+  {
+   "when": "About family and the future",
+   "qs": [
+    "Should other family members be tested to see if they are carriers?",
+    "Could a brother or sister be checked as a possible stem cell donor?",
+    "What should we plan for before a future pregnancy?",
+    "What support is available for school, emotional wellbeing and the move to adult care?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "There is not yet an agreed, tested plan for treating iron build-up in the non-transfusion-dependent form.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "However, a consolidated and validated strategy to treat NTDT patients is an unmet medical need."
+    }
+   ]
+  },
+  {
+   "text": "It is not yet known whether the newer medicines will be used on their own or alongside iron-removing medicines.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Moreover, whether these novel therapies will be used on their own or in combination with other conventional therapeutic agents, such as iron chelators, is yet to be determined."
+    }
+   ]
+  },
+  {
+   "text": "It is too early to be sure about the long-term risk that gene therapy could trigger cancer by where it inserts into the DNA. There are no data yet on Zynteglo's own effect on fertility.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "it is still too early to draw any firm conclusions about the risk of insertional mutagenesis"
+    },
+    {
+     "src": "S38",
+     "quote": "There are no data on the effects of ZYNTEGLO on fertility."
+    }
+   ]
+  },
+  {
+   "text": "How common thalassaemia is in many countries is not well known, because up-to-date population data are missing.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "To fully understand the global prevalence of thalassemia, up-to-date, population-based epidemiological data are needed for many countries."
+    }
+   ]
+  },
+  {
+   "text": "The blood test for the most harmful form of iron in the blood is not yet a routine test.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "NTBI/LPI − Corresponds to potentially toxic form of circulating iron − Normalizing NTBI/LPI is an important goal for potentially toxic form of circulating iron − Not yet a routine test"
+    }
+   ]
+  }
+ ]
+}

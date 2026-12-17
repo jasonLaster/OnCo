@@ -11,6 +11,8 @@ import { GENERATED } from "./generated/index";
 
 type Claim = { text: string; evidence: Array<{ src: string; quote: string }> };
 export type Generated = {
+  /** The record that already exists for this disease, if one did when the page was written; then no new record is made. */
+  hub?: string;
   orpha: string; slug: string; name: string; synonyms: string[]; generated: string; model: string;
   sources: Record<string, { label: string; url: string; kind: string }>;
   tldr: Claim; summary: Claim[]; facts: Array<Claim & { value: string }>; urgent: Array<Claim & { sign: string }>; how: Claim[];
@@ -28,7 +30,7 @@ const SIGNED = signoff as Record<string, Signoff>;
 
 const src = (c: Claim) => c.evidence[0].src;
 
-export type GeneratedPage = { slug: string; generated: string; signed?: Signoff; dossier: Dossier; schedule?: Schedule };
+export type GeneratedPage = { slug: string; hub: string; generated: string; signed?: Signoff; dossier: Dossier; schedule?: Schedule };
 
 function page(g: Generated): GeneratedPage {
   const signed = SIGNED[g.slug];
@@ -55,12 +57,12 @@ function page(g: Generated): GeneratedPage {
   const schedule: Schedule | undefined = g.checks.length
     ? { subject: g.slug, note: "From published recommendations. A specialist may advise more or fewer.", checks: g.checks.map((c) => ({ organ: c.organ, test: c.test, who: c.who, start: c.start, repeat: c.repeat, src: src(c) })), sources: Object.fromEntries(g.checks.map((c) => [src(c), g.sources[src(c)]])) }
     : undefined;
-  return { slug: g.slug, generated: g.generated, signed, dossier, schedule };
+  return { slug: g.slug, hub: g.hub ?? g.slug, generated: g.generated, signed, dossier, schedule };
 }
 
 export const generatedPages: GeneratedPage[] = GENERATED.map(page);
 
-export const generatedTerms: TermInput[] = GENERATED.map((g) => ({
+export const generatedTerms: TermInput[] = GENERATED.filter((g) => !g.hub).map((g) => ({
   id: g.slug, kind: "term", category: "genetics", name: g.name, aka: g.synonyms, asOf: g.generated, tags: ["rare-disease"], related: ["rare-diseases"],
   tldr: g.tldr.text, summary: g.summary.map((s) => s.text).join("\n\n"),
   notes: [`Orphanet ORPHA:${g.orpha}.`, SIGNED[g.slug] ? `Read by ${SIGNED[g.slug].by}, ${SIGNED[g.slug].role}, on ${SIGNED[g.slug].on}.` : "Written by a program from the sources listed, with each statement checked against its source."],
@@ -72,6 +74,6 @@ export const rareHub: TermInput = {
   id: "rare-diseases", kind: "term", category: "clinical", name: "Rare diseases", aka: ["rare disease", "orphan disease"], asOf: "2026-12-09", tags: ["rare-disease"],
   tldr: "A rare disease is one that affects few people, though there are thousands of them. Several share their biology with cancer, which is why some cancer medicines now treat them.",
   summary: "Orphanet, the European reference for rare diseases, gives each one a number, and publishes its genes, signs and inheritance as open data.\n\nTuberous sclerosis complex and CLOVES syndrome are caused by the same growth signals that drive many cancers, and are treated with medicines first made for cancer.",
-  related: ["tuberous-sclerosis-complex", "cloves-syndrome", ...GENERATED.map((g) => g.slug)],
+  related: ["tuberous-sclerosis-complex", "cloves-syndrome", ...GENERATED.map((g) => g.hub ?? g.slug)],
   links: [{ label: "Orphanet", url: "https://www.orpha.net" }],
 };

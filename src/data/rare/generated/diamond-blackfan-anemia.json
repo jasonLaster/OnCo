@@ -1,0 +1,1784 @@
+{
+ "orpha": "124",
+ "slug": "diamond-blackfan-anemia",
+ "name": "Diamond-Blackfan anemia",
+ "synonyms": [
+  "DBA",
+  "Congenital PRCA",
+  "Congenital pure red cell aplasia",
+  "Diamond-Blackfan anemia syndrome"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:124",
+   "url": "https://www.orpha.net/en/disease/detail/124",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Wlodarski 2024: Diagnosis, treatment, and surveillance of Diamond-Blackfan anaemia syndrome: international consensus statement",
+   "url": "https://doi.org/10.1016/s2352-3026(24)00063-2",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Diaz-de-Heredia 2021: Recommendations on hematopoietic stem cell transplantation for patients with Diamond-Blackfan anemia. On behalf of the Pediatric Diseases and Severe Aplastic Anemia Working Parties of the EBMT",
+   "url": "https://doi.org/10.1038/s41409-021-01449-w",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Lipton 2021: Colorectal cancer screening and surveillance strategy for patients with Diamond Blackfan anemia: Preliminary recommendations from the Diamond Blackfan Anemia Registry",
+   "url": "https://doi.org/10.1002/pbc.28984",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Papneja 2016: Fanconi Syndrome Secondary to Deferasirox in Diamond-Blackfan Anemia: Case Series and Recommendations for Early Diagnosis",
+   "url": "https://doi.org/10.1002/pbc.25995",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Segoe 2026: [Management and perinatal outcomes of pregnancy complicated by Diamond-Blackfan anemia]",
+   "url": "https://doi.org/10.11406/rinketsu.67.1570",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "de 2026: Early Neonatal Presentation and Management of Diamond-Blackfan Anemia: A Case Report",
+   "url": "https://doi.org/10.7759/cureus.119602",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Torchio 2026: Management of Iron Overload in Infants and Toddlers With Diamond-Blackfan Anemia Syndrome: A French-Italian Study",
+   "url": "https://doi.org/10.1002/ajh.70354",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Da 2020: Diamond-Blackfan anemia",
+   "url": "https://doi.org/10.1182/blood.2019000947",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Da 2018: An update on the pathogenesis and diagnosis of Diamond-Blackfan anemia",
+   "url": "https://doi.org/10.12688/f1000research.15542.1",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Da 2018: Molecular approaches to diagnose Diamond-Blackfan anemia: The EuroDBA experience",
+   "url": "https://doi.org/10.1016/j.ejmg.2017.10.017",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Liu 2024: Perspectives of current understanding and therapeutics of Diamond-Blackfan anemia",
+   "url": "https://doi.org/10.1038/s41375-023-02082-w",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Liu 2023: Animal models of Diamond-Blackfan anemia: updates and challenges",
+   "url": "https://doi.org/10.3324/haematol.2022.282042",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Lipton 2021: Early Onset Colorectal Cancer: An Emerging Cancer Risk in Patients with Diamond Blackfan Anemia",
+   "url": "https://doi.org/10.3390/genes13010056",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Bhoopalan 2023: Hematopoietic cell transplantation and gene therapy for Diamond-Blackfan anemia: state of the art and science",
+   "url": "https://doi.org/10.3389/fonc.2023.1236038",
+   "kind": "review"
+  },
+  "S19": {
+   "label": "Vlachos 2012: Incidence of neoplasia in Diamond Blackfan anemia: a report from the Diamond Blackfan Anemia Registry",
+   "url": "https://doi.org/10.1182/blood-2011-08-375972",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Lipton 2006: Improving clinical care and elucidating the pathophysiology of Diamond Blackfan anemia: an update from the Diamond Blackfan Anemia Registry",
+   "url": "https://doi.org/10.1002/pbc.20642",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Willig 1999: Identification of new prognosis factors from the clinical and epidemiologic analysis of a registry of 229 Diamond-Blackfan anemia patients. DBA group of Société d'Hématologie et d'Immunologie Pédiatrique (SHIP), Gesellshaft für Pädiatrische Onkologie und Hämatologie (GPOH), and the European Society for Pediatric Hematology and Immunology (ESPHI)",
+   "url": "https://doi.org/10.1203/00006450-199911000-00011",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Vlachos 2001: The Diamond Blackfan Anemia Registry: tool for investigating the epidemiology and biology of Diamond-Blackfan anemia",
+   "url": "https://doi.org/10.1097/00043426-200108000-00015",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Mirabello 2017: Novel and known ribosomal causes of Diamond-Blackfan anaemia identified through comprehensive genomic characterisation",
+   "url": "https://doi.org/10.1136/jmedgenet-2016-104346",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Vlachos 2020: L-leucine improves anemia and growth in patients with transfusion-dependent Diamond-Blackfan anemia: Results from a multicenter pilot phase I/II study from the Diamond-Blackfan Anemia Registry",
+   "url": "https://doi.org/10.1002/pbc.28748",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Abkowitz 2002: Response of Diamond-Blackfan anemia to metoclopramide: evidence for a role for prolactin in erythropoiesis",
+   "url": "https://doi.org/10.1182/blood.v100.8.2687",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "Gillio 1993: Treatment of Diamond-Blackfan anemia with recombinant human interleukin-3",
+   "url": "https://doi.org/10.1182/blood.v82.3.744.744",
+   "kind": "study"
+  },
+  "S34": {
+   "label": "NCT07476183: Assessing the Safety, Tolerability, and Efficacy of APR-2020 in Pediatric and Adolescent Subjects With RPS19 Deficient Diamond-Blackfan Anemia",
+   "url": "https://clinicaltrials.gov/study/NCT07476183",
+   "kind": "trial"
+  },
+  "S35": {
+   "label": "NCT03653338: T-Cell Depleted Alternative Donor Bone Marrow Transplant for Sickle Cell Disease (SCD) and Other Anemias",
+   "url": "https://clinicaltrials.gov/study/NCT03653338",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "FDA label: ZEMA",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00f36d47-e971-4f05-be7b-8e354339ca62",
+   "kind": "label"
+  },
+  "S38": {
+   "label": "FDA label: Betaloan SUIK",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=016a47f2-8524-4178-e063-6294a90ab36e",
+   "kind": "label"
+  },
+  "S39": {
+   "label": "FDA label: Prednisone delayed release",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01bdc479-1f1f-af94-837c-12e7e861321a",
+   "kind": "label"
+  },
+  "S40": {
+   "label": "FDA label: Dyural 40 Kit",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01ca16de-ab2e-4e19-e063-6394a90a0510",
+   "kind": "label"
+  },
+  "S41": {
+   "label": "FDA label: Dyural 80-LM",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01ca7a2d-e8cb-c063-e063-6294a90ae7f9",
+   "kind": "label"
+  },
+  "S42": {
+   "label": "FDA label: Bupivilog Kit",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01cb7b47-2c40-707d-e063-6294a90a5d97",
+   "kind": "label"
+  },
+  "S43": {
+   "label": "FDA label: Dexamethasone",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01cfaa3e-5e30-18fa-e063-6394a90a084e",
+   "kind": "label"
+  },
+  "S44": {
+   "label": "FDA label: Betamethasone",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=024cd444-04e2-441a-9863-9e5db741e657",
+   "kind": "label"
+  },
+  "S45": {
+   "label": "FDA label: CELESTONE",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02af56ad-e9d4-4ce4-888a-02c405ff2d30",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Diamond-Blackfan anaemia (DBA) is a rare condition, usually found in babies, in which the bone marrow makes too few red blood cells. About half of people with it also have physical differences, for example in the face, thumbs, heart or urinary and genital organs. There is also a raised risk of some cancers.",
+  "evidence": [
+   {
+    "src": "S7",
+    "quote": "Diamond-Blackfan anemia (DBA) is a rare congenital red cell aplasia that may present with severe anemia in early infancy."
+   },
+   {
+    "src": "S10",
+    "quote": "DBA presents primarily during infancy with macrocytic anemia and reticulocytopenia with 50% of cases associated with a variety of congenital malformations."
+   },
+   {
+    "src": "S11",
+    "quote": "about 50% of all DBA patients suffer from various physical malformations of the face, hands, heart, or urogenital region"
+   },
+   {
+    "src": "S12",
+    "quote": "about half of the patients have physical malformations such as craniofacial defects, thumb deformities and short stature"
+   },
+   {
+    "src": "S4",
+    "quote": "Patients with DBA have a 4.8-fold higher relative risk of developing cancer"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "DBA is a congenital disorder of red cell production (erythropoiesis) with a tendency to birth defects and cancer. The international consensus adopted the term DBA syndrome to cover the full range of presentations, including people without anaemia.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Diamond-Blackfan anaemia (DBA), first described over 80 years ago, is a congenital disorder of erythropoiesis with a predilection for birth defects and cancer."
+    },
+    {
+     "src": "S2",
+     "quote": "To account for the diverse phenotypes including presentation without anaemia, the panel agreed to adopt the term DBA syndrome."
+    }
+   ]
+  },
+  {
+   "text": "In about 70 to 80% of cases, a likely causal variant is found in a ribosomal protein gene. Faulty ribosomal RNA maturation causes nucleolar stress and p53 activation, which leads to cell-cycle arrest and cell death. GATA1/HSP70 and an imbalance between globin and haem are also involved. No genetic defect can be found in 20 to 30% of cases.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Around 70–80% of the DBA cases were found to have putatively causal haploinsufficient variants in genes encoding proteins that comprise the large 60S (RPL) or small 40S (RPS) ribosomal subunit"
+    },
+    {
+     "src": "S9",
+     "quote": "The salient feature of classical DBA is a defect in ribosomal RNA maturation that generates nucleolar stress, leading to stabilization of p53 and activation of its targets, resulting in cell-cycle arrest and apoptosis."
+    },
+    {
+     "src": "S9",
+     "quote": "involvement of GATA1/HSP70 and globin/heme imbalance, with an excess of the toxic free heme leading to reactive oxygen species production, account for defective erythropoiesis in DBA"
+    },
+    {
+     "src": "S10",
+     "quote": "no molecular defect can be documented in 20 to 30% of DBA cases"
+    }
+   ]
+  },
+  {
+   "text": "Under the 2024 consensus, diagnosis rests either on a pathogenic variant in a DBA-associated gene, or on macrocytic anaemia with reticulocytopenia and bone marrow erythroblastopenia once other causes have been excluded. Erythrocyte adenosine deaminase (eADA) activity is raised in over 75% of cases and is a useful diagnostic marker.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "According to the 2024 international consensus, the diagnosis of DBA can be established either by the identification of a pathogenic variant in a DBA-associated gene or by the presence of characteristic hematologic findings (macrocytic anemia with reticulocytopenia and bone marrow erythroblastopenia) after exclusion of other differential diagnoses"
+    },
+    {
+     "src": "S10",
+     "quote": "The disorder is also characterized by elevated erythrocyte adenosine deaminase (eADA) activity in over 75% of cases."
+    },
+    {
+     "src": "S12",
+     "quote": "the eADA activity is a useful diagnostic biomarker for diagnosis"
+    }
+   ]
+  },
+  {
+   "text": "The international consensus changed several standards of care. It lowered the maximum prednisone maintenance dose to 0·3 mg/kg per day and set the pre-transfusion haemoglobin at 9-10 g/dL whatever the age. It recommends early, intensive iron chelation, wider use of stem-cell transplantation, and systematic surveillance including early colorectal cancer screening. Stem-cell transplantation is the only established cure for the blood problem, but there is limited experience with it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "lowering the prednisone maintenance dose to maximum 0·3 mg/kg per day, raising the pre-transfusion haemoglobin to 9-10 g/dL independent of age, recommending early aggressive chelation, broadening indications for haematopoietic stem-cell transplantation, and recommending systematic clinical surveillance including early colorectal cancer screening"
+    },
+    {
+     "src": "S3",
+     "quote": "To date, HSCT is the only definitive curative treatment for the hematological phenotype of DBA, but there is little experience with its use."
+    }
+   ]
+  },
+  {
+   "text": "Analyses from the Diamond Blackfan Anemia Registry describe DBA as a cancer predisposition syndrome of moderate penetrance, with a 4.8-fold higher cancer risk and a cumulative incidence of 13.7% by age 45. Colorectal cancer and osteosarcoma are the most common solid tumours, and they are often found at an advanced stage in people who may not tolerate full-dose chemotherapy.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Two previous analyses from the Diamond Blackfan Anemia Registry have quantified DBA as a cancer predisposition syndrome of moderate cancer penetrance."
+    },
+    {
+     "src": "S4",
+     "quote": "Patients with DBA have a 4.8-fold higher relative risk of developing cancer with an overall cumulative incidence of 13.7% by age 45 years. The two most prevalent solid tumors are colorectal cancer (CRC) and osteogenic sarcoma."
+    },
+    {
+     "src": "S14",
+     "quote": "Of concern is that these cancers are typically detected at an advanced stage in patients who, because of their constitutional bone marrow failure, may not tolerate full-dose chemotherapy."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "DBA is rare. In Europe, the UK and the US, about 1 to 9 babies in every million are born with it.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Prevalence at birth, Europe: 1-9 / 1 000 000. Prevalence at birth, United Kingdom: 1-9 / 1 000 000."
+    },
+    {
+     "src": "S1",
+     "quote": "Prevalence at birth, United States: 1-9 / 1 000 000."
+    }
+   ],
+   "value": "1-9 per million births"
+  },
+  {
+   "text": "It nearly always shows itself early. More than 90% of reported cases show signs by their first birthday, most often paleness and tiredness.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "More than 90% of the reported cases present clinically by 1 year of age."
+    },
+    {
+     "src": "S10",
+     "quote": "DBA typically presents in infancy, most commonly with pallor and lethargy"
+    }
+   ],
+   "value": "Over 90% by age 1"
+  },
+  {
+   "text": "About half of people with DBA have a physical difference, for example of the face, hands, heart, or urinary and genital organs.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "about 50% of all DBA patients suffer from various physical malformations of the face, hands, heart, or urogenital region"
+    }
+   ],
+   "value": "About 50%"
+  },
+  {
+   "text": "The risk of cancer is raised, about 4.8 times higher than usual. About 13.7% of people with DBA had developed cancer by age 45.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Patients with DBA have a 4.8-fold higher relative risk of developing cancer with an overall cumulative incidence of 13.7% by age 45 years."
+    }
+   ],
+   "value": "4.8 times higher cancer risk"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "This can be a sign of severe anaemia, which means too few red blood cells. Severe anaemia in a newborn often needs a blood transfusion straight away, so get medical help at once.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "A term male infant was presented at two days of life with marked pallor, feeding refusal, and severe anemia, with a hemoglobin level of 6.7 g/dL, requiring a red blood cell transfusion."
+    },
+    {
+     "src": "S7",
+     "quote": "Early recognition of this condition is clinically important because severe neonatal anemia often requires immediate transfusion support"
+    }
+   ],
+   "sign": "A newborn or young baby who is very pale and will not feed"
+  },
+  {
+   "text": "Steroids weaken the body's defence against infection and can hide the usual signs of one. These infections can sometimes be severe, so tell the medical team without delay.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "Corticosteroids, including prednisone delayed-release tablets, suppress the immune system and increase the risk of infection with any pathogen"
+    },
+    {
+     "src": "S39",
+     "quote": "Mask some signs of infection Corticosteroid-associated infections can be mild but can be severe and at times fatal."
+    }
+   ],
+   "sign": "Any sign of infection in someone taking steroid medicine"
+  },
+  {
+   "text": "Long-term steroids can stop the body making enough of its own steroid hormone, and this can last for months after stopping. At times of stress like these, extra steroid may be needed, so let the team know straight away.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "Corticosteroids can produce reversible hypothalamic-pituitary adrenal (HPA) axis suppression with the potential for corticosteroid insufficiency after withdrawal of treatment."
+    },
+    {
+     "src": "S39",
+     "quote": "This type of relative insufficiency may persist for months after discontinuation of therapy; therefore, in any situation of stress occurring during that period, hormone therapy should be reinstituted."
+    }
+   ],
+   "sign": "Illness, injury or an operation while on long-term steroids, or in the months after stopping them"
+  }
+ ],
+ "how": [
+  {
+   "text": "In about 70 to 80% of people with DBA, a likely cause is found in a gene for a ribosomal protein. Ribosomes are the parts of a cell that make proteins. Researchers think these gene changes may mainly lower the number of ribosomes. That may mean less of some key proteins that young red cells need.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Around 70–80% of the DBA cases were found to have putatively causal haploinsufficient variants in genes encoding proteins that comprise the large 60S (RPL) or small 40S (RPS) ribosomal subunit, suggesting that these mutations mainly reduce ribosome levels, leading to a selective reduction in the translation of key genes involved in erythroid lineage commitment during hematopoiesis"
+    }
+   ]
+  },
+  {
+   "text": "Ribosomes are not made properly. This stresses the cell and switches on a protein called p53, which stops cells dividing and makes them die.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The salient feature of classical DBA is a defect in ribosomal RNA maturation that generates nucleolar stress, leading to stabilization of p53 and activation of its targets, resulting in cell-cycle arrest and apoptosis."
+    }
+   ]
+  },
+  {
+   "text": "The damage falls on making red blood cells. GATA1, the main switch for red-cell genes, is involved, and a build-up of harmful free haem adds to the damage.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Among the IBMF syndromes, DBA is unique in that it involves a specific intrinsic quantitative defect in erythropoiesis"
+    },
+    {
+     "src": "S10",
+     "quote": "GATA1 is the major erythroid transcription factor"
+    },
+    {
+     "src": "S9",
+     "quote": "involvement of GATA1/HSP70 and globin/heme imbalance, with an excess of the toxic free heme leading to reactive oxygen species production, account for defective erythropoiesis in DBA"
+    }
+   ]
+  },
+  {
+   "text": "The bone marrow ends up with very few young red cells, although the rest of the marrow is otherwise normal.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The erythroid blockade is responsible for the erythroblastopenia characterized by the absence or less than 5% of erythroid progenitors in the bone marrow aspirate or an important paucity of the erythroid progenitors in the bone marrow biopsy in an otherwise normal bone marrow with no qualitative dyserythropoiesis or defects in other hematopoietic cell lineages."
+    }
+   ]
+  },
+  {
+   "text": "Too few red blood cells (anaemia) makes a baby pale and tired, usually in infancy.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "DBA typically presents in infancy, most commonly with pallor and lethargy"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Babies with DBA are often small for their stage of pregnancy. Very rarely, a baby builds up fluid before birth (hydrops fetalis).",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Small for gestational age: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Nonimmune hydrops fetalis: Very rare (<4-1%)."
+    }
+   ],
+   "age": "Before birth",
+   "title": "Smaller babies, and rarely fluid build-up"
+  },
+  {
+   "text": "Only about 10% of babies with DBA are anaemic at birth.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Although only 10% of DBA cases are anemic at birth"
+    }
+   ],
+   "age": "At birth",
+   "title": "Anaemia at birth is uncommon"
+  },
+  {
+   "text": "Signs usually appear at about 8 weeks, and the diagnosis is usually made at about 12 weeks. More than 90% of cases show signs by age 1. About 90% need regular transfusions in the first year.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The median age at presentation is 8 weeks, with a median age at diagnosis of 12 weeks."
+    },
+    {
+     "src": "S10",
+     "quote": "More than 90% of the reported cases present clinically by 1 year of age."
+    },
+    {
+     "src": "S8",
+     "quote": "Approximately 90% of patients require regular transfusions within the first year of life"
+    }
+   ],
+   "age": "First months",
+   "title": "Usual time it is found"
+  },
+  {
+   "text": "Many children need regular transfusions from infancy. Without the right iron-removing treatment, too much iron builds up early, sometimes severely. In a French-Italian study of 167 transfused children, 64 started iron-removing medicine before age three.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Diamond-Blackfan Anemia Syndrome (DBAS) is a rare congenital anemia often requiring chronic red blood cell transfusions from infancy. Without appropriate chelation, iron overload develops early and may be severe"
+    },
+    {
+     "src": "S8",
+     "quote": "we conducted a retrospective, multicenter study collecting data from the French and Italian DBAS national registries"
+    },
+    {
+     "src": "S8",
+     "quote": "A total of 167 transfused DBAS patients were screened. Of these, 64 (38%) initiated chelation before the age of three (median: 18 months)."
+    }
+   ],
+   "age": "Infancy and toddler years",
+   "title": "Iron can build up early"
+  },
+  {
+   "text": "Steroid medicine is usually not recommended before age 1 because it can slow growth. It is then the main medicine offered to children who need transfusions.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Treatment with GC is not recommended in patients less than 1 year old due to growth inhibition"
+    },
+    {
+     "src": "S17",
+     "quote": "Corticosteroids are the only effective initial pharmacotherapy offered to transfusion-dependent patients aged 1 year or older."
+    }
+   ],
+   "age": "From age 1",
+   "title": "Steroid treatment is usually tried"
+  },
+  {
+   "text": "Some people reach a good haemoglobin level without any treatment, lasting 6 months. This is called remission. The chance is about 20% by age 25, and 72% of remissions happen in the first ten years of life.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The DBA Registry defines “remission” as an adequate hemoglobin level without any treatment, lasting 6 months, independent of prior therapy"
+    },
+    {
+     "src": "S12",
+     "quote": "The calculated likelihood of remission is 20% by age 25 years, with 72% experiencing a remission during the first decade of life"
+    }
+   ],
+   "age": "Childhood",
+   "title": "Some children go into remission"
+  },
+  {
+   "text": "Osteosarcoma, a bone cancer, is the most common solid tumour in children and teenagers with DBA.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "These studies reveal the most prevalent solid tumor, presenting in young adults and in children and adolescents, to be colorectal cancer (CRC) and osteogenic sarcoma, respectively."
+    }
+   ],
+   "age": "Children and teenagers",
+   "title": "Bone cancer risk"
+  },
+  {
+   "text": "Bowel (colorectal) cancer is the most common solid tumour in young adults with DBA. This is why early bowel screening is now recommended.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "These studies reveal the most prevalent solid tumor, presenting in young adults and in children and adolescents, to be colorectal cancer (CRC) and osteogenic sarcoma, respectively."
+    },
+    {
+     "src": "S2",
+     "quote": "recommending systematic clinical surveillance including early colorectal cancer screening"
+    }
+   ],
+   "age": "Young adults",
+   "title": "Bowel cancer risk"
+  },
+  {
+   "text": "Women with DBA may relapse during pregnancy. This means anaemia can return even after a remission.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Women also may relapse during pregnancy, with hormonal stress due to pregnancy appears to contribute to relapse"
+    }
+   ],
+   "age": "Pregnancy",
+   "title": "Anaemia can come back"
+  }
+ ],
+ "body": [
+  {
+   "text": "Almost everyone with DBA has 'pure red cell aplasia': the marrow makes too few red cells, and the red cells it does make are often larger than usual.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Pure red cell aplasia: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Increased mean corpuscular volume: Frequent (79-30%)."
+    }
+   ],
+   "part": "Blood",
+   "name": "Too few red blood cells"
+  },
+  {
+   "text": "White cell or platelet counts can be low (or platelets high) at diagnosis or later. Over time, many people develop low counts of several blood cell types and a weaker immune system.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Neutropenia and thrombocytopenia, and in some instances thrombocytosis, have been described at diagnosis or during DBA evolution"
+    },
+    {
+     "src": "S17",
+     "quote": "Over time, many patients experience panhematopoietic defects resulting in immunodeficiency and multilineage hematopoietic cytopenias."
+    }
+   ],
+   "part": "Blood",
+   "name": "Other blood cells"
+  },
+  {
+   "text": "Some people have a split in the roof of the mouth (cleft palate) or lip. This is more common with changes in the RPL5 and RPL11 genes.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Cleft soft palate: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Cleft lip: Occasional (29-5%)."
+    },
+    {
+     "src": "S12",
+     "quote": "cleft palate and abnormal thumbs with RPL5 and RPL11"
+    }
+   ],
+   "part": "Face and mouth",
+   "name": "Cleft palate or lip"
+  },
+  {
+   "text": "Thumbs may be differently formed, for example with an extra joint, or be short or missing.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Triphalangeal thumb: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Absent thumb: Occasional (29-5%). Short thumb: Occasional (29-5%)."
+    }
+   ],
+   "part": "Hands and arms",
+   "name": "Thumb differences"
+  },
+  {
+   "text": "Some people have a short or webbed neck, or a raised shoulder blade (Sprengel anomaly).",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Webbed neck: Occasional (29-5%). Short neck: Occasional (29-5%). Sprengel anomaly: Occasional (29-5%)."
+    }
+   ],
+   "part": "Neck and shoulders",
+   "name": "Neck and shoulder blade"
+  },
+  {
+   "text": "Some people are born with a hole between the chambers of the heart.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Ventricular septal defect: Occasional (29-5%). Atrial septal defect: Occasional (29-5%)."
+    }
+   ],
+   "part": "Heart",
+   "name": "Heart defects"
+  },
+  {
+   "text": "A horseshoe-shaped kidney, a missing kidney, or hypospadias (the opening of the penis not at the tip) can occur.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hypospadias: Occasional (29-5%). Horseshoe kidney: Occasional (29-5%). Renal agenesis: Occasional (29-5%)."
+    }
+   ],
+   "part": "Kidneys and genitals",
+   "name": "Kidney and genital differences"
+  },
+  {
+   "text": "Slow growth is common. Short stature may come from DBA itself or from anaemia, too much iron, steroid treatment, or a mix of these.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Growth delay: Frequent (79-30%)."
+    },
+    {
+     "src": "S10",
+     "quote": "short stature, which is a known feature of DBA but could also be a result of chronic anemia, iron overload, corticosteroid administration, or a combination of all three"
+    }
+   ],
+   "part": "Growth",
+   "name": "Slow growth"
+  },
+  {
+   "text": "Without treatment to remove iron, iron builds up quickly in the liver, heart, pancreas and pituitary gland. Hormone problems such as underactive thyroid, low sex hormones and diabetes affect up to 53% of people with DBA.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Without appropriate chelation, iron accumulates rapidly in DBAS patients, particularly in the liver, heart, pancreas, and pituitary gland"
+    },
+    {
+     "src": "S8",
+     "quote": "Pancreatic and pituitary hemosiderosis is predictive of endocrinopathies, which occur in up to 53% of DBA patients and include hypogonadism, hypothyroidism, and diabetes mellitus"
+    }
+   ],
+   "part": "Liver, heart and hormone glands",
+   "name": "Iron build-up from transfusions"
+  },
+  {
+   "text": "The most common solid cancers are bowel cancer and osteosarcoma (a bone cancer). Blood cancers (myelodysplastic syndrome and leukaemia) can also occur.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The two most prevalent solid tumors are colorectal cancer (CRC) and osteogenic sarcoma."
+    },
+    {
+     "src": "S10",
+     "quote": "The most common malignancies were MDS, AML, colon carcinoma, osteosarcoma, and genitourinary cancers"
+    }
+   ],
+   "part": "Bones and bowel",
+   "name": "Cancer risk"
+  },
+  {
+   "text": "Some people have a delay in development.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Neurodevelopmental delay: Occasional (29-5%)."
+    }
+   ],
+   "part": "Brain and development",
+   "name": "Developmental delay"
+  }
+ ],
+ "checks": [
+  {
+   "text": "The international consensus guideline recommends systematic check-ups, including early bowel cancer screening.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "recommending systematic clinical surveillance including early colorectal cancer screening"
+    },
+    {
+     "src": "S4",
+     "quote": "Current and evolving data support the institution of cancer screening and surveillance strategies for CRC in DBA."
+    }
+   ],
+   "organ": "Bowel",
+   "test": "Bowel (colorectal) cancer screening",
+   "who": "People with DBA",
+   "start": "Early (the sources here do not give the exact age)",
+   "repeat": "Not stated in these sources"
+  },
+  {
+   "text": "The 2024 guideline says liver iron should be measured no later than age 5. A blood ferritin test alone does not reliably show how much iron is stored, so an MRI scan should be added where possible.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "As also stated in the 2024 DBAS consensus, LIC should be assessed no later than the age of five, or earlier if clinically indicated, even if sedation is required"
+    },
+    {
+     "src": "S8",
+     "quote": "ferritin alone is not a reliable marker to precisely quantify the level of iron overload and should be supplemented by MRI imaging when possible"
+    }
+   ],
+   "organ": "Liver",
+   "test": "Scan to measure liver iron (such as MRI)",
+   "who": "People having regular transfusions",
+   "start": "No later than age 5, or earlier if needed, even if sedation is required",
+   "repeat": "Not stated in these sources"
+  },
+  {
+   "text": "The guideline suggests starting iron-removing treatment after at least 10 transfusions, or when tests show iron overload. In babies without severe overload, it suggests waiting until the first steroid trial is finished.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The consensus defines specific criteria for initiating therapy, including the accumulation of at least 10 transfusions or biochemical evidence of iron overload (e.g., transferrin saturation > 60%, serum ferritin > 500 ng/mL, or elevated LIC), while suggesting a delay in infants without severe iron overload until the first steroid trial has been completed."
+    }
+   ],
+   "organ": "Blood (iron levels)",
+   "test": "Counting transfusions and blood iron tests (ferritin, transferrin saturation)",
+   "who": "People having regular transfusions",
+   "start": "From the start of transfusions",
+   "repeat": "Not stated in these sources"
+  },
+  {
+   "text": "Two children with DBA developed a kidney problem caused by deferasirox, and both needed hospital care for dangerous blood salt levels. The doctors who reported these cases proposed adding blood salt and urine tests to routine checks for people on high doses of deferasirox.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "two children with Diamond-Blackfan anemia who developed Fanconi syndrome secondary to deferasirox administration"
+    },
+    {
+     "src": "S5",
+     "quote": "these two patients presented with life-threatening electrolyte abnormalities requiring hospitalization"
+    },
+    {
+     "src": "S5",
+     "quote": "we propose the inclusion of serum electrolytes and urine analysis as part of routine monitoring to facilitate the early diagnosis of Fanconi syndrome in the context of high doses of deferasirox therapy"
+    }
+   ],
+   "organ": "Kidneys and blood salts",
+   "test": "Blood salts (electrolytes) and urine test",
+   "who": "People taking high doses of deferasirox",
+   "start": "While on deferasirox",
+   "repeat": "As part of routine monitoring"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Under the 2024 guideline, DBA can be diagnosed in two ways: by finding a disease-causing change in a DBA gene, or by typical blood and marrow findings once other causes are ruled out. The typical findings are large red cells, few young red cells (reticulocytes) in the blood, and few red-cell precursors in the bone marrow.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "According to the 2024 international consensus, the diagnosis of DBA can be established either by the identification of a pathogenic variant in a DBA-associated gene or by the presence of characteristic hematologic findings (macrocytic anemia with reticulocytopenia and bone marrow erythroblastopenia) after exclusion of other differential diagnoses"
+    }
+   ]
+  },
+  {
+   "text": "A blood test for the enzyme eADA is raised in most people with DBA (90% of untransfused people in a French registry of over 300). It is not widely available, and the sample must be fresh and taken before any transfusion.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In the French registry of over 300 DBA patients, eADA has been found to be elevated in 90% of non-transfused DBA patients"
+    },
+    {
+     "src": "S10",
+     "quote": "The challenge in performing eADA testing is that the test is not routinely available"
+    },
+    {
+     "src": "S10",
+     "quote": "It should be noted that the test needs to be performed on fresh blood samples or samples stored at 4°C for less than a few days and on samples prior to red cell transfusions."
+    }
+   ]
+  },
+  {
+   "text": "Genetic tests do not always find the cause. No gene change is found in 20 to 30% of people with DBA.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "no molecular defect can be documented in 20 to 30% of DBA cases"
+    }
+   ]
+  },
+  {
+   "text": "It can be missed in newborns, because normal newborn blood changes look like DBA. Raised fetal haemoglobin, another clue, can only be judged reliably after six months of age.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Establishing a diagnosis of DBA in the first weeks of life is particularly challenging because normal neonatal hematologic physiology substantially overlaps with the expected findings of the disease."
+    },
+    {
+     "src": "S7",
+     "quote": "Age-related changes also limit the interpretation of supportive markers such as fetal hemoglobin (HbF), whose elevation is considered reliably assessable only in patients older than six months"
+    }
+   ]
+  },
+  {
+   "text": "About half of people have no physical differences, so DBA should still be considered in a baby with unexplained severe anaemia and low reticulocytes.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "approximately 50% of cases lack typical congenital anomalies"
+    },
+    {
+     "src": "S7",
+     "quote": "DBA should be considered in neonates with unexplained severe anemia and reticulocytopenia, even in the absence of congenital anomalies or a suggestive family history."
+    }
+   ]
+  },
+  {
+   "text": "DBA can show up without anaemia, and relatives with the same gene change can be affected very differently. Responding to steroids does not prove the diagnosis.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "To account for the diverse phenotypes including presentation without anaemia, the panel agreed to adopt the term DBA syndrome."
+    },
+    {
+     "src": "S20",
+     "quote": "Even within multiplex families individuals may vary dramatically as to the degree of anemia, response to treatment and the presence of congenital anomalies."
+    },
+    {
+     "src": "S7",
+     "quote": "corticosteroid responsiveness is not specific to DBA and does not establish the diagnosis"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This virus is the most common lookalike. A blood test (or a bone marrow test) for the virus is essential to rule it out.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In order to eliminate the most frequent differential diagnosis, namely a parvovirus B19 infection, parvovirus B19 serology (IgM/IgG) or parvovirus B19 PCR in the blood (or in the bone marrow, which has a higher sensitivity) is mandatory."
+    }
+   ],
+   "name": "Parvovirus B19 infection"
+  },
+  {
+   "text": "TEC is a temporary pause in red cell production. It is unusual before age 1 and gets better on its own, while DBA lasts.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Transient Erythroblastopenia of Childhood (TEC) Age <1 year at onset (atypical for TEC); persistent course without spontaneous recovery; erythroid hypoplasia on bone marrow examination"
+    }
+   ],
+   "name": "Transient erythroblastopenia of childhood (TEC)"
+  },
+  {
+   "text": "In haemolytic anaemia, red cells are destroyed and young red cells are usually high. In DBA they are low, and the antibody (Coombs) test is negative.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Hemolytic Anemia Negative direct antiglobulin test; age-appropriate bilirubin levels and low reticulocyte count"
+    }
+   ],
+   "name": "Haemolytic anaemia"
+  },
+  {
+   "text": "In DBA, only the red cell line is reduced in the bone marrow, and the other cell lines are kept. A raised eADA also helps tell DBA apart from these conditions.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Inherited Bone Marrow Failure Syndromes (beyond DBA) Isolated erythroid hypoplasia with preserved myeloid and megakaryocytic lineages on bone marrow examination"
+    },
+    {
+     "src": "S10",
+     "quote": "with a sensitivity of 84%, specificity of 95%, and positive and negative predictive values of 91% for the diagnosis of DBA compared with other IBMF syndromes"
+    }
+   ],
+   "name": "Other inherited bone marrow failure conditions (such as Fanconi anaemia)"
+  },
+  {
+   "text": "These can look similar. Telling them apart may need careful examination of the bone marrow by experts.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "hypoplastic anemia can be seen as a part of some congenital dyserythropoietic anemias (CDAs) and acquired minus 5q syndrome ; therefore, the frontier between DBA and these syndromes may sometimes be difficult to ascertain without a meticulous clinical and microscopic examination by an expert hematologist and hematopathologist."
+    }
+   ],
+   "name": "Congenital dyserythropoietic anaemias and 5q minus syndrome"
+  },
+  {
+   "text": "This causes severe anaemia in infancy without physical differences, and eADA is not raised. Testing for it is advised when DBA is suspected.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Each of the individuals presented with severe normocytic or microcytic anemia and bone marrow erythroid hypoplasia in infancy without any additional physical abnormalities."
+    },
+    {
+     "src": "S12",
+     "quote": "these individuals were not observed to have elevated eADA"
+    },
+    {
+     "src": "S12",
+     "quote": "screening for CECR1 is highly recommended when individuals present with DBA"
+    }
+   ],
+   "name": "ADA2 (CECR1) deficiency"
+  },
+  {
+   "text": "When the diagnosis is in doubt, extra laboratory tests may help in rare cases, mostly in adults, to rule out red cell failure caused by the immune system.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "A DAT test in association with an erythroid clonogenic in vitro culture assay with and without the patient’s sera may be helpful in rare cases, mostly in adults, in order to eliminate immune erythroblastopenia in doubtful DBA cases."
+    }
+   ],
+   "name": "Immune-related red cell failure (mostly in adults)"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Prednisone's US label lists Diamond-Blackfan anaemia. Treatment usually starts at 2 mg/kg a day for up to 4 weeks, then the dose is lowered slowly. About 80% respond at first, but only about 20-30% stay responsive in the long term. The international consensus lowered the maximum long-term dose to 0·3 mg/kg a day.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "1.5 Hematologic Diseases Acquired (autoimmune) hemolytic anemia Diamond-Blackfan anemia"
+    },
+    {
+     "src": "S12",
+     "quote": "In general, treatment with GC is started with an initial dose of 2 mg/kg/day prednisone for a maximal period of 4 weeks"
+    },
+    {
+     "src": "S12",
+     "quote": "In case of a response, slow tapering (below 1 mg/kg/day) is indicated to the lowest effective doses after initial 4 weeks"
+    },
+    {
+     "src": "S12",
+     "quote": "about 80% patients respond to the therapeutic at the beginning"
+    },
+    {
+     "src": "S17",
+     "quote": "However, despite good initial response, only ~20-30% remain steroid-responsive"
+    },
+    {
+     "src": "S17",
+     "quote": "Corticosteroids are the only effective initial pharmacotherapy offered to transfusion-dependent patients aged 1 year or older."
+    },
+    {
+     "src": "S2",
+     "quote": "lowering the prednisone maintenance dose to maximum 0·3 mg/kg per day"
+    },
+    {
+     "src": "S39",
+     "quote": "Negative effects on growth and development: Monitor pediatric patients on long-term corticosteroid therapy."
+    },
+    {
+     "src": "S39",
+     "quote": "Decreases in bone density: Monitor bone density in patients receiving long term corticosteroid therapy."
+    },
+    {
+     "src": "S39",
+     "quote": "Corticosteroids, including prednisone delayed-release tablets, suppress the immune system and increase the risk of infection with any pathogen"
+    },
+    {
+     "src": "S39",
+     "quote": "Behavioral and mood disturbances: May include euphoria, insomnia, mood swings, personality changes, severe depression, and psychosis."
+    }
+   ],
+   "name": "Prednisone (steroid tablets)",
+   "use": "First medicine tried for the anaemia, usually from age 1",
+   "watch": "Long-term use can slow growth, thin the bones, raise infection risk and affect mood.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The US labels for dexamethasone list Diamond-Blackfan anaemia among the blood conditions it can be used for.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "congenital (erythroid) hypoplastic anemia (Diamond-Blackfan anemia)"
+    },
+    {
+     "src": "S37",
+     "quote": "Hematologic disorders Acquired (autoimmune) hemolytic anemia, congenital (erythroid) hypoplastic anemia (Diamond-Blackfan anemia)"
+    },
+    {
+     "src": "S37",
+     "quote": "suppression of growth in pediatric patients"
+    },
+    {
+     "src": "S37",
+     "quote": "decreased resistance to infection"
+    }
+   ],
+   "name": "Dexamethasone (including ZEMA)",
+   "use": "Steroid medicine",
+   "watch": "It can slow growth in children and lower resistance to infection.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The US labels list Diamond-Blackfan anaemia for injection into a muscle when steroids cannot be given by mouth.",
+   "evidence": [
+    {
+     "src": "S44",
+     "quote": "When oral therapy is not feasible, the intramuscular use of Betamethasone Sodium Phosphate and Betamethasone Acetate Injectable Suspension is indicated as follows"
+    },
+    {
+     "src": "S44",
+     "quote": "Hematologic Disorders Acquired (autoimmune) hemolytic anemia, Diamond-Blackfan anemia, pure red cell aplasia, selected cases of secondary thrombocytopenia."
+    },
+    {
+     "src": "S45",
+     "quote": "Hematologic Disorders Acquired (autoimmune) hemolytic anemia, Diamond-Blackfan anemia, pure red cell aplasia, selected cases of secondary thrombocytopenia."
+    },
+    {
+     "src": "S38",
+     "quote": "Hematologic Disorders Acquired (autoimmune) hemolytic anemia, Diamond-Blackfan anemia, pure red cell aplasia, selected cases of secondary thrombocytopenia."
+    },
+    {
+     "src": "S44",
+     "quote": "suppression of growth in pediatric patients"
+    },
+    {
+     "src": "S44",
+     "quote": "decreased resistance to infection"
+    }
+   ],
+   "name": "Betamethasone injection (including Celestone Soluspan and Betaloan SUIK)",
+   "use": "Steroid injection into muscle when tablets cannot be taken",
+   "watch": "It can slow growth in children and lower resistance to infection.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The US label lists Diamond-Blackfan anaemia for injecting methylprednisolone into a muscle when tablets are not possible. The kits also contain bupivacaine, a local anaesthetic (numbing medicine), which is not a DBA treatment.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "When oral therapy is not feasible and the strength, dosage form, and route of administration of the drug reasonably lend the preparation to the treatment of the condition, the intramuscular use of methylprednisolone acetate injectable suspension is indicated as follows"
+    },
+    {
+     "src": "S40",
+     "quote": "Hematologic Disorders : Acquired (autoimmune) hemolytic anemia, congenital (erythroid) hypoplastic anemia (Diamond Blackfan anemia)"
+    },
+    {
+     "src": "S41",
+     "quote": "Hematologic Disorders : Acquired (autoimmune) hemolytic anemia, congenital (erythroid) hypoplastic anemia (Diamond Blackfan anemia)"
+    },
+    {
+     "src": "S40",
+     "quote": "Bupivacaine Hydrochloride Injection contains bupivacaine, an amide local anesthetic."
+    },
+    {
+     "src": "S40",
+     "quote": "Administration of Bupivacaine Hydrochloride Injection/Bupivacaine Hydrochloride and Epinephrine Injection in pediatric patients younger than 12 years is not recommended."
+    }
+   ],
+   "name": "Methylprednisolone acetate injection (Dyural kits, which also contain the numbing medicine bupivacaine)",
+   "use": "Steroid injection into muscle when tablets cannot be taken",
+   "watch": "The bupivacaine in these kits is not recommended for children under 12.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The US label lists Diamond-Blackfan anaemia for injecting triamcinolone into a muscle when tablets are not possible. The kit also contains the local anaesthetic bupivacaine.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "Where oral therapy is not feasible, injectable corticosteroid therapy, including triamcinolone acetonide injectable suspension is indicated for intramuscular use as follows"
+    },
+    {
+     "src": "S42",
+     "quote": "Hematologic disorders: Acquired (autoimmune) hemolytic anemia, Diamond-Blackfan anemia, pure red cell aplasia"
+    },
+    {
+     "src": "S42",
+     "quote": "Bupivacaine Hydrochloride Injection contains bupivacaine, an amide local anesthetic."
+    },
+    {
+     "src": "S42",
+     "quote": "Administration of Bupivacaine Hydrochloride Injection in pediatric patients younger than 12 years is not recommended."
+    }
+   ],
+   "name": "Triamcinolone acetonide injection (Bupivilog kit, which also contains bupivacaine)",
+   "use": "Steroid injection into muscle when tablets cannot be taken",
+   "watch": "The bupivacaine in this kit is not recommended for children under 12.",
+   "standing": "Approved"
+  },
+  {
+   "text": "People who do not respond to steroid treatment need blood transfusions. The international consensus recommends keeping haemoglobin at 9-10 g/dL before each transfusion, whatever the person's age.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "For patients who do not response to corticosteroid treatment have to be given blood transfusions"
+    },
+    {
+     "src": "S2",
+     "quote": "raising the pre-transfusion haemoglobin to 9-10 g/dL independent of age"
+    },
+    {
+     "src": "S12",
+     "quote": "the toxicity associated with iron overload, concomitant with chronic transfusion regimens, is a limiting factor for lifelong transfusion"
+    }
+   ],
+   "name": "Red blood cell transfusions",
+   "use": "Treating anaemia in people who do not respond to steroids",
+   "watch": "Iron builds up with repeated transfusions. This harm limits how long transfusions can go on for life.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a French-Italian study of 64 children who started iron removal before age three, deferasirox was the most used medicine. Ferritin, a measure of stored iron, fell by about 11% a year, and none of the 22 who had heart scans had iron in the heart.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "we conducted a retrospective, multicenter study collecting data from the French and Italian DBAS national registries"
+    },
+    {
+     "src": "S8",
+     "quote": "A total of 167 transfused DBAS patients were screened. Of these, 64 (38%) initiated chelation before the age of three (median: 18 months)."
+    },
+    {
+     "src": "S8",
+     "quote": "Deferasirox was the most frequently used chelator (63%), followed by deferoxamine (35%). Chelation was associated with a significant reduction in serum ferritin levels (-11% per year; p < 0.001)."
+    },
+    {
+     "src": "S8",
+     "quote": "Among 22 patients who underwent cardiac magnetic resonance, no myocardial iron overload was detected."
+    },
+    {
+     "src": "S8",
+     "quote": "Hypertransaminasemia was observed in 32% (16/50) of patients treated with DFX and was the leading cause of treatment discontinuation"
+    },
+    {
+     "src": "S8",
+     "quote": "Liver toxicity was limited to hypertransaminasemia, and no cases of liver failure were observed."
+    },
+    {
+     "src": "S5",
+     "quote": "two children with Diamond-Blackfan anemia who developed Fanconi syndrome secondary to deferasirox administration"
+    },
+    {
+     "src": "S5",
+     "quote": "these two patients presented with life-threatening electrolyte abnormalities requiring hospitalization"
+    }
+   ],
+   "name": "Deferasirox (iron-removing medicine taken by mouth)",
+   "use": "Removing extra iron from transfusions",
+   "watch": "Raised liver enzymes were seen in 32% of children who took it in that study, but no liver failure. In two children it caused Fanconi syndrome, with dangerous changes in blood salts that needed hospital care.",
+   "standing": "In use"
+  },
+  {
+   "text": "Deferoxamine is approved for iron overload in general and is often preferred for babies.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "DFO is approved for secondary hemosiderosis; however, in children under 3 years of age, its use requires regular growth monitoring, and the mean daily dose should not exceed 40 mg/kg."
+    },
+    {
+     "src": "S12",
+     "quote": "Specifically, deferoxamine is more preferred to use for infants as with supporting data"
+    }
+   ],
+   "name": "Deferoxamine (iron-removing medicine given by injection or drip)",
+   "use": "Removing extra iron, often used in the youngest children",
+   "watch": "Under age 3, growth needs regular checking and the dose has limits.",
+   "standing": "In use"
+  },
+  {
+   "text": "Deferiprone is one of three available iron-removing medicines, but its use is generally discouraged in DBA.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Currently, three chelating agents are available: deferoxamine (DFO), deferasirox (DFX), and deferiprone (DFP)"
+    },
+    {
+     "src": "S8",
+     "quote": "where DFP use is generally discouraged due to a significantly increased risk of agranulocytosis, estimated to be up to tenfold higher compared to other populations"
+    }
+   ],
+   "name": "Deferiprone (iron-removing medicine)",
+   "use": "Removing extra iron",
+   "watch": "In DBA the risk of agranulocytosis, a dangerous drop in infection-fighting white cells, may be up to ten times higher.",
+   "standing": "In use"
+  },
+  {
+   "text": "A transplant replaces the faulty blood-forming cells. It is usually considered when steroids do not work, when someone depends on transfusions, or when steroid side effects are too much. The international consensus widened who may be offered one. Experience with it is still limited.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "To date, HSCT is the only definitive curative treatment for the hematological phenotype of DBA, but there is little experience with its use."
+    },
+    {
+     "src": "S12",
+     "quote": "Standard indications for HSCT include resistance to GC treatment, chronic transfusion dependency and unacceptable GC toxicity"
+    },
+    {
+     "src": "S2",
+     "quote": "broadening indications for haematopoietic stem-cell transplantation"
+    },
+    {
+     "src": "S12",
+     "quote": "This treatment is, however, limited by the availability of suitable donors and the potential for serious immunological complications."
+    },
+    {
+     "src": "S12",
+     "quote": "infertility is also a major concern after transplantation"
+    },
+    {
+     "src": "S12",
+     "quote": "total body irradiation should be avoided in infants and not recommended for other DBA patients as it increases the risk of secondary malignancies"
+    }
+   ],
+   "name": "Haematopoietic stem cell (bone marrow) transplant",
+   "use": "The only established cure for the blood problem in DBA",
+   "watch": "It depends on finding a suitable donor and carries a risk of serious immune complications, and infertility is a major concern. Total body radiation should be avoided because it raises cancer risk.",
+   "standing": "In use"
+  },
+  {
+   "text": "A review recommends vitamin D for all people with DBA, along with regular bone density checks.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "It is also recommended to take vitamin D supplementation to all DBA patients and perform periodic bone density measurements"
+    }
+   ],
+   "name": "Vitamin D",
+   "use": "Supporting bone health",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "An early (phase 1) trial for ages 2 to 25 collects the person's own cells twice, uses them to make a personal product, and gives it back once as a drip. Separately, in laboratory and mouse studies, a gene therapy for RPS19-type DBA could promote red blood cell production. Whether APR-2020 is safe and works in people is not yet known.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "Assessing the Safety, Tolerability, and Efficacy of APR-2020 in Pediatric and Adolescent Subjects With RPS19 Deficient Diamond-Blackfan Anemia. Status: RECRUITING. Phase: PHASE1. Tests: APR-2020. Ages: 2 Years to 25 Years."
+    },
+    {
+     "src": "S34",
+     "quote": "Undergo two rounds of a cellular harvest procedure in which their own cells will be used in the manufacturing of their own participant-specific product."
+    },
+    {
+     "src": "S34",
+     "quote": "Take the drug one time as an infusion."
+    },
+    {
+     "src": "S34",
+     "quote": "Does APR-2020 modify or correct an underlying genetic condition which causes DBA?"
+    },
+    {
+     "src": "S12",
+     "quote": "We recently demonstrated gene therapy using a clinically applicable lentiviral vector driven by a cellular promoter, EFS, could promote red blood cell production and normal hematopoiesis in a mouse DBA model with RPS19 deficiency and human RPS19 -deficient CD34 + HSPCs"
+    },
+    {
+     "src": "S34",
+     "quote": "Is APR-2020 safe and well tolerated?"
+    }
+   ],
+   "name": "APR-2020 gene therapy (trial)",
+   "use": "Aims to modify or correct the underlying gene problem in DBA caused by RPS19 changes",
+   "watch": "Whether it is safe and works in people is what the trial is testing.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a small trial with 43 evaluable people, 16% had a red cell response, and some grew better. No significant side effects were linked to it.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "This multicenter, phase I/II study enrolled 55 subjects; 43 were evaluable."
+    },
+    {
+     "src": "S29",
+     "quote": "L-leucine is safe, resulted in an erythroid response in 16% of subjects with DBA, and led to an increase in weight and linear growth velocity in 36% and 44% of evaluable subjects, respectively."
+    },
+    {
+     "src": "S29",
+     "quote": "Further studies will be critical to understand the role of L-leucine in the management of patients with DBA."
+    }
+   ],
+   "name": "L-leucine (an amino acid)",
+   "use": "Studied for anaemia and growth in people who depend on transfusions",
+   "watch": "Only a small number responded, and more studies are needed.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a small pilot study, three of fifteen people responded.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "a pilot study was undertaken of metoclopramide therapy in patients with Diamond-Blackfan anemia who were refractory to low doses of corticosteroids"
+    },
+    {
+     "src": "S30",
+     "quote": "Fifteen patients were enrolled and 9 completed the planned 16 weeks of therapy. Three individuals responded, suggesting that this therapeutic approach may benefit others."
+    },
+    {
+     "src": "S30",
+     "quote": "the anemia did not improve until 12 to 15 weeks of therapy had been completed"
+    }
+   ],
+   "name": "Metoclopramide",
+   "use": "Studied for anaemia that does not respond to low-dose steroids",
+   "watch": "Improvement took 12 to 15 weeks, and the study was very small.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a study of eighteen people, four had a meaningful red cell response.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "This report describes the response of eighteen Diamond-Blackfan anemia (DBA) patients to recombinant human interleukin-3 (rhIL-3)."
+    },
+    {
+     "src": "S31",
+     "quote": "Four patients experienced clinically significant erythroid responses."
+    },
+    {
+     "src": "S31",
+     "quote": "rhIL-3 was discontinued in the other two responders, because of the development of deep venous thrombi."
+    }
+   ],
+   "name": "Interleukin-3 injections",
+   "use": "Studied for the anaemia",
+   "watch": "Two people who responded developed blood clots in deep veins.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial for ages 5 to 40 with transfusion-dependent anaemias is testing transplants from partly matched donors, with treatment of the donor cells to lower the risk of graft-versus-host disease.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "Status: RECRUITING. Phase: PHASE1/PHASE2."
+    },
+    {
+     "src": "S35",
+     "quote": "Ages: 5 Years to 40 Years."
+    },
+    {
+     "src": "S35",
+     "quote": "The purpose of this study is to evaluate what effect, if any, mismatched unrelated volunteer donor and/or haploidentical related donor stem cell transplant may have on severe sickle cell disease and other transfusion dependent anemias."
+    },
+    {
+     "src": "S35",
+     "quote": "using a T-cell depleted approach should reduce the incidence of graft-versus-host disease"
+    }
+   ],
+   "name": "Transplant from a partly matched donor (trial)",
+   "use": "Widening who can have a transplant",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Most gene changes are passed on in an autosomal dominant way: one changed copy of the gene is enough to cause DBA. Rarer types linked to GATA1 or TSR2 are X-linked, and the HEATR3 type is recessive.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Up to now, mutations in 23 RP genes have been identified and are heterozygous, which inherited in an autosomal dominant pattern"
+    },
+    {
+     "src": "S12",
+     "quote": "Specifically, GATA1 -related and TSR2 -related DBA are inherited in an X-linked manner, and HEATR3 is inherited in a recessive manner"
+    }
+   ],
+   "q": "How is DBA inherited?"
+  },
+  {
+   "text": "Often not. In one study of families, the gene change was new (not inherited from a parent) in 57% of people with DBA.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "De novo pathogenic variants were observed in 57% of patients with DBA."
+    }
+   ],
+   "q": "Did it come from us?"
+  },
+  {
+   "text": "Not necessarily. People in the same family can differ greatly in how anaemic they are, how they respond to steroids, and whether they have physical differences.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Affected individuals in the same family may vary dramatically as to the degree of anemia, response to corticosteroids, and the presence of congenital anomalies."
+    }
+   ],
+   "q": "Will relatives with the same gene change be affected the same way?"
+  },
+  {
+   "text": "If the family's gene change is known, testing in pregnancy and testing of embryos before implantation are strongly advised for pregnancies at increased risk.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "when the DBA-causing pathogenic variant has been identified in an affected family member"
+    },
+    {
+     "src": "S12",
+     "quote": "strongly advised to conduct prenatal testing for a pregnancy at increased risk and preimplantation genetic testing"
+    }
+   ],
+   "q": "Can a future pregnancy be tested?"
+  },
+  {
+   "text": "A relative must first be checked for DBA, because someone can carry it without symptoms. If the gene is known, they have a gene test. If not, they have an eADA blood test and a bone marrow test. An older study advised early tissue typing of siblings and saving cord blood.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "genetic screening of the affected gene for DBA to avoid an asymptomatic DBA carrier donor is necessary in cases with a known underlying genetic lesion"
+    },
+    {
+     "src": "S12",
+     "quote": "assess potential related donors through erythrocyte adenosine deaminase analysis and a bone marrow test to exclude a silent carrier"
+    },
+    {
+     "src": "S21",
+     "quote": "HLA typing of probands and siblings should be performed early if patients are transfusion dependent, and cord blood should be preserved."
+    }
+   ],
+   "q": "Can a brother or sister be a transplant donor?"
+  }
+ ],
+ "living": [
+  {
+   "text": "DBA can place a heavy physical, emotional and financial load on people and their families. Care from a team with different specialists is needed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "continues to cause a substantial physical, psychological, and financial toll on patients and their families"
+    },
+    {
+     "src": "S2",
+     "quote": "The highly complex medical needs of affected patients require specialised expertise and multidisciplinary care."
+    }
+   ],
+   "title": "Emotional and practical toll"
+  },
+  {
+   "text": "Steroids can affect behaviour and mood. Possible effects include mood swings, trouble sleeping, personality changes, severe depression and psychosis (losing touch with reality).",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "Behavioral and mood disturbances: May include euphoria, insomnia, mood swings, personality changes, severe depression, and psychosis."
+    }
+   ],
+   "title": "Mood on steroids"
+  },
+  {
+   "text": "Live vaccines should not be given to people on immune-lowering doses of steroids.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "Live or live attenuated vaccines: Do not administer to patients receiving immunosuppressive doses of corticosteroids."
+    }
+   ],
+   "title": "Vaccines and school life"
+  },
+  {
+   "text": "Babies and young children need a higher haemoglobin level (above 90 g/l) to grow and develop well.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "For infants and young children, higher levels of hemoglobin (>90 g/l) are required to maintain adequate growth and development"
+    }
+   ],
+   "title": "Growth and development"
+  },
+  {
+   "text": "Anaemia can return in pregnancy. In one reported pregnancy, the baby grew slowly and was born by emergency caesarean section. Keeping iron neither too low nor too high seemed important. Prednisone can harm a baby if taken early in pregnancy.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Women also may relapse during pregnancy, with hormonal stress due to pregnancy appears to contribute to relapse"
+    },
+    {
+     "src": "S6",
+     "quote": "Fetal growth restriction was detected at 29 weeks, and at 38+4 weeks an emergency cesarean section for fetal distress resulted in the delivery of a 2,323-g male infant."
+    },
+    {
+     "src": "S6",
+     "quote": "In pregnancies complicated by DBA, avoiding both iron deficiency and iron overload and maintaining appropriate maternal iron homeostasis appear crucial for optimizing maternal and neonatal outcomes."
+    },
+    {
+     "src": "S39",
+     "quote": "Embryo-Fetal Toxicity: Can cause fetal harm with first trimester use."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Infertility is a major concern after a transplant. Advice about preserving fertility is recommended before the transplant.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "infertility is also a major concern after transplantation. Counselling about fertility preservation before transplantation and post-transplant follow-up are recommended"
+    }
+   ],
+   "title": "Fertility"
+  },
+  {
+   "text": "Vitamin D and regular bone density checks are recommended for all people with DBA. Separately, the steroid label advises bone density checks for anyone on long-term steroids.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "It is also recommended to take vitamin D supplementation to all DBA patients and perform periodic bone density measurements"
+    },
+    {
+     "src": "S39",
+     "quote": "Decreases in bone density: Monitor bone density in patients receiving long term corticosteroid therapy."
+    }
+   ],
+   "title": "Bones and movement"
+  },
+  {
+   "text": "Care continues through adult life. The guideline covers people of all ages and includes early bowel cancer screening.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "the current practice guidelines standardise the diagnostics, treatment, and long-term surveillance of patients with DBA syndrome of all ages worldwide"
+    },
+    {
+     "src": "S2",
+     "quote": "recommending systematic clinical surveillance including early colorectal cancer screening"
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "What is the highest long-term prednisone dose?",
+   "a": {
+    "text": "The international consensus guideline lowered the maximum long-term prednisone dose to 0·3 mg/kg a day.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "lowering the prednisone maintenance dose to maximum 0·3 mg/kg per day"
+     }
+    ]
+   },
+   "b": {
+    "text": "An earlier review said most guidelines allowed up to 0.3-0.5 mg/kg a day.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "In most guidelines, 0.3–0.5 mg/kg/day of prednisone is regarded as the highest acceptable level to avoid long term toxicities"
+     }
+    ]
+   }
+  },
+  {
+   "q": "What haemoglobin level should transfusions aim for?",
+   "a": {
+    "text": "The international consensus guideline says haemoglobin should be 9-10 g/dL before each transfusion, whatever the age.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "raising the pre-transfusion haemoglobin to 9-10 g/dL independent of age"
+     }
+    ]
+   },
+   "b": {
+    "text": "A review describes keeping haemoglobin above 80 g/l in general, with higher levels (above 90 g/l) for babies and young children.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "to maintain hemoglobin levels above 80 g/l"
+     },
+     {
+      "src": "S12",
+      "quote": "For infants and young children, higher levels of hemoglobin (>90 g/l) are required to maintain adequate growth and development"
+     }
+    ]
+   }
+  },
+  {
+   "q": "When should iron removal start?",
+   "a": {
+    "text": "The international consensus, as reported in a later study, suggests starting iron removal after at least 10 transfusions, or when tests show iron overload, such as ferritin above 500 ng/mL.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "The consensus defines specific criteria for initiating therapy, including the accumulation of at least 10 transfusions or biochemical evidence of iron overload (e.g., transferrin saturation > 60%, serum ferritin > 500 ng/mL, or elevated LIC)"
+     }
+    ]
+   },
+   "b": {
+    "text": "A review suggests that when MRI is not available, iron removal can start at a ferritin of 1000 or more, or a transferrin saturation of 75% or more.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "If MRI is not available or applicable, serum ferritin levels of ≥1000 ug/l and/or transferrin saturation levels ≥75% are considered as a starting point for chelation therapy"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How many people stay well on steroids long term?",
+   "a": {
+    "text": "One review says only about 20-30% stay responsive to steroids.",
+    "evidence": [
+     {
+      "src": "S17",
+      "quote": "However, despite good initial response, only ~20-30% remain steroid-responsive"
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review says about 40% stay on steroids for a long time.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "only about 40% will remain on corticosteroids for a considerable period of time"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does the gene involved predict the course?",
+   "a": {
+    "text": "One review found no link between the gene and steroid response, remission or cancer risk.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "there appears to be no genotype–phenotype correlation with regard to steroid responsiveness, remission, or cancer predisposition"
+     }
+    ]
+   },
+   "b": {
+    "text": "A later review reports that remission is more likely with some genes (RPS24, RPL11) than with others (RPS19, RPL5).",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "Patients with RPS24 (36%) and RPL11 (29%) have higher chance to develop remission, compared with RPS19 (8%) and RPL5 (5%) mutations"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common is cancer by mid-adulthood?",
+   "a": {
+    "text": "One registry study of 608 people estimated that about 20% had developed a solid tumour or leukaemia by age 46.",
+    "evidence": [
+     {
+      "src": "S19",
+      "quote": "Among 608 patients with 9458 person-years of follow-up"
+     },
+     {
+      "src": "S19",
+      "quote": "the cumulative incidence of solid tumor/leukemia was approximately 20% by age 46 years"
+     }
+    ]
+   },
+   "b": {
+    "text": "Another registry analysis gives an overall cancer rate of 13.7% by age 45.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "Patients with DBA have a 4.8-fold higher relative risk of developing cancer with an overall cumulative incidence of 13.7% by age 45 years."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Just after diagnosis",
+   "qs": [
+    "Has a gene test been done, and what did it show?",
+    "Were other causes of anaemia ruled out, and how?",
+    "Should other family members be tested?",
+    "Who will coordinate our care, and how do we reach the team out of hours?"
+   ]
+  },
+  {
+   "when": "Choosing and reviewing treatment",
+   "qs": [
+    "When would you consider a steroid trial, and how will we know if it is working?",
+    "What haemoglobin level are we aiming for before each transfusion?",
+    "When should iron-removing treatment start, and which medicine suits our child?",
+    "Is a stem cell transplant or a clinical trial worth discussing for us?"
+   ]
+  },
+  {
+   "when": "Longer-term care",
+   "qs": [
+    "Which check-ups will be needed, and how often?",
+    "When should cancer screening start?",
+    "How will growth, bones and hormones be monitored?",
+    "What should we know about fertility and pregnancy later on?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is still not clear why a fault in proteins found in every cell mainly affects red blood cells. Nor is it known why people with the same gene change can be affected so differently, or why some go into remission.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "it remains unclear how the ubiquitous RP haploinsufficiency causes the erythroid-specific defect in hematopoiesis in DBA patients, and why there is a difference in penetrance and spontaneous remission among individuals who carry identical mutations"
+    }
+   ]
+  },
+  {
+   "text": "How steroids help in DBA is not well understood.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The mechanism of how GC works still not well understood and under investigation."
+    }
+   ]
+  },
+  {
+   "text": "In 20 to 30% of people, no gene cause can yet be found.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "no molecular defect can be documented in 20 to 30% of DBA cases"
+    }
+   ]
+  },
+  {
+   "text": "There is no specific guidance on using deferasirox in babies and toddlers.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "For DFX, there is no specific guideline available for infants or toddlers."
+    }
+   ]
+  },
+  {
+   "text": "The role of newer options such as L-leucine is not yet known.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "Further studies will be critical to understand the role of L-leucine in the management of patients with DBA."
+    }
+   ]
+  }
+ ]
+}

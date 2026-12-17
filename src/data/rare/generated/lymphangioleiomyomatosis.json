@@ -1,0 +1,1452 @@
+{
+ "hub": "tsc-lymphangioleiomyomatosis",
+ "orpha": "538",
+ "slug": "lymphangioleiomyomatosis",
+ "name": "Lymphangioleiomyomatosis",
+ "synonyms": [
+  "LAM"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:538",
+   "url": "https://www.orpha.net/en/disease/detail/538",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "McCormack 2016: Official American Thoracic Society/Japanese Respiratory Society Clinical Practice Guidelines: Lymphangioleiomyomatosis Diagnosis and Management",
+   "url": "https://doi.org/10.1164/rccm.201607-1384st",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Gupta 2017: Lymphangioleiomyomatosis Diagnosis and Management: High-Resolution Chest Computed Tomography, Transbronchial Lung Biopsy, and Pleural Disease Management. An Official American Thoracic Society/Japanese Respiratory Society Clinical Practice Guideline",
+   "url": "https://doi.org/10.1164/rccm.201709-1965st",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "McCarthy 2021: Lymphangioleiomyomatosis: pathogenesis, clinical features, diagnosis, and management",
+   "url": "https://doi.org/10.1016/s2213-2600(21)00228-9",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Almoosa 2006: Management of pneumothorax in lymphangioleiomyomatosis: effects on recurrence and lung transplantation complications",
+   "url": "https://doi.org/10.1378/chest.129.5.1274",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Chang 2012: Clinical utility of diagnostic guidelines and putative biomarkers in lymphangioleiomyomatosis",
+   "url": "https://doi.org/10.1186/1465-9921-13-34",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Maurer 2007: Lung transplantation in the management of patients with lymphangioleiomyomatosis: baseline data from the NHLBI LAM Registry",
+   "url": "https://doi.org/10.1016/j.healun.2007.09.013",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Johnson 2016: Lymphangioleiomyomatosis",
+   "url": "https://doi.org/10.1016/j.ccm.2016.04.002",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Krymskaya 2017: Lymphangioleiomyomatosis: A Monogenic Model of Malignancy",
+   "url": "https://doi.org/10.1146/annurev-med-050715-104245",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Prizant 2016: Minireview: Lymphangioleiomyomatosis (LAM): The \"Other\" Steroid-Sensitive Cancer",
+   "url": "https://doi.org/10.1210/en.2016-1395",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Xu 2020: Lymphangioleiomyomatosis",
+   "url": "https://doi.org/10.1055/s-0040-1702195",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "O'Mahony 2020: Lymphangioleiomyomatosis: a clinical review",
+   "url": "https://doi.org/10.1183/20734735.0007-2020",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Torre 2017: New insights in lymphangioleiomyomatosis and pulmonary Langerhans cell histiocytosis",
+   "url": "https://doi.org/10.1183/16000617.0042-2017",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "McCormack 2011: Efficacy and safety of sirolimus in lymphangioleiomyomatosis",
+   "url": "https://doi.org/10.1056/nejmoa1100391",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Bissler 2013: Everolimus for angiomyolipoma associated with tuberous sclerosis complex or sporadic lymphangioleiomyomatosis (EXIST-2): a multicentre, randomised, double-blind, placebo-controlled trial",
+   "url": "https://doi.org/10.1016/s0140-6736(12)61767-x",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Ryu 2006: The NHLBI lymphangioleiomyomatosis registry: characteristics of 230 patients at enrollment",
+   "url": "https://doi.org/10.1164/rccm.200409-1298oc",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Davies 2011: Sirolimus therapy for angiomyolipoma in tuberous sclerosis and sporadic lymphangioleiomyomatosis: a phase 2 trial",
+   "url": "https://doi.org/10.1158/1078-0432.ccr-11-0445",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Young 2010: Serum vascular endothelial growth factor-D prospectively distinguishes lymphangioleiomyomatosis from other diseases",
+   "url": "https://doi.org/10.1378/chest.10-0573",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Young 2013: Serum VEGF-D a concentration as a biomarker of lymphangioleiomyomatosis severity and treatment response: a prospective analysis of the Multicenter International Lymphangioleiomyomatosis Efficacy of Sirolimus (MILES) trial",
+   "url": "https://doi.org/10.1016/s2213-2600(13)70090-0",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Bissler 2016: Everolimus for renal angiomyolipoma in patients with tuberous sclerosis complex or sporadic lymphangioleiomyomatosis: extension of a randomized controlled trial",
+   "url": "https://doi.org/10.1093/ndt/gfv249",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Goldberg 2015: Everolimus for the treatment of lymphangioleiomyomatosis: a phase II study",
+   "url": "https://doi.org/10.1183/09031936.00210714",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Taveira-DaSilva 2010: The natural history of lymphangioleiomyomatosis: markers of severity, rate of progression and prognosis",
+   "url": "https://doi.org/10.1089/lrb.2009.0024",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Cohen 2009: Pregnancy experiences among women with lymphangioleiomyomatosis",
+   "url": "https://doi.org/10.1016/j.rmed.2008.11.007",
+   "kind": "study"
+  },
+  "S36": {
+   "label": "NCT06160310: Tuberous Sclerosis Complex and Lymphangioleiomyomatosis Pregnancy Registry (TSC-LAM Registry)",
+   "url": "https://clinicaltrials.gov/study/NCT06160310",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT01799538: Nebulized or Inhaled Albuterol for Lymphangioleiomyomatosis",
+   "url": "https://clinicaltrials.gov/study/NCT01799538",
+   "kind": "trial"
+  },
+  "S39": {
+   "label": "NCT06889168: Evaluating the Long-term Safety and Tolerability of Imatinib in Patients With Lymphangioleiomyomatosis (LAM)",
+   "url": "https://clinicaltrials.gov/study/NCT06889168",
+   "kind": "trial"
+  },
+  "S40": {
+   "label": "FDA label: Rapamune",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f26220a-f4ab-4ceb-9a98-a13dbdeed81f",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "LAM (lymphangioleiomyomatosis) is a rare, slowly progressing disease, mostly of women. Abnormal muscle-like cells grow in the lungs and form cysts, which can cause breathlessness and collapsed lungs. It can also affect the kidneys and lymph system. Medicines called mTOR inhibitors can slow the loss of lung function.",
+  "evidence": [
+   {
+    "src": "S4",
+    "quote": "Lymphangioleiomyomatosis (LAM) is a slowly progressive, low-grade, metastasising neoplasm of women, characterised by infiltration of the lung parenchyma with abnormal smooth muscle-like cells, resulting in cystic lung destruction."
+   },
+   {
+    "src": "S8",
+    "quote": "Lung cysts progressively replace the lung parenchyma, which leads to dyspnea, recurrent pneumothorax, and in some cases respiratory failure. Patients may also have lymphatic disease in the thorax, abdomen, and pelvis, and renal angiomyolipomas."
+   },
+   {
+    "src": "S13",
+    "quote": "Mechanistic target of rapamycin inhibitors slow the rate of lung function decline and can resolve chylous effusion and regress angiomyolipomas."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "LAM is a slowly progressive, low-grade, metastasising neoplasm that occurs almost only in women. Smooth muscle-like LAM cells infiltrate the lung and cause cystic destruction. It occurs sporadically (S-LAM) or with tuberous sclerosis complex (TSC-LAM). Both forms involve TSC1/TSC2 mutations, which switch on mTOR signalling all the time.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Lymphangioleiomyomatosis (LAM) is a slowly progressive, low-grade, metastasising neoplasm of women, characterised by infiltration of the lung parenchyma with abnormal smooth muscle-like cells, resulting in cystic lung destruction."
+    },
+    {
+     "src": "S11",
+     "quote": "Two forms of LAM present clinically, sporadic (S-LAM) and tuberous sclerosis complex-associated (TSC-LAM)."
+    },
+    {
+     "src": "S15",
+     "quote": "In sporadic or TSC-associated LAM, inactivating mutations of TSC1 and TSC2 genes result in constitutive activation of the mTOR pathway."
+    }
+   ]
+  },
+  {
+   "text": "Depending on organ involvement, patients present with progressive exertional dyspnoea, pneumothorax, chylous pleural effusions or abdominal masses including AMLs and lymphangioleiomyomas. Pneumothorax affects 50 to 80% of patients during the disease course, and recurrence risk is high. Renal AMLs occur in 30% of S-LAM and up to 80% of TSC-LAM; pelvic or retroperitoneal lymphadenopathy is seen in 25 to 77%. Lung symptoms are often misdiagnosed as asthma, emphysema or COPD.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Depending on organ involvement, patients may exhibit progressive dyspnoea on exertion, pneumothoraxes, chylous pleural effusions or abdominal masses including AMLs and lymphangioleiomyomas."
+    },
+    {
+     "src": "S13",
+     "quote": "Furthermore, 50–80% of patients will experience a pneumothorax during the course of the disease."
+    },
+    {
+     "src": "S13",
+     "quote": "Pneumothorax occurs frequently (70%) and definitive management with pleurodesis is recommended as the risk of recurrence is high."
+    },
+    {
+     "src": "S13",
+     "quote": "AMLs occur in 30% of patients with S-LAM and up to 80% of those with TSC-LAM."
+    },
+    {
+     "src": "S13",
+     "quote": "Lymphadenopathy, when present, is found in the pelvis or retroperitoneum, and is seen in 25–77% of LAM patients"
+    },
+    {
+     "src": "S13",
+     "quote": "In general, pulmonary manifestations predominate but are often mistakenly diagnosed as other respiratory disorders such as asthma, emphysema or COPD, leading to diagnostic and treatment delays"
+    }
+   ]
+  },
+  {
+   "text": "For women with characteristic cysts on HRCT but no other confirmatory features, the ATS/JRS guidelines advise against a clinical diagnosis on HRCT alone and suggest considering transbronchial lung biopsy. A diagnosis can be made without biopsy when characteristic HRCT is combined with TSC, AML, chylous effusions, lymphatic involvement, or serum VEGF-D of 800 pg/mL or more. A negative VEGF-D does not exclude LAM.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For women who have cystic changes on high-resolution computed tomography of the chest characteristic of LAM, but who have no additional confirmatory features of LAM (i.e., clinical, radiologic, or serologic), the guideline panel made conditional recommendations against making a clinical diagnosis of LAM on the basis of the high-resolution computed tomography findings alone and for considering transbronchial lung biopsy as a diagnostic tool."
+    },
+    {
+     "src": "S15",
+     "quote": "the recent American Thoracic Society/Japanese Respiratory Society (ATS/JRS) guidelines on the diagnosis and management of LAM recommended VEGF-D testing for non-invasive diagnostic confirmation of LAM in cases with compatible high-resolution computed tomography (HRCT), when other confirmatory features previously reported by the European Respiratory Society (ERS) guidelines ( i.e. TSC, angiomyolipomas, chylous pleural effusions or ascites, and cystic lymphangioleiomyomas) are lacking"
+    },
+    {
+     "src": "S15",
+     "quote": "The suggested diagnostic threshold is 800 pg·mL −1"
+    },
+    {
+     "src": "S22",
+     "quote": "A negative VEGF-D result does not exclude the diagnosis of LAM."
+    }
+   ]
+  },
+  {
+   "text": "Sirolimus is FDA-approved for LAM. The ATS/JRS guidelines recommend it when FEV1 is below 70% predicted, when lung function is declining, and for symptomatic chylous effusions before invasive procedures. They recommend against doxycycline and hormonal therapy. In MILES (89 patients), sirolimus stabilised FEV1 over 12 months, but lung function declined again after it was stopped.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "Rapamune is an mTOR inhibitor indicated for the treatment of patients with lymphangioleiomyomatosis"
+    },
+    {
+     "src": "S15",
+     "quote": "Recent ATS/JRS guidelines recommend treatment with sirolimus for patients with abnormal lung function, defined as an FEV 1 less than 70% predicted, or patients with declining lung function. The panel members for those guidelines also recommend sirolimus for patients with symptomatic chylous fluid effusions before invasive procedures are considered"
+    },
+    {
+     "src": "S2",
+     "quote": "These included recommendations for sirolimus treatment and vascular endothelial growth factor D testing and recommendations against doxycycline and hormonal therapy."
+    },
+    {
+     "src": "S18",
+     "quote": "We conducted a two-stage trial of sirolimus involving 89 patients with LAM who had moderate lung impairment"
+    },
+    {
+     "src": "S15",
+     "quote": "The MILES trial, a randomised placebo-controlled trial on the safety and efficacy of sirolimus in patients with moderate functional impairment, showed the stabilisation of FEV 1 during the 12-month treatment period"
+    },
+    {
+     "src": "S15",
+     "quote": "Discontinuation of therapy caused a more rapid decline in lung function, similar to that in the placebo group, suggesting the need for continuous treatment."
+    }
+   ]
+  },
+  {
+   "text": "The guidelines conditionally recommend pleurodesis after the first pneumothorax rather than waiting for a recurrence. They also say pleurodesis should not exclude a patient from lung transplantation. Transplantation remains an option in advanced disease.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The guideline panel also made conditional recommendations for offering pleurodesis after an initial pneumothorax rather than postponing the procedure until the first recurrence and against pleurodesis being used as a reason to exclude patients from lung transplantation."
+    },
+    {
+     "src": "S13",
+     "quote": "patients with advanced LAM and respiratory failure may ultimately require lung transplantation"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "LAM is very rare. Orphanet estimates 1 to 9 people in every million worldwide. A review gives about 3.4 to 7.8 per million women.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: 1-9 / 1 000 000."
+    },
+    {
+     "src": "S13",
+     "quote": "LAM is a rare disease that affects approximately 3.4–7.8 per million women worldwide"
+    }
+   ],
+   "value": "1 to 9 per million"
+  },
+  {
+   "text": "Between 50% and 80% of people with LAM have a collapsed lung (pneumothorax) at some point.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Furthermore, 50–80% of patients will experience a pneumothorax during the course of the disease."
+    }
+   ],
+   "value": "50 to 80%"
+  },
+  {
+   "text": "In a US registry of 230 women, the average age at diagnosis was 41. Ages at enrolment ranged from 18 to 76.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "All 230 subjects were women, aged 18 to 76 yr (mean +/- SE, 44.5 +/- 0.65 yr). The average age at onset of symptoms was 38.9 +/- 0.73 yr and at diagnosis was 41.0 +/- 0.65 yr."
+    }
+   ],
+   "value": "About 41"
+  },
+  {
+   "text": "Non-cancerous kidney growths called angiomyolipomas affect about 30% of people with LAM that occurs on its own. They affect up to 80% of people with LAM linked to tuberous sclerosis complex.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "AMLs occur in 30% of patients with S-LAM and up to 80% of those with TSC-LAM."
+    },
+    {
+     "src": "S27",
+     "quote": "angiomyolipomas, benign tumors usually involving the kidneys"
+    }
+   ],
+   "value": "30% to 80%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Kidney growths in LAM (angiomyolipomas) can bleed. A trial report calls bleeding at the back of the abdomen a serious complication. When these growths cause symptoms, people notice a lump, tummy pain or blood in the urine, and a review recommends an MRI scan.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "The insidious growth of these tumours predisposes patients to serious complications including retroperitoneal haemorrhage and impaired renal function."
+    },
+    {
+     "src": "S13",
+     "quote": "when symptomatic, patients report a palpable mass or abdominal pain"
+    },
+    {
+     "src": "S13",
+     "quote": "In patients with larger tumours or in those who are symptomatic (bleeding, haematuria, aneurysmal dilatation or pain), MRI is recommended"
+    }
+   ],
+   "sign": "Blood in the urine, a lump in the tummy, or tummy pain"
+  }
+ ],
+ "how": [
+  {
+   "text": "Changes in one of two genes, TSC1 or TSC2, are found in both forms of LAM.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Mutations in the tumour suppressor genes TSC1 and TSC2 lead to inappropriate signalling through the mTOR pathway, and occur in both S-LAM and TSC-LAM"
+    }
+   ]
+  },
+  {
+   "text": "These genes normally act as a brake on cell growth through a pathway called mTOR. When they stop working, the mTOR pathway stays switched on.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "In sporadic or TSC-associated LAM, inactivating mutations of TSC1 and TSC2 genes result in constitutive activation of the mTOR pathway."
+    }
+   ]
+  },
+  {
+   "text": "Abnormal muscle-like cells (LAM cells), whose origin is not known, travel in the blood and lymph vessels. They settle in the lungs and damage the lung tissue, forming cysts.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Briefly, smooth muscle-like neoplastic cells from an unknown origin circulate in blood and lymphatic vessels, and deposit in the lungs, causing parenchymal destruction and cystic disease"
+    }
+   ]
+  },
+  {
+   "text": "As cysts replace healthy lung, people get breathless and can have repeated collapsed lungs. Some go on to have serious breathing failure.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Lung cysts progressively replace the lung parenchyma, which leads to dyspnea, recurrent pneumothorax, and in some cases respiratory failure."
+    }
+   ]
+  },
+  {
+   "text": "LAM cells can block the lymph vessels. This causes swollen lymph glands and build-ups of milky lymph fluid (chyle). Female hormones seem to play a part: LAM can flare during pregnancy and often settles after the menopause.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Obstruction of axial lymphatics by LAM cells can cause lymphadenopathy and chylous collections"
+    },
+    {
+     "src": "S13",
+     "quote": "Female sex hormones are also implicated in the pathogenesis of LAM, demonstrated by predominance of LAM in females and exacerbations of LAM during exposures to surges in female sex hormones, i.e. pregnancy, hormonal contraception and during menstruation; and the observation that in the post-menopausal period, patients with LAM often experience stabilisation of their disease"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "LAM with symptoms happens almost only in girls and women after their periods have started. Very occasionally it is found in someone younger than a teenager.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Symptomatic LAM occurs almost exclusively in females after menarche"
+    },
+    {
+     "src": "S13",
+     "quote": "Two-thirds of patients at presentation are pre-menopausal females in the third to fourth decade of life, but the age range can extend from pre-adolescent to elderly"
+    }
+   ],
+   "age": "Before puberty",
+   "title": "Rare"
+  },
+  {
+   "text": "LAM is usually diagnosed when people are in their twenties or thirties, and about two in three are before the menopause when they first come to a doctor with it. Many have had symptoms for up to 2 years before diagnosis. More and more people are now diagnosed before any symptoms, when cysts show up on a scan done for another reason.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "LAM is diagnosed usually in the third or fourth decade of life; however, many patients are symptomatic for up to 2 years prior to their diagnosis"
+    },
+    {
+     "src": "S13",
+     "quote": "Two-thirds of patients at presentation are pre-menopausal females in the third to fourth decade of life"
+    },
+    {
+     "src": "S13",
+     "quote": "Increasingly, patients with LAM are being diagnosed before they become symptomatic with characteristic cysts noted incidentally on high-resolution computed tomography (HRCT) performed for another indication."
+    }
+   ],
+   "age": "Twenties and thirties",
+   "title": "When it is usually found"
+  },
+  {
+   "text": "LAM sometimes shows itself for the first time during pregnancy, with a collapsed lung or more breathlessness.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "LAM can present for the first time in pregnancy with pneumothorax or increased dyspnoea"
+    }
+   ],
+   "age": "During pregnancy",
+   "title": "Can first appear"
+  },
+  {
+   "text": "Lung function tends to fall more slowly after the menopause than before it. A review says some people past the menopause may not need mTOR medicines.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Several studies have shown that pre-menopausal women demonstrate a faster rate of decline in lung function compared to post-menopausal"
+    },
+    {
+     "src": "S13",
+     "quote": "Post-menopausal patients show a slower decline in lung function and may not require treatment with mTOR inhibitors."
+    }
+   ],
+   "age": "After the menopause",
+   "title": "Often slower"
+  }
+ ],
+ "body": [
+  {
+   "text": "Thin-walled cysts slowly replace healthy lung. This causes breathlessness, which can get worse over time. In a registry of 230 women, about a third had normal results on a basic breathing test (spirometry), so a normal test does not rule LAM out.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Lung cysts progressively replace the lung parenchyma, which leads to dyspnea, recurrent pneumothorax, and in some cases respiratory failure."
+    },
+    {
+     "src": "S20",
+     "quote": "An obstructive pattern on pulmonary function testing was observed in 57.3% of the subjects, whereas 33.9% had normal spirometric results."
+    },
+    {
+     "src": "S20",
+     "quote": "All 230 subjects were women"
+    }
+   ],
+   "part": "Lungs",
+   "name": "Cysts and breathlessness"
+  },
+  {
+   "text": "A collapsed lung (pneumothorax) is about 1000 times more common in women with LAM than in other women, and the risk of it happening again is high.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "the incidence of pneumothorax in LAM is 1000 times higher than in the general female population"
+    },
+    {
+     "src": "S13",
+     "quote": "Pneumothorax occurs frequently (70%) and definitive management with pleurodesis is recommended as the risk of recurrence is high."
+    }
+   ],
+   "part": "Lungs",
+   "name": "Collapsed lung (pneumothorax)"
+  },
+  {
+   "text": "Some people cough up blood or milky lymph fluid (chyle), or feel very tired.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Haemoptysis, chyloptysis (due to reflux of chyle from the axial lymphatics into the pulmonary lymphatic circuit) and fatigue are also seen to varying degrees"
+    }
+   ],
+   "part": "Lungs",
+   "name": "Other chest symptoms"
+  },
+  {
+   "text": "Fluid around the lung affects 10% to 30% of people with LAM. It is usually milky lymph fluid that leaks when LAM cells block the main lymph duct.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Pleural effusion complicates the clinical course in 10–30% of LAM patients"
+    },
+    {
+     "src": "S13",
+     "quote": "Chylous effusions (chylothorax) predominate, caused by the disruption or blockage of the thoracic duct or one of its branches by neoplastic LAM cells or transdiaphragmatic flow from chylous ascites"
+    }
+   ],
+   "part": "Chest",
+   "name": "Milky fluid around the lung (chylothorax)"
+  },
+  {
+   "text": "These are non-cancerous growths, usually in the kidneys. In LAM that occurs on its own they are usually on one side and cause no symptoms. A review recommends a scan at diagnosis and, for growths under 3 cm, a repeat scan every 1 to 2 years.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "angiomyolipomas, benign tumors usually involving the kidneys"
+    },
+    {
+     "src": "S13",
+     "quote": "In S-LAM, AMLs are usually unilateral and asymptomatic."
+    },
+    {
+     "src": "S13",
+     "quote": "it is recommended that all patients have cross-sectional imaging at time of diagnosis of LAM and in those with tumours <3 cm, to have surveillance imaging every 1–2 years."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Angiomyolipomas"
+  },
+  {
+   "text": "Fluid-filled swellings called lymphangioleiomyomas are seen in 16% to 38% of people with LAM. They can cause pain, leg swelling or bloating, or no symptoms. Swollen lymph glands in the pelvis or the back of the abdomen are seen in 25% to 77% of people.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Lymphangioleiomyomas are fluid-filled structures that are seen in 16–38% of LAM patients and can be asymptomatic or associated with symptoms related to location (pain, oedema of lower extremities and bloating)"
+    },
+    {
+     "src": "S13",
+     "quote": "Lymphadenopathy, when present, is found in the pelvis or retroperitoneum, and is seen in 25–77% of LAM patients"
+    }
+   ],
+   "part": "Lymph system",
+   "name": "Fluid-filled swellings and swollen glands"
+  },
+  {
+   "text": "Less often, milky lymph fluid collects in the abdomen, in the urine, or around the heart.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Other manifestations, such as chyloperitoneum, chyluria and chylopericardium, occur but much less frequently"
+    }
+   ],
+   "part": "Abdomen and heart",
+   "name": "Rarer lymph leaks"
+  },
+  {
+   "text": "Doctors look for skin and eye signs of TSC, such as bumps on the face, a thickened skin patch, growths around the nails, and a growth at the back of the eye.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Careful clinical examination to uncover cutaneous signs of TSC (facial angiofibromas, shagreen patch, periungual fibromas and retinal astrocytoma)"
+    }
+   ],
+   "part": "Skin and eyes (in TSC)",
+   "name": "Signs of tuberous sclerosis complex"
+  },
+  {
+   "text": "People with LAM often manage less exercise. One study found daily activity was lower than in healthy people. The authors suggest LAM may affect daily activity in ways that go beyond narrowed airways.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "LAM patients frequently experience reduced exercise tolerance."
+    },
+    {
+     "src": "S15",
+     "quote": "a recent study on physical activity in daily life showed that each of the three parameters of physical activity (steps per day, physical activity level and minutes of moderate activity) were reduced in LAM patients, compared to healthy controls."
+    },
+    {
+     "src": "S15",
+     "quote": "These findings suggest a disease-specific impact on daily physical activity beyond airflow limitations in LAM patients"
+    }
+   ],
+   "part": "Whole body",
+   "name": "Exercise and activity"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "Doctors should think about LAM in a woman of child-bearing age with unexplained breathlessness. They should think about it strongly if she has a collapsed lung with no obvious cause.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "LAM should be considered in females of reproductive age with unexplained dyspnoea and strongly considered in those with a primary spontaneous pneumothorax."
+    }
+   ]
+  },
+  {
+   "text": "A detailed chest CT scan (HRCT) can show the typical cysts. But when nothing else points to LAM, guidelines advise against diagnosing it from this scan alone, and suggest a doctor may consider taking a small lung sample through a breathing tube.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For women who have cystic changes on high-resolution computed tomography of the chest characteristic of LAM, but who have no additional confirmatory features of LAM (i.e., clinical, radiologic, or serologic), the guideline panel made conditional recommendations against making a clinical diagnosis of LAM on the basis of the high-resolution computed tomography findings alone and for considering transbronchial lung biopsy as a diagnostic tool."
+    }
+   ]
+  },
+  {
+   "text": "A blood test for a protein called VEGF-D can help. In a woman whose scan shows the typical cysts, a level above 800 pg/mL strongly points to LAM. A normal level does not rule LAM out, and results may vary between laboratories.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "A serum VEGF-D level of > 800 pg/mL in a woman with typical cystic changes on high-resolution CT (HRCT) scan is diagnostically specific for S-LAM and identifies LAM in women with TSC. A negative VEGF-D result does not exclude the diagnosis of LAM."
+    },
+    {
+     "src": "S15",
+     "quote": "problems concerning possible inter-laboratory variability should still be considered"
+    }
+   ]
+  },
+  {
+   "text": "Other findings can confirm LAM without a lung sample: tuberous sclerosis complex, kidney angiomyolipomas, milky fluid in the chest or abdomen, or lymph swellings. A lung biopsy is kept for when VEGF-D is normal and there are no other signs of LAM.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "the recent American Thoracic Society/Japanese Respiratory Society (ATS/JRS) guidelines on the diagnosis and management of LAM recommended VEGF-D testing for non-invasive diagnostic confirmation of LAM in cases with compatible high-resolution computed tomography (HRCT), when other confirmatory features previously reported by the European Respiratory Society (ERS) guidelines ( i.e. TSC, angiomyolipomas, chylous pleural effusions or ascites, and cystic lymphangioleiomyomas) are lacking"
+    },
+    {
+     "src": "S13",
+     "quote": "Biopsy should be reserved for cases where VEGF-D levels are normal and there is no evidence of other manifestations of LAM."
+    }
+   ]
+  },
+  {
+   "text": "LAM is often missed at first. In one study of 193 people, 158 had their first collapsed lung before they were diagnosed. Breathlessness is often put down to asthma, emphysema or COPD.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Eighty-two percent (158 of 193 patients) had their first pneumothorax prior to a diagnosis of LAM."
+    },
+    {
+     "src": "S13",
+     "quote": "In general, pulmonary manifestations predominate but are often mistakenly diagnosed as other respiratory disorders such as asthma, emphysema or COPD, leading to diagnostic and treatment delays"
+    }
+   ]
+  },
+  {
+   "text": "A kidney angiomyolipoma found on its own can be the first clue. About 10% of such people have LAM that has not yet been diagnosed.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Sporadic renal AMLs can be associated with previously undiagnosed LAM in 10% of patients and clinicians should have a low threshold for scanning such patients"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Breathlessness from LAM is often mistaken for these common conditions. About a third of women with LAM also have narrowed airways that ease with inhalers, which adds to the confusion. For emphysema, features on the CT scan and a VEGF-D blood test, which is higher in LAM, can help tell them apart.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "However, as dyspnoea is common to a range of respiratory conditions, patients with LAM are often mislabelled as having asthma, emphysema or COPD. Additionally, one-third of women with LAM have reversible airflow obstruction, contributing to diagnostic delays"
+    },
+    {
+     "src": "S13",
+     "quote": "Features on CT may also be used to differentiate LAM from other causes of cystic lung disease, such as LCH or emphysema"
+    },
+    {
+     "src": "S15",
+     "quote": "serum VEGF-D levels in LAM patients were also found to be higher than those in healthy volunteers and in patients with other cystic or chylous lung diseases, including PLCH, emphysema and lymphangiomatosis"
+    }
+   ],
+   "name": "Asthma, emphysema or COPD"
+  },
+  {
+   "text": "This also causes lung cysts in young adults. It is strongly linked to smoking and affects men and women equally. On CT it shows small nodules as well as cysts, mainly in the middle and upper lungs. LAM cysts are round and spread evenly through the lungs.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The lung could be involved as a single organ, typically in young smoker adults with equal gender distribution (PLCH)"
+    },
+    {
+     "src": "S15",
+     "quote": "showing round-shaped, thin-walled cysts distributed diffusely throughout the lungs without sparing of lung bases (a, b), and a patient with pulmonary Langerhans cell histiocytosis with evidence of micronodules and cystic lesions mainly involving middle and upper lung fields"
+    }
+   ],
+   "name": "Pulmonary Langerhans cell histiocytosis (PLCH)"
+  },
+  {
+   "text": "This condition also causes lung cysts. Doctors look for its skin signs (small skin tags and bumps on the face). VEGF-D levels were much lower in other cystic lung diseases, including this one, than in LAM.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "features of BHD (facial acrochordons and trichodiscomas)"
+    },
+    {
+     "src": "S22",
+     "quote": "other cystic lung diseases in the differential diagnosis, including biopsy-proven or genetically proven pulmonary Langerhans cell histiocytosis, emphysema, Sjögren syndrome, or Birt-Hogg-Dubé syndrome"
+    },
+    {
+     "src": "S22",
+     "quote": "Serum VEGF-D levels were significantly greater in S-LAM (median 1,175 [interquartile range (IQR): 780-2,013] pg/mL; n = 56) than in other cystic lung diseases (median 281 [IQR 203-351] pg/mL; n = 44, P"
+    }
+   ],
+   "name": "Birt-Hogg-Dubé syndrome"
+  },
+  {
+   "text": "Several other conditions can look like LAM on a scan, including follicular bronchiolitis, lymphoid interstitial pneumonia, light chain deposition disease and advanced interstitial lung disease. Doctors also look for signs of connective tissue disease.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "many conditions can mimic LAM, including pulmonary Langerhans cell histiocytosis (LCH), emphysema, follicular bronchiolitis, lymphoid interstitial pneumonia, Birt–Hogg–Dubé syndrome (BHD), light chain deposition disease and advanced interstitial lung disease."
+    },
+    {
+     "src": "S13",
+     "quote": "signs of connective tissue disease (mechanic's hands, Raynaud phenomenon and nail changes)"
+    }
+   ],
+   "name": "Other cyst-forming lung conditions"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Sirolimus blocks the mTOR pathway. The US FDA has approved it for LAM. In the MILES trial of 89 people, it kept lung function steady over 12 months of treatment, lowered VEGF-D and improved quality of life. Guidelines recommend it when lung function is reduced (FEV1 below 70% of expected) or falling.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "Rapamune is an mTOR inhibitor indicated for the treatment of patients with lymphangioleiomyomatosis"
+    },
+    {
+     "src": "S18",
+     "quote": "We conducted a two-stage trial of sirolimus involving 89 patients with LAM who had moderate lung impairment"
+    },
+    {
+     "src": "S15",
+     "quote": "The MILES trial, a randomised placebo-controlled trial on the safety and efficacy of sirolimus in patients with moderate functional impairment, showed the stabilisation of FEV 1 during the 12-month treatment period"
+    },
+    {
+     "src": "S18",
+     "quote": "In patients with LAM, sirolimus stabilized lung function, reduced serum VEGF-D levels, and was associated with a reduction in symptoms and improvement in quality of life."
+    },
+    {
+     "src": "S15",
+     "quote": "Recent ATS/JRS guidelines recommend treatment with sirolimus for patients with abnormal lung function, defined as an FEV 1 less than 70% predicted, or patients with declining lung function."
+    },
+    {
+     "src": "S40",
+     "quote": "Lymphangioleiomyomatosis: Most common adverse reactions (incidence ≥ 20%) are stomatitis, diarrhea, abdominal pain, nausea, nasopharyngitis, acne, chest pain, peripheral edema, upper respiratory tract infection, headache, dizziness, myalgia, and hypercholesterolemia"
+    },
+    {
+     "src": "S15",
+     "quote": "Discontinuation of therapy caused a more rapid decline in lung function, similar to that in the placebo group, suggesting the need for continuous treatment."
+    },
+    {
+     "src": "S40",
+     "quote": "Pregnancy: Based on animal data may cause fetal harm"
+    },
+    {
+     "src": "S40",
+     "quote": "Effective contraception must be initiated before Rapamune therapy, during Rapamune therapy, and for 12 weeks after Rapamune therapy has been stopped."
+    },
+    {
+     "src": "S40",
+     "quote": "Lymphangioleiomyomatosis The safety and efficacy of Rapamune in pediatric patients < 18 years have not been established."
+    }
+   ],
+   "name": "Sirolimus (Rapamune) for the lungs",
+   "use": "To slow loss of lung function in LAM",
+   "watch": "Common side effects include mouth sores, diarrhoea, nausea, acne, leg swelling and high cholesterol. Lung function fell again after it was stopped. Animal data suggest it may harm an unborn baby, so contraception is needed. It has not been tested in under-18s with LAM.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Guidelines recommend trying sirolimus for troublesome milky fluid before invasive procedures. It can clear the fluid completely, usually after several months. It can also shrink kidney angiomyolipomas: in a small trial of 16 people with TSC or LAM treated for up to 2 years, the total size of the growths went down in everyone.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "The panel members for those guidelines also recommend sirolimus for patients with symptomatic chylous fluid effusions before invasive procedures are considered"
+    },
+    {
+     "src": "S13",
+     "quote": "Chylothorax management must be individualised in LAM and invasive treatment should only be considered after a trial of sirolimus, which can lead to a complete resolution of the effusion"
+    },
+    {
+     "src": "S13",
+     "quote": "Usually, several months of treatment will be required, with a risk of re-accumulation after cessation of treatment."
+    },
+    {
+     "src": "S21",
+     "quote": "In this multicenter phase 2 nonrandomized open label trial, 16 patients with tuberous sclerosis or sporadic LAM and renal angiomyolipoma(s) were treated with oral sirolimus for up to 2 years."
+    },
+    {
+     "src": "S21",
+     "quote": "Summated angiomyolipoma diameters were reduced in all 16 patients"
+    },
+    {
+     "src": "S13",
+     "quote": "AMLs have been shown to regress with the use of mTOR inhibitors but increase again when therapy is discontinued"
+    }
+   ],
+   "name": "Sirolimus for lymph fluid and kidney growths",
+   "use": "Milky fluid build-ups (chylothorax) and kidney angiomyolipomas",
+   "watch": "The fluid can come back after treatment stops, and kidney growths can grow again.",
+   "standing": "In use"
+  },
+  {
+   "text": "Everolimus is another mTOR medicine. In the EXIST-2 trial, 42% of 79 people on everolimus had their kidney growths shrink by at least half, compared with none of 39 on placebo. In the longer follow-up, nobody on everolimus had kidney bleeding.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "The angiomyolipoma response rate was 42% (33 of 79 [95% CI 31–53%]) for everolimus and 0% (0 of 39 [0–9%]) for placebo"
+    },
+    {
+     "src": "S19",
+     "quote": "The primary efficacy endpoint was the proportion of patients with confirmed angiomyolipoma response of at least a 50% reduction in total volume of target angiomyolipomas relative to baseline."
+    },
+    {
+     "src": "S24",
+     "quote": "Mammalian target of rapamycin (mTOR) inhibitors are recommended as first-line treatment of renal angiomyolipoma associated with tuberous sclerosis complex (TSC) or sporadic lymphangioleiomyomatosis (sporadic LAM)"
+    },
+    {
+     "src": "S24",
+     "quote": "No everolimus-treated patients experienced renal bleeding."
+    },
+    {
+     "src": "S24",
+     "quote": "The long-term safety profile was consistent with previous reports; adverse events (AEs) were mostly Grade 1/2, and there were no new safety issues."
+    },
+    {
+     "src": "S24",
+     "quote": "The frequency of emerging AEs and severe AEs lessened over time."
+    }
+   ],
+   "name": "Everolimus for kidney angiomyolipomas",
+   "use": "Shrinking kidney angiomyolipomas",
+   "watch": "Side effects were mostly low grade (grade 1 or 2) and became less frequent over time.",
+   "standing": "In use"
+  },
+  {
+   "text": "A small open study in 24 women found everolimus improved some measures of lung function and walking distance, and lowered VEGF-D.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "open-label study of the mTOR inhibitor everolimus"
+    },
+    {
+     "src": "S26",
+     "quote": "in 24 women with lymphangioleiomyomatosis"
+    },
+    {
+     "src": "S26",
+     "quote": "In this study, everolimus improved some measures of lung function and exercise capacity and reduced serum VEGF-D and collagen IV."
+    },
+    {
+     "src": "S26",
+     "quote": "Serious adverse events suspected to be treatment related included peripheral oedema, pneumonia, cardiac failure and Pneumocystis jirovecii infection."
+    }
+   ],
+   "name": "Everolimus for the lungs",
+   "use": "Lung disease in LAM",
+   "watch": "Some side effects were severe, including pneumonia, heart failure and a lung infection called Pneumocystis.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Pleurodesis seals the space around the lung, using a chemical or an operation. Guidelines suggest offering it after the first collapsed lung rather than waiting for another. In a survey covering 676 collapsed-lung episodes, the lung collapsed again after 66% of episodes treated conservatively, 27% after chemical pleurodesis and 32% after surgery.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The guideline panel also made conditional recommendations for offering pleurodesis after an initial pneumothorax rather than postponing the procedure until the first recurrence"
+    },
+    {
+     "src": "S5",
+     "quote": "Of the 193 respondents to the pneumothorax questionnaire, data on 676 episodes of pneumothorax were collected."
+    },
+    {
+     "src": "S5",
+     "quote": "Recurrence rates were 66% after conservative therapy, 27% after chemical pleurodesis, and 32% after surgery."
+    },
+    {
+     "src": "S5",
+     "quote": "However, both contribute to increased perioperative bleeding following lung transplantation, with no effect on length of hospital stay."
+    }
+   ],
+   "name": "Pleurodesis",
+   "use": "Preventing a collapsed lung from happening again",
+   "watch": "In people who later had a lung transplant, earlier pleurodesis was linked with more bleeding after surgery.",
+   "standing": "In use"
+  },
+  {
+   "text": "Pleurodesis, sometimes with tying off the main lymph duct, can work when medicine or watching is not enough. Repeated draining or a long-term drain may be used for people who cannot take mTOR medicines.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Pleurodesis with or without thoracic duct ligation can be effective where medical management or observation is insufficient [] and in patients that cannot tolerate mTOR inhibitors, or where invasive intervention is required intermittent drainage or indwelling catheters may be considered."
+    }
+   ],
+   "name": "Procedures for milky fluid in the chest",
+   "use": "Chylothorax not controlled by medicine or watching",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "For large growths, or ones causing bleeding or pain, a review recommends an MRI scan. Then, if needed, the blood supply can be blocked (embolisation) or the growth removed while saving the kidney.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "In patients with larger tumours or in those who are symptomatic (bleeding, haematuria, aneurysmal dilatation or pain), MRI is recommended with either selective embolisation or nephron-sparing surgery recommended where required"
+    }
+   ],
+   "name": "Embolisation or kidney-sparing surgery",
+   "use": "Large or bleeding kidney angiomyolipomas",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Some people with advanced LAM need a lung transplant. People with LAM do better after transplant than people having one for other lung diseases. In a registry of 243 women, transplant appeared to be linked with better lung function and quality of life compared with people who had advanced disease.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "patients with advanced LAM and respiratory failure may ultimately require lung transplantation, and patients with LAM undergoing lung transplantation have better outcomes than transplantation for other lung diseases"
+    },
+    {
+     "src": "S7",
+     "quote": "A total of 243 women were enrolled."
+    },
+    {
+     "src": "S7",
+     "quote": "In this large Registry of LAM patients, lung transplantation appears to be associated both with significantly improved lung function and quality of life compared with patients with advanced disease."
+    },
+    {
+     "src": "S15",
+     "quote": "In addition, recurrence of LAM in lung transplant recipients and the presence of LAM cells in the blood and other body fluids are consistent with the metastatic behaviour of LAM cells"
+    }
+   ],
+   "name": "Lung transplantation",
+   "use": "Advanced LAM with breathing failure",
+   "watch": "LAM can come back in transplanted lungs.",
+   "standing": "In use"
+  },
+  {
+   "text": "Up to 30% of people with LAM have narrowed airways that improve with an inhaler. A review says they should be offered a trial of an inhaled reliever.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Up to 30% of patients demonstrate reversibility on spirometry"
+    },
+    {
+     "src": "S13",
+     "quote": "these patients should be given a trial of an inhaled β-agonist, but response to inhaled therapy is variable"
+    },
+    {
+     "src": "S13",
+     "quote": "In patients taking sirolimus, inhaled therapies should be used with care as the data regarding their use in patients treated with mTOR inhibition is mainly retrospective in this area"
+    }
+   ],
+   "name": "Inhaled reliever (β-agonist)",
+   "use": "Airways that open up with inhalers",
+   "watch": "Response varies. For people taking sirolimus, the evidence on using inhalers alongside it is limited, so they should be used with care.",
+   "standing": "In use"
+  },
+  {
+   "text": "A study is recruiting to compare giving the reliever albuterol by nebuliser or by inhaler, to see which helps lung function more.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Nebulized or Inhaled Albuterol for Lymphangioleiomyomatosis. Status: RECRUITING."
+    },
+    {
+     "src": "S38",
+     "quote": "One possible treatment to improve breathing in people with LAM is inhaled albuterol."
+    },
+    {
+     "src": "S38",
+     "quote": "Researchers want to compare these methods to see which method best improves lung function in women with LAM."
+    }
+   ],
+   "name": "Albuterol by nebuliser or inhaler (trial)",
+   "use": "Improving breathing",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A placebo-controlled trial found no difference in lung function decline. Guidelines recommend against it.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "More recently, a double-blind, placebo-controlled clinical trial of doxycycline failed to show differences in the mean yearly decline in FEV 1 between the placebo and treatment groups."
+    },
+    {
+     "src": "S2",
+     "quote": "recommendations against doxycycline and hormonal therapy"
+    },
+    {
+     "src": "S15",
+     "quote": "However, these results should be interpreted with caution, because of the limited number of patients who completed the 24-month treatmentperiod, due to the high dropout rate"
+    }
+   ],
+   "name": "Doxycycline",
+   "use": "Was tried to slow lung decline",
+   "watch": "Many people dropped out of the trial, so the results should be read with caution.",
+   "standing": "Stopped"
+  },
+  {
+   "text": "Guidelines recommend against hormonal therapy. Studies gave unclear results, and there have been no controlled trials.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "To date, hormonal treatments including progesterone, GnRH antagonists, oophorectomy, and anti-oestrogen therapy with tamoxifen are not recommended, because results of available studies are controversial or inconclusive, and no controlled clinical trial has been conducted"
+    },
+    {
+     "src": "S2",
+     "quote": "recommendations against doxycycline and hormonal therapy"
+    },
+    {
+     "src": "S13",
+     "quote": "Progesterone use is also associated with poorer outcomes"
+    }
+   ],
+   "name": "Hormone treatments (progesterone, GnRH drugs, tamoxifen, removing ovaries)",
+   "use": "Were tried because hormones seem to drive LAM",
+   "watch": "Progesterone use has been linked with poorer outcomes.",
+   "standing": "Stopped"
+  },
+  {
+   "text": "A placebo-controlled trial has finished, but its official results were not yet available when the review was written.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "A randomised, controlled trial comparing the aromatase inhibitor letrozole with a placebo in postmenopausal women with LAM has been concluded, but the official results are not yet available"
+    }
+   ],
+   "name": "Letrozole (trial)",
+   "use": "Blocking oestrogen in women past the menopause",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early safety trial in 13 people found no serious drug-related side effects. Larger trials are needed to see whether it helps the lungs.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "13 patients in cohorts of three patients each were treated with sirolimus and increasing hydroxychloroquine doses (200 and 400 mg daily)"
+    },
+    {
+     "src": "S15",
+     "quote": "Mucositis, headache, and diarrhoea were the most common adverse events, whereas no serious drug-related adverse events were observed."
+    },
+    {
+     "src": "S15",
+     "quote": "Larger trials are needed to explore the effects on lung function."
+    }
+   ],
+   "name": "Sirolimus with hydroxychloroquine (trial)",
+   "use": "Trying to make mTOR treatment work better",
+   "watch": "Mouth sores, headache and diarrhoea were the most common side effects.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A look back at past patients found no benefit from taking simvastatin together with sirolimus, though it did not add side effects. An early trial of simvastatin with mTOR medicines is ongoing.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "A retrospective study of patients who were treated with a combination of sirolimus and simvastatin, or with either sirolimus alone or simvastatin alone because of hypercholesterolaemia, showed that the combined therapy had no beneficial effect and did not increase the incidence of adverse events, beyond those expected from the use of each drug alone"
+    },
+    {
+     "src": "S15",
+     "quote": "A phase 1–2 clinical trial on combination therapy with simvastatin and mTOR inhibitors (everolimus and sirolimus) is ongoing"
+    }
+   ],
+   "name": "Simvastatin with mTOR medicines (trial)",
+   "use": "Possible added effect on LAM cells",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Early trials of saracatinib and nintedanib in LAM were under way when the review was written.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "A phase 1–2 clinical trial of safety and efficacy of the inhibitor of Src kinases, saracatinib (SLAM-2), in patients with LAM is underway"
+    },
+    {
+     "src": "S15",
+     "quote": "The safety and efficacy of nintedanib, a small potent inhibitor of the tyrosine kinase FGR receptor, VEGF receptor, and the platelet-derived growth factor (PDGF) receptor is currently being investigated in a pilot study of patients with LAM"
+    }
+   ],
+   "name": "Saracatinib and nintedanib (trials)",
+   "use": "New ways of targeting LAM cells",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Laboratory work suggested imatinib, a leukaemia drug, makes LAM cells die. An early trial of its long-term safety in LAM is recruiting.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "Laboratory studies suggested that Imatinib mesylate (imatinib), an FDA-approved drug for leukemia, initiates LAM cell death."
+    },
+    {
+     "src": "S39",
+     "quote": "Evaluating the Long-term Safety and Tolerability of Imatinib in Patients With Lymphangioleiomyomatosis (LAM). Status: RECRUITING. Phase: PHASE1."
+    }
+   ],
+   "name": "Imatinib (trial)",
+   "use": "Possible new treatment",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "LAM comes in two forms. One happens on its own (sporadic LAM). The other happens in people with tuberous sclerosis complex (TSC), a genetic condition that is passed on in what doctors call an 'autosomal dominant' way.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Two forms of LAM present clinically, sporadic (S-LAM) and tuberous sclerosis complex-associated (TSC-LAM). TSC is an autosomal dominant genetic multisystems neoplastic disease."
+    }
+   ],
+   "q": "Is LAM inherited?"
+  },
+  {
+   "text": "Yes. Changes in the TSC1 or TSC2 genes are found in both the sporadic and the TSC-linked forms.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Mutations in the tumour suppressor genes TSC1 and TSC2 lead to inappropriate signalling through the mTOR pathway, and occur in both S-LAM and TSC-LAM"
+    }
+   ],
+   "q": "Are the same genes involved in both forms?"
+  },
+  {
+   "text": "LAM affects 30% to 80% of women with TSC. Lung cyst changes become more common with age, affecting up to 80% of those over 40. A review says people with TSC need careful checks for LAM.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "LAM complicates the clinical course in 30– 80% of female patients with TSC"
+    },
+    {
+     "src": "S13",
+     "quote": "recent findings suggest the prevalence of cystic changes consistent with LAM is higher and increases with age (up to 80% of subjects aged >40 years)"
+    },
+    {
+     "src": "S13",
+     "quote": "For patients with TSC and those with lymphatic abnormalities or AMLs, careful evaluation to exclude LAM is needed."
+    }
+   ],
+   "q": "Should women with tuberous sclerosis complex be checked for LAM?"
+  },
+  {
+   "text": "LAM that causes symptoms happens almost only in women. In one study, up to 10% of men with TSC had cyst changes in the lungs, but they rarely had symptoms.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Clinically significant S-LAM occurs almost exclusively in women"
+    },
+    {
+     "src": "S13",
+     "quote": "in one study, up to 10% of men with TSC had cystic lung disease changes, though were rarely symptomatic"
+    }
+   ],
+   "q": "Can men get LAM?"
+  }
+ ],
+ "living": [
+  {
+   "text": "A review recommends staying active, stopping smoking, losing weight if needed, and having seasonal vaccinations. People with large kidney growths should avoid contact sports because of the risk of injury and bleeding.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Weight loss where applicable, physical activity, smoking cessation and seasonal vaccinations are recommended. Patients with large AMLs should avoid contact sport due to a risk of trauma and bleeding."
+    }
+   ],
+   "title": "Everyday health"
+  },
+  {
+   "text": "Pregnancy raises the risk of a collapsed lung, milky fluid in the chest and loss of lung function. Nothing reliably predicts who will have problems, so women should talk through the risks with their team. In a survey of 328 women, most pregnancies before diagnosis went well. But among 15 women diagnosed during pregnancy, 67% had a collapsed lung and 47% gave birth early. A registry is collecting more information on pregnancy.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Patients with LAM are at increased risk of pneumothorax, chylothorax and loss of lung function during pregnancy"
+    },
+    {
+     "src": "S13",
+     "quote": "Women should be counselled on the risks of pregnancy but unfortunately, no known factors that reliably predict risk exist."
+    },
+    {
+     "src": "S29",
+     "quote": "We surveyed 328 women with LAM regarding pregnancy outcomes"
+    },
+    {
+     "src": "S29",
+     "quote": "Almost two thirds of patients had been pregnant, the majority before LAM was diagnosed, in whom pregnancy outcome was generally favourable. Women diagnosed with LAM (n=15) during pregnancy had high rates of pneumothorax (67%), miscarriage (7%) and premature birth (47%)."
+    },
+    {
+     "src": "S36",
+     "quote": "This study is an observational registry designed to gather information about Tuberous Sclerosis Complex (TSC) and Lymphangioleiomyomatosis (LAM) in pregnant women and their child."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "It has been suggested that women with LAM are less fertile. The safety of sirolimus in pregnancy is unclear, and its label asks for contraception before, during and for 12 weeks after treatment.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "It has been suggested that women with LAM are less fertile and have fewer children than the general population"
+    },
+    {
+     "src": "S13",
+     "quote": "The safety of sirolimus in pregnancy is unclear."
+    },
+    {
+     "src": "S40",
+     "quote": "Effective contraception must be initiated before Rapamune therapy, during Rapamune therapy, and for 12 weeks after Rapamune therapy has been stopped."
+    }
+   ],
+   "title": "Fertility and medicines in pregnancy"
+  },
+  {
+   "text": "Oestrogen can make LAM worse, so contraception containing oestrogen is not advised. Barrier methods or a copper coil are suggested, and progesterone-only methods should be used with caution. Hormone therapy, such as HRT, is not recommended.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Exogenous oestrogens have been associated with exacerbations of LAM"
+    },
+    {
+     "src": "S13",
+     "quote": "Oestrogen-based contraceptives are contraindicated"
+    },
+    {
+     "src": "S13",
+     "quote": "patients are advised to use barrier methods, a copper coil intrauterine device or progesterone-only therapy with caution"
+    },
+    {
+     "src": "S13",
+     "quote": "Hormonal therapy is not recommended in patients with LAM as the disease is known to worsen with exposure to oestrogen and improves in the post-menopausal period"
+    }
+   ],
+   "title": "Contraception and hormones"
+  },
+  {
+   "text": "LAM varies a lot from person to person. Some people stay stable for years, while others get worse. Not being able to predict the course at diagnosis can be unsettling, and it is normal to find this hard.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "LAM is a variable disease with some patients developing respiratory failure and others remaining stable for many years. It is currently not possible to predict with confidence the likely clinical course at presentation which is unsettling for patients and makes planning treatment difficult"
+    }
+   ],
+   "title": "Living with uncertainty"
+  },
+  {
+   "text": "After the menopause, lung function usually falls more slowly, and the disease often settles.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Post-menopausal patients show a slower decline in lung function and may not require treatment with mTOR inhibitors."
+    },
+    {
+     "src": "S13",
+     "quote": "the observation that in the post-menopausal period, patients with LAM often experience stabilisation of their disease"
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is LAM linked to tuberous sclerosis complex milder than LAM that occurs on its own?",
+   "a": {
+    "text": "A US registry of 230 women found those with TSC-linked LAM were younger and had better lung function than those with sporadic LAM.",
+    "evidence": [
+     {
+      "src": "S20",
+      "quote": "Women with tuberous sclerosis-related lymphangioleiomyomatosis were younger and had less impaired lung function compared with those with the sporadic form."
+     },
+     {
+      "src": "S20",
+      "quote": "All 230 subjects were women"
+     }
+    ]
+   },
+   "b": {
+    "text": "A later review says studies found no difference in how fast lung function falls between the two forms.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "However, studies have demonstrated no difference in the rate of lung function decline in patients with S-LAM versus TSC-LAM"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does the VEGF-D blood level show how severe the lung disease is?",
+   "a": {
+    "text": "A study of 58 patients found VEGF-D was linked with lymph system involvement but not with lung function.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "VEGF-D was associated with lymphatic disease but not lung function."
+     },
+     {
+      "src": "S6",
+      "quote": "in a cohort of 58 patients"
+     }
+    ]
+   },
+   "b": {
+    "text": "An analysis of the MILES trial, covering 45 people on sirolimus and 42 on placebo, found VEGF-D tracked how severe the disease was and how well people responded to sirolimus.",
+    "evidence": [
+     {
+      "src": "S23",
+      "quote": "We included 42 patients from the placebo group and 45 from the sirolimus group in our analysis."
+     },
+     {
+      "src": "S23",
+      "quote": "Serum VEGF-D is a biologically plausible and useful biomarker in lymphangioleiomyomatosis that correlates with disease severity and treatment response."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does earlier pleurodesis cause problems for a later lung transplant?",
+   "a": {
+    "text": "Of 80 people with LAM who had a lung transplant, 18% reported bleeding from the chest lining after surgery. Of those who bled, 93% had had pleurodesis before.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Fourteen of 80 patients (18%) reported pleural-related postoperative bleeding, 13 of whom (93%) had prior pleurodesis."
+     }
+    ]
+   },
+   "b": {
+    "text": "Guidelines say pleurodesis should not be a reason to exclude someone from transplant. A review adds that it is not a bar to transplant, though transplant centres vary.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "against pleurodesis being used as a reason to exclude patients from lung transplantation"
+     },
+     {
+      "src": "S13",
+      "quote": "Previous pleural procedures are not a contraindication to future lung transplantation"
+     },
+     {
+      "src": "S13",
+      "quote": "but centres vary; thus, it is important to consult transplant physicians if there is a question of potential lung transplantation."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "How was the diagnosis confirmed, and do we need any more tests?",
+    "Is this sporadic LAM or linked to tuberous sclerosis complex, and should other family members be checked?",
+    "Have the kidneys and lymph system been scanned?",
+    "What signs should make us seek help straight away, such as sudden chest pain or breathlessness?"
+   ]
+  },
+  {
+   "when": "About treatment",
+   "qs": [
+    "Is sirolimus or another mTOR medicine right for me now, or should we keep watching?",
+    "What side effects should I look out for, and how will they be checked?",
+    "What would happen if my lung collapses, and would you suggest pleurodesis?",
+    "Are there any clinical trials or registries I could join?"
+   ]
+  },
+  {
+   "when": "Daily life and planning",
+   "qs": [
+    "What contraception is safe for me?",
+    "What should I know before thinking about pregnancy?",
+    "Is there any exercise or sport I should avoid?",
+    "Who can I talk to about the emotional side of living with LAM?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "Where LAM cells come from, and why LAM affects women so much more than men, are not yet understood.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "One of the biggest problems in treating LAM is that both the origin of the LAM cells and the mechanism of the sexual dimorphism in LAM are still not understood."
+    }
+   ]
+  },
+  {
+   "text": "The best time to start mTOR medicines, and how long to keep taking them, are unclear. Trials in milder disease are ongoing.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "It remains unclear when is the best time to commence mTOR therapy and trials are ongoing to determine their utility in milder disease."
+    },
+    {
+     "src": "S13",
+     "quote": "Duration of treatment is unclear"
+    }
+   ]
+  },
+  {
+   "text": "Current medicines steady the disease but do not make it go away. Studies are still needed to compare lower and standard doses.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "this drug and others in its class provide stabilization but not remission of LAM."
+    },
+    {
+     "src": "S15",
+     "quote": "Prospective studies comparing conventional and low-dose mTOR inhibitor regimens are necessary."
+    }
+   ]
+  },
+  {
+   "text": "No single test or feature can yet predict how LAM will progress in one person.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Currently, no single clinical or serological factor has been shown to predict prognosis."
+    }
+   ]
+  },
+  {
+   "text": "How useful the VEGF-D test is in men, or in women without lung cysts on CT, is unknown.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "The usefulness of serum VEGF-D testing in men or in women who do not have cystic lung disease on HRCT scan is unknown."
+    }
+   ]
+  },
+  {
+   "text": "Treatments aimed at female hormones have worked in the laboratory but have not been properly tested in people.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Therapies targeting female sex hormones have shown preclinical efficacy in animal and cell culture-based experiments, but have not been properly investigated clinically."
+    }
+   ]
+  }
+ ]
+}

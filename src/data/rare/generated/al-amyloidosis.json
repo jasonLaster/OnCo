@@ -1,0 +1,1385 @@
+{
+ "orpha": "85443",
+ "slug": "al-amyloidosis",
+ "name": "AL amyloidosis",
+ "synonyms": [
+  "Light-chain amyloidosis"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:85443",
+   "url": "https://www.orpha.net/en/disease/detail/85443",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Gertz 2005: Definition of organ involvement and treatment response in immunoglobulin light chain amyloidosis (AL): a consensus opinion from the 10th International Symposium on Amyloid and Amyloidosis, Tours, France, 18-22 April 2004",
+   "url": "https://doi.org/10.1002/ajh.20381",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Palladini 2020: Management of AL amyloidosis in 2020",
+   "url": "https://doi.org/10.1182/blood.2020006913",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Palladini 2016: What is new in diagnosis and management of light chain amyloidosis?",
+   "url": "https://doi.org/10.1182/blood-2016-01-629790",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Wechalekar 2023: Guidelines for non-transplant chemotherapy for treatment of systemic AL amyloidosis: EHA-ISA working group",
+   "url": "https://doi.org/10.1080/13506129.2022.2093635",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Dispenzieri 2015: Treatment of Immunoglobulin Light Chain Amyloidosis: Mayo Stratification of Myeloma and Risk-Adapted Therapy (mSMART) Consensus Statement",
+   "url": "https://doi.org/10.1016/j.mayocp.2015.06.009",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Merlini 2018: Systemic immunoglobulin light chain amyloidosis",
+   "url": "https://doi.org/10.1038/s41572-018-0034-3",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Merlini 2017: AL amyloidosis: from molecular mechanisms to targeted therapies",
+   "url": "https://doi.org/10.1182/asheducation-2017.1.1",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Gertz 2020: Immunoglobulin light chain amyloidosis: 2020 update on diagnosis, prognosis, and treatment",
+   "url": "https://doi.org/10.1002/ajh.25819",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Wechalekar 2022: AL Amyloidosis for Cardiologists: Awareness, Diagnosis, and Future Prospects: <i>JACC: CardioOncology</i> State-of-the-Art Review",
+   "url": "https://doi.org/10.1016/j.jaccao.2022.08.009",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Gertz 2018: Immunoglobulin light chain amyloidosis: 2018 Update on diagnosis, prognosis, and treatment",
+   "url": "https://doi.org/10.1002/ajh.25149",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Gertz 2016: Immunoglobulin light chain amyloidosis: 2016 update on diagnosis, prognosis, and treatment",
+   "url": "https://doi.org/10.1002/ajh.24433",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Kastritis 2021: Daratumumab-Based Treatment for Immunoglobulin Light-Chain Amyloidosis",
+   "url": "https://doi.org/10.1056/nejmoa2028631",
+   "kind": "study"
+  },
+  "S16": {
+   "label": "Skinner 2004: High-dose melphalan and autologous stem-cell transplantation in patients with AL amyloidosis: an 8-year study",
+   "url": "https://doi.org/10.7326/0003-4819-140-2-200401200-00008",
+   "kind": "study"
+  },
+  "S17": {
+   "label": "Palladini 2003: Serum N-terminal pro-brain natriuretic peptide is a sensitive marker of myocardial dysfunction in AL amyloidosis",
+   "url": "https://doi.org/10.1161/01.cir.0000068314.02595.b2",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Jaccard 2007: High-dose melphalan versus melphalan plus dexamethasone for AL amyloidosis",
+   "url": "https://doi.org/10.1056/nejmoa070484",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Comenzo 1998: Dose-intensive melphalan with blood stem-cell support for the treatment of AL (amyloid light-chain) amyloidosis: survival and responses in 25 patients",
+   "url": "https://doi.org/10.1182/blood.v91.10.3662",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Palladini 2020: Daratumumab plus CyBorD for patients with newly diagnosed AL amyloidosis: safety run-in results of ANDROMEDA",
+   "url": "https://doi.org/10.1182/blood.2019004460",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Wechalekar 2007: Safety and efficacy of risk-adapted cyclophosphamide, thalidomide, and dexamethasone in systemic AL amyloidosis",
+   "url": "https://doi.org/10.1182/blood-2006-07-035352",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Sanchorawala 2020: Safety, tolerability, and response rates of daratumumab in relapsed AL amyloidosis: results of a phase 2 study",
+   "url": "https://doi.org/10.1182/blood.2019004436",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Kastritis 2007: Treatment of light chain (AL) amyloidosis with the combination of bortezomib and dexamethasone",
+   "url": "https://doi.org/10.3324/haematol.11325",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "NCT04512235: A Study to Evaluate the Efficacy and Safety of CAEL-101 in Patients With Mayo Stage IIIa AL Amyloidosis (CARES)",
+   "url": "https://clinicaltrials.gov/study/NCT04512235",
+   "kind": "trial"
+  },
+  "S30": {
+   "label": "NCT06022939: Comparing Dara-VCD Chemotherapy Plus Stem Cell Transplant to Dara-VCD Chemotherapy Alone for People Who Have Newly Diagnosed AL Amyloidosis",
+   "url": "https://clinicaltrials.gov/study/NCT06022939",
+   "kind": "trial"
+  },
+  "S31": {
+   "label": "NCT07448779: Investigating the Pathogenic Role of N-glycosylation in AL Amyloidosis: Molecular Bases, Diagnosis, and Treatment",
+   "url": "https://clinicaltrials.gov/study/NCT07448779",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "NCT07524634: Dose Schedule Study of BCMA Bispecific Antibody, Elranatamab, for Newly Diagnosed Immunoglobulin Light Chain (AL) Amyloidosis",
+   "url": "https://clinicaltrials.gov/study/NCT07524634",
+   "kind": "trial"
+  },
+  "S34": {
+   "label": "NCT04504825: A Study to Evaluate the Efficacy and Safety of CAEL-101 in Patients With Mayo Stage IIIb AL Amyloidosis (CARES)",
+   "url": "https://clinicaltrials.gov/study/NCT04504825",
+   "kind": "trial"
+  },
+  "S35": {
+   "label": "NCT05898646: Daratumumab Maintenance Therapy for Improving Survival in Patients With Light Chain Amyloidosis, EMILIA Trial",
+   "url": "https://clinicaltrials.gov/study/NCT05898646",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT03315026: Siltuximab to Decrease Symptom Burden After Autologous Stem Cell Transplantation for Patients With Multiple Myeloma and AL Amyloidosis",
+   "url": "https://clinicaltrials.gov/study/NCT03315026",
+   "kind": "trial"
+  },
+  "S41": {
+   "label": "NCT07110844: Teclistamab-Daratumumab in AL Amyloidosis",
+   "url": "https://clinicaltrials.gov/study/NCT07110844",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "FDA label: Darzalex Faspro",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bb241af-4299-4373-8762-2d6709515db0",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "AL amyloidosis is a rare condition of adults. A small group of abnormal cells, usually plasma cells in the bone marrow, makes faulty proteins called light chains, which build up in organs as amyloid, most often harming the heart and kidneys. Treatment targets the abnormal cells.",
+  "evidence": [
+   {
+    "src": "S8",
+    "quote": "The rarity of the condition not only poses a challenge for making a prompt diagnosis"
+   },
+   {
+    "src": "S1",
+    "quote": "Age of onset: Adult."
+   },
+   {
+    "src": "S4",
+    "quote": "In amyloid light chain (AL) amyloidosis, a small B-cell clone, most commonly a plasma cell clone, produces monoclonal light chains that exert organ toxicity and deposit in tissue in the form of amyloid fibrils."
+   },
+   {
+    "src": "S29",
+    "quote": "AL (or light chain) amyloidosis begins in the bone marrow where abnormal proteins misfold and create free light chains that cannot be broken down."
+   },
+   {
+    "src": "S9",
+    "quote": "The disease is progressive and, accordingly, early diagnosis is vital to prevent irreversible organ damage, of which cardiac damage and renal damage predominate."
+   },
+   {
+    "src": "S4",
+    "quote": "Treatment targets the underlying clone and should be risk adapted to rapidly administer the most effective therapy patients can safely tolerate."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "AL amyloidosis is caused by misfolded immunoglobulin light chains made by a small B-cell clone, most commonly a plasma cell clone. The light chains aggregate into fibrils that deposit in tissues. Preclinical work shows the light chains are also directly toxic, especially to the heart. In 80% of cases the light chain is of the lambda subtype.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The most common systemic amyloidosis, light-chain (AL) amyloidosis, is caused by misfolded light chains produced by a small, dangerous B-cell clone."
+    },
+    {
+     "src": "S4",
+     "quote": "a small B-cell clone, most commonly a plasma cell clone, produces monoclonal light chains"
+    },
+    {
+     "src": "S12",
+     "quote": "producing amyloidogenic immunoglobulin (Ig) light chains that aggregate to form insoluble fibrils, which deposit in tissues and cause organ dysfunction."
+    },
+    {
+     "src": "S12",
+     "quote": "Preclinical studies demonstrated the proteotoxicity of the amyloidogenic light chains, especially in cardiac tissue."
+    },
+    {
+     "src": "S12",
+     "quote": "In 80% of cases, the amyloidogenic light chain is the λ subtype."
+    }
+   ]
+  },
+  {
+   "text": "The heart is the organ most often involved: more than 75% of patients have symptoms of cardiac infiltration at diagnosis. Other common presentations are nephropathy (over 60%), hepatomegaly (over 50%), neuropathy (10% to 20%), macroglossia (17%) and periorbital purpura (15%). Symptoms are usually recognised late. They are always preceded by a detectable monoclonal gammopathy and raised organ biomarkers, so presymptomatic diagnosis is possible.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The heart is the most commonly involved organ in AL amyloidosis, with >75% of patients exhibiting symptoms of cardiac amyloid infiltration at diagnosis."
+    },
+    {
+     "src": "S12",
+     "quote": "other common presentations at diagnosis among patients with AL amyloidosis include nephropathy (>60% of patients), hepatomegaly (>50% of patients), neuropathy (10%-20% of patients), macroglossia (17% of patients), and periorbital purpura (15% of patients)."
+    },
+    {
+     "src": "S4",
+     "quote": "Organ involvement determines the clinical manifestations, but symptoms are usually recognized late."
+    },
+    {
+     "src": "S4",
+     "quote": "However, symptoms are always preceded by a detectable monoclonal gammopathy and by elevated biomarkers of organ involvement, and hematologists can screen subjects who have known monoclonal gammopathy for amyloid organ dysfunction and damage, allowing for a presymptomatic diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis needs Congo red-positive tissue, followed by mandatory confirmation that the amyloid is made of light chains. Laser capture mass spectrometry is the gold standard for this. Fat pad and bone marrow biopsies together identify 85% of patients. Separating AL from other types of amyloidosis, particularly wild-type ATTR in older patients, is essential.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Tissue biopsy stained with Congo red demonstrating amyloid deposits with apple-green birefringence is required for diagnosis."
+    },
+    {
+     "src": "S11",
+     "quote": "Verification that amyloid is composed of immunoglobulin light chains is mandatory. The gold standard is laser capture mass spectroscopy."
+    },
+    {
+     "src": "S12",
+     "quote": "Combination of abdominal fat and bone marrow biopsies will identify 85% of patients with AL amyloidosis."
+    },
+    {
+     "src": "S12",
+     "quote": "This has become even more important with increasing recognition of cardiac amyloidosis in older patients (differential diagnosis between wild-type transthyretin [ATTR] and AL amyloidosis)."
+    }
+   ]
+  },
+  {
+   "text": "Treatment targets the underlying clone and should be risk-adapted. The EHA-ISA guideline recommends daratumumab-VCD for most untreated patients, with VCD or VMDex where daratumumab is unavailable. It also says all patients should be considered for clinical trials. In the ANDROMEDA trial of 388 patients, haematological complete response was 53.3% with daratumumab added, against 18.1% without. Only about 20% of patients are eligible for stem cell transplant.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Treatment targets the underlying clone and should be risk adapted to rapidly administer the most effective therapy patients can safely tolerate."
+    },
+    {
+     "src": "S7",
+     "quote": "Daratumumab-VCD is recommended from most untreated patients (VCD or VMDex if daratumumab is unavailable)."
+    },
+    {
+     "src": "S7",
+     "quote": "All patients with AL amyloidosis should be considered for clinical trials where available."
+    },
+    {
+     "src": "S15",
+     "quote": "A total of 388 patients underwent randomization."
+    },
+    {
+     "src": "S15",
+     "quote": "The percentage of patients who had a hematologic complete response was significantly higher in the daratumumab group than in the control group (53.3% vs. 18.1%)"
+    },
+    {
+     "src": "S15",
+     "quote": "ANDROMEDA ClinicalTrials.gov number, NCT03201965."
+    },
+    {
+     "src": "S11",
+     "quote": "Stem cell transplant (SCT) is preferred, but only 20% of patients are eligible."
+    }
+   ]
+  },
+  {
+   "text": "Close monitoring of haematological response lets non-responders be moved promptly to rescue treatment. Organ improvement lags behind, with a median of 10.4 months. Only 25% to 50% of patients achieve an organ response on current chemotherapy. At relapse, treatment choice depends on the depth and duration of the first response, use of a drug class not used before, and the patient's fitness and organ damage.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Close monitoring of hematologic response is vital to shifting nonresponders to rescue treatments."
+    },
+    {
+     "src": "S12",
+     "quote": "Improved organ function is usually delayed by several months (median 10.4 months), and only 25% to 50% of all patients treated with current chemotherapy regimens achieve an organ response."
+    },
+    {
+     "src": "S7",
+     "quote": "At relapse, the two guiding principles are the depth and duration of initial response, use of a class of agents not previously exposed as well as the limitation imposed by patients' fitness/frailty and end organ damage."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "AL amyloidosis is rare. Worldwide, about 1 to 9 in every 100 000 people have it. In Western countries, about 1 new case arises per 100,000 people each year.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: 1-9 / 100 000."
+    },
+    {
+     "src": "S8",
+     "quote": "Immunoglobulin light chain amyloidosis (AL amyloidosis) has an incidence of approximately 1 case per 100,000 person-years in Western countries."
+    }
+   ],
+   "value": "1-9 / 100 000"
+  },
+  {
+   "text": "The middle (median) age at diagnosis is about 65 years. It is slightly more common in men.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "slightly more common in men, with a median age at diagnosis of about 65 years."
+    }
+   ],
+   "value": "About 65 years"
+  },
+  {
+   "text": "The heart is the organ most often affected. More than 75% of people have heart symptoms when they are diagnosed.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The heart is the most commonly involved organ in AL amyloidosis, with >75% of patients exhibiting symptoms of cardiac amyloid infiltration at diagnosis."
+    }
+   ],
+   "value": ">75% heart"
+  },
+  {
+   "text": "From the first symptoms, it typically takes about 2 years to reach the right diagnosis.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "A median time from symptom onset to correct diagnosis of about 2 years"
+    }
+   ],
+   "value": "About 2 years"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "These can be signs of a reaction to the medicine, and severe reactions can be life-threatening. Most happen on the day of the injection, but a few come later. Tell the medical team straight away.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "Both systemic administration-related reactions, including severe or life-threatening reactions, and local injection-site reactions can occur with DARZALEX FASPRO."
+    },
+    {
+     "src": "S42",
+     "quote": "Severe reactions include hypoxia, dyspnea, hypertension, and tachycardia, and ocular adverse reactions, including choroidal effusion, acute myopia, and acute angle closure glaucoma."
+    },
+    {
+     "src": "S42",
+     "quote": "Other signs and symptoms of systemic administration-related reactions may include respiratory symptoms, such as bronchospasm, nasal congestion, cough, throat irritation, allergic rhinitis, and wheezing, as well as anaphylactic reaction, pyrexia, chest pain, pruritus, chills, vomiting, nausea, hypotension, and blurred vision."
+    },
+    {
+     "src": "S42",
+     "quote": "Of the 283 systemic administration-related reactions that occurred in 135 patients, 240 (85%) occurred on the day of DARZALEX FASPRO administration. Delayed systemic administration-related reactions have occurred in 1% of the patients."
+    }
+   ],
+   "sign": "Breathing difficulty, wheezing, chest pain or sudden blurred vision during or after a daratumumab injection"
+  },
+  {
+   "text": "This medicine can cause serious infections. The label says signs of infection should be watched for and treated, so tell the team promptly.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "DARZALEX FASPRO can cause serious and fatal infections. Monitor patients for signs and symptoms of infection and treat appropriately."
+    }
+   ],
+   "sign": "Signs of infection while having daratumumab treatment"
+  },
+  {
+   "text": "Heart rhythm problems are a known complication when the heart is affected. Some types can be very serious, so get medical help quickly.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Common cardiovascular complications include atrial or ventricular (less common, but often fatal) arrhythmia, heart failure, embolism, stroke, and conduction delays, including advanced degrees of atrioventricular block."
+    }
+   ],
+   "sign": "A racing, irregular or very slow heartbeat"
+  }
+ ],
+ "how": [
+  {
+   "text": "A small group of identical abnormal cells (a 'clone'), most often plasma cells, begins in the bone marrow and makes a single type of protein called a light chain.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "In amyloid light chain (AL) amyloidosis, a small B-cell clone, most commonly a plasma cell clone, produces monoclonal light chains that exert organ toxicity and deposit in tissue in the form of amyloid fibrils."
+    },
+    {
+     "src": "S29",
+     "quote": "AL (or light chain) amyloidosis begins in the bone marrow"
+    }
+   ]
+  },
+  {
+   "text": "These light chains are misfolded, meaning they have the wrong shape.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The most common systemic amyloidosis, light-chain (AL) amyloidosis, is caused by misfolded light chains produced by a small, dangerous B-cell clone."
+    }
+   ]
+  },
+  {
+   "text": "The misfolded light chains stick together into tiny fibres called amyloid. The fibres build up in organs and stop them working properly.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "producing amyloidogenic immunoglobulin (Ig) light chains that aggregate to form insoluble fibrils, which deposit in tissues and cause organ dysfunction."
+    }
+   ]
+  },
+  {
+   "text": "Early laboratory (preclinical) research has shown that the light chains can also harm tissue directly, especially the heart.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Preclinical studies demonstrated the proteotoxicity of the amyloidogenic light chains, especially in cardiac tissue."
+    }
+   ]
+  },
+  {
+   "text": "Which symptoms appear depends on which organs are affected. Symptoms are often noticed late.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Organ involvement determines the clinical manifestations, but symptoms are usually recognized late."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Before symptoms start, there is always an abnormal antibody protein in the blood (a 'monoclonal gammopathy'). There are also raised blood markers of organ strain. This means it can sometimes be found early.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "However, symptoms are always preceded by a detectable monoclonal gammopathy and by elevated biomarkers of organ involvement, and hematologists can screen subjects who have known monoclonal gammopathy for amyloid organ dysfunction and damage, allowing for a presymptomatic diagnosis."
+    }
+   ],
+   "age": "Adults with a known monoclonal gammopathy",
+   "title": "Before any symptoms"
+  },
+  {
+   "text": "It begins in adulthood. In one small study of 25 people chosen for transplant, ages ranged from 29 to 60.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult."
+    },
+    {
+     "src": "S21",
+     "quote": "We enrolled 25 patients with a median age of 48 years (range, 29-60), all of whom had biopsy-proven amyloidosis with clonal plasma cell disorders."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Younger adults"
+  },
+  {
+   "text": "The middle (median) age at diagnosis is about 65 years.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "slightly more common in men, with a median age at diagnosis of about 65 years."
+    }
+   ],
+   "age": "Around 65",
+   "title": "Typical age at diagnosis"
+  },
+  {
+   "text": "It typically takes about 2 years from the first symptoms to the right diagnosis. Diagnosis within 6 months of symptoms starting is linked to better outcomes.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "A median time from symptom onset to correct diagnosis of about 2 years"
+    },
+    {
+     "src": "S12",
+     "quote": "Rapid accurate diagnosis within 6 months of symptom onset correlated positively with survival, whereas diagnostic delay (>6 months) correlated with poor survival."
+    }
+   ],
+   "age": "Any adult age",
+   "title": "After the first symptoms"
+  }
+ ],
+ "body": [
+  {
+   "text": "Amyloid thickens the walls of both main pumping chambers of the heart. The heart becomes stiff and cannot relax well. Its pumping strength (ejection fraction) often stays normal until late on. Heart failure is very common.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "In patients with AL amyloidosis, amyloid infiltration results in symmetrical biventricular wall thickening with nondilated or small ventricles. Ejection fraction is typically normal until late disease stage."
+    },
+    {
+     "src": "S12",
+     "quote": "Initial infiltration in the left ventricle is characterized by impaired relaxation, which then invariably progresses to typical restrictive physiology."
+    },
+    {
+     "src": "S1",
+     "quote": "Congestive heart failure: Very frequent (99-80%)."
+    }
+   ],
+   "part": "Heart",
+   "name": "Stiff, thickened heart"
+  },
+  {
+   "text": "Heart rhythm problems, slowed electrical signals in the heart, clots and stroke can happen.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Common cardiovascular complications include atrial or ventricular (less common, but often fatal) arrhythmia, heart failure, embolism, stroke, and conduction delays, including advanced degrees of atrioventricular block."
+    }
+   ],
+   "part": "Heart",
+   "name": "Heart rhythm and related problems"
+  },
+  {
+   "text": "More than 60% of people have kidney involvement at diagnosis. This often causes protein to leak into the urine, sometimes enough to cause swelling (nephrotic syndrome).",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "other common presentations at diagnosis among patients with AL amyloidosis include nephropathy (>60% of patients)"
+    },
+    {
+     "src": "S1",
+     "quote": "Proteinuria: Frequent (79-30%). Nephrotic syndrome: Frequent (79-30%)."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney damage and protein in the urine"
+  },
+  {
+   "text": "More than 50% of people have an enlarged liver when diagnosed.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "hepatomegaly (>50% of patients)"
+    }
+   ],
+   "part": "Liver",
+   "name": "Enlarged liver"
+  },
+  {
+   "text": "About 10% to 20% of people have nerve damage (neuropathy). When the nerves that control automatic body functions are affected, blood pressure can drop on standing (orthostatic hypotension). This can be very disabling.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "neuropathy (10%-20% of patients)"
+    },
+    {
+     "src": "S12",
+     "quote": "Orthostatic hypotension, a highly debilitating symptom experienced by patients with AL amyloidosis as a consequence of autonomic neuropathy"
+    }
+   ],
+   "part": "Nerves",
+   "name": "Nerve damage and dizziness on standing"
+  },
+  {
+   "text": "An enlarged tongue (macroglossia) and bruising around the eyes (periorbital purpura) are strong clues to AL amyloidosis. Each happens in only about 15% of people.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Although macroglossia and periorbital purpura are considered pathognomonic for AL amyloidosis, they occur in only about 15% of patients."
+    }
+   ],
+   "part": "Tongue and skin",
+   "name": "Large tongue and bruising around the eyes"
+  },
+  {
+   "text": "Poor absorption of food and weight loss are common. Diarrhoea or constipation happens occasionally.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Weight loss: Frequent (79-30%). Malabsorption: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Diarrhea: Occasional (29-5%). Constipation: Occasional (29-5%)."
+    }
+   ],
+   "part": "Gut",
+   "name": "Digestion and weight"
+  },
+  {
+   "text": "Tiredness (fatigue) is very common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Fatigue: Very frequent (99-80%)."
+    }
+   ],
+   "part": "Whole body",
+   "name": "Tiredness"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Specialists say close checks of the blood response to treatment are vital. They allow a switch to another treatment in good time if the first is not working.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Close monitoring of hematologic response is vital to shifting nonresponders to rescue treatments."
+    },
+    {
+     "src": "S5",
+     "quote": "Staging systems and response assessment based on biomarkers facilitate the design and conduction of clinical trials, guide the therapeutic strategy, and allow the timely identification of refractory patients to be switched to rescue therapy."
+    }
+   ],
+   "organ": "Blood (the abnormal cell clone)",
+   "test": "Blood marker tests of how well treatment is working",
+   "who": "Haematology team",
+   "start": "Not stated in the sources",
+   "repeat": "Close monitoring; no set interval is given in the sources"
+  },
+  {
+   "text": "People known to have an abnormal antibody protein (MGUS) can be screened for early organ damage. This can find AL amyloidosis before symptoms start.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Screening of early organ damage based on biomarkers can help identify patients with monoclonal gammopathy of undetermined significance who are developing AL amyloidosis before they become symptomatic."
+    }
+   ],
+   "organ": "Organs that amyloid can affect",
+   "test": "Blood markers of early organ damage",
+   "who": "Haematologist",
+   "start": "When a monoclonal gammopathy (MGUS) is already known",
+   "repeat": "Not stated in the sources"
+  },
+  {
+   "text": "An international expert panel agreed shared rules for deciding which organs are involved and whether treatment is helping. Centres can use them to measure progress in the same way.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We report criteria that centers can now use to define organ involvement and uniform response criteria for reporting outcomes in patients with light-chain AL."
+    }
+   ],
+   "organ": "Each involved organ",
+   "test": "Agreed definitions of organ involvement and treatment response",
+   "who": "Specialist amyloidosis centres",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the sources"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Doctors should strongly suspect it when heart failure comes with other unexplained problems. These include nerve damage, bleeding, carpal tunnel syndrome, protein in the urine, diarrhoea, an enlarged liver, a large tongue or bruising around the eyes.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Suspicion of amyloidosis should be very high when a patient presents with heart failure combined with a constellation of unexplained extracardiac symptoms such as neuropathy, bleeding, carpal tunnel syndrome, nephrotic syndrome, proteinuria, diarrhea, hepatomegaly, peripheral and autonomic neuropathy, macroglossia, and periorbital purpura."
+    }
+   ]
+  },
+  {
+   "text": "Blood and urine tests look for the abnormal light chain. If none is found, AL amyloidosis is less likely.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The combination of these assays can be very effective in detecting amyloidogenic light chain in most patients with AL amyloidosis. The absence of a detectable monoclonal protein in the serum and urine by immunofixation electrophoresis and serum FLC assays makes AL amyloidosis less likely."
+    }
+   ]
+  },
+  {
+   "text": "A small tissue sample (biopsy) stained with a dye called Congo red is needed to confirm amyloid. A sample of tummy fat is quick and safe, but a negative result does not rule the condition out. Fat and bone marrow samples together find 85% of cases.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Congo red staining of a tissue biopsy sample is required for confirmation of the diagnosis. Abdominal fat pad biopsies are a fast and safe option to detect amyloid deposits. Although the presence of amyloid deposits by Congo red staining in fat pad confirms the diagnosis of amyloidosis, their absence does not rule out disease."
+    },
+    {
+     "src": "S12",
+     "quote": "Combination of abdominal fat and bone marrow biopsies will identify 85% of patients with AL amyloidosis."
+    }
+   ]
+  },
+  {
+   "text": "Finding amyloid is not enough on its own. The lab must also confirm that it is made of light chains. A test called laser capture mass spectrometry is the gold standard for this.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Recognize that a tissue diagnosis of amyloidosis does not indicate whether the amyloid is systemic or of immunoglobulin light chain origin."
+    },
+    {
+     "src": "S11",
+     "quote": "Verification that amyloid is composed of immunoglobulin light chains is mandatory. The gold standard is laser capture mass spectroscopy."
+    }
+   ]
+  },
+  {
+   "text": "Some tests can miss it. In people with abnormal light chain tests, a special nuclear heart scan (a PYP or DPD scan) that shows no uptake rules out another type (ATTR) but does not rule out AL amyloidosis. There is no route to diagnosis that avoids a biopsy. A heart MRI scan may not show changes early on.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Conversely, among patients who present with abnormal results on serum protein electrophoresis or FLC assays, no cardiac uptake on 99m Tc-pyrophosphate or 99m Tc-3-diphosphono-1,2-propanodicarboxylic acid scan can only exclude cardiac ATTR amyloidosis but crucially does not rule out cardiac AL amyloidosis."
+    },
+    {
+     "src": "S12",
+     "quote": "PYP = 99m Tc-pyrophosphate"
+    },
+    {
+     "src": "S12",
+     "quote": "Indeed, in AL amyloidosis, a full nonbiopsy path to diagnosis does not exist."
+    },
+    {
+     "src": "S12",
+     "quote": "Cardiac magnetic resonance imaging (CMR) offers accurate information regarding the heart"
+    },
+    {
+     "src": "S12",
+     "quote": "it may not be suggestive in patients with early involvement of the heart by AL amyloidosis (ie, the absence of LGE on CMR does not rule out early cardiac involvement)"
+    }
+   ]
+  },
+  {
+   "text": "A blood test called NT-proBNP is a sensitive marker of heart strain from this condition. This finding comes from a study of 152 people.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "NT-proBNP was quantified at diagnosis in 152 consecutive patients"
+    },
+    {
+     "src": "S17",
+     "quote": "NT-proBNP appeared to be the most sensitive index of myocardial dysfunction and the most powerful prognostic determinant in AL amyloidosis."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "In a survey of patients and carers, about 44% were first diagnosed and treated for an unrelated heart muscle disease. A heart MRI scan is sensitive for telling AL amyloidosis apart from other heart muscle diseases.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "A survey of patients and caregivers indicated that about 44% of patients initially were misdiagnosed and treated as having unrelated cardiomyopathy"
+    },
+    {
+     "src": "S12",
+     "quote": "Cardiac magnetic resonance imaging (CMR) offers accurate information regarding the heart"
+    },
+    {
+     "src": "S12",
+     "quote": "although CMR is sensitive for distinguishing AL from other cardiomyopathies"
+    }
+   ],
+   "name": "Other heart muscle diseases (cardiomyopathies)"
+  },
+  {
+   "text": "This is another kind of amyloid that affects the heart, especially in older people. Tests that show which protein the amyloid is made of are needed to tell the two apart.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "It is critical to identify the type of amyloid fibril to avoid misdiagnosis and initiation of incorrect or inappropriate treatment, which could have disastrous consequences for a patient. This has become even more important with increasing recognition of cardiac amyloidosis in older patients (differential diagnosis between wild-type transthyretin [ATTR] and AL amyloidosis)."
+    }
+   ],
+   "name": "Transthyretin (ATTR) amyloidosis"
+  },
+  {
+   "text": "An abnormal light chain in blood or urine tests can also be found in other conditions. These include MGUS, multiple myeloma, some slow-growing lymphomas and Waldenström macroglobulinaemia. A tissue sample (biopsy) stained with a dye called Congo red is needed to confirm the diagnosis.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Positive results in these assays would indicate the presence of a monoclonal gammopathy of undetermined significance, multiple myeloma, indolent B cell lymphoma, Waldenström macroglobulinemia, or AL amyloidosis."
+    },
+    {
+     "src": "S12",
+     "quote": "Congo red staining of a tissue biopsy sample is required for confirmation of the diagnosis."
+    }
+   ],
+   "name": "MGUS, myeloma and related blood conditions"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Approved in the US for newly diagnosed AL amyloidosis in this combination, and recommended by a guideline for most untreated people. In a trial of 388 people, a complete blood response was seen in 53.3% of those given daratumumab, against 18.1% without it.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "light chain (AL) amyloidosis in combination with bortezomib, cyclophosphamide and dexamethasone in newly diagnosed patients."
+    },
+    {
+     "src": "S7",
+     "quote": "Daratumumab-VCD is recommended from most untreated patients (VCD or VMDex if daratumumab is unavailable)."
+    },
+    {
+     "src": "S15",
+     "quote": "A total of 388 patients underwent randomization."
+    },
+    {
+     "src": "S15",
+     "quote": "The percentage of patients who had a hematologic complete response was significantly higher in the daratumumab group than in the control group (53.3% vs. 18.1%)"
+    },
+    {
+     "src": "S42",
+     "quote": "DARZALEX FASPRO is not indicated and is not recommended for the treatment of patients with light chain (AL) amyloidosis who have NYHA Class IIIB or Class IV cardiac disease or Mayo Stage IIIB outside of controlled clinical trials"
+    },
+    {
+     "src": "S42",
+     "quote": "Cardiac Toxicity in Patients with Light Chain (AL) Amyloidosis : Monitor patients with cardiac involvement more frequently for cardiac adverse reactions and administer supportive care as appropriate."
+    },
+    {
+     "src": "S42",
+     "quote": "Both systemic administration-related reactions, including severe or life-threatening reactions, and local injection-site reactions can occur with DARZALEX FASPRO."
+    },
+    {
+     "src": "S42",
+     "quote": "DARZALEX FASPRO can cause serious and fatal infections."
+    }
+   ],
+   "name": "Daratumumab with hyaluronidase (Darzalex Faspro), given with bortezomib, cyclophosphamide and dexamethasone",
+   "use": "First treatment for adults newly diagnosed with AL amyloidosis",
+   "watch": "Not recommended outside trials for people with very advanced heart disease. People with heart involvement need closer heart monitoring. Reactions to the injection and serious infections can happen.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Bortezomib is the backbone of treatment for people who cannot have a transplant. In a small study of eighteen people given bortezomib with dexamethasone, 94% of those who could be assessed had a blood response.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Bortezomib can improve the depth of response after transplantation and is the backbone of treatment of patients who are not eligible for transplantation."
+    },
+    {
+     "src": "S27",
+     "quote": "Eighteen patients, including seven who had relapsed or progressed after previous therapies were treated with BD."
+    },
+    {
+     "src": "S27",
+     "quote": "Among evaluable patients, 94% had a hematologic response and 44% a hematologic complete response"
+    },
+    {
+     "src": "S27",
+     "quote": "Neurotoxicity, fatigue, peripheral edema, constipation and exacerbation of postural hypotension were manageable although necessitated dose adjustment or treatment discontinuation in 11 patients."
+    },
+    {
+     "src": "S12",
+     "quote": "Most of the current chemotherapy regimens include dexamethasone (or other corticosteroids) as a key component. However, it is poorly tolerated, often causing worsening of heart failure, fatigue, increased skin fragility"
+    },
+    {
+     "src": "S12",
+     "quote": "Current guidelines recommend a combination of cyclophosphamide, bortezomib, and dexamethasone (CyBorD) and daratumumab as the preferred first-line anti-PCD therapy"
+    }
+   ],
+   "name": "Bortezomib-based treatment (such as CyBorD: cyclophosphamide, bortezomib and dexamethasone)",
+   "use": "Treating the abnormal cells, especially for people who cannot have a transplant",
+   "watch": "Nerve problems, tiredness, swelling, constipation and worse dizziness on standing, sometimes needing dose changes or stopping. Dexamethasone can be poorly tolerated and can worsen heart failure.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of twenty-two people who had been treated before, 86% had a very good or complete blood response.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "Twenty-two patients with previously treated AL amyloidosis were enrolled."
+    },
+    {
+     "src": "S26",
+     "quote": "Hematologic complete and very-good-partial response occurred in 86% of patients."
+    },
+    {
+     "src": "S26",
+     "quote": "The most common grade ≥3 adverse events included respiratory infections (n = 4; 18%) and atrial fibrillation (n = 4, 18%)."
+    },
+    {
+     "src": "S12",
+     "quote": "Patients who present with significant neuropathy can be treated with regimens that avoid bortezomib and use daratumumab monotherapy."
+    },
+    {
+     "src": "S4",
+     "quote": "Patients with relapsed/refractory disease are generally treated with immune-modulatory drugs, but daratumumab is also an effective option."
+    }
+   ],
+   "name": "Daratumumab on its own",
+   "use": "Disease that has come back, or people with significant nerve damage who need to avoid bortezomib",
+   "watch": "Serious chest infections and an irregular heartbeat (atrial fibrillation) each affected 18% of people in the study.",
+   "standing": "In use"
+  },
+  {
+   "text": "Only about 20% of people are eligible. In one report, 73% of people having a transplant as their first treatment had a very good or complete blood response.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Stem cell transplant (SCT) is preferred, but only 20% of patients are eligible."
+    },
+    {
+     "src": "S12",
+     "quote": "Among patients receiving ASCT as first-line therapy to treat AL amyloidosis, 73% exhibited complete response (CR) or very good partial response (VGPR) as determined by hematologic response criteria"
+    },
+    {
+     "src": "S12",
+     "quote": "The criteria for ASCT are very strict to minimize treatment-related mortality"
+    },
+    {
+     "src": "S14",
+     "quote": "Requirements for safe SCT include systolic blood pressure >90 mmHg, troponin T <0.06 ng mL21, age <70 years, and serum creatinine 1.7 mg dL21."
+    },
+    {
+     "src": "S16",
+     "quote": "patients with cardiomyopathy had the highest mortality rates"
+    }
+   ],
+   "name": "High-dose melphalan with autologous stem cell transplant",
+   "use": "Treating the abnormal cells in carefully selected people",
+   "watch": "Strict eligibility rules are used because of serious treatment risks. The rules include being under 70 and having adequate blood pressure. Risks are highest for people with heart involvement.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of 75 people, 74% of the 65 who could be assessed had a blood response.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "We report the use of a risk-adapted oral regimen of cyclophosphamide, thalidomide, and dexamethasone (CTD) or attenuated CTD (CTDa) in 75 patients with advanced AL amyloidosis, including 44 patients with clonal relapse after prior therapy."
+    },
+    {
+     "src": "S23",
+     "quote": "A hematologic response occurred in 48 (74%) of 65 evaluable patients"
+    },
+    {
+     "src": "S23",
+     "quote": "Toxicity necessitating cessation of therapy occurred in 8%"
+    }
+   ],
+   "name": "Cyclophosphamide, thalidomide and dexamethasone (CTD)",
+   "use": "Treating the abnormal cells, including at relapse",
+   "watch": "Side effects led 8% of people to stop treatment.",
+   "standing": "In use"
+  },
+  {
+   "text": "A review says it may be useful in this group.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Ixazomib may be useful in patients with relapsed disease who have not been previously exposed to a proteasome inhibitor."
+    }
+   ],
+   "name": "Ixazomib",
+   "use": "Relapsed disease in people not previously given this type of medicine (a proteasome inhibitor)",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A look back at past cases suggests it may work for this group.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Results from a retrospective analysis show that venetoclax may be effective among patients with AL amyloidosis with a t(11:14) translocation and refractory to standard anti-PCD treatment"
+    },
+    {
+     "src": "S7",
+     "quote": "Targeted agents like venetoclax need urgent prospective evaluation."
+    }
+   ],
+   "name": "Venetoclax",
+   "use": "Hard-to-treat disease in people whose abnormal cells carry a specific genetic change, t(11;14)",
+   "watch": "Guidelines say it urgently needs proper forward-looking studies.",
+   "standing": "In use"
+  },
+  {
+   "text": "Compression garments and medicines such as midodrine or droxidopa can help.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Orthostatic hypotension, a highly debilitating symptom experienced by patients with AL amyloidosis as a consequence of autonomic neuropathy, can be managed by adjunct supportive treatment, including wearing compression garments and medications such as midodrine or droxidopa."
+    },
+    {
+     "src": "S12",
+     "quote": "Although fludrocortisone may help some patients, it often causes fluid retention and is often not well tolerated."
+    }
+   ],
+   "name": "Support for low blood pressure on standing",
+   "use": "Dizziness from low blood pressure when standing up",
+   "watch": "Fludrocortisone often causes fluid retention and is often not well tolerated.",
+   "standing": "In use"
+  },
+  {
+   "text": "A very slow heartbeat may need a pacemaker.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Bradyarrhythmia may require implantation of pacemakers, but the role of cardiac resynchronization devices remains unclear."
+    },
+    {
+     "src": "S12",
+     "quote": "However, in patients with AL amyloidosis with advanced cardiomyopathy, hypotension is common, and β-blockers and angiotensin-converting enzyme inhibitors are poorly tolerated and can be dangerous."
+    },
+    {
+     "src": "S12",
+     "quote": "Hypotension can also severely limit hemodialysis, which is essential for patients with renal involvement."
+    }
+   ],
+   "name": "Heart support, including pacemakers",
+   "use": "Managing heart problems",
+   "watch": "Some usual heart failure medicines (beta-blockers and ACE inhibitors) are poorly tolerated and can be dangerous in advanced heart amyloid. Low blood pressure can also limit kidney dialysis.",
+   "standing": "In use"
+  },
+  {
+   "text": "Early studies found no dose-limiting side effects, and it could be given with standard treatment. Two large (phase 3) trials in people with serious heart involvement are now running but no longer taking new people.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The phase 2 study ( NCT04304144 ) confirmed that there were no dose-limiting toxicities up to 1,000 mg/m 2 and that it could be administered with CyBorD or CyBorD plus daratumumab."
+    },
+    {
+     "src": "S29",
+     "quote": "Status: ACTIVE_NOT_RECRUITING. Phase: PHASE3. Tests: CAEL-101, Placebo"
+    },
+    {
+     "src": "S34",
+     "quote": "Status: ACTIVE_NOT_RECRUITING. Phase: PHASE3. Tests: CAEL-101, Placebo"
+    }
+   ],
+   "name": "CAEL-101",
+   "use": "An antibody aimed at removing amyloid deposits, given alongside standard treatment",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "It is no longer being studied.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Dezamizumab, another such agent, is no longer being investigated."
+    }
+   ],
+   "name": "Dezamizumab",
+   "use": "An antibody aimed at amyloid deposits",
+   "watch": "",
+   "standing": "Stopped"
+  },
+  {
+   "text": "A trial is testing whether it can produce deep remissions and organ recovery, and is comparing two dosing schedules.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "The purpose of this study is to evaluate whether elranatamab, a type of immunotherapy drug, can produce deep remissions and organ recovery in people with newly diagnosed AL amyloidosis, and to compare two different dosing schedules."
+    },
+    {
+     "src": "S33",
+     "quote": "It is not approved by the Food and Drug Administration (FDA) for use in AL amyloidosis."
+    }
+   ],
+   "name": "Elranatamab",
+   "use": "An immune treatment for newly diagnosed AL amyloidosis",
+   "watch": "It is not approved by the FDA for AL amyloidosis.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing whether this combination is effective and safe.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "The purpose of this study is to investigate whether teclistamab-daratumumab combination is effective and safe in AL amyloidosis."
+    }
+   ],
+   "name": "Teclistamab with daratumumab",
+   "use": "Treating AL amyloidosis",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is comparing shorter and longer courses of maintenance treatment.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "This phase II trial compares shorter-duration versus longer-duration maintenance therapy with daratumumab for improving survival in patients who have received initial treatment with daratumumab for light chain (AL) amyloidosis."
+    }
+   ],
+   "name": "Daratumumab maintenance",
+   "use": "Continuing treatment after a first course of daratumumab",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is comparing Dara-VCD followed by a transplant with Dara-VCD alone.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "This phase III trial compares the effect of adding a stem cell transplant with melphalan after completing chemotherapy with daratumumab, cyclophosphamide, bortezomib and dexamethasone (Dara-VCD) versus chemotherapy with Dara-VCD alone for treating patients with newly diagnosed amyloid light chain (AL) amyloidosis."
+    }
+   ],
+   "name": "Dara-VCD with or without a stem cell transplant",
+   "use": "Newly diagnosed AL amyloidosis",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing whether it reduces symptoms and improves recovery straight after a transplant.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "this study will investigate if blocking IL-6 with an agent called siltuximab, administered before and after transplant, will decrease the symptom burden after transplant to improve quality of life and recovery in the immediate post-transplant period."
+    }
+   ],
+   "name": "Siltuximab around transplant",
+   "use": "Easing symptoms after a stem cell transplant",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Orphanet, a rare disease database, lists its inheritance as 'not applicable' and says it starts in adults. It is a disorder of a group of identical abnormal plasma cells, a type of blood cell.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult.\nInheritance: Not applicable."
+    },
+    {
+     "src": "S11",
+     "quote": "Immunoglobulin light chain amyloidosis is a clonal, nonproliferative plasma cell disorder in which fragments of immunoglobulin light or heavy chain are deposited in tissues."
+    }
+   ],
+   "q": "Is AL amyloidosis inherited?"
+  },
+  {
+   "text": "Possibly. A study looking back at past cases suggests that a medicine called venetoclax may work for some people whose abnormal cells carry a change called t(11:14), when standard treatment has not worked. This hints that genetic changes in the abnormal cells may play a role in how treatment works.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Results from a retrospective analysis show that venetoclax may be effective among patients with AL amyloidosis with a t(11:14) translocation and refractory to standard anti-PCD treatment, suggesting that genetics may play a role in response."
+    }
+   ],
+   "q": "Do genes inside the abnormal cells matter?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Heart involvement has the biggest effect on quality of life. This includes physical health, work, and emotional health such as low mood (depression).",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Patients with cardiac involvement experience the greatest impact on all aspects of quality of life (QoL), including physical health, work productivity, and emotional health, which includes depression and role limitation, compared with patients with involvement of other organs."
+    }
+   ],
+   "title": "Work, mood and daily life"
+  },
+  {
+   "text": "Daratumumab can harm an unborn baby, so women who could become pregnant are advised to use effective contraception. Lenalidomide, thalidomide and pomalidomide can cause birth defects. Women are advised not to breastfeed when daratumumab is given with these medicines.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "Embryo-Fetal Toxicity : Can cause fetal harm. Advise pregnant women of the potential risk to a fetus and advise females of reproductive potential to use effective contraception."
+    },
+    {
+     "src": "S42",
+     "quote": "lenalidomide, thalidomide and pomalidomide may cause birth defects and death of the unborn child"
+    },
+    {
+     "src": "S42",
+     "quote": "Because of the potential for serious adverse reactions in the breastfed child when DARZALEX FASPRO is administered with lenalidomide, thalidomide or pomalidomide, advise women not to breastfeed during treatment with DARZALEX FASPRO."
+    }
+   ],
+   "title": "Pregnancy and breastfeeding"
+  },
+  {
+   "text": "Dizziness on standing can be very disabling. Compression garments may help. A simple 6-minute walk test can show improvements in physical function.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Orthostatic hypotension, a highly debilitating symptom experienced by patients with AL amyloidosis as a consequence of autonomic neuropathy, can be managed by adjunct supportive treatment, including wearing compression garments"
+    },
+    {
+     "src": "S12",
+     "quote": "The 6-minute walk test is a simple method to determine improvements in physical function"
+    }
+   ],
+   "title": "Movement and getting about"
+  },
+  {
+   "text": "Gut symptoms can be hard to manage. Current medicines and diet changes are not always enough.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "In addition, there is a huge unmet need for supportive care among patients with comorbid gastrointestinal symptoms, for whom the current drugs and dietary modifications are not sufficient."
+    }
+   ],
+   "title": "Eating and digestion"
+  },
+  {
+   "text": "The middle (median) age at diagnosis is about 65. Being under 70 is listed as one of the requirements for a safe stem cell transplant.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "with a median age at diagnosis of about 65 years."
+    },
+    {
+     "src": "S14",
+     "quote": "Requirements for safe SCT include systolic blood pressure >90 mmHg, troponin T <0.06 ng mL21, age <70 years, and serum creatinine 1.7 mg dL21."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "How common is an enlarged tongue?",
+   "a": {
+    "text": "Orphanet lists an enlarged tongue (macroglossia) as very rare.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Macroglossia: Very rare (<4-1%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "A review says about 17% of people have an enlarged tongue (macroglossia) when they are diagnosed.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "other common presentations at diagnosis among patients with AL amyloidosis include nephropathy (>60% of patients), hepatomegaly (>50% of patients), neuropathy (10%-20% of patients), macroglossia (17% of patients)"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is a stem cell transplant better than other treatment?",
+   "a": {
+    "text": "Older sources call transplant the preferred treatment for people who meet the criteria.",
+    "evidence": [
+     {
+      "src": "S21",
+      "quote": "Dose-intensive therapy should currently be considered as the preferred therapy for patients with AL amyloidosis who meet functional criteria for autologous transplantation."
+     },
+     {
+      "src": "S11",
+      "quote": "Stem cell transplant (SCT) is preferred, but only 20% of patients are eligible."
+     }
+    ]
+   },
+   "b": {
+    "text": "A randomised trial with fifty people in each group found high-dose melphalan with a stem cell transplant was not better than melphalan with dexamethasone. A review says transplant does not appear to have an advantage over chemotherapy, especially for people having daratumumab.",
+    "evidence": [
+     {
+      "src": "S18",
+      "quote": "Fifty patients were enrolled in each group."
+     },
+     {
+      "src": "S18",
+      "quote": "The outcome of treatment of AL amyloidosis with high-dose melphalan plus autologous stem-cell rescue was not superior to the outcome with standard-dose melphalan plus dexamethasone."
+     },
+     {
+      "src": "S12",
+      "quote": "Furthermore, ASCT does not appear to have an advantage over chemotherapy, especially among patients receiving daratumumab."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is any medicine approved for AL amyloidosis?",
+   "a": {
+    "text": "One study report said no treatments were approved for AL amyloidosis, and that cyclophosphamide, bortezomib and dexamethasone (CyBorD) was considered the standard of care.",
+    "evidence": [
+     {
+      "src": "S22",
+      "quote": "Although no therapies are approved for light chain (AL) amyloidosis, cyclophosphamide, bortezomib, and dexamethasone (CyBorD) is considered standard of care."
+     }
+    ]
+   },
+   "b": {
+    "text": "The US label for Darzalex Faspro now includes newly diagnosed AL amyloidosis, in combination with other medicines.",
+    "evidence": [
+     {
+      "src": "S42",
+      "quote": "light chain (AL) amyloidosis in combination with bortezomib, cyclophosphamide and dexamethasone in newly diagnosed patients."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Which organs are affected, and how badly?",
+    "How was the type of amyloid confirmed?",
+    "Is this centre experienced with AL amyloidosis, or should we be referred to a specialist centre?",
+    "Could a stem cell transplant be an option?"
+   ]
+  },
+  {
+   "when": "Starting treatment",
+   "qs": [
+    "Which treatment do you recommend, and why is it right for us?",
+    "What side effects should we watch for, and who do we call if they happen?",
+    "How will we know if the treatment is working?",
+    "Is there a clinical trial we could join?"
+   ]
+  },
+  {
+   "when": "Living with it day to day",
+   "qs": [
+    "What can help with dizziness, swelling or tiredness?",
+    "Are there any medicines we should avoid?",
+    "What support is there for mood, work and family life?",
+    "How often will we need check-ups after treatment ends?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is not known what role daratumumab plays in longer-term (maintenance) treatment.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "However, it is not known what role daratumumab may play in the maintenance therapy period of patients with AL amyloidosis."
+    }
+   ]
+  },
+  {
+   "text": "Experts do not agree on which first treatment is best, or on when the blood response should be measured.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "At present, although treatment guidelines exist, there is no consensus on which regimen should be used as first-line treatment."
+    },
+    {
+     "src": "S12",
+     "quote": "There also is no consensus on the timing of hematologic response assessment."
+    }
+   ]
+  },
+  {
+   "text": "Current treatments stop new amyloid forming but do not remove amyloid already in organs. Effective treatment for advanced heart involvement is still needed.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Thus, current therapies prevent further amyloid formation and deposition, with no treatment for the organ damage that has already occurred prior to treatment initiation"
+    },
+    {
+     "src": "S9",
+     "quote": "However, effective therapies for patients with advanced cardiac involvement are an unmet need."
+    }
+   ]
+  },
+  {
+   "text": "The role of some heart devices (cardiac resynchronisation devices) is unclear. There are no agreed standards for supportive care.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Bradyarrhythmia may require implantation of pacemakers, but the role of cardiac resynchronization devices remains unclear."
+    },
+    {
+     "src": "S12",
+     "quote": "At present, there are no consensus standards for supportive care."
+    }
+   ]
+  },
+  {
+   "text": "There are no agreed ways to measure treatment response in the gut or nerves.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "There are no established criteria for response to treatment for other organs, such as the gastrointestinal system, or for the neuropathy often experienced by patients."
+    }
+   ]
+  },
+  {
+   "text": "What makes a particular light chain likely to form amyloid is still not understood.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "The amyloidogenicity of LCs is encrypted in their sequence, yet molecular determinants of LC pathogenicity remain obscure."
+    }
+   ]
+  }
+ ]
+}

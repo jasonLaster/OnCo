@@ -1,0 +1,1085 @@
+{
+ "orpha": "842",
+ "slug": "testicular-seminomatous-germ-cell-tumor",
+ "name": "Testicular seminomatous germ cell tumor",
+ "synonyms": [
+  "Seminoma of testis",
+  "Seminomatous germ cell tumor of testis",
+  "Testicular seminoma"
+ ],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:842",
+   "url": "https://www.orpha.net/en/disease/detail/842",
+   "kind": "orphanet"
+  },
+  "S6": {
+   "label": "Duncan 1987: The management of testicular seminoma: Edinburgh 1970-1981",
+   "url": "https://doi.org/10.1038/bjc.1987.87",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Marko 2017: Testicular Seminoma and Its Mimics: From the Radiologic Pathology Archives",
+   "url": "https://doi.org/10.1148/rg.2017160164",
+   "kind": "review"
+  },
+  "S8": {
+   "label": "Aydin 2020: Contemporary management of early stage testicular seminoma",
+   "url": "https://doi.org/10.21037/tau.2019.09.32",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Passarelli 2024: Contemporary surgical management of testicular seminoma",
+   "url": "https://doi.org/10.21037/tcr-24-241",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Rosen 2023: Advances in radiation therapy for testicular seminoma",
+   "url": "https://doi.org/10.1007/s00345-023-04674-8",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Soon 2019: Exploring the spectrum of late effects following radical orchidectomy for stage I testicular seminoma: a systematic review of the literature",
+   "url": "https://doi.org/10.1007/s00520-018-4492-7",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Yerram 2017: Testicular seminoma: oncologic rationale and role of surgery in treatment",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28949942/",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Kailavasan 2025: Is primary retroperitoneal lymph node dissection the way forward for patients with testicular seminoma and limited retroperitoneal metastases?",
+   "url": "https://doi.org/10.1016/j.urolonc.2025.01.016",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Liu 2025: Primary retroperitoneal lymph node dissection in stage II testicular seminoma: a systematic review",
+   "url": "https://doi.org/10.1111/bju.16536",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Gomez 2026: Effectiveness and safety of salvage therapy in residual retroperitoneal masses in advanced testicular seminoma: A systematic review",
+   "url": "https://doi.org/10.1177/03915603261467519",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Jones 2005: Randomized trial of 30 versus 20 Gy in the adjuvant treatment of stage I Testicular Seminoma: a report on Medical Research Council Trial TE18, European Organisation for the Research and Treatment of Cancer Trial 30942 (ISRCTN18525328)",
+   "url": "https://doi.org/10.1200/jco.2005.08.003",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Classen 2003: Radiotherapy for stages IIA/B testicular seminoma: final report of a prospective multicenter clinical trial",
+   "url": "https://doi.org/10.1200/jco.2003.06.065",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Daneshmand 2023: Surgery in Early Metastatic Seminoma: A Phase II Trial of Retroperitoneal Lymph Node Dissection for Testicular Seminoma With Limited Retroperitoneal Lymphadenopathy",
+   "url": "https://doi.org/10.1200/jco.22.00624",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Centola 1994: Effect of low-dose testicular irradiation on sperm count and fertility in patients with testicular seminoma",
+   "url": "https://doi.org/10.1002/j.1939-4640.1994.tb00507.x",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Aparicio 2011: Risk-adapted treatment in clinical stage I testicular seminoma: the third Spanish Germ Cell Cancer Group study",
+   "url": "https://doi.org/10.1200/jco.2011.36.0503",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Krege 2006: Single agent carboplatin for CS IIA/B testicular seminoma. A phase II study of the German Testicular Cancer Study Group (GTCSG)",
+   "url": "https://doi.org/10.1093/annonc/mdj039",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Wagner 2024: Prognostic Factors for Relapse in Patients With Clinical Stage I Testicular Seminoma: A Nationwide, Population-Based Cohort Study",
+   "url": "https://doi.org/10.1200/jco.23.00959",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Incrocci 2002: Treatment outcome, body image, and sexual functioning after orchiectomy and radiotherapy for Stage I-II testicular seminoma",
+   "url": "https://doi.org/10.1016/s0360-3016(02)02849-3",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Caffo 2001: Quality of life after radiotherapy for early-stage testicular seminoma",
+   "url": "https://doi.org/10.1016/s0167-8140(00)00264-4",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Yavetz 1997: Pregnancy resulting from frozen-thawed embryos achieved by intracytoplasmic injection of cryopreserved sperm cells extracted from an orchidectomized, seminoma-bearing testis, causing obstructive azoospermia",
+   "url": "https://doi.org/10.1093/humrep/12.12.2836",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "NCT03067181: Active Surveillance, Bleomycin, Etoposide, Carboplatin or Cisplatin in Treating Pediatric and Adult Patients With Germ Cell Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT03067181",
+   "kind": "trial"
+  },
+  "S32": {
+   "label": "NCT05345158: R-RPLND as First-line Treatment for Clinical Stage IIA/B Testicular Seminoma",
+   "url": "https://clinicaltrials.gov/study/NCT05345158",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "NCT07218913: Testing the Addition of Pedmark to Cisplatin Chemotherapy for Reducing Drug-Induced Ear Damage in Men With Stage II-III Metastatic Testicular Germ Cell Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT07218913",
+   "kind": "trial"
+  },
+  "S34": {
+   "label": "NCT02537548: Retroperitoneal Lymph Node Dissection in Treating Patients With Testicular Seminoma",
+   "url": "https://clinicaltrials.gov/study/NCT02537548",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Testicular seminoma is the most common type of cancer that starts in the testicle. It usually shows up as a painless lump. It is treated by removing the affected testicle, and it can very often be cured, even when it has spread.",
+  "evidence": [
+   {
+    "src": "S7",
+    "quote": "Testicular seminoma is the most common malignant tumor of the testis. It classically manifests as a painless mass."
+   },
+   {
+    "src": "S7",
+    "quote": "Testicular seminoma is treated with radical inguinal orchiectomy and is highly curable even at advanced stages of disease."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Seminoma makes up about 60% of testicular germ cell tumours. Testicular cancer is the most common solid cancer in males aged 15 to 44. In Europe, Orphanet gives a yearly incidence of between 1 and 9 in every hundred thousand people.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "seminomas, which encompasses about 60% of all GCTs"
+    },
+    {
+     "src": "S9",
+     "quote": "Testis cancer is the most common solid malignancy in young males aged 15 to 44 years"
+    },
+    {
+     "src": "S1",
+     "quote": "Annual incidence, Europe: 1-9 / 100 000."
+    }
+   ]
+  },
+  {
+   "text": "Seminoma spreads in a predictable way: first to the retroperitoneal lymph nodes, then to the lungs or other organs. It is very sensitive to radiotherapy and to platinum-based chemotherapy. Staging uses the AJCC TNMS system, which includes serum markers. On the IGCCCG system, seminoma is classed as either good-risk or intermediate-risk.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Dissemination patterns for metastatic testicular cancer are predictable and reproducible, initially metastasizing to the retroperitoneum before disseminating to the lungs or other viscera. Seminomas are exquisitely sensitive to radiation therapy and platinum-based chemotherapy."
+    },
+    {
+     "src": "S9",
+     "quote": "Testicular cancers are staged according to the American Joint Committee on Cancer (AJCC) staging system, which is derived from the TNMS (tumor, node, metastasis, serum markers) Staging Classification"
+    },
+    {
+     "src": "S9",
+     "quote": "In general, patients with seminoma are classified as either good-risk or intermediate-risk."
+    }
+   ]
+  },
+  {
+   "text": "For stage I disease, the AUA and NCCN guidelines prefer surveillance after radical orchiectomy. About 80-85% of men do not relapse. Men who do relapse have cancer-specific survival similar to men given treatment up front. For men at higher risk of relapse, alternatives that lower that risk are 1-2 cycles of single-agent carboplatin or radiotherapy.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "According to the American Urological Association (AUA) and the National Comprehensive Cancer Network (NCCN) clinical practice guidelines on Testicular Cancer, surveillance is the preferred management approach after radical orchiectomy"
+    },
+    {
+     "src": "S9",
+     "quote": "Approximately 80-85% of men presenting with early stage (clinical stage I) seminoma will not experience a relapse after radical orchiectomy alone."
+    },
+    {
+     "src": "S9",
+     "quote": "cancer-specific survival after subsequent treatment is similar to those treated with up-front chemotherapy or radiation"
+    },
+    {
+     "src": "S9",
+     "quote": "For those at higher risk of relapse, one or two cycles of single-agent carboplatin or radiation therapy are alternative options to reduce the risk of relapse."
+    }
+   ]
+  },
+  {
+   "text": "For stage IIA/IIB disease, the established options are radiotherapy, three cycles of BEP, or four cycles of EP. Because of the long-term toxicities of these treatments, primary retroperitoneal lymph node dissection (RPLND) has been proposed for selected patients and tested in prospective trials (SEMS, PRIMETEST, COTRIMS).",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "For patients with early disseminated seminoma (clinical stage IIA and IIB), radiation therapy or chemotherapy with three cycles of bleomycin, etoposide, cisplatin (BEP) or four cycles of etoposide and cisplatin (EP) are well-established options with excellent cure rates."
+    },
+    {
+     "src": "S9",
+     "quote": "Because of the long-term toxicities related to these traditional therapies, primary RPLND has been proposed for well selected patients with low-volume metastatic seminoma and its efficacy and safety have been confirmed in several prospective clinical trials (SEMS, COTRIMS, PRIMETEST)"
+    }
+   ]
+  },
+  {
+   "text": "Good-risk patients receive 3 cycles of BEP or 4 cycles of EP. Intermediate-risk patients receive 4 cycles of BEP, or 4 cycles of VIP if they cannot tolerate bleomycin. Residual masses larger than 3 cm are assessed with FDG-PET at least 6 to 8 weeks after chemotherapy ends.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "For patients with good-risk disease, 3 cycles of BEP or 4 cycles of EP are appropriate primary induction chemotherapy regimens. Patients with intermediate-risk disease should receive 4 cycles of BEP or 4 cycles of cisplatin, etoposide, ifosfamide (VIP) in patients who cannot tolerate bleomycin."
+    },
+    {
+     "src": "S9",
+     "quote": "For patients with a residual mass greater than 3 cm, a fludeoxyglucose (FDG)-positron emission tomography (PET) scan should be performed at least 6 to 8 weeks after the last cycle of chemotherapy was completed."
+    }
+   ]
+  },
+  {
+   "text": "Survivors treated with chemotherapy or radiotherapy have a higher risk of cardiovascular disease (1.5-6-fold) and of second cancers.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Survivors of testicular cancer treated with chemotherapy or radiotherapy face increased risks of cardiovascular disease (1.5-6-fold) and secondary malignancies (twice as likely for solid cancers and 5 times for leukemia)."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Seminomas make up about 60% of germ cell tumours of the testicle. The rest are called non-seminomas.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "seminomas, which encompasses about 60% of all GCTs and non-seminomas, which comprise the remaining 40%"
+    }
+   ],
+   "value": "About 60%"
+  },
+  {
+   "text": "In Europe, between 1 and 9 in every hundred thousand people are diagnosed each year.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Annual incidence, Europe: 1-9 / 100 000."
+    }
+   ],
+   "value": "1-9 per hundred thousand"
+  },
+  {
+   "text": "About 80-85% of men with early-stage seminoma (stage I) do not have the cancer come back after the operation alone.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Approximately 80-85% of men presenting with early stage (clinical stage I) seminoma will not experience a relapse after radical orchiectomy alone."
+    }
+   ],
+   "value": "80-85%"
+  },
+  {
+   "text": "Testicular cancer is the most common solid cancer in males aged 15 to 44.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Testis cancer is the most common solid malignancy in young males aged 15 to 44 years"
+    }
+   ],
+   "value": "15-44"
+  }
+ ],
+ "urgent": [],
+ "how": [
+  {
+   "text": "Testicular germ cell tumours come in two main types, which are treated differently. Seminoma is one type. The other is called non-seminoma.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Testicular germ cell tumors (GCTs) are divided into two distinct histologic categories with differing managements strategies: seminomas, which encompasses about 60% of all GCTs and non-seminomas, which comprise the remaining 40%"
+    }
+   ]
+  },
+  {
+   "text": "It usually shows up as a lump in the testicle that does not hurt.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "It classically manifests as a painless mass."
+    }
+   ]
+  },
+  {
+   "text": "If it spreads, it usually goes first to the lymph nodes at the back of the tummy (the retroperitoneum). Lymph nodes are small glands that are part of the body's defences.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "The retroperitoneum is the space in the body behind the intestines that is typically the first place that seminoma spreads."
+    }
+   ]
+  },
+  {
+   "text": "Later, it can spread to the lungs or other organs. The pattern of spread is predictable.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Dissemination patterns for metastatic testicular cancer are predictable and reproducible, initially metastasizing to the retroperitoneum before disseminating to the lungs or other viscera."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Seminoma starts in adulthood.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "When it starts"
+  },
+  {
+   "text": "Testicular cancer is the most common solid cancer in males aged 15 to 44. In a review of 385 men who had lymph node surgery for stage II seminoma, the average age was 37, with a range of 20 to 64.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Testis cancer is the most common solid malignancy in young males aged 15 to 44 years"
+    },
+    {
+     "src": "S14",
+     "quote": "Six studies involving 385 patients were analysed"
+    },
+    {
+     "src": "S14",
+     "quote": "The patients' mean (range) age was 37 (20-64) years."
+    }
+   ],
+   "age": "15 to 44 years",
+   "title": "Young men"
+  },
+  {
+   "text": "Spermatocytic tumour used to be called spermatocytic seminoma, but it is a separate tumour. It affects older men than classic seminoma does, and it tends to grow slowly.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Spermatocytic tumor, formerly known as spermatocytic seminoma, accounts for only 1% of testicular tumors. It is distinct from classic seminoma, with unique histologic, molecular, and genetic features. It affects an older patient population than classic seminoma and demonstrates indolent clinical behavior."
+    }
+   ],
+   "age": "Older men",
+   "title": "A different tumour in older men"
+  }
+ ],
+ "body": [
+  {
+   "text": "The tumour usually shows up as a lump in the testicle that does not hurt.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "It classically manifests as a painless mass."
+    }
+   ],
+   "part": "Testicle",
+   "name": "Painless lump"
+  },
+  {
+   "text": "About 20% of men with seminoma have stage II disease. This means lymph nodes at the back of the abdomen are enlarged, but the cancer has not spread further.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Of men presenting with seminoma, approximately 20% will have clinical stage (CS) II disease, characterized by enlarged retroperitoneal lymph nodes without further metastasis."
+    }
+   ],
+   "part": "Lymph nodes in the abdomen",
+   "name": "Enlarged lymph nodes"
+  },
+  {
+   "text": "In stage III, the cancer has spread further away, for example to the lungs or other organs, or to lymph nodes outside the usual area.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "those with distant metastasis or non-regional lymph node involvement are categorized as AJCC stage III"
+    },
+    {
+     "src": "S9",
+     "quote": "initially metastasizing to the retroperitoneum before disseminating to the lungs or other viscera"
+    }
+   ],
+   "part": "Lungs and other organs",
+   "name": "Distant spread"
+  },
+  {
+   "text": "A review looked at men treated with the operation alone. Their sperm counts were lower than other men of the same age at first, but were back to normal when checked again 5 years later.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Sperm counts were initially lower than an age-matched cohort; however, counts normalised when re-assessed 5 years later."
+    }
+   ],
+   "part": "Fertility",
+   "name": "Sperm counts"
+  },
+  {
+   "text": "Chemotherapy and radiotherapy can raise the risk of heart and blood vessel disease later in life. One study of 990 men found this risk was 2.3 to 4.8 times higher than in men treated with surgery alone.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "In their cohort of 990 patients, the risk of atherosclerotic disease was 2.3-, 2.6-, and 4.8-fold higher for radiotherapy, chemotherapy, or combination therapy, respectively, when compared to patients managed with surgery alone."
+    }
+   ],
+   "part": "Heart and blood vessels",
+   "name": "Late effects of treatment"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "The main test is an ultrasound scan of the testicle, using high-frequency sound waves. On ultrasound, seminomas usually look like an evenly dark area.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Radiologic evaluation with high-frequency ultrasonography (US) is critical for diagnosis. Seminomas are usually homogeneously hypoechoic masses at US."
+    }
+   ]
+  },
+  {
+   "text": "When the picture is unclear, an MRI scan can help show whether the lump is inside the testicle. A CT scan is used to check whether nearby lymph nodes are enlarged, and by how much.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "In challenging cases, magnetic resonance (MR) imaging may help confirm that a mass is intratesticular and provide data for local staging. Computed tomography (CT) provides valuable information for staging, including the presence and size of retroperitoneal lymph nodes."
+    }
+   ]
+  },
+  {
+   "text": "After the testicle is removed, treatment depends on what the tumour looks like under a microscope and on staging, which means finding out whether it has spread. Staging can use CT scans and blood tests called tumour markers.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Management following radical orchiectomy is dictated by histologic diagnosis, pathologic stage of the primary tumor, and clinical staging of the retroperitoneum and beyond to exclude regional and/or metastatic disease."
+    },
+    {
+     "src": "S18",
+     "quote": "Staging comprised computed tomography of the chest, abdomen, and pelvis as well as analysis of tumor markers alpha-fetoprotein and beta human chorionic gonadotropin."
+    }
+   ]
+  },
+  {
+   "text": "Several other conditions, both harmless and cancerous, can look like seminoma on scans. After chemotherapy, a PET scan can sometimes suggest live tumour in a leftover lump when there is none. Recent studies found that only 23% to 67% of PET results suggesting tumour were correct.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Several neoplastic and nonneoplastic conditions may mimic testicular seminoma at imaging."
+    },
+    {
+     "src": "S9",
+     "quote": "However, more recent studies have found FDG-PET imaging to have a low PPV for vital tumor in residual masses post chemotherapy in those with metastatic seminoma, with PPVs ranging from 23% to 67%, despite a high sensitivity and NPV"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "These are the other main type of testicular germ cell tumour, and they can look similar on scans. They are treated quite differently, so telling them apart matters.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Malignant mimics include nonseminomatous germ cell tumors, lymphoma, and metastases."
+    },
+    {
+     "src": "S12",
+     "quote": "Testicular cancer is a highly curable disease that can be broadly classified as either seminomatous or nonseminomatous; the management and treatment of the 2 forms vary widely."
+    }
+   ],
+   "name": "Non-seminoma germ cell tumours"
+  },
+  {
+   "text": "Lymphoma (a blood cancer) and cancer that has spread from another part of the body can look like seminoma on scans.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Malignant mimics include nonseminomatous germ cell tumors, lymphoma, and metastases."
+    }
+   ],
+   "name": "Lymphoma or cancer spread from elsewhere"
+  },
+  {
+   "text": "Several harmless conditions can look like seminoma on scans. These include loss of blood supply to part of the testicle, a bruise-like collection of blood, infection, a type of cyst, sarcoidosis and some other tumours. A radiology review describes the scan features that help tell them apart.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Benign mimics include segmental infarction, hematoma, infection, epidermoid cyst, adrenal rests, sarcoidosis, splenogonadal fusion, and sex cord-stromal tumors."
+    },
+    {
+     "src": "S7",
+     "quote": "These conditions are individually reviewed with emphasis on features that allow differentiation from seminoma."
+    }
+   ],
+   "name": "Harmless conditions"
+  },
+  {
+   "text": "This rare tumour used to be called spermatocytic seminoma. It looks different under the microscope, affects older men and tends to grow slowly.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Spermatocytic tumor, formerly known as spermatocytic seminoma, accounts for only 1% of testicular tumors. It is distinct from classic seminoma, with unique histologic, molecular, and genetic features. It affects an older patient population than classic seminoma and demonstrates indolent clinical behavior."
+    }
+   ],
+   "name": "Spermatocytic tumour"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "The affected testicle is removed through a cut in the groin. This is the standard first treatment. For early-stage disease, about 80-85% of men need nothing more.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Testicular seminoma is treated with radical inguinal orchiectomy and is highly curable even at advanced stages of disease."
+    },
+    {
+     "src": "S9",
+     "quote": "Approximately 80-85% of men presenting with early stage (clinical stage I) seminoma will not experience a relapse after radical orchiectomy alone."
+    }
+   ],
+   "name": "Radical inguinal orchiectomy (removal of the testicle)",
+   "use": "First treatment for everyone",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "For stage I, close follow-up after the operation, instead of more treatment, is now standard. American guidelines (AUA and NCCN) prefer it. About 15-20% of men have the cancer come back. When it does, their results after treatment are similar to men who had treatment straight away.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "close observation after radical orchiectomy is now considered standard of care for clinical stage (CS) IA/IB seminoma"
+    },
+    {
+     "src": "S9",
+     "quote": "According to the American Urological Association (AUA) and the National Comprehensive Cancer Network (NCCN) clinical practice guidelines on Testicular Cancer, surveillance is the preferred management approach after radical orchiectomy"
+    },
+    {
+     "src": "S9",
+     "quote": "For the 15% to 20% of patients who relapse on initial surveillance, cancer-specific survival after subsequent treatment is similar to those treated with up-front chemotherapy or radiation"
+    }
+   ],
+   "name": "Active surveillance",
+   "use": "Stage I after the operation",
+   "watch": "The cancer comes back in about 15-20% of men, and they then need further treatment.",
+   "standing": "In use"
+  },
+  {
+   "text": "One or two cycles after the operation are an option for men at higher risk. About 95% of men given one cycle, and 97% given two, were free of relapse at 5 years.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "For those at higher risk of relapse, one or two cycles of single-agent carboplatin or radiation therapy are alternative options to reduce the risk of relapse."
+    },
+    {
+     "src": "S9",
+     "quote": "The 5-year relapse-free survival rates for patients who receive 1 or 2 cycles of adjuvant single-agent carboplatin is about 95% and 97%, respectively"
+    },
+    {
+     "src": "S9",
+     "quote": "the intermediate- and long-term risks from single-agent carboplatin are not yet known"
+    }
+   ],
+   "name": "Carboplatin (single-agent chemotherapy)",
+   "use": "Lowering the chance of the cancer coming back in stage I",
+   "watch": "Its risks in the medium and long term are not yet known.",
+   "standing": "In use"
+  },
+  {
+   "text": "A large trial in stage I found that relapse results with radiotherapy were similar to those with carboplatin. In a trial of 625 men, a lower dose (20 Gy) worked about as well as 30 Gy, and men got back to work sooner. In a trial of 87 men with stage IIA/IIB, 95.3% (IIA) and 88.9% (IIB) were free of relapse at 6 years. Guidelines now strongly prefer surveillance to radiotherapy for stage I.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "In a large randomized phase III trial comparing carboplatin to radiation therapy for men with stage I seminoma, 4-year relapse rates between chemotherapy versus radiation were similar (97.7% versus 96.7%, respectively)"
+    },
+    {
+     "src": "S17",
+     "quote": "From 1995 to 1998, 625 patients were randomly assigned to treatment."
+    },
+    {
+     "src": "S17",
+     "quote": "Treatment with 20 Gy in 10 fractions is unlikely to produce relapse rates more than 3% higher than for standard 30 Gy radiation therapy"
+    },
+    {
+     "src": "S17",
+     "quote": "Reductions in morbidity enable patients to return to work more rapidly."
+    },
+    {
+     "src": "S18",
+     "quote": "Median time to follow-up of 87 assessable patients was 70 months."
+    },
+    {
+     "src": "S18",
+     "quote": "Actuarial relapse-free survival at 6 years was 95.3% (95% confidence interval [CI], 88.9% to 100%) and 88.9% (95% CI, 74.4% to 100%) for stage IIA and IIB groups, respectively."
+    },
+    {
+     "src": "S10",
+     "quote": "as guidelines now \"strongly prefer\" surveillance instead of adjuvant RT for CS I disease"
+    },
+    {
+     "src": "S9",
+     "quote": "However, the risk of secondary malignancies in patients receiving radiotherapy for stage I seminoma is well documented"
+    },
+    {
+     "src": "S27",
+     "quote": "During irradiation, almost half of patients experienced nausea and 19% nausea and vomiting."
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "Stage I (now less often), and stage IIA/IIB",
+   "watch": "Radiotherapy has a well-documented risk of second cancers. Sickness during treatment is common.",
+   "standing": "In use"
+  },
+  {
+   "text": "The usual courses are three cycles of BEP or four of EP. In a study of 72 men with stage IIA/IIB, 100% (IIA) and 87% (IIB) had no growth of the cancer at 5 years.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "For patients with good-risk disease, 3 cycles of BEP or 4 cycles of EP are appropriate primary induction chemotherapy regimens."
+    },
+    {
+     "src": "S9",
+     "quote": "Garcia-del-Muro et al. prospectively evaluated 72 patients, 18 with stage IIA and 54 with stage IIB disease, to assess response to platinum-based chemotherapy regimens."
+    },
+    {
+     "src": "S9",
+     "quote": "After a median follow-up of 71.5 months, the 5-year progression-free survival (PFS) rates for men with stage IIA or IIB disease were 100% and 87%, respectively."
+    },
+    {
+     "src": "S13",
+     "quote": "Survivors of testicular cancer treated with chemotherapy or radiotherapy face increased risks of cardiovascular disease (1.5-6-fold) and secondary malignancies (twice as likely for solid cancers and 5 times for leukemia)."
+    },
+    {
+     "src": "S33",
+     "quote": "Cisplatin-induced ototoxicity remains a major concern in adult patients with germ cell tumors as nearly four out of five patients develop hearing loss after treatment."
+    }
+   ],
+   "name": "BEP or EP chemotherapy (bleomycin, etoposide, cisplatin)",
+   "use": "Stage IIA/IIB and good-risk advanced seminoma",
+   "watch": "Later in life, it raises the risk of heart and blood vessel disease and of second cancers. Cisplatin often causes hearing loss.",
+   "standing": "In use"
+  },
+  {
+   "text": "Men at intermediate risk usually get 4 cycles of BEP. Four cycles of VIP is used instead for men who cannot tolerate bleomycin.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Patients with intermediate-risk disease should receive 4 cycles of BEP or 4 cycles of cisplatin, etoposide, ifosfamide (VIP) in patients who cannot tolerate bleomycin."
+    }
+   ],
+   "name": "VIP chemotherapy (cisplatin, etoposide, ifosfamide)",
+   "use": "Intermediate-risk advanced seminoma when bleomycin cannot be given",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "This is an operation to remove the lymph nodes at the back of the abdomen. In the SEMS trial of 55 men, 81% were free of recurrence at 2 years. Everyone whose cancer came back was disease-free after more treatment.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "A total of 55 patients were enrolled"
+    },
+    {
+     "src": "S19",
+     "quote": "With a median (IQR) follow-up of 33 months (12.0-61.6), 12 patients experienced recurrence, with a 2-year RFS of 81% and a recurrence rate of 22%."
+    },
+    {
+     "src": "S19",
+     "quote": "At last follow-up, all patients who experienced a recurrence were disease-free"
+    },
+    {
+     "src": "S19",
+     "quote": "four patients experienced long-term complications including incisional hernia (1) and anejaculation (3)"
+    },
+    {
+     "src": "S14",
+     "quote": "Recurrence is more common than with standard treatment, but long-term survival and functional data are limited, although promising."
+    }
+   ],
+   "name": "Primary retroperitoneal lymph node dissection (RPLND)",
+   "use": "Low-volume stage IIA/IIB, as an alternative to chemotherapy or radiotherapy",
+   "watch": "The cancer comes back more often than after standard treatment. A few men lose the ability to ejaculate normally (3 of 55 in the SEMS trial).",
+   "standing": "In trials"
+  },
+  {
+   "text": "About half of leftover lumps shrink away by themselves within a year. Lumps over 3 cm are checked with a PET scan. If the scan looks worrying, the options are surgery, if it can be done, or more chemotherapy. Most leftover lumps (about 90%) contain only dead tissue.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Residual mass can be detected in at least 40% of patients, however, with surveillance alone 50% will spontaneously resolve in the following year"
+    },
+    {
+     "src": "S9",
+     "quote": "For patients with a residual mass greater than 3 cm, a fludeoxyglucose (FDG)-positron emission tomography (PET) scan should be performed at least 6 to 8 weeks after the last cycle of chemotherapy was completed."
+    },
+    {
+     "src": "S9",
+     "quote": "The management for residual masses deemed concerning on imaging for viable tumor is either surgical treatment with RPLND, if feasible, or salvage chemotherapy."
+    },
+    {
+     "src": "S9",
+     "quote": "Typically, 90% of residual masses in this setting are histologically necrosis with only 10% composed of viable GCT."
+    },
+    {
+     "src": "S9",
+     "quote": "Complete resections in this setting are reported in only up to 75% of patients"
+    },
+    {
+     "src": "S15",
+     "quote": "Evidence on the management of post-chemotherapy residual retroperitoneal masses in advanced seminoma is limited and of low certainty."
+    }
+   ],
+   "name": "Treatment of leftover lumps after chemotherapy",
+   "use": "Lumps that remain after chemotherapy for advanced seminoma",
+   "watch": "The surgery is difficult, and the whole lump is removed in only up to 75% of men. The evidence on how best to treat these lumps is limited.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of 108 men, 81% had a complete response, but the researchers concluded that carboplatin alone does not reliably get rid of cancer in the lymph nodes.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "single agent carboplatin at a dose of AUC 7 mg.min/ml every 4 weeks for three cycles in stage IIA (n=51) or four cycles in stage IIB (n=57) was given to 108 patients with previously untreated seminoma stage IIA/B."
+    },
+    {
+     "src": "S23",
+     "quote": "A complete response (CR) was achieved by 88/108 (81%) patients"
+    },
+    {
+     "src": "S23",
+     "quote": "Four cycles of single agent carboplatin AUC 7 do not safely eradicate retroperitoneal metastases in patients with stage IIA/B seminoma."
+    }
+   ],
+   "name": "Carboplatin alone for stage IIA/IIB",
+   "use": "Studied for spread to lymph nodes",
+   "watch": "It does not safely clear cancer from the lymph nodes.",
+   "standing": "In trials"
+  },
+  {
+   "text": "This trial, which is recruiting, is testing keyhole (minimally invasive) robotic surgery on the lymph nodes as a first treatment for stage IIA/IIB seminoma, as an alternative to chemotherapy, radiotherapy or open surgery.",
+   "evidence": [
+    {
+     "src": "S32",
+     "quote": "R-RPLND as First-line Treatment for Clinical Stage IIA/B Testicular Seminoma. Status: RECRUITING."
+    },
+    {
+     "src": "S32",
+     "quote": "using robotic retroperitoneal lymph node dissection (R-RPLND), a minimally invasive surgical approach, as the first-line of treatment for stage IIA/B (or equivalent) seminoma patients"
+    },
+    {
+     "src": "S32",
+     "quote": "R-RPLND will be trialed as an alternative to chemotherapy, radiation therapy (for seminoma patients) and open RPLND in this study."
+    }
+   ],
+   "name": "Robotic RPLND trial (NCT05345158)",
+   "use": "First treatment for stage IIA/IIB",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "This early-stage trial, which is recruiting, is testing whether adding Pedmark to cisplatin reduces hearing damage in men with stage II-III testicular germ cell tumours.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "Testing the Addition of Pedmark to Cisplatin Chemotherapy for Reducing Drug-Induced Ear Damage in Men With Stage II-III Metastatic Testicular Germ Cell Tumors. Status: RECRUITING."
+    },
+    {
+     "src": "S33",
+     "quote": "This phase I trial evaluates whether adding Pedmark to standard of care cisplatin-based chemotherapy reduces drug-induced ear damage (ototoxicity) in men with stage II-III testicular germ cell tumors"
+    }
+   ],
+   "name": "Pedmark trial (NCT07218913)",
+   "use": "Protecting hearing during cisplatin chemotherapy",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "This phase III trial, open to all ages and recruiting, compares carboplatin with cisplatin for standard-risk germ cell tumours that have spread. It also studies active surveillance for low-risk tumours after they are removed.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "Status: RECRUITING. Phase: PHASE3."
+    },
+    {
+     "src": "S31",
+     "quote": "Ages: any to any. This phase III trial studies how well active surveillance help doctors to monitor subjects with low risk germ cell tumors for recurrence after their tumor is removed."
+    },
+    {
+     "src": "S31",
+     "quote": "The trial studies whether carboplatin or cisplatin is the preferred chemotherapy to use in treating metastatic standard risk germ cell tumors."
+    }
+   ],
+   "name": "Carboplatin versus cisplatin trial (NCT03067181)",
+   "use": "Spread germ cell tumours, and surveillance for low-risk tumours",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Orphanet does not list seminoma as an inherited condition. It gives the inheritance as 'not applicable'.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult.\nInheritance: Not applicable."
+    }
+   ],
+   "q": "Is it inherited?"
+  },
+  {
+   "text": "Radiotherapy for seminoma carries a risk of infertility that may be temporary. In a small study of eight men with stage I seminoma, sperm counts fell by 3 months after treatment. Three of their partners later became pregnant and had healthy babies.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "The treatment of seminoma with radiation therapy risks transient infertility. We have prospectively followed eight patients with stage I seminoma of the testicle."
+    },
+    {
+     "src": "S20",
+     "quote": "Following treatment, there was a decrease in sperm count, detected at 3 months"
+    },
+    {
+     "src": "S20",
+     "quote": "One patient's (F.C.) wife conceived at 9 months following treatment, one at 12 months (J.R.), and one (J.S.) at 14 months, and all have delivered normal infants."
+    }
+   ],
+   "q": "Can treatment affect having children?"
+  },
+  {
+   "text": "Sperm can be frozen before the operation and radiotherapy. In one reported case, no sperm were found in the man's semen. Sperm taken from the removed testicle was used for IVF, and the couple had a baby.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "The couple applied to our fertility clinic for sperm cryopreservation before orchidectomy and radiotherapy. Unfortunately the husband was found to be azoospermic upon admission and sperm cells were extracted from the removed testis for use in our ICSI programme."
+    },
+    {
+     "src": "S29",
+     "quote": "A pregnancy was established, resulting in successful birth."
+    }
+   ],
+   "q": "Can sperm be stored before treatment?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In a trial of 625 men, 46% of those given the higher dose (30 Gy) could not do their normal work 4 weeks into radiotherapy, compared with 28% of those given 20 Gy. By 12 weeks, the two groups were similar.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "From 1995 to 1998, 625 patients were randomly assigned to treatment."
+    },
+    {
+     "src": "S17",
+     "quote": "Four weeks after starting radiotherapy, significantly more patients receiving 30 Gy reported moderate or severe lethargy (20% v 5%) and an inability to carry out their normal work (46% v 28%). However, by 12 weeks, levels in both groups were similar."
+    }
+   ],
+   "title": "Work during radiotherapy"
+  },
+  {
+   "text": "In a survey of 123 men treated with surgery and radiotherapy, 17% had erection difficulties, which was also linked to age. Overall, their sex lives did not differ from healthy men of the same age. About half felt their body had changed, and one in five had worries about fertility.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Seventy-eight percent (n = 123, mean age 42 years) completed the questionnaire."
+    },
+    {
+     "src": "S27",
+     "quote": "At the time of the survey, 17% of patients had erectile difficulties, a figure that was significantly higher than before treatment, but which correlated also with age."
+    },
+    {
+     "src": "S27",
+     "quote": "Interest in sex, erectile difficulties, and satisfaction with sexual life did not differ from age-matched healthy controls."
+    },
+    {
+     "src": "S27",
+     "quote": "Twenty percent expressed concerns about fertility, and 52% found their body had changed after treatment."
+    }
+   ],
+   "title": "Sex and body image"
+  },
+  {
+   "text": "In a survey answered by ninety-eight men who had been treated with radiotherapy, a small share reported feeling depressed (13%) or tense (16%). Men who were better informed about their illness and treatment coped better.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "The aim of this study was to provide a QL evaluation of patients treated with XRT after orchiectomy for TS."
+    },
+    {
+     "src": "S28",
+     "quote": "Ninety-eight questionnaires (68.5%) were returned and are assessable."
+    },
+    {
+     "src": "S28",
+     "quote": "Psychological problems were reported by a small percentage of patients, ranging from 13, who reported a depressive condition, to 16%, who declared feeling tense."
+    },
+    {
+     "src": "S28",
+     "quote": "The patients who were more informed about the disease and therapy had a better physical and psychological adjustment."
+    }
+   ],
+   "title": "Mental health"
+  },
+  {
+   "text": "For men treated with the operation alone, current evidence suggests no extra risk of heart disease, metabolic syndrome or kidney problems. Reviewers still suggest long-term monitoring for late effects alongside cancer check-ups.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "In the target population, available evidence suggests no increased risk of cardiovascular disease, metabolic syndrome, or renal dysfunction compared to the general population."
+    },
+    {
+     "src": "S11",
+     "quote": "The curability of stage I seminoma and the wide range of potential late effects of treatment suggest the need for long-term monitoring alongside standard cancer surveillance."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should men with stage I seminoma have radiotherapy after the operation?",
+   "a": {
+    "text": "An older Edinburgh review, of men seen between 1970 and 1981, recommended preventive radiotherapy to the lymph nodes at the back of the abdomen for stage I.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "One hundred and fifty two patients with seminoma of the testis presenting to a regional centre between 1970 and 1981 have been reviewed."
+     },
+     {
+      "src": "S6",
+      "quote": "We recommend prophylactic retroperitoneal irradiation for patients in clinical stage I"
+     }
+    ]
+   },
+   "b": {
+    "text": "Newer reviews say that current guidelines prefer surveillance over preventive radiotherapy for stage I.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "as guidelines now \"strongly prefer\" surveillance instead of adjuvant RT for CS I disease"
+     },
+     {
+      "src": "S9",
+      "quote": "surveillance is the preferred management approach after radical orchiectomy"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is lymph node surgery a good first treatment for stage IIA/IIB?",
+   "a": {
+    "text": "One review says trials have confirmed that primary RPLND (surgery to remove lymph nodes at the back of the abdomen) is safe and effective. It says this surgery should be considered as an option for stage IIA and some stage IIB seminoma.",
+    "evidence": [
+     {
+      "src": "S9",
+      "quote": "primary RPLND has been proposed for well selected patients with low-volume metastatic seminoma and its efficacy and safety have been confirmed in several prospective clinical trials (SEMS, COTRIMS, PRIMETEST)"
+     },
+     {
+      "src": "S9",
+      "quote": "Primary RPLND should be considered as another viable treatment option for patients with low-volume metastatic disease (stage IIA seminoma and select patients with stage IIB seminoma)."
+     }
+    ]
+   },
+   "b": {
+    "text": "A systematic review of six studies with 385 men found the cancer comes back more often after this surgery than after standard treatment. It also found that long-term data are limited.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "Six studies involving 385 patients were analysed"
+     },
+     {
+      "src": "S14",
+      "quote": "Recurrence is more common than with standard treatment, but long-term survival and functional data are limited, although promising."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "What stage is the cancer, and what did the scans and blood tests show?",
+    "Should sperm be frozen before any treatment starts?",
+    "Which features of the tumour affect the chance of it coming back?"
+   ]
+  },
+  {
+   "when": "Choosing treatment",
+   "qs": [
+    "What are the options for this stage, and what are the pros and cons of each?",
+    "What side effects might each option cause now and in later years?",
+    "Is there a clinical trial that might be suitable?",
+    "How might each option affect fertility and sex life?"
+   ]
+  },
+  {
+   "when": "After treatment",
+   "qs": [
+    "What follow-up checks and scans will be needed, and for how long?",
+    "Which signs should we report between appointments?",
+    "What support is available for worries, mood or body image?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The medium- and long-term risks of single-agent carboplatin are not yet known.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "the intermediate- and long-term risks from single-agent carboplatin are not yet known"
+    }
+   ]
+  },
+  {
+   "text": "For men treated with the operation alone, there is no specific information yet on bone health, second cancers, low testosterone, fertility or mental health.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Data were not specifically reported for the target population regarding bone health, second malignancy, hypogonadism, fertility and all psychological domains."
+    }
+   ]
+  },
+  {
+   "text": "Long-term results after lymph node surgery as a first treatment are still limited.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "long-term survival and functional data are limited, although promising"
+    }
+   ]
+  },
+  {
+   "text": "The best way to treat lumps left after chemotherapy is uncertain, because the evidence is limited. More studies are needed.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Evidence on the management of post-chemotherapy residual retroperitoneal masses in advanced seminoma is limited and of low certainty."
+    },
+    {
+     "src": "S15",
+     "quote": "Current findings support individualized treatment decisions, while further prospective studies are needed to better define optimal management strategies and long-term outcomes."
+    }
+   ]
+  },
+  {
+   "text": "Tumour size and spread into the rete testis (a part of the testicle) are used to predict which stage I cancers will come back, but the evidence for this is weak. Better predictors are needed.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "Tumor size and rete testis invasion have been identified as risk factors for relapse. However, the level of evidence supporting the use of these risk factors in clinical decision making is low."
+    },
+    {
+     "src": "S21",
+     "quote": "More reliable predictive factors are needed to improve the applicability of this model."
+    }
+   ]
+  },
+  {
+   "text": "Longer follow-up is needed to know whether the radiotherapy dose affects the chance of a new cancer later.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Prolonged follow-up is required before any inference can be made about any impact of allocated treatment on new primary cancer diagnoses."
+    }
+   ]
+  }
+ ]
+}

@@ -9,13 +9,14 @@
  *   3 check    plain code rejects any claim whose quotations are not in their sources (check.ts)
  *   4 second   another model sees only claim and quotations and rejects what they do not support
  *              A claim rejected by 3 or 4 gets one chance to be mended, then faces both again.
- *   5 write    src/data/rare/generated/<slug>.json. The page holds back the safety sections until a person signs them
- *              off (src/data/rare/signoff.json). What was dropped, and why, stays in .cache/rare/<slug>/.
+ *   5 write    src/data/rare/generated/<slug>.json. What was dropped, and why, stays in .cache/rare/<slug>/.
+ *              Medicines named for the disease in scripts/rare/queue.json are fetched by label id (gather.ts).
  *
  * A source is outside text. With no tools, the worst a hostile one can do is put a wrong sentence in front of 3 and 4.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { house } from "./house";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -100,13 +101,32 @@ const isRows = (key: string, v: unknown): v is Row[] => Array.isArray(v) && key 
 /** Everything a claim says, as the reader of the page would see it. */
 const said = (c: Row) => Object.entries(c).filter(([k, v]) => k !== "evidence" && v).map(([k, v]) => `${k}: ${String(v)}`).join(" | ");
 
+/**
+ * A disease OnCo already holds, often as a cancer record (Langerhans cell histiocytosis, desmoid tumour), keeps that
+ * record as the page's hub, so the site has one record for it rather than two. Matched on id, name or another name.
+ */
+async function existing(name: string, synonyms: string[], slug: string): Promise<string | undefined> {
+  const { ALL_INPUTS } = await import("../../src/data");
+  const { GENERATED } = await import("../../src/data/rare/generated/index");
+  const mine = new Set(GENERATED.map((g) => g.slug)), want = new Set([name, ...synonyms].map((x) => x.toLowerCase()));
+  return ALL_INPUTS.find((e) => (e.kind === "cancer" || e.kind === "term") && !mine.has(e.id)
+    && (e.id === slug || want.has(e.name.toLowerCase()) || (e.aka ?? []).some((a) => want.has(a.toLowerCase()))))?.id;
+}
+
 async function main() {
   const code = process.argv[2];
   if (!/^\d+$/.test(code ?? "")) throw new Error("give an Orphanet number, for example: npx tsx scripts/rare/pipeline.ts 95");
-  const pack = await gather(code);
+  const queued = (JSON.parse(readFileSync(join(process.cwd(), "scripts/rare/queue.json"), "utf8")).diseases as Array<{ orpha: string; labels: string[]; route?: string }>).find((d) => d.orpha === code);
+  const pack = await gather(code, queued?.labels ?? []);
   console.log(`${pack.name} (ORPHA:${code}): ${pack.sources.length} sources, ${Math.round(pack.sources.reduce((n, s) => n + s.text.length, 0) / 1000)}k characters`);
   for (const s of pack.sources) console.log(`  ${s.id} ${s.kind} ${Math.round(s.text.length / 1000)}k ${s.label.slice(0, 100)}`);
   if (process.argv.includes("--gather")) return;
+  // Both checks come before any model is paid for. From ring 2 on (owner, 11 December 2026: "do the next ring") the
+  // queue reaches cancers that already have a curated page, such as CLL and Hodgkin lymphoma, and tumours so rare that
+  // nothing beyond Orphanet's entry is published: "Full schwannomatosis" was written from Orphanet alone and held back.
+  if (pack.sources.filter((s) => s.kind !== "orphanet").length < 3) throw new Error("too little published to write from: fewer than three sources beyond Orphanet");
+  const prior = await existing(pack.name, pack.synonyms, pack.slug);
+  if (queued?.route === "batch" && prior && (await import("../../src/data")).ALL_INPUTS.find((e) => e.id === prior)?.kind === "cancer") throw new Error(`already has a cancer page: ${prior}`);
 
   const dir = join(process.cwd(), ".cache", "rare", pack.slug);
   const title = (id: string) => (pack.sources.find((s) => s.id === id)?.label ?? id).replaceAll('"', "'");
@@ -135,11 +155,14 @@ async function main() {
   };
 
   const claims: Row[] = [draft.tldr, ...draft.differ.flatMap((d) => [d.a, d.b]), ...Object.entries(draft).flatMap(([k, v]) => (isRows(k, v) ? v : []))];
-  const first = failing(claims);
-  const back = [...first.keys()];
-  console.log(`${claims.length} claims, ${back.length} sent back`);
-  if (back.length) {
-    const list = back.map((c, n) => `<sent-back n="${n}">\nReason: ${first.get(c)}\n${JSON.stringify(c)}\n</sent-back>`).join("\n");
+  // Up to two rounds of mending: a claim that overstates once often narrows enough on the second try, and a rejected
+  // claim about an approved medicine stops the whole page (tenosynovial giant cell tumour lost all three, 11 December 2026).
+  let bad = failing(claims);
+  console.log(`${claims.length} claims, ${bad.size} sent back`);
+  const sentBack = bad.size;
+  for (let round = 0; round < 2 && bad.size; round++) {
+    const back = [...bad.keys()];
+    const list = back.map((c, n) => `<sent-back n="${n}">\nReason: ${bad.get(c)}\n${JSON.stringify(c)}\n</sent-back>`).join("\n");
     for (const f of ask(Mend, MEND_SYSTEM, `${sourceText}\n\n${list}`, 8).fixes) {
       const c = back[f.n];
       if (f.drop || !c) continue;
@@ -152,28 +175,38 @@ async function main() {
       for (const k of Object.keys(c)) if (k !== "evidence" && k !== "standing" && typeof fixed[k] === "string") target[k] = fixed[k];
       c.evidence = ev.data;
     }
+    bad = failing(back);
   }
-  const bad = failing(back);
   writeFileSync(join(dir, "dropped.json"), JSON.stringify([...bad].map(([claim, why]) => ({ why, claim })), null, 1));
-  console.log(`${back.length - bad.size} mended, ${bad.size} dropped, ${claims.length - bad.size} kept; $${spent.toFixed(2)}`);
+  console.log(`${sentBack - bad.size} mended, ${bad.size} dropped, ${claims.length - bad.size} kept; $${spent.toFixed(2)}`);
 
   if (bad.has(draft.tldr)) throw new Error(`the opening sentence did not survive: ${bad.get(draft.tldr)}`);
   // A page that leaves out the approved medicine is worse than no page.
   const cited = new Set(draft.treatments.filter((t) => !bad.has(t)).flatMap((t) => t.evidence.map((e) => e.src)));
   const named = draft.treatments.filter((t) => !bad.has(t)).map((t) => said(t).toLowerCase()).join(" ");
-  const lost = pack.sources.filter((s) => s.kind === "label" && !s.label.endsWith(": medicine")).filter((s) => !cited.has(s.id) && !named.includes(s.label.replace("FDA label: ", "").toLowerCase()));
+  // Matched on the first word of the label's name too: the page says "Vinblastine" where the label says "Vinblastine Sulfate".
+  const lost = pack.sources.filter((s) => s.kind === "label" && !s.label.endsWith(": medicine")).filter((s) => {
+    const full = s.label.replace("FDA label: ", "").toLowerCase(), word = full.split(" ")[0];
+    return !cited.has(s.id) && !named.includes(full) && !(word.length >= 5 && new RegExp(`\\b${word.replace(/[^a-z0-9]/g, "")}\\b`).test(named));
+  });
   if (lost.length) throw new Error(`an approved medicine is missing from the treatments (${lost.map((s) => s.label).join(", ")}). Nothing was written; see ${join(dir, "dropped.json")}`);
 
   const kept = Object.fromEntries(Object.entries(draft).map(([k, v]) => [k, isRows(k, v) ? v.filter((x) => !bad.has(x)) : v])) as Draft;
   kept.differ = draft.differ.filter((d) => !bad.has(d.a) && !bad.has(d.b));
   const used = new Set(claims.filter((c) => !bad.has(c)).flatMap((c) => c.evidence.map((e) => e.src)));
   const sources = Object.fromEntries(pack.sources.filter((s) => used.has(s.id)).map((s) => [s.id, { label: s.label, url: s.url, kind: s.kind }]));
-  const page = { orpha: code, slug: pack.slug, name: pack.name, synonyms: pack.synonyms, generated: pack.gathered, model: MODEL, sources, ...kept };
-  writeFileSync(join(process.cwd(), "src/data/rare/generated", `${pack.slug}.json`), `${JSON.stringify(page, null, 1)}\n`);
+  // Three papers can be found and none be about the disease: "Hemoglobin C disease" drew papers on haemoglobin SC, the
+  // writer rightly used none, and the page said only what Orphanet says (13 December 2026). Such a page is held back.
+  if (Object.values(sources).filter((s) => s.kind !== "orphanet").length < 2) throw new Error("the page rests on Orphanet alone: fewer than two other sources survived the checks");
+  const hub = await existing(pack.name, pack.synonyms, pack.slug);
+  if (hub) console.log(`builds on the existing record ${hub}`);
+  const page = { ...(hub ? { hub } : {}), orpha: code, slug: pack.slug, name: pack.name, synonyms: pack.synonyms, generated: pack.gathered, model: MODEL, sources, ...kept };
+  writeFileSync(join(process.cwd(), "src/data/rare/generated", `${pack.slug}.json`), `${JSON.stringify(house(page), null, 1)}\n`);
   console.log(`wrote src/data/rare/generated/${pack.slug}.json`);
 }
 
 main().catch((e) => {
   console.error(String(e?.message ?? e));
+  console.error(`spent $${spent.toFixed(2)}`);
   process.exit(1);
 });

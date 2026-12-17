@@ -31,7 +31,8 @@ const RULES: Array<[RegExp, string]> = [
   // Blood counts and infection.
   [/febrile neutropenia|fever|pyrexia|chills|influenza-like/i, "Fever or febrile neutropenia"],
   [/neutro|leukopenia|leukocytes decreased|white cell/i, "Low white cells (neutropenia)"],
-  [/anaem|anemia|haemoglobin|hemoglobin/i, "Low red cells (anaemia)"],
+  // Anchored: methaemoglobinaemia (rasburicase, dapsone) is not anaemia.
+  [/anaem|anemia|\bhaemoglobin|\bhemoglobin/i, "Low red cells (anaemia)"],
   [/thrombocyt|platelet/i, "Low platelets (thrombocytopenia)"],
   [/lymphopenia|lymphocytes decreased/i, "Low lymphocytes (lymphopenia)"],
   [/cytopenia|myelosuppression/i, "Low blood counts (general)"],
@@ -78,7 +79,8 @@ const RULES: Array<[RegExp, string]> = [
 
   // Skin, hair, nails, hands and feet.
   [/hand-foot|palmar-plantar/i, "Hand-foot syndrome"],
-  [/nail|onycholysis/i, "Nail changes"],
+  // Anchored: "hobnail haemangioma" is a vascular tumour, not a nail change.
+  [/\bnail|fingernail|toenail|onycholysis/i, "Nail changes"],
   [/alopecia|hair/i, "Hair loss"],
   [/rash|cutaneous|dermatolog|skin|pruritus|photosens|desquamation|rccep/i, "Rash, itching or skin reactions"],
   [/wound/i, "Poor wound healing"],

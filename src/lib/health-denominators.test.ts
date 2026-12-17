@@ -90,7 +90,10 @@ const RECORDED: Array<{ id: string; total: number; label: string }> = [
   // glossary additions already on main and a contributor's teaching concepts (pull requests 418, 420 and the data
   // of 375, which alone add 184 terms). All are glossary terms, the population this gauge asks about. The row
   // records the live population; the label, completeness target and drift threshold are unchanged.
-  { id: "term-wikipedia", total: 1685, label: "Terms with a Wikipedia link, or checked and found to have none" },
+  // 1,685 to 2,101 on 12 December 2026: the rare-disease pages (src/data/rare/generated), each a term record, and the
+  // glossary rounds since. A reader of a rare disease wants the long version as much as for any term, so they are the
+  // population this gauge asks about; their lookups come with the next scripts/fetch-term-wikipedia.ts run.
+  { id: "term-wikipedia", total: 2101, label: "Terms with a Wikipedia link, or checked and found to have none" },
   { id: "stale", total: 22343, label: "Records checked in the last 60 days" },
   { id: "kind-size", total: 18, label: "Open kinds with 25 or more records" },
   { id: "reviewed", total: 21770, label: "Records a named human reviewer has signed off" },

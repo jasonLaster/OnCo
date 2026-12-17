@@ -1,0 +1,1677 @@
+{
+ "orpha": "733",
+ "slug": "familial-adenomatous-polyposis",
+ "name": "Familial adenomatous polyposis",
+ "synonyms": [
+  "Colorectal adenomatous polyposis",
+  "FAP",
+  "Familial polyposis coli"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:733",
+   "url": "https://www.orpha.net/en/disease/detail/733",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Vasen 2008: Guidelines for the clinical management of familial adenomatous polyposis (FAP)",
+   "url": "https://doi.org/10.1136/gut.2007.136127",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Petersen 1991: Screening guidelines and premorbid diagnosis of familial adenomatous polyposis using linkage",
+   "url": "https://doi.org/10.1016/0016-5085(91)90666-9",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Hegde 2014: ACMG technical standards and guidelines for genetic testing for inherited colorectal cancer (Lynch syndrome, familial adenomatous polyposis, and MYH-associated polyposis)",
+   "url": "https://doi.org/10.1038/gim.2013.166",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Yang 2020: American Society for Gastrointestinal Endoscopy guideline on the role of endoscopy in familial adenomatous polyposis syndromes",
+   "url": "https://doi.org/10.1016/j.gie.2020.01.028",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Vasen 1996: Molecular genetic tests as a guide to surgical management of familial adenomatous polyposis",
+   "url": "https://doi.org/10.1016/s0140-6736(96)01340-2",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Leoz 2015: The genetic basis of familial adenomatous polyposis and its implications for clinical practice and risk management",
+   "url": "https://doi.org/10.2147/tacg.s51484",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Vasen 1997: Decision analysis in the management of duodenal adenomatosis in familial adenomatous polyposis",
+   "url": "https://doi.org/10.1136/gut.40.6.716",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Dinarvand 2019: Familial Adenomatous Polyposis Syndrome: An Update and Review of Extraintestinal Manifestations",
+   "url": "https://doi.org/10.5858/arpa.2018-0570-ra",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Zaffaroni 2024: Updated European guidelines for clinical management of familial adenomatous polyposis (FAP), MUTYH-associated polyposis (MAP), gastric adenocarcinoma, proximal polyposis of the stomach (GAPPS) and other rare adenomatous polyposis syndromes: a joint EHTG-ESCP revision",
+   "url": "https://doi.org/10.1093/bjs/znae070",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Trobaugh-Lotrario 2018: Hepatoblastoma in patients with molecularly proven familial adenomatous polyposis: Clinical characteristics and rationale for surveillance screening",
+   "url": "https://doi.org/10.1002/pbc.27103",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Kemp 2021: Chemoprevention in familial adenomatous polyposis: past, present and future",
+   "url": "https://doi.org/10.1007/s10689-020-00189-y",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Sriranganathan 2022: Prevalence of pouchitis in both ulcerative colitis and familial adenomatous polyposis: A systematic review and meta-analysis",
+   "url": "https://doi.org/10.1111/codi.15995",
+   "kind": "review"
+  },
+  "S19": {
+   "label": "Steinbach 2000: The effect of celecoxib, a cyclooxygenase-2 inhibitor, in familial adenomatous polyposis",
+   "url": "https://doi.org/10.1056/nejm200006293422603",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Cruz-Correa 2006: Combination treatment with curcumin and quercetin of adenomas in familial adenomatous polyposis",
+   "url": "https://doi.org/10.1016/j.cgh.2006.03.020",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Phillips 2002: A randomised, double blind, placebo controlled study of celecoxib, a selective cyclooxygenase 2 inhibitor, on duodenal polyposis in familial adenomatous polyposis",
+   "url": "https://doi.org/10.1136/gut.50.6.857",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "West 2010: Eicosapentaenoic acid reduces rectal polyp number and size in familial adenomatous polyposis",
+   "url": "https://doi.org/10.1136/gut.2009.200642",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Burn 2011: A randomized placebo-controlled prevention trial of aspirin and/or resistant starch in young people with familial adenomatous polyposis",
+   "url": "https://doi.org/10.1158/1940-6207.capr-11-0106",
+   "kind": "study"
+  },
+  "S33": {
+   "label": "NCT06614738: Microbial and Environmental Factors Associated With Polyps Development in Familial Adenomatous Polyposis (MicrobEnvironment in FAP)",
+   "url": "https://clinicaltrials.gov/study/NCT06614738",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT05630794: Testing for Safety and Colorectal Cancer Preventive Effects of ONC201",
+   "url": "https://clinicaltrials.gov/study/NCT05630794",
+   "kind": "trial"
+  },
+  "S39": {
+   "label": "NCT06557733: TPST-1495 in Patients With Familial Adenomatous Polyposis",
+   "url": "https://clinicaltrials.gov/study/NCT06557733",
+   "kind": "trial"
+  },
+  "S40": {
+   "label": "NCT05552755: Evaluate REC-4881 in Participants With Familial Adenomatous Polyposis (FAP)",
+   "url": "https://clinicaltrials.gov/study/NCT05552755",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "NCT07729371: A Safety Study of ST316 in Participants With Familial Adenomatous Polyposis (FAP).",
+   "url": "https://clinicaltrials.gov/study/NCT07729371",
+   "kind": "trial"
+  },
+  "S43": {
+   "label": "NCT05919264: FOG-001 in Locally Advanced or Metastatic Solid Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT05919264",
+   "kind": "trial"
+  },
+  "S46": {
+   "label": "NCT06308445: Safety Study for the Use of Rapamycin in Children With Familial Adenomatous Polyposis",
+   "url": "https://clinicaltrials.gov/study/NCT06308445",
+   "kind": "trial"
+  },
+  "S48": {
+   "label": "NCT06641310: Trial of Exercise Therapy in Familial Adenomatous Polyp (FAP)",
+   "url": "https://clinicaltrials.gov/study/NCT06641310",
+   "kind": "trial"
+  },
+  "S50": {
+   "label": "NCT06950385: Phase 3 Trial of eRapa in Patients With Familial Adenomatous Polyposis",
+   "url": "https://clinicaltrials.gov/study/NCT06950385",
+   "kind": "trial"
+  },
+  "S52": {
+   "label": "FDA label: CELEBREX",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e50e10-bbe0-4a2c-983a-19bfa79bdef7",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Familial adenomatous polyposis (FAP) is an inherited condition caused by a change in the APC gene. Hundreds to thousands of small growths called adenomas form in the large bowel. Without early care, almost everyone with FAP develops bowel cancer, so planned surgery to remove the large bowel is the standard care.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "The syndrome is characterised by the development of hundreds to thousands of adenomas in the colorectum. Almost all patients will develop CRC if they are not identified and treated at an early stage. The syndrome is inherited as an autosomal dominant trait and caused by mutations in the APC gene."
+   },
+   {
+    "src": "S5",
+    "quote": "Management of colorectal polyps in FAP has not changed much in recent years, as colectomy in FAP is the standard of care."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "FAP is an autosomal dominant cancer syndrome caused by heterozygous germline pathogenic variants in the tumour suppressor gene APC. It accounts for about 1% of colorectal cancers (CRC). Between 15% and 30% of APC variants arise de novo. Post-zygotic variants cause mosaicism, which usually gives a milder phenotype.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Familial adenomatous polyposis (FAP) is an autosomal dominant hereditary cancer syndrome that accounts for about 1% of all diagnosed CRCs. Heterozygous constitutional pathogenic variants (PVs) in the tumour suppressor gene APC cause FAP."
+    },
+    {
+     "src": "S10",
+     "quote": "Whereas most PVs in APC are inherited, 15–30% arise de novo , and when occurring post-zygotically in embryonic tissues, they result in APC mosaicism. Somatic mosaicism may result in sporadic adenomatous polyposis patients, and is usually associated with milder phenotypes ."
+    }
+   ]
+  },
+  {
+   "text": "Classic FAP causes hundreds to thousands of adenomas. Attenuated FAP (AFAP) has 10 to 100 polyps, starts later, often affects the right colon and carries a lower CRC risk (up to 70%). Profuse polyposis is linked to variants at codons 1,250 to 1,464, mainly codon 1,309. Phenotype varies a lot, even within one family. In untreated FAP, CRC risk reaches virtually 100% by age 60.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Classic FAP: It is characterized by the presence of hundreds to thousands of adenomatous polyps throughout the colon and the rectum."
+    },
+    {
+     "src": "S7",
+     "quote": "AFAP: It is a variant of FAP with a mild disease course, characterized by a reduced number of polyps (10–100), later age of onset, frequently right-sided distribution of polyps, and lower CRC risk (up to 70%)."
+    },
+    {
+     "src": "S7",
+     "quote": "Profuse or aggressive polyposis (characterized by an earlier onset and greater number of polyps) has been associated with mutations from codons 1,250 to 1,464, mainly in codon 1,309."
+    },
+    {
+     "src": "S7",
+     "quote": "Although genotype–phenotype association is observed, there is a considerable variability among individuals, even among family members"
+    },
+    {
+     "src": "S10",
+     "quote": "In patients with FAP who do not receive prophylactic treatment, the risk of CRC increases with age, reaching virtually 100% by 60 years."
+    }
+   ]
+  },
+  {
+   "text": "Extracolonic disease is common. Lifetime risk of duodenal adenomas is almost 100%. The newer European guideline estimates lifetime duodenal cancer risk at up to 30% for Spigelman stage IV and under 5% for stages 0, I. Other manifestations include desmoid tumours, thyroid cancer (lifetime risk 1.5 to 12%) and hepatoblastoma (about 2%, peaking at ages 1 to 4).",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "In many FAP patients, extracolonic manifestations are present, including gastric and duodenal polyps, desmoid tumors (DT) thyroidal and brain tumors"
+    },
+    {
+     "src": "S7",
+     "quote": "Duodenal adenomas arise in most patients with FAP with a lifetime risk of almost 100%."
+    },
+    {
+     "src": "S10",
+     "quote": "The average lifetime risk of duodenal cancer is estimated to be up to 30% for Sp-IV, 13% for Sp-III, 12% for Sp-II, and lower than 5% for Sp-I and Sp-0."
+    },
+    {
+     "src": "S10",
+     "quote": "The lifetime risk of thyroid cancer in FAP patients ranges between 1.5% and 12%."
+    },
+    {
+     "src": "S10",
+     "quote": "The lifetime risk of developing hepatoblastoma in FAP patients is approximately 2%, with the highest incidence occurring in the age group of 1–4 years."
+    }
+   ]
+  },
+  {
+   "text": "Under the newer European guideline, surveillance starts at age 12 in asymptomatic APC carriers. The interval is adapted to phenotype, genotype and disease severity. Prophylactic surgery is either colectomy with ileorectal anastomosis (IRA) or proctocolectomy with ileal pouch-anal anastomosis (IPAA). The choice depends on rectal and colonic adenoma counts and APC codon. Upper GI surveillance may start after 18 and no later than 30. Care in specialised centres is advised.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Surveillance should begin at 12 years of age in asymptomatic patients with a germline PV in the APC gene (for FAP disease)"
+    },
+    {
+     "src": "S10",
+     "quote": "Endoscopic surveillance of the colon should be adapted according to phenotype, genotype–phenotype and the severity of the disease."
+    },
+    {
+     "src": "S10",
+     "quote": "IPAA may be offered to patients with either: 20 or more rectal adenomas. Approximately 500 or more colonic adenomas. APC mutation at codon 1250–1450. IRA may be offered to: Patients with 5 or fewer rectal adenomas and less than 500 colonic adenomas."
+    },
+    {
+     "src": "S10",
+     "quote": "Endoscopic surveillance of the upper GI tract may start after the age of 18 years but no later than 30 years."
+    },
+    {
+     "src": "S10",
+     "quote": "Due to the rarity of these diseases, patients should be managed at specialized centres."
+    }
+   ]
+  },
+  {
+   "text": "Chemoprevention is unsettled. Celecoxib carries an FDA indication to reduce colorectal adenoma number as an adjunct to usual care, but it is not known whether this gives clinical benefit. The newer European guideline finds insufficient evidence to recommend chemoprevention outside trials, and no evidence that it delays colectomy.",
+   "evidence": [
+    {
+     "src": "S52",
+     "quote": "CELEBREX is indicated to reduce the number of adenomatous colorectal polyps in FAP, as an adjunct to usual care (e.g., endoscopic surveillance, surgery). It is not known whether there is a clinical benefit from a reduction in the number of colorectal polyps in FAP patients."
+    },
+    {
+     "src": "S10",
+     "quote": "Currently, there is insufficient evidence to support the recommendation of chemoprevention for reducing the number and/or size of colorectal polyps in clinical practice. The use of chemoprevention in this context can only be suggested within the framework of clinical trials."
+    },
+    {
+     "src": "S10",
+     "quote": "There is no evidence to support the role of chemoprevention in delaying or preventing colectomy in FAP patients."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Worldwide, about 1 to 9 people in every 100 000 are living with FAP at any one time.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: 1-9 / 100 000."
+    }
+   ],
+   "value": "1 to 9 in 100 000"
+  },
+  {
+   "text": "Without preventive treatment, the chance of bowel cancer rises with age and reaches virtually 100% by age 60. This is why regular checks and planned surgery matter so much.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In patients with FAP who do not receive prophylactic treatment, the risk of CRC increases with age, reaching virtually 100% by 60 years."
+    }
+   ],
+   "value": "Virtually 100%"
+  },
+  {
+   "text": "Most people inherit FAP from a parent. In 15% to 30%, the gene change is new and neither parent has it.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Whereas most PVs in APC are inherited, 15–30% arise de novo"
+    }
+   ],
+   "value": "15 to 30%"
+  },
+  {
+   "text": "More than 70% of people with FAP also have signs outside the bowel, such as harmless bone growths (osteomas) or tooth differences.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Greater than 70% of patients with this syndrome also develop extraintestinal manifestations, such as multiple osteomas, dental abnormalities, and a variety of other lesions located throughout the body."
+    }
+   ],
+   "value": "Over 70%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "For anyone with FAP or at risk of it, the European guideline says these warning signs should lead to a colonoscopy (a camera test of the bowel) at any age, as soon as possible.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Alarm symptoms such as rectal bleeding, anaemia, increase in bowel movements and mucous discharge should prompt colonoscopy regardless of age, genotype and phenotype"
+    },
+    {
+     "src": "S10",
+     "quote": "In symptomatic patients with germline PV in the APC gene (for FAP disease), or patients with FDRs affected by classical FAP if a genetic test is not available or if no PV is detected) colonoscopy should start at any age and as soon as possible."
+    }
+   ],
+   "sign": "Blood from the bottom, needing the toilet more often, mucus in the stool, or anaemia (a low blood count)"
+  },
+  {
+   "text": "People with FAP can get desmoid tumours. These are lumps that most often grow in the tummy or the tummy wall. The guideline says a desmoid that is growing fast and threatens life needs strong treatment straight away.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Most DTs in FAP patients arise in the abdomen, most frequently in the abdominal wall or intra-abdominal."
+    },
+    {
+     "src": "S10",
+     "quote": "Rapidly enlarging and life-threatening FT requires first-line aggressive treatment. Others should be surveyed in a watch-and-wait protocol."
+    }
+   ],
+   "sign": "A lump in the tummy or tummy wall that is getting bigger quickly"
+  },
+  {
+   "text": "The guideline advises women with FAP, like all women, to report these possible warning signs of gynaecological cancer to their family doctor urgently.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Women with FAP, like women generally, should report any abnormal symptoms suggestive of gynaecological cancer to their family doctor urgently. These symptoms include: Postmenopausal bleeding Intermenstrual bleeding New-onset menorrhagia Bloating Weight loss Change in bowel habit Increased urinary frequency, haematuria or dysuria Palpable masses Decreased appetite New-onset nausea and vomiting."
+    }
+   ],
+   "sign": "In women: unusual vaginal bleeding, bloating, weight loss, a change in bowel or bladder habits, a lump, poor appetite or new sickness"
+  }
+ ],
+ "how": [
+  {
+   "text": "Most cases of FAP are caused by a change in the APC gene that a person is born with. FAP is passed on in a dominant way, but in up to 25% of people the change is new and did not come from a parent.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Germline mutations in the APC gene are responsible for most cases of FAP."
+    },
+    {
+     "src": "S7",
+     "quote": "Inheritance of FAP is autosomal dominant although up to 25% of FAP patients carry de novo germline mutations."
+    }
+   ]
+  },
+  {
+   "text": "The APC gene normally acts as a brake on cell growth. It keeps a growth signal called β-catenin under control.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The APC protein functions as a tumor suppressor by negatively regulating the β-catenin oncoprotein."
+    }
+   ]
+  },
+  {
+   "text": "Over time, the second, working copy of APC gets damaged in some cells of the bowel lining. Those cells lose the brake and form adenomas, a type of polyp.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Individuals with a germline APC mutation develop multiple adenomas as a result of inactivation of the remaining allele in the colorectum by additional somatic APC mutations or loss of heterozygosity (LOH) at this locus."
+    }
+   ]
+  },
+  {
+   "text": "Polyps usually first appear as small growths in the lower bowel in the teenage years. They then grow bigger and more numerous.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "At the time of adolescence, the polyps are usually identified in the recto-sigmoid as small polyps, and thereafter, increase in size and number."
+    }
+   ]
+  },
+  {
+   "text": "The more polyps there are in the bowel, the higher the chance of bowel cancer.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Longitudinal studies show that CRC risk in FAP is proportional to the colonic polyp burden."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "People with FAP have about a 2% lifetime chance of hepatoblastoma, a liver tumour. It is most common between ages 1 and 4 and can be present at birth.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The lifetime risk of developing hepatoblastoma in FAP patients is approximately 2%, with the highest incidence occurring in the age group of 1–4 years."
+    },
+    {
+     "src": "S13",
+     "quote": "Hepatoblastoma may present at birth"
+    }
+   ],
+   "age": "Birth to 4 years",
+   "title": "A rare liver tumour in early childhood"
+  },
+  {
+   "text": "For children who carry the family's APC change, the European guideline advises starting bowel checks at age 12, even with no symptoms.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Surveillance should begin at 12 years of age in asymptomatic patients with a germline PV in the APC gene (for FAP disease)"
+    }
+   ],
+   "age": "12 years",
+   "title": "Bowel checks begin"
+  },
+  {
+   "text": "About half of people with FAP have adenomas by age 15, and 95% by age 35.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "About half of FAP patients develop adenomas by 15 years of age and 95% by 35 years."
+    }
+   ],
+   "age": "Teens to mid-30s",
+   "title": "Polyps appear"
+  },
+  {
+   "text": "Most people with classic FAP have preventive bowel surgery between ages 15 and 25.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Most patients with classic FAP undergo surgery between the age of 15 and 25 years."
+    }
+   ],
+   "age": "15 to 25 years",
+   "title": "Planned bowel surgery for most"
+  },
+  {
+   "text": "Camera checks of the upper gut (the stomach and the duodenum, the first part of the small bowel) may start after 18 and should start by 30.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Endoscopic surveillance of the upper GI tract may start after the age of 18 years but no later than 30 years."
+    }
+   ],
+   "age": "18 to 30 years",
+   "title": "Checks of the stomach and duodenum begin"
+  },
+  {
+   "text": "Thyroid cancer in FAP is much more common in women than in men. The average age at diagnosis is 27.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "There is a remarkable female preponderance (female to male ratio 17:1), and the average age at diagnosis is 27 years."
+    }
+   ],
+   "age": "Young adulthood",
+   "title": "Thyroid cancer, mostly in women"
+  },
+  {
+   "text": "Without treatment, bowel cancer in FAP comes at a younger age than usual, on average at 35. It is rare before 20.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "CRC inevitably occurs at an earlier age than sporadic CRC (average age of 35 years), but only rarely before the age of 20 years."
+    }
+   ],
+   "age": "Around 35 (classic FAP)",
+   "title": "Bowel cancer if not treated"
+  },
+  {
+   "text": "In attenuated (milder) FAP, adenomas usually start between 35 and 45. The median age of bowel cancer diagnosis is about 55.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "age of adenoma onset typically between 35 and 45 years and median age of CRC diagnosis of approximately 55 years"
+    }
+   ],
+   "age": "35 to 55 (attenuated FAP)",
+   "title": "Later timing in the milder form"
+  }
+ ],
+ "body": [
+  {
+   "text": "Classic FAP causes hundreds to thousands of adenomas in the colon and rectum. Without early diagnosis and treatment, almost everyone develops bowel cancer.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Classic FAP: It is characterized by the presence of hundreds to thousands of adenomatous polyps throughout the colon and the rectum."
+    },
+    {
+     "src": "S2",
+     "quote": "Almost all patients will develop CRC if they are not identified and treated at an early stage."
+    }
+   ],
+   "part": "Large bowel",
+   "name": "Adenomatous polyps"
+  },
+  {
+   "text": "Nearly everyone with FAP develops polyps in the duodenum at some point. In a study of 601 Dutch and 376 Danish people with FAP, the chance of duodenal cancer by age 70 was 4% and 3%.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Duodenal adenomas arise in most patients with FAP with a lifetime risk of almost 100%."
+    },
+    {
+     "src": "S8",
+     "quote": "Risk analysis was performed in 155 Dutch polyposis families including 601 polyposis patients, and 142 Danish families including 376 patients."
+    },
+    {
+     "src": "S8",
+     "quote": "The lifetime risk of developing this cancer by the age of 70 was 4% (95% confidence interval 1-7%) in the Dutch series and 3% (95% confidence interval 0-6%) in the Danish series."
+    }
+   ],
+   "part": "Duodenum (first part of the small bowel)",
+   "name": "Duodenal polyps and cancer"
+  },
+  {
+   "text": "Most stomach polyps in FAP are harmless fundic gland polyps, found in 20% to 84% of people. Stomach cancer is very rare in FAP (under 1%).",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Gastric polyps are usually benign fundic gland polyps (FGP), and occur in 20%–84% of FAP patients."
+    },
+    {
+     "src": "S7",
+     "quote": "gastric carcinoma is very rare in FAP patients (incidence <1%)."
+    }
+   ],
+   "part": "Stomach",
+   "name": "Stomach polyps"
+  },
+  {
+   "text": "Desmoids are lumps that do not spread to other organs but can grow into nearby tissue and come back after removal. They affect 10% to 15% of people with FAP, mostly in or around the tummy. Surgery on the tummy and a family history of desmoids raise the risk.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "DTs are slow-growing mesenchymal neoplasms characterized by the lack of metastatic potential but an aggressive local behavior due to their infiltrative growth and a high local recurrence rate following complete resection."
+    },
+    {
+     "src": "S7",
+     "quote": "osteomas (50%–90%), and desmoid tumors (DT) (10%–15%)."
+    },
+    {
+     "src": "S7",
+     "quote": "Most DTs in FAP patients arise in the abdomen, most frequently in the abdominal wall or intra-abdominal."
+    },
+    {
+     "src": "S7",
+     "quote": "Risk factors for DT development include abdominal surgery, a positive family history for desmoids, and as explained below, the site of the mutation in the APC gene."
+    }
+   ],
+   "part": "Tummy and tummy wall",
+   "name": "Desmoid tumours"
+  },
+  {
+   "text": "70% to 80% of people with FAP have harmless dark patches at the back of the eye, called CHRPE. They are not known to cause any problems.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Congenital hypertrophy of the retinal pigment epithelium (CHRPE) is the most common extracolonic manifestation of FAP (70%–80%). It appears as gray-brown to black round or oval lesions in the retina, and is not known to cause any clinical problems."
+    }
+   ],
+   "part": "Eyes",
+   "name": "CHRPE (patches on the retina)"
+  },
+  {
+   "text": "Tooth differences (79% to 90%) and osteomas, which are harmless bony lumps (50% to 90%), are common.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Other benign manifestations include dental abnormalities (79%–90%), osteomas (50%–90%)"
+    }
+   ],
+   "part": "Teeth and bones",
+   "name": "Dental differences and osteomas"
+  },
+  {
+   "text": "Lumps under the skin, such as epidermoid cysts (50%) and fibromas (25% to 50%), can occur. They may cause concerns about appearance.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Epidermoid cysts (50%) and fibromas (25%–50%) are considered subcutaneous lesions, and may cause cosmetic problems."
+    }
+   ],
+   "part": "Skin",
+   "name": "Cysts and fibromas"
+  },
+  {
+   "text": "The lifetime chance of thyroid cancer in FAP is between 1.5% and 12%. It is far more common in women.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The lifetime risk of thyroid cancer in FAP patients ranges between 1.5% and 12%."
+    },
+    {
+     "src": "S7",
+     "quote": "There is a remarkable female preponderance (female to male ratio 17:1)"
+    }
+   ],
+   "part": "Thyroid",
+   "name": "Thyroid cancer"
+  },
+  {
+   "text": "Lumps on the adrenal glands (small glands above the kidneys) are 2 to 3 times more common than usual, seen in 7% to 26% of people with FAP. Cancer of these glands is rare.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The reported proportion of patients with FAP who have adrenal incidentalomas ranges between 7% and 26%, which is 2–3 times higher than in the general population."
+    },
+    {
+     "src": "S10",
+     "quote": "While adrenal mass incidence is 2–3 times higher in FAP patients compared to the general population, the development of adrenal gland cancer or pheochromocytomas is rare."
+    }
+   ],
+   "part": "Adrenal glands",
+   "name": "Adrenal lumps"
+  },
+  {
+   "text": "The lifetime chance of pancreatic cancer in FAP appears to be under 2%.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The lifetime risk of developing pancreatic cancer in FAP patients appears to be less than 2%."
+    }
+   ],
+   "part": "Pancreas",
+   "name": "Pancreatic cancer"
+  },
+  {
+   "text": "Brain tumours such as medulloblastoma are rare, under 1%. When bowel polyps and brain tumours occur together, this has been called Turcot syndrome.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "brain tumors (ie, medulloblastoma; <1%)"
+    },
+    {
+     "src": "S7",
+     "quote": "the association between colorectal polyposis and brain tumors corresponds to Turcot’s syndrome."
+    }
+   ],
+   "part": "Brain",
+   "name": "Brain tumours"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Bowel checks start at 12. They are repeated within a year if there are 100 or more adenomas, polyps of 10 mm or more, symptoms, fast growth, or the codon 1309 change. With 0 to 20 small adenomas and no symptoms, the gap can be 2 years.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Surveillance should begin at 12 years of age in asymptomatic patients with a germline PV in the APC gene (for FAP disease), or in asymptomatic patients with FDRs affected by classical FAP (if a genetic test is not available or if no PV is detected in the affected relative)."
+    },
+    {
+     "src": "S10",
+     "quote": "The optimal modality for colorectal surveillance in classical FAP is high-definition white-light colonoscopy. Flexible sigmoidoscopy can be considered as an initial option, according to patient preference."
+    },
+    {
+     "src": "S10",
+     "quote": "Repeat endoscopy should be performed within 1 year or less if at least one of the following criteria is present: APC germline PV of codon 1309 associated with a severe phenotype. Presence of ≥100 adenomas at colonoscopy. Presence of large polyps at colonoscopy (≥10 mm). Symptoms. Rapid progression in terms of polyp size."
+    },
+    {
+     "src": "S10",
+     "quote": "Repeat endoscopy may be performed at 2 years when the phenotype shows all of the following criteria: Presence of 0–20 adenomas. Presence of small adenomas at colonoscopy (1–2 mm) Absence of symptoms."
+    }
+   ],
+   "organ": "Large bowel (classic FAP)",
+   "test": "High-definition colonoscopy; flexible sigmoidoscopy can be a first option",
+   "who": "People without symptoms who carry an APC change, or whose first-degree relative (parent, brother, sister or child) has classic FAP when a gene test is not available or found no change",
+   "start": "Age 12",
+   "repeat": "Repeat endoscopy should be performed within 1 year or less if at least one of the following criteria is present; may be performed at 2 years when the phenotype shows all of the following criteria: 0 to 20 adenomas, small adenomas (1 to 2 mm), absence of symptoms"
+  },
+  {
+   "text": "In the milder form, checks can start later but no later than 18 to 20. Full colonoscopy is preferred.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Surveillance can start later but no later than 18–20 years of age in asymptomatic patients with a germline PV in the APC gene for attenuated FAP disease and an attenuated proband/family phenotype."
+    },
+    {
+     "src": "S10",
+     "quote": "The optimal modality for colorectal surveillance in a-FAP is high-definition white-light colonoscopy."
+    },
+    {
+     "src": "S10",
+     "quote": "Endoscopic surveillance of the colon should be adapted according to phenotype, genotype–phenotype and the severity of the disease."
+    }
+   ],
+   "organ": "Large bowel (attenuated FAP)",
+   "test": "High-definition colonoscopy",
+   "who": "People with an APC change linked to attenuated FAP and a mild family pattern",
+   "start": "No later than 18 to 20 years",
+   "repeat": "Adapted according to phenotype, genotype-phenotype and the severity of the disease"
+  },
+  {
+   "text": "After surgery that keeps the rectum, the rectum is checked with a camera at least every 2 years.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The optimal modality for surveillance after an IRA is endoscopy. The surveillance interval should not exceed 2 years, starting from the colectomy, and should be individualized based on phenotype."
+    }
+   ],
+   "organ": "Remaining rectum after IRA surgery",
+   "test": "Endoscopy",
+   "who": "People who have had colectomy with ileorectal anastomosis",
+   "start": "From the colectomy",
+   "repeat": "Should not exceed 2 years, individualized based on phenotype"
+  },
+  {
+   "text": "After pouch surgery, the pouch is checked with a camera every year, starting a year after the operation.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Endoscopic surveillance of an ileo-anal pouch should start 12 months after colectomy."
+    },
+    {
+     "src": "S10",
+     "quote": "Endoscopic surveillance of an ileo-anal pouch should be performed annually."
+    }
+   ],
+   "organ": "Ileo-anal pouch",
+   "test": "Pouchoscopy (endoscopy of the pouch)",
+   "who": "People who have had proctocolectomy with an ileal pouch",
+   "start": "12 months after colectomy",
+   "repeat": "Annually"
+  },
+  {
+   "text": "The gap between upper gut checks depends on the Spigelman stage (a score of how many polyps there are, how big and how abnormal). It also depends on how the papilla looks, which is where the bile duct opens into the bowel.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Endoscopic surveillance of the upper GI tract may start after the age of 18 years but no later than 30 years."
+    },
+    {
+     "src": "S10",
+     "quote": "Duodenal surveillance intervals should be based on the Spigelman stage and the appearance of the papilla."
+    }
+   ],
+   "organ": "Stomach and duodenum",
+   "test": "Upper endoscopy",
+   "who": "People with FAP",
+   "start": "After 18, no later than 30",
+   "repeat": "Based on the Spigelman stage and the appearance of the papilla"
+  },
+  {
+   "text": "If thyroid checks are done, they use an examination and an ultrasound scan. They can start at 16 for girls and in adulthood for men. If the first scan is clear, the guideline suggests repeating every 2 to 3 years.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Thyroid surveillance, when performed, should include physical examination and thyroid ultrasound."
+    },
+    {
+     "src": "S10",
+     "quote": "Thyroid screening, if performed, can be initiated at the age of 16 in females and in adulthood in males."
+    },
+    {
+     "src": "S10",
+     "quote": "When the baseline thyroid ultrasound is negative, we suggest a screening interval of 2–3 years."
+    }
+   ],
+   "organ": "Thyroid",
+   "test": "Physical examination and thyroid ultrasound",
+   "who": "People with FAP, if thyroid screening is done",
+   "start": "Age 16 in females, adulthood in males",
+   "repeat": "2 to 3 years when the baseline thyroid ultrasound is negative"
+  },
+  {
+   "text": "If screening for the childhood liver tumour is done, it starts at birth and repeats every 6 to 12 months until age 5. The guideline notes there is not enough data to show it improves survival.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "If screening is performed it should start from birth and be performed every 6–12 months until the age of 5."
+    },
+    {
+     "src": "S10",
+     "quote": "There are insufficient data to prove that hepatoblastoma screening increases survival."
+    }
+   ],
+   "organ": "Liver",
+   "test": "Hepatoblastoma screening",
+   "who": "Young children in FAP families, if screening is chosen",
+   "start": "From birth",
+   "repeat": "Every 6 to 12 months until the age of 5"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "A doctor can diagnose FAP by seeing many polyps at colonoscopy. A genetic test is still needed so that relatives can be tested.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Although a clinical diagnosis of familial adenomatous polyposis can be made using colonoscopy, genetic testing is needed to inform at-risk relatives."
+    }
+   ]
+  },
+  {
+   "text": "The gene test reads the whole APC gene. If nothing is found, a further test looks for larger missing or extra pieces of the gene.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Current guidelines recommend that FAP testing should be performed using full sequencing of the APC gene, and if no mutation is detected, then testing for large gene rearrangements should be completed."
+    }
+   ]
+  },
+  {
+   "text": "The gene change can be missed when it is present in only some of the body's cells (mosaicism). About one in five new-mutation cases are mosaic. The guideline says testing for mosaic changes should be considered in some people with unexplained polyposis who meet its criteria.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "it is estimated that one-fifth of the de novo cases of FAP are mosaic"
+    },
+    {
+     "src": "S10",
+     "quote": "Somatic testing for APC mosaic mutations should be considered in unexplained polyposis patients fulfilling criteria from statements A and B."
+    }
+   ]
+  },
+  {
+   "text": "If no gene change is found in the affected person, relatives cannot have a gene test. All their close relatives then need regular bowel checks instead.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "If germline pathogenic mutation is not found, gene testing cannot be offered to family members, and clinical diagnosis and surveillance is mandatory for all first-degree relatives."
+    }
+   ]
+  },
+  {
+   "text": "Testing only the lower bowel can miss polyps. Some studies found no growths in the lower bowel in about 10% to 35% of people, so full colonoscopy is thought safest.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Recent studies have highlighted the age-related absence of neoplasia in the rectosigmoidal segment, ranging from approximately 10% to 35%"
+    },
+    {
+     "src": "S10",
+     "quote": "Therefore, a full colonoscopy is considered the safest modality for surveying the colon."
+    }
+   ]
+  },
+  {
+   "text": "Signs outside the bowel can be the first clue. Examples are osteomas (bone growths), a desmoid tumour, or a particular thyroid cancer in a woman under 35. In 35 of 49 people with known timing, the liver tumour hepatoblastoma was found before FAP was diagnosed.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In patients with osteoma(s) FAP should be considered."
+    },
+    {
+     "src": "S10",
+     "quote": "In a patient with FTs without known FAP, screening of FAP (at least with colonoscopy and APC mutation testing if possible) should be performed."
+    },
+    {
+     "src": "S10",
+     "quote": "The diagnosis of FAP should be considered in female patients younger than 35 years old, with a diagnosis of cribriform-morulae variant of papillary thyroid carcinoma."
+    },
+    {
+     "src": "S13",
+     "quote": "Thirty-five patients (of 49 with data) were diagnosed with hepatoblastoma prior to a later diagnosis of FAP"
+    }
+   ]
+  },
+  {
+   "text": "The guideline suggests a test of several polyposis genes at once for people with more than 20 adenomas over time.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Germline multigene panel testing should be considered in patients with >20 cumulative colorectal adenomas."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "MAP is the second most common cause of adenomatous polyposis. It is recessive, meaning a person needs a changed MUTYH gene from both parents. Unlike FAP, it does not raise the risk of osteomas, desmoid tumours or stomach cancer. A genetic test tells the two apart.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "MUTYH -associated polyposis (MAP) is an autosomal recessive hereditary cancer syndrome and is the second most common cause of adenomatous polyposis"
+    },
+    {
+     "src": "S10",
+     "quote": "However, unlike FAP, MAP patients are not at higher risk of osteomas, desmoid tumours, or gastric cancer"
+    },
+    {
+     "src": "S4",
+     "quote": "Because of the overlapping phenotypes between attenuated familial adenomatous polyposis, MYH-associated polyposis, and Lynch syndrome, genetic testing is needed to distinguish among these conditions."
+    }
+   ],
+   "name": "MUTYH-associated polyposis (MAP)"
+  },
+  {
+   "text": "Lynch syndrome is another inherited bowel cancer condition. It can look like attenuated FAP, so genetic testing is used to tell them apart. This matters because women with Lynch syndrome have a higher risk of womb and ovary cancers.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Because of the overlapping phenotypes between attenuated familial adenomatous polyposis, MYH-associated polyposis, and Lynch syndrome, genetic testing is needed to distinguish among these conditions. This distinction is important, especially for women with Lynch syndrome, who are at increased risk for gynecological cancers."
+    }
+   ],
+   "name": "Lynch syndrome"
+  },
+  {
+   "text": "PPAP is a dominant polyposis condition caused by changes in the POLE or POLD1 genes rather than APC.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Heterozygous germline PVs in POLE and POLD1 affecting the proofreading function of polymerases ε and δ (that is specific missense variants in their exonuclease domains) cause an autosomal dominant adenomatous polyposis and cancer predisposition syndrome called polymerase proofreading-associated polyposis (PPAP) ."
+    }
+   ],
+   "name": "Polymerase proofreading-associated polyposis (PPAP)"
+  },
+  {
+   "text": "Gastric adenocarcinoma and proximal polyposis of the stomach (GAPPS) is a very rare form linked to a particular change in the APC gene's promoter 1B. It mainly affects the stomach.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "A very rare and specific phenotype named GAPPS (gastric adenocarcinoma and proximal polyposis of the stomach) is observed in individuals with specific heterozygous PVs affecting the APC promoter 1B ."
+    }
+   ],
+   "name": "GAPPS"
+  },
+  {
+   "text": "Attenuated FAP can look like MAP or like ordinary polyps that are not inherited. Examining several family members often makes the picture clearer.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "APC -associated AFAP can mimic MAP or even sporadic polyp development. Examination of multiple family members can often determine the phenotype."
+    }
+   ],
+   "name": "Ordinary (sporadic) polyps"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Celecoxib is an anti-inflammatory medicine. The FDA approved it to reduce bowel polyp numbers in FAP as an add-on to usual care. In a 6-month study of 77 people, the higher dose (400 mg twice a day) cut the number of bowel polyps by about 28%. A panel of five specialists also saw fewer polyps in the duodenum.",
+   "evidence": [
+    {
+     "src": "S52",
+     "quote": "CELEBREX is indicated to reduce the number of adenomatous colorectal polyps in FAP, as an adjunct to usual care (e.g., endoscopic surveillance, surgery)."
+    },
+    {
+     "src": "S14",
+     "quote": "Though celecoxib ultimately became the first chemoprevention medication approved by the Food and Drug Administration for treatment of colorectal polyps in patients with FAP"
+    },
+    {
+     "src": "S19",
+     "quote": "we randomly assigned 77 patients to treatment with celecoxib (100 or 400 mg twice daily) or placebo for six months."
+    },
+    {
+     "src": "S19",
+     "quote": "After six months, the patients receiving 400 mg of celecoxib twice a day had a 28.0 percent reduction in the mean number of colorectal polyps (P=0.003 for the comparison with placebo)"
+    },
+    {
+     "src": "S24",
+     "quote": "A panel of five endoscopists found a significant reduction in duodenal polyposis after six months of treatment with celecoxib 400 mg twice daily."
+    },
+    {
+     "src": "S52",
+     "quote": "It is not known whether there is a clinical benefit from a reduction in the number of colorectal polyps in FAP patients. It is also not known whether the effects of CELEBREX treatment will persist after CELEBREX is discontinued. The efficacy and safety of CELEBREX treatment in patients with FAP beyond six months have not been studied"
+    },
+    {
+     "src": "S52",
+     "quote": "Chronic use of CELEBREX may cause an increased risk of serious adverse cardiovascular thrombotic events, myocardial infarction, and stroke, which can be fatal."
+    }
+   ],
+   "name": "Celecoxib (Celebrex)",
+   "use": "To reduce the number of bowel polyps, alongside usual checks and surgery",
+   "watch": "It is not known whether fewer polyps brings a real health benefit, or whether the effect lasts after stopping. Use in FAP beyond six months has not been studied. Long-term use can raise the risk of heart attack and stroke.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The colon is removed and the small bowel is joined to the rectum. Compared with pouch surgery, it is simpler, has fewer complications and usually gives good bowel function. The guideline suggests it for people with 5 or fewer rectal adenomas and under 500 colonic adenomas.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Compared with IPAA, IRA is relatively simple, with a lower complication rate and usually good bowel function after surgery."
+    },
+    {
+     "src": "S10",
+     "quote": "IRA may be offered to: Patients with 5 or fewer rectal adenomas and less than 500 colonic adenomas."
+    },
+    {
+     "src": "S6",
+     "quote": "Between 1956 and mid-1995, 225 patients registered at the Netherlands Polyposis Registry had undergone IRA."
+    },
+    {
+     "src": "S6",
+     "quote": "The cumulative risk of rectal cancer 20 years after surgery was 12%, and at that time 42% had undergone rectal excision."
+    }
+   ],
+   "name": "Colectomy with ileorectal anastomosis (IRA)",
+   "use": "Preventive removal of the colon, keeping the rectum",
+   "watch": "Cancer can still develop in the kept rectum. In 225 Dutch patients, the risk of rectal cancer 20 years after surgery was 12%, and 42% had needed the rectum removed by then.",
+   "standing": "In use"
+  },
+  {
+   "text": "The colon and rectum are removed and a pouch made from small bowel is joined to the anus. The guideline suggests it for people with 20 or more rectal adenomas, about 500 or more colonic adenomas, or an APC change at codons 1250 to 1450.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "IPAA may be offered to patients with either: 20 or more rectal adenomas. Approximately 500 or more colonic adenomas. APC mutation at codon 1250–1450."
+    },
+    {
+     "src": "S10",
+     "quote": "patients undergoing IPAA had a higher (on average) number of bowel movements per day, with a higher rate of experiencing night-time defecation, wearing a pad"
+    },
+    {
+     "src": "S7",
+     "quote": "Many studies have shown that adenomas and occasionally even adenocarcinomas have been found in the ileo-anal pouch after restorative proctocolectomy."
+    },
+    {
+     "src": "S17",
+     "quote": "comprising 18 117 patients with UC and 860 with FAP"
+    },
+    {
+     "src": "S17",
+     "quote": "The prevalence of pouchitis in UC was 0.32 (95% CI 0.27-0.37) and in FAP was found to be 0.06 (95% CI 0.03-0.15)."
+    }
+   ],
+   "name": "Proctocolectomy with ileal pouch-anal anastomosis (IPAA)",
+   "use": "Preventive removal of the colon and rectum, with a pouch made from small bowel",
+   "watch": "Bowel movements are more frequent, and night-time toilet trips and pad use are more common than after IRA. Adenomas can still grow in the pouch. In 860 people with FAP, pouch inflammation (pouchitis) was seen in a pooled proportion of 0.06.",
+   "standing": "In use"
+  },
+  {
+   "text": "Attenuated FAP is commonly treated by removing polyps during colonoscopy. Surgery is used only if that is not possible.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The treatment of AFAP is commonly endoscopic, and only if this is not possible, surgery is performed in a similar manner as in classical FAP."
+    }
+   ],
+   "name": "Endoscopic removal of bowel polyps (attenuated FAP)",
+   "use": "Managing polyps through the colonoscope in the milder form",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Where possible, duodenal polyps are removed with a camera rather than surgery. Surgery may be considered for stage IV polyposis. Lowering the stage this way may reduce the lifetime cancer risk.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Papillary and duodenal adenomas should undergo endoscopic resection, rather than surgery, if feasible."
+    },
+    {
+     "src": "S10",
+     "quote": "Prophylactic surgical resection could be considered for Spigelman stage IV duodenal polyposis."
+    },
+    {
+     "src": "S10",
+     "quote": "The estimated lifetime risk of duodenal cancer may be lowered after endoscopic or surgical downstaging."
+    },
+    {
+     "src": "S7",
+     "quote": "The recurrence rate of adenoma development after endoscopic treatment is high (>50%), and treatment is associated with a high complication rate (perforation, hemorrhage, and pancreatitis)."
+    }
+   ],
+   "name": "Endoscopic treatment and surgery for duodenal polyps",
+   "use": "Lowering duodenal cancer risk",
+   "watch": "Polyps often come back (more than 50%), and the treatment can cause tears in the bowel, bleeding and pancreatitis (inflammation of the pancreas).",
+   "standing": "In use"
+  },
+  {
+   "text": "Desmoids that are not growing fast are often watched rather than treated straight away. Experts suggest sulindac with tamoxifen first for large or growing desmoids. For desmoids inside the tummy that do not respond, chemotherapy or radiotherapy is used. Surgery is not seen as the ideal treatment except for complications or fast growth.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Rapidly enlarging and life-threatening FT requires first-line aggressive treatment. Others should be surveyed in a watch-and-wait protocol."
+    },
+    {
+     "src": "S7",
+     "quote": "Experts recommend as the first line of treatment in patients with large or growing DT sulindac with tamoxifen, and when patients with intra-abdominal tumors do not respond to this treatment, chemotherapy or radiation is indicated."
+    },
+    {
+     "src": "S10",
+     "quote": "Surgery should not be considered the ideal treatment for DTs, except in the case of DT complications, rapidly growing or life-threatening."
+    },
+    {
+     "src": "S7",
+     "quote": "The evidence for the efficacy of these treatments is poor and is based on small studies."
+    }
+   ],
+   "name": "Treatment of desmoid tumours",
+   "use": "Controlling desmoid tumours",
+   "watch": "The evidence for these treatments is poor and comes from small studies.",
+   "standing": "In use"
+  },
+  {
+   "text": "A trial looked at aspirin in young people aged 10 to 21, and 133 were included in the main analysis. Aspirin 600 mg a day did not significantly reduce polyp numbers, though there was a trend towards smaller polyps.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "to prevent disease progression in FAP patients from 10 to 21 years of age"
+    },
+    {
+     "src": "S28",
+     "quote": "A total of 206 randomized FAP patients commenced intervention, of whom 133 had at least one follow-up endoscopy and were therefore included in the primary analysis. Neither intervention significantly reduced polyp count in the rectum and sigmoid colon"
+    },
+    {
+     "src": "S28",
+     "quote": "found a trend of reduced polyp load (number and size) with 600 mg of aspirin daily"
+    },
+    {
+     "src": "S14",
+     "quote": "In a much smaller study, Ishikawa et al. [] randomized 34 FAP patients to receive either aspirin 100 mg daily or placebo. Despite the relatively low dose of aspirin provided in this trial, three severe adverse events occurred: anemia, anastomotic ulcer, and aphtha in the large intestine."
+    }
+   ],
+   "name": "Aspirin",
+   "use": "Trying to slow polyp growth",
+   "watch": "In a smaller study of 34 people taking a lower dose (100 mg a day), there were serious side effects including anaemia and ulcers.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In 55 people with FAP who still had their rectum after colectomy, 6 months of EPA cut the number of rectal polyps by an average of 22.4%. Side effects were similar to placebo.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Patients undergoing endoscopic surveillance of their retained rectum postcolectomy were randomised to EPA-FFA (SLA Pharma) 2 g daily or placebo for 6 months."
+    },
+    {
+     "src": "S27",
+     "quote": "55 patients with FAP were evaluated by an intention-to-treat analysis (EPA-FFA 28, placebo 27). Treatment with EPA-FFA for 6 months was associated with a mean 22.4% (95% CI 5.1% to 39.6%) reduction in polyp number (p=0.012)"
+    },
+    {
+     "src": "S27",
+     "quote": "EPA-FFA was well tolerated with an incidence of adverse events similar to placebo."
+    },
+    {
+     "src": "S14",
+     "quote": "Although fish oil is well tolerated, the use of fish oil for reliable chemoprevention is limited until the mechanism of action is further delineated and more consistent data is available."
+    }
+   ],
+   "name": "Eicosapentaenoic acid (EPA, a fish oil)",
+   "use": "Reducing polyps in the remaining rectum",
+   "watch": "How it works is unclear, and more consistent data are needed.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In 92 people with duodenal polyps, 6 months of this combination reduced the size and number of duodenal polyps compared with placebo.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Samadder et al. [] evaluated this therapy in patients with FAP, comparing combination sulindac 150 mg BID/erlotinib 75 mg daily to placebo in 92 patients with FAP and duodenal polyposis over a 6-month treatment period."
+    },
+    {
+     "src": "S14",
+     "quote": "The authors found an increase in size and number of duodenal polyps in the placebo arm and a decrease in the size and number of polyps in the treatment arm (both p < 0.001)."
+    },
+    {
+     "src": "S14",
+     "quote": "Prolonged use of erlotinib is associated with severe toxicities, including cardiotoxicity, interstitial lung disease, and acneiform rash"
+    }
+   ],
+   "name": "Sulindac with erlotinib",
+   "use": "Reducing duodenal polyps",
+   "watch": "Long-term erlotinib can cause severe side effects, including heart and lung problems and an acne-like rash.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A large trial compared DFMO (also written DMFO) with sulindac against each medicine alone in 171 people. The final results had not been published when the review was written.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "171 patients were randomized to receive CPP-1X (DMFO) 750 mg/sulindac 150 mg daily, CPP-1X 750 mg/placebo daily, or placebo/sulindac 150 mg daily."
+    },
+    {
+     "src": "S14",
+     "quote": "The primary endpoint of the study was time to occurrence of any colorectal or duodenal excision or progression to advanced duodenal polyposis, cancer, or death."
+    },
+    {
+     "src": "S14",
+     "quote": "The final results of this study have not yet been published []"
+    }
+   ],
+   "name": "DFMO with sulindac",
+   "use": "Testing whether it delays the need for bowel or duodenal surgery, or worsening of duodenal polyps",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a very small study of 5 people, polyps became fewer and smaller after about 6 months.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "Five FAP patients with prior colectomy (4 with retained rectum and 1 with an ileal anal pouch) received curcumin 480 mg and quercetin 20 mg orally 3 times a day."
+    },
+    {
+     "src": "S23",
+     "quote": "All 5 patients had a decreased polyp number and size from baseline after a mean of 6 months of treatment with curcumin and quercetin."
+    },
+    {
+     "src": "S23",
+     "quote": "Randomized controlled trials are needed to validate these findings."
+    }
+   ],
+   "name": "Curcumin with quercetin",
+   "use": "Reducing polyps after colectomy",
+   "watch": "The study was tiny, and randomised trials are needed to confirm it.",
+   "standing": "In trials"
+  },
+  {
+   "text": "The only published data in people with FAP come from two patients. A trial is comparing eRapa with a dummy pill (placebo), and another study aims to check how safe rapamycin is in teenagers.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "The only published data supporting rapamycin use in human patients with FAP is a single case series of two patients []"
+    },
+    {
+     "src": "S50",
+     "quote": "The main goal of this clinical trial is to learn if the drug eRapa works to slow down the progression of disease in patients diagnosed with Familial Adenomatous Polyposis (FAP). Researchers will compare eRapa to Placebo."
+    },
+    {
+     "src": "S46",
+     "quote": "Researchers aim to assess the safety profile of rapamycin in FAP adolescents using a 2 low dose regimen."
+    },
+    {
+     "src": "S14",
+     "quote": "Classical mTOR inhibitors have a narrow therapeutic window and highly variable absorption and bioavailability rates between patients, which can place patients receiving high-dose oncologic therapy at risk for major toxicities (notably, thrombocytopenia and hyperlipidemia)"
+    }
+   ],
+   "name": "Rapamycin and encapsulated rapamycin (eRapa)",
+   "use": "Slowing disease progression",
+   "watch": "Older forms of these medicines are absorbed unevenly. At high doses they can cause low platelets and high blood fats.",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early (phase I) trial is testing the safety and preventive effect of different doses.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "The purpose of this phase I trial is to test the safety and cancer preventive effects of different doses of ONC201 in people with familial adenomatous polyposis (FAP) or a history of multiple polyps."
+    }
+   ],
+   "name": "ONC201 (dordaviprone)",
+   "use": "Preventing bowel cancer",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A phase II trial is testing how well it reduces polyp numbers.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "This open-label phase II trial tests how well TPST-1495 works in reducing the number of polyps in the small bowel and colon in patients with familial adenomatous polyposis (FAP)."
+    }
+   ],
+   "name": "TPST-1495",
+   "use": "Reducing small bowel and colon polyps",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A two-part trial in people with FAP is comparing REC-4881 with placebo.",
+   "evidence": [
+    {
+     "src": "S40",
+     "quote": "Evaluate REC-4881 in Participants With Familial Adenomatous Polyposis (FAP). Status: RECRUITING. Phase: PHASE1/PHASE2. Tests: REC-4881, Placebo."
+    }
+   ],
+   "name": "REC-4881",
+   "use": "Under study in FAP",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early trial is testing safety and dosing in adults whose polyps have come back after colectomy.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "This is a Phase 1b, open- label, dose-optimization study evaluating ST316 in adult participants with familial adenomatous polyposis (FAP) who have undergone colectomy and have recurrent polyps."
+    }
+   ],
+   "name": "ST316",
+   "use": "Polyps that come back after colectomy",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing whether it is safe and effective, including in people with FAP.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "The goal of this clinical trial is to determine if FOG-001 is safe and effective in participants with locally advanced or metastatic solid tumors or in participants with familial adenomatous polyposis (FAP)."
+    }
+   ],
+   "name": "FOG-001",
+   "use": "Under study in FAP and advanced solid tumours",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early trial is looking for the best amount of treadmill exercise over 26 weeks.",
+   "evidence": [
+    {
+     "src": "S48",
+     "quote": "The purpose of this phase 1a/b trial is to find out what amount of exercise would be best to use for preventing recurrence of colorectal polyps. It involves following one of four different amounts of exercise regimens on a treadmill for 26 weeks."
+    }
+   ],
+   "name": "Exercise therapy",
+   "use": "Preventing polyps from coming back",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "FAP is autosomal dominant: one changed copy of the APC gene is enough to cause it. Close relatives of a person with FAP start with a 50% chance of having inherited it.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Familial adenomatous polyposis is manifested as colonic polyposis caused by mutations in the APC gene and is also inherited in an autosomal dominant manner."
+    },
+    {
+     "src": "S3",
+     "quote": "the a priori 50% risk for relatives"
+    }
+   ],
+   "q": "How is FAP passed on?"
+  },
+  {
+   "text": "Yes. In 15% to 30% of people, the gene change is new. When it happens after conception, only some cells carry it (mosaicism), which usually gives a milder form.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Whereas most PVs in APC are inherited, 15–30% arise de novo , and when occurring post-zygotically in embryonic tissues, they result in APC mosaicism. Somatic mosaicism may result in sporadic adenomatous polyposis patients, and is usually associated with milder phenotypes ."
+    }
+   ],
+   "q": "Can FAP appear with no family history?"
+  },
+  {
+   "text": "Testing should be offered to all first-degree relatives (parents, brothers, sisters and children), then onwards through the family. Genetic counselling should come first.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In autosomal dominant polyposis syndromes, testing should be offered to all first-degree relatives followed by cascade testing."
+    },
+    {
+     "src": "S7",
+     "quote": "Prior to gene testing, affected individuals must receive genetic counseling, so that they understand the pros and cons of cancer genetic testing."
+    }
+   ],
+   "q": "Who in the family should be offered testing?"
+  },
+  {
+   "text": "Not necessarily. Severity can differ a lot between people, even within one family.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "there is a considerable variability among individuals, even among family members"
+    }
+   ],
+   "q": "Will relatives with the same gene change be affected in the same way?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Preventive surgery can be planned for a time that suits the person, based on their cancer risk. The timing should take account of social life, family plans, emotional development and attending check-ups.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Prophylactic surgery can be planned at a time that is suitable for the patient, based on the risk of cancer as assessed by colonoscopy. The timing of surgery should consider social issues, family planning, emotional development of the patient in relation to age, and the likelihood of attending planned surveillance."
+    }
+   ],
+   "title": "Timing of surgery around life"
+  },
+  {
+   "text": "There is no evidence that FAP itself lowers women's fertility. Women who have had risk-reducing surgery and are not pregnant after a year of trying should be referred to a fertility specialist. The effect of childbirth on a pouch has not been studied.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "There is no evidence that FAP in and of itself leads to reduced female fertility."
+    },
+    {
+     "src": "S10",
+     "quote": "Women who have undergone risk-reducing surgery and have not got pregnant within a year of trying should be referred to a fertility specialist."
+    },
+    {
+     "src": "S10",
+     "quote": "The impact of childbirth in a patient with IPAA has not been evaluated so far."
+    }
+   ],
+   "title": "Fertility and pregnancy"
+  },
+  {
+   "text": "Women with FAP seeking contraception should be told that oestrogen-based contraceptives are linked to a lower bowel cancer risk. A healthy lifestyle and weight are advised.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Female FAP carriers seeking contraception should be advised as to the reduced colorectal cancer risk in those who use oestrogen-based contraceptives."
+    },
+    {
+     "src": "S10",
+     "quote": "Women with FAP should be advised to maintain a healthy lifestyle and weight."
+    }
+   ],
+   "title": "Contraception and general health for women"
+  },
+  {
+   "text": "Before a gene test, people should have time to decide whether testing feels emotionally right. They should also think about issues such as confidentiality.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Patients must be able to determine whether such testing is acceptable emotionally and take into account other potential issues (such as confidentiality)."
+    }
+   ],
+   "title": "Emotions and genetic testing"
+  },
+  {
+   "text": "Surgery does not cure FAP. Growths can still form in the rectum or pouch left after surgery, and FAP can still affect other parts of the body.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Surgery is not curative of FAP and individuals remain at risk for development of extracolonic manifestations of disease as well as neoplasia in the rectum or ileal pouch which remains following colorectal surgery."
+    }
+   ],
+   "title": "Life after bowel surgery"
+  },
+  {
+   "text": "Getting older is one of the factors most strongly linked to duodenal cancer, along with advanced duodenal polyps.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The risk factors most strongly associated with duodenal adenocarcinoma include Spigelman stage IV (either at first endoscopy or during surveillance), HGD in duodenal adenomas, duodenal adenomas >10 mm in diameter, and ageing."
+    }
+   ],
+   "title": "Getting older"
+  },
+  {
+   "text": "Because FAP is rare, the European guideline advises care at specialised centres.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Due to the rarity of these diseases, patients should be managed at specialized centres."
+    }
+   ],
+   "title": "Specialist care"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Which test should be used for routine bowel checks in classic FAP?",
+   "a": {
+    "text": "An older review recommends flexible sigmoidoscopy (a camera check of the lower bowel only) every 2 years from age 12 to 14. Once adenomas are found, it recommends a full colonoscopy every year until surgery is planned.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "Accordingly, sigmoidoscopy screening should be carried out every 2 years, starting at age 12–14 years, and be continued lifelong in mutations carriers. Once adenomas are detected, total colonoscopy should be carried out annually until colectomy is planned"
+     }
+    ]
+   },
+   "b": {
+    "text": "The newer European guideline prefers full high-definition colonoscopy. It allows sigmoidoscopy only as a first option if the person prefers it.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "The optimal modality for colorectal surveillance in classical FAP is high-definition white-light colonoscopy. Flexible sigmoidoscopy can be considered as an initial option, according to patient preference."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Can medicines postpone bowel surgery?",
+   "a": {
+    "text": "An older review says anti-inflammatory medicines such as sulindac and celecoxib may help postpone surgery, though they do not replace it.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "Although NSAIDs (sulindac, celecoxib) do not replace surgical treatment for colonic FAP, they may play a role in postponing surgery in patients with colonic polyposis or patients with rectal polyposis after colectomy."
+     }
+    ]
+   },
+   "b": {
+    "text": "The newer European guideline finds no evidence that these medicines delay or prevent colectomy.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "There is no evidence to support the role of chemoprevention in delaying or preventing colectomy in FAP patients."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does pouch surgery affect fertility more than IRA?",
+   "a": {
+    "text": "An older review says pouch surgery (IPAA) is a bigger operation and reduces fertility.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "For IPAA, more extensive surgery is needed (including pelvic dissection), causing reduction of fertility and worse bowel function."
+     }
+    ]
+   },
+   "b": {
+    "text": "The newer European guideline finds no convincing evidence that fertility differs between IPAA and IRA.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "There is no convincing evidence showing different fertility outcomes between IPAA and IRA"
+     }
+    ]
+   }
+  },
+  {
+   "q": "When and how often should the thyroid be checked?",
+   "a": {
+    "text": "An older review describes yearly thyroid checks starting at 25 to 30.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "Given the increased risk for thyroid cancer, there is expert consensus that thyroid palpation and/or annual cervical ultrasonography should be performed, starting at the age of 25–30 years."
+     }
+    ]
+   },
+   "b": {
+    "text": "The newer guideline says that, if thyroid checks are done, they can start at 16 in females. After a clear first scan, it suggests a gap of 2 to 3 years.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "Thyroid screening, if performed, can be initiated at the age of 16 in females and in adulthood in males."
+     },
+     {
+      "src": "S10",
+      "quote": "When the baseline thyroid ultrasound is negative, we suggest a screening interval of 2–3 years."
+     }
+    ]
+   }
+  },
+  {
+   "q": "When should children in an FAP family have a gene test?",
+   "a": {
+    "text": "An older review says mid-adolescence is the right time for genetic testing.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "Mid-adolescence is the right time to perform genetic testing, when the diagnosis begins to gain clinical importance in terms of cancer prevention."
+     }
+    ]
+   },
+   "b": {
+    "text": "A review of all reported cases of hepatoblastoma, a liver tumour, in people with FAP says screening in infancy, before gene test results are back, may be warranted. This is because the tumour can be present at birth.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "All cases of hepatoblastoma in patients with FAP reported in the literature were reviewed."
+     },
+     {
+      "src": "S13",
+      "quote": "Hepatoblastoma may present at birth, and screening for hepatoblastoma in infancy in families with FAP prior to APC mutation testing results may be warranted."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Just after diagnosis or a positive family test",
+   "qs": [
+    "Which APC change does our family have, and what does it mean for how mild or severe things may be?",
+    "Who else in the family should be offered testing, and when would you suggest testing our children?",
+    "Is our care team a specialist polyposis centre, and who is our main contact?",
+    "Is liver screening in early childhood something you would suggest for our baby or toddler?"
+   ]
+  },
+  {
+   "when": "When planning bowel surgery",
+   "qs": [
+    "Which operation would you suggest for us, and why?",
+    "How might each operation affect daily bowel habits, school or work, and future pregnancy?",
+    "What checks will be needed after surgery, and how often?",
+    "Is there a risk of desmoid tumours after surgery in our case?"
+   ]
+  },
+  {
+   "when": "For long-term follow-up",
+   "qs": [
+    "What is my current Spigelman stage, and what does it mean for how often I need upper gut checks?",
+    "Are thyroid checks recommended for me, and when should they start?",
+    "Are there clinical trials we could consider, and what would joining involve?",
+    "Which symptoms should make us contact you straight away?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is not known whether reducing bowel polyp numbers with celecoxib brings a real health benefit, or whether the effect lasts after stopping.",
+   "evidence": [
+    {
+     "src": "S52",
+     "quote": "It is not known whether there is a clinical benefit from a reduction in the number of colorectal polyps in FAP patients. It is also not known whether the effects of CELEBREX treatment will persist after CELEBREX is discontinued."
+    }
+   ]
+  },
+  {
+   "text": "There is not enough data to say whether any preventive medicine lowers the chance of bowel cancer.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Currently, there are insufficient data to draw definitive conclusions regarding the effect of chemoprevention on the occurrence of colorectal cancer."
+    }
+   ]
+  },
+  {
+   "text": "The best gap between bowel checks has not been settled by evidence.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "There is a lack of evidence regarding the ideal interval for colonic surveillance."
+    }
+   ]
+  },
+  {
+   "text": "It is not known whether screening for the childhood liver tumour improves survival.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "There are insufficient data to prove that hepatoblastoma screening increases survival."
+    }
+   ]
+  },
+  {
+   "text": "The risks of brain tumours and gallbladder growths in FAP have not been properly worked out.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "There is insufficient evidence available to report on the lifetime risk of developing a brain tumour in FAP patients"
+    },
+    {
+     "src": "S10",
+     "quote": "The lifetime risk of the occurrence of gallbladder neoplasia (adenoma/carcinoma) has not been investigated to date."
+    }
+   ]
+  },
+  {
+   "text": "How childbirth affects people who have an ileal pouch has not been studied.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The impact of childbirth in a patient with IPAA has not been evaluated so far. No risk can be assessed on the impact of childbirth."
+    }
+   ]
+  },
+  {
+   "text": "The chance that harmless stomach polyps turn into cancer cannot yet be measured.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Fundic gland polyposis may progress to gastric adenocarcinoma in patients with FAP. Such risk cannot be quantified up to now."
+    }
+   ]
+  },
+  {
+   "text": "Why people with the same gene change differ so much is not fully understood. Researchers are studying environmental factors such as gut bacteria.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "However, there is considerable inter- and intra-familial variability in the rate of adenoma appearance and development for identical mutations. This strongly suggests the additional role of environmental factors."
+    }
+   ]
+  }
+ ]
+}

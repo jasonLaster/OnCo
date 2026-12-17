@@ -1,0 +1,1577 @@
+{
+ "hub": "histiocytoses",
+ "orpha": "35687",
+ "slug": "erdheim-chester-disease",
+ "name": "Erdheim-Chester disease",
+ "synonyms": [],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S2": {
+   "label": "Diamond 2014: Consensus guidelines for the diagnosis and clinical management of Erdheim-Chester disease",
+   "url": "https://doi.org/10.1182/blood-2014-03-561381",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Goyal 2020: Erdheim-Chester disease: consensus recommendations for evaluation, diagnosis, and treatment in the molecular era",
+   "url": "https://doi.org/10.1182/blood.2019003507",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Goyal 2019: The Mayo Clinic Histiocytosis Working Group Consensus Statement for the Diagnosis and Evaluation of Adult Patients With Histiocytic Neoplasms: Erdheim-Chester Disease, Langerhans Cell Histiocytosis, and Rosai-Dorfman Disease",
+   "url": "https://doi.org/10.1016/j.mayocp.2019.02.023",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Munoz 2014: Erdheim-Chester disease: characteristics and management",
+   "url": "https://doi.org/10.1016/j.mayocp.2014.01.023",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Salama 2021: Highlights of the Management of Adult Histiocytic Disorders: Langerhans Cell Histiocytosis, Erdheim-Chester Disease, Rosai-Dorfman Disease, and Hemophagocytic Lymphohistiocytosis",
+   "url": "https://doi.org/10.1016/j.clml.2020.08.007",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Mazor 2014: Clinical considerations and key issues in the management of patients with Erdheim-Chester Disease: a seven case series",
+   "url": "https://doi.org/10.1186/s12916-014-0221-3",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Kulkarni 2024: Advances in Understanding and Management of Erdheim-Chester Disease",
+   "url": "https://doi.org/10.1016/j.lfs.2024.122692",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Haroche 2020: Erdheim-Chester disease",
+   "url": "https://doi.org/10.1182/blood.2019002766",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Ozkaya 2018: The histopathology of Erdheim-Chester disease: a comprehensive review of a molecularly characterized cohort",
+   "url": "https://doi.org/10.1038/modpathol.2017.160",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Pegoraro 2020: Erdheim-Chester disease: a rapidly evolving disease model",
+   "url": "https://doi.org/10.1038/s41375-020-0944-4",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Kumar 2018: Imaging findings in Erdheim-Chester disease: what every radiologist needs to know",
+   "url": "https://doi.org/10.5114/pjr.2018.73290",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Starkebaum 2020: Erdheim-Chester disease",
+   "url": "https://doi.org/10.1016/j.berh.2020.101510",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Merritt 2016: Erdheim-Chester disease with orbital involvement: Case report and ophthalmic literature review",
+   "url": "https://doi.org/10.1080/01676830.2016.1176211",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Diamond 2018: Vemurafenib for BRAF V600-Mutant Erdheim-Chester Disease and Langerhans Cell Histiocytosis: Analysis of Data From the Histology-Independent, Phase 2, Open-label VE-BASKET Study",
+   "url": "https://doi.org/10.1001/jamaoncol.2017.5029",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Haroche 2015: Reproducible and sustained efficacy of targeted therapy with vemurafenib in patients with BRAF(V600E)-mutated Erdheim-Chester disease",
+   "url": "https://doi.org/10.1200/jco.2014.57.1950",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Estrada-Veras 2017: The clinical spectrum of Erdheim-Chester disease: an observational cohort study",
+   "url": "https://doi.org/10.1182/bloodadvances.2016001784",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Haroche 2006: Variability in the efficacy of interferon-alpha in Erdheim-Chester disease by patient and site of involvement: results in eight patients",
+   "url": "https://doi.org/10.1002/art.22165",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Gianfreda 2015: Sirolimus plus prednisone for Erdheim-Chester disease: an open-label trial",
+   "url": "https://doi.org/10.1182/blood-2015-01-620377",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Courtillot 2016: Endocrine Manifestations in a Monocentric Cohort of 64 Patients With Erdheim-Chester Disease",
+   "url": "https://doi.org/10.1210/jc.2015-3357",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Cohen 2020: Central nervous system involvement in Erdheim-Chester disease: An observational cohort study",
+   "url": "https://doi.org/10.1212/wnl.0000000000010748",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Gianfreda 2016: Erdheim-Chester Disease as a Mimic of IgG4-Related Disease: A Case Report and a Review of a Single-Center Cohort",
+   "url": "https://doi.org/10.1097/md.0000000000003625",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Toya 2018: Prognostic factors of Erdheim-Chester disease: a nationwide survey in Japan",
+   "url": "https://doi.org/10.3324/haematol.2018.190728",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Villatoro-Villar 2018: Arterial involvement in Erdheim-Chester disease: A retrospective cohort study",
+   "url": "https://doi.org/10.1097/md.0000000000013452",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "NCT04079179: Cobimetinib in Refractory Langerhans Cell Histiocytosis (LCH), and Other Histiocytic Disorders",
+   "url": "https://clinicaltrials.gov/study/NCT04079179",
+   "kind": "trial"
+  },
+  "S31": {
+   "label": "NCT07454343: ECD-Score: a Study on Erdheim-Chester Disease",
+   "url": "https://clinicaltrials.gov/study/NCT07454343",
+   "kind": "trial"
+  },
+  "S34": {
+   "label": "NCT02523040: Lenalidomide for Adult Histiocyte Disorders",
+   "url": "https://clinicaltrials.gov/study/NCT02523040",
+   "kind": "trial"
+  },
+  "S35": {
+   "label": "NCT03329274: Registry for Patients With Erdheim-Chester Disease and Other Histiocytoses",
+   "url": "https://clinicaltrials.gov/study/NCT03329274",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT02285582: International Rare Histiocytic Disorders Registry (IRHDR)",
+   "url": "https://clinicaltrials.gov/study/NCT02285582",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "FDA label: ZELBORAF",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38eea320-7e0c-485a-bc30-98c3c45e2763",
+   "kind": "label"
+  },
+  "S39": {
+   "label": "FDA label: Cotellic",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c387579e-cee0-4334-bd1e-73f93ac1bde6",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Erdheim-Chester disease (ECD) is a very rare condition in which foamy immune cells called histiocytes build up in body tissues. It can affect almost any part of the body, most often the bones, skin, tissue around the kidneys, heart, eye sockets, lungs and brain. No inherited cause is known; gene changes that are not inherited have been found in the affected cells.",
+  "evidence": [
+   {
+    "src": "S9",
+    "quote": "Erdheim-Chester disease (ECD) is characterized by the infiltration of tissues by foamy CD68+CD1a- histiocytes, with 1500 known cases since 1930."
+   },
+   {
+    "src": "S10",
+    "quote": "The disease can involve virtually any organ system; most commonly the bones, skin, retroperitoneum, heart, orbit, lung, and brain are affected."
+   },
+   {
+    "src": "S5",
+    "quote": "there are no known associated infectious or hereditary genetic abnormalities. However, somatic BRAF mutations have recently been identified in these patients."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "ECD is a rare histiocytosis that is now recognised as a neoplasm, driven by activating mutations in the MAPK (RAS-RAF-MEK-ERK) pathway. MAPK-activating mutations are found in more than 80% of patients. BRAF V600E is the most common (57% to 70%), followed by MAP2K1 (close to 20%). ECD and Langerhans cell histiocytosis (LCH) occur together in 15% of patients with ECD.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Erdheim-Chester disease (ECD) is a rare histiocytosis that was recently recognized as a neoplastic disorder owing to the discovery of recurrent activating MAPK (RAS-RAF-MEK-ERK) pathway mutations."
+    },
+    {
+     "src": "S9",
+     "quote": "Mutations activating the MAPK pathway are found in more than 80% of patients with ECD, mainly the BRAFV600E activating mutation in 57% to 70% of cases, followed by MAP2K1 in close to 20%."
+    },
+    {
+     "src": "S9",
+     "quote": "the co-occurrence of ECD with LCH in 15% of patients with ECD"
+    }
+   ]
+  },
+  {
+   "text": "Typical features are central diabetes insipidus, restrictive pericarditis, perinephric fibrosis and sclerotic bone lesions. A review gives these frequencies: long-bone involvement 80% to 95%, 'hairy kidney' on CT 63%, 'coated aorta' 40%, and pseudo-tumoral infiltration of the right atrium 36%. Ten percent of cases are associated with myeloproliferative neoplasms and/or myelodysplastic syndromes.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Typical findings of ECD include central diabetes insipidus, restrictive pericarditis, perinephric fibrosis, and sclerotic bone lesions."
+    },
+    {
+     "src": "S9",
+     "quote": "Some of the most striking signs of ECD are the long bone involvement (80%-95%), as well as the hairy kidney appearance on computed tomography scan (63%), the coated aorta (40%), and the right atrium pseudo-tumoral infiltration (36%)."
+    },
+    {
+     "src": "S9",
+     "quote": "Ten percent of ECD cases are associated with myeloproliferative neoplasms and/or myelodysplastic syndromes."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis needs a biopsy showing the typical histopathology, together with clinical and radiographic features, most often sclerosing long-bone involvement. Histopathology is often non-specific. In a prospective NIH cohort of sixty patients, diagnosis came on average 4.2 years after first presentation. BRAF and RAS mutation status should be established in every patient because it affects treatment.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Biopsy demonstrating characteristic histopathologic features in addition to clinical and radiographic features, most often sclerosing long bone involvement, is required to establish a diagnosis."
+    },
+    {
+     "src": "S3",
+     "quote": "The histopathologic diagnosis of ECD is often challenging due to nonspecific inflammatory and fibrotic findings on histopathologic review of tissue specimens."
+    },
+    {
+     "src": "S19",
+     "quote": "Sixty consecutive ECD patients (45 males, 15 females) were prospectively evaluated at the NIH Clinical Center between 2011 and 2015."
+    },
+    {
+     "src": "S19",
+     "quote": "a diagnosis was established, on average, 4.2 years after initial presentation"
+    },
+    {
+     "src": "S15",
+     "quote": "genetic analysis establishing BRAF and RAS mutational status is critical in all ECD patients, as these features will impact therapy with MAPK inhibition."
+    }
+   ]
+  },
+  {
+   "text": "Most patients need treatment. The exception is a minority with minimally symptomatic single-organ disease. Vemurafenib was the first targeted therapy approved for BRAF-V600-mutant ECD, and the MEK inhibitor cobimetinib has an FDA label for adult histiocytic neoplasms. Interferon-α is the traditional approach. BRAF and MEK inhibitors are now first-line for severe disease.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Most patients with ECD require treatment, except for a minority of patients with minimally symptomatic single-organ disease."
+    },
+    {
+     "src": "S3",
+     "quote": "the approval of the first targeted therapy (vemurafenib) for BRAF-V600-mutant ECD"
+    },
+    {
+     "src": "S39",
+     "quote": "COTELLIC®, as a single agent, is indicated for the treatment of adult patients with histiocytic neoplasms."
+    },
+    {
+     "src": "S11",
+     "quote": "The traditional approach is based on immunomodulatory agents (interferon-α), but recent alternatives-including anti-cytokine therapies (IL1- and TNFα-blockers) and immunosuppressants (mTOR-inhibitors)-showed promising results. However, since the detection of MAPK pathway activation in most patients and the dramatic efficacy of BRAF and MEK inhibitors, these targeted treatments represent the first-line approach in patients with severe disease forms."
+    }
+   ]
+  },
+  {
+   "text": "Good results on scans do not always mean the person feels better, especially when the brain is involved, which often leads to long-term disability. Endocrine involvement is very common. It should be checked at diagnosis and during follow-up.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "High rates of radiologic responses do not often mean clinical remission, especially for CNS involvement, which often results in chronic disability."
+    },
+    {
+     "src": "S22",
+     "quote": "Endocrine involvement is very frequent in ECD and should be evaluated carefully at diagnosis and during follow-up."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "About 1500 cases have been recorded worldwide since 1930, so ECD is very rare.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Erdheim-Chester disease (ECD) is characterized by the infiltration of tissues by foamy CD68+CD1a- histiocytes, with 1500 known cases since 1930."
+    }
+   ],
+   "value": "1500"
+  },
+  {
+   "text": "In 57% to 70% of people with ECD, the affected cells carry a change in a gene called BRAF (known as BRAF V600E).",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "mainly the BRAFV600E activating mutation in 57% to 70% of cases"
+    }
+   ],
+   "value": "57% to 70%"
+  },
+  {
+   "text": "The long bones are affected in 80% to 95% of people with ECD. In one study, bone was the most common tissue affected.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Some of the most striking signs of ECD are the long bone involvement (80%-95%)"
+    },
+    {
+     "src": "S19",
+     "quote": "Bone was the most common tissue affected, with osteosclerosis in 95% of patients."
+    }
+   ],
+   "value": "80% to 95%"
+  },
+  {
+   "text": "In a study of sixty people, diagnosis came on average 4.2 years after the first symptoms.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Sixty consecutive ECD patients (45 males, 15 females) were prospectively evaluated at the NIH Clinical Center between 2011 and 2015."
+    },
+    {
+     "src": "S19",
+     "quote": "a diagnosis was established, on average, 4.2 years after initial presentation"
+    }
+   ],
+   "value": "4.2 years"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "When ECD wraps around the large vein that brings blood back to the heart from the head (the superior vena cava), blood flow can be squeezed. Doctors describing this treat it as a possible emergency. Contact the medical team straight away.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Compromised flow in the superior vena cava ( vis-à-vis the superior vena cava syndrome) could cause both cerebral and vocal cord edema, manifesting as hoarseness and facial edema alongside superficial venous distention on the neck and upper trunk."
+    },
+    {
+     "src": "S7",
+     "quote": "a high index of suspicion should remain with respect to potential emergencies involving these vessels"
+    }
+   ],
+   "sign": "A swollen face, a hoarse voice, or swollen veins on the neck and upper chest"
+  },
+  {
+   "text": "ECD behind the eyes can badly harm sight. In a review of 19 published cases, 6 people lost all sight in an eye. Any change in sight should be reported to the team quickly.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Erdheim-Chester disease (ECD) is a rare xanthogranulomatous disease in which orbital involvement can have devastating outcomes."
+    },
+    {
+     "src": "S16",
+     "quote": "Vision progression to no light perception was found in 32% (6/19) of the patients."
+    },
+    {
+     "src": "S6",
+     "quote": "Unilateral or bilateral peri-orbital involvement resulting in exophthalmos, eye pain, or blindness can also occur."
+    }
+   ],
+   "sign": "Eyes bulging more, eye pain, or sight getting worse"
+  },
+  {
+   "text": "The vemurafenib label warns of serious allergic reactions and severe skin reactions. Tell the team at once. They decide what to do about the medicine.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Serious Hypersensitivity Reactions including anaphylaxis and Drug Reaction with Eosinophilia and Systemic Symptoms (DRESS Syndrome): Discontinue ZELBORAF for severe hypersensitivity reactions."
+    },
+    {
+     "src": "S38",
+     "quote": "Severe Dermatologic Reactions, including Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis: Discontinue ZELBORAF for severe dermatologic reactions."
+    }
+   ],
+   "sign": "A severe skin reaction, or signs of a serious allergic reaction, while taking vemurafenib"
+  },
+  {
+   "text": "The cobimetinib label warns that major bleeding can happen and that it can affect the back of the eye (the retina). Report these to the team promptly.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "Hemorrhage : Major hemorrhagic events can occur with COTELLIC. Monitor for signs and symptoms of bleeding."
+    },
+    {
+     "src": "S39",
+     "quote": "Serous Retinopathy and Retinal Vein Occlusion : Perform an ophthalmological evaluation at regular intervals and for any visual disturbances."
+    }
+   ],
+   "sign": "Bleeding, or any change in sight, while taking cobimetinib"
+  }
+ ],
+ "how": [
+  {
+   "text": "Some blood-forming stem cells in the bone marrow pick up a gene change, most often in BRAF or MAP2K1. These cells go on to become immune cells called monocytes and histiocytes.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "ECD stems from mutations of BRAF and MAP2K1 in hematopoietic stem and progenitor cells (HSPCs), which further differentiate into monocytes and histiocytes."
+    }
+   ]
+  },
+  {
+   "text": "In most people with ECD, gene changes switch on a growth-signalling pathway inside these cells, called the MAPK pathway.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Mutations activating the MAPK pathway are found in more than 80% of patients with ECD"
+    },
+    {
+     "src": "S3",
+     "quote": "recently recognized as a neoplastic disorder owing to the discovery of recurrent activating MAPK (RAS-RAF-MEK-ERK) pathway mutations"
+    }
+   ]
+  },
+  {
+   "text": "Long-lasting, uncontrolled inflammation also plays an important part in the disease.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "chronic uncontrolled inflammation is an important mediator of disease pathogenesis"
+    }
+   ]
+  },
+  {
+   "text": "Fat-filled histiocytes move into organs, disturb their normal structure and cause scarring (fibrosis). This stops the organs working properly and often causes bone pain.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "It is chiefly characterized by the migration and infiltration of lipid laden CD68(+), CD1a(-) histiocytes to various target organs resulting in the disruption of tissue architecture and fibrosis, thus causing impaired organ function and often bone pain"
+    }
+   ]
+  },
+  {
+   "text": "Which symptoms a person has depends on which organs are affected.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Signs and symptoms vary and depend on the organ/s of manifestation."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "ECD mainly affects adults, but it can occasionally happen in children.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Its peak incidence is in the 5 th -7 th decades of life with a slight male predilection, although children may occasionally be affected as well."
+    },
+    {
+     "src": "S31",
+     "quote": "Erdheim-Chester disease (ECD) is a rare form of non-Langerhans cell histiocytosis that primarily affects adults but may also occur in pediatric patients."
+    }
+   ],
+   "age": "Childhood (rare)",
+   "title": "Children can occasionally be affected"
+  },
+  {
+   "text": "Diabetes insipidus (a hormone problem causing great thirst and lots of urine) is often the first sign. It can come as much as twelve years before the symptoms that lead to tests.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Diabetes insipidus was found in 33.3% of patients, frequently as the first manifestation of ECD."
+    },
+    {
+     "src": "S7",
+     "quote": "diabetes insipidus of an unexplained etiology may precede the onset of investigation eliciting symptoms by as many as twelve years"
+    }
+   ],
+   "age": "Years before diagnosis",
+   "title": "Thirst and passing a lot of urine can come first"
+  },
+  {
+   "text": "In a study of sixty people, the average age at first signs was 46. In a Japanese survey of 44 people, the middle age at onset was 51, with a range of 23 to 76. ECD is slightly more common in men.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Sixty consecutive ECD patients (45 males, 15 females) were prospectively evaluated at the NIH Clinical Center between 2011 and 2015."
+    },
+    {
+     "src": "S19",
+     "quote": "Mean age at first manifestations of ECD was 46 years"
+    },
+    {
+     "src": "S25",
+     "quote": "we conducted a nationwide survey to collect the detailed data of 44 patients with Erdheim-Chester disease in Japan. The median age of onset of the participants was 51 (range: 23-76) years"
+    },
+    {
+     "src": "S14",
+     "quote": "Its peak incidence is in the 5 th -7 th decades of life with a slight male predilection"
+    }
+   ],
+   "age": "Adulthood",
+   "title": "When symptoms usually start"
+  },
+  {
+   "text": "In a study of sixty people, diagnosis came on average 4.2 years after first symptoms. ECD often starts slowly and in unusual places, which leads to delays and wrong diagnoses.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Sixty consecutive ECD patients (45 males, 15 females) were prospectively evaluated at the NIH Clinical Center between 2011 and 2015."
+    },
+    {
+     "src": "S19",
+     "quote": "a diagnosis was established, on average, 4.2 years after initial presentation"
+    },
+    {
+     "src": "S3",
+     "quote": "the association of ECD with unusual tissue tropism and an insidious onset often results in diagnostic errors and delays"
+    }
+   ],
+   "age": "Time to diagnosis",
+   "title": "Diagnosis often takes years"
+  },
+  {
+   "text": "In a study of sixty-four people, hormone problems were usually permanent, and new ones appeared during follow-up.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Sixty-four consecutive patients with ECD"
+    },
+    {
+     "src": "S22",
+     "quote": "Endocrine dysfunctions were most often permanent, and new deficits appeared during follow-up."
+    }
+   ],
+   "age": "Over the years after diagnosis",
+   "title": "Hormone problems can build up"
+  }
+ ],
+ "body": [
+  {
+   "text": "Almost 90% of people have symmetrical hardening (osteosclerosis) of the leg bones around the knees, with or without pain. Bone pain is common, but most bone changes cause no symptoms.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The finding of symmetric osteosclerosis of the meta-diaphysis of long bones in the legs (around knees) is present in almost 90% of patients with ECD with or without bone pain."
+    },
+    {
+     "src": "S14",
+     "quote": "It usually leads to bone pain, although the vast majority of bone lesions remain clinically silent."
+    }
+   ],
+   "part": "Bones",
+   "name": "Hardening of the long bones"
+  },
+  {
+   "text": "Hormone problems are very common. In a study of sixty-four people, 91.3% of those fully tested had problems with the front part of the pituitary gland, and 53.1% had low testicular function. Diabetes insipidus and erection problems can occur.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Sixty-four consecutive patients with ECD"
+    },
+    {
+     "src": "S22",
+     "quote": "Anterior pituitary dysfunction was found in 91.3% of patients with full anterior pituitary evaluation"
+    },
+    {
+     "src": "S22",
+     "quote": "Testicular insufficiency was found in 53.1% of patients"
+    },
+    {
+     "src": "S6",
+     "quote": "endocrine manifestations can present in >50% of ECD cases, including DI, erectile dysfunction, and gonadotrophin insufficiency"
+    }
+   ],
+   "part": "Hormones",
+   "name": "Pituitary and other hormone glands"
+  },
+  {
+   "text": "The brain is involved in 40-50% of people, mostly the cerebellum and pons, which control balance and coordination. Problems can include unsteady walking (ataxia), slurred speech (dysarthria) and poor balance. In a French study of 253 people, 38% had brain involvement.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The CNS is involved in 40-50% of the patients, mainly in the form of cerebellar and pontine involvement, thereby causing progressive cerebellar symptoms."
+    },
+    {
+     "src": "S7",
+     "quote": "The various clinical manifestations attributed to these lesions were ataxia, dysarthria, dysmetria, dysdiadochokinesia and disturbance of balance."
+    },
+    {
+     "src": "S23",
+     "quote": "Ninety-seven of 253 patients (38%) with ECD had CNS involvement."
+    }
+   ],
+   "part": "Brain",
+   "name": "Balance and speech problems"
+  },
+  {
+   "text": "ECD behind the eyes is frequent. It makes the eyes bulge (exophthalmos), usually on both sides.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Orbital involvement is frequent in ECD, leading to exophthalmos, which is usually bilaterally symmetrical."
+    }
+   ],
+   "part": "Eyes",
+   "name": "Bulging eyes"
+  },
+  {
+   "text": "More than half of people have heart or blood vessel involvement. In a study of 64 people, the aorta and its branches were often affected, often without symptoms.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Cardiovascular manifestations affect more than 50% of patients with ECD."
+    },
+    {
+     "src": "S27",
+     "quote": "Among a cohort of 64 patients with ECD, 63 had baseline imaging of vascular structures."
+    },
+    {
+     "src": "S27",
+     "quote": "Aortic and aortic branch vessel abnormalities are frequently observed in patients with ECD and are often asymptomatic."
+    }
+   ],
+   "part": "Heart and blood vessels",
+   "name": "Heart and aorta"
+  },
+  {
+   "text": "The area around the kidneys is the most common place affected outside the bones, in about 68% of people. Over time the extra tissue can press on the tubes that drain urine and block them.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Retroperitoneum including the kidneys is the most common extraosseous site to be involved, which is seen in approximately 68% of cases."
+    },
+    {
+     "src": "S14",
+     "quote": "As the disease progresses, these soft tissue masses compress the pelvicalyceal system or ureters leading to obstructive uropathy."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Tissue around the kidneys"
+  },
+  {
+   "text": "The lungs or their lining are affected in about 40 to 50% of people. Many have no symptoms. Others get breathlessness that slowly gets worse, or a cough.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Lung parenchyma and pleura are affected in about 40–50% of cases."
+    },
+    {
+     "src": "S14",
+     "quote": "Patients tend to remain asymptomatic or may have progressive dyspnoea or cough."
+    }
+   ],
+   "part": "Lungs",
+   "name": "Lungs and lung lining"
+  },
+  {
+   "text": "Yellowish fatty patches can appear around the eyes (xanthelasma) or elsewhere on the skin (xanthomas).",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Skin manifestations such as peri-orbital xanthelasmas and xanthomas may present."
+    }
+   ],
+   "part": "Skin",
+   "name": "Yellowish patches"
+  },
+  {
+   "text": "Fever, weight loss, tiredness and sweating were found in 28% of people.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Constitutional symptoms in the form of fever, weight loss, fatigability, and sweating were found in 28% of patients with ECD."
+    }
+   ],
+   "part": "Whole body",
+   "name": "Fever, weight loss and tiredness"
+  }
+ ],
+ "checks": [
+  {
+   "text": "A whole-body PET-CT scan is recommended for everyone at the start. After treatment begins it is repeated every 3 months, and the gap can be lengthened once the disease is stable.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Full body (vertex to toes) FDG-PET-CT scans are recommended for every patient at baseline."
+    },
+    {
+     "src": "S6",
+     "quote": "FDG PET-CT should be performed every 3 months for all patients following the initiation of treatment; afterwards, the interval between scans can be increased once the disease has stabilized"
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Full-body FDG-PET-CT scan (head to toe)",
+   "who": "Everyone with ECD",
+   "start": "At diagnosis",
+   "repeat": "every 3 months for all patients following the initiation of treatment; afterwards, the interval between scans can be increased once the disease has stabilized"
+  },
+  {
+   "text": "Heart and brain MRI scans are recommended at diagnosis because they can find disease that is causing no symptoms. Scans of the affected organs are repeated after 3 months of treatment and then every 6 months. Once the disease is stable, they are repeated only if symptoms or blood results change.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Cardiac MRI and MRI brain are also recommended at diagnosis as they are sensitive for diagnosing asymptomatic ECD involvement of the respective organs."
+    },
+    {
+     "src": "S6",
+     "quote": "Organ-specific imaging should be performed after 3 months of initial therapy and then every 6 months. Once disease stabilization is achieved, scans should be repeated only as indicated by changes in clinical status or laboratory values."
+    }
+   ],
+   "organ": "Heart and brain",
+   "test": "Cardiac MRI and brain MRI",
+   "who": "Everyone with ECD",
+   "start": "At diagnosis",
+   "repeat": "after 3 months of initial therapy and then every 6 months"
+  },
+  {
+   "text": "Blood tests before treatment should cover blood counts, liver and kidney function, salt (sodium) level, an inflammation marker (CRP), blood and urine concentration, and reproductive hormones.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Pretreatment workup should include full peripheral blood counts, liver function, renal function, sodium level, C-reactive protein, serum and urine osmolality, and gonadotropin levels."
+    }
+   ],
+   "organ": "Blood, liver, kidneys and hormones",
+   "test": "Blood counts, liver and kidney function, sodium, C-reactive protein, blood and urine concentration, gonadotropin hormones",
+   "who": "Everyone with ECD",
+   "start": "Before treatment",
+   "repeat": ""
+  },
+  {
+   "text": "Vemurafenib can cause new skin cancers, so skin checks are needed before starting, every 2 months during treatment, and for up to 6 months after stopping.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "New Primary Cutaneous Malignancies: Perform dermatologic evaluations prior to initiation of therapy, every 2 months while on therapy, and for up to 6 months following discontinuation of ZELBORAF."
+    },
+    {
+     "src": "S6",
+     "quote": "Prolonged exposure to vemurafenib can cause squamous cell carcinoma so dermatologic examination is essential."
+    }
+   ],
+   "organ": "Skin",
+   "test": "Skin examination",
+   "who": "People taking vemurafenib",
+   "start": "Before starting vemurafenib",
+   "repeat": "every 2 months while on therapy, and for up to 6 months following discontinuation"
+  },
+  {
+   "text": "Vemurafenib can change the heart's rhythm, so heart tracings and blood salts are checked before and during treatment.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "QT Prolongation: Monitor ECG and electrolytes before and during treatment."
+    }
+   ],
+   "organ": "Heart",
+   "test": "Heart tracing (ECG) and blood salts",
+   "who": "People taking vemurafenib",
+   "start": "Before starting vemurafenib",
+   "repeat": "before and during treatment"
+  },
+  {
+   "text": "Liver blood tests are done before vemurafenib and every month during treatment.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Hepatotoxicity: Measure liver enzymes and bilirubin before initiating ZELBORAF and monitor monthly during treatment."
+    }
+   ],
+   "organ": "Liver",
+   "test": "Liver enzymes and bilirubin",
+   "who": "People taking vemurafenib",
+   "start": "Before starting vemurafenib",
+   "repeat": "monthly during treatment"
+  },
+  {
+   "text": "MEK inhibitors can affect the heart and the retina, so a heart scan and eye examination are recommended. The cobimetinib label asks for heart pumping strength to be checked before treatment, after one month, then every 3 months. It also asks for eye checks at regular intervals and for any change in sight.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Patients on MEK inhibitors can suffer from cardiac and retinal toxicities, therefore echocardiogram and retinal exam are recommended."
+    },
+    {
+     "src": "S39",
+     "quote": "Evaluate LVEF before treatment, after one month of treatment, then every 3 months thereafter during treatment with COTELLIC."
+    },
+    {
+     "src": "S39",
+     "quote": "Perform an ophthalmological evaluation at regular intervals and for any visual disturbances."
+    }
+   ],
+   "organ": "Heart and eyes",
+   "test": "Heart scan (echocardiogram, LVEF) and eye examination",
+   "who": "People taking MEK inhibitors such as cobimetinib",
+   "start": "Before treatment",
+   "repeat": "after one month of treatment, then every 3 months thereafter"
+  },
+  {
+   "text": "Frequent ultrasound scans of the kidneys and the tubes that drain them are advised, because ECD around the kidneys can block urine drainage, sometimes silently.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Thus, frequent sonographic assessments of the kidneys and ureters are advised for ECD patients alongside ureteral stenting in selected cases."
+    },
+    {
+     "src": "S7",
+     "quote": "peri-renal lesions may ultimately lead to a post renal obstruction causing silent loss of a single, or an apparent loss of both, kidneys"
+    }
+   ],
+   "organ": "Kidneys",
+   "test": "Ultrasound of the kidneys and ureters",
+   "who": "People with ECD",
+   "start": "",
+   "repeat": "frequent"
+  },
+  {
+   "text": "Doctors writing up a series of seven patients recommend frequent heart ultrasound for people with large fluid collections around the heart.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "we recommend that ECD patients with substantial pericardial effusions should be monitored frequently using echocardiography"
+    }
+   ],
+   "organ": "Heart",
+   "test": "Echocardiogram",
+   "who": "People with large fluid collections around the heart",
+   "start": "",
+   "repeat": "frequently"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Diagnosis needs a biopsy (a small tissue sample), together with symptoms and scan findings, most often hardened long bones. Under the microscope, the foamy cells test positive for CD68/CD163 and negative for CD1a and langerin.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Biopsy demonstrating characteristic histopathologic features in addition to clinical and radiographic features, most often sclerosing long bone involvement, is required to establish a diagnosis."
+    },
+    {
+     "src": "S6",
+     "quote": "The characteristic histopathologic findings of ECD include tissue infiltration with foamy histiocytes that are positive for CD68/CD163 and negative for CD1a and langerin (CD207)."
+    }
+   ]
+  },
+  {
+   "text": "A bone scan showing strong, matching uptake at the ends of the long bones on both sides, with the bone tips spared, is typical of ECD.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "On Tc99 m scintigraphy, there is an intense, bilaterally symmetric uptake at the end of long bones with sparing of the epiphysis, which is characteristic of ECD."
+    }
+   ]
+  },
+  {
+   "text": "Testing the tissue for BRAF and RAS gene changes is important for everyone, because the result affects treatment choices.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "genetic analysis establishing BRAF and RAS mutational status is critical in all ECD patients, as these features will impact therapy with MAPK inhibition."
+    }
+   ]
+  },
+  {
+   "text": "ECD can be missed. Biopsy findings are often non-specific, and the disease starts slowly in unusual places. In a series of seven people, an average of 1.7 biopsies was needed. A negative biopsy does not rule ECD out when other signs strongly point to it.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The histopathologic diagnosis of ECD is often challenging due to nonspecific inflammatory and fibrotic findings on histopathologic review of tissue specimens. Additionally, the association of ECD with unusual tissue tropism and an insidious onset often results in diagnostic errors and delays."
+    },
+    {
+     "src": "S7",
+     "quote": "Seven patients (five men, two women) were recruited to the study."
+    },
+    {
+     "src": "S7",
+     "quote": "In order to confirm the diagnosis, an average count of 1.7 separate biopsies was required (range: one to three biopsy sites)"
+    },
+    {
+     "src": "S7",
+     "quote": "Thus, a negative biopsy should not exclude a working diagnosis of ECD in otherwise highly suggestive settings."
+    }
+   ]
+  },
+  {
+   "text": "Diabetes insipidus with no clear cause can come years before other symptoms. Unexplained long-bone pain together with a history of diabetes insipidus should raise suspicion of ECD.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "diabetes insipidus of an unexplained etiology may precede the onset of investigation eliciting symptoms by as many as twelve years"
+    },
+    {
+     "src": "S7",
+     "quote": "Complaints of diffuse long bone pain of unexplained etiology in conjunction with a history of diabetes insipidus should prompt a high index of suspicion towards ECD."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "LCH can look the same on symptoms, scans and under the microscope. Tissue tests that are positive for CD68 but lack CD1a and Birbeck granules point to ECD. The two conditions can also occur together.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Clinical, radiological, and light microscopic findings may be indistinguishable from LCH."
+    },
+    {
+     "src": "S14",
+     "quote": "Demonstration of CD68 positivity in such xanthogranulomatous histiocytic infiltrates with simultaneous lack of CD1a and Birbeck granules is confirmatory, thereby aiding in differentiating ECD from LCH."
+    },
+    {
+     "src": "S9",
+     "quote": "the co-occurrence of ECD with LCH in 15% of patients with ECD"
+    }
+   ],
+   "name": "Langerhans cell histiocytosis (LCH)"
+  },
+  {
+   "text": "In a group of 15 people with ECD, about a quarter had raised IgG4 in the blood and often in the tissue, so the two can be hard to tell apart. A biopsy helped decide.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "we examined serum and tissue IgG4 in a series of 15 ECD patients evaluated at our center, and found that approximately one-fourth of the cases have increased IgG4 in the serum and often in the tissue."
+    },
+    {
+     "src": "S24",
+     "quote": "Retroperitoneal biopsy led to the diagnosis of ECD"
+    }
+   ],
+   "name": "IgG4-related disease"
+  },
+  {
+   "text": "This scarring at the back of the abdomen can look similar. It lacks the typical bone changes of ECD, and it starts lower down, near where the aorta divides, rather than at the kidneys.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Retroperitoneal fibrosis is another leading site-specific differential diagnosis, which can be distinguished by lack of characteristic skeletal involvement as in ECD"
+    },
+    {
+     "src": "S14",
+     "quote": "primary retroperitoneal fibrosis commences proximally from the aortic bifurcation, whereas ECD is epicentred at the level of renal hilum"
+    }
+   ],
+   "name": "Retroperitoneal fibrosis"
+  },
+  {
+   "text": "Blood vessel disease in ECD can look like vasculitis. ECD affects only the outer layer of the vessel wall, so narrowing, clots and bulges are more common in Takayasu arteritis.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Vascular involvement in ECD may be indistinguishable from other vasculitides, especially Takayasu arteritis. However, involvement of vessel wall is only peri-advential in ECD as compared to transmural in the latter condition. Hence, stenosis, thrombosis, aneurysms, and dilatation are more common in Takayasu arteritis."
+    }
+   ],
+   "name": "Takayasu arteritis and other vasculitis"
+  },
+  {
+   "text": "Bulging of both eyes can also come from Graves' disease, blood cancers or sarcoidosis. In Graves' disease, the main change is enlarged eye muscles.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Differential diagnoses for bilateral exophthalmos with multicompartmental involvement include Grave’s disease, haematological malignancies (leukaemia, lymphoma), and sarcoidosis."
+    },
+    {
+     "src": "S14",
+     "quote": "In Grave’s disease, extraocular muscle involvement is the main feature, leading to an increase in the muscle volume with sparing of the tendinous insertion."
+    }
+   ],
+   "name": "Graves' disease and other causes of bulging eyes"
+  },
+  {
+   "text": "Lymphoma, long-standing bone infection, Paget's disease or cancer spread to bone can also harden bone. Among these, matching uptake on both sides near the ends of the long bones on a bone scan is seen only in ECD.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Differential diagnoses include other osteosclerotic conditions like lymphoma, chronic osteomyelitis, Paget’s disease, or metastases; however, amongst these, symmetrical metadiaphyseal uptake on nuclear scintigraphy is exclusive to ECD."
+    }
+   ],
+   "name": "Other bone-hardening conditions"
+  },
+  {
+   "text": "Brain scans can look like sarcoidosis or meningioma. Eye-socket masses together with hardened bones point almost only to ECD.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Sarcoidosis and meningiomas may also have similar imaging findings. Nonetheless, concomitant orbital masses as well as osteosclerotic bone involvement is almost exclusive to ECD"
+    }
+   ],
+   "name": "Sarcoidosis and meningioma (brain)"
+  },
+  {
+   "text": "Fever, weight loss and night sweats can be mistaken for tuberculosis.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Constitutional symptoms like fever, weight loss, night sweats are common, which may be mistaken for tuberculosis in the developing countries."
+    }
+   ],
+   "name": "Tuberculosis"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Vemurafenib is a medicine that blocks the changed BRAF protein. It is approved in the US for ECD with a BRAF V600 change. In a study of 26 people (22 with ECD), about half of those with ECD had their disease shrink by set measures, and everyone who could be assessed was at least stable. In a small study of eight people whose earlier treatment had not worked, all improved on PET scans at 6 months.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "have been previously shown to be responsive to treatment with vemurafenib, an inhibitor of the BRAF V600 kinase"
+    },
+    {
+     "src": "S38",
+     "quote": "1.2 Erdheim-Chester Disease ZELBORAF ® is indicated for the treatment of patients with Erdheim-Chester Disease (ECD) with BRAF V600 mutation."
+    },
+    {
+     "src": "S17",
+     "quote": "A total of 26 patients from the VE-BASKET trial (22 with ECD, 4 with LCH)"
+    },
+    {
+     "src": "S17",
+     "quote": "The confirmed ORR was 61.5% (95% CI, 40.6%-79.8%) in the overall cohort and 54.5% (95% CI, 32.2%-75.6%) in patients with ECD. All evaluable patients achieved stable disease or better."
+    },
+    {
+     "src": "S18",
+     "quote": "Vemurafenib was given to eight patients with multisystemic ECD with CNS and/or cardiac involvement. All patients were refractory to first-line treatment and harbored a BRAF(V600E) mutation."
+    },
+    {
+     "src": "S18",
+     "quote": "All patients were partial metabolic responders at 6 months of vemurafenib"
+    },
+    {
+     "src": "S38",
+     "quote": "Cutaneous squamous cell carcinoma, keratoacanthoma, and melanoma occurred at a higher incidence in patients receiving ZELBORAF compared to those in the control arm in Trial 1."
+    },
+    {
+     "src": "S38",
+     "quote": "Severe Dermatologic Reactions, including Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis"
+    },
+    {
+     "src": "S38",
+     "quote": "QT Prolongation: Monitor ECG and electrolytes before and during treatment."
+    },
+    {
+     "src": "S38",
+     "quote": "Hepatotoxicity: Measure liver enzymes and bilirubin before initiating ZELBORAF and monitor monthly during treatment."
+    },
+    {
+     "src": "S38",
+     "quote": "Photosensitivity: Advise patients to avoid sun exposure."
+    },
+    {
+     "src": "S38",
+     "quote": "Embryo-Fetal Toxicity: Can cause fetal harm."
+    }
+   ],
+   "name": "Vemurafenib (Zelboraf)",
+   "use": "ECD with a BRAF V600 gene change",
+   "watch": "New skin cancers, severe skin reactions, heart-rhythm changes, liver effects, sun sensitivity, and harm to an unborn baby.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Cobimetinib is a medicine that blocks a protein called MEK. It has a US label for adults with histiocytic neoplasms. In a phase II trial of 18 people with histiocytosis, whatever their gene change, 89% responded.",
+   "evidence": [
+    {
+     "src": "S39",
+     "quote": "COTELLIC®, as a single agent, is indicated for the treatment of adult patients with histiocytic neoplasms."
+    },
+    {
+     "src": "S30",
+     "quote": "Cobimetinib blocks activation of a protein called Mitogen-activated protein kinase (MEK)"
+    },
+    {
+     "src": "S4",
+     "quote": "Histiocytic neoplasms, a rare and heterogeneous group of disorders, primarily include Erdheim-Chester disease"
+    },
+    {
+     "src": "S6",
+     "quote": "MEK-inhibitors such as cobimetinib or trametinib should be considered for relapsed refractory cases with MAPK/ERK mutations, or newly diagnosed with multisystem involvement, or involvement of a vital organ."
+    },
+    {
+     "src": "S6",
+     "quote": "A phase II trial using cobimetinib in 18 patients with histiocytosis regardless of their genotype showed an overall response rate of 89%."
+    },
+    {
+     "src": "S6",
+     "quote": "Patients on MEK inhibitors can suffer from cardiac and retinal toxicities, therefore echocardiogram and retinal exam are recommended."
+    },
+    {
+     "src": "S39",
+     "quote": "Hemorrhage : Major hemorrhagic events can occur with COTELLIC."
+    },
+    {
+     "src": "S39",
+     "quote": "Severe Dermatologic Reactions : Monitor for severe skin rashes."
+    },
+    {
+     "src": "S39",
+     "quote": "Hepatotoxicity : Monitor liver laboratory tests during treatment and as clinically indicated. ( 5.6 , 2.3 ) Rhabdomyolysis : Monitor creatine phosphokinase periodically"
+    },
+    {
+     "src": "S39",
+     "quote": "Embryo-Fetal Toxicity : Can cause fetal harm."
+    },
+    {
+     "src": "S39",
+     "quote": "Based on findings in animals, COTELLIC may reduce fertility in females and males of reproductive potential"
+    }
+   ],
+   "name": "Cobimetinib (Cotellic)",
+   "use": "Adults with histiocytic neoplasms, the group of conditions that includes ECD. A guideline suggests considering it when disease with a MAPK gene change comes back or does not respond, or in newly diagnosed disease affecting several organs or a vital organ.",
+   "watch": "Heart and eye (retina) problems, bleeding, severe skin rashes, liver and muscle effects, harm to an unborn baby, and, based on animal studies, possibly reduced fertility.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Interferon alpha is given by injection. One review calls it probably the best first treatment. In a small study of 8 people, some signs went away, such as fatty eyelid patches, bulging eyes and raised pressure in the head. The effect on the heart and blood vessels varied.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Interferon-α seems to be the best initial treatment of ECD."
+    },
+    {
+     "src": "S20",
+     "quote": "We treated 8 patients with multisystemic ECD with subcutaneous interferon-alpha (IFNalpha)"
+    },
+    {
+     "src": "S20",
+     "quote": "During treatment, some manifestations of ECD disappeared (i.e., xanthelasma, exophthalmos, papilledema, and intracranial hypertension). The efficacy of IFNalpha on cardiovascular ECD was variable, however."
+    },
+    {
+     "src": "S6",
+     "quote": "Common side effects include fever, flu-like symptoms, myalgia, arthralgia, neuropsychiatric manifestations, transaminitis, and pruritus."
+    },
+    {
+     "src": "S20",
+     "quote": "Treatment was discontinued in 1 patient, because of severe depression."
+    }
+   ],
+   "name": "Interferon alpha",
+   "use": "First treatment for many people with ECD",
+   "watch": "Fever, flu-like symptoms, muscle and joint aches, mood and mental-health effects, liver changes and itching. One person in the small study stopped because of severe depression.",
+   "standing": "In use"
+  },
+  {
+   "text": "Dabrafenib is another BRAF blocker that may be better tolerated than vemurafenib. Trametinib is a MEK blocker like cobimetinib. In a group of sixty people, some were treated with dabrafenib plus trametinib.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Dabrafenib, another BRAF-inhibitor could be used instead of vemurafenib as well and may be better tolerated."
+    },
+    {
+     "src": "S6",
+     "quote": "MEK-inhibitors such as cobimetinib or trametinib should be considered"
+    },
+    {
+     "src": "S19",
+     "quote": "Sixty consecutive ECD patients (45 males, 15 females) were prospectively evaluated at the NIH Clinical Center between 2011 and 2015."
+    },
+    {
+     "src": "S19",
+     "quote": "Treatments included interferon alpha, imatinib, anakinra, cladribine, vemurafenib and dabrafenib with trametinib"
+    },
+    {
+     "src": "S6",
+     "quote": "Patients on MEK inhibitors can suffer from cardiac and retinal toxicities"
+    }
+   ],
+   "name": "Dabrafenib and trametinib",
+   "use": "Dabrafenib as another BRAF blocker in place of vemurafenib; trametinib as another MEK blocker",
+   "watch": "MEK blockers can affect the heart and the retina.",
+   "standing": "In use"
+  },
+  {
+   "text": "Cladribine is a medicine that may be considered in these situations. In a small case series, it improved blood flow in the brain that had been reduced by disease around veins.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Single-agent cladribine may be considered for BRAF V600E -negative cases or those that are unresponsive or intolerant to interferon therapy"
+    },
+    {
+     "src": "S7",
+     "quote": "Cladribine improved cerebral blood flow originally compromised by perivenous lesions."
+    },
+    {
+     "src": "S7",
+     "quote": "This attempt was followed by a five-month trial of cladribine (0.14 mg/kg/day for five consecutive days, every four weeks), a drug which yielded no apparent benefit to the patient and was very poorly tolerated."
+    }
+   ],
+   "name": "Cladribine",
+   "use": "When there is no BRAF V600E change, or interferon has not worked or was not tolerated",
+   "watch": "In one person in a case series it gave no clear benefit and was very poorly tolerated.",
+   "standing": "In use"
+  },
+  {
+   "text": "Anakinra blocks the inflammation signal IL-1 and is considered suitable for mild disease. Infliximab blocks TNF and has worked for heart and blood vessel involvement. In a case series it reduced fluid around the heart. A review describes these medicines as showing promising results.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Anakinra, an interleukin-1 receptor antagonist is suitable for mild disease"
+    },
+    {
+     "src": "S7",
+     "quote": "Infliximab, an anti TNF-α monoclonal antibody has shown efficacy in the treatment of the cardiovascular involvement of ECD"
+    },
+    {
+     "src": "S7",
+     "quote": "Infliximab facilitated pericardial effusion volume reduction."
+    },
+    {
+     "src": "S11",
+     "quote": "recent alternatives-including anti-cytokine therapies (IL1- and TNFα-blockers) and immunosuppressants (mTOR-inhibitors)-showed promising results"
+    }
+   ],
+   "name": "Anakinra and infliximab",
+   "use": "Medicines that block inflammation signals (IL-1 and TNF); anakinra for milder disease, infliximab for heart and blood vessel involvement",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small open trial of 10 people, 8 had their disease stay stable or improve, and 2 got worse. Side effects were mild.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "Ten patients were enrolled; 8 achieved stable disease or objective responses, whereas 2 had disease progression."
+    },
+    {
+     "src": "S21",
+     "quote": "Treatment-related toxicity was mild."
+    }
+   ],
+   "name": "Sirolimus with prednisone",
+   "use": "Calming the immune system and slowing cell growth",
+   "watch": "Tested in only 10 people.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Steroids have been used, but doctors writing up a case series say they are no longer recommended as the first treatment for ECD.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Other treatments include various types of chemotherapeutic agents [-], radiation therapy [-], steroids"
+    },
+    {
+     "src": "S7",
+     "quote": "steroids are no longer recommended as a first line of treatment for ECD"
+    }
+   ],
+   "name": "Steroids",
+   "use": "One of the treatments that have been used for ECD",
+   "watch": "Not recommended as first-line treatment.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one case, a patient with diabetes insipidus and low sex hormones was treated with a desmopressin nasal spray and hormone injections.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "These findings led to the diagnosis of central diabetes insipidus and hypogonadotropic hypogonadism; thus, the patient initiated treatment with intranasal desmopressin and monthly intramuscular injections of choriogonadotropin alfa."
+    }
+   ],
+   "name": "Hormone replacement (such as desmopressin)",
+   "use": "Replacing hormones the body is short of, for example in diabetes insipidus",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A thin tube (ureteral stent) may be placed in some people to keep urine draining. If fluid around the heart starts to affect how the heart works, draining it (pericardiocentesis) can be considered.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Thus, frequent sonographic assessments of the kidneys and ureters are advised for ECD patients alongside ureteral stenting in selected cases."
+    },
+    {
+     "src": "S7",
+     "quote": "assessed for potential pericardiocentesis should significant cardiac compromise occur"
+    }
+   ],
+   "name": "Kidney drainage tubes and draining fluid from around the heart",
+   "use": "Relieving blocked urine flow or fluid pressing on the heart",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A phase II trial, now recruiting, is testing cobimetinib in children and adults.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: Cobimetinib."
+    },
+    {
+     "src": "S30",
+     "quote": "This is a research study of a drug called cobimetinib in children and adults diagnosed with Langerhans cell histiocytosis (LCH), and other histiocytic disorders that has returned or does not respond to treatment."
+    }
+   ],
+   "name": "Cobimetinib trial (NCT04079179)",
+   "use": "Children and adults with histiocytic disorders that came back or did not respond to treatment",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A phase II trial is studying lenalidomide as a possible treatment. It is active but no longer recruiting.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "Status: ACTIVE_NOT_RECRUITING. Phase: PHASE2. Tests: Lenalidomide."
+    },
+    {
+     "src": "S34",
+     "quote": "This research study is studying a chemotherapy drug Lenalidomide as a possible treatment for one of three histiocyte disorders: Langerhans cell histiocytosis (LCH), Erdheim-Chester disease (ECD), or histiocytic sarcoma (HS)."
+    }
+   ],
+   "name": "Lenalidomide trial (NCT02523040)",
+   "use": "Adults with histiocyte disorders including ECD",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "No inherited gene cause is known. The gene changes found in ECD are 'somatic' ones, found in blood-forming stem cells, rather than hereditary ones.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "there are no known associated infectious or hereditary genetic abnormalities. However, somatic BRAF mutations have recently been identified in these patients."
+    },
+    {
+     "src": "S8",
+     "quote": "ECD stems from mutations of BRAF and MAP2K1 in hematopoietic stem and progenitor cells (HSPCs)"
+    }
+   ],
+   "q": "Can ECD be passed on in families?"
+  },
+  {
+   "text": "No infection is known to cause ECD.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "there are no known associated infectious or hereditary genetic abnormalities"
+    }
+   ],
+   "q": "Is it caused by an infection we could have passed on?"
+  },
+  {
+   "text": "Knowing which gene change the disease cells carry, such as BRAF, guides which targeted medicines may help.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "genetic analysis establishing BRAF and RAS mutational status is critical in all ECD patients, as these features will impact therapy with MAPK inhibition."
+    }
+   ],
+   "q": "Why is the gene test on the tissue so important?"
+  }
+ ],
+ "living": [
+  {
+   "text": "The labels say vemurafenib and cobimetinib can harm an unborn baby. They advise women who could become pregnant to use effective contraception during treatment and for 2 weeks after the last dose, and advise women not to breastfeed during that time. Based on animal studies, cobimetinib may reduce fertility in women and men.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Embryo-Fetal Toxicity: Can cause fetal harm."
+    },
+    {
+     "src": "S39",
+     "quote": "Embryo-Fetal Toxicity : Can cause fetal harm."
+    },
+    {
+     "src": "S38",
+     "quote": "Advise females of reproductive potential to use effective contraception during treatment with ZELBORAF and for 2 weeks after the final dose."
+    },
+    {
+     "src": "S38",
+     "quote": "advise women not to breastfeed during treatment with ZELBORAF and for 2 weeks after the final dose"
+    },
+    {
+     "src": "S39",
+     "quote": "Advise females of reproductive potential to use effective contraception during treatment with COTELLIC and for 2 weeks after the final dose of COTELLIC."
+    },
+    {
+     "src": "S39",
+     "quote": "advise a nursing woman not to breastfeed during treatment with COTELLIC and for 2 weeks after the final dose"
+    },
+    {
+     "src": "S39",
+     "quote": "Based on findings in animals, COTELLIC may reduce fertility in females and males of reproductive potential"
+    }
+   ],
+   "title": "Pregnancy and breastfeeding on targeted medicines"
+  },
+  {
+   "text": "Interferon can affect mood and mental health. In one small study, one person stopped it because of severe depression. Researchers are studying how ECD affects people's lives and feelings, so it is worth telling the team about low mood.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Common side effects include fever, flu-like symptoms, myalgia, arthralgia, neuropsychiatric manifestations, transaminitis, and pruritus."
+    },
+    {
+     "src": "S20",
+     "quote": "Treatment was discontinued in 1 patient, because of severe depression."
+    },
+    {
+     "src": "S35",
+     "quote": "how ECD affects people's lives, their feelings and their attitudes"
+    }
+   ],
+   "title": "Mood and mental health"
+  },
+  {
+   "text": "When the brain is involved, walking and balance can be affected. Even when scans improve with treatment, brain involvement often leaves long-term disability.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The various clinical manifestations attributed to these lesions were ataxia, dysarthria, dysmetria, dysdiadochokinesia and disturbance of balance."
+    },
+    {
+     "src": "S11",
+     "quote": "High rates of radiologic responses do not often mean clinical remission, especially for CNS involvement, which often results in chronic disability."
+    }
+   ],
+   "title": "Movement and balance"
+  },
+  {
+   "text": "Vemurafenib and cobimetinib make the skin sensitive to sunlight, and the labels advise avoiding sun exposure.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "Photosensitivity: Advise patients to avoid sun exposure."
+    },
+    {
+     "src": "S39",
+     "quote": "Severe Photosensitivity : Advise patients to avoid sun exposure."
+    }
+   ],
+   "title": "Sun protection on treatment"
+  },
+  {
+   "text": "Hormone problems tend to be permanent, and new ones can appear over time, so long-term follow-up matters.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Endocrine dysfunctions were most often permanent, and new deficits appeared during follow-up."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should the first treatment be interferon or a targeted medicine?",
+   "a": {
+    "text": "A review says interferon alpha seems to be the best first treatment. It suggests targeted medicines may be best kept for the most severe disease, because of serious side effects and unknown long-term effects.",
+    "evidence": [
+     {
+      "src": "S9",
+      "quote": "Interferon-α seems to be the best initial treatment of ECD."
+     },
+     {
+      "src": "S9",
+      "quote": "their use may be best reserved for the most severe manifestations of the disease, as they may be associated with serious adverse effects and as-yet-unknown long-term consequences"
+     }
+    ]
+   },
+   "b": {
+    "text": "A guideline lists vemurafenib as a first-line option for ECD with the BRAF V600E change. A review says targeted medicines are the first approach for severe disease.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "Vemurafenib (BRAF kinase inhibitor) , is indicated as a first-line therapy for patients with mutated BRAF V600E ECD or as a second-line therapy for those who are refractory to the conventional first-line therapy."
+     },
+     {
+      "src": "S11",
+      "quote": "these targeted treatments represent the first-line approach in patients with severe disease forms"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is ECD a kind of cancer?",
+   "a": {
+    "text": "An imaging review describes ECD as a non-malignant (non-cancerous) condition.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "Despite being a non-malignant entity, it might be fatal due to organ dysfunction."
+     }
+    ]
+   },
+   "b": {
+    "text": "A consensus guideline says ECD is now recognised as a neoplastic disorder, meaning a growth of abnormal cells driven by gene changes.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "Erdheim-Chester disease (ECD) is a rare histiocytosis that was recently recognized as a neoplastic disorder owing to the discovery of recurrent activating MAPK (RAS-RAF-MEK-ERK) pathway mutations."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How often is the BRAF V600E change found?",
+   "a": {
+    "text": "One review puts it at 57% to 70% of cases.",
+    "evidence": [
+     {
+      "src": "S9",
+      "quote": "mainly the BRAFV600E activating mutation in 57% to 70% of cases"
+     }
+    ]
+   },
+   "b": {
+    "text": "In one study it was found in 51% of 57 biopsies.",
+    "evidence": [
+     {
+      "src": "S19",
+      "quote": "Mutation in BRAF V600E was detected in 51% of 57 biopsies."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Which parts of the body are affected, and which scans will show us that?",
+    "Has the tissue been tested for gene changes, and what did it show?",
+    "Does treatment need to start now, or can we watch and wait?",
+    "Who will coordinate care between the different specialists?"
+   ]
+  },
+  {
+   "when": "When choosing treatment",
+   "qs": [
+    "What are the options for this person, and why do you favour one over another?",
+    "What side effects should we look out for, and who do we call if they happen?",
+    "Are there clinical trials or registries we could join?",
+    "How will we know whether the treatment is working?"
+   ]
+  },
+  {
+   "when": "During follow-up",
+   "qs": [
+    "How often will scans, blood tests and other checks be needed?",
+    "Should hormone levels be checked, and by whom?",
+    "What changes in symptoms should make us contact you between appointments?",
+    "What support is available for mood, movement and daily life?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The long-term effects of targeted medicines are not yet known.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "as they may be associated with serious adverse effects and as-yet-unknown long-term consequences"
+    },
+    {
+     "src": "S17",
+     "quote": "However, the long-term efficacy and safety of prolonged vemurafenib use in these patients are not defined."
+    }
+   ]
+  },
+  {
+   "text": "Vemurafenib has not been shown to be safe or effective in children.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "The safety and effectiveness of ZELBORAF in pediatric patients have not been established."
+    }
+   ]
+  },
+  {
+   "text": "There are no large studies, so care is often based on doctors' experience, and clear recommendations are often impossible.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In the absence of large-scale studies, experience-based management prevails."
+    },
+    {
+     "src": "S37",
+     "quote": "Very often, no specific recommendation can be made due to the lack of prospective outcome data, or even large retrospective case series."
+    }
+   ]
+  },
+  {
+   "text": "More forward-looking treatment trials are needed to make progress.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Prospective therapeutic trials are essential to furthering therapeutic progress in ECD."
+    }
+   ]
+  }
+ ]
+}

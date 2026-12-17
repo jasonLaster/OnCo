@@ -1,0 +1,958 @@
+{
+ "hub": "bloom-syndrome",
+ "orpha": "125",
+ "slug": "bloom-syndrome",
+ "name": "Bloom syndrome",
+ "synonyms": [
+  "BSyn"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:125",
+   "url": "https://www.orpha.net/en/disease/detail/125",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Fein 2021: Multidisciplinary management of endocrinopathies and treatment-related toxicities in patients with Bloom syndrome and cancer",
+   "url": "https://doi.org/10.1002/pbc.28815",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Pacaud 2025: Management of Paediatric Cancers Associated With Bloom Syndrome",
+   "url": "https://doi.org/10.1155/humu/7065233",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Maciejczyk 2017: Oxidative stress, mitochondrial abnormalities and antioxidant defense in Ataxia-telangiectasia, Bloom syndrome and Nijmegen breakage syndrome",
+   "url": "https://doi.org/10.1016/j.redox.2016.12.030",
+   "kind": "review"
+  },
+  "S6": {
+   "label": "Ababou 2021: Bloom syndrome and the underlying causes of genetic instability",
+   "url": "https://doi.org/10.1016/j.ymgme.2021.03.003",
+   "kind": "review"
+  },
+  "S8": {
+   "label": "Campbell 2018: Bloom syndrome: research and data priorities for the development of precision medicine as identified by some affected families",
+   "url": "https://doi.org/10.1101/mcs.a002816",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Wirtenberger 2006: Interaction of Werner and Bloom syndrome genes with p53 in familial breast cancer",
+   "url": "https://doi.org/10.1093/carcin/bgi374",
+   "kind": "study"
+  },
+  "S10": {
+   "label": "Chisholm 2001: Successful pregnancy in a woman with Bloom syndrome",
+   "url": "https://doi.org/10.1002/ajmg.1437",
+   "kind": "study"
+  }
+ },
+ "tldr": {
+  "text": "Bloom syndrome is a rare inherited condition caused by changes in both copies of the BLM gene, which is important for keeping DNA stable. Children are usually small from before birth, and some have a sun-linked skin rash or a weaker immune system. The chance of cancer is raised, and cancer can start at a young age.",
+  "evidence": [
+   {
+    "src": "S6",
+    "quote": "BS is caused by mutations of both copies of the BLM gene, encoding the RecQ BLM helicase."
+   },
+   {
+    "src": "S3",
+    "quote": "Bloom syndrome is a rare autosomal recessive disorder caused by mutations in the BLM gene, which encodes a RecQ helicase crucial for genome stability."
+   },
+   {
+    "src": "S8",
+    "quote": "Bloom syndrome (BS) is a rare, autosomal recessive genetic disorder characterized by short stature, a skin rash associated with sun exposure, and an elevated likelihood of developing cancers of essentially all types, beginning at an early age."
+   },
+   {
+    "src": "S1",
+    "quote": "Intrauterine growth retardation: Very frequent (99-80%)."
+   },
+   {
+    "src": "S3",
+    "quote": "BS presents with features such as growth deficiency, sun-sensitive skin lesions and immunodeficiency []."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Bloom syndrome is an autosomal recessive disorder caused by mutations in BLM. BLM encodes a RecQ helicase that is crucial for genome stability. Its loss causes genomic instability, with more chromosomal breaks and mutations than usual.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Bloom syndrome is a rare autosomal recessive disorder caused by mutations in the BLM gene, which encodes a RecQ helicase crucial for genome stability. The condition causes genomic instability, characterised by increased rates of chromosomal breaks and mutations []."
+    }
+   ]
+  },
+  {
+   "text": "Growth restriction before and after birth is very frequent, as are low antibody levels. Insulin resistance, sun sensitivity of the skin, recurrent infections, male infertility and premature ovarian insufficiency are frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Intrauterine growth retardation: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Decreased circulating antibody level: Very frequent (99-80%). Severe postnatal growth retardation: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Insulin resistance: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Cutaneous photosensitivity: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Recurrent infections: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Male infertility: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Premature ovarian insufficiency: Frequent (79-30%)."
+    }
+   ]
+  },
+  {
+   "text": "The most severe complication is early-onset cancer. In the Bloom Syndrome Registry, 53% (155 of 290) developed neoplasms, and 35% of these had multiple cancers. Cancers early in life include leukaemia, lymphoma, Wilms tumour, osteosarcoma and medulloblastoma. From the second decade, carcinomas predominate. One analysis found that 29% of cancers occurred by age 18.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, its most severe complication is early onset cancer, due to the underlying genetic instability []."
+    },
+    {
+     "src": "S3",
+     "quote": "In the BSR, 53% (155/290) developed neoplasms; of these, 35% had multiple cancers []. Early life cancers include leukaemia, lymphoma, Wilms tumour, osteosarcoma and medulloblastoma []. From the second decade, carcinomas predominate [, ]. Sugrañes et al. found that 29% of cancers occurred by age 18 []."
+    }
+   ]
+  },
+  {
+   "text": "Treating cancer is difficult because people with Bloom syndrome are very sensitive to treatments that damage DNA, including alkylating agents (a type of chemotherapy) and radiotherapy. The largest study of children so far is still small: nine children with Bloom syndrome and cancer in one national study. Six had chemotherapy, often at reduced doses. Problems included prolonged aplasia (the bone marrow making too few blood cells for a long time) and sepsis. Of the nine children, five achieved remission. The two children who had radiotherapy tolerated it well.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Treating cancer in BS patients is challenging due to heightened sensitivity to DNA-damaging therapies, including alkylating agents and radiotherapy [, ]."
+    },
+    {
+     "src": "S3",
+     "quote": "In a national multicentre study, nine paediatric patients with BS and cancer were analysed."
+    },
+    {
+     "src": "S3",
+     "quote": "To our knowledge, our study represents the largest paediatric cohort to date describing treatment approaches and outcomes in patients with BS diagnosed with cancer."
+    },
+    {
+     "src": "S3",
+     "quote": "Six received polychemotherapy, often with dose reductions. Complications included prolonged aplasia, sepsis and early treatment discontinuation."
+    },
+    {
+     "src": "S3",
+     "quote": "This study shows that out of the nine children with BS and cancer in France, five achieved a remission"
+    },
+    {
+     "src": "S3",
+     "quote": "Interestingly, radiotherapy was well tolerated, with no complications in the two patients treated, challenging previous assumptions about its risk in BS []."
+    }
+   ]
+  },
+  {
+   "text": "The diagnosis is confirmed by molecular analysis of BLM. If a variant's significance is uncertain, sister-chromatid exchange analysis may help. Fertility is generally reduced, but pregnancy has been reported. Women should receive reproductive counselling and closer surveillance for preterm birth.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Diagnosis is confirmed by molecular analysis of the BLM gene. In cases where the pathogenicity of a variant is uncertain, sister-chromatid exchange (SCE) analysis may be performed, as SCE levels are typically elevated in BS."
+    },
+    {
+     "src": "S10",
+     "quote": "Despite reduced fertility, conception can occur, and women with Bloom syndrome should receive appropriate reproductive counseling to prevent unintended pregnancies and increased surveillance for preterm birth."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Fewer than 300 people with Bloom syndrome have been reported worldwide.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Bloom syndrome (BS), a rare genetic disorder, with <300 cases reported worldwide, combines both."
+    }
+   ],
+   "value": "<300"
+  },
+  {
+   "text": "It is caused by changes in both copies of a gene called BLM.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "BS is caused by mutations of both copies of the BLM gene, encoding the RecQ BLM helicase."
+    }
+   ],
+   "value": "BLM"
+  },
+  {
+   "text": "People with Bloom syndrome are 150 to 300 times more likely to develop cancer than other people.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Indeed, patients with Bloom's syndrome are 150 to 300 times more likely to develop cancers than normal individuals."
+    }
+   ],
+   "value": "150 to 300 times"
+  },
+  {
+   "text": "In the Bloom Syndrome Registry, 155 of 290 people (53%) developed a tumour. Of these, 35% had more than one cancer.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In the BSR, 53% (155/290) developed neoplasms; of these, 35% had multiple cancers []."
+    }
+   ],
+   "value": "53%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "During chemotherapy, children with Bloom syndrome have had long spells of very low blood counts, fever with low blood counts, and serious infections, including sepsis (an infection that spreads through the blood).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Complications included prolonged aplasia, sepsis and early treatment discontinuation."
+    },
+    {
+     "src": "S3",
+     "quote": "with repeated bacterial sepsis and prolonged aplasia"
+    },
+    {
+     "src": "S3",
+     "quote": "Toxicities included febrile neutropenia, prolonged aplasia and repeated treatment delays."
+    }
+   ],
+   "sign": "Fever, or other signs of infection, during cancer treatment"
+  }
+ ],
+ "how": [
+  {
+   "text": "A person has Bloom syndrome when both copies of their BLM gene are changed.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "BS is caused by mutations of both copies of the BLM gene, encoding the RecQ BLM helicase."
+    }
+   ]
+  },
+  {
+   "text": "The BLM gene makes a helicase. This is a protein that helps keep DNA stable.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Bloom syndrome is a rare autosomal recessive disorder caused by mutations in the BLM gene, which encodes a RecQ helicase crucial for genome stability."
+    }
+   ]
+  },
+  {
+   "text": "Without it, DNA becomes unstable, with more chromosome breaks and more mutations (changes in genes).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The condition causes genomic instability, characterised by increased rates of chromosomal breaks and mutations []."
+    }
+   ]
+  },
+  {
+   "text": "Common features include small size, skin that reacts to sunlight and a weaker immune system.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "BS presents with features such as growth deficiency, sun-sensitive skin lesions and immunodeficiency []."
+    }
+   ]
+  },
+  {
+   "text": "The same DNA instability also raises the chance of cancer starting early in life.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, its most severe complication is early onset cancer, due to the underlying genetic instability []."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "The condition can begin before birth. Babies often grow slowly in the womb and are small at birth.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Antenatal, Neonatal."
+    },
+    {
+     "src": "S1",
+     "quote": "Intrauterine growth retardation: Very frequent (99-80%). Small for gestational age: Very frequent (99-80%)."
+    }
+   ],
+   "age": "Before birth",
+   "title": "Slow growth in the womb"
+  },
+  {
+   "text": "Poor appetite and reflux (stomach contents coming back up) are common. Some babies need tube feeding. One person with Bloom syndrome described being tube-fed from 2 to 10 months of age. Looking back, they felt they had been overfed.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Gastroesophageal reflux: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Poor appetite: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Gastrostomy tube feeding in infancy: Occasional (29-5%)."
+    },
+    {
+     "src": "S8",
+     "quote": "I was placed on a feeding tube from age 2 months to 10 months."
+    },
+    {
+     "src": "S8",
+     "quote": "It was a lesson to all my doctors that I was being overfed"
+    }
+   ],
+   "age": "Infancy",
+   "title": "Feeding"
+  },
+  {
+   "text": "Growth stays slow after birth, and ear infections are common. Cancers seen early in life include leukaemia, lymphoma and Wilms tumour (a kidney cancer). In one national study of nine children with Bloom syndrome and cancer, the median age when cancer was found was 12 years.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Severe postnatal growth retardation: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Otitis media: Frequent (79-30%)."
+    },
+    {
+     "src": "S3",
+     "quote": "Early life cancers include leukaemia, lymphoma, Wilms tumour, osteosarcoma and medulloblastoma []."
+    },
+    {
+     "src": "S3",
+     "quote": "In a national multicentre study, nine paediatric patients with BS and cancer were analysed. Median age at cancer diagnosis was 12 years."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Growth, infections and early cancers"
+  },
+  {
+   "text": "In one study, 29% of cancers happened by age 18. From the second decade of life, carcinomas (cancers that start in lining tissues) become the most common type.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Sugrañes et al. found that 29% of cancers occurred by age 18 []."
+    },
+    {
+     "src": "S3",
+     "quote": "From the second decade, carcinomas predominate [, ]."
+    }
+   ],
+   "age": "Second decade onward",
+   "title": "Change in the types of cancer"
+  },
+  {
+   "text": "Fertility is usually reduced. Diabetes can develop in some people.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Fertility is generally reduced."
+    },
+    {
+     "src": "S1",
+     "quote": "Diabetes mellitus: Occasional (29-5%)."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Fertility and hormones"
+  }
+ ],
+ "body": [
+  {
+   "text": "The skin is often sensitive to sunlight. There can be a rash, lighter patches or café-au-lait spots (flat light-brown marks). Some people have small red raised blood vessels on the face, called telangiectasia.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Cafe-au-lait spot: Frequent (79-30%). Skin rash: Frequent (79-30%). Cutaneous photosensitivity: Frequent (79-30%). Hypopigmentation of the skin: Frequent (79-30%)."
+    },
+    {
+     "src": "S8",
+     "quote": "red raised bumps on my face (telangiectasia)"
+    }
+   ],
+   "part": "Skin",
+   "name": "Sun-sensitive rash and skin patches"
+  },
+  {
+   "text": "Antibody levels are usually low. Repeated infections, including ear infections, are common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Decreased circulating antibody level: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Otitis media: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Recurrent infections: Frequent (79-30%)."
+    }
+   ],
+   "part": "Immune system",
+   "name": "Low antibodies and infections"
+  },
+  {
+   "text": "Insulin resistance is common, which means the body responds less well to insulin. Some people develop diabetes.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Insulin resistance: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Diabetes mellitus: Occasional (29-5%)."
+    }
+   ],
+   "part": "Hormones and metabolism",
+   "name": "Insulin resistance and diabetes"
+  },
+  {
+   "text": "Infertility is common in men. In women, the ovaries often stop working early.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Male infertility: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Premature ovarian insufficiency: Frequent (79-30%)."
+    }
+   ],
+   "part": "Fertility",
+   "name": "Reduced fertility"
+  },
+  {
+   "text": "Cancers appear earlier than usual and are often multiple. They can be of many types.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Affected individuals have an increased cancer risk, with tumours appearing earlier and often multiple []."
+    },
+    {
+     "src": "S8",
+     "quote": "an elevated likelihood of developing cancers of essentially all types, beginning at an early age"
+    }
+   ],
+   "part": "Whole body",
+   "name": "Cancer"
+  },
+  {
+   "text": "A narrow face, flat cheekbones and a small or set-back lower jaw are common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Malar flattening: Frequent (79-30%). Narrow face: Frequent (79-30%). Retrognathia: Frequent (79-30%). Micrognathia: Frequent (79-30%)."
+    }
+   ],
+   "part": "Face",
+   "name": "Narrow face"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "The diagnosis is confirmed with a genetic test of the BLM gene. If the test result is unclear, a lab test called sister-chromatid exchange analysis may help, because this measure is usually high in Bloom syndrome.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Diagnosis is confirmed by molecular analysis of the BLM gene. In cases where the pathogenicity of a variant is uncertain, sister-chromatid exchange (SCE) analysis may be performed, as SCE levels are typically elevated in BS."
+    }
+   ]
+  },
+  {
+   "text": "In one national study of nine children with Bloom syndrome and cancer, only four were known to have Bloom syndrome before their cancer was found. For one girl, severe side effects during cancer treatment led to the diagnosis.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Four of the nine patients were diagnosed with BS prior to cancer detection."
+    },
+    {
+     "src": "S3",
+     "quote": "2.2.6. Patient 6 A female patient born prematurely with intrauterine growth restriction was diagnosed at Age 15 with osteoblastic osteosarcoma of the proximal left tibia. She was treated according to the SARCOME-09 protocol []. Due to poor tolerance, including prolonged aplasia, chemotherapy doses were reduced from the outset by up to 50%. Significant toxicities led to the diagnosis of BS during treatment."
+    }
+   ]
+  },
+  {
+   "text": "One man described being seen by a geneticist who did not recognise the condition. A dermatologist first suggested Bloom syndrome when he was 2 years old, after noticing red bumps on his face.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Although I saw a renowned geneticist, because my condition was so rare, he did not diagnose me with Bloom's syndrome."
+    },
+    {
+     "src": "S8",
+     "quote": "It was not until I saw a dermatologist at age 2 years old for red raised bumps on my face (telangiectasia) that it was suggested that I might have Bloom's syndrome."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Ataxia-telangiectasia shares some features with Bloom syndrome, such as poor growth, a weaker immune system, small widened blood vessels on the skin and a higher cancer risk. It is caused by a different gene, ATM, while Bloom syndrome is caused by the BLM gene.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "(A-T results from biallelic mutations in the Ataxia Telangiectasia Mutated gene (ATM) ; BS is caused by the BLM gene; NBS is caused by the NBN gene), all of them are inherited in an autosomal recessive pattern and exhibit a few similar clinical features including growth retardation, premature ageing, progressive cerebral degeneration, variable immunodeficiency, characteristic telangiectasias and higher cancer susceptibility"
+    }
+   ],
+   "name": "Ataxia-telangiectasia"
+  },
+  {
+   "text": "Like Bloom syndrome, this condition causes a small head, poor growth, a higher cancer risk and a weaker immune system. It is caused by a different gene, NBN.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "BS and NBS are characterised by microcephaly, growth failure, increased cancer incidence and immunodeficiency"
+    },
+    {
+     "src": "S4",
+     "quote": "BS is caused by the BLM gene; NBS is caused by the NBN gene"
+    }
+   ],
+   "name": "Nijmegen breakage syndrome"
+  },
+  {
+   "text": "This is another rare inherited condition linked to early ageing and a higher cancer risk. It is caused by a different gene, WRN.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Mutations of the human RecQ helicase genes WRN and BLM lead to rare autosomal recessive disorders, Werner and Bloom syndromes, which are associated with premature ageing and cancer predisposition."
+    }
+   ],
+   "name": "Werner syndrome"
+  },
+  {
+   "text": "A small baby may at first be diagnosed only with slow growth in the womb. In one person's story, doctors first tried to get them to “catch up”. Bloom syndrome was only suggested at age 2, when a skin doctor saw red raised bumps on the face.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "I was originally diagnosed with IUGR [intrauterine growth restriction] and the doctors tried to get me to “catch up.”"
+    },
+    {
+     "src": "S8",
+     "quote": "It was not until I saw a dermatologist at age 2 years old for red raised bumps on my face (telangiectasia) that it was suggested that I might have Bloom's syndrome."
+    }
+   ],
+   "name": "Slow growth in the womb alone"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Cancer treatment has to be adapted, because people with Bloom syndrome are very sensitive to medicines that damage DNA. In a small French study of nine children, six had chemotherapy, often at lower doses. Every child who went into remission had received reduced doses, adjusted to how well they coped. In one man's account, his doses were cut to between one-eighth and one-quarter of the usual amount.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Treating cancer in BS patients is challenging due to heightened sensitivity to DNA-damaging therapies, including alkylating agents and radiotherapy [, ]."
+    },
+    {
+     "src": "S3",
+     "quote": "Six received polychemotherapy, often with dose reductions. Complications included prolonged aplasia, sepsis and early treatment discontinuation."
+    },
+    {
+     "src": "S3",
+     "quote": "Notably, all patients who achieved remission had received reduced doses of chemotherapy, adjusted according to individual tolerance."
+    },
+    {
+     "src": "S3",
+     "quote": "Children often suffer severe toxicities, even with reduced doses."
+    },
+    {
+     "src": "S8",
+     "quote": "However, the levels were reduced even more and in the end my chemotherapy was personalized at one-eighth to one-fourth of the normal levels for my weight."
+    }
+   ],
+   "name": "Chemotherapy at reduced doses",
+   "use": "Treating cancer",
+   "watch": "Severe side effects, even at reduced doses. These include very low blood counts for a long time and serious infections, and sometimes treatment has to stop early.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one national study of nine children with Bloom syndrome and cancer, six had surgery. One child had a tumour called an oligodendroglioma completely removed with no other treatment, and remains in remission.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Six individuals received chemotherapy, six underwent surgery, two received radiotherapy and one underwent haematopoietic stem cell transplantation."
+    },
+    {
+     "src": "S3",
+     "quote": "A male patient with growth retardation and T-cell lymphopaenia was diagnosed with oligodendroglioma at Age 12, treated by complete surgical resection without adjuvant therapy. Considering his clinical features, BS was suspected and confirmed at Age 15, with a homozygous BLM Exon 8 deletion. He remains in remission with long-term follow-up."
+    }
+   ],
+   "name": "Surgery",
+   "use": "Removing tumours",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Two children in the French study had radiotherapy and tolerated it well, with no complications. Its role in Bloom syndrome is still uncertain.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Interestingly, radiotherapy was well tolerated, with no complications in the two patients treated, challenging previous assumptions about its risk in BS []."
+    },
+    {
+     "src": "S3",
+     "quote": "In the literature, the role of radiotherapy in BS remains uncertain and requires further investigation [, , ]."
+    },
+    {
+     "src": "S3",
+     "quote": "Management typically involves dose adjustments, close monitoring and avoiding ionising radiation when possible [–]."
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "Treating cancer",
+   "watch": "Care usually aims to avoid ionising radiation where possible, because of sensitivity to DNA damage.",
+   "standing": "In use"
+  },
+  {
+   "text": "Little has been written about stem cell (bone marrow) transplants in children with Bloom syndrome. In one national study, one child had a transplant.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "There is limited literature about HSCT and BS for children []."
+    },
+    {
+     "src": "S3",
+     "quote": "In our experience, one patient underwent HSCT with a myeloablative conditioning regimen but died shortly after transplantation due to treatment-related toxicity, despite being in remission at the time."
+    }
+   ],
+   "name": "Haematopoietic stem cell transplant",
+   "use": "Treating blood cancers",
+   "watch": "The one child in that study who had a transplant died soon afterwards from side effects of the treatment, even though the cancer was in remission.",
+   "standing": "In use"
+  },
+  {
+   "text": "IVIG is a treatment given as an infusion (drip). One person with Bloom syndrome whose blood tests showed low IgG antibody levels was advised to have it regularly, and says it makes them feel better overall. This is one person's account, and opinions in the Bloom syndrome community about its benefits differ.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "it was discovered through routine follow-up blood work that my IgG levels were low"
+    },
+    {
+     "src": "S8",
+     "quote": "It was recommended that I receive IVIG therapy on a regular basis. There were a lot of conflicting opinions in the Bloom's syndrome community regarding the benefits of IVIG, and we struggled with the decision."
+    },
+    {
+     "src": "S8",
+     "quote": "The therapy makes me feel better overall."
+    },
+    {
+     "src": "S8",
+     "quote": "We have found that keeping the infusion slow reduces side effects such as kidney/back pain"
+    }
+   ],
+   "name": "Immunoglobulin (IVIG) infusions",
+   "use": "Low antibody levels",
+   "watch": "They found that giving the infusion slowly reduced side effects such as kidney or back pain.",
+   "standing": "In use"
+  },
+  {
+   "text": "People with Bloom syndrome make growth hormone normally. Even so, growth hormone treatment has been shown to increase growth in height.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Growth hormone production and secretion are normal (), yet growth hormone treatment has shown to increase linear growth ()."
+    },
+    {
+     "src": "S8",
+     "quote": "since growth hormones are not usually recommended for Bloom's syndrome patients"
+    }
+   ],
+   "name": "Growth hormone",
+   "use": "Short stature",
+   "watch": "Growth hormone is not usually recommended for people with Bloom syndrome.",
+   "standing": "In use"
+  },
+  {
+   "text": "One man had monthly Lupron injections for about 5 years to delay puberty and allow more time to grow. His doctor estimated he gained about 4.5 inches in height. This is a single person's experience.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The Lupron injections would delay and lengthen puberty to allow more time to grow until my growth plates closed."
+    },
+    {
+     "src": "S8",
+     "quote": "I had monthly Lupron injections for about 5 years. My endocrinologist estimates that I gained about 4.5 in. in height by this personalized medical treatment."
+    },
+    {
+     "src": "S8",
+     "quote": "To my knowledge no other Bloom's syndrome patient has tried this approach"
+    }
+   ],
+   "name": "Lupron (puberty-delaying injections)",
+   "use": "Gaining height by delaying puberty",
+   "watch": "He knew of no other person with Bloom syndrome who had tried this.",
+   "standing": "In use"
+  },
+  {
+   "text": "It has been suggested that cells in Bloom syndrome are under constant oxidative stress. A review says antioxidants such as NAC can be used in practice, but it is not known whether they improve the condition.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "It has been suggested that BS and NBS cells, similarly to A-T cells, exist in a state of permanent oxidative stress ()."
+    },
+    {
+     "src": "S4",
+     "quote": "In clinical practice, NAC, tempol, α-lipolic acid, L -carnitine and other antioxidants can be used."
+    },
+    {
+     "src": "S4",
+     "quote": "However, at the current stage of research we are unable to ascertain if antioxidants and free radical scavengers can improve the condition"
+    },
+    {
+     "src": "S4",
+     "quote": "Therefore, it is necessary to conduct experimental studies in a human model."
+    }
+   ],
+   "name": "Antioxidants",
+   "use": "Oxidative stress (cell damage from reactive molecules)",
+   "watch": "It is not known whether antioxidants improve the condition in people. Studies in humans are needed.",
+   "standing": "In use"
+  }
+ ],
+ "family": [
+  {
+   "text": "Bloom syndrome is inherited in an autosomal recessive way. A person has it when both copies of their BLM gene are changed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Bloom syndrome is a rare autosomal recessive disorder caused by mutations in the BLM gene, which encodes a RecQ helicase crucial for genome stability."
+    },
+    {
+     "src": "S6",
+     "quote": "BS is caused by mutations of both copies of the BLM gene, encoding the RecQ BLM helicase."
+    }
+   ],
+   "q": "How is it inherited?"
+  },
+  {
+   "text": "One young woman was diagnosed at 18 through testing within her family.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "At Age 18, she was diagnosed with BS through familial screening, carrying a homozygous pathogenic BLM variant."
+    }
+   ],
+   "q": "Should brothers and sisters be tested?"
+  },
+  {
+   "text": "Fertility is usually reduced, but pregnancy can happen. One woman with Bloom syndrome had a healthy baby boy at 35 weeks of pregnancy. There is also at least one report of a man with Bloom syndrome fathering two children.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Despite reduced fertility, conception can occur"
+    },
+    {
+     "src": "S10",
+     "quote": "ultimately delivered a healthy male infant at 35 weeks' gestation"
+    },
+    {
+     "src": "S8",
+     "quote": "there is at least one report of a male with BS fathering two children"
+    }
+   ],
+   "q": "Can people with Bloom syndrome have children?"
+  }
+ ],
+ "living": [
+  {
+   "text": "One man with Bloom syndrome described a normal, happy childhood. He could do everything his friends did. He wore a hat and sunscreen in summer.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "My childhood was normal and happy. I had friends and was like any other child except I was much smaller and needed to wear a hat and sunscreen in the summer time. I was able to do everything that my friends could do, I was just shorter than them."
+    }
+   ],
+   "title": "Childhood and school"
+  },
+  {
+   "text": "Fertility is generally reduced, but pregnancy can happen. A report about one woman suggests that women with Bloom syndrome have reproductive counselling to prevent unplanned pregnancies, and closer checks for early (preterm) birth. She was treated for early labour at 32 weeks and had a healthy baby at 35 weeks.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Despite reduced fertility, conception can occur, and women with Bloom syndrome should receive appropriate reproductive counseling to prevent unintended pregnancies and increased surveillance for preterm birth."
+    },
+    {
+     "src": "S10",
+     "quote": "A 19-year-old white woman with Bloom syndrome was successfully treated for preterm labor at 32 weeks' gestation, and ultimately delivered a healthy male infant at 35 weeks' gestation."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "In a report of two people with Bloom syndrome and cancer, both had severe side effects, and their hormone-related conditions got worse during chemotherapy. The authors say a team of cancer specialists and hormone specialists (endocrinologists) is best suited to care for people with Bloom syndrome who have cancer.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "We report on two patients with Bloom syndrome who responded well to chemotherapy despite significant alterations to standard protocols necessitated by hypersensitivity."
+    },
+    {
+     "src": "S2",
+     "quote": "Both patients experienced severe toxicities and exacerbation of endocrine comorbidities during chemotherapy. A multidisciplinary team of oncologists and endocrinologists is best suited to care for this patient population."
+    }
+   ],
+   "title": "Care team"
+  },
+  {
+   "text": "One person with Bloom syndrome, aged 26, described having a good job and having recently married. They keep in touch with others through conferences and social media.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Hi, my name is Zach Rogers and I have Bloom's syndrome. I am 26 years old."
+    },
+    {
+     "src": "S8",
+     "quote": "Today I am happy and healthy and got married a month ago. I have a good job, a beautiful wife, and great doctors."
+    },
+    {
+     "src": "S8",
+     "quote": "We connect with others by attending conferences and on social media."
+    }
+   ],
+   "title": "Adult life and community"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is radiotherapy safe in Bloom syndrome?",
+   "a": {
+    "text": "In one national study of nine children with Bloom syndrome and cancer, the two children who had radiotherapy tolerated it well, with no complications. This challenges earlier views about its risk, though it is only two children.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "In a national multicentre study, nine paediatric patients with BS and cancer were analysed."
+     },
+     {
+      "src": "S3",
+      "quote": "Interestingly, radiotherapy was well tolerated, with no complications in the two patients treated, challenging previous assumptions about its risk in BS []."
+     }
+    ]
+   },
+   "b": {
+    "text": "An earlier review says people with Bloom syndrome are especially sensitive to radiation, and the risk of later cancers must be considered.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "Persons with BS are especially sensitive to DNA-damaging chemotherapy and radiation, and the risk of secondary cancers or myelodysplasia must be considered."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "After diagnosis",
+   "qs": [
+    "Which specialists should be part of our child's care team?",
+    "What signs should we watch for at home?",
+    "Should other family members be offered testing?",
+    "How can we protect our child's skin from the sun?"
+   ]
+  },
+  {
+   "when": "About growth, feeding and immunity",
+   "qs": [
+    "How should we judge whether our child is eating and growing well enough?",
+    "Should our child's antibody levels be checked?",
+    "Would any growth treatment be suitable for our child?"
+   ]
+  },
+  {
+   "when": "If cancer is found",
+   "qs": [
+    "Does the cancer team have experience with Bloom syndrome?",
+    "How will treatment doses be adjusted for our child?",
+    "Who should we call if our child gets a fever during treatment, and how quickly?",
+    "What are the options other than radiotherapy?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "Doctors do not yet fully understand why people with Bloom syndrome are short.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The short stature observed in persons with BS is not fully understood."
+    }
+   ]
+  },
+  {
+   "text": "It is not clear that sunlight actually causes the rash, and no treatment for the rash has been recommended.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "There appears to be insufficient evidence as to whether the rash in BS () is actually caused by UV exposure"
+    },
+    {
+     "src": "S8",
+     "quote": "Furthermore, there have been no reported recommended treatments for the rash."
+    }
+   ]
+  },
+  {
+   "text": "The reason for reduced fertility has not been worked out.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "However, up to date studies have not been performed that definitively describe the cause behind this"
+    }
+   ]
+  },
+  {
+   "text": "There is not yet a clear target for a treatment of Bloom syndrome itself, or for precise treatment of its cancers.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "As of right now, we do not have a validated target for developing a therapy for BS nor for precision treatment of BS cancers."
+    }
+   ]
+  },
+  {
+   "text": "Evidence on cancer treatment is limited, and many decisions are based on experience rather than studies.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Data sharing on cancer treatment in BS remains limited, collaborative research is scarce, therapeutic decisions are largely empirical and outcomes in this high-risk population remain poorly characterised."
+    }
+   ]
+  },
+  {
+   "text": "Researchers say it would be of real interest to study whether newer treatments such as immunotherapy could help in Bloom syndrome. Whether checkpoint inhibitors would work is an open question.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Investigating the potential role of targeted therapies, such as checkpoint inhibitors and immunotherapy, in the management of this chromosomal breakage syndrome could be of significant interest"
+    },
+    {
+     "src": "S8",
+     "quote": "Would checkpoint inhibitors work in persons with BS?"
+    }
+   ]
+  }
+ ]
+}

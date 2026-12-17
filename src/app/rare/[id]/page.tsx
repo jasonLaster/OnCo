@@ -119,7 +119,7 @@ export default async function RareDiseasePage({ params }: Props) {
   if (!r || !d) notFound();
   const sections = rareSections(r);
   const of = (kind: string) => sections.find((s) => s.kind === kind)?.items ?? [];
-  const sched = scheduleFor(id) ?? made?.schedule;
+  const sched = scheduleFor(id) ?? scheduleFor(r.hub.id) ?? made?.schedule;
 
   const checks: StaticRow[] = (sched?.checks ?? []).map((c, i) => ({ id: String(i), organ: c.organ, test: { text: c.test, strong: true }, who: c.who, start: c.start, then: thenLabel(c) }));
   const treats: StaticRow[] = d.treatments.map((t) => ({ id: t.name, name: { text: t.name, strong: true, href: href(t.ref) }, use: t.use, shows: t.shows, watch: t.watch, standing: t.standing, src: ext(d.sources[t.src]) }));

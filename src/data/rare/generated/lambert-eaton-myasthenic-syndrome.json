@@ -1,0 +1,1234 @@
+{
+ "orpha": "43393",
+ "slug": "lambert-eaton-myasthenic-syndrome",
+ "name": "Lambert-Eaton myasthenic syndrome",
+ "synonyms": [],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:43393",
+   "url": "https://www.orpha.net/en/disease/detail/43393",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "International 2020: Guidance for the management of myasthenia gravis (MG) and Lambert-Eaton myasthenic syndrome (LEMS) during the COVID-19 pandemic",
+   "url": "https://doi.org/10.1016/j.jns.2020.116803",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Verschuuren 2006: Available treatment options for the management of Lambert-Eaton myasthenic syndrome",
+   "url": "https://doi.org/10.1517/14656566.7.10.1323",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Yoon 2020: Amifampridine for the Management of Lambert-Eaton Myasthenic Syndrome: A New Take on an Old Drug",
+   "url": "https://doi.org/10.1177/1060028019864574",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Evoli 2014: Italian recommendations for Lambert-Eaton myasthenic syndrome (LEMS) management",
+   "url": "https://doi.org/10.1007/s10072-014-1637-4",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Roohi 2006: A diagnostic and management dilemma: combined paraneoplastic myasthenia gravis and Lambert-Eaton myasthenic syndrome presenting as acute respiratory failure",
+   "url": "https://doi.org/10.1097/01.nrl.0000250949.88356.22",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Gochi 2025: Management of stage IVa thymoma with coexistence of Lambert-Eaton myasthenic syndrome and myasthenia gravis in a postpartum female case report",
+   "url": "https://doi.org/10.21037/acr-2025-114",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Kesner 2018: Lambert-Eaton Myasthenic Syndrome",
+   "url": "https://doi.org/10.1016/j.ncl.2018.01.008",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Schoser 2017: Lambert-Eaton myasthenic syndrome (LEMS): a rare autoimmune presynaptic disorder often associated with cancer",
+   "url": "https://doi.org/10.1007/s00415-017-8541-9",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Guidon 2019: Lambert-Eaton Myasthenic Syndrome, Botulism, and Immune Checkpoint Inhibitor-Related Myasthenia Gravis",
+   "url": "https://doi.org/10.1212/con.0000000000000807",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Ivanovski 2019: Lambert-Eaton Myasthenic syndrome: early diagnosis is key",
+   "url": "https://doi.org/10.2147/dnnd.s192588",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Pascuzzi 2022: Myasthenia Gravis and Lambert-Eaton Myasthenic Syndrome: New Developments in Diagnosis and Treatment",
+   "url": "https://doi.org/10.2147/ndt.s296714",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Meriney 2018: Lambert-Eaton myasthenic syndrome: mouse passive-transfer model illuminates disease pathology and facilitates testing therapeutic leads",
+   "url": "https://doi.org/10.1111/nyas.13512",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Bain 1996: Effects of intravenous immunoglobulin on muscle weakness and calcium-channel autoantibodies in the Lambert-Eaton myasthenic syndrome",
+   "url": "https://doi.org/10.1212/wnl.47.3.678",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Wirtz 2009: Efficacy of 3,4-diaminopyridine and pyridostigmine in the treatment of Lambert-Eaton myasthenic syndrome: a randomized, double-blind, placebo-controlled, crossover study",
+   "url": "https://doi.org/10.1038/clpt.2009.35",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Oh 1997: Low-dose guanidine and pyridostigmine: relatively safe and effective long-term symptomatic therapy in Lambert-Eaton myasthenic syndrome",
+   "url": "https://doi.org/10.1002/(sici)1097-4598(199709)20:9<1146::aid-mus9>3.0.co;2-8",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Lipka 2020: Long-term follow-up, quality of life, and survival of patients with Lambert-Eaton myasthenic syndrome",
+   "url": "https://doi.org/10.1212/wnl.0000000000008747",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Ruiter 2021: Accuracy of patient-reported data for an online patient registry of autoimmune myasthenia gravis and Lambert-Eaton myasthenic syndrome",
+   "url": "https://doi.org/10.1016/j.nmd.2021.05.006",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Maddison 2020: Lung cancer prediction in Lambert-Eaton myasthenic syndrome in a prospective cohort",
+   "url": "https://doi.org/10.1038/s41598-020-67571-9",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Meisel 2022: The European Lambert-Eaton Myasthenic Syndrome Registry: Long-Term Outcomes Following Symptomatic Treatment",
+   "url": "https://doi.org/10.1007/s40120-022-00354-8",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Preßler 2025: Paraneoplastic Lambert-Eaton myasthenic syndrome associated with non-small cell lung cancer: data from the European LEMS registry and systematic review",
+   "url": "https://doi.org/10.1186/s42466-025-00453-5",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Bayrak 2010: Manifestation of Lambert-Eaton myasthenic syndrome during last trimester of pregnancy",
+   "url": "https://doi.org/10.3109/00207451003721900",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "NCT07478172: Effects of Whole-body Electrical Muscle Stimulation Exercise on Adults With Neuromuscular Disease",
+   "url": "https://clinicaltrials.gov/study/NCT07478172",
+   "kind": "trial"
+  },
+  "S30": {
+   "label": "FDA label: Firdapse",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f015fe60-3128-4a43-8c31-19fc6b5def3f",
+   "kind": "label"
+  },
+  "S31": {
+   "label": "FDA label: Ruzurgi",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2731310a-c060-4d3e-ba41-763d791f63a9",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Lambert-Eaton myasthenic syndrome (LEMS) is a rare condition in which the body's own antibodies attack nerve endings. This causes weakness, mostly in the upper legs and upper arms, and problems such as a dry mouth. About half of people with LEMS have an underlying cancer, usually small cell lung cancer, so checking for cancer is an important part of care.",
+  "evidence": [
+   {
+    "src": "S3",
+    "quote": "Lambert-Eaton myasthenic syndrome is a rare, but reasonably well-understood, antibody-mediated autoimmune disease that is caused by serum auto-antibodies and results in muscle weakness and autonomic dysfunction."
+   },
+   {
+    "src": "S7",
+    "quote": "LEMS weakness typically involves lower and upper limbs and the proximal muscles are predominantly affected. A significant proportion of patients also have dysfunction of the autonomic nervous system that may include dry mouth"
+   },
+   {
+    "src": "S7",
+    "quote": "Nearly 50-60% of patients with LEMS have an underlying tumour that, in almost all cases, is a small-cell lung cancer"
+   },
+   {
+    "src": "S11",
+    "quote": "a LEMS diagnosis should immediately prompt rigorous oncological screening and surveillance"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "LEMS is an autoimmune disorder of the presynaptic neuromuscular junction. Its symptoms are thought to be caused by antibodies against P/Q-type voltage-gated calcium channels (VGCC) and by diminished acetylcholine release. About 90% of patients have these antibodies. There are two forms: a paraneoplastic form, most often with small cell lung carcinoma (SCLC), and an autoimmune form that is often linked to other immune diseases.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The characteristic symptoms are thought to be caused by antibodies generated against the P/Q-type voltage-gated calcium channels present on presynaptic nerve terminals and by diminished release of acetylcholine."
+    },
+    {
+     "src": "S14",
+     "quote": "There are two forms of LEMS. The paraneoplastic (P-LEMS) form is associated with a malignant tumor that is most frequently a small cell lung carcinoma (SCLC), and the autoimmune (A-LEMS) form is often related to other dysimmune diseases. Approximately 90% of LEMS patients present antibodies against presynaptic membrane P/Q-type voltage-gated calcium channels (VGCC)."
+    }
+   ]
+  },
+  {
+   "text": "The clinical triad is proximal weakness, autonomic dysfunction and areflexia. Dysautonomia is reported in 80 to 96% of patients over the course of the disease. Oculobulbar features appear in about a third of patients at 3 months and in half at one year after onset.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "LEMS is clinically characterized by proximal muscle weakness, autonomic dysfunction and areflexia."
+    },
+    {
+     "src": "S14",
+     "quote": "Dysautonomia has been reported in 80–96% of LEMS patients during the evolution of the disease."
+    },
+    {
+     "src": "S14",
+     "quote": "The reported prevalence of oculobulbar manifestations varies according to different works and increases during the evolution of the disease, and such manifestations are present in approximately one-third of patients at 3 months and half of cases one year after onset."
+    }
+   ]
+  },
+  {
+   "text": "Electrodiagnosis is the key confirmatory test. Look for a low resting CMAP, a decrement on low-frequency stimulation, and an increment after brief exercise or high-frequency stimulation. VGCC antibodies add to the diagnosis but cannot replace electrodiagnosis.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Typical electrodiagnostic findings (ie, reduced compound motor action potentials (CMAPs), significant decrements in the responses to low frequency stimulation and incremental responses after brief exercise or high-frequency stimulation) reflect the existence of a presynaptic transmission defect and are key confirmatory criteria."
+    },
+    {
+     "src": "S14",
+     "quote": "Anti-P/Q-type VGCC antibodies are helpful and provide additional diagnostic certainty but are complementary and cannot replace electrodiagnosis."
+    }
+   ]
+  },
+  {
+   "text": "Tumour screening should begin straight after diagnosis, with a thoracic CT and then FDG-PET if the CT is not diagnostic. The DELTA-P score helps to estimate SCLC risk. In a prospective cohort of 87 patients, lung cancer was found in 44 (51%), and the score worked well as a screening tool.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "For newly diagnosed LEMS without cancer, the initial evaluation should be made with a thoracic CT scan and 18F-fluorodeoxyglucose positron emission tomography (FDG-PET) if the CT scan is non-diagnostic."
+    },
+    {
+     "src": "S14",
+     "quote": "The active search for a malignant tumor is of great importance and should be started immediately after diagnosis."
+    },
+    {
+     "src": "S25",
+     "quote": "Lung cancer was detected in 44/87 (51%) LEMS patients."
+    },
+    {
+     "src": "S25",
+     "quote": "The DELTA-P cancer prediction score, calculated at the time of LEMS diagnosis, is an effective tool for cancer screening in an independent, prospective study setting."
+    }
+   ]
+  },
+  {
+   "text": "Symptomatic treatment is with amifampridine (3,4-diaminopyridine), which is FDA-labelled for LEMS from age 6. Immunosuppression, such as prednisone plus azathioprine, is added for persistent symptoms. When a tumour is found, cancer treatment takes priority. In a cohort of 150 patients, most reported a stable course and were independent in self-care after treatment.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Symptomatic treatment of LEMS typically involves medications that improve neurotransmission (e.g., the potassium channel blocker amifampridine [3,4-diaminopyridine]), with addition of immunosuppressants/modulators (e.g., prednisone plus azathioprine) in individuals with persistent symptoms. Where a tumor is identified, oncological treatment should take priority."
+    },
+    {
+     "src": "S30",
+     "quote": "FIRDAPSE is a potassium channel blocker indicated for the treatment of Lambert-Eaton myasthenic syndrome (LEMS) in adults and pediatric patients 6 years of age and older."
+    },
+    {
+     "src": "S23",
+     "quote": "We included 150 patients with LEMS."
+    },
+    {
+     "src": "S23",
+     "quote": "A majority of patients with LEMS report a stable disease course and remain or become independent for self-care after treatment."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Roughly half of people with LEMS have an underlying tumour. In almost all of them it is small cell lung cancer.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Nearly 50-60% of patients with LEMS have an underlying tumour that, in almost all cases, is a small-cell lung cancer"
+    }
+   ],
+   "value": "50-60%"
+  },
+  {
+   "text": "About 90% of people with LEMS have antibodies against calcium channels on their nerve endings. Blood tests for antibodies are one of the ways the diagnosis is confirmed.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Approximately 90% of LEMS patients present antibodies against presynaptic membrane P/Q-type voltage-gated calcium channels (VGCC)."
+    },
+    {
+     "src": "S14",
+     "quote": "In clinically suspected cases, diagnoses are confirmed by serological and electrodiagnostic tests."
+    }
+   ],
+   "value": "About 90%"
+  },
+  {
+   "text": "In a study from the Netherlands, about 0.4 new cases per million people were found each year. In the same study, 58% of people were first given the wrong diagnosis.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "As observed in a study from the Netherlands, 58% of all cases received an incorrect diagnosis before LEMS was established. In the same study, the annual incidence was 0.4 per million with equal proportions of LEMS associated with SCLC and LEMS without SCLC."
+    }
+   ],
+   "value": "0.4 per million"
+  },
+  {
+   "text": "In one study, people had symptoms for a median of 11 months before they were diagnosed. The wait was shorter when LEMS was linked to cancer (3.5 months) than when it was not (17 months).",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "The median duration of the disease prior to diagnosis among all LEMS cases was 11 months and was significantly shorter among the patients with P-LEMs than those with A-LEMS (3.5 vs 17 months, respectively)."
+    }
+   ],
+   "value": "11 months"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "The labels for these medicines say they can cause seizures. With Firdapse this happened in about 2% of people, including people who had never had a seizure before. Tell the medical team about any seizure. The label advises doctors to consider lowering the dose or stopping the medicine.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "Seizures have been observed in patients without a history of seizures taking FIRDAPSE at the recommended doses, at various times after initiation of treatment, at an incidence of approximately 2%."
+    },
+    {
+     "src": "S30",
+     "quote": "Consider discontinuation or dose-reduction of FIRDAPSE in patients who have a seizure while on treatment."
+    },
+    {
+     "src": "S31",
+     "quote": "RUZURGI can cause seizures."
+    }
+   ],
+   "sign": "A seizure (fit) while taking amifampridine (Firdapse or Ruzurgi)"
+  },
+  {
+   "text": "No such reactions were seen in the clinical trials. However, they have happened with a similar medicine, so they could happen. The label says that if anaphylaxis happens, the medicine should be stopped and treatment given.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "In clinical trials, hypersensitivity reactions and anaphylaxis associated with FIRDAPSE administration have not been reported. Anaphylaxis has been reported in patients taking another aminopyridine; therefore, it may occur with FIRDAPSE. If anaphylaxis occurs, administration of FIRDAPSE should be discontinued and appropriate therapy initiated."
+    }
+   ],
+   "sign": "Signs of a severe allergic reaction (anaphylaxis) after taking amifampridine"
+  },
+  {
+   "text": "Guidance for myasthenia gravis, a closely related condition, says these signs need urgent hospital assessment. One report describes a woman with both myasthenia gravis and LEMS who first became ill with sudden breathing failure.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "For patients who are overtly short of breath, choking or struggling to swallow, or those with rapidly progressing symptoms an urgent evaluation with hospitalization is indicated."
+    },
+    {
+     "src": "S8",
+     "quote": "The patient presented with acute respiratory failure, making identification and management of her illness challenging."
+    }
+   ],
+   "sign": "Trouble breathing, choking, or struggling to swallow"
+  }
+ ],
+ "how": [
+  {
+   "text": "In about half of people, the immune system is set off by a tumour, most often small cell lung cancer. In the rest there is no tumour, but LEMS is often linked to other autoimmune conditions.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Up to 60% of cases occur as a paraneoplastic disorder (SCLC-LEMS), most commonly in association with small cell lung cancer. The remaining cases have an idiopathic non-tumor etiology but are associated with underlying autoimmune disease (NT-LEMS)."
+    }
+   ]
+  },
+  {
+   "text": "The immune system makes antibodies that attack calcium channels. These are tiny gates on nerve endings that let calcium in, which triggers the release of a chemical messenger called acetylcholine.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "an autoimmune disorder caused by antibodies directed against the voltage-gated calcium channels that provide the calcium ion flux that triggers acetylcholine release at the neuromuscular junction."
+    }
+   ]
+  },
+  {
+   "text": "The attack reduces the number of calcium channels and disorganises the places where the messenger is released.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "The LEMS-mediated attack reduces the number of presynaptic calcium channels, disorganizes transmitter release sites"
+    }
+   ]
+  },
+  {
+   "text": "Less messenger reaches the muscles, so they become weak.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "These antibodies are directly implicated in the pathophysiology of the disorder, provoke reduced acetylcholine (ACh) at the nerve terminal and consequently lead to muscle weakness."
+    }
+   ]
+  },
+  {
+   "text": "The nerves that run automatic body functions (the autonomic nervous system) are also affected. This can cause a dry mouth, constipation, blurred vision, changes in sweating and dizziness on standing.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Lambert-Eaton myasthenic syndrome (LEMS) is a pre-synaptic disorder of the neuromuscular and autonomic transmission mediated by antibodies to voltage-gated calcium channels at the motor nerve terminal."
+    },
+    {
+     "src": "S7",
+     "quote": "A significant proportion of patients also have dysfunction of the autonomic nervous system that may include dry mouth, constipation, blurred vision, impaired sweating, and orthostatic hypotension."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "LEMS mostly starts in adulthood, but it can start younger. In one study the youngest person was 11. In the US, amifampridine is licensed for LEMS from age 6.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adult."
+    },
+    {
+     "src": "S14",
+     "quote": "The median age in this study was 55 years (range 11–73) and did not significantly differ between groups."
+    },
+    {
+     "src": "S30",
+     "quote": "Safety and effectiveness of FIRDAPSE for the treatment of LEMS have been established in pediatric patients 6 years of age and older."
+    }
+   ],
+   "age": "Childhood and teens",
+   "title": "Rare in young people"
+  },
+  {
+   "text": "The illness usually begins slowly and gets worse gradually. In one study, the median age of the people with LEMS was 55, with ages ranging from 11 to 73.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "The median age in this study was 55 years (range 11–73) and did not significantly differ between groups."
+    },
+    {
+     "src": "S14",
+     "quote": "LEMS has an insidious onset and a slowly progressive clinical course."
+    }
+   ],
+   "age": "Varies (study median age 55)",
+   "title": "How it starts"
+  },
+  {
+   "text": "LEMS linked to cancer starts at a median age of 60, and 65% of people with this form are men. The form without cancer affects men and women more evenly.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "The P-LEMS form is more frequent among men (65%) and occurs at a median age of 60 years."
+    },
+    {
+     "src": "S14",
+     "quote": "The presentation of A-LEMS is more balanced between males and females."
+    }
+   ],
+   "age": "Around 60",
+   "title": "The cancer-linked form"
+  },
+  {
+   "text": "LEMS usually shows up before the cancer is found. In one study, the lung cancer was found within 3 months in 92% of people with cancer-linked LEMS, and within a year in 96%. Eye, speech and swallowing symptoms become more common over the first year.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Titulaer et al observed that a SCLC diagnosis preceded LEMS identification in only 6% of P-LEMS cases. SCLCs were identified in 92% of these patients within 3 months and in 96% within a year."
+    },
+    {
+     "src": "S14",
+     "quote": "The reported prevalence of oculobulbar manifestations varies according to different works and increases during the evolution of the disease, and such manifestations are present in approximately one-third of patients at 3 months and half of cases one year after onset."
+    }
+   ],
+   "age": "First year after symptoms start",
+   "title": "When a lung cancer is usually found"
+  }
+ ],
+ "body": [
+  {
+   "text": "Weakness usually starts in the upper leg muscles, which are often the weakest. The upper arms are affected soon after. Later the hands and feet may be affected. People often feel more weak and tired than an examination shows.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Weakness usually begins to involve the proximal leg muscles, which are also the most severely affected muscle group, and arm weakness appears soon after. In the early stages, weakness is generally restricted to proximal muscle groups, later extends distally to involve the hand and foot muscles and finally spreads to the oculobulbar muscles."
+    },
+    {
+     "src": "S14",
+     "quote": "The excessive weakness and fatigue referred to by most LEMS patients are commonly disproportionate to the severity of weakness found on physical examination."
+    }
+   ],
+   "part": "Muscles",
+   "name": "Weakness starting in the upper legs"
+  },
+  {
+   "text": "The most common eye symptoms are droopy eyelids and double vision. The most common problems with speech and swallowing are difficulty swallowing and slurred speech. In LEMS these are often mild and come and go.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Ptosis and diplopia are the most common ocular symptoms, and dysphagia and dysarthria are the most frequent bulbar manifestations; however, in contrast to MG, these symptoms are often mild and transient."
+    }
+   ],
+   "part": "Eyes, speech and swallowing",
+   "name": "Droopy eyelids, double vision, slurred speech"
+  },
+  {
+   "text": "A dry mouth is the most common of these symptoms. Next come erection problems in men, and constipation. Dry eyes, dizziness on standing, blurred vision and changes in sweating are less common.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Dry mouth is the most commonly reported symptom followed by impotence in males and constipation. Dry eyes, orthostatic dizziness, blurred vision and altered perspiration are less frequent."
+    },
+    {
+     "src": "S1",
+     "quote": "Xerostomia: Very frequent (99-80%)."
+    }
+   ],
+   "part": "Automatic body functions",
+   "name": "Dry mouth, constipation, erection problems"
+  },
+  {
+   "text": "Tendon reflexes, such as the knee jerk, are usually reduced or missing. They can get stronger for a while after the muscle has been tightened.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Deep tendon reflexes are characteristically decreased or absent but can be amplified after muscular contraction."
+    }
+   ],
+   "part": "Reflexes",
+   "name": "Weak or absent reflexes"
+  },
+  {
+   "text": "Some people have ataxia, which means unsteady, clumsy movement. In a European registry it was more common when LEMS was linked to cancer (64% of 12 people with small cell lung cancer and 55% of 11 people with other cancers) than when it was not (19% of 72 people).",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "The registry included 72 aiLEMS, 12 SCLC-pLEMS, and 11 non-SCLC-pLEMS patients."
+    },
+    {
+     "src": "S27",
+     "quote": "Ataxia was significantly more frequent in SCLC-pLEMS (64%) and non-SCLC-pLEMS (55%) than in aiLEMS (19%, p = 0.006 and p = 0.024)."
+    }
+   ],
+   "part": "Balance",
+   "name": "Unsteadiness (ataxia)"
+  },
+  {
+   "text": "Other tumours can also trigger LEMS. A review of 126 such cases found that the most common were non-small cell lung cancer, Merkel cell carcinoma (a skin cancer) and lymphoproliferative disorders (cancers of the white blood cells). Thymoma, a tumour of the thymus gland, is a rare cause.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Another 115 literature-reported non-SCLC-pLEMS cases were identified (total n = 126, comprising 137 tumors). Most common were non-small cell lung cancer (NSCLC) (n = 25, 18%), Merkel cell carcinoma (n = 18, 13%) and lymphoproliferative disorders (n = 15, 11%)."
+    },
+    {
+     "src": "S9",
+     "quote": "While commonly associated with myasthenia gravis (MG), its association with Lambert-Eaton myasthenic syndrome (LEMS), a paraneoplastic syndrome typically linked to small cell lung cancer, is rare."
+    }
+   ],
+   "part": "Other organs",
+   "name": "Cancers other than small cell lung cancer"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Italian guidance calls careful screening for an associated cancer a crucial step. A detailed review advises starting with a chest CT scan straight after diagnosis, and an FDG-PET scan if the CT is not conclusive. If nothing is found, the scan is repeated after 3 to 6 months. The timing depends on the DELTA-P score, a simple clinical score based on things like age, weight loss and smoking.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "A careful screening for the early detection of the possible associated cancer is a crucial step for optimal disease management."
+    },
+    {
+     "src": "S14",
+     "quote": "The active search for a malignant tumor is of great importance and should be started immediately after diagnosis."
+    },
+    {
+     "src": "S14",
+     "quote": "For newly diagnosed LEMS without cancer, the initial evaluation should be made with a thoracic CT scan and 18F-fluorodeoxyglucose positron emission tomography (FDG-PET) if the CT scan is non-diagnostic."
+    },
+    {
+     "src": "S14",
+     "quote": "If the initial cancer evaluation is negative, screening with thoracic CT or FDG-PET should be repeated after 3–6 months depending on the DELTA-P score."
+    },
+    {
+     "src": "S14",
+     "quote": "A simple clinical scoring system based on age, weight loss, smoking, bulbar involvement, erectile dysfunction and Karnofsky performance status called the Dutch-English LEMS tumor association prediction (DELTA-P) score was developed and validated in 2011."
+    }
+   ],
+   "organ": "Lungs and chest (cancer screening)",
+   "test": "Chest CT scan, then an FDG-PET scan if the CT does not give a clear answer",
+   "who": "People newly diagnosed with LEMS who have no known cancer",
+   "start": "Straight after diagnosis",
+   "repeat": "after 3 to 6 months depending on the DELTA-P score"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Diagnosis rests on three things: the symptoms and examination, nerve and muscle electrical tests (electromyography), and a blood test for antibodies. LEMS should be considered in anyone with weakness of the upper legs or arms, especially with weak reflexes, a dry mouth, constipation, or eye or swallowing symptoms.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "LEMS diagnosis is supported by a threefold approach: clinical features, electromyography, and anti-VGCC antibody serology."
+    },
+    {
+     "src": "S14",
+     "quote": "LEMS should be considered in any patient presenting with proximal muscle weakness, especially if it is associated with hypo- or areflexia, dry mouth, constipation or oculobulbar symptoms."
+    }
+   ]
+  },
+  {
+   "text": "Strength and reflexes should be tested after rest, because using a muscle can make it seem stronger for a short time.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Evaluations of muscle strength should be performed after rest to avoid the potentiation created by muscle testing."
+    },
+    {
+     "src": "S14",
+     "quote": "As in the case of muscle weakness, tendon reflexes should be tested after a period of rest."
+    }
+   ]
+  },
+  {
+   "text": "The key nerve test stimulates a nerve repeatedly and is also done after a short burst of hard muscle effort (the post-exercise test). A big rise in the muscle's response after the effort is typical. It is seen in 84 to 96% of people with LEMS.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "In patients who cooperate, the PET is preferred, easily performed and elicits a characteristic incremental response in 84–96% of LEMS cases."
+    },
+    {
+     "src": "S14",
+     "quote": "In suspected patients, typical electrodiagnostic findings remain the key confirmatory criteria, and the finding of a significant incremental response is practically diagnostic."
+    }
+   ]
+  },
+  {
+   "text": "The blood test can be negative even when LEMS is present. About 10 to 15% of people with LEMS have no antibodies found, yet their nerve tests look almost the same. A positive result is also not proof on its own, so it has to be read alongside the symptoms and nerve tests.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Approximately 10–15% of LEMS patients are seronegative but share practically identical electrophysiological features with seropositive LEMS patients"
+    },
+    {
+     "src": "S14",
+     "quote": "The detection of P/Q-type VGCC antibodies is supportive when there is clinical suspicion but should be carefully interpreted in the absence of characteristic clinical or electrodiagnostic features."
+    }
+   ]
+  },
+  {
+   "text": "What can be missed: early in the illness the nerve tests may look almost normal. This can lead to LEMS being missed or mistaken for myasthenia gravis. The review advises repeating the tests in this situation.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "The combination of a normal or slightly reduced CMAP and a lack of incremental response can easily result in a missed diagnosis of LEMS or, in cases with an evident decremental response, lead to a misdiagnosis of MG"
+    },
+    {
+     "src": "S14",
+     "quote": "This pattern is a possible scenario during the initial stages of LEMS; therefore, to avoid underdiagnosis, we recommend a repetition of the electrophysiological study."
+    }
+   ]
+  },
+  {
+   "text": "LEMS is probably under-diagnosed. It often starts slowly and symptoms come and go, which delays diagnosis.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "LEMS is a quite rare and probably under-diagnosed disease: the onset may be slow and clinical signs are typically fluctuating, thus adding to the delay in diagnosis."
+    }
+   ]
+  },
+  {
+   "text": "Another blood test, for SOX-1 antibodies, has been proposed as a way to help tell cancer-linked LEMS from LEMS without cancer. According to some researchers, these antibodies were found in 64% of people with cancer-linked LEMS but in only 0 to 5% of those without cancer.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Antibodies against SOX-1 were also proposed as a serological tumor marker with diagnostic value for discriminating between P-LEMS and A-LEMS. According to some authors, these antibodies have been found in 64% of patients with P-LEMS and only 0–5% of A-LEMS patients"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This is the condition most often confused with LEMS. Some clues help tell them apart. In myasthenia gravis the reflexes are normal, while in LEMS they are usually reduced or absent. On slow-rate repeated nerve stimulation, the response in LEMS keeps falling. Eye and swallowing symptoms are usually less common and milder in LEMS. However, the review says this difference should not be used to tell the two apart.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Some LEMS clinical symptoms overlap with those of other myasthenic syndromes, most commonly myasthenia gravis, which can contribute to misdiagnosis or delayed diagnosis."
+    },
+    {
+     "src": "S15",
+     "quote": "Muscle stretch reflexes, sensory exam, and cognitive testing are normal."
+    },
+    {
+     "src": "S14",
+     "quote": "Deep tendon reflexes are characteristically decreased or absent but can be amplified after muscular contraction."
+    },
+    {
+     "src": "S14",
+     "quote": "Unlike MG patients, a low-frequency RNS in LEMS patients leads to a progressive decremental response"
+    },
+    {
+     "src": "S14",
+     "quote": "The ocular or bulbar symptoms are less frequent and pronounced compared with those seen in MG but this difference should not be used as a distinctive clinical feature to differentiate MG from LEMS."
+    }
+   ],
+   "name": "Myasthenia gravis"
+  },
+  {
+   "text": "Botulism also affects nerve endings, so the nerve test results can look alike. The person's history, a careful examination and laboratory tests usually tell them apart.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "As presynaptic disorders of neuromuscular transmission, LEMS and botulism share electrodiagnostic abnormalities but have important distinguishing features."
+    },
+    {
+     "src": "S13",
+     "quote": "The diagnosis of LEMS, botulism, or immune-related MG can generally be made from the patient's history, supplemented with directed questions, a physical examination designed to demonstrate abnormalities, and laboratory and electrodiagnostic testing."
+    }
+   ],
+   "name": "Botulism"
+  },
+  {
+   "text": "Rarely, a person has both conditions at once. In a review of 39 confirmed cases, 82% had myasthenia gravis antibodies and 53% had LEMS antibodies.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "These major disorders of neuromuscular transmission are relatively common and distinctly recognized, but co-occurrence of these disorders (overlap myasthenic syndrome) is rare and has so far attracted little attention."
+    },
+    {
+     "src": "S9",
+     "quote": "In the largest review of LEMS-MG overlap syndrome confirmed in 39 patients, 82% were found to be AChR antibody positive, and 53% VGCC antibody positive"
+    }
+   ],
+   "name": "Myasthenia gravis and LEMS together (overlap)"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Amifampridine blocks potassium channels on nerve endings, so more calcium gets in and more chemical messenger is released. The US Food and Drug Administration (FDA) approved it for LEMS. Two phase III trials found it worked better than a placebo (dummy tablet), with improvements seen by days 4 and 14. In a European registry of 96 people, those taking it kept up or improved their day-to-day functioning.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "FIRDAPSE is a potassium channel blocker indicated for the treatment of Lambert-Eaton myasthenic syndrome (LEMS) in adults and pediatric patients 6 years of age and older."
+    },
+    {
+     "src": "S6",
+     "quote": "Amifampridine (Firdapse) is the salt form of 3,4-DAP and was approved by the Food and Drug Administration for the treatment of LEMS."
+    },
+    {
+     "src": "S14",
+     "quote": "3,4-DAP is a potassium channel blocker that prolongs presynaptic nerve terminal depolarization and consequently increases calcium entry through VGCCs, which ultimately leads to increased ACh release."
+    },
+    {
+     "src": "S6",
+     "quote": "Two phase III trials have evaluated amifampridine to confirm efficacy, both showing superiority over placebo in the management of LEMS symptoms, with minimal adverse effects. A significant improvement in both quantitative myasthenia gravis scores and Subjective Global Impression scores was established at days 4 and 14."
+    },
+    {
+     "src": "S26",
+     "quote": "Among 96 evaluable participants, 50 (52.1%) were being treated with 3,4-DAPP"
+    },
+    {
+     "src": "S26",
+     "quote": "Sustained or improved functioning was observed in participants administered 3,4-DAPP."
+    },
+    {
+     "src": "S30",
+     "quote": "Seizures have been observed in patients without a history of seizures taking FIRDAPSE at the recommended doses, at various times after initiation of treatment, at an incidence of approximately 2%."
+    },
+    {
+     "src": "S30",
+     "quote": "FIRDAPSE is contraindicated in patients with a history of seizures."
+    },
+    {
+     "src": "S30",
+     "quote": "The most common (> 10%) adverse reactions are: paresthesia, upper respiratory tract infection, abdominal pain, nausea, diarrhea, headache, elevated liver enzymes, back pain, hypertension, and muscle spasms."
+    },
+    {
+     "src": "S30",
+     "quote": "Pregnancy: Based on animal data, may cause fetal harm."
+    }
+   ],
+   "name": "Amifampridine phosphate (Firdapse)",
+   "use": "Relieving weakness in LEMS in adults and children aged 6 and over",
+   "watch": "Seizures happened in about 2% of people. It must not be used by people who have had seizures. Common side effects include tingling, stomach pain, nausea and headache. Animal studies suggest it may harm an unborn baby.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Ruzurgi is another potassium channel blocker. Its US label covers LEMS in young people aged 6 to under 17. Its use at these ages rests on studies in adults, computer modelling of doses, and safety data from 15 young patients.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "RUZURGI is a potassium channel blocker indicated for the treatment of Lambert-Eaton myasthenic syndrome (LEMS) in patients 6 to less than 17 years of age."
+    },
+    {
+     "src": "S31",
+     "quote": "Use of RUZURGI in patients 6 to less than 17 years of age is supported by evidence from adequate and well-controlled studies of RUZURGI in adults with LEMS, pharmacokinetic data in adult patients, pharmacokinetic modeling and simulation to identify the dosing regimen in pediatric patients, and safety data from pediatric patients 6 to less than 17 years of age"
+    },
+    {
+     "src": "S31",
+     "quote": "There were 15 patients ages 6 to less than 17 years who received RUZURGI, of whom 9 received RUZURGI for at least 1 year."
+    },
+    {
+     "src": "S31",
+     "quote": "RUZURGI can cause seizures. Seizures have been observed in patients with and without a history of seizures taking RUZURGI at the recommended doses"
+    },
+    {
+     "src": "S31",
+     "quote": "RUZURGI is contraindicated in patients with a history of seizures."
+    },
+    {
+     "src": "S31",
+     "quote": "The most common adverse reactions (incidence at least 10% and at least 2% greater than placebo) are paresthesia/dysesthesia, abdominal pain, dyspepsia, dizziness, and nausea."
+    }
+   ],
+   "name": "Ruzurgi",
+   "use": "Treating LEMS in young people aged 6 to under 17",
+   "watch": "It can cause seizures and must not be used by people who have had seizures. Common side effects are tingling or odd skin sensations, stomach pain, indigestion, dizziness and nausea.",
+   "standing": "In use"
+  },
+  {
+   "text": "Pyridostigmine slows the breakdown of the chemical messenger. Some people have benefited when it was taken together with 3,4-diaminopyridine. A small crossover trial in 9 people compared the two medicines.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "3,4-Diaminopyridine enhances the release of acetylcholine at the neuromuscular synapse, and pyridostigmine inhibits the degradation of this neurotransmitter."
+    },
+    {
+     "src": "S20",
+     "quote": "Therefore, we performed a placebo-controlled, double-dummy, double-blind, randomized, crossover study in nine patients with LEMS."
+    },
+    {
+     "src": "S14",
+     "quote": "Acetylcholinesterase inhibitors, such as pyridostigmine, are generally not effective as monotherapies for LEMS, although benefits have been reported in some patients when combined with 3,4-DAP."
+    }
+   ],
+   "name": "Pyridostigmine",
+   "use": "Added to 3,4-diaminopyridine to help muscle strength",
+   "watch": "It generally does not work well on its own for LEMS.",
+   "standing": "In use"
+  },
+  {
+   "text": "Guanidine was the first medicine used for LEMS symptoms. Today it is used very little because of its side effects. In one small study of 9 people, a low dose taken with pyridostigmine improved everyone's condition over an average of 34.1 months.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Guanidine can also be combined with 3,4-DAP and was the first symptomatic agent used for LEMS; however, with very limited use due to its high toxicity."
+    },
+    {
+     "src": "S22",
+     "quote": "We used low-dose guanidine and pyridostigmine combination therapy in 9 patients with LEMS and analyzed its long-term safety and effectiveness."
+    },
+    {
+     "src": "S22",
+     "quote": "This combination therapy was used for 3-102 months (mean: 34.1 months) and improved clinical status in all patients. Although guanidine had to be discontinued due to severe gastrointestinal symptoms in 3 cases"
+    },
+    {
+     "src": "S22",
+     "quote": "because of its potentially dangerous side reactions of hematologic abnormalities and renal insufficiency"
+    }
+   ],
+   "name": "Guanidine",
+   "use": "Relieving symptoms; it can be combined with another medicine",
+   "watch": "It can cause blood problems and kidney problems. In the small study, 3 of 9 people had to stop because of severe stomach and bowel symptoms.",
+   "standing": "In use"
+  },
+  {
+   "text": "IVIG is a drip of antibodies collected from donated blood. In a small trial of 9 people it improved the strength of limb, breathing and swallowing muscles, and lowered the harmful antibodies. It can be used to start treatment or, for people who responded well, as repeat treatment.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "In a randomized, double-blind, placebo-controlled crossover trial, serial indices of limb, respiratory, and bulbar muscle strength and the serum titer of calcium-channel antibodies in nine patients were compared over an 8-week period"
+    },
+    {
+     "src": "S18",
+     "quote": "Immunoglobulin infusion was followed by significant improvements in the three strength measures (p = 0.017 to 0.038) associated with a significant decline in serum calcium-channel antibody titers (p = 0.028). Improvement peaked at 2 to 4 weeks and was declining by 8 weeks."
+    },
+    {
+     "src": "S14",
+     "quote": "IVIG can be used as an induction treatment in symptomatic patients or as a maintenance treatment in patients with a satisfactory initial response who experience a recurrence of the symptoms."
+    }
+   ],
+   "name": "Intravenous immunoglobulin (IVIG)",
+   "use": "Calming the immune attack when symptoms are not controlled",
+   "watch": "In the trial the benefit was short-lived: it peaked at 2 to 4 weeks and was fading by 8 weeks.",
+   "standing": "In use"
+  },
+  {
+   "text": "Prednisone is a steroid. It can be used alone or with medicines that allow a lower steroid dose, such as azathioprine or mycophenolate, for people who still have symptoms.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Prednisone alone or in combination with other corticosteroid-sparing immunosuppressive agents, such as azathioprine or mycophenolate, can be reasonable alternatives."
+    },
+    {
+     "src": "S11",
+     "quote": "with addition of immunosuppressants/modulators (e.g., prednisone plus azathioprine) in individuals with persistent symptoms"
+    },
+    {
+     "src": "S24",
+     "quote": "The reported rate of potentially corticosteroid-related comorbidity, including hypertension, heart disease, osteoporosis and type 2 diabetes was high, emphasizing the need to commence corticosteroid-sparing immune suppressive treatment as soon as possible."
+    }
+   ],
+   "name": "Prednisone with azathioprine or mycophenolate",
+   "use": "Damping down the immune system when symptoms persist",
+   "watch": "In a Dutch-Belgian registry of people with myasthenia gravis and LEMS, many reported health problems that may be linked to steroids, including high blood pressure, heart disease, thin bones and type 2 diabetes.",
+   "standing": "In use"
+  },
+  {
+   "text": "Rituximab is an antibody medicine. Plasma exchange filters the blood to remove antibodies. Either can be used, alongside other immune treatments, when LEMS has not responded to other treatment.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Rituximab or plasma exchange in combination with other immunosuppressive agents can be used in refractory LEMS patients."
+    },
+    {
+     "src": "S2",
+     "quote": "Before starting a B-cell depleting therapy 4 (e.g., rituximab), healthcare providers should consider the risk of worsening myasthenia or crisis and the risk of contracting the viral infection."
+    }
+   ],
+   "name": "Rituximab or plasma exchange",
+   "use": "LEMS that does not respond to other treatments",
+   "watch": "During the COVID-19 pandemic, an expert panel advised doctors to weigh the risk of infection before starting rituximab.",
+   "standing": "In use"
+  },
+  {
+   "text": "When a tumour is found, treating it comes first. Chemotherapy has improved LEMS in people with a tumour. In a European registry, LEMS improved with cancer treatment.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Where a tumor is identified, oncological treatment should take priority."
+    },
+    {
+     "src": "S3",
+     "quote": "Chemotherapy has successfully ameliorated the course of disease in Lambert-Eaton myasthenic syndrome patients with an underlying tumour."
+    },
+    {
+     "src": "S27",
+     "quote": "During follow-up, QMG improved with tumor therapy, and worsened with recurrence/progression in pLEMS groups."
+    }
+   ],
+   "name": "Treating the underlying cancer",
+   "use": "LEMS linked to a tumour",
+   "watch": "In the same registry, LEMS got worse again when the cancer came back or grew.",
+   "standing": "In use"
+  },
+  {
+   "text": "A pilot study is testing supervised sessions in which electrical pulses make the muscles contract. It includes up to 50 adults with conditions such as ALS, SMA and myasthenia gravis. LEMS is not named.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "This single-arm pilot study evaluates the effects of whole-body electrical muscle stimulation (WB-EMS) exercise on neuromuscular and physical function in adults with neuromuscular disease (NMD)."
+    },
+    {
+     "src": "S29",
+     "quote": "Up to 50 adults with conditions like ALS, SMA, and MG will undergo 20-minute supervised WB-EMS sessions (1-2 times weekly for 4-8 weeks) using the Katalyst system."
+    }
+   ],
+   "name": "Whole-body electrical muscle stimulation exercise (trial)",
+   "use": "Exercise for adults with neuromuscular diseases",
+   "watch": "This is a small study with no comparison group, and it is not specific to LEMS.",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "LEMS is an autoimmune condition, caused by the body's own antibodies. In some people it is linked to a cancer, and in others to other immune conditions.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Lambert-Eaton myasthenic syndrome is a rare, but reasonably well-understood, antibody-mediated autoimmune disease that is caused by serum auto-antibodies"
+    },
+    {
+     "src": "S14",
+     "quote": "There are two forms of LEMS. The paraneoplastic (P-LEMS) form is associated with a malignant tumor that is most frequently a small cell lung carcinoma (SCLC), and the autoimmune (A-LEMS) form is often related to other dysimmune diseases."
+    }
+   ],
+   "q": "Is LEMS inherited?"
+  },
+  {
+   "text": "In a Dutch-Belgian registry of 38 people with LEMS, 38% reported another autoimmune disease. This was more than expected.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "Currently, the registry contains information of 565 Myasthenia Gravis (MG) patients and 38 Lambert-Eaton myasthenic syndrome (LEMS) patients"
+    },
+    {
+     "src": "S24",
+     "quote": "The reported rate of other auto-immune diseases is far higher than previously expected: 27% of MG and 38% of LEMS patients"
+    }
+   ],
+   "q": "Are other autoimmune conditions more common?"
+  },
+  {
+   "text": "In a study of 87 people with LEMS, three things pointed to a higher chance of small cell lung cancer: losing 5% or more of body weight, smoking when LEMS began, and LEMS starting at age 50 or over.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "Weight loss ≥ 5%, tobacco use at LEMS onset and age at onset ≥ 50 years were independent predictors for the development of small-cell lung cancer (SCLC) in LEMS patients in multivariable analysis."
+    },
+    {
+     "src": "S25",
+     "quote": "Clinical features from 87 patients with LEMS, occurring within three months from disease onset, were collated to produce a DELTA-P score for each patient."
+    }
+   ],
+   "q": "What makes a lung cancer more likely?"
+  }
+ ],
+ "living": [
+  {
+   "text": "LEMS can make everyday activities harder, and it deserves treatment in its own right. In a study of 150 people, most said their illness stayed stable and that they stayed or became independent in looking after themselves after treatment. In a European registry, muscle strength was generally good and held steady over time.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "It should be remembered, however, that LEMS has a significant impact on a patient's quality of life and ability to perform daily activities, and therefore warrants timely diagnosis and appropriate treatment in and of itself."
+    },
+    {
+     "src": "S23",
+     "quote": "We included 150 patients with LEMS."
+    },
+    {
+     "src": "S23",
+     "quote": "A majority of patients with LEMS report a stable disease course and remain or become independent for self-care after treatment."
+    },
+    {
+     "src": "S26",
+     "quote": "Muscle strength was generally good and maintained during follow-up."
+    }
+   ],
+   "title": "Daily life and the long term"
+  },
+  {
+   "text": "Little is known about how pregnancy affects LEMS. One report describes a woman who became weak late in pregnancy, had a healthy baby, and was diagnosed with LEMS after the birth. There is no information on amifampridine in human pregnancy or breast milk. A registry collects information on pregnancies exposed to Firdapse.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "The knowledge of the effects of pregnancy on the course of patients with LEMS is limited. Here we describe a patient without a history of previous known illness who has complained of weakness during the last trimester of her pregnancy, delivered a healthy baby and was diagnosed with non-paraneoplastic LEMS during the postpartum period."
+    },
+    {
+     "src": "S30",
+     "quote": "There are no data on the developmental risk associated with the use of FIRDAPSE in pregnant women."
+    },
+    {
+     "src": "S30",
+     "quote": "There are no data on the presence of FIRDAPSE in human milk, the effects on the breastfed infant, or the effects on milk production."
+    },
+    {
+     "src": "S30",
+     "quote": "There is a pregnancy exposure registry that monitors pregnancy outcomes in women exposed to FIRDAPSE during pregnancy."
+    }
+   ],
+   "title": "Pregnancy and breastfeeding"
+  },
+  {
+   "text": "Expert advice written in March 2020, early in the COVID-19 pandemic, said people with LEMS should keep taking their medicines unless their team advised otherwise. It also said that at that time only non-live (killed) vaccines should be used in this group.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Based on available information (23 March 2020), it is suggested that:"
+    },
+    {
+     "src": "S2",
+     "quote": "MG/LEMS patients should continue their current treatment and are advised not to stop any existing medications, unless specifically discussed and approved by their healthcare provider."
+    },
+    {
+     "src": "S2",
+     "quote": "However, in the current situation it is recommended to only use dead vaccines in this patient group."
+    }
+   ],
+   "title": "Infections and vaccines"
+  },
+  {
+   "text": "In a small study of 15 people with myasthenia gravis, a related condition, most people tolerated exercise, and the authors say it may improve strength and function. This study was not in people with LEMS.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "In one recent study of progressive resistance training vs aerobic training, 15 patients with generalized MG were randomized to one or the other with 20 work-out sessions conducted over 8 weeks."
+    },
+    {
+     "src": "S15",
+     "quote": "These data support the concept that exercise and fitness therapy is not only tolerated by most patients but has the potential for enhancing strength and function."
+    }
+   ],
+   "title": "Exercise"
+  }
+ ],
+ "differ": [
+  {
+   "q": "How common is unsteadiness (ataxia) in LEMS?",
+   "a": {
+    "text": "A detailed review says ataxia is extremely uncommon and is seen almost only when LEMS is linked to cancer.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "Cerebellar ataxia, sensory neuropathy and limbic encephalitis are extremely uncommon manifestations that are almost exclusively associated with P-LEMS."
+     }
+    ]
+   },
+   "b": {
+    "text": "The European LEMS registry found ataxia much more often: in 30 people (56.6%) who were tested. A later analysis found it in 19% of people whose LEMS was not linked to cancer, and more often when it was.",
+    "evidence": [
+     {
+      "src": "S26",
+      "quote": "Cerebellar ataxia, defined as a negative Romberg's test and at least one other positive ataxia test, was observed in 30 (56.6%) patients."
+     },
+     {
+      "src": "S27",
+      "quote": "Ataxia was significantly more frequent in SCLC-pLEMS (64%) and non-SCLC-pLEMS (55%) than in aiLEMS (19%, p = 0.006 and p = 0.024)."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How many people live with LEMS?",
+   "a": {
+    "text": "Orphanet gives a figure for Europe of 1 to 9 per 100 000 people.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Point prevalence, Europe: 1-9 / 100 000."
+     }
+    ]
+   },
+   "b": {
+    "text": "Studies that counted cases found far fewer: 2.5 per million in the Netherlands, and 2.8 to 3.8 per million in North America. Orphanet's own worldwide figure is 1 to 9 per 1 000 000.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "As observed in a study from the Netherlands, 58% of all cases received an incorrect diagnosis before LEMS was established. In the same study, the annual incidence was 0.4 per million with equal proportions of LEMS associated with SCLC and LEMS without SCLC. The estimated prevalence was 2.5 per million inhabitants"
+     },
+     {
+      "src": "S14",
+      "quote": "In a large and more recent North American epidemiologic study of LEMS, the annual incidence of confirmed cases was similarly estimated at 0.6 per million, and the prevalences were estimated at 2.8 and 3.8 per million for confirmed and probable cases, respectively."
+     },
+     {
+      "src": "S1",
+      "quote": "Point prevalence, Worldwide: 1-9 / 1 000 000."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is guanidine safe enough to use?",
+   "a": {
+    "text": "A review says guanidine is used very little because it is highly toxic.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "Guanidine can also be combined with 3,4-DAP and was the first symptomatic agent used for LEMS; however, with very limited use due to its high toxicity."
+     }
+    ]
+   },
+   "b": {
+    "text": "A small study of 9 people found that low-dose guanidine taken with pyridostigmine was relatively safe and effective over the long term.",
+    "evidence": [
+     {
+      "src": "S22",
+      "quote": "We used low-dose guanidine and pyridostigmine combination therapy in 9 patients with LEMS and analyzed its long-term safety and effectiveness."
+     },
+     {
+      "src": "S22",
+      "quote": "Thus, we conclude that low-dose guanidine therapy is relatively safe and effective for long-term symptomatic treatment of LEMS when it is combined with pyridostigmine."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Which tests confirmed LEMS, and do any need repeating?",
+    "Was the antibody blood test positive, and what does that mean for us?",
+    "Which scans will check for a cancer, and when will they be repeated?",
+    "Is there any sign of another autoimmune condition we should look out for?"
+   ]
+  },
+  {
+   "when": "Choosing treatment",
+   "qs": [
+    "Which medicine do you suggest first, and why?",
+    "What side effects should we watch for, and who do we call if they happen?",
+    "How will we know whether the treatment is working?",
+    "What happens if symptoms do not improve enough?"
+   ]
+  },
+  {
+   "when": "Living with LEMS",
+   "qs": [
+    "What should we do if breathing or swallowing gets harder?",
+    "Is it safe to exercise, and what kind of activity suits me?",
+    "What should I know before planning a pregnancy or breastfeeding?",
+    "Which vaccines are right for me with my current treatment?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "Little is known about how pregnancy affects LEMS.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "The knowledge of the effects of pregnancy on the course of patients with LEMS is limited."
+    }
+   ]
+  },
+  {
+   "text": "There are no data on whether Firdapse (amifampridine) poses a risk to an unborn baby in humans.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Amifampridine (Firdapse) is the salt form of 3,4-DAP and was approved by the Food and Drug Administration for the treatment of LEMS."
+    },
+    {
+     "src": "S30",
+     "quote": "There are no data on the developmental risk associated with the use of FIRDAPSE in pregnant women."
+    }
+   ]
+  },
+  {
+   "text": "In people with no antibodies found, it is not yet clear what the immune system is targeting. More studies are needed.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Antibodies against these potential targets have been found in both seropositive and seronegative LEMS, although further studies are necessary to confirm their potential pathogenic roles."
+    }
+   ]
+  },
+  {
+   "text": "The best treatment for people who have both LEMS and myasthenia gravis has not been worked out.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Given the rarity, the optimal treatment strategy remains undefined."
+    }
+   ]
+  },
+  {
+   "text": "In published reports of LEMS with cancers other than small cell lung cancer, most people with known outcomes got partly or fully better after cancer treatment. Even so, in many of them it is uncertain whether the cancer actually caused the LEMS.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Another 115 literature-reported non-SCLC-pLEMS cases were identified (total n = 126, comprising 137 tumors)."
+    },
+    {
+     "src": "S27",
+     "quote": "In 52 literature-reported LEMS patients with outcome data, 88% partially or fully recovered after tumor therapy, leaving the paraneoplastic origin uncertain in many."
+    }
+   ]
+  },
+  {
+   "text": "Researchers are testing new medicines that change how calcium channels open and might work together with 3,4-diaminopyridine.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Current treatment uses the potassium channel blocker 3,4-diaminopyridine (DAP) to broaden the presynaptic action potential"
+    },
+    {
+     "src": "S16",
+     "quote": "Current research is focused on testing new calcium channel gating modifiers that work synergistically with DAP."
+    }
+   ]
+  }
+ ]
+}

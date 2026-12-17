@@ -1,0 +1,1503 @@
+{
+ "orpha": "232",
+ "slug": "sickle-cell-anemia",
+ "name": "Sickle cell anemia",
+ "synonyms": [
+  "Homozygous hemoglobin S",
+  "Homozygous sickle cell anemia SS"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:232",
+   "url": "https://www.orpha.net/en/disease/detail/232",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Benjamin 2000: Sickle cell anemia day hospital: an approach for the management of uncomplicated painful crises",
+   "url": "https://doi.org/10.1182/blood.v95.4.1130.003k03a_1130_1136",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Charache 1997: Mechanism of action of hydroxyurea in the management of sickle cell anemia in adults",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9317197/",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Connes 2011: Exercise limitation, exercise testing and exercise recommendations in sickle cell anemia",
+   "url": "https://doi.org/10.3233/ch-2011-1465",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Smith 2009: Pial synangiosis in patients with moyamoya syndrome and sickle cell anemia: perioperative management and surgical outcome",
+   "url": "https://doi.org/10.3171/2009.01.focus08307",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Stephens 1980: Cholelithiasis in sickle cell anemia: surgical or medical management",
+   "url": "https://doi.org/10.1001/archinte.1980.00330170064026",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Ameh 2012: Traditional herbal management of sickle cell anemia: lessons from Nigeria",
+   "url": "https://doi.org/10.1155/2012/607436",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "McGann 2013: Current management of sickle cell anemia",
+   "url": "https://doi.org/10.1101/cshperspect.a011817",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Steinberg 2020: Fetal hemoglobin in sickle cell anemia",
+   "url": "https://doi.org/10.1182/blood.2020007645",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Williams 2018: Sickle Cell Anemia and Its Phenotypes",
+   "url": "https://doi.org/10.1146/annurev-genom-083117-021320",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Quinn 2018: l-Glutamine for sickle cell anemia: more questions than answers",
+   "url": "https://doi.org/10.1182/blood-2018-03-834440",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Li 2017: Biomechanics and biorheology of red blood cells in sickle cell anemia",
+   "url": "https://doi.org/10.1016/j.jbiomech.2016.11.022",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Hebbel 2020: The multifaceted role of ischemia/reperfusion in sickle cell anemia",
+   "url": "https://doi.org/10.1172/jci133639",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Balandya 2016: Alteration of lymphocyte phenotype and function in sickle cell anemia: Implications for vaccine responses",
+   "url": "https://doi.org/10.1002/ajh.24438",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Power-Hays 2020: Effective use of hydroxyurea for sickle cell anemia in low-resource countries",
+   "url": "https://doi.org/10.1097/moh.0000000000000582",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Pecker 2018: Risks associated with fertility preservation for women with sickle cell anemia",
+   "url": "https://doi.org/10.1016/j.fertnstert.2018.05.016",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Habara 2017: Fetal hemoglobin in sickle cell anemia: The Arab-Indian haplotype and new therapeutic agents",
+   "url": "https://doi.org/10.1002/ajh.24872",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Charache 1995: Effect of hydroxyurea on the frequency of painful crises in sickle cell anemia. Investigators of the Multicenter Study of Hydroxyurea in Sickle Cell Anemia",
+   "url": "https://doi.org/10.1056/nejm199505183322001",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Adams 1998: Prevention of a first stroke by transfusions in children with sickle cell anemia and abnormal results on transcranial Doppler ultrasonography",
+   "url": "https://doi.org/10.1056/nejm199807023390102",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Gaston 1986: Prophylaxis with oral penicillin in children with sickle cell anemia. A randomized trial",
+   "url": "https://doi.org/10.1056/nejm198606193142501",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Steinberg 2003: Effect of hydroxyurea on mortality and morbidity in adult sickle cell anemia: risks and benefits up to 9 years of treatment",
+   "url": "https://doi.org/10.1001/jama.289.13.1645",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "DeBaun 2014: Controlled trial of transfusions for silent cerebral infarcts in sickle cell anemia",
+   "url": "https://doi.org/10.1056/nejmoa1401731",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Steinberg 2010: The risks and benefits of long-term use of hydroxyurea in sickle cell anemia: A 17.5 year follow-up",
+   "url": "https://doi.org/10.1002/ajh.21699",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Kinney 1999: Safety of hydroxyurea in children with sickle cell anemia: results of the HUG-KIDS study, a phase I/II trial. Pediatric Hydroxyurea Group",
+   "url": "https://doi.org/10.1182/blood.v94.5.1550",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Tshilolo 2019: Hydroxyurea for Children with Sickle Cell Anemia in Sub-Saharan Africa",
+   "url": "https://doi.org/10.1056/nejmoa1813598",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Bernaudin 2011: Impact of early transcranial Doppler screening and intensive therapy on cerebral vasculopathy outcome in a newborn sickle cell anemia cohort",
+   "url": "https://doi.org/10.1182/blood-2010-06-293514",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Walters 2001: Stable mixed hematopoietic chimerism after bone marrow transplantation for sickle cell anemia",
+   "url": "https://doi.org/10.1053/bbmt.2001.v7.pm11787529",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "Charache 1996: Hydroxyurea and sickle cell anemia. Clinical utility of a myelosuppressive \"switching\" agent. The Multicenter Study of Hydroxyurea in Sickle Cell Anemia",
+   "url": "https://doi.org/10.1097/00005792-199611000-00002",
+   "kind": "study"
+  },
+  "S32": {
+   "label": "NCT05357482: Addition of JSP191 (C-kit Antibody) to Nonmyeloablative Hematopoietic Cell Transplantation for Sickle Cell Disease and Beta-Thalassemia",
+   "url": "https://clinicaltrials.gov/study/NCT05357482",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "FDA label: Lyfgenia",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d1b475e-5781-2bd1-e063-6294a90a7311",
+   "kind": "label"
+  },
+  "S34": {
+   "label": "FDA label: ENGERIX-B",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ec65f7e-4aa2-4b41-b578-885ea59d6e9d",
+   "kind": "label"
+  },
+  "S35": {
+   "label": "FDA label: DROXIA",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ad13dc6-a2ab-4308-96b3-7c642c92cc23",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Sickle cell anaemia is an inherited blood condition caused by a small change in the gene for part of haemoglobin, the substance in red blood cells that carries oxygen. Red blood cells can become stiff and sickle-shaped. They block small blood vessels and break down too early. This leads to anaemia (too few red blood cells), episodes of pain, infections and, over time, damage to organs.",
+  "evidence": [
+   {
+    "src": "S4",
+    "quote": "Sickle cell anemia (SCA or SS homozygous sickle cell disease) is an inherited blood disorder caused by single nucleotide substitution in the β-globin gene"
+   },
+   {
+    "src": "S4",
+    "quote": "The polymerization of HbS upon deoxygenation is the basic pathophysiologic event leading to RBC sickling, hemolysis, vasoocclusion and ultimately to chronic organ damage."
+   },
+   {
+    "src": "S31",
+    "quote": "Deoxygenated sickle cells are rigid because they contain linear polymers of hemoglobin S (Hb S)"
+   },
+   {
+    "src": "S1",
+    "quote": "Chronic hemolytic anemia: Obligate (100%). Hemolytic anemia: Very frequent (99-80%)."
+   },
+   {
+    "src": "S12",
+    "quote": "Sickle cell anemia (SCA) is an inherited blood disorder that causes painful crises due to vaso-occlusion of small blood vessels."
+   },
+   {
+    "src": "S14",
+    "quote": "Individuals with sickle cell anemia (SCA) have increased susceptibility to infections, secondary to impairment of immune function."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Sickle cell anaemia (homozygous HbSS) is an inherited disorder caused by a single nucleotide substitution in the β-globin gene, which makes haemoglobin S much less soluble than HbA when deoxygenated. Orphanet gives a birth prevalence of 1-5 per 10 000 in the United Kingdom, France, Germany and the United States.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Sickle cell anemia (SCA or SS homozygous sickle cell disease) is an inherited blood disorder caused by single nucleotide substitution in the β-globin gene that renders their hemoglobin (HbS) much less soluble than normal hemoglobin (HbA) when deoxygenated."
+    },
+    {
+     "src": "S1",
+     "quote": "Prevalence at birth, France: 1-5 / 10 000. Prevalence at birth, Germany: 1-5 / 10 000."
+    },
+    {
+     "src": "S1",
+     "quote": "Point prevalence, United States: 1-5 / 10 000. Prevalence at birth, Belgium: 1-5 / 10 000. Prevalence at birth, United Kingdom: 1-5 / 10 000."
+    },
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Europe: 1-5 / 10 000. Prevalence at birth, United States: 1-5 / 10 000."
+    }
+   ]
+  },
+  {
+   "text": "HbS polymerises on deoxygenation, leading to sickling, haemolysis, vaso-occlusion and chronic organ damage. Vaso-occlusive events trigger ischaemia/reperfusion injury and systemic inflammation, which creates a template of endothelial dysfunction. Immune function is impaired, including opsonisation, phagocytosis and lymphocyte function. This raises the risk of infection and may affect vaccine responses.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The polymerization of HbS upon deoxygenation is the basic pathophysiologic event leading to RBC sickling, hemolysis, vasoocclusion and ultimately to chronic organ damage."
+    },
+    {
+     "src": "S13",
+     "quote": "The latter trigger a version of ischemia/reperfusion (I/R) pathobiology that is singular in its origin, cyclicity, complexity, instability, perpetuity, and breadth of clinical consequences."
+    },
+    {
+     "src": "S13",
+     "quote": "Specific clinical features are probably attributable to local I/R injury (e.g., stroke syndromes) or remote organ injury (e.g., acute chest syndrome) or the systematization of inflammation (e.g., multifocal arteriopathy)."
+    },
+    {
+     "src": "S13",
+     "quote": "by fashioning an underlying template of endothelial dysfunction and vulnerability, the robust inflammatory systematization no doubt contributes to all sickle pathology"
+    },
+    {
+     "src": "S14",
+     "quote": "Individuals with sickle cell anemia (SCA) have increased susceptibility to infections, secondary to impairment of immune function."
+    },
+    {
+     "src": "S14",
+     "quote": "Besides the described dysfunction in innate immunity, including impaired opsonization and phagocytosis of bacteria, evidence of dysfunction of T and B lymphocytes in SCA has also been reported."
+    },
+    {
+     "src": "S14",
+     "quote": "which may affect the immunogenicity and protective efficacy of vaccines available to prevent infections in SCA"
+    }
+   ]
+  },
+  {
+   "text": "Chronic haemolytic anaemia is universal. Pain and recurrent infections are very frequent. Retinopathy, avascular necrosis, osteomyelitis, pigment gallstones and chronic kidney disease are frequent. Ischaemic stroke, pulmonary arterial hypertension, priapism and skin ulcers are occasional. In a French newborn cohort of 217 children with early, yearly TCD screening, the cumulative cerebral risk (stroke, abnormal TCD, stenoses or silent strokes) by age 14 was 49.9%, and the cumulative risk of silent stroke by age 14 was 37.1%.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Chronic hemolytic anemia: Obligate (100%). Hemolytic anemia: Very frequent (99-80%). Recurrent infections: Very frequent (99-80%). Pain: Very frequent (99-80%). Retinopathy: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Osteomyelitis: Frequent (79-30%). Avascular necrosis: Frequent (79-30%). Pigment gallstones: Frequent (79-30%). Chronic kidney disease: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Pulmonary arterial hypertension: Occasional (29-5%). Ischemic stroke: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Splenic infarction: Occasional (29-5%). Priapism: Occasional (29-5%). Skin ulcer: Occasional (29-5%)."
+    },
+    {
+     "src": "S29",
+     "quote": "We describe the predictive factors and outcomes of cerebral vasculopathy in the Créteil newborn SCA cohort (n = 217 SS/Sβ(0)), who were early and yearly screened with TCD since 1992."
+    },
+    {
+     "src": "S29",
+     "quote": "37.1% (95% CI 26.3%-50.7%) for silent stroke by age 14"
+    },
+    {
+     "src": "S29",
+     "quote": "Cumulating all events (stroke, abnormal TCD, stenoses, silent strokes), the cerebral risk by age 14 was 49.9% (95% CI 40.5%-59.3%)"
+    }
+   ]
+  },
+  {
+   "text": "Management starts with newborn screening, penicillin prophylaxis and pneumococcal immunisation. Transcranial Doppler screening finds children at risk of a first stroke, and transfusion lowers that risk. Treatment is evolving from a focus on acute vaso-occlusive events towards preventive therapy, with liberalised transfusion and early consideration of hydroxyurea. NIH, ASH and BSH recommendations make hydroxyurea standard of care.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The identification of affected infants by neonatal screening programs allows early initiation of prophylactic penicillin and pneumococcal immunizations, which help prevent overwhelming sepsis."
+    },
+    {
+     "src": "S8",
+     "quote": "Treatment approaches that previously highlighted acute vaso-occlusive events are now evolving to the concept of preventive therapy."
+    },
+    {
+     "src": "S8",
+     "quote": "Liberalized use of blood transfusions and early consideration of hydroxyurea treatment represent a new treatment paradigm for SCA management."
+    },
+    {
+     "src": "S19",
+     "quote": "Transfusion greatly reduces the risk of a first stroke in children with sickle cell anemia who have abnormal results on transcranial Doppler ultrasonography."
+    },
+    {
+     "src": "S15",
+     "quote": "Strong, evidence-based recommendations from the National Institutes of Health, American Society of Hematology, and British Society of Haematology document that hydroxyurea is now standard of care treatment for SCA."
+    }
+   ]
+  },
+  {
+   "text": "Bone marrow transplant from a closely matched family member has been described as the only cure. In 2017 the FDA approved hydroxyurea for children and L-glutamine for children and adults. LYFGENIA is an FDA-labelled autologous gene therapy for people aged 12 or over with a history of vaso-occlusive events. Haematological malignancy has occurred in patients treated with it.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "the only cure for SCA is bone marrow transplant that requires a rigorously compatible family member as donor"
+    },
+    {
+     "src": "S11",
+     "quote": "In 2017, the Food and Drug Administration approved 2 medications for sickle cell anemia (SCA): hydroxyurea for children and l-glutamine for children and adults."
+    },
+    {
+     "src": "S33",
+     "quote": "LYFGENIA is an autologous hematopoietic stem cell-based gene therapy indicated for the treatment of patients 12 years of age or older with sickle cell disease and a history of vaso-occlusive events."
+    },
+    {
+     "src": "S33",
+     "quote": "Hematologic malignancy has occurred in patients treated with LYFGENIA (Study 1, Group A)."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "In the UK, between 1 and 5 in every 10 000 babies are born with sickle cell anaemia. The figure is similar in France, Germany and the US.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Prevalence at birth, United Kingdom: 1-5 / 10 000."
+    },
+    {
+     "src": "S1",
+     "quote": "Prevalence at birth, France: 1-5 / 10 000. Prevalence at birth, Germany: 1-5 / 10 000."
+    },
+    {
+     "src": "S1",
+     "quote": "Prevalence at birth, United States: 1-5 / 10 000."
+    }
+   ],
+   "value": "1-5 / 10 000"
+  },
+  {
+   "text": "People with sickle cell anaemia carry two copies of the sickle haemoglobin gene, which is why it is also called homozygous sickle cell anaemia SS (HbSS).",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Sickle cell anemia. ORPHA:232. Also called: Homozygous hemoglobin S; Homozygous sickle cell anemia SS."
+    },
+    {
+     "src": "S4",
+     "quote": "Sickle cell anemia (SCA or SS homozygous sickle cell disease) is an inherited blood disorder caused by single nucleotide substitution in the β-globin gene"
+    }
+   ],
+   "value": "HbSS"
+  },
+  {
+   "text": "Everyone with the condition has long-term anaemia, because their red blood cells break down too early. This is called chronic haemolytic anaemia.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Chronic hemolytic anemia: Obligate (100%)."
+    }
+   ],
+   "value": "100%"
+  },
+  {
+   "text": "Hydroxyurea is now the standard treatment recommended by major UK and US expert bodies.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Strong, evidence-based recommendations from the National Institutes of Health, American Society of Hematology, and British Society of Haematology document that hydroxyurea is now standard of care treatment for SCA."
+    }
+   ],
+   "value": "Standard care"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Children with sickle cell anaemia catch bacterial infections more easily, especially pneumococcus. These can lead to overwhelming blood infection (sepsis). Families learn to spot complications early so that a child can be seen by a doctor promptly.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Children with sickle cell anemia have an increased susceptibility to bacterial infections, especially to those caused by Streptococcus pneumoniae."
+    },
+    {
+     "src": "S8",
+     "quote": "The identification of affected infants by neonatal screening programs allows early initiation of prophylactic penicillin and pneumococcal immunizations, which help prevent overwhelming sepsis."
+    },
+    {
+     "src": "S8",
+     "quote": "Ongoing education of families promotes the early recognition of disease-released complications, which allows prompt and appropriate medical evaluation and therapeutic intervention."
+    }
+   ],
+   "sign": "A baby or young child who seems unwell and may have an infection"
+  },
+  {
+   "text": "Stroke and bleeding in the brain can happen in sickle cell anaemia. Ask your team which signs to look for, and get medical help straight away.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Neurologic complications such as stroke and hemorrhage can occur."
+    },
+    {
+     "src": "S8",
+     "quote": "Ongoing education of families promotes the early recognition of disease-released complications, which allows prompt and appropriate medical evaluation and therapeutic intervention."
+    }
+   ],
+   "sign": "Signs that could be a stroke or other problem in the brain"
+  }
+ ],
+ "how": [
+  {
+   "text": "A small change in the gene for beta-globin, part of haemoglobin, produces sickle haemoglobin (HbS). When it gives up its oxygen, HbS dissolves much less well than normal haemoglobin.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Sickle cell anemia (SCA or SS homozygous sickle cell disease) is an inherited blood disorder caused by single nucleotide substitution in the β-globin gene that renders their hemoglobin (HbS) much less soluble than normal hemoglobin (HbA) when deoxygenated."
+    }
+   ]
+  },
+  {
+   "text": "Inside red blood cells without oxygen, HbS sticks together in long chains. This makes the cells stiff and sickle-shaped.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "Deoxygenated sickle cells are rigid because they contain linear polymers of hemoglobin S (Hb S)"
+    },
+    {
+     "src": "S12",
+     "quote": "The primary cause of the clinical phenotype of SCA is the intracellular polymerization of sickle hemoglobin resulting in sickling of red blood cells (RBCs) in deoxygenated conditions."
+    }
+   ]
+  },
+  {
+   "text": "Sickled cells break down early, causing anaemia. They also block small blood vessels, which causes painful crises.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The polymerization of HbS upon deoxygenation is the basic pathophysiologic event leading to RBC sickling, hemolysis, vasoocclusion and ultimately to chronic organ damage."
+    },
+    {
+     "src": "S12",
+     "quote": "Sickle cell anemia (SCA) is an inherited blood disorder that causes painful crises due to vaso-occlusion of small blood vessels."
+    }
+   ]
+  },
+  {
+   "text": "Repeated blockages, followed by blood flow returning, cause injury and inflammation. Over time this can damage the brain, lungs and other organs.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Specific clinical features are probably attributable to local I/R injury (e.g., stroke syndromes) or remote organ injury (e.g., acute chest syndrome) or the systematization of inflammation (e.g., multifocal arteriopathy)."
+    }
+   ]
+  },
+  {
+   "text": "The immune system also works less well, so infections are more likely.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Individuals with sickle cell anemia (SCA) have increased susceptibility to infections, secondary to impairment of immune function."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Good care starts with a diagnosis early in life, ideally soon after birth through newborn screening.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Proper management of sickle cell anemia (SCA) begins with establishing the correct diagnosis early in life, ideally during the newborn period."
+    }
+   ],
+   "age": "Newborn",
+   "title": "Diagnosis at birth"
+  },
+  {
+   "text": "One trial concluded that children with sickle cell anaemia should be taking penicillin by mouth by four months of age to protect against pneumococcal blood infection.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "those with sickle cell anemia should receive prophylactic therapy with oral penicillin by four months of age to decrease the morbidity and mortality associated with pneumococcal septicemia"
+    }
+   ],
+   "age": "By 4 months",
+   "title": "Penicillin to prevent infection"
+  },
+  {
+   "text": "Children with sickle cell anaemia are more prone to bacterial infections, especially pneumococcus. The penicillin trial included children under three.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Children with sickle cell anemia have an increased susceptibility to bacterial infections, especially to those caused by Streptococcus pneumoniae."
+    },
+    {
+     "src": "S20",
+     "quote": "in children with sickle cell anemia who were under the age of three years at the time of entry"
+    }
+   ],
+   "age": "Under 3 years",
+   "title": "High risk of serious infection"
+  },
+  {
+   "text": "In a French group of 217 children who had yearly brain scans, the chance of an abnormal transcranial Doppler result (an ultrasound of brain blood flow) levelled off at age 9. Silent strokes are small areas of brain damage with no obvious symptoms. By age 14, 37.1% of these children had had one.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "We describe the predictive factors and outcomes of cerebral vasculopathy in the Créteil newborn SCA cohort (n = 217 SS/Sβ(0)), who were early and yearly screened with TCD since 1992."
+    },
+    {
+     "src": "S29",
+     "quote": "29.6% (95% CI 22.8%-38%) for abnormal TCD, which reached a plateau at age 9, whereas they were 22.6% (95% CI 15.0%-33.2%) for stenosis and 37.1% (95% CI 26.3%-50.7%) for silent stroke by age 14"
+    }
+   ],
+   "age": "Childhood",
+   "title": "Brain blood vessel changes"
+  },
+  {
+   "text": "Gallstones were not unusual in children under 11. They became more common with age.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Cholelithiasis was not unusual in children less than 11 years old."
+    },
+    {
+     "src": "S6",
+     "quote": "but did increase with age"
+    }
+   ],
+   "age": "Childhood",
+   "title": "Gallstones can start early"
+  },
+  {
+   "text": "As young people become teenagers and adults, specialist check-ups include looking for damage to organs.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "plus assessments for other parenchymal organ damage as patients become teens and adults"
+    }
+   ],
+   "age": "Teens and adults",
+   "title": "Checking for organ damage"
+  }
+ ],
+ "body": [
+  {
+   "text": "Everyone with the condition has long-term anaemia from red blood cells breaking down early. Jaundice (yellowing of the skin or eyes) is common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Chronic hemolytic anemia: Obligate (100%). Hemolytic anemia: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Osteoporosis: Frequent (79-30%). Jaundice: Frequent (79-30%). Abnormality of the spleen: Frequent (79-30%)."
+    }
+   ],
+   "part": "Blood",
+   "name": "Anaemia"
+  },
+  {
+   "text": "Repeated infections are very common because the immune system works less well.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Recurrent infections: Very frequent (99-80%)."
+    },
+    {
+     "src": "S14",
+     "quote": "Individuals with sickle cell anemia (SCA) have increased susceptibility to infections, secondary to impairment of immune function."
+    }
+   ],
+   "part": "Immune system",
+   "name": "Infections"
+  },
+  {
+   "text": "Pain is very common. It comes from small blood vessels becoming blocked, and often affects the limbs.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Pain: Very frequent (99-80%)."
+    },
+    {
+     "src": "S7",
+     "quote": "The two major pathologies of SCA are hemolytic anemia and vasoocclusion with pain especially in the limbs."
+    }
+   ],
+   "part": "Whole body",
+   "name": "Pain"
+  },
+  {
+   "text": "Stroke happens in some people. Silent strokes are the most common brain injury in children with the condition. Some children develop narrowed brain arteries like those seen in moyamoya syndrome.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Ischemic stroke: Occasional (29-5%)."
+    },
+    {
+     "src": "S22",
+     "quote": "Silent cerebral infarcts are the most common neurologic injury in children with sickle cell anemia"
+    },
+    {
+     "src": "S5",
+     "quote": "Many children with sickle cell anemia (SCA) also have clinical and radiographic findings of an arteriopathy suggestive of moyamoya syndrome."
+    }
+   ],
+   "part": "Brain",
+   "name": "Stroke and moyamoya"
+  },
+  {
+   "text": "Bone damage from poor blood supply (avascular necrosis), bone infection (osteomyelitis) and thin bones are common. Painful swelling of the fingers (dactylitis) happens sometimes.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Increased total leukocyte count: Frequent (79-30%). Osteomyelitis: Frequent (79-30%). Avascular necrosis: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Retinopathy: Frequent (79-30%). Osteoporosis: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Increased circulating lactate dehydrogenase concentration: Occasional (29-5%). Finger dactylitis: Occasional (29-5%)."
+    }
+   ],
+   "part": "Bones",
+   "name": "Bone damage and infection"
+  },
+  {
+   "text": "Gallstones were found in 40 of 100 people with the condition seen in one emergency room.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Cholelithasis was diagnosed in 40 of 100 consecutive patients with sickle cell anemia treated in the emergency room."
+    }
+   ],
+   "part": "Gallbladder",
+   "name": "Gallstones"
+  },
+  {
+   "text": "Damage to the back of the eye (retinopathy) is common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Recurrent infections: Very frequent (99-80%). Pain: Very frequent (99-80%). Retinopathy: Frequent (79-30%)."
+    }
+   ],
+   "part": "Eyes",
+   "name": "Retinopathy"
+  },
+  {
+   "text": "Long-term kidney disease is common. Blood in the urine and kidney failure can also happen.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Chronic kidney disease: Frequent (79-30%)."
+    },
+    {
+     "src": "S7",
+     "quote": "Genitourinary-hematuria, renal failure, and priapism may occur."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney disease"
+  },
+  {
+   "text": "Chest pain is common. Some people develop high blood pressure in the lungs, lung disease or heart failure, which can limit exercise.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Chest pain: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Pulmonary arterial hypertension: Occasional (29-5%)."
+    },
+    {
+     "src": "S4",
+     "quote": "exercise limitation may be related to anemia or chronic complications such as pulmonary vascular disease, congestive heart failure and chronic parenchymal lung disease"
+    }
+   ],
+   "part": "Lungs and heart",
+   "name": "Lung and heart problems"
+  },
+  {
+   "text": "Problems with the spleen are common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of the spleen: Frequent (79-30%)."
+    }
+   ],
+   "part": "Spleen",
+   "name": "Spleen problems"
+  },
+  {
+   "text": "Skin ulcers and priapism (a painful erection that will not go away) happen sometimes.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Splenic infarction: Occasional (29-5%). Priapism: Occasional (29-5%). Skin ulcer: Occasional (29-5%)."
+    }
+   ],
+   "part": "Skin and genitals",
+   "name": "Skin ulcers and priapism"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Newborn screening finds affected babies early, so that penicillin and pneumococcal vaccines can be started.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The identification of affected infants by neonatal screening programs allows early initiation of prophylactic penicillin and pneumococcal immunizations, which help prevent overwhelming sepsis."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Newborn screening",
+   "who": "Babies in newborn screening programmes",
+   "start": "Newborn period",
+   "repeat": "Not stated"
+  },
+  {
+   "text": "Regular specialist reviews include a transcranial Doppler scan. This ultrasound measures how fast blood flows in large arteries of the brain and finds children at higher risk of a first stroke.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Periodic evaluation by trained specialists helps provide comprehensive care, including transcranial Doppler examinations to identify children at risk for primary stroke"
+    },
+    {
+     "src": "S19",
+     "quote": "two transcranial Doppler studies that showed that the time-averaged mean blood-flow velocity in the internal carotid or middle cerebral artery was 200 cm per second or higher"
+    }
+   ],
+   "organ": "Brain",
+   "test": "Transcranial Doppler ultrasound",
+   "who": "Children",
+   "start": "Not stated",
+   "repeat": "Periodic"
+  },
+  {
+   "text": "As people become teenagers and adults, specialist reviews include checks for damage to organs.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Periodic evaluation by trained specialists helps provide comprehensive care, including transcranial Doppler examinations to identify children at risk for primary stroke, plus assessments for other parenchymal organ damage as patients become teens and adults."
+    }
+   ],
+   "organ": "Organs",
+   "test": "Assessment for organ damage",
+   "who": "Teens and adults",
+   "start": "Teenage years",
+   "repeat": "Periodic"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Sickle cell anaemia is best diagnosed early, ideally through newborn screening.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Proper management of sickle cell anemia (SCA) begins with establishing the correct diagnosis early in life, ideally during the newborn period."
+    },
+    {
+     "src": "S20",
+     "quote": "we conclude that children should be screened in the neonatal period for sickle cell hemoglobinopathy"
+    }
+   ]
+  },
+  {
+   "text": "Silent strokes can be missed because the child may show no signs on a normal examination. They are found on MRI brain scans.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "with one or more silent cerebral infarcts on magnetic resonance imaging and a neurologic examination showing no abnormalities corresponding to these lesions"
+    }
+   ]
+  },
+  {
+   "text": "One small surgical study suggested that screening for moyamoya-type narrowing of brain arteries may be worthwhile.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "This study underscores the potential merit of screening patients with SCA for moyamoya syndrome."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "The narrowed brain arteries some people with sickle cell anaemia develop can look the same as moyamoya disease, both in symptoms and on scans.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The clinical and radiographic features of moyamoya syndrome associated with SCA appear comparable to primary moyamoya disease."
+    }
+   ],
+   "name": "Primary moyamoya disease"
+  },
+  {
+   "text": "Other inherited haemoglobin conditions, such as HbSC disease and the thalassaemias, are related. Thalassaemia can also occur alongside sickle cell disease.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Africa (1) SCA (HbSS) (2) HbSC (3) α -Thalassemia"
+    },
+    {
+     "src": "S7",
+     "quote": "As indicated in the table thalassemias can coexist with SCDs."
+    }
+   ],
+   "name": "Thalassaemias and other sickle cell disorders"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "In a trial of 299 adults who had three or more painful crises a year, people taking hydroxyurea had a median of 2.5 painful crises a year, compared with 4.5 on placebo (a dummy treatment). Hospital stays, chest syndrome episodes and transfusions were also lower. The benefits take several months to show.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "DROXIA is indicated to reduce the frequency of painful crises and to reduce the need for blood transfusions in patients with sickle cell anemia with recurrent moderate to severe painful crises."
+    },
+    {
+     "src": "S18",
+     "quote": "we tested the efficacy of hydroxyurea in reducing the frequency of painful crises in adults with a history of three or more such crises per year"
+    },
+    {
+     "src": "S35",
+     "quote": "In 299 patients treated for sickle cell anemia in the Multicenter Study of Hydroxyurea in Sickle Cell Anemia"
+    },
+    {
+     "src": "S31",
+     "quote": "The trial was closed earlier than expected, after demonstration that median crisis rate was reduced by almost 50% (2.5 versus 4.5 crises per year) in patients assigned to HU therapy. Hospitalizations, episodes of chest syndrome, and numbers of transfusions were also lower in patients treated with HU."
+    },
+    {
+     "src": "S18",
+     "quote": "The beneficial effects of hydroxyurea do not become manifest for several months, and its use must be carefully monitored."
+    },
+    {
+     "src": "S35",
+     "quote": "Hydroxyurea causes severe myelosuppression."
+    },
+    {
+     "src": "S35",
+     "quote": "Evaluate hematologic status prior to and during treatment with DROXIA."
+    },
+    {
+     "src": "S35",
+     "quote": "Based on the mechanism of action and findings in animals, DROXIA can cause fetal harm when administered to a pregnant woman."
+    },
+    {
+     "src": "S35",
+     "quote": "Secondary leukemia has also been reported in patients treated with long-term hydroxyurea for sickle cell disease."
+    },
+    {
+     "src": "S35",
+     "quote": "8.4 Pediatric Use Safety and effectiveness in pediatric patients have not been established."
+    }
+   ],
+   "name": "DROXIA (hydroxyurea)",
+   "use": "To reduce painful crises and the need for blood transfusions in people with recurrent moderate to severe painful crises",
+   "watch": "It can lower blood counts, so blood tests are needed before and during treatment. It can harm an unborn baby. Leukaemia has been reported with long-term use, and the label says DROXIA's safety in children has not been established.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The FDA approved hydroxyurea for children in 2017. An early trial in children aged 5 to 15 found it safe when a children's blood specialist directed treatment, and no child had growth failure. A separate study of 606 children aged 1 to 10 in sub-Saharan Africa found 44.6 painful episodes per 100 patient-years on hydroxyurea, compared with 98.3 before treatment.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "In 2017, the Food and Drug Administration approved 2 medications for sickle cell anemia (SCA): hydroxyurea for children and l-glutamine for children and adults."
+    },
+    {
+     "src": "S26",
+     "quote": "Children with sickle cell anemia, age 5 to 15 years, were eligible for this multicenter Phase I/II trial."
+    },
+    {
+     "src": "S26",
+     "quote": "No life-threatening clinical adverse events occurred and no child experienced growth failure. This Phase I/II trial shows that HU therapy is safe for children with sickle cell anemia when treatment was directed by a pediatric hematologist."
+    },
+    {
+     "src": "S27",
+     "quote": "We enrolled children 1 to 10 years of age with sickle cell anemia in four sub-Saharan countries."
+    },
+    {
+     "src": "S27",
+     "quote": "606 children completed screening and began receiving hydroxyurea"
+    },
+    {
+     "src": "S27",
+     "quote": "As compared with the pretreatment period, the rates of clinical adverse events decreased with hydroxyurea use, including rates of vaso-occlusive pain (98.3 vs. 44.6 events per 100 patient-years"
+    },
+    {
+     "src": "S26",
+     "quote": "Laboratory toxicities typically were mild, transient, and were reversible upon temporary discontinuation of HU."
+    }
+   ],
+   "name": "Hydroxyurea in children",
+   "use": "Treatment for children with sickle cell anaemia",
+   "watch": "Changes in blood tests were usually mild and went away when the medicine was paused.",
+   "standing": "Approved"
+  },
+  {
+   "text": "People from the first trial of hydroxyurea in adults were followed for 17.5 years. Rates of stroke, organ problems, infection and cancer were similar whether or not people took hydroxyurea long term. This was not a randomised comparison.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "A randomized, controlled clinical trial established the efficacy and safety of short-term use of hydroxyurea in adult sickle cell anemia."
+    },
+    {
+     "src": "S23",
+     "quote": "To examine the risks and benefits of long-term hydroxyurea usage, patients in this trial were followed for 17.5 years during which they could start or stop hydroxyurea."
+    },
+    {
+     "src": "S23",
+     "quote": "Stroke, organ dysfunction, infection, and malignancy were similar in all groups. Our results, while no longer the product of a randomized study because of the ethical concerns of withholding an efficacious treatment, suggest that long-term use of hydroxyurea is safe"
+    }
+   ],
+   "name": "Hydroxyurea, long-term use",
+   "use": "Ongoing treatment over many years",
+   "watch": "This later follow-up was not randomised, so it gives weaker evidence than a trial.",
+   "standing": "In use"
+  },
+  {
+   "text": "The FDA approved L-glutamine in 2017, but few studies of it have been published.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "In 2017, the Food and Drug Administration approved 2 medications for sickle cell anemia (SCA): hydroxyurea for children and l-glutamine for children and adults."
+    },
+    {
+     "src": "S11",
+     "quote": "there are few published studies of l-glutamine as a specific treatment for SCA. Accordingly, there are many unanswered questions about its efficacy, safety, and role in current therapy."
+    }
+   ],
+   "name": "L-glutamine",
+   "use": "Treatment for children and adults",
+   "watch": "Questions remain about how well it works, how safe it is and where it fits in treatment.",
+   "standing": "Approved"
+  },
+  {
+   "text": "It is a gene therapy made from the person's own blood stem cells. Its safety was studied in 54 people who started stem cell collection.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "LYFGENIA is an autologous hematopoietic stem cell-based gene therapy indicated for the treatment of patients 12 years of age or older with sickle cell disease and a history of vaso-occlusive events."
+    },
+    {
+     "src": "S33",
+     "quote": "Of the 54 patients who initiated stem cell collection"
+    },
+    {
+     "src": "S33",
+     "quote": "Patients treated with LYFGENIA may develop hematologic malignancies and should have lifelong monitoring."
+    },
+    {
+     "src": "S33",
+     "quote": "Bleeding risk is increased prior to platelet engraftment and may continue after engraftment in patients with prolonged thrombocytopenia."
+    },
+    {
+     "src": "S33",
+     "quote": "Therefore, LYFGENIA should not be administered to women who are pregnant"
+    },
+    {
+     "src": "S33",
+     "quote": "Data are available on the risk of infertility with myeloablative conditioning. Advise patients of the risks and the options for fertility preservation."
+    }
+   ],
+   "name": "LYFGENIA (gene therapy)",
+   "use": "People aged 12 or over who have had vaso-occlusive events (blocked blood vessel episodes)",
+   "watch": "Blood cancers have occurred, so lifelong monitoring is needed. Platelet recovery can be slow, raising the risk of bleeding. It is not for use in pregnancy, and the conditioning treatment can affect fertility.",
+   "standing": "Approved"
+  },
+  {
+   "text": "It is used to protect against infection with all known types of hepatitis B virus.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "ENGERIX-B is indicated for immunization against infection caused by all known subtypes of hepatitis B virus."
+    },
+    {
+     "src": "S34",
+     "quote": "Patients requiring frequent and/or large volume blood transfusions or clotting factor concentrates (e.g., persons with hemophilia, thalassemia, sickle cell anemia, cirrhosis)."
+    },
+    {
+     "src": "S34",
+     "quote": "the most frequently reported adverse reactions were injection site soreness (22%)"
+    }
+   ],
+   "name": "ENGERIX-B (hepatitis B vaccine)",
+   "use": "Protection against hepatitis B, recommended for people who need frequent blood transfusions, including people with sickle cell anaemia",
+   "watch": "The most common side effect is a sore arm where the injection was given.",
+   "standing": "In use"
+  },
+  {
+   "text": "Starting pneumococcal vaccines early, after newborn screening, helps prevent overwhelming infection.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The identification of affected infants by neonatal screening programs allows early initiation of prophylactic penicillin and pneumococcal immunizations, which help prevent overwhelming sepsis."
+    },
+    {
+     "src": "S14",
+     "quote": "which may affect the immunogenicity and protective efficacy of vaccines available to prevent infections in SCA"
+    }
+   ],
+   "name": "Pneumococcal vaccines",
+   "use": "Preventing serious infection",
+   "watch": "Changes in the immune system in sickle cell anaemia may affect how well vaccines work.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a trial of 130 children with abnormal transcranial Doppler scans, regular transfusions led to a 92 percent lower risk of stroke than standard care.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "A total of 130 children (mean [+/-SD] age, 8.3+/-3.3 years) were enrolled"
+    },
+    {
+     "src": "S19",
+     "quote": "There were 10 cerebral infarctions and 1 intracerebral hematoma in the standard-care group, as compared with 1 infarction in the transfusion group -- a 92 percent difference in the risk of stroke"
+    },
+    {
+     "src": "S19",
+     "quote": "Transfusion greatly reduces the risk of a first stroke in children with sickle cell anemia who have abnormal results on transcranial Doppler ultrasonography."
+    }
+   ],
+   "name": "Regular blood transfusions to prevent a first stroke",
+   "use": "Children with abnormal transcranial Doppler results",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In a trial of 196 children, a stroke or a new or larger silent stroke happened in 6 of 99 who had regular transfusions and 14 of 97 who did not.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "The primary end point was the recurrence of an infarct, defined as a stroke or a new or enlarged silent cerebral infarct."
+    },
+    {
+     "src": "S22",
+     "quote": "A total of 196 children (mean age, 10 years) were randomly assigned to the observation or transfusion group and were followed for a median of 3 years. In the transfusion group, 6 of 99 children (6%) had an end-point event"
+    },
+    {
+     "src": "S22",
+     "quote": "In the observation group, 14 of 97 children (14%) had an end-point event"
+    }
+   ],
+   "name": "Regular blood transfusions after silent strokes",
+   "use": "Children with silent strokes on MRI",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "An older paper described a bone marrow transplant as the only cure. It needs a closely matched family donor. In a study of fifty-nine children whose donor was a matched brother or sister, 50 were free of sickle cell disease at follow-up. None had painful episodes or other sickle-related problems after the transplant.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Eleven years into the 21st century, the only cure for SCA is bone marrow transplant that requires a rigorously compatible family member as donor."
+    },
+    {
+     "src": "S30",
+     "quote": "A multicenter investigation of allogeneic bone marrow transplantation for children with sickle cell disease was conducted"
+    },
+    {
+     "src": "S30",
+     "quote": "Fifty-nine patients who ranged in age from 3.3 to 15.9 years (median, 10.1 years) received HLA-identical sibling marrow allografts"
+    },
+    {
+     "src": "S30",
+     "quote": "50 survive free from sickle cell disease, with a median follow-up of 42.2 months"
+    },
+    {
+     "src": "S30",
+     "quote": "None of the patients have experienced painful events or other clinical complications related to sickle cell disease after transplantation."
+    },
+    {
+     "src": "S7",
+     "quote": "The procedure is expensive and precarious, and suitable donors are hard to come by."
+    }
+   ],
+   "name": "Bone marrow transplant from a matched family member",
+   "use": "Possible cure",
+   "watch": "It is expensive and risky, and suitable donors are hard to find.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of twelve patients, nobody had new strokes on long-term follow-up after surgery.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Twelve patients had SCA and moyamoya syndrome."
+    },
+    {
+     "src": "S5",
+     "quote": "No clinical or radiographic evidence of new infarcts was observed in any patient at late follow-up"
+    },
+    {
+     "src": "S5",
+     "quote": "provides an alternative for failure of optimal medical therapy in patients"
+    },
+    {
+     "src": "S5",
+     "quote": "Complications included 1 perioperative stroke, 1 wound infection, and 1 perioperative pneumonia."
+    }
+   ],
+   "name": "Pial synangiosis (brain bypass surgery for moyamoya)",
+   "use": "People with moyamoya-type artery narrowing who continue to have strokes despite medical treatment",
+   "watch": "In this study, one patient had a stroke around the time of surgery, one had a wound infection and one had pneumonia.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one study, 29 planned operations had no major complications.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "No major surgical complications were noted during 29 elective cholecystectomies, but urgent cholecystectomy, performed for real or suspected acute cholecystitis in seven patients, resulted in multiple major postoperative problems."
+    },
+    {
+     "src": "S6",
+     "quote": "Surgery during sickle cell crises or acute cholecystitis, with the attendant increased morbidity, should be avoided."
+    }
+   ],
+   "name": "Planned gallbladder removal",
+   "use": "Gallstones, when the person is well",
+   "watch": "Urgent surgery during a crisis or acute gallbladder inflammation led to many problems and should be avoided.",
+   "standing": "In use"
+  },
+  {
+   "text": "Over 2554 visits to one day unit, 90% of patients had pain relief within 2 to 4 hours. They were admitted to hospital far less often than from the emergency department (8.3% compared with 42.7%).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "During the first 5 years of DH operation there were 2554 visits; 60% of the patients had severe pain. During an average visit of 4.5 hours, 84% of the patients were titrated to relief; 90% had pain relief within 2 to 4 hours."
+    },
+    {
+     "src": "S2",
+     "quote": "Patients with uncomplicated painful crisis were admitted 5 times less often from the DH (8.3%) than from the ED (42.7%)."
+    }
+   ],
+   "name": "Day hospital for painful crises",
+   "use": "Fast pain relief for uncomplicated painful crises",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "It has been approved for use in Nigeria since 2006.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "It has been through multiple clinical trials in Nigeria and has been formally approved for use in that country since 2006 for the treatment of SCD."
+    },
+    {
+     "src": "S7",
+     "quote": "To the best of our knowledge phase III trial of Niprisan is yet to be reported."
+    }
+   ],
+   "name": "Niprisan (herbal medicine)",
+   "use": "Herbal treatment developed in Nigeria",
+   "watch": "The source said results from a larger phase III trial had not yet been reported.",
+   "standing": "In use"
+  },
+  {
+   "text": "A trial is testing whether this antibody medicine improves the success of a stem cell transplant. It is no longer recruiting.",
+   "evidence": [
+    {
+     "src": "S32",
+     "quote": "Objective: To find out if a new antibody drug (briquilimab, JSP191) improves the success of a blood stem cell transplant"
+    },
+    {
+     "src": "S32",
+     "quote": "Status: ACTIVE_NOT_RECRUITING. Phase: PHASE1/PHASE2."
+    }
+   ],
+   "name": "Briquilimab (JSP191) with stem cell transplant",
+   "use": "Making blood stem cell transplant more successful",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Gene therapy and gene editing methods are being tested in clinical trials. Early results show promise.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "great strides are being made in gene therapy, where methods employing both antisickling β-globin lentiviral vectors and gene editing are now entering clinical trials"
+    },
+    {
+     "src": "S9",
+     "quote": "is producing important preliminary therapeutic results that could provide new options for cell-based therapeutics with curative intent"
+    }
+   ],
+   "name": "Gene therapy and gene editing",
+   "use": "Possible cure",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "It is an inherited condition. A person has sickle cell anaemia when they carry two copies of the sickle haemoglobin gene (HbSS).",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Sickle cell anemia. ORPHA:232. Also called: Homozygous hemoglobin S; Homozygous sickle cell anemia SS."
+    },
+    {
+     "src": "S4",
+     "quote": "Sickle cell anemia (SCA or SS homozygous sickle cell disease) is an inherited blood disorder caused by single nucleotide substitution in the β-globin gene"
+    }
+   ],
+   "q": "What causes it in the genes?"
+  },
+  {
+   "text": "Carrying one copy is called sickle cell trait. Worldwide, about 1 in 12 Black people carry it.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "One in 12 Blacks worldwide carries the SCA trait."
+    }
+   ],
+   "q": "How common is being a carrier?"
+  },
+  {
+   "text": "Bone marrow transplant needs a closely matched family member. In one study, children whose donor sibling had sickle cell trait still had no further sickle-related problems after transplant.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "the only cure for SCA is bone marrow transplant that requires a rigorously compatible family member as donor"
+    },
+    {
+     "src": "S30",
+     "quote": "Among patients who had donors with sickle trait, the Hb S fractions were 36% and 37%"
+    },
+    {
+     "src": "S30",
+     "quote": "None of the patients have experienced painful events or other clinical complications related to sickle cell disease after transplantation."
+    }
+   ],
+   "q": "Can a brother or sister be a donor?"
+  },
+  {
+   "text": "Testing soon after birth is recommended so that protective treatment can start early.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "we conclude that children should be screened in the neonatal period for sickle cell hemoglobinopathy"
+    }
+   ],
+   "q": "Should a new baby be tested?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Exercise is usually guided by how the person feels. The advice is to start slowly and build up, drink enough during and after exercise, avoid cold or sudden temperature changes, and avoid sports with knocks or collisions.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "patients are advised to start exercise slowly and progressively, to maintain adequate hydration during and after exercise, to avoid cold exposure or sudden change in temperature, and to avoid sports associated with mechanical trauma"
+    },
+    {
+     "src": "S4",
+     "quote": "individuals are usually encouraged to exercise on a symptom-limited basis"
+    }
+   ],
+   "title": "Exercise"
+  },
+  {
+   "text": "Hydroxyurea can harm an unborn baby. The label advises women to use contraception during treatment and for at least 6 months after stopping, and men for at least 1 year after. It also advises not breastfeeding during treatment.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "Based on the mechanism of action and findings in animals, DROXIA can cause fetal harm when administered to a pregnant woman."
+    },
+    {
+     "src": "S35",
+     "quote": "Advise females of reproductive potential to use effective contraception during and after treatment with DROXIA for at least 6 months after therapy."
+    },
+    {
+     "src": "S35",
+     "quote": "Males with female sexual partners of reproductive potential should use effective contraception during and after treatment with DROXIA for at least 1 year after therapy"
+    },
+    {
+     "src": "S35",
+     "quote": "Lactation: Advise women not to breastfeed."
+    }
+   ],
+   "title": "Pregnancy and hydroxyurea"
+  },
+  {
+   "text": "Hydroxyurea may affect fertility in men, and very low or absent sperm counts have been seen, so men can ask about storing sperm first. In a small series of seven women who had fertility preservation before a stem cell transplant, three had serious sickle cell complications.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "male fertility may be compromised by treatment with DROXIA"
+    },
+    {
+     "src": "S35",
+     "quote": "Azoospermia or oligospermia, sometimes reversible, has been observed in men. Inform male patients about the possibility of sperm conservation before the start of therapy"
+    },
+    {
+     "src": "S16",
+     "quote": "Women aged 15-32 years with SCA undergoing FPT before HSCT."
+    },
+    {
+     "src": "S16",
+     "quote": "seven women with SCA ages 15-32 years (mean 28.5 years) underwent FPT"
+    },
+    {
+     "src": "S16",
+     "quote": "Three patients experienced periprocedural SCA complications that included life-threatening respiratory failure, painful crisis requiring interruption of a stimulation cycle, and severe postharvest painful crisis."
+    }
+   ],
+   "title": "Fertility"
+  },
+  {
+   "text": "As people grow into teenagers and adults, their care includes checks for organ damage.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "plus assessments for other parenchymal organ damage as patients become teens and adults"
+    }
+   ],
+   "title": "Getting older"
+  },
+  {
+   "text": "In low-resource countries, hydroxyurea is rarely used because it is hard to get, guidance is lacking and it costs too much.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "In low-resource settings, however, hydroxyurea is rarely utilized due to lack of availability, inadequate treatment guidance, and excessive costs."
+    }
+   ],
+   "title": "Access to treatment around the world"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is hydroxyurea established for children?",
+   "a": {
+    "text": "The DROXIA label says its safety and effectiveness in children have not been established.",
+    "evidence": [
+     {
+      "src": "S35",
+      "quote": "8.4 Pediatric Use Safety and effectiveness in pediatric patients have not been established."
+     }
+    ]
+   },
+   "b": {
+    "text": "A review says the FDA approved hydroxyurea for children in 2017. A study of children aged 1 to 10 in four sub-Saharan African countries found it feasible and safe.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "In 2017, the Food and Drug Administration approved 2 medications for sickle cell anemia (SCA): hydroxyurea for children and l-glutamine for children and adults."
+     },
+     {
+      "src": "S27",
+      "quote": "We enrolled children 1 to 10 years of age with sickle cell anemia in four sub-Saharan countries."
+     },
+     {
+      "src": "S27",
+      "quote": "Hydroxyurea treatment was feasible and safe in children with sickle cell anemia living in sub-Saharan Africa."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How does hydroxyurea work?",
+   "a": {
+    "text": "Some studies link hydroxyurea's benefit to raising fetal haemoglobin, a form of haemoglobin that does not sickle.",
+    "evidence": [
+     {
+      "src": "S21",
+      "quote": "Hydroxyurea increases levels of fetal hemoglobin (HbF) and decreases morbidity from vaso-occlusive complications in patients with sickle cell anemia (SCA)."
+     },
+     {
+      "src": "S31",
+      "quote": "dilution of Hb S by a nonsickling hemoglobin such as fetal hemoglobin (Hb F) would be expected to lead ultimately to a decrease in the frequency of painful crises"
+     }
+    ]
+   },
+   "b": {
+    "text": "In the main trial, there was strong evidence that lower white cell (neutrophil) counts played a role in fewer crises. Fetal haemoglobin levels at the end did not differ markedly from before treatment.",
+    "evidence": [
+     {
+      "src": "S31",
+      "quote": "Overall, the evidence that decreased neutrophil counts played a role in reducing crisis rates was strong."
+     },
+     {
+      "src": "S3",
+      "quote": "Surprisingly, final HbF levels in patients assigned to HU did not differ markedly from their pretreatment levels (5% v 9%)."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Which signs mean we should go to hospital straight away?",
+    "Which vaccines and daily medicines does our child need, and when do they start?",
+    "Who do we call out of hours?",
+    "How can we help our child during a painful episode at home?"
+   ]
+  },
+  {
+   "when": "Thinking about treatment",
+   "qs": [
+    "Is hydroxyurea right for us, and how will it be monitored?",
+    "Would regular transfusions help, and what do they involve?",
+    "Is a stem cell transplant or gene therapy something to discuss for us?",
+    "Are there clinical trials we could join?"
+   ]
+  },
+  {
+   "when": "At routine check-ups",
+   "qs": [
+    "When is the next brain blood-flow scan due, and what do the results mean?",
+    "Which checks for eyes, kidneys, lungs and gallbladder should we expect, and how often?",
+    "What exercise and activities are safe?",
+    "What should we know about fertility and pregnancy later on?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is not yet clear how well L-glutamine works, how safe it is, or where it fits in treatment.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Accordingly, there are many unanswered questions about its efficacy, safety, and role in current therapy."
+    }
+   ]
+  },
+  {
+   "text": "There is not enough evidence for doctors to prescribe an exercise programme for people with sickle cell anaemia.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "There are, however, lack of evidence to allow practitioners to prescribe an exercise program for patients with SCA"
+    }
+   ]
+  },
+  {
+   "text": "About 10 to 20% of adults get little benefit from hydroxyurea, and how it works is still being studied.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "While most patients treated with hydroxyurea have an increase in HbF and some clinical improvement, 10 to 20% of adults show little response to this agent."
+    },
+    {
+     "src": "S3",
+     "quote": "Further study is needed to clarify the interplay of these two factors as mediators of the effect of HU in lowering crisis rates in sickle cell anemia."
+    }
+   ]
+  },
+  {
+   "text": "How well vaccines protect people with sickle cell anaemia needs more research.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Thus, in order to optimize the use of vaccines in SCA, a thorough understanding of T and B lymphocyte functions and vaccine reactivity among individuals with SCA is needed."
+    }
+   ]
+  },
+  {
+   "text": "The safety and effectiveness of LYFGENIA in children under 12 have not been established, and there are no data on its use in pregnancy.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "The safety and efficacy of LYFGENIA in children less than 12 years of age have not been established."
+    },
+    {
+     "src": "S33",
+     "quote": "There are no available data on LYFGENIA administration in pregnant women."
+    }
+   ]
+  },
+  {
+   "text": "Even with screening, brain blood vessel problems remain common, so better ways to prevent them are still needed.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "In contrast, the 50% cumulative cerebral risk suggests the need for more preventive intervention."
+    }
+   ]
+  }
+ ]
+}

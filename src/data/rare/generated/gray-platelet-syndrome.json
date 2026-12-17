@@ -1,0 +1,836 @@
+{
+ "orpha": "721",
+ "slug": "gray-platelet-syndrome",
+ "name": "Gray platelet syndrome",
+ "synonyms": [
+  "Alpha storage pool deficiency",
+  "GPS",
+  "Platelet alpha-granule deficiency"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:721",
+   "url": "https://www.orpha.net/en/disease/detail/721",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Carrascal 2020: Gray platelet syndrome: Management of perioperative bleeding in redo cardiac surgery",
+   "url": "https://doi.org/10.1111/jocs.14354",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Pluthero 2018: NBEAL2 mutations and bleeding in patients with gray platelet syndrome",
+   "url": "https://doi.org/10.1080/09537104.2018.1478405",
+   "kind": "review"
+  },
+  "S4": {
+   "label": "Nurden 2016: Should any genetic defect affecting α-granules in platelets be classified as gray platelet syndrome?",
+   "url": "https://doi.org/10.1002/ajh.24359",
+   "kind": "review"
+  },
+  "S5": {
+   "label": "Glembotsky 2021: A Deep Dive into the Pathology of Gray Platelet Syndrome: New Insights on Immune Dysregulation",
+   "url": "https://doi.org/10.2147/jbm.s270018",
+   "kind": "review"
+  },
+  "S6": {
+   "label": "Collins 2023: Immune dysregulation, autoimmunity, and granule defects in gray platelet syndrome",
+   "url": "https://doi.org/10.1016/j.jtha.2023.03.032",
+   "kind": "review"
+  },
+  "S7": {
+   "label": "Barghouthi 2023: Gray Platelet Syndrome-Unusual Presentation with Spontaneous Splenic Rupture: A Case Report and Literature Review",
+   "url": "https://doi.org/10.1177/23247096231196697",
+   "kind": "review"
+  }
+ },
+ "tldr": {
+  "text": "Gray platelet syndrome is a very rare inherited bleeding condition. The platelets (blood cells that help stop bleeding) are large and few, and they lack the small storage sacs called alpha-granules, so they look grey under the microscope. Most people have mild to moderate bleeding. Some develop a large spleen or scarring of the bone marrow over time.",
+  "evidence": [
+   {
+    "src": "S5",
+    "quote": "The gray platelet syndrome (GPS) (OMIM #139090) is a rare autosomal recessive disorder characterized by moderate macrothrombocytopenia, marked decrease or absence of platelet alpha (α)-granules, which gives platelets a grayish appearance on the blood smear, and mild to moderate bleeding. Some patients have splenomegaly and develop bone marrow fibrosis during disease progression."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Gray platelet syndrome (GPS) is a rare inherited platelet disorder caused by loss-of-function variants in both copies of NBEAL2. It is defined by macrothrombocytopenia and absent or markedly reduced platelet alpha-granules and their cargo.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Homozygosity/compound heterozygosity for loss of function mutations in neurobeachin-like 2 (NBEAL2) is causative for Gray platelet syndrome (GPS; MIM #139090), characterized by thrombocytopenia and large platelets lacking α-granules and cargo."
+    }
+   ]
+  },
+  {
+   "text": "Bleeding is usually mild to moderate but ranges from none to severe intracranial haemorrhage. Bleeding severity does not correlate with platelet count or with platelet function test results.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The bleeding diathesis is usually mild to moderate but may range from absent to severe intracranial hemorrhage."
+    },
+    {
+     "src": "S2",
+     "quote": "Bleeding intensity does not correlate with platelet count nor with functional test results."
+    }
+   ]
+  },
+  {
+   "text": "The condition can progress. In a worldwide cohort of 47 patients from 38 families, median platelet count was 57 x 10^9/L. Thrombocytopenia may worsen with age, and in a recent study myelofibrosis was found in 58% of patients at a median age of 28.5 years. Raised serum vitamin B12 is an almost universal finding.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "comprising 47 patients belonging to 38 pedigrees recruited worldwide, median platelet count was 57 (28–105) x 10 9 /L."
+    },
+    {
+     "src": "S5",
+     "quote": "Thrombocytopenia may worsen with increasing age, reflecting the progressive nature of this disorder."
+    },
+    {
+     "src": "S5",
+     "quote": "In a recent study, myelofibrosis was found in 58% of patients at a median age of 28.5 years (range, 10–52 years)."
+    },
+    {
+     "src": "S5",
+     "quote": "Raised serum vitamin B12 levels are an almost universal finding in GPS patients"
+    }
+   ]
+  },
+  {
+   "text": "Beyond platelets, immune problems affect a proportion of patients. In the Sims et al cohort, 26% had autoimmune disease and 59% had at least one autoantibody. In a large international cohort, 17% had increased susceptibility to infections, mainly mild upper respiratory infections and ear infections (otitis media); severe or life-threatening infections do not appear frequent. Plasma shows a proinflammatory signature.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "we now recognize that immunologic abnormalities, including autoimmune diseases and recurrent infections, affect a proportion of patients with GPS."
+    },
+    {
+     "src": "S5",
+     "quote": "autoimmune features were frequently found in GPS patients recruited by Sims et al, including autoimmune disease (26%) and the presence of at least one autoantibody (59%)."
+    },
+    {
+     "src": "S5",
+     "quote": "Increased susceptibility to infections, particularly mild upper respiratory infections and otitis media, has been previously pointed out in isolated case reports, , , , and was recently reported to affect 17% of GPS patients in the large international cohort mentioned above. However, severe or life-threatening infections do not appear to occur frequently in GPS patients."
+    },
+    {
+     "src": "S6",
+     "quote": "There is a proinflammatory signature of the plasma in GPS, with quantitative alterations of multiple proteins, including many produced by the liver."
+    }
+   ]
+  },
+  {
+   "text": "Management is mainly symptomatic: antifibrinolytics, local haemostatic measures, avoiding NSAIDs, and platelet transfusion. Thrombopoietin receptor agonists are of uncertain benefit and may promote marrow fibrosis. Stem cell transplantation has corrected severe myelofibrosis in one reported patient.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Non-specific hemostatic measures, such as anti-fibrinolytics, local hemostatic measures, avoidance of non-steroidal anti-inflammatory drugs and/or platelet transfusions are usually adopted to prevent or reduce excessive bleeding."
+    },
+    {
+     "src": "S5",
+     "quote": "The efficacy and safety of thrombopoietin receptor agonists in GPS remains unknown. Considering that these agents may promote bone marrow fibrosis, their use in GPS should be viewed with caution, especially if long-term treatment is considered."
+    },
+    {
+     "src": "S5",
+     "quote": "Successful hematopoietic stem cell transplantation has been achieved in a GPS patient with severe myelofibrosis and pancytopenia, with full hematopoietic recovery and resolution of bone marrow fibrosis."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Gray platelet syndrome is very rare. Fewer than 1 in a million people have it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Gray platelet syndrome (GPS) is a rare (<1/1 000 000) and inherited platelet function disorder"
+    }
+   ],
+   "value": "Under 1 in a million"
+  },
+  {
+   "text": "It is caused by changes in a gene called NBEAL2, with both copies of the gene affected.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Homozygosity/compound heterozygosity for loss of function mutations in neurobeachin-like 2 (NBEAL2) is causative for Gray platelet syndrome"
+    }
+   ],
+   "value": "NBEAL2"
+  },
+  {
+   "text": "In one study, 58% of people had scarring of the bone marrow (myelofibrosis). The middle age when it was found was 28.5 years.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In a recent study, myelofibrosis was found in 58% of patients at a median age of 28.5 years (range, 10–52 years)."
+    }
+   ],
+   "value": "58%"
+  },
+  {
+   "text": "A high level of vitamin B12 in the blood is found in almost everyone with the condition.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Raised serum vitamin B12 levels are an almost universal finding in GPS patients"
+    }
+   ],
+   "value": "High vitamin B12"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Most bleeding is mild, but life-threatening bleeding, including severe bleeding inside the skull, has been reported in some people.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "GPS is commonly associated with mild bleeding, but lifethreatening bleeding has been reported in some cases."
+    },
+    {
+     "src": "S5",
+     "quote": "The bleeding diathesis is usually mild to moderate but may range from absent to severe intracranial hemorrhage."
+    }
+   ],
+   "sign": "Very heavy bleeding"
+  },
+  {
+   "text": "In one reported teenager with a large spleen, sudden tummy pain turned out to be a burst spleen with bleeding inside the abdomen. It was first mistaken for a stomach bug. Quick treatment was crucial.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "A 15-year-old male patient with a history of hepatosplenomegaly, isolated thrombocytopenia, and recurrent subjective undocumented fever for 8 years with no established diagnosis or positive family history for similar complaints, presented to the emergency department with sudden onset generalized abdominal pain, vomiting, diarrhea, and fever."
+    },
+    {
+     "src": "S7",
+     "quote": "Despite initial suspicion of gastroenteritis, diagnostic imaging revealed an extensive hemoperitoneum."
+    },
+    {
+     "src": "S7",
+     "quote": "Timely intervention, including splenectomy and blood product transfusions, is crucial in the management of splenic rupture."
+    }
+   ],
+   "sign": "Sudden tummy pain, especially in someone with a large spleen"
+  }
+ ],
+ "how": [
+  {
+   "text": "A child inherits a changed NBEAL2 gene from each parent.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Homozygosity/compound heterozygosity for loss of function mutations in neurobeachin-like 2 (NBEAL2) is causative for Gray platelet syndrome"
+    }
+   ]
+  },
+  {
+   "text": "Without working NBEAL2, the cells that make platelets cannot load or keep the proteins meant for their storage sacs (alpha-granules).",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "these findings support the notion that NBEAL2 deficiency leads to a defect in the transfer of protein cargo into the lumen of developing α-granules or in the retention of granule content, rather than a primary impairment in α-granule biosynthesis."
+    }
+   ]
+  },
+  {
+   "text": "The cells that make platelets do not release them properly, so fewer platelets are made. This is why the platelet count is low. The platelets made tend to be large.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "proplatelet formation was markedly impaired and proplatelets showed aberrant architecture with decreased branching leading to lower number of tips, indicating that thrombocytopenia is due to defective thrombopoiesis and platelet release."
+    },
+    {
+     "src": "S5",
+     "quote": "Interestingly, proplatelet tips were larger than control, which is consistent with the finding of large platelets in circulation."
+    }
+   ]
+  },
+  {
+   "text": "Growth factors that leak out of the storage sacs into the bone marrow may cause the marrow scarring seen in some people.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Leakage of α-granule-derived fibroblast growth factors, such as PDGF and TGFβ, to the bone marrow milieu represents a likely explanation."
+    }
+   ]
+  },
+  {
+   "text": "NBEAL2 also works in some white blood cells, and the immune system can be affected in some people.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "It is expressed in hematopoietic cells, including megakaryocytes, platelets, monocytes, neutrophils and NK cells."
+    },
+    {
+     "src": "S6",
+     "quote": "we now recognize that immunologic abnormalities, including autoimmune diseases and recurrent infections, affect a proportion of patients with GPS."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Signs usually start in childhood, sometimes in infancy or early teens. Common signs are easy bruising and bleeding.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Childhood."
+    },
+    {
+     "src": "S7",
+     "quote": "Typically, patients with GPS present in early adolescence or infancy, exhibiting bleeding tendencies, severe bleeding episodes, moderate thrombocytopenia, and the presence of excessively large agranular platelets on peripheral blood film examination."
+    }
+   ],
+   "age": "Infancy and childhood",
+   "title": "First signs"
+  },
+  {
+   "text": "Problems with periods are common in girls and women with the condition.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of the menstrual cycle: Frequent (79-30%)."
+    }
+   ],
+   "age": "Teenage years onward",
+   "title": "Periods"
+  },
+  {
+   "text": "In one study, bone marrow scarring was found between the ages of 10 and 52. The middle age was 28.5 years. It can stay stable for years and seldom needs treatment.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In a recent study, myelofibrosis was found in 58% of patients at a median age of 28.5 years (range, 10–52 years). Although it may remain stable for several years, in some patients increased fiber deposition may occur during follow-up, but it seldom requires treatment."
+    }
+   ],
+   "age": "From about age 10 into adulthood",
+   "title": "Bone marrow scarring"
+  },
+  {
+   "text": "The platelet count may fall further with age.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Thrombocytopenia may worsen with increasing age, reflecting the progressive nature of this disorder."
+    }
+   ],
+   "age": "Getting older",
+   "title": "Platelet count may fall"
+  }
+ ],
+ "body": [
+  {
+   "text": "Everyone with the condition has a low platelet count, usually by a moderate amount. The platelets are large and pale.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Thrombocytopenia is a universal feature of GPS, being of moderate degree in most patients."
+    },
+    {
+     "src": "S5",
+     "quote": "The finding of pale large and giant platelets in the peripheral blood smear is a hallmark feature of GPS"
+    }
+   ],
+   "part": "Blood",
+   "name": "Low, large, grey platelets"
+  },
+  {
+   "text": "Easy bruising is very common, and nosebleeds are common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Bruising susceptibility: Very frequent (99-80%). Abnormality of thrombocytes: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Abnormality of the menstrual cycle: Frequent (79-30%). Epistaxis: Frequent (79-30%)."
+    }
+   ],
+   "part": "Skin and nose",
+   "name": "Bruising and nosebleeds"
+  },
+  {
+   "text": "The spleen can get bigger. Sometimes it gets big enough that it is removed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "splenomegaly is less common but sometimes of sufficient severity to merit splenectomy."
+    }
+   ],
+   "part": "Spleen",
+   "name": "Enlarged spleen"
+  },
+  {
+   "text": "Scarring of the bone marrow, where blood is made, is a common long-term problem.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "A common long-term complication in GPS patients is myelofibrosis"
+    }
+   ],
+   "part": "Bone marrow",
+   "name": "Marrow scarring (myelofibrosis)"
+  },
+  {
+   "text": "Mild infections, such as colds and ear infections, can happen more often. In one large group, 17% of people were affected. Severe infections do not seem to be common.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Increased susceptibility to infections, particularly mild upper respiratory infections and otitis media, has been previously pointed out in isolated case reports"
+    },
+    {
+     "src": "S5",
+     "quote": "was recently reported to affect 17% of GPS patients in the large international cohort mentioned above. However, severe or life-threatening infections do not appear to occur frequently in GPS patients."
+    }
+   ],
+   "part": "Immune system",
+   "name": "Infections"
+  },
+  {
+   "text": "In one study, 26% of people had an autoimmune condition, where the immune system attacks the body. Examples include thyroid disease, arthritis, and skin conditions such as patchy hair loss and vitiligo.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "autoimmune features were frequently found in GPS patients recruited by Sims et al, including autoimmune disease (26%) and the presence of at least one autoantibody (59%)."
+    },
+    {
+     "src": "S5",
+     "quote": "Autoimmune manifestations involved several systems, including Hashimoto’s thyroiditis, rheumatoid arthritis, skin diseases, such as alopecia, discoid lupus erythematosus and vitiligo, and atypical autoimmune lymphoproliferative syndrome."
+    }
+   ],
+   "part": "Immune system",
+   "name": "Autoimmune conditions"
+  },
+  {
+   "text": "Haemoglobin and white blood cell counts were lower than in healthy people, so the effects are not limited to platelets.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "hemoglobin, total leukocyte counts, as well as neutrophils, eosinophils, basophils, monocytes and lymphocyte counts, were all shown to be lower in this GPS cohort compared to more than 45,000 healthy controls"
+    }
+   ],
+   "part": "Blood",
+   "name": "Other blood cells"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "The first clue is often large, pale platelets seen on a stained blood film under the microscope.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The finding of pale large and giant platelets in the peripheral blood smear is a hallmark feature of GPS, as shown in , and often the clue to diagnosis"
+    }
+   ]
+  },
+  {
+   "text": "Electron microscopy, which looks inside the platelets at very high magnification, is the gold standard. Special staining of blood films for granule proteins can also measure the granules.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Electron microscopy remains the gold standard for diagnosis."
+    },
+    {
+     "src": "S5",
+     "quote": "The content of α-granules may also be quantified by immunofluorescence staining of blood smears for α-granule proteins"
+    }
+   ]
+  },
+  {
+   "text": "A genetic test can confirm it. This can be a test of the NBEAL2 gene alone, a panel of platelet genes, or wider sequencing.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Genetic diagnosis may be approached by Sanger sequencing of the NBEAL2 gene, when the diagnosis of GPS is suspected based on the phenotypic features, or by high-throughput sequencing, including gene panels for inherited platelet disorders or whole-exome sequencing."
+    }
+   ]
+  },
+  {
+   "text": "It can be missed. Machine blood counts may underestimate platelet size. In one 15-year-old, the condition went undiagnosed for 8 years.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Mean platelet volume is usually increased, although this parameter may be underestimated or may not be informed by electronic cell counters"
+    },
+    {
+     "src": "S7",
+     "quote": "Unfortunately, the diagnosis of GPS continues to be overlooked, highlighting the importance of raising awareness within the medical community."
+    },
+    {
+     "src": "S7",
+     "quote": "A 15-year-old male patient with a history of hepatosplenomegaly, isolated thrombocytopenia, and recurrent subjective undocumented fever for 8 years with no established diagnosis"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Other gene changes can also cause platelets that lack alpha-granules, but they differ in other ways. Experts urge caution about calling all of them gray platelet syndrome. Genetic testing helps tell them apart.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "These include GATA1, VPS33B, or VIPAS39 in the arthrogryposis, renal dysfunction, and cholestasis (ARC) syndrome and now GFI1B. Nevertheless, many phenotypic differences are associated with mutations in these genes."
+    }
+   ],
+   "name": "Other alpha-granule disorders (GATA1, GFI1B, ARC syndrome)"
+  },
+  {
+   "text": "Doctors need to think about immune thrombocytopenia, pseudo von Willebrand disease, other conditions with low platelets that do not work properly, and some bone marrow disorders (myelodysplastic syndromes and myeloproliferative neoplasms).",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Gray platelet syndrome must be considered in conjunction with immune thrombocytopenia, pseudo von Willebrand disease, thrombocytopenia with abnormal platelet function, myelodysplastic syndromes, and myeloproliferative neoplasms."
+    }
+   ],
+   "name": "Immune thrombocytopenia, myelodysplastic syndromes and others"
+  },
+  {
+   "text": "Gray platelet syndrome can look like ALPS, an autoimmune condition. Looking at the blood film is the key to telling them apart.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Gray platelet syndrome mimicking atypical autoimmune lymphoproliferative syndrome: the key is in the blood smear."
+    },
+    {
+     "src": "S5",
+     "quote": "The association between GPS and autoimmune disease was first suggested by the finding of NBEAL2 variants in patients from two different pedigrees presenting with an autoimmune lymphoproliferative (ALPS)-like syndrome who concomitantly showed GPS typical platelet abnormalities."
+    }
+   ],
+   "name": "Autoimmune lymphoproliferative syndrome (ALPS)"
+  },
+  {
+   "text": "Platelets can look grey in healthy people because of how the blood sample was handled and stained. Family history and other features tell this apart.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Although gray platelets may be observed in normal individuals following Wright staining of peripheral blood smears anticoagulated with EDTA, a thorough evaluation of family history and other clinical features easily differentiates GPS from this benign condition."
+    }
+   ],
+   "name": "Grey-looking platelets in healthy people (sample artefact)"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Treatment is usually aimed at symptoms and depends on how bad the bleeding is. Antifibrinolytic medicines and local measures to stop bleeding are used. Anti-inflammatory painkillers (NSAIDs) are usually avoided.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Most GPS patients are treated symptomatically, according to the severity of bleeding manifestations."
+    },
+    {
+     "src": "S5",
+     "quote": "Non-specific hemostatic measures, such as anti-fibrinolytics, local hemostatic measures, avoidance of non-steroidal anti-inflammatory drugs and/or platelet transfusions are usually adopted to prevent or reduce excessive bleeding."
+    }
+   ],
+   "name": "General bleeding care: antifibrinolytics, local measures, avoiding NSAIDs",
+   "use": "To prevent or reduce bleeding",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Donated platelets can be given to prevent or reduce heavy bleeding.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Non-specific hemostatic measures, such as anti-fibrinolytics, local hemostatic measures, avoidance of non-steroidal anti-inflammatory drugs and/or platelet transfusions are usually adopted to prevent or reduce excessive bleeding."
+    }
+   ],
+   "name": "Platelet transfusion",
+   "use": "To prevent or reduce excessive bleeding",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "One review lists desmopressin and glucocorticoids (steroids) among treatment options.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Treatment for GPS is primarily symptomatic hemostasis, with options including desmopressin, antifibrinolytics, glucocorticoids, and splenectomy."
+    }
+   ],
+   "name": "Desmopressin and glucocorticoids",
+   "use": "To help control bleeding",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Removing the spleen may raise the platelet count a little, but it does not bring it back to normal. A correct diagnosis can help avoid an operation that is not needed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "splenomegaly is less common but sometimes of sufficient severity to merit splenectomy."
+    },
+    {
+     "src": "S7",
+     "quote": "Timely intervention, including splenectomy and blood product transfusions, is crucial in the management of splenic rupture."
+    },
+    {
+     "src": "S5",
+     "quote": "splenectomy may lead to mild increase but not complete restoration of platelet counts."
+    },
+    {
+     "src": "S7",
+     "quote": "An accurate diagnosis is crucial, as it can help avoid unnecessary splenectomy"
+    },
+    {
+     "src": "S7",
+     "quote": "Long-term management should include prophylactic measures against infections and vigilant monitoring for thrombotic complications."
+    }
+   ],
+   "name": "Splenectomy (removing the spleen)",
+   "use": "For a very large spleen, or for a burst spleen",
+   "watch": "One report advises long-term measures to prevent infection afterwards, and watching for blood clots.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one patient with severe bone marrow scarring and low counts of all blood cells, a stem cell transplant fully restored blood production and cleared the scarring. This is a single case.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Successful hematopoietic stem cell transplantation has been achieved in a GPS patient with severe myelofibrosis and pancytopenia, with full hematopoietic recovery and resolution of bone marrow fibrosis."
+    },
+    {
+     "src": "S5",
+     "quote": "stem cell transplantation may represent a curative treatment option for selected patients who experience a severe clinical course."
+    }
+   ],
+   "name": "Stem cell transplant",
+   "use": "For selected people with a severe course, such as severe marrow scarring",
+   "watch": "Only considered for selected people with a severe course.",
+   "standing": "In use"
+  }
+ ],
+ "family": [
+  {
+   "text": "It is described as autosomal recessive. This means a person is affected when both copies of the NBEAL2 gene are changed.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "harbouring homozygous (65%) or compound heterozygous (35%) mutations."
+    },
+    {
+     "src": "S7",
+     "quote": "Gray platelet syndrome (GPS) (OMIM #139090), also known as alpha(α)-reservoir disease, is a rare autosomal recessive disorder"
+    },
+    {
+     "src": "S3",
+     "quote": "Homozygosity/compound heterozygosity for loss of function mutations in neurobeachin-like 2 (NBEAL2) is causative for Gray platelet syndrome"
+    }
+   ],
+   "q": "How is it inherited?"
+  },
+  {
+   "text": "Carriers have one changed copy. They may have slightly fewer granules but do not have a low platelet count.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Heterozygous NBEAL2 variants may be found in unaffected carriers, who may display a mild decrease in α-granule content, although they are not thrombocytopenic."
+    }
+   ],
+   "q": "Are carriers affected?"
+  },
+  {
+   "text": "No. A link between the type or position of the gene change and how the condition behaves has not been shown. Most of the gene changes found are seen in only one family.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "No genotype-phenotype correlation has been demonstrated, either regarding the type of mutation or its location."
+    },
+    {
+     "src": "S5",
+     "quote": "Most of them are private mutations, while some are found in more than one pedigree."
+    }
+   ],
+   "q": "Does the type of gene change predict how severe it will be?"
+  },
+  {
+   "text": "Yes. In one reported 15-year-old, no one else in the family had similar problems.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "A 15-year-old male patient with a history of hepatosplenomegaly, isolated thrombocytopenia, and recurrent subjective undocumented fever for 8 years with no established diagnosis or positive family history for similar complaints"
+    }
+   ],
+   "q": "Can there be no family history?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Bleeding can happen after operations. Platelet count and test results do not predict how much someone will bleed.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Patients may bleed spontaneously or secondary to surgical intervention, childbirth or trauma."
+    },
+    {
+     "src": "S2",
+     "quote": "Bleeding intensity does not correlate with platelet count nor with functional test results."
+    }
+   ],
+   "title": "Surgery and procedures"
+  },
+  {
+   "text": "Bleeding can happen with childbirth.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Patients may bleed spontaneously or secondary to surgical intervention, childbirth or trauma."
+    }
+   ],
+   "title": "Pregnancy and childbirth"
+  },
+  {
+   "text": "Period problems are common, affecting 30 to 79% of people with the condition.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormality of the menstrual cycle: Frequent (79-30%). Epistaxis: Frequent (79-30%)."
+    }
+   ],
+   "title": "Periods"
+  },
+  {
+   "text": "Mild nose and throat infections and ear infections may happen more often. Severe infections do not seem to be common.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Increased susceptibility to infections, particularly mild upper respiratory infections and otitis media, has been previously pointed out in isolated case reports"
+    },
+    {
+     "src": "S5",
+     "quote": "However, severe or life-threatening infections do not appear to occur frequently in GPS patients."
+    }
+   ],
+   "title": "Infections"
+  },
+  {
+   "text": "The condition can slowly change over time. The platelet count may fall and bone marrow scarring may increase, but scarring may stay stable for years and seldom needs treatment.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Thrombocytopenia may worsen with increasing age, reflecting the progressive nature of this disorder."
+    },
+    {
+     "src": "S5",
+     "quote": "Although it may remain stable for several years, in some patients increased fiber deposition may occur during follow-up, but it seldom requires treatment."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is it only inherited in a recessive way?",
+   "a": {
+    "text": "Orphanet lists both dominant and recessive inheritance.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Inheritance: Autosomal dominant, Autosomal recessive."
+     }
+    ]
+   },
+   "b": {
+    "text": "One review describes it as an autosomal recessive condition. It is caused by changes in both copies of the NBEAL2 gene.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "The gray platelet syndrome (GPS) (OMIM #139090) is a rare autosomal recessive disorder"
+     },
+     {
+      "src": "S3",
+      "quote": "Homozygosity/compound heterozygosity for loss of function mutations in neurobeachin-like 2 (NBEAL2) is causative for Gray platelet syndrome"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common is an enlarged spleen?",
+   "a": {
+    "text": "Orphanet lists an enlarged spleen (splenomegaly) as frequent, seen in 30 to 79% of people with the condition.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Epistaxis: Frequent (79-30%). Splenomegaly: Frequent (79-30%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "One review says an enlarged spleen is less common than scarring of the bone marrow (myelofibrosis), which is a common long-term problem.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "A common long-term complication in GPS patients is myelofibrosis; splenomegaly is less common"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "After diagnosis",
+   "qs": [
+    "Has the diagnosis been confirmed with a genetic test?",
+    "Should other family members be tested?",
+    "What should we do before any operation, dental work or injury?",
+    "Which painkillers are safe to use?"
+   ]
+  },
+  {
+   "when": "At regular check-ups",
+   "qs": [
+    "How will you keep an eye on the blood counts, spleen and bone marrow?",
+    "What signs should make us come to hospital straight away?",
+    "Should we watch for any immune or thyroid problems?"
+   ]
+  },
+  {
+   "when": "Planning ahead",
+   "qs": [
+    "How should periods or a future pregnancy be managed?",
+    "What would make a stem cell transplant worth discussing?",
+    "Is there a specialist centre or research study we could be in touch with?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is not known whether medicines that raise platelet counts (thrombopoietin receptor agonists) work or are safe in this condition. They may promote bone marrow scarring.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The efficacy and safety of thrombopoietin receptor agonists in GPS remains unknown. Considering that these agents may promote bone marrow fibrosis, their use in GPS should be viewed with caution"
+    }
+   ]
+  },
+  {
+   "text": "Why vitamin B12 levels are high is not yet known.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "the mechanism underlying raised B12 levels remains to be determined."
+    }
+   ]
+  },
+  {
+   "text": "It is not known whether natural killer (NK) cells, a type of immune cell, are affected in people as they are in animal models.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "NK cell number and function are decreased in GPS animal models, although it is unknown whether it is also altered in patients."
+    }
+   ]
+  },
+  {
+   "text": "It is not yet known exactly how NBEAL2 helps form the granules (tiny storage packets) in white blood cells, or whether this works the same way as in platelets.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The intrinsic mechanisms underlying the effect of NBEAL2 in granule formation in leukocytes and whether this process shares the same pathways and interacting proteins operating in platelets are currently unexplored issues."
+    }
+   ]
+  }
+ ]
+}

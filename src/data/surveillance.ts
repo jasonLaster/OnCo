@@ -1,4 +1,7 @@
 import type { Schedule } from "@/lib/surveillance";
+import { schedule as nf1 } from "./rare/hand/neurofibromatosis-type-1";
+import { schedule as vhl } from "./rare/hand/von-hippel-lindau-disease";
+import { schedule as sm } from "./rare/hand/systemic-mastocytosis";
 
 /**
  * Check-up schedules by record (see src/lib/surveillance.ts). The first two are rare diseases; a cancer's follow-up goes
@@ -32,6 +35,9 @@ export const SCHEDULES: Schedule[] = [
     { organ: "Wellbeing", test: "Psychological support", who: "Person and family", start: "At diagnosis", repeat: "As needed", src: "consensus" },
   ],
   sources: { consensus: { label: "Italian expert consensus on PIK3CA-related disorders, 2023", url: "https://doi.org/10.3390/genes14122134" } } },
+  nf1,
+  vhl,
+  sm,
 ];
 
 export const scheduleFor = (id: string): Schedule | undefined => SCHEDULES.find((s) => s.subject === id);

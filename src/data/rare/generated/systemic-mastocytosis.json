@@ -1,0 +1,1321 @@
+{
+ "hub": "systemic-mastocytosis",
+ "orpha": "2467",
+ "slug": "systemic-mastocytosis",
+ "name": "Systemic mastocytosis",
+ "synonyms": [],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:2467",
+   "url": "https://www.orpha.net/en/disease/detail/2467",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Pardanani 2021: Systemic mastocytosis in adults: 2021 Update on diagnosis, risk stratification and management",
+   "url": "https://doi.org/10.1002/ajh.26118",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Gotlib 2013: International Working Group-Myeloproliferative Neoplasms Research and Treatment (IWG-MRT) & European Competence Network on Mastocytosis (ECNM) consensus response criteria in advanced systemic mastocytosis",
+   "url": "https://doi.org/10.1182/blood-2012-09-458521",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Horan 1990: Cromolyn sodium in the management of systemic mastocytosis",
+   "url": "https://doi.org/10.1016/0091-6749(90)90067-e",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Pardanani 2023: Systemic mastocytosis in adults: 2023 update on diagnosis, risk stratification and management",
+   "url": "https://doi.org/10.1002/ajh.26962",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Pardanani 2016: Systemic mastocytosis in adults: 2017 update on diagnosis, risk stratification and management",
+   "url": "https://doi.org/10.1002/ajh.24553",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Reiter 2020: New developments in diagnosis, prognostication, and treatment of advanced systemic mastocytosis",
+   "url": "https://doi.org/10.1182/blood.2019000932",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Ustun 2016: Advanced systemic mastocytosis: from molecular and genetic progress to clinical practice",
+   "url": "https://doi.org/10.3324/haematol.2016.146563",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Scherber 2018: How we diagnose and treat systemic mastocytosis in adults",
+   "url": "https://doi.org/10.1111/bjh.14967",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Akin 2022: Tyrosine kinase inhibitors for the treatment of indolent systemic mastocytosis: Are we there yet?",
+   "url": "https://doi.org/10.1016/j.jaci.2022.04.020",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Gilreath 2019: Novel approaches to treating advanced systemic mastocytosis",
+   "url": "https://doi.org/10.2147/cpaa.s206615",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Gotlib 2016: Efficacy and Safety of Midostaurin in Advanced Systemic Mastocytosis",
+   "url": "https://doi.org/10.1056/nejmoa1513098",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Kluin-Nelemans 2003: Cladribine therapy for systemic mastocytosis",
+   "url": "https://doi.org/10.1182/blood-2003-05-1699",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Soter 1979: Oral disodium cromoglycate in the treatment of systemic mastocytosis",
+   "url": "https://doi.org/10.1056/nejm197908303010903",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "DeAngelo 2021: Safety and efficacy of avapritinib in advanced systemic mastocytosis: the phase 1 EXPLORER trial",
+   "url": "https://doi.org/10.1038/s41591-021-01538-9",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Verstovsek 2008: Phase II study of dasatinib in Philadelphia chromosome-negative acute and chronic myeloid diseases, including systemic mastocytosis",
+   "url": "https://doi.org/10.1158/1078-0432.ccr-08-0366",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Vega-Ruiz 2009: Phase II study of imatinib mesylate as therapy for patients with systemic mastocytosis",
+   "url": "https://doi.org/10.1016/j.leukres.2008.12.020",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Erben 2014: The KIT D816V expressed allele burden for diagnosis and disease monitoring of systemic mastocytosis",
+   "url": "https://doi.org/10.1007/s00277-013-1964-1",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Alvarez-Twose 2012: Validation of the REMA score for predicting mast cell clonality and systemic mastocytosis in patients with systemic mast cell activation symptoms",
+   "url": "https://doi.org/10.1159/000329856",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Barete 2010: Systemic mastocytosis and bone involvement in a cohort of 75 patients",
+   "url": "https://doi.org/10.1136/ard.2009.124511",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "DeAngelo 2018: Efficacy and safety of midostaurin in patients with advanced systemic mastocytosis: 10-year median follow-up of a phase II trial",
+   "url": "https://doi.org/10.1038/leu.2017.234",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "NCT04996875: (Apex) Bezuclastinib in Patients With Advanced Systemic Mastocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT04996875",
+   "kind": "trial"
+  },
+  "S30": {
+   "label": "NCT07562542: Peripheral Blood KIT-D816V Mutation in Adult Systemic Mastocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT07562542",
+   "kind": "trial"
+  },
+  "S32": {
+   "label": "NCT06327685: Avapritinib With Decitabine in Patients With SM-AHN",
+   "url": "https://clinicaltrials.gov/study/NCT06327685",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "NCT07142473: Mastocytosis From Pediatric Age to Adulthood: Local Registry of Cutaneous and Systemic Mastocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT07142473",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT04910685: (HARBOR) Study to Evaluate Efficacy and Safety of BLU-263 Versus Placebo in Patients With Indolent Systemic Mastocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT04910685",
+   "kind": "trial"
+  },
+  "S40": {
+   "label": "NCT05186753: (Summit) A Study to Evaluate the Efficacy and Safety of CGT9486 Versus Placebo in Patients With Indolent or Smoldering Systemic Mastocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT05186753",
+   "kind": "trial"
+  },
+  "S41": {
+   "label": "FDA label: Ayvakit",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=645c887c-8cd4-4623-8da9-ac223d71a8b9",
+   "kind": "label"
+  },
+  "S42": {
+   "label": "FDA label: RYDAPT",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=11fa3fc9-6776-49a6-b1c1-653f627c3e58",
+   "kind": "label"
+  },
+  "S43": {
+   "label": "FDA label: Imatinib Mesylate",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0291eca5-7a1d-4a79-30be-252224d96509",
+   "kind": "label"
+  },
+  "S44": {
+   "label": "FDA label: OMEPRAZOLE",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0061e793-9cd2-887f-e063-6394a90a1ff1",
+   "kind": "label"
+  },
+  "S45": {
+   "label": "FDA label: CIMETIDINE",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01997826-7ca1-473e-bfc9-075b14b58a35",
+   "kind": "label"
+  },
+  "S46": {
+   "label": "FDA label: Ranitidine",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=033f5291-1ba9-4d76-8087-560c0bfec297",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Systemic mastocytosis is a condition where abnormal mast cells (immune cells involved in allergy-type reactions) build up in organs outside the skin, such as the bone marrow. Most people have a slower 'indolent' form. Some have 'advanced' forms that can damage organs.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "Systemic mastocytosis (SM) results from a clonal proliferation of abnormal mast cells (MC) in extra-cutaneous organs."
+   },
+   {
+    "src": "S11",
+    "quote": "While most systemic mastocytosis patients suffer from an indolent disease variant, some present with more aggressive variants, collectively called \"advanced systemic mastocytosis\""
+   },
+   {
+    "src": "S4",
+    "quote": "These variants, henceforth collectively referred to as advanced SM for the purposes of this report, are typically characterized by organ damage"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Systemic mastocytosis (SM) is a clonal mast cell neoplasm involving extracutaneous organs. It is divided into indolent/smouldering SM and advanced SM, which includes aggressive SM, SM with an associated myeloid neoplasm, and mast cell leukaemia. KIT mutations, most often KIT D816V, are found in over 80% of patients.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Systemic mastocytosis (SM) results from clonal proliferation of mast cells (MC) in extracutaneous organs."
+    },
+    {
+     "src": "S6",
+     "quote": "Patients either have indolent/smoldering SM (ISM/SSM) or advanced SM, including aggressive SM (ASM), SM with associated myeloid neoplasm (SM-AMN), and mast cell leukemia."
+    },
+    {
+     "src": "S11",
+     "quote": "Mutations in KIT, most frequently KIT D816V, are detected in over 80% of all systemic mastocytosis patients."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis rests on a major criterion of multifocal mast cell clusters in bone marrow and/or other extracutaneous organs, with minor criteria of raised serum tryptase, CD25/CD2/CD30 expression on mast cells, and activating KIT mutations. Subtyping by ICC/WHO classification is the first step in risk stratification.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The major criterion is presence of multifocal MC clusters in the bone marrow and/or extracutaneous organs. Minor diagnostic criteria include elevated serum tryptase level, MC CD25/CD2/CD30 expression, and presence of activating KIT mutations."
+    },
+    {
+     "src": "S6",
+     "quote": "Establishing SM subtype as per the International Consensus Classification/World Health Organization classification systems is an important first step."
+    }
+   ]
+  },
+  {
+   "text": "Poor-risk co-mutations (ASXL1, RUNX1, SRSF2, NRAS) refine risk, and several prognostic models are available. Multilineage KIT involvement and multimutated clones are characteristic of advanced SM.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Identification of poor-risk mutations (i.e., ASXL1, RUNX1, SRSF2, NRAS) further refines the risk stratification. Several risk models are available to help assign prognosis in SM patients."
+    },
+    {
+     "src": "S10",
+     "quote": "Multilineage KIT involvement and multimutated clones are characteristic of advanced SM (advSM), especially SM with an associated hematologic neoplasm (AHN)."
+    }
+   ]
+  },
+  {
+   "text": "In indolent SM, care centres on anaphylaxis prevention, symptom control and osteoporosis treatment. In advanced SM, mast cell cytoreduction is often needed; the KIT inhibitors midostaurin and avapritinib have changed treatment, while cladribine retains a debulking role and interferon-α a diminishing one.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Treatment goals for ISM patients are primarily directed toward anaphylaxis prevention/symptom control/osteoporosis treatment. Patients with advanced SM frequently need MC cytoreductive therapy to reverse disease-related organ dysfunction. Tyrosine kinase inhibitors (TKI) (midostaurin, avapritinib) have changed the treatment landscape in SM."
+    },
+    {
+     "src": "S6",
+     "quote": "Cladribine continues to have a role for MC debulking, whereas interferon-α has a diminishing role in the TKI era."
+    }
+   ]
+  },
+  {
+   "text": "In SM with an associated myeloid neoplasm, treatment primarily targets the associated neoplasm, especially if it is aggressive, and allogeneic stem cell transplant has a role. Imatinib is useful only in the rare patient with an imatinib-sensitive KIT mutation.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Treatment of SM-AMN primarily targets the AMN component, particularly if an aggressive disease such as acute leukemia is present. Allogeneic stem cell transplant has a role in such patients. Imatinib has a therapeutic role only in the rare patient with an imatinib-sensitive KIT mutation."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Over 80% of people with systemic mastocytosis have a change in a gene called KIT, most often one called KIT D816V.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Mutations in KIT, most frequently KIT D816V, are detected in over 80% of all systemic mastocytosis patients."
+    }
+   ],
+   "value": ">80%"
+  },
+  {
+   "text": "Orphanet estimates that worldwide about 1-5 in every 10 000 people have systemic mastocytosis at any one time.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: 1-5 / 10 000."
+    }
+   ],
+   "value": "1-5 / 10 000"
+  },
+  {
+   "text": "It can start at any age.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: All ages."
+    }
+   ],
+   "value": "All ages"
+  },
+  {
+   "text": "In a study of 75 adults, about half had bone problems. Thinning of the bones (osteoporosis) was the most common, seen in 31%.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "From 2000 to 2004, 75 patients with SM according to WHO criteria underwent skeletal x-rays and bone mineral density (BMD) assessment."
+    },
+    {
+     "src": "S26",
+     "quote": "Half of adult patients with SM have bone involvement. Osteoporosis is the most prevalent bone manifestation in SM (31%)."
+    }
+   ],
+   "value": "Half"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "These can be signs of bleeding inside the head, a serious side effect of avapritinib. The FDA label says to get medical attention immediately.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "Serious intracranial hemorrhage may occur with AYVAKIT treatment"
+    },
+    {
+     "src": "S41",
+     "quote": "Symptoms of intracranial hemorrhage may include headache, nausea, vomiting, vision changes, or altered mental status. Advise patients to seek immediate medical attention for signs or symptoms of intracranial hemorrhage."
+    }
+   ],
+   "sign": "Headache, being sick, changes in vision or confusion in someone taking avapritinib"
+  },
+  {
+   "text": "Midostaurin can cause lung inflammation, which has sometimes been fatal. The label says breathing symptoms should be watched for, and the medicine stopped if signs of this appear.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "Pulmonary Toxicity : Monitor for symptoms of interstitial lung disease or pneumonitis. Discontinue RYDAPT in patients with signs or symptoms of pulmonary toxicity. Fatal cases have occurred."
+    }
+   ],
+   "sign": "New cough or breathing problems in someone taking midostaurin"
+  },
+  {
+   "text": "Cladribine lowers infection-fighting white blood cells in many people, which raises the risk of serious infections.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Unfortunately, nearly half of patients experience grade III/IV neutropenia, and 80% prolonged lymphopenia, increasing the risk of life-threatening opportunistic infections."
+    }
+   ],
+   "sign": "Signs of infection in someone treated with cladribine"
+  }
+ ],
+ "how": [
+  {
+   "text": "KIT is a switch on mast cells that controls how they grow and survive. In most forms of SM, a change in the KIT gene leaves this switch stuck 'on'.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "SCF/KIT signaling is required not only for MC differentiation from HSPCs, but also for the growth, migration, and survival of mature MCs"
+    },
+    {
+     "src": "S16",
+     "quote": "Gain-of-function KIT mutations that lead to ligand-independent kinase activation are found in most SM subtypes"
+    }
+   ]
+  },
+  {
+   "text": "Because of this, mast cells slowly build up over time and are easily set off.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "In mastocytosis, MCs accumulate slowly over time due to constitutive KIT activity and are easily triggered to degranulate leading to the typical symptoms of mastocytosis."
+    }
+   ]
+  },
+  {
+   "text": "When set off, mast cells release chemicals, the best known being histamine, that cause symptoms in many organs. Small triggers like temperature changes, exercise or stress can do this.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Activated MCs release potent mediators that induce pathologic responses in various organs, causing a host of symptoms."
+    },
+    {
+     "src": "S16",
+     "quote": "Histamine is the best known MC mediator"
+    },
+    {
+     "src": "S16",
+     "quote": "In some patients MC mediator release is elicited by minimal triggers such as temperature changes, exercise, or emotional stress."
+    }
+   ]
+  },
+  {
+   "text": "Mast cells can also collect in organs, most often the bone marrow, spleen, lymph nodes, liver and gut. In advanced forms this can damage how these organs work.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Malignant MCs may infiltrate every tissue, but typical target organs in SM are the hematopoietic system (BM, spleen, lymph nodes), liver, and GI tract."
+    },
+    {
+     "src": "S4",
+     "quote": "These variants, henceforth collectively referred to as advanced SM for the purposes of this report, are typically characterized by organ damage"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Systemic mastocytosis can begin at any age.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: All ages."
+    }
+   ],
+   "age": "Any age",
+   "title": "It can start at any time of life"
+  },
+  {
+   "text": "In children with mastocytosis of the skin, the KIT changes are mainly in a different part of the gene from those most often seen in adults with advanced SM. The safety and effectiveness of avapritinib and midostaurin in children have not been established.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Extracellular domain mutations primarily occur in pediatric (cutaneous) mastocytosis"
+    },
+    {
+     "src": "S16",
+     "quote": "Somatic mutations in the activation loop (AL) of the kinase are most frequently seen in adults with AdvSM"
+    },
+    {
+     "src": "S41",
+     "quote": "The safety and effectiveness of AYVAKIT in pediatric patients have not been established."
+    },
+    {
+     "src": "S42",
+     "quote": "The safety and effectiveness of RYDAPT in pediatric patients have not been established."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Children can have different KIT changes"
+  },
+  {
+   "text": "Changes in one part of the KIT gene are seen most often in adults with advanced SM. Among people with indolent SM, a small number develop worsening blood problems over time.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Somatic mutations in the activation loop (AL) of the kinase are most frequently seen in adults with AdvSM"
+    },
+    {
+     "src": "S15",
+     "quote": "In a small number of patients, hematologic progression is seen in the follow-up."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Changes over time in adults"
+  },
+  {
+   "text": "In avapritinib studies, 62% of 131 people with advanced SM were 65 or older. No overall differences in safety or effect were seen compared with younger people.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "Of the 131 patients with AdvSM who received AYVAKIT in EXPLORER and in PATHFINDER, 62% were 65 years or older"
+    },
+    {
+     "src": "S41",
+     "quote": "No overall differences in safety or efficacy were observed between these patients"
+    }
+   ],
+   "age": "Older adults",
+   "title": "Many people treated for advanced SM are older"
+  }
+ ],
+ "body": [
+  {
+   "text": "Itching, strong flushing under stress, hives (raised itchy patches), and skin that swells into a raised line when stroked (Darier’s sign).",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Skin reactions include pruritus, extreme flushing under emotional or physical stress, urticaria, and Darier’s sign (dermatographism)."
+    }
+   ],
+   "part": "Skin",
+   "name": "Itching, flushing and hives"
+  },
+  {
+   "text": "Diarrhoea, tummy pain or cramps, feeling or being sick, and heartburn. Sometimes mast cells in the gut can stop food being absorbed and cause weight loss.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Gastrointestinal symptoms include diarrhea, abdominal pain or cramping, nausea or vomiting, or heartburn."
+    },
+    {
+     "src": "S16",
+     "quote": "Weight loss with GI MC infiltrates causing malabsorption"
+    }
+   ],
+   "part": "Gut",
+   "name": "Stomach and bowel symptoms"
+  },
+  {
+   "text": "Dizziness, a racing or pounding heart, swelling, and anaphylaxis with low blood pressure and fainting.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Cardiovascular symptoms include dizziness, palpitations, anaphylaxis with hypotension and syncopal events, and angioedema."
+    }
+   ],
+   "part": "Heart and circulation",
+   "name": "Dizziness, palpitations and fainting"
+  },
+  {
+   "text": "In a study of 75 adults, 31% had osteoporosis and 17% had a fracture of the spine. Some had areas of unusually dense bone instead. Bone and muscle pain is common.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "osteoporosis (23 patients, 31%, mean lumbar spine T score: -3 SD), with vertebral fracture (13 patients, 17%), axial skeleton osteosclerosis (six patients, 8%)"
+    },
+    {
+     "src": "S26",
+     "quote": "From 2000 to 2004, 75 patients with SM according to WHO criteria underwent skeletal x-rays"
+    },
+    {
+     "src": "S16",
+     "quote": "Many patients have bone and muscle pain, as well as neuropsychiatric disturbances such as memory impairment, anxiety, and depression."
+    }
+   ],
+   "part": "Bones",
+   "name": "Bone thinning and fractures"
+  },
+  {
+   "text": "Some people have memory problems, anxiety or depression.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Many patients have bone and muscle pain, as well as neuropsychiatric disturbances such as memory impairment, anxiety, and depression."
+    }
+   ],
+   "part": "Brain and mood",
+   "name": "Memory, anxiety and low mood"
+  },
+  {
+   "text": "The bone marrow is involved in nearly every case of advanced SM. This can lower blood counts. Some people also have a second blood cancer alongside SM.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "The BM is involved in nearly every case of AdvSM."
+    },
+    {
+     "src": "S16",
+     "quote": "BM dysfunction in one or more lineage (ANC<1x10 9 /L, Hb<10 g/dL, or PLT<100x10 9 /L) and without a non-MC malignancy"
+    },
+    {
+     "src": "S16",
+     "quote": "A subset of patients with AdvSM has an associated myeloid neoplasm, most commonly chronic myelomonocytic leukemia."
+    }
+   ],
+   "part": "Bone marrow and blood",
+   "name": "Low blood counts"
+  },
+  {
+   "text": "The liver or spleen can become enlarged. Sometimes the liver may stop working properly or fluid may build up in the tummy.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Hepatomegaly, without liver function impairment or splenomegaly without hypersplenism, or lymphadenopathy (palpation or imaging)"
+    },
+    {
+     "src": "S16",
+     "quote": "Palpable hepatomegaly with liver dysfunction, ascites, or portal hypertension"
+    }
+   ],
+   "part": "Liver and spleen",
+   "name": "Enlarged liver or spleen"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "The main sign doctors look for is clusters of mast cells in a bone marrow sample or another organ. Supporting signs are a raised blood level of tryptase (a mast cell chemical), special markers on the mast cells, and a KIT gene change.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The major criterion is presence of multifocal MC clusters in the bone marrow and/or extracutaneous organs. Minor diagnostic criteria include elevated serum tryptase level, MC CD25/CD2/CD30 expression, and presence of activating KIT mutations."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis needs the main sign plus one supporting sign, or three supporting signs. A tryptase level that stays above 20 ng/mL counts as one supporting sign.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "A diagnosis of SM is established, when one major and one minor or at least three minor criteria are met"
+    },
+    {
+     "src": "S16",
+     "quote": "Total serum tryptase persistently above 20 ng/mL (not valid for SM-AHNMD)"
+    }
+   ]
+  },
+  {
+   "text": "Less sensitive gene tests can miss the KIT change. In a study of 147 people, a very sensitive test found a KIT change in 99%. In people whose bone marrow showed the change, a blood test also found it in everyone with advanced SM, but in only 46% of people with indolent SM.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "we have developed an allele-specific quantitative real-time PCR (RQ-PCR) with an enhanced sensitivity of 0.01-0.1 %, which was superior to denaturing high-performance liquid chromatography (0.5-1 %) or conventional sequencing (10-20 %)"
+    },
+    {
+     "src": "S24",
+     "quote": "Overall, KIT D816 mutations were identified in 146/147 (99 %) of patients"
+    },
+    {
+     "src": "S24",
+     "quote": "If positive in BM, the KIT D816V mutation was found in PB of all patients with advanced SM (SM-AHNMD, ASM, and MCL) and in 46 % (23/50) of patients with ISM."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis currently relies heavily on bone marrow biopsy. A study is looking at whether a sensitive blood test could be a less invasive option.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "Currently, the diagnosis of SM relies heavily on invasive bone marrow biopsies. This study will determine whether highly sensitive ddPCR testing of peripheral blood could provide a reliable, minimally invasive alternative for detecting the KIT-D816V mutation"
+    }
+   ]
+  },
+  {
+   "text": "SM can be missed in people who have mast cell symptoms but no skin signs. In a study of 158 such people, a simple score (the REMA score) using sex, tryptase level and symptoms such as fainting picked up more cases than tryptase alone (87% vs 62%).",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "158 patients with systemic MC activation symptoms in the absence of mastocytosis in the skin (MIS)"
+    },
+    {
+     "src": "S25",
+     "quote": "The REMA score consisted of the assignment of positive or negative points as follows: male (+1), female (-1), sBt 25 μg/l (+2), presence (-2) or absence (+1) of pruritus, hives or angioedema and presence (+3) of presyncope or syncope."
+    },
+    {
+     "src": "S25",
+     "quote": "ROC curve analyses confirmed the greater sensitivity and a similar specificity of the REMA score versus sBt levels (84 vs. 59% and 74 vs. 70% for MC clonality and 87 vs. 62% and 73 vs. 71% for SM, respectively)"
+    }
+   ]
+  },
+  {
+   "text": "How bad symptoms are does not match well with how many mast cells there are, and it can be hard to tell mast cell symptoms apart from other conditions.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "However, symptom severity correlates poorly with MC burden, and separating MC-related symptoms from those caused by unrelated conditions is challenging."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This causes similar mast cell symptoms. Telling it apart from clonal (KIT-driven) mastocytosis changes treatment. Tests for a KIT change or other signs of clonality help.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "our ability to distinguish clonal mastocytosis from mast cell activation syndrome has changed our treatment paradigm"
+    },
+    {
+     "src": "S25",
+     "quote": "MC clonality was defined as the presence of KIT-mutated MC or by a clonal HUMARA test."
+    }
+   ],
+   "name": "Mast cell activation syndrome"
+  },
+  {
+   "text": "In this form the mast cells are found only in the skin. In systemic mastocytosis they are also in other organs, such as the bone marrow.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Cutaneous mastocytosis is strictly limited to the skin, and may present in several patterns, most commonly as urticaria pigmentosa (maculopapular CM). All other subtypes are systemic by definition"
+    }
+   ],
+   "name": "Cutaneous mastocytosis"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "A tablet that blocks the faulty KIT switch. The US FDA label covers adults with advanced SM. In an early study, 75% of 53 people who could be assessed responded, and 36% had complete remission.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "AYVAKIT is indicated for the treatment of adult patients with advanced systemic mastocytosis (AdvSM). AdvSM includes patients with aggressive systemic mastocytosis (ASM), systemic mastocytosis with an associated hematological neoplasm (SM-AHN), and mast cell leukemia (MCL)."
+    },
+    {
+     "src": "S20",
+     "quote": "In 53 response-evaluable patients, the overall response rate was 75%. The complete remission rate was 36%."
+    },
+    {
+     "src": "S41",
+     "quote": "Serious intracranial hemorrhage may occur with AYVAKIT treatment"
+    },
+    {
+     "src": "S41",
+     "quote": "AYVAKIT is not recommended for the treatment of patients with AdvSM with platelet counts of less than 50 × 10 9 /L"
+    },
+    {
+     "src": "S41",
+     "quote": "A broad spectrum of cognitive adverse reactions can occur in patients receiving AYVAKIT."
+    },
+    {
+     "src": "S41",
+     "quote": "Embryo-Fetal Toxicity : Can cause fetal harm."
+    }
+   ],
+   "name": "Avapritinib (Ayvakit) for advanced SM",
+   "use": "Adults with advanced SM (aggressive SM, SM with an associated blood cancer, mast cell leukaemia)",
+   "watch": "Bleeding inside the head can happen. It is not recommended when platelet counts are very low (below 50). Thinking and memory problems can occur. Can harm an unborn baby.",
+   "standing": "Approved"
+  },
+  {
+   "text": "The US FDA label also covers adults with indolent SM. In the PIONEER study, no bleeds inside the head happened in 246 people with indolent SM.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "AYVAKIT is indicated for the treatment of adult patients with indolent systemic mastocytosis (ISM)."
+    },
+    {
+     "src": "S41",
+     "quote": "No events of intracranial hemorrhage occurred in the 246 patients with ISM who received any dose of AYVAKIT in the PIONEER study"
+    },
+    {
+     "src": "S41",
+     "quote": "AYVAKIT is not recommended for the treatment of patients with ISM with platelet counts of less than 50 × 10 9 /L"
+    },
+    {
+     "src": "S41",
+     "quote": "Photosensitivity: May cause photosensitivity reactions. Advise patients to limit direct ultraviolet exposure."
+    }
+   ],
+   "name": "Avapritinib (Ayvakit) for indolent SM",
+   "use": "Adults with indolent SM",
+   "watch": "Not recommended when platelet counts are very low (below 50). May make skin sensitive to sunlight.",
+   "standing": "Approved"
+  },
+  {
+   "text": "A tablet that blocks KIT and other signals. In a study of 89 people with organ damage, 60% responded and 45% had a major response. A smaller study of 26 people, followed for a median of 10 years, found lasting benefit. Most responses are partial or do not last.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "RYDAPT is indicated for the treatment of adult patients with aggressive systemic mastocytosis (ASM), systemic mastocytosis with associated hematological neoplasm (SM-AHN), or mast cell leukemia (MCL)."
+    },
+    {
+     "src": "S17",
+     "quote": "in 116 patients, of whom 89 with mastocytosis-related organ damage were eligible for inclusion in the primary efficacy population"
+    },
+    {
+     "src": "S17",
+     "quote": "The overall response rate was 60% (95% confidence interval [CI], 49 to 70); 45% of the patients had a major response"
+    },
+    {
+     "src": "S27",
+     "quote": "We conducted a phase II trial of midostaurin 100 mg twice daily, administered as 28-day cycles, in 26 patients"
+    },
+    {
+     "src": "S27",
+     "quote": "With median follow-up of 10 years, no unexpected toxicities emerged. These data establish the durable activity and tolerability of midostaurin in advanced SM."
+    },
+    {
+     "src": "S16",
+     "quote": "most responses are partial and/or not sustained"
+    },
+    {
+     "src": "S17",
+     "quote": "Dose reduction owing to toxic effects occurred in 56% of the patients"
+    },
+    {
+     "src": "S17",
+     "quote": "The most frequent adverse events were low-grade nausea, vomiting, and diarrhea."
+    },
+    {
+     "src": "S42",
+     "quote": "Cases of interstitial lung disease and pneumonitis, some fatal, have occurred in patients treated with RYDAPT as monotherapy or with chemotherapy."
+    },
+    {
+     "src": "S42",
+     "quote": "RYDAPT may cause fetal harm when administered to a pregnant woman."
+    }
+   ],
+   "name": "Midostaurin (Rydapt)",
+   "use": "Adults with aggressive SM, SM with an associated blood cancer, or mast cell leukaemia",
+   "watch": "Nausea, vomiting and diarrhoea are common. Doses were lowered in 56% of people. Lung inflammation has occurred, sometimes fatal. May harm an unborn baby.",
+   "standing": "Approved"
+  },
+  {
+   "text": "In a small study of twenty people, it did not help those with the D816V change, but it occasionally helped a lot in people without it.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "Adult patients with aggressive systemic mastocytosis without the D816V c-Kit mutation or with c-Kit mutational status unknown."
+    },
+    {
+     "src": "S23",
+     "quote": "Twenty patients with SM were enrolled during 2003-2005 in phase II clinical trial with imatinib mesylate (400mg daily)"
+    },
+    {
+     "src": "S23",
+     "quote": "Our study confirms that imatinib therapy does not result in appreciable clinical activity in patients with D816V mutation-positive SM, but may result in a significant benefit in occasional patient with D816V mutation-negative SM."
+    },
+    {
+     "src": "S43",
+     "quote": "Edema and severe fluid retention have occurred."
+    },
+    {
+     "src": "S43",
+     "quote": "Cardiogenic shock/left ventricular dysfunction has been associated with the initiation of imatinib mesylate in patients with conditions associated with high eosinophil levels (e.g., HES, MDS/MPD, and ASM)."
+    }
+   ],
+   "name": "Imatinib",
+   "use": "Adults with aggressive SM without the D816V KIT change, or whose KIT status is unknown",
+   "watch": "Swelling and fluid build-up. Heart problems have been linked to starting it in conditions with high eosinophils (a type of white blood cell), including aggressive SM.",
+   "standing": "Approved"
+  },
+  {
+   "text": "An H2 antihistamine. Its FDA label lists it for stomach acid over-production in conditions including systemic mastocytosis.",
+   "evidence": [
+    {
+     "src": "S45",
+     "quote": "The treatment of pathological hypersecretory conditions (i.e., Zollinger-Ellison Syndrome, systemic mastocytosis, multiple endocrine adenomas)."
+    },
+    {
+     "src": "S45",
+     "quote": "Gynecomastia has been reported in patients treated for 1 month or longer. In patients being treated for pathological hypersecretory states, this occurred in about 4% of cases"
+    },
+    {
+     "src": "S45",
+     "quote": "Reversible confusional states, e.g., mental confusion, agitation, psychosis, depression, anxiety, hallucinations, disorientation, have been reported predominantly, but not exclusively, in severely ill patients."
+    }
+   ],
+   "name": "Cimetidine",
+   "use": "Too much stomach acid in conditions including systemic mastocytosis",
+   "watch": "Breast swelling in about 4% of people treated for acid over-production. Reversible confusion, mostly in very ill people.",
+   "standing": "Approved"
+  },
+  {
+   "text": "An H2 antihistamine. Its FDA label lists it for stomach acid over-production in conditions including systemic mastocytosis.",
+   "evidence": [
+    {
+     "src": "S46",
+     "quote": "The treatment of pathological hypersecretory conditions (e.g., Zollinger-Ellison syndrome and systemic mastocytosis)."
+    },
+    {
+     "src": "S46",
+     "quote": "Headache, sometimes severe, seems to be related to administration of ranitidine."
+    }
+   ],
+   "name": "Ranitidine",
+   "use": "Too much stomach acid in conditions including systemic mastocytosis",
+   "watch": "Headache, sometimes severe.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Reduces stomach acid. One review describes these medicines as useful for people whose main symptoms are in the gut.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "proton pump inhibitors (eg omeprazole)"
+    },
+    {
+     "src": "S16",
+     "quote": "Proton pump inhibitors are useful for patients with predominant gastrointestinal symptoms."
+    },
+    {
+     "src": "S44",
+     "quote": "Long-term and multiple daily dose PPI therapy may be associated with an increased risk for osteoporosis-related fractures of the hip, wrist or spine."
+    }
+   ],
+   "name": "Omeprazole (proton pump inhibitor)",
+   "use": "Mainly gut symptoms",
+   "watch": "Long-term use may raise the risk of fractures linked to bone thinning.",
+   "standing": "In use"
+  },
+  {
+   "text": "One team usually starts with H1 and H2 antihistamines, then adds montelukast and mast cell stabilisers if symptoms continue. Several medicines are often needed.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Anti-mediator medications include sedating H1-antihistamines (eg diphenhydramine), non-sedating H1-antihistamines (eg cetirizine), H2-antihistamines (eg ranitidine), MC stabilizers such as cromoglicic acid or ketotifen, leukotriene inhibitors (eg montelukast), proton pump inhibitors (eg omeprazole), corticosteroids, non-steroidal anti-inflammatory drugs (in select cases), and anti-IgE monoclonal antibodies (omalizumab)."
+    },
+    {
+     "src": "S16",
+     "quote": "In our practice, we typically start with H1 and H2 receptor blockers, followed by montelukast and MC stabilizers if symptoms persist."
+    },
+    {
+     "src": "S16",
+     "quote": "Many of the symptom-directed medications, such as antihistamines, have a short pharmacodynamic effect, necessitating frequent dosing and require a high daily pill burden that reduces adherence."
+    }
+   ],
+   "name": "Other symptom medicines (antihistamines, montelukast, mast cell stabilisers, omalizumab)",
+   "use": "Controlling symptoms caused by mast cell chemicals",
+   "watch": "Many need frequent doses, which means a lot of pills and can make them hard to keep taking.",
+   "standing": "In use"
+  },
+  {
+   "text": "A mast cell stabiliser taken by mouth. In a small trial of 11 people, it clearly helped gut symptoms compared with a dummy pill. An older study in 5 people reported marked improvement in itching, flushing, gut symptoms and thinking problems in 15 of 18 treatment periods.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "A multicenter, double-blind, placebo-controlled trial of the efficacy of oral cromolyn sodium (200 mg orally four times per day) was conducted in 11 patients with systemic mastocytosis"
+    },
+    {
+     "src": "S5",
+     "quote": "When the symptom scores were analyzed separately for gastrointestinal manifestations of disease (diarrhea, abdominal pain, nausea, and vomiting), cromolyn sodium treatment was significantly beneficial relative to placebo (p less than 0.02), whereas the benefit for nongastrointestinal manifestations did not reach statistical significance."
+    },
+    {
+     "src": "S19",
+     "quote": "A double-blind crossover study of the efficacy of disodium cromoglycate given by mouth to control the cutaneous, gastrointestinal and central-nervous-system manifestations of systemic mastocytosis was carried out in five patients"
+    },
+    {
+     "src": "S19",
+     "quote": "In 15 of 18 trials, disodium cromoglycate produced marked amelioration of the clinical manifestations of pruritus, whealing, flushing, diarrhea, abdominal pain and disorders of cognitive function."
+    }
+   ],
+   "name": "Oral cromolyn sodium (sodium cromoglicate)",
+   "use": "Mast cell symptoms, especially in the gut",
+   "watch": "The benefit for symptoms outside the gut was not proven in the 11-person trial. Both trials were very small.",
+   "standing": "In use"
+  },
+  {
+   "text": "A medicine that reduces mast cell numbers. In a small study of ten people with severe SM, all improved in signs, symptoms and mast cell tests, but none had a complete remission.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Cladribine continues to have a role for MC debulking"
+    },
+    {
+     "src": "S7",
+     "quote": "cladribine has broad therapeutic activity, with particular utility when rapid MC debulking is indicated; the main toxicity is myelosuppression."
+    },
+    {
+     "src": "S18",
+     "quote": "Ten patients with SM with severe symptoms were treated."
+    },
+    {
+     "src": "S18",
+     "quote": "All responded concerning signs, symptoms, and mast cell parameters (serum tryptase and urinary histamine metabolite excretion), although none achieved a complete remission."
+    },
+    {
+     "src": "S18",
+     "quote": "Side effects were mainly related to bone marrow suppression."
+    }
+   ],
+   "name": "Cladribine",
+   "use": "Reducing mast cell numbers, especially when this is needed quickly",
+   "watch": "Lowers blood counts by suppressing the bone marrow.",
+   "standing": "In use"
+  },
+  {
+   "text": "Bone-strengthening medicines. In 9 people with osteoporosis, spine bone density rose by 11.1% with no new spine fractures.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "In nine patients with osteoporosis and bisphosphonate therapy, mean lumbar spine BMD increased from 0.83 to 0.92 g/cm(2) (+11.1%; ie, +2.05% per year) without recurrence of vertebral fracture."
+    },
+    {
+     "src": "S26",
+     "quote": "Sequential BMD assessments were performed in nine patients treated with bisphosphonate"
+    }
+   ],
+   "name": "Bisphosphonates",
+   "use": "Osteoporosis caused by SM",
+   "watch": "The evidence comes from only 9 people.",
+   "standing": "In use"
+  },
+  {
+   "text": "A tablet chemotherapy with modest usefulness in this setting.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Treatment of SM-AHNMD is governed primarily by the non-MC neoplasm; hydroxyurea has modest utility in this setting"
+    }
+   ],
+   "name": "Hydroxyurea",
+   "use": "SM with an associated blood cancer",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A transplant of blood-forming cells from a donor. One review describes it as the only possible cure for advanced SM.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Allogeneic stem cell transplant can be considered in such patients, or in those with relapsed/refractory advanced SM."
+    },
+    {
+     "src": "S11",
+     "quote": "no curative therapy is available for these patients except possible allogeneic hematopoietic stem cell transplantation"
+    }
+   ],
+   "name": "Allogeneic stem cell transplant",
+   "use": "Advanced SM that has come back or not responded to treatment",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study including 33 people with SM, 33% responded, mostly with symptom relief. It did not clear the disease in people with the D816V change.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "including SM (n = 33; 28 KIT-D816V positive). Results The overall response rate to dasatinib in patients with SM was 33%."
+    },
+    {
+     "src": "S21",
+     "quote": "dasatinib therapy may benefit a selected group of SM patients, primarily by improving their symptoms, but it does not eliminate the disease in the patients with KIT-D816V mutation."
+    },
+    {
+     "src": "S16",
+     "quote": "dasatinib was not developed further for the treatment of mastocytosis."
+    }
+   ],
+   "name": "Dasatinib",
+   "use": "Tested for SM",
+   "watch": "Not developed further for mastocytosis.",
+   "standing": "Stopped"
+  },
+  {
+   "text": "Being tested in the Apex study (advanced SM) and the Summit study (indolent or smouldering SM).",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "This is an open-label, two-part Phase 2 study investigating CGT9486 for the treatment of patients with Advanced Systemic Mastocytosis (AdvSM)"
+    },
+    {
+     "src": "S40",
+     "quote": "comparing the safety and efficacy of bezuclastinib (CGT9486) plus best supportive care (BSC) with placebo plus BSC in patients with nonadvanced systemic mastocytosis (NonAdvSM), including indolent systemic mastocytosis and smoldering systemic mastocytosis, whose symptoms are not adequately controlled by BSC"
+    }
+   ],
+   "name": "Bezuclastinib",
+   "use": "Advanced SM, and indolent or smouldering SM not controlled by usual care",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Being compared with a dummy pill in the HARBOR study.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "comparing the efficacy and safety of elenestinib (BLU-263) + symptom directed therapy (SDT) with placebo + SDT in participants with indolent systemic mastocytosis (ISM) whose symptoms are not adequately controlled by SDT"
+    }
+   ],
+   "name": "Elenestinib",
+   "use": "Indolent SM not controlled by symptom medicines",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A KIT inhibitor that one review described as being studied in ongoing clinical trials in advanced SM.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "the efficacy and safety of second-generation agents, such as the switch-control inhibitor ripretinib (DCC-2618) and the D816V-selective inhibitor avapritinib (BLU-285) are being further defined in ongoing clinical trials"
+    }
+   ],
+   "name": "Ripretinib",
+   "use": "Advanced SM",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An early study is testing whether this combination is safe, aiming to treat both parts of the disease.",
+   "evidence": [
+    {
+     "src": "S32",
+     "quote": "Using a combination approach to treat both aspects of the disease has the potential to provide enhanced disease control; however, overlapping toxicity is a concern. In this study, investigators aim to study the safety and tolerability of combined avapritinib and decitabine for the treatment of SM-AHN."
+    }
+   ],
+   "name": "Avapritinib with decitabine",
+   "use": "SM with an associated blood cancer",
+   "watch": "Overlapping side effects are a concern.",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "The KIT changes in mastocytosis are described as 'somatic', meaning they arise in the body's cells during life rather than being inherited.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Activating somatic mutations occur in different KIT domains, and exhibit considerable tissue specificity."
+    }
+   ],
+   "q": "Was the KIT gene change there from birth?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Symptoms can be set off by temperature changes, exercise or stress. Some pain medicines, such as NSAIDs and opiates, may make mast cells release more histamine. Symptoms can limit daily activities and quality of life.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "In some patients MC mediator release is elicited by minimal triggers such as temperature changes, exercise, or emotional stress."
+    },
+    {
+     "src": "S16",
+     "quote": "Ironically, some of the same medications used to treat symptoms (eg NSAIDS and opiate analgesics) may increase histamine release from mutated MCs."
+    },
+    {
+     "src": "S16",
+     "quote": "For these reasons substantial morbidity, diminished quality of life, and inability to perform activities of daily living are common."
+    }
+   ],
+   "title": "Daily life and triggers"
+  },
+  {
+   "text": "Memory problems, anxiety and depression can be part of the condition. Interferon treatment can also cause depression.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Many patients have bone and muscle pain, as well as neuropsychiatric disturbances such as memory impairment, anxiety, and depression."
+    },
+    {
+     "src": "S16",
+     "quote": "In the case of interferon-α, one-third of patients experience depression"
+    }
+   ],
+   "title": "Mental health"
+  },
+  {
+   "text": "Avapritinib and midostaurin may harm an unborn baby. Effective contraception is advised during treatment and for 6 weeks after avapritinib or 4 months after midostaurin. Interferon-α is one of the few treatments that may be used safely in pregnancy.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "AYVAKIT can cause fetal harm when administered to a pregnant woman."
+    },
+    {
+     "src": "S42",
+     "quote": "RYDAPT may cause fetal harm when administered to a pregnant woman."
+    },
+    {
+     "src": "S41",
+     "quote": "Advise females of reproductive potential to use effective contraception during treatment with AYVAKIT and for 6 weeks after the final dose."
+    },
+    {
+     "src": "S42",
+     "quote": "Advise females of reproductive potential to use effective contraception during treatment with RYDAPT and for 4 months after the last dose."
+    },
+    {
+     "src": "S16",
+     "quote": "except during pregnancy, when interferon-α is one of few agents that may be used safely"
+    }
+   ],
+   "title": "Pregnancy and planning a family"
+  },
+  {
+   "text": "Animal studies suggest avapritinib may affect fertility in both women and men.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "Based on findings from animal studies, AYVAKIT may impair female fertility."
+    },
+    {
+     "src": "S41",
+     "quote": "Based on findings from animal studies, AYVAKIT may impair male fertility."
+    }
+   ],
+   "title": "Fertility"
+  },
+  {
+   "text": "Bone thinning is common in adults with SM. Treating osteoporosis is one of the main goals of care in indolent SM.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "Osteoporosis is the most prevalent bone manifestation in SM (31%)."
+    },
+    {
+     "src": "S6",
+     "quote": "Treatment goals for ISM patients are primarily directed toward anaphylaxis prevention/symptom control/osteoporosis treatment."
+    }
+   ],
+   "title": "Bones and getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Who might benefit from imatinib?",
+   "a": {
+    "text": "Earlier guideline updates said imatinib can help people with an imatinib-sensitive KIT change or people without the KIT D816 change.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "Imatinib has a therapeutic role in the presence of an imatinib-sensitive KIT mutation or in KITD816-unmutated patients."
+     }
+    ]
+   },
+   "b": {
+    "text": "The newest guideline update says imatinib helps only the rare person with an imatinib-sensitive KIT change.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "Imatinib has a therapeutic role only in the rare patient with an imatinib-sensitive KIT mutation."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does imatinib work when the KIT D816V change is present?",
+   "a": {
+    "text": "One study reported that 11 of 14 people with the D816V change responded to imatinib. Reviewers said the reason for this difference from other studies is unclear.",
+    "evidence": [
+     {
+      "src": "S16",
+      "quote": "In another study 11 of 14 KIT D816V SM patients (five with ASM or SSM and nine with ISM) responded to imatinib 400 mg daily."
+     },
+     {
+      "src": "S16",
+      "quote": "The reason for the stark discrepancy between these results and other studies remains unclear."
+     }
+    ]
+   },
+   "b": {
+    "text": "A small trial of twenty people found imatinib had no meaningful effect in people with the D816V change.",
+    "evidence": [
+     {
+      "src": "S23",
+      "quote": "Twenty patients with SM were enrolled during 2003-2005 in phase II clinical trial with imatinib mesylate (400mg daily)"
+     },
+     {
+      "src": "S23",
+      "quote": "Our study confirms that imatinib therapy does not result in appreciable clinical activity in patients with D816V mutation-positive SM"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How useful is interferon-alpha?",
+   "a": {
+    "text": "Earlier guideline updates said interferon-α can control symptoms in many organs, though it is poorly tolerated.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "interferon-α (±corticosteroids) can control dermatological, hematological, gastrointestinal, skeletal and mediator-release symptoms, but is hampered by poor tolerability"
+     }
+    ]
+   },
+   "b": {
+    "text": "The newest guideline update says its role is shrinking now that KIT inhibitors are available.",
+    "evidence": [
+     {
+      "src": "S6",
+      "quote": "interferon-α has a diminishing role in the TKI era."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "After diagnosis",
+   "qs": [
+    "Which type of systemic mastocytosis is this, and what does that mean for us?",
+    "Which tests were used, and are any more needed?",
+    "Were other gene changes looked for, and what did they show?",
+    "What should we do if a severe reaction happens?"
+   ]
+  },
+  {
+   "when": "Choosing treatment",
+   "qs": [
+    "What is the main goal of treatment in this case?",
+    "What are the options, and what are the main side effects of each?",
+    "How will we know if a treatment is working?",
+    "Is there a clinical trial that might be suitable?"
+   ]
+  },
+  {
+   "when": "Ongoing care",
+   "qs": [
+    "How often will check-ups and blood tests be needed?",
+    "Should bone health be checked, and how?",
+    "Which medicines, foods or situations should we be careful with?",
+    "Who should we contact out of hours if symptoms change?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "In people with SM plus a second myeloid cancer that carries many gene changes, it is not clear how well avapritinib on its own treats that second cancer.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "its efficacy as monotherapy against a multimutated AMN disease component in SM-AMN patients remains unclear."
+    }
+   ]
+  },
+  {
+   "text": "More data are needed on long-term responses to avapritinib and its long-term side effects. Why it can affect memory is not yet understood.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "more data are needed to assess long-term responses and adverse effects of this novel TKI."
+    },
+    {
+     "src": "S16",
+     "quote": "The mechanism of this has not been elucidated."
+    }
+   ]
+  },
+  {
+   "text": "Cladribine and interferon-α have not been compared directly, and the best dose and schedule for cladribine are not known.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Other options for MC cytoreduction include cladribine or interferon-α, although head-to-head comparisons are lacking."
+    },
+    {
+     "src": "S18",
+     "quote": "The optimal dose and schedule need to be explored."
+    }
+   ]
+  },
+  {
+   "text": "There is no information on avapritinib use in pregnant women.",
+   "evidence": [
+    {
+     "src": "S41",
+     "quote": "There are no available data on AYVAKIT use in pregnant women."
+    }
+   ]
+  },
+  {
+   "text": "Because the condition is rare, how it changes over time is not well understood. Registries are collecting information to learn more.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "considering the rarity of the disease and limited understanding of its progression, this observational study aims to analyze epidemiological, clinical, genetic, immunohistochemical, and laboratory characteristics of patients with mastocytosis"
+    }
+   ]
+  }
+ ]
+}

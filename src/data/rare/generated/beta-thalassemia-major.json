@@ -1,0 +1,1621 @@
+{
+ "orpha": "231214",
+ "slug": "beta-thalassemia-major",
+ "name": "Beta-thalassemia major",
+ "synonyms": [
+  "Beta transfusion dependent thalassemia",
+  "Beta-TDT",
+  "Cooley anemia",
+  "Mediterranean anemia"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:231214",
+   "url": "https://www.orpha.net/en/disease/detail/231214",
+   "kind": "orphanet"
+  },
+  "S3": {
+   "label": "Musallam 2013: Cross-talk between available guidelines for the management of patients with beta-thalassemia major",
+   "url": "https://doi.org/10.1159/000345734",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Langhi 2016: Guidelines on Beta-thalassemia major - regular blood transfusion therapy: Associação Brasileira de Hematologia, Hemoterapia e Terapia Celular: project guidelines: Associação Médica Brasileira - 2016",
+   "url": "https://doi.org/10.1016/j.bjhh.2016.09.003",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Qari 2013: Regional consensus opinion for the management of Beta thalassemia major in the Arabian Gulf area",
+   "url": "https://doi.org/10.1186/1750-1172-8-143",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Bandyopadhyay 2013: Conservative management of Beta-thalassemia major cases in the sub-division level hospital of rural West Bengal, India",
+   "url": "https://doi.org/10.4103/0976-9668.107269",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "William 2021: Comprehensive management of refractory autoimmune hemolytic anemia in pediatric beta-thalassemia major patient: A case report",
+   "url": "https://doi.org/10.1016/j.amsu.2021.102853",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Koohi 2019: Cardiac complications and iron overload in beta thalassemia major patients-a systematic review and meta-analysis",
+   "url": "https://doi.org/10.1007/s00277-019-03618-w",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Arian 2019: Health-related quality of life (HRQoL) in beta-thalassemia major (β-TM) patients assessed by 36-item short form health survey (SF-36): a meta-analysis",
+   "url": "https://doi.org/10.1007/s11136-018-1986-1",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "de 2016: Current and future alternative therapies for beta-thalassemia major",
+   "url": "https://doi.org/10.1016/j.bj.2015.10.001",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Russo 2019: Arrhythmias and Sudden Cardiac Death in Beta-Thalassemia Major Patients: Noninvasive Diagnostic Tools and Early Markers",
+   "url": "https://doi.org/10.1155/2019/9319832",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Ehsan 2020: Prevalence of Transfusion Transmissible Infections in Beta-Thalassemia Major Patients in Pakistan: A Systematic Review",
+   "url": "https://doi.org/10.7759/cureus.10070",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Jaafari 2022: Prevalence of Depression among Iranian Patients with Beta-Thalassemia Major: A Systematic Review and Meta-analysis",
+   "url": "https://doi.org/10.30476/ijms.2020.85941.1557",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Einy 2016: Orthodontic Consideration in Patients with Beta-Thalassemia Major: Case Report and Literature Review",
+   "url": "https://doi.org/10.17796/1053-4628-40.3.241",
+   "kind": "review"
+  },
+  "S19": {
+   "label": "Pennell 2006: Randomized controlled trial of deferiprone or deferoxamine in beta-thalassemia major patients with asymptomatic myocardial siderosis",
+   "url": "https://doi.org/10.1182/blood-2005-07-2948",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Galanello 2006: Phase II clinical evaluation of deferasirox, a once-daily oral chelating agent, in pediatric patients with beta-thalassemia major",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17018383/",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Scalone 2008: Costs, quality of life, treatment satisfaction and compliance in patients with beta-thalassemia major undergoing iron chelation therapy: the ITHACA study",
+   "url": "https://doi.org/10.1185/03007990802160834",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Elalfy 2015: Efficacy and safety of a novel combination of two oral chelators deferasirox/deferiprone over deferoxamine/deferiprone in severely iron overloaded young beta thalassemia major patients",
+   "url": "https://doi.org/10.1111/ejh.12507",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Italia 2009: Response to hydroxyurea in beta thalassemia major and intermedia: experience in western India",
+   "url": "https://doi.org/10.1016/j.cca.2009.06.019",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Daar 2006: Combined therapy with desferrioxamine and deferiprone in beta thalassemia major patients with transfusional iron overload",
+   "url": "https://doi.org/10.1007/s00277-005-0075-z",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Pathare 2010: Deferasirox (Exjade) significantly improves cardiac T2* in heavily iron-overloaded patients with beta-thalassemia major",
+   "url": "https://doi.org/10.1007/s00277-009-0838-z",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Galambrun 2013: French multicenter 22-year experience in stem cell transplantation for beta-thalassemia major: lessons and future directions",
+   "url": "https://doi.org/10.1016/j.bbmt.2012.08.005",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Pennell 2015: Sustained improvements in myocardial T2* over 2 years in severely iron-overloaded patients with beta thalassemia major treated with deferasirox or deferoxamine",
+   "url": "https://doi.org/10.1002/ajh.23876",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Yengil 2014: Anxiety, depression and quality of life in patients with beta thalassemia major and their caregivers",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25232402/",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "NCT06734520: Clinical Study of Super Transplantation in the Treatment of Severe β-thalassemia",
+   "url": "https://clinicaltrials.gov/study/NCT06734520",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Beta-thalassaemia major is an inherited blood condition. Both beta-globin genes are changed, so the body makes far too little beta-globin, part of haemoglobin, which leads to severe anaemia. People with it usually need regular blood transfusions for life and medicines to remove extra iron; a stem cell transplant is the only proven cure.",
+  "evidence": [
+   {
+    "src": "S4",
+    "quote": "Beta-thalassemia syndromes are a group of inherited disorders characterized by a genetic deficiency in the synthesis of beta globin chains."
+   },
+   {
+    "src": "S4",
+    "quote": "In beta-thalassemia major (i.e. homozygous beta-thalassemia), the production of beta-globin chains is greatly impaired because both beta globin genes are mutated."
+   },
+   {
+    "src": "S4",
+    "quote": "These point or, more rarely, deletion mutations cause improper synthesis of beta-globin, a component of hemoglobin, resulting in anemia."
+   },
+   {
+    "src": "S4",
+    "quote": "The intense imbalance of globin chain synthesis (alpha ≫ beta) results in ineffective erythropoiesis and severe hypochromic microcytic anemia."
+   },
+   {
+    "src": "S4",
+    "quote": "The recommended treatment for beta-thalassemia major involves regular red blood cell transfusions throughout life"
+   },
+   {
+    "src": "S6",
+    "quote": "The mainstay of managing the beta-thalassemia major cases is by repeated blood transfusion and associated iron chelation therapy to reduce complication."
+   },
+   {
+    "src": "S11",
+    "quote": "HSCT is currently the only treatment shown to provide an effective, definitive cure for β-thalassemia."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Beta-thalassaemia major (also called transfusion-dependent beta-thalassaemia or Cooley anaemia) is inherited in an autosomal recessive way. Both beta-globin genes are affected. The resulting excess of alpha chains leads to ineffective erythropoiesis (the bone marrow makes red cells that fail) and severe hypochromic microcytic anaemia. Infants are well at birth. Anaemia usually begins after 6 months of age, once the switch from fetal to adult haemoglobin fails.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Beta-thalassemia major. ORPHA:231214. Also called: Beta transfusion dependent thalassemia; Beta-TDT; Cooley anemia; Mediterranean anemia."
+    },
+    {
+     "src": "S4",
+     "quote": "It is inherited as an autosomal recessive disease; however dominant mutations have also been reported."
+    },
+    {
+     "src": "S4",
+     "quote": "In beta-thalassemia major (i.e. homozygous beta-thalassemia), the production of beta-globin chains is greatly impaired because both beta globin genes are mutated."
+    },
+    {
+     "src": "S4",
+     "quote": "The intense imbalance of globin chain synthesis (alpha ≫ beta) results in ineffective erythropoiesis and severe hypochromic microcytic anemia."
+    },
+    {
+     "src": "S5",
+     "quote": "These patients are well at birth, and the clinical picture will start after the fetal Hb (Hb F) switch to adult Hb (Hb A) fails because there is no β-chain produced, leading to anemia, which usually starts after 6 months of age."
+    }
+   ]
+  },
+  {
+   "text": "One guideline advises starting transfusions when Hb is below 7 g/dL on two occasions more than two weeks apart, once other causes such as infection, folic acid deficiency and blood loss have been excluded. Clinical criteria such as facial changes, poor growth, spontaneous fractures or extramedullary haematopoiesis can also justify starting. Transfusions are then given every 2 to 5 weeks to keep pre-transfusion Hb at 9 to 10.5 g/dL, or 11 to 12 g/dL where there are heart complications, with post-transfusion Hb below 15 g/dL. Red-cell phenotyping (at least C, c, D, E, e and Kell) should be done before transfusion starts, and leucodepleted red cells are recommended for all patients.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The decision to start transfusion therapy in patients with confirmed diagnosis of beta-thalassemia should be based on the presence of severe anemia with hemoglobin (Hb) levels < 7 g/dL on two occasions at an interval of more than two weeks."
+    },
+    {
+     "src": "S4",
+     "quote": "All other possible contributing factors such as infections, folic acid deficiency, coinheritance of glucose-6-phosphate dehydrogenase (G6PD) deficiency and blood loss must be discarded."
+    },
+    {
+     "src": "S4",
+     "quote": "However, any of the following clinical criteria, regardless of the Hb level (>7 g/dL) should be considered: facial changes, poor growth, spontaneous fractures and clinically significant extramedullary hematopoiesis."
+    },
+    {
+     "src": "S4",
+     "quote": "Transfuse every 2–5 weeks, maintaining the pre-transfusion hemoglobin level from 9–10.5 g/dL or higher (11–12 g/dL) for patients with cardiac complications. Keep post-transfusion hemoglobin levels below 15 g/dL."
+    },
+    {
+     "src": "S4",
+     "quote": "Before starting transfusion therapy, the patient's blood type must be determined as well as red blood cell phenotyping for at least the C, c, D, E, e, and Kell antigens"
+    },
+    {
+     "src": "S4",
+     "quote": "The use of packed washed leukocyte depleted/filtered red blood cells is recommended for all patients."
+    }
+   ]
+  },
+  {
+   "text": "Iron overload from transfusions, together with increased absorption of iron from the gut, can cause complications in the heart, liver and endocrine glands. Monitoring uses serum ferritin and MRI of the liver and heart, alongside tests of heart, liver and hormone function. The three main chelators are deferoxamine, deferiprone and deferasirox. A meta-analysis covering 26,893 patients found cardiac iron overload in 25% and cardiac complications in 42%. A comparison of the TIF, US, Canadian, UK, Italian and Australian guidelines found broad agreement, but more variation in chelation recommendations.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In addition to the transfused iron, thalassemia patients absorb more iron than normal individuals."
+    },
+    {
+     "src": "S5",
+     "quote": "High iron concentration load can cause complications due to iron deposition in organs such as the heart, liver, and endocrine glands."
+    },
+    {
+     "src": "S5",
+     "quote": "Parameters used to monitor iron load include serum ferritin, liver biopsy, and MRI assessment of liver and cardiac iron, in conjunction with functional testing such as echocardiography, liver function test, and measures of endocrine function."
+    },
+    {
+     "src": "S5",
+     "quote": "There are 3 main available chelators: deferoxamine, deferiprone, and deferasirox"
+    },
+    {
+     "src": "S9",
+     "quote": "One hundred forty-two studies were included. The total number of patients included was 26,893."
+    },
+    {
+     "src": "S9",
+     "quote": "the overall prevalence of cardiac iron overload/myocardial sidoresis (T2* < 20 ms) and cardiac complications in thalassemia major patients in the worldwide was 25% (95% CI 22-28%) and 42% (95% CI 37-46%), respectively."
+    },
+    {
+     "src": "S3",
+     "quote": "The evaluated guidelines included the Thalassaemia International Federation, US, Canadian, UK, Italian and Australian guidelines."
+    },
+    {
+     "src": "S3",
+     "quote": "We did not identify differences warranting concern, although minor differences in iron overload assessment strategy and more notable variations in the recommendations for iron chelation therapy were observed."
+    }
+   ]
+  },
+  {
+   "text": "Other complications include endocrinopathies (growth delay, impaired sexual maturation and hypogonadism, diabetes, and thyroid, parathyroid and pituitary failure), liver fibrosis and cirrhosis, bone disease from marrow expansion, hypersplenism, red-cell alloimmunisation, and transfusion-transmitted infection. In a systematic review from Pakistan (14 studies, 3786 patients), hepatitis C seroprevalence was 26%.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Regular transfusion therapy leads to complications related to iron overload, including endocrine manifestations (delayed growth, impaired sexual maturation, diabetes mellitus and parathyroid, thyroid, pituitary and, less commonly, adrenal insufficiency), dilated cardiomyopathy, liver fibrosis and cirrhosis."
+    },
+    {
+     "src": "S5",
+     "quote": "Hypogonadism is a common complication that occurs due to a high iron burden"
+    },
+    {
+     "src": "S5",
+     "quote": "due to the expansion of erythroid bone marrow, which widens the marrow spaces, attenuates the cortex and produces osteoporosis."
+    },
+    {
+     "src": "S5",
+     "quote": "Hypersplenism is another complication in patients who have either thalassemia major or thalassemia intermedia, leading to compromised immune function."
+    },
+    {
+     "src": "S4",
+     "quote": "The development of one or more specific anti-red blood cell antibodies (alloimmunization) is an important complication of regular transfusion therapy."
+    },
+    {
+     "src": "S14",
+     "quote": "Frequent blood transfusions in these patients increase their risk of acquiring TTIs compared to the general population."
+    },
+    {
+     "src": "S14",
+     "quote": "We performed a systematic literature search to identify studies related to the TTIs and transfusion-related infections in Pakistan from January 1, 2010, to January 31, 2020."
+    },
+    {
+     "src": "S14",
+     "quote": "Analysis of 14 studies (n = 3786) showed the seroprevalence of hepatitis B virus (HBV) of 3.13% (0.66% to 7.4%) and hepatitis C virus (HCV) of 26% (5.56% to 68.2%)."
+    }
+   ]
+  },
+  {
+   "text": "Allogeneic haematopoietic stem cell transplantation is the only proven cure, but it carries risk and few patients have a matched donor. In a French series of 108 patients, use of antithymocyte globulin was linked with a fall in graft rejection from 35% to 10%. Gene therapy is still experimental. New drug treatments are being tested, but none is yet in common use for the major form.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "HSCT is currently the only treatment shown to provide an effective, definitive cure for β-thalassemia. However, this procedure remains risky and histocompatible donors are identified for only a small fraction of patients."
+    },
+    {
+     "src": "S28",
+     "quote": "Between December 1985 and December 2007, 108 patients with beta-TM underwent HSCT in 21 different French transplantation centers."
+    },
+    {
+     "src": "S28",
+     "quote": "The use of ATG was associated with a decrease in rejection rate from 35% to 10%."
+    },
+    {
+     "src": "S11",
+     "quote": "New pharmacological compounds are being tested, but none has yet made it into common clinical practice for the treatment of beta-thalassemia major. Gene therapy is in the experimental phase."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "It is usually inherited in an autosomal recessive way. This means a child is affected when both copies of the beta-globin gene are changed. Dominant changes have also been reported.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "It is inherited as an autosomal recessive disease; however dominant mutations have also been reported."
+    },
+    {
+     "src": "S4",
+     "quote": "In beta-thalassemia major (i.e. homozygous beta-thalassemia), the production of beta-globin chains is greatly impaired because both beta globin genes are mutated."
+    }
+   ],
+   "value": "Recessive"
+  },
+  {
+   "text": "Babies are well at birth. Anaemia usually starts after 6 months of age.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "These patients are well at birth, and the clinical picture will start after the fetal Hb (Hb F) switch to adult Hb (Hb A) fails because there is no β-chain produced, leading to anemia, which usually starts after 6 months of age."
+    }
+   ],
+   "value": "After 6 months"
+  },
+  {
+   "text": "Regular transfusions are usually given every 2 to 5 weeks, throughout life.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Transfuse every 2–5 weeks, maintaining the pre-transfusion hemoglobin level from 9–10.5 g/dL or higher (11–12 g/dL) for patients with cardiac complications."
+    },
+    {
+     "src": "S4",
+     "quote": "The recommended treatment for beta-thalassemia major involves regular red blood cell transfusions throughout life"
+    }
+   ],
+   "value": "Every 2 to 5 weeks"
+  },
+  {
+   "text": "A review that pooled results from 26,893 people found extra iron in the heart in about 25% of them. This is why heart checks matter.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The total number of patients included was 26,893."
+    },
+    {
+     "src": "S9",
+     "quote": "the overall prevalence of cardiac iron overload/myocardial sidoresis (T2* < 20 ms) and cardiac complications in thalassemia major patients in the worldwide was 25% (95% CI 22-28%) and 42% (95% CI 37-46%), respectively."
+    }
+   ],
+   "value": "25%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "The iron medicine deferiprone can sometimes cause a sharp fall in infection-fighting white blood cells (agranulocytosis). Experts advise going to the hospital emergency department straight away if a fever develops, for an urgent blood count.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "We recommend giving extensive counseling to the patients, with clear instructions to report to hospital emergency in case of fever and to have an urgent CBC with ANC count."
+    },
+    {
+     "src": "S5",
+     "quote": "Agranulocytosis and neutropenia, gastrointestinal disturbances, arthropathy, increased liver enzyme levels, low plasma zinc level, hepatic fibrosis"
+    }
+   ],
+   "sign": "Fever in someone taking deferiprone"
+  }
+ ],
+ "how": [
+  {
+   "text": "Both copies of the beta-globin gene are changed. Beta-globin is part of haemoglobin, so too little of it is made.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "These point or, more rarely, deletion mutations cause improper synthesis of beta-globin, a component of hemoglobin, resulting in anemia."
+    },
+    {
+     "src": "S4",
+     "quote": "In beta-thalassemia major (i.e. homozygous beta-thalassemia), the production of beta-globin chains is greatly impaired because both beta globin genes are mutated."
+    }
+   ]
+  },
+  {
+   "text": "Without enough beta-globin, the other part of haemoglobin (alpha-globin) builds up inside red cells and clumps together. This damages the cells and they break down.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "This deficit of β-globin chains leads to precipitation of excess α-globin chains resulting in the formation of inclusion bodies, which contribute to hemolysis of red blood cells."
+    }
+   ]
+  },
+  {
+   "text": "The bone marrow cannot make healthy red cells, so severe anaemia develops with small, pale red cells.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The intense imbalance of globin chain synthesis (alpha ≫ beta) results in ineffective erythropoiesis and severe hypochromic microcytic anemia."
+    }
+   ]
+  },
+  {
+   "text": "The bone marrow, where blood is made, expands. This can thin and weaken bones, and the bones of the skull and face can change shape.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "due to the expansion of erythroid bone marrow, which widens the marrow spaces, attenuates the cortex and produces osteoporosis."
+    },
+    {
+     "src": "S5",
+     "quote": "The skull and facial bones are often strikingly abnormal, there is prominent frontal bossing, delayed pneumatization of the sinuses, and marked overgrowth of the maxillae."
+    }
+   ]
+  },
+  {
+   "text": "The body has no way to get rid of extra iron. Iron from transfusions builds up in the heart, liver and hormone glands unless it is removed with medicine.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Since humans have no physiologic mechanism for active elimination of excess iron, patients receiving regular RBC transfusions develop cumulative iron overload and are at risk for iron toxicity"
+    },
+    {
+     "src": "S5",
+     "quote": "High iron concentration load can cause complications due to iron deposition in organs such as the heart, liver, and endocrine glands."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Babies look well at birth.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "These patients are well at birth"
+    }
+   ],
+   "age": "Newborn",
+   "title": "Birth"
+  },
+  {
+   "text": "Symptoms usually appear in the first year of life: growing paleness and anaemia, poor feeding and weight gain, infections and feeling unwell. A few children only show signs between their third and fifth year.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The patients who have severe β-thalassemia develop symptoms in the first year of life with progressive anemia, failure to thrive, poor feeding, intermittent bouts of infection, and general malaise in most cases."
+    },
+    {
+     "src": "S5",
+     "quote": "A few patients might present as late as between the third to fifth year of age"
+    }
+   ],
+   "age": "First year of life",
+   "title": "First year"
+  },
+  {
+   "text": "Transfusions may be needed from as early as six months. Where possible, guidelines advise not delaying regular transfusions beyond the second to third year of life, because of the risk of developing antibodies against donor blood.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The need for transfusions can start as early as six months old."
+    },
+    {
+     "src": "S4",
+     "quote": "When possible, the decision to start regular transfusions should not be delayed until after the second to third year of life, due to the risk of developing several anti-red blood cell antibodies and subsequent difficulty in finding compatible units for transfusion."
+    }
+   ],
+   "age": "From six months of age",
+   "title": "Starting transfusions"
+  },
+  {
+   "text": "In a study of 124 patients at one rural hospital in India, where iron treatment was often hard to keep up, bone problems became more common with age. They affected 3.5% of 1 to 5 year olds and 57.8% of 11 to 15 year olds.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "A cohort of 124 patients of Beta-thalassemia major at the Subdivision Hospital (SDH) of rural West Bengal"
+    },
+    {
+     "src": "S6",
+     "quote": "In our study, we found skeletal abnormality of 3.5% in 1-5 years age group and 16.6% in 6-10 years age group. It increased up to 57.8% in 11-15 years age group."
+    },
+    {
+     "src": "S6",
+     "quote": "The serum ferritin level could not be controlled well as only few patients fully complied with recommended regimen at home."
+    }
+   ],
+   "age": "1 to 15 years",
+   "title": "Childhood"
+  },
+  {
+   "text": "Too much iron can harm hormone glands and lead to slow growth and late puberty. In the same Indian study, this was seen in 21.05% of 11 to 15 year olds.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Iron overload in thalassemia is responsible for dysfunction of many endocrine glands like thyroid, pituitary, and gonads leading to development of stunted growth and delayed puberty. In our study, we found growth failure and delayed puberty in 21.05% cases in the age group 11-15 years."
+    }
+   ],
+   "age": "Teenage years",
+   "title": "Puberty"
+  },
+  {
+   "text": "Heart damage from iron builds up slowly, usually over several decades. Many adults have long-standing bone pain, low bone strength and fractures.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Iron-induced cardiomyopathy is slowly progressive, and it usually takes several decades for clinical or laboratory features of cardiac dysfunction to manifest"
+    },
+    {
+     "src": "S5",
+     "quote": "many transfusion-dependent adult patients with β-thalassemia major and intermedia suffer from long-standing bone pain, low bone mass, and fractures."
+    }
+   ],
+   "age": "Adults",
+   "title": "Adulthood"
+  }
+ ],
+ "body": [
+  {
+   "text": "Iron can weaken the heart muscle, raise pressure in the lungs' blood vessels and cause irregular heartbeats. Problems with how the heart relaxes usually come before problems with how it pumps.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The main cardiac abnormalities reported in patients with thalassemia major and iron overload are left ventricular systolic and diastolic dysfunction, pulmonary hypertension, arrhythmias, and pericarditis."
+    },
+    {
+     "src": "S12",
+     "quote": "Iron overload is the primary factor of cardiac damage resulting in thalassemic cardiomyopathy, in which diastolic dysfunction usually happens before systolic impairment and overt heart failure (HF)."
+    }
+   ],
+   "part": "Heart",
+   "name": "Iron in the heart"
+  },
+  {
+   "text": "Iron in the liver can cause injury and scarring (fibrosis), sometimes within 2 years of starting transfusions. Hepatitis C infection adds to this risk.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "It has been documented that within 2 years of transfusion initiation, hepatocellular injury can occur when the liver iron concentrations exceed normal levels, leading to tissue damage, collagen formation, and portal fibrosis"
+    },
+    {
+     "src": "S5",
+     "quote": "Furthermore, in the presence of infections such as hepatitis C virus infection, there is increased risk of the development of liver fibrogenesis."
+    }
+   ],
+   "part": "Liver",
+   "name": "Liver scarring"
+  },
+  {
+   "text": "Iron can affect growth, sexual development, blood sugar (diabetes) and the thyroid, parathyroid, pituitary and, less often, adrenal glands.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "endocrine manifestations (delayed growth, impaired sexual maturation, diabetes mellitus and parathyroid, thyroid, pituitary and, less commonly, adrenal insufficiency)"
+    }
+   ],
+   "part": "Hormones",
+   "name": "Hormone gland problems"
+  },
+  {
+   "text": "The expanding marrow can change the skull and face, causing a prominent forehead and an overgrown upper jaw. It can also thin bones so they break more easily.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The skull and facial bones are often strikingly abnormal, there is prominent frontal bossing, delayed pneumatization of the sinuses, and marked overgrowth of the maxillae."
+    },
+    {
+     "src": "S5",
+     "quote": "Of equal concern is the thinning of the cortices due to marrow expansion, which often results in pathologic fractures"
+    }
+   ],
+   "part": "Bones and face",
+   "name": "Bone changes"
+  },
+  {
+   "text": "People with the condition can have a particular facial appearance and particular jaw and tooth patterns, which often need orthodontic care.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Beta Thalassemia (βT) patients present a unique facial appearance and specific craniofacial, jaw and dental patterns."
+    },
+    {
+     "src": "S17",
+     "quote": "Although this anomaly often requires orthodontic management, βT patients have received scant attention in the orthodontic and dental literature over the past 50 years."
+    }
+   ],
+   "part": "Teeth and jaw",
+   "name": "Dental and jaw patterns"
+  },
+  {
+   "text": "The spleen can get bigger and overactive (hypersplenism). This is linked with lower white cells and platelets and a greater need for transfusions.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Hypersplenism is another complication in patients who have either thalassemia major or thalassemia intermedia, leading to compromised immune function."
+    },
+    {
+     "src": "S5",
+     "quote": "It is associated with leukopenia, thrombocytopenia, and increased requirement for transfusions."
+    },
+    {
+     "src": "S5",
+     "quote": "Splenomegaly (enlarged spleen) develops in these patients, often requiring a splenectomy, which is conducted to reduce the need for red cell transfusion"
+    }
+   ],
+   "part": "Spleen",
+   "name": "Enlarged spleen"
+  },
+  {
+   "text": "Changes in lung function are common, even in young people who have no symptoms.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Pulmonary impairment is shown in a great proportion of patients, even among asymptomatic young patients"
+    }
+   ],
+   "part": "Lungs",
+   "name": "Lung function"
+  },
+  {
+   "text": "Regular transfusions can lead to antibodies against donor red cells, which can make matching blood harder. Some people make antibodies against their own red cells. In one report this happened in about 5 in 100 people with beta-thalassaemia major.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The development of one or more specific anti-red blood cell antibodies (alloimmunization) is an important complication of regular transfusion therapy."
+    },
+    {
+     "src": "S4",
+     "quote": "due to the risk of developing several anti-red blood cell antibodies and subsequent difficulty in finding compatible units for transfusion"
+    },
+    {
+     "src": "S8",
+     "quote": "Production of autoantibodies against the patient's RBCs leads to increased hemolysis called Autoimmune Hemolytic Anemia (AIHA)."
+    },
+    {
+     "src": "S8",
+     "quote": "The incidence of AIHA in thalassemia beta major with recurrent transfusion is 5 per 100 patients"
+    }
+   ],
+   "part": "Immune system",
+   "name": "Antibodies against donor blood"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Detailed blood typing before the first transfusion helps doctors find antibodies later and choose well-matched blood.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Before starting transfusion therapy, the patient's blood type must be determined as well as red blood cell phenotyping for at least the C, c, D, E, e, and Kell antigens in order to help identify and characterize antibodies in the case of subsequent immunization."
+    }
+   ],
+   "organ": "Blood bank",
+   "test": "Blood group and red cell typing (at least C, c, D, E, e and Kell)",
+   "who": "Everyone about to start transfusions",
+   "start": "Before the first transfusion",
+   "repeat": "Once, before transfusions start"
+  },
+  {
+   "text": "Guidelines advise watching for new antibodies so that unsuitable blood is not given. A Gulf consensus describes doing a full cross-match and antibody screen at every transfusion.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Patients should be monitored for the development of new antibodies to avoid the transfusion of red blood cell units with the corresponding antigens."
+    },
+    {
+     "src": "S5",
+     "quote": "At each transfusion, we do a full cross match and screening for the new antibodies."
+    }
+   ],
+   "organ": "Blood bank",
+   "test": "Cross-match and screening for new antibodies",
+   "who": "Everyone having regular transfusions",
+   "start": "From the start of transfusions",
+   "repeat": "At each transfusion"
+  },
+  {
+   "text": "People starting regular transfusions should be vaccinated against hepatitis A and B, and their CMV status should be checked.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Patients starting regular transfusion regimens should be vaccinated against hepatitis A and B (depending on the age) and their cytomegalovirus status should be assessed."
+    }
+   ],
+   "organ": "Liver and infections",
+   "test": "Hepatitis A and B vaccination and cytomegalovirus (CMV) status",
+   "who": "Everyone starting regular transfusions",
+   "start": "When regular transfusions begin",
+   "repeat": "Once, at the start (vaccination depending on age)"
+  },
+  {
+   "text": "Ferritin gives a rough picture of iron build-up and response to treatment. It can also rise with infection or inflammation.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "It is a valuable method to roughly assess the long-term, overall status of iron overload and to monitor response to chelation therapy."
+    },
+    {
+     "src": "S5",
+     "quote": "It is recommended to know the baseline level of ferritin and to assess the trend by taking serial measurement of serum ferritin every 3 months."
+    },
+    {
+     "src": "S5",
+     "quote": "Serum ferritin is elevated in many other conditions such as infections, inflammation, or malignancy."
+    }
+   ],
+   "organ": "Whole body iron",
+   "test": "Serum ferritin blood test",
+   "who": "People having regular transfusions",
+   "start": "Baseline level, then ongoing",
+   "repeat": "Every 3 months"
+  },
+  {
+   "text": "A yearly MRI measures liver iron without a biopsy. Results should be read alongside standard liver blood tests.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "An annual monitoring of R2 MRI is recommended, which can be extended to every 2 years for patients with normal liver iron or at the lower end of the ideal iron range of less than 7 mg/g dry weight."
+    },
+    {
+     "src": "S5",
+     "quote": "Additionally, liver iron levels should also be correlated with standard liver function tests."
+    }
+   ],
+   "organ": "Liver",
+   "test": "Liver iron MRI (R2)",
+   "who": "People having regular transfusions",
+   "start": "Not stated",
+   "repeat": "Annually; can be extended to every 2 years if liver iron is normal or below 7 mg/g dry weight"
+  },
+  {
+   "text": "A special MRI scan (T2*) measures iron in the heart muscle each year. The Gulf consensus recommends making this scan more widely available.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "MRI has been widely used to annually monitor iron levels in the heart"
+    },
+    {
+     "src": "S5",
+     "quote": "It is recommended to expand this service for thalassemia patients because MRI is a noninvasive, reliable, and accurate method of assessing iron overload."
+    }
+   ],
+   "organ": "Heart",
+   "test": "Heart iron MRI (T2*)",
+   "who": "People having regular transfusions",
+   "start": "Not stated",
+   "repeat": "Annually"
+  },
+  {
+   "text": "Bone strength checks may be needed from puberty onwards.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In thalassemia patients with iron overload, regular assessment of bone density from puberty every 2 years if normal, and annually if abnormal, might be required."
+    }
+   ],
+   "organ": "Bones",
+   "test": "Bone density scan",
+   "who": "People with iron overload",
+   "start": "From puberty",
+   "repeat": "Every 2 years if normal, and annually if abnormal"
+  },
+  {
+   "text": "Lung function problems are found in many people, even young people without symptoms, so regular screening is advised.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Pulmonary impairment is shown in a great proportion of patients, even among asymptomatic young patients, thus, regular screening of pulmonary function should be adopted in the routine clinical follow-up of these patients"
+    }
+   ],
+   "organ": "Lungs",
+   "test": "Lung function tests",
+   "who": "Everyone in routine follow-up",
+   "start": "Not stated",
+   "repeat": "Regularly as part of routine follow-up (no interval given)"
+  },
+  {
+   "text": "A heart scan is advised before and during pregnancy to check how well the heart is working.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "For women who are at high risk of iron overload and who intend to conceive, an echocardiography is recommended before conception and during pregnancy to evaluate cardiac function"
+    }
+   ],
+   "organ": "Heart",
+   "test": "Echocardiogram (heart ultrasound)",
+   "who": "Women at high risk of iron overload who plan to become pregnant",
+   "start": "Before conception",
+   "repeat": "Before conception and during pregnancy"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Diagnosis uses the child's history, an examination and blood tests: a full blood count and blood film showing small, pale red cells, confirmed by haemoglobin electrophoresis (a test that separates the types of haemoglobin).",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The diagnosis of β-thalassemia requires a patient history, physical examination, and confirmatory laboratory tests including complete blood count and blood film morphology, both demonstrating microcytic hypochromic anemia, and confirmation by alkaline Hb electrophoresis"
+    }
+   ]
+  },
+  {
+   "text": "In beta-thalassaemia major, haemoglobin can be as low as 3 to 4 g/dL. Electrophoresis shows no adult haemoglobin (HbA), only fetal haemoglobin (HbF) and HbA2.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Severe anemia with Hb as low as 3-4 g/dL"
+    },
+    {
+     "src": "S5",
+     "quote": "Hb electrophoresis: absent Hb A with remaining as Hb F and Hb A 2"
+    }
+   ]
+  },
+  {
+   "text": "One possible trap: the white cell count can look falsely high, because immature red cells that still have a nucleus are counted as white cells.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "False elevated WBC because of nucleated RBC"
+    }
+   ]
+  },
+  {
+   "text": "A DNA test on a blood sample is the final step. It identifies the exact gene change and can find 'silent' carriers whose ordinary blood tests look normal.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The final step in a diagnostic approach is to perform DNA studies on the genetic material extracted from peripheral blood. This will identify the type of the mutation and help identify the silent carriers"
+    },
+    {
+     "src": "S5",
+     "quote": "Laboratory: normal Hb, RBC indices, and Hb electrophoresis"
+    }
+   ]
+  },
+  {
+   "text": "Before deciding on regular transfusions, doctors check that low haemoglobin is not caused by something else, such as infection, low folic acid, G6PD deficiency or blood loss.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "All other possible contributing factors such as infections, folic acid deficiency, coinheritance of glucose-6-phosphate dehydrogenase (G6PD) deficiency and blood loss must be discarded."
+    }
+   ]
+  },
+  {
+   "text": "Irregular heartbeats can happen without other signs of heart disease when iron has built up in the heart muscle. Careful study of heart tracings (ECGs) and other tests can help spot people at higher risk early.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "arrhythmias or sudden death may be present without signs of cardiac disease and only if myocardial siderosis is present."
+    },
+    {
+     "src": "S12",
+     "quote": "Careful analysis of electrocardiograms and other diagnostic tools may help in early identification of high-risk β -TM patients for arrhythmias and sudden cardiac death."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This is a milder form, with moderate anaemia, that usually does not need regular transfusions in early childhood. Some people make small amounts of HbA, but others look like the major form on testing, and some later need transfusions like people with the major form.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "β-Thalassemia intermedia is a clinical phenotype with moderate anemia and transfusion independence."
+    },
+    {
+     "src": "S5",
+     "quote": "usually used to describe β-thalassemia patients who do not require chronic red cell transfusion in early childhood, although by the second decade of life they may present the same picture as β-thalassemia major"
+    },
+    {
+     "src": "S5",
+     "quote": "Hb electrophoresis or HPLC show different patterns; some patients are able to produce Hb A in small quantities or similar to homozygous β-thalassemia zero where Hb A is absent"
+    }
+   ],
+   "name": "Beta-thalassaemia intermedia"
+  },
+  {
+   "text": "Carriers have one changed gene and mild to moderate anaemia. Their blood test can look like iron deficiency. A raised HbA2 on electrophoresis usually tells them apart.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "β-Thalassemia minor, or thalassemia trait, occurs when the defect is present in only 1 gene"
+    },
+    {
+     "src": "S4",
+     "quote": "beta-thalassemia minor or beta-thalassemia trait which causes mild to moderate microcytic anemia."
+    },
+    {
+     "src": "S5",
+     "quote": "Hb and peripheral morphology similar to iron deficiency state"
+    },
+    {
+     "src": "S5",
+     "quote": "Hb electrophoresis or HPLC show elevated Hb A 2 (except in rare cases will be normal)"
+    }
+   ],
+   "name": "Beta-thalassaemia trait (carrier) and iron deficiency"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Transfusions every 2 to 5 weeks keep haemoglobin at 9 to 10.5 g/dL before each transfusion. This supports normal growth and physical activity and controls the bone marrow in most people.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Transfuse every 2–5 weeks, maintaining the pre-transfusion hemoglobin level from 9–10.5 g/dL or higher (11–12 g/dL) for patients with cardiac complications."
+    },
+    {
+     "src": "S4",
+     "quote": "This transfusion regimen promotes proper growth, allows normal physical activities, adequately inhibits bone marrow activity in most patients and minimizes the accumulation of transfusional iron."
+    },
+    {
+     "src": "S4",
+     "quote": "The objectives of transfusion therapy is to correct anemia, suppress erythropoiesis and inhibit gastrointestinal iron absorption"
+    },
+    {
+     "src": "S4",
+     "quote": "Regular transfusion therapy leads to complications related to iron overload"
+    },
+    {
+     "src": "S4",
+     "quote": "The development of one or more specific anti-red blood cell antibodies (alloimmunization) is an important complication of regular transfusion therapy."
+    }
+   ],
+   "name": "Regular red blood cell transfusions",
+   "use": "To correct anaemia and calm down the overactive bone marrow",
+   "watch": "Over time, iron builds up and antibodies against donor blood can develop.",
+   "standing": "In use"
+  },
+  {
+   "text": "Removing white cells from donor blood is recommended for everyone. It reduces allergic and fever reactions and CMV infection. In one study, antibodies formed in 0.3% of people given filtered blood.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The use of packed washed leukocyte depleted/filtered red blood cells is recommended for all patients to reduce allergic reactions and febrile non-hemolytic transfusion reactions, as well as cytomegalovirus infection."
+    },
+    {
+     "src": "S8",
+     "quote": "A study revealed that RBC antibody formation in the leucodepleted group was 0.3% compared to a range from 2.9% to 37% in the non-leucodepleted group"
+    }
+   ],
+   "name": "Leucodepleted (filtered) red cells",
+   "use": "To make transfusions safer",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "This was the first iron-removing medicine. It is given by slow infusion under the skin or into a vein for 8 to 10 hours a day, 5 to 7 days a week, so it can be hard to keep up.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "For several decades, the only available iron chelator was deferoxamine"
+    },
+    {
+     "src": "S5",
+     "quote": "Administration Subcutaneous or intravenous, 8–10 hrs/day, 5–7 days/wk Oral, 3 times daily Oral, once daily"
+    },
+    {
+     "src": "S5",
+     "quote": "Adverse events Irritation at the infusion site, ocular and auditory disturbances, growth retardation and skeletal changes, allergy, respiratory distress syndrome with higher doses"
+    },
+    {
+     "src": "S5",
+     "quote": "Indication Transfusion iron overload and acute iron overload"
+    }
+   ],
+   "name": "Deferoxamine (Desferal)",
+   "use": "To remove extra iron from transfusions",
+   "watch": "Irritation where it is infused, eye and hearing problems, and effects on growth and bones.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a randomised trial of 61 people already on deferoxamine, switching to deferiprone improved heart iron more over 1 year (27% vs 13%). Its effect on liver iron and ferritin was not clearly different.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "A randomized controlled trial was performed in 61 patients previously maintained on subcutaneous deferoxamine."
+    },
+    {
+     "src": "S19",
+     "quote": "The improvement in myocardial T2(*) was significantly greater for deferiprone than deferoxamine (27% vs 13%; P = .023)."
+    },
+    {
+     "src": "S19",
+     "quote": "Deferiprone monotherapy was significantly more effective than deferoxamine over 1 year in improving asymptomatic myocardial siderosis in beta-thalassemia major."
+    },
+    {
+     "src": "S19",
+     "quote": "The changes in liver iron level (-0.93 mg/g dry weight vs -1.54 mg/g dry weight; P = .40) and serum ferritin level (-181 microg/L vs -466 microg/L; P = .16), respectively, were not significantly different between groups."
+    },
+    {
+     "src": "S26",
+     "quote": "oral iron chelator L(1) at 75 mg kg(-1) day(-1) body weight in three divided doses with food"
+    },
+    {
+     "src": "S5",
+     "quote": "Agranulocytosis and neutropenia, gastrointestinal disturbances, arthropathy, increased liver enzyme levels, low plasma zinc level, hepatic fibrosis"
+    },
+    {
+     "src": "S19",
+     "quote": "The most frequent adverse events were transient gastrointestinal symptoms for deferiprone-treated patients and local reactions at the infusion site for deferoxamine."
+    }
+   ],
+   "name": "Deferiprone (Ferriprox)",
+   "use": "To remove extra iron, taken by mouth in three doses a day",
+   "watch": "A fall in white blood cells (agranulocytosis or neutropenia), stomach upset, joint pain and raised liver enzymes.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of 19 people with heavy iron overload, heart iron improved over 18 months. In a longer study of 74 people, heart iron kept improving over 24 months. In a study of forty children and teenagers it was well tolerated, but the low dose used did not lower their iron.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "Deferasirox (ICL670) is a novel once-daily oral iron chelator developed for the treatment of chronic iron overload from blood transfusions."
+    },
+    {
+     "src": "S27",
+     "quote": "This study monitored cardiac siderosis using T2* MRI in a cohort of 19 heavily iron-overloaded patients with beta-thalassemia major receiving iron chelation therapy with deferasirox over an 18-month period."
+    },
+    {
+     "src": "S27",
+     "quote": "These findings therefore support previous observations that deferasirox is effective in the removal of myocardial iron with concomitant reduction in total body iron."
+    },
+    {
+     "src": "S29",
+     "quote": "Myocardial (m)T2* increased from baseline 11.6 to 15.9 ms in patients receiving deferasirox for 24 months (n = 74; geometric mean"
+    },
+    {
+     "src": "S21",
+     "quote": "Forty patients equally stratified into two age groups--children (2 to"
+    },
+    {
+     "src": "S21",
+     "quote": "Deferasirox was well tolerated by this pediatric population."
+    },
+    {
+     "src": "S21",
+     "quote": "The dose employed was too low to induce a net negative iron balance in this regularly transfused population."
+    },
+    {
+     "src": "S5",
+     "quote": "Gastrointestinal disturbances, rash, increase in serum creatinine level; potentially fatal renal impairment or failure"
+    }
+   ],
+   "name": "Deferasirox (Exjade)",
+   "use": "To remove extra iron, taken by mouth once a day",
+   "watch": "Stomach upset, rash and raised creatinine, a kidney blood test. Serious kidney problems can occur.",
+   "standing": "In use"
+  },
+  {
+   "text": "In 91 people, adding deferiprone to deferoxamine lowered ferritin and improved heart function. In a trial of 96 young people, deferiprone plus deferasirox worked as well as deferiprone plus deferoxamine, did better on heart iron, and was easier to stick to.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "We studied 91 patients with beta thalassemia major"
+    },
+    {
+     "src": "S26",
+     "quote": "the study also demonstrates significant improvement in the echocardiographic parameters of myocardial performance in these patients receiving combination therapy."
+    },
+    {
+     "src": "S26",
+     "quote": "Furthermore, these improvements lead to a progressive fall in the mean serum ferritin."
+    },
+    {
+     "src": "S24",
+     "quote": "A prospective randomized trial (NCT01511848) was conducted on 96 young β-TM patients with severe iron overload."
+    },
+    {
+     "src": "S24",
+     "quote": "Both iron chelation combination regimens were equally effective in reducing iron overload and improving QoL.DFP/DFX combination proved superior in improving cardiac T2*, treatment compliance, and patients satisfaction with no greater adverse events."
+    },
+    {
+     "src": "S26",
+     "quote": "Of the 91 patients, six developed severe gastrointestinal (GI) upset, two agranulocytosis, two arthropathy, one persistently raised liver enzymes"
+    }
+   ],
+   "name": "Combining two iron medicines",
+   "use": "For people with heavy iron overload",
+   "watch": "In the 91-person study, some people had severe stomach upset, low white cells (agranulocytosis) or joint pain.",
+   "standing": "In use"
+  },
+  {
+   "text": "This is the only proven cure. Usually the donor is a matched brother or sister. An age of 2 to 5 years may be reasonable for the transplant. In a French series of 108 people, adding a medicine called ATG lowered graft rejection from 35% to 10%.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "HSCT is currently the only treatment shown to provide an effective, definitive cure for β-thalassemia. However, this procedure remains risky and histocompatible donors are identified for only a small fraction of patients."
+    },
+    {
+     "src": "S28",
+     "quote": "The majority of patients received a matched sibling transplant (n = 96)"
+    },
+    {
+     "src": "S28",
+     "quote": "Between December 1985 and December 2007, 108 patients with beta-TM underwent HSCT in 21 different French transplantation centers."
+    },
+    {
+     "src": "S28",
+     "quote": "The use of ATG was associated with a decrease in rejection rate from 35% to 10%."
+    },
+    {
+     "src": "S5",
+     "quote": "Since gonadal damage occurs with the myeloablative conditioning regimens currently used in thalassemia transplants, it is important to try to perform transplant as early as possible to minimize infertility. An age range of 2–5 years may seem reasonable"
+    }
+   ],
+   "name": "Stem cell (bone marrow) transplant",
+   "use": "To cure the condition",
+   "watch": "It is risky, few people have a matched donor, and the preparatory treatment can affect fertility.",
+   "standing": "In use"
+  },
+  {
+   "text": "This may be considered for children over 5 whose enlarged spleen causes discomfort or signs of overactivity. It can reduce how much blood is needed.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Splenectomy should be considered if the patient has already developed splenomegaly that is causing physical discomfort, presenting with signs of hypersplenism and the age of patient is above 5 years."
+    },
+    {
+     "src": "S5",
+     "quote": "Splenomegaly (enlarged spleen) develops in these patients, often requiring a splenectomy, which is conducted to reduce the need for red cell transfusion"
+    },
+    {
+     "src": "S5",
+     "quote": "Prevention of post-splenectomy sepsis includes standard immunization and antibiotic prophylaxis."
+    }
+   ],
+   "name": "Removal of the spleen (splenectomy)",
+   "use": "For a large, overactive spleen that raises transfusion needs",
+   "watch": "Vaccines and preventive antibiotics are used to guard against serious infection afterwards.",
+   "standing": "In use"
+  },
+  {
+   "text": "Hormone treatment helps with low sex hormones and can support growth and puberty in young people with little iron build-up. Zinc is advised for poor growth with low zinc levels.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "hormone therapy is an effective option in the management of hypogonadism"
+    },
+    {
+     "src": "S5",
+     "quote": "Hormone therapy to young β-thalassemia patients with low iron burden can induce increases in height, growth, and stimulate puberty"
+    },
+    {
+     "src": "S5",
+     "quote": "zinc supplementation is recommended in patients who have growth impairment and low serum zinc levels"
+    }
+   ],
+   "name": "Hormone treatment and zinc",
+   "use": "For late puberty, low sex hormones and poor growth",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Enough calcium, sunlight and vitamin D are advised. Bisphosphonate medicines may be used if osteoporosis (thin bones) is found.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "it is necessary to ensure adequate calcium intake, sun exposure, and vitamin D intake. Bisphosphonate therapy may be indicated if osteoporosis is documented"
+    }
+   ],
+   "name": "Bone care: calcium, vitamin D and bisphosphonates",
+   "use": "To protect bone strength",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study in western India that followed 41 people with the major form for 20 to 24 months, about a third needed half as many transfusions. The response was only partial.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "Seventy-nine patients-[38-beta thalassemia intermedia-(group I), 41-beta thalassemia major-(group II)] on hydroxyurea therapy were followed-up for 20-24months."
+    },
+    {
+     "src": "S25",
+     "quote": "Thirty-two percent of group II patients showed a 50% reduction in their transfusion requirements after therapy"
+    },
+    {
+     "src": "S25",
+     "quote": "In group II, only one-third of patients showed a partial response."
+    },
+    {
+     "src": "S25",
+     "quote": "19% of patients could not tolerate the drug."
+    }
+   ],
+   "name": "Hydroxyurea",
+   "use": "To reduce the need for transfusions",
+   "watch": "19% of people in the study could not tolerate it.",
+   "standing": "In trials"
+  },
+  {
+   "text": "Gene therapy is still experimental. Studies of how well it works over the long term and how safe it is are under way.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Gene therapy is in the experimental phase. It is emerging as a powerful approach without the immunological complications of HSCT, but with other possible drawbacks. Rapid progress is being made in this field, and long-term efficacy and safety studies are underway."
+    }
+   ],
+   "name": "Gene therapy",
+   "use": "To correct the blood-making cells",
+   "watch": "It avoids the immune problems of a donor transplant but may have other drawbacks.",
+   "standing": "In trials"
+  },
+  {
+   "text": "This early trial is recruiting 3 children aged 7 to 10 to test whether this approach is safe and works.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "Clinical Study of Super Transplantation in the Treatment of Severe β-thalassemia. Status: RECRUITING."
+    },
+    {
+     "src": "S31",
+     "quote": "Tests: super-transplantation in 3 severe β -thalassemia pediatric patients.. Ages: 7 Years to 10 Years."
+    },
+    {
+     "src": "S31",
+     "quote": "This study will evaluate the safety and efficacy of preconditioning-free super-transplantation on beta-thalassemia pediatric patients."
+    }
+   ],
+   "name": "Super-transplantation without preparatory treatment (trial NCT06734520)",
+   "use": "To test a transplant without prior conditioning treatment",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A single case report described a 15-year-old who went into remission over one year on ciclosporin and prednisone with filtered blood.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "A 15-year-old female patient with refractory AIHA and thalassemia was unresponsive to steroid therapy. In this report, she was treated with cyclosporine and prednisone in addition to leucodepleted packed red cell (PRC). She was successfully got remission during one-year monitoring."
+    },
+    {
+     "src": "S8",
+     "quote": "Nephrotoxicity is one of the most concerning effect in cyclosporine usage, but it rarely develops using doses lower than 5 mg/kgBW/day."
+    }
+   ],
+   "name": "Ciclosporin with steroids",
+   "use": "For antibodies against one's own red cells that do not respond to steroids",
+   "watch": "Kidney damage is the main concern, but it is rare at doses below 5 mg/kg a day.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a single case report, orthodontic treatment for a 10-year-old girl held back growth of the upper jaw while the lower jaw grew larger.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "A 10 year old patient presented with a complaint of severe esthetic and functional disorders due to her diagnosis of βT."
+    },
+    {
+     "src": "S17",
+     "quote": "We initiated orthodontic treatment including a combined orthopedic and functional treatment modality to improve facial appearance."
+    },
+    {
+     "src": "S17",
+     "quote": "Maxillary restraint and increased mandibular size during treatment along with an increase in the vertical dimension were achieved."
+    }
+   ],
+   "name": "Orthodontic treatment",
+   "use": "For jaw and tooth changes",
+   "watch": "",
+   "standing": "In use"
+  }
+ ],
+ "family": [
+  {
+   "text": "It is usually autosomal recessive: a child is affected when both copies of the gene are changed. Rarely, dominant changes have been reported.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "It is inherited as an autosomal recessive disease; however dominant mutations have also been reported."
+    },
+    {
+     "src": "S4",
+     "quote": "In beta-thalassemia major (i.e. homozygous beta-thalassemia), the production of beta-globin chains is greatly impaired because both beta globin genes are mutated."
+    }
+   ],
+   "q": "How is it inherited?"
+  },
+  {
+   "text": "Carriers have one changed gene. They make about half the usual amount of beta-globin and have mild to moderate anaemia with small red cells, called beta-thalassaemia trait. Some carriers have completely normal blood tests and can only be found with a DNA test.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "There is a decrease of approximately 50% in the synthesis of beta-globin protein in the heterozygous state, that is, beta-thalassemia minor or beta-thalassemia trait which causes mild to moderate microcytic anemia."
+    },
+    {
+     "src": "S5",
+     "quote": "This will identify the type of the mutation and help identify the silent carriers"
+    }
+   ],
+   "q": "What does it mean for a parent to be a carrier?"
+  },
+  {
+   "text": "Not always. The same gene change can affect people differently. Fetal haemoglobin levels and inheriting alpha-thalassaemia as well can change how severe it is.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Additional factors influence the clinical manifestations of the disease, i.e., the same mutations may have different clinical manifestations in different patients. The following factors are known to influence the clinical phenotype: intracellular fetal hemoglobin concentrations, co-inheritance with alpha thalassemia and coexistence with sickle cell trait."
+    }
+   ],
+   "q": "Will two children with the same gene change be affected in the same way?"
+  },
+  {
+   "text": "It is most common in people of Mediterranean descent, and also in people from Africa, the Middle East, the Indian subcontinent and Southeast Asia.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "It is most commonly found in people of Mediterranean descent, such as Italians and Greeks, but also affects people from other parts of the world such as Africa, the Middle East, the Indian subcontinent, and Southeast Asia"
+    }
+   ],
+   "q": "Who is most often affected?"
+  },
+  {
+   "text": "Couples at risk can consider pre-implantation genetic diagnosis, which tests embryos made by IVF. Some countries offer premarital screening.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Pre-implantation genetic diagnosis is an important option for couples at risk of having children with β-globin mutations"
+    },
+    {
+     "src": "S5",
+     "quote": "Premarital screening became mandatory for hemoglobinopathies in Saudi Arabia with the intention to decrease the prevalence of the disease"
+    }
+   ],
+   "q": "What options are there for future pregnancies?"
+  },
+  {
+   "text": "Most transplants have used a matched brother or sister. Matched umbilical cord blood can also be used.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "The majority of patients received a matched sibling transplant (n = 96)"
+    },
+    {
+     "src": "S5",
+     "quote": "While HSCT from a bone marrow harvest of a fully HLA-matched donor is the recommended option, genetically matched umbilical cord blood can be a suitable source"
+    }
+   ],
+   "q": "Can a brother or sister be a stem cell donor?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Keeping haemoglobin in the recommended range supports normal growth and normal physical activity.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "This transfusion regimen promotes proper growth, allows normal physical activities, adequately inhibits bone marrow activity in most patients and minimizes the accumulation of transfusional iron."
+    }
+   ],
+   "title": "Activity and school"
+  },
+  {
+   "text": "Depression and anxiety are common in people with the condition and in their carers. In one centre (88 patients, 63 carers), 20.5% of patients and 28.6% of carers scored high on a depression scale. A review of eighteen Iranian studies found depression in 42%. Lifelong psychological support is recommended.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "The study was carried out in a district Hereditary Hemoglobinopathy Center and included 88 patients with BTM and 63 of their caregivers."
+    },
+    {
+     "src": "S30",
+     "quote": "The BDI scores were 17 or above in 20.5% of the patients with BTM and 28.6% of their caregivers (P = 0.248)."
+    },
+    {
+     "src": "S16",
+     "quote": "Eighteen eligible studies were included. The pooled prevalence of depression was 42% (95% CI: 33% to 52%)"
+    },
+    {
+     "src": "S5",
+     "quote": "Psychosocial and behavioral problems are common in thalassemia patients and their family, suggesting the importance of lifelong psychosocial support"
+    }
+   ],
+   "title": "Mental health"
+  },
+  {
+   "text": "A review of 26 studies found quality of life was lower than in the general population. In an Italian study at 8 centres, people reported low satisfaction with the burden and side effects of iron treatment, and their work was affected.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "26 studies were included in this study, which were all reliable to summarize the scores of the SF36."
+    },
+    {
+     "src": "S10",
+     "quote": "Patients with BTM had a substantially compromised HRQoL in comparison with the general population."
+    },
+    {
+     "src": "S23",
+     "quote": "The naturalistic, multicenter, longitudinal Italian-THAlassemia-Cost-&-Outcomes-Assessment (ITHACA) cost-of-illness study was conducted involving patients of any age, on ICT for at least 3 years, who were enrolled at 8 Italian Thalassemia Care Centers."
+    },
+    {
+     "src": "S23",
+     "quote": "Relevant quantity and quality of productivity was lost."
+    },
+    {
+     "src": "S23",
+     "quote": "not good levels of satisfaction with acceptance, perception of side effects and burden of ICT"
+    }
+   ],
+   "title": "Quality of life and the burden of treatment"
+  },
+  {
+   "text": "In women with the condition, infertility is common. Even so, the chances of conceiving have increased and pregnancy has become more common. Pregnancy is not advised if the heart is not working well. During pregnancy, transfusions keep haemoglobin at 10 g/dL or more. Deferiprone must not be used in pregnancy, deferoxamine is not recommended, and iron treatment can restart after the birth.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In women with β-thalassemia, infertility is a common issue due to iron deposition and oxidative damage to endocrine organs as a result of blood transfusions."
+    },
+    {
+     "src": "S5",
+     "quote": "chances of conceiving have increased and pregnancy has become more prevalent, but pregnancy is not recommended in women who have cardiac dysfunction"
+    },
+    {
+     "src": "S5",
+     "quote": "Management of pregnant women with thalassemia major requires blood transfusions and maintaining a Hb level of at least 10 g/dL"
+    },
+    {
+     "src": "S5",
+     "quote": "It is important to note that the oral chelator deferiprone is a fairly small molecule that can cross the placenta, and therefore it is contraindicated in pregnancy"
+    },
+    {
+     "src": "S5",
+     "quote": "iron chelation therapy with deferoxamine is not recommended during pregnancy because its safety has not been well established"
+    },
+    {
+     "src": "S5",
+     "quote": "After pregnancy, patients can resume iron chelation therapy."
+    }
+   ],
+   "title": "Fertility and pregnancy"
+  },
+  {
+   "text": "Many adults have bone pain and thin bones. Calcium, sunlight and vitamin D help protect the bones. Taking iron treatment as prescribed matters, because missing doses is linked to poorer results.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "many transfusion-dependent adult patients with β-thalassemia major and intermedia suffer from long-standing bone pain, low bone mass, and fractures."
+    },
+    {
+     "src": "S5",
+     "quote": "it is necessary to ensure adequate calcium intake, sun exposure, and vitamin D intake."
+    },
+    {
+     "src": "S5",
+     "quote": "the lack of adherence to an iron chelating agent regimen is considered an important factor in suboptimal clinical improvement and poor prognosis"
+    }
+   ],
+   "title": "Getting older"
+  },
+  {
+   "text": "Care works best from a team that includes blood specialists, hormone specialists, a psychologist and a social worker, ideally at a thalassaemia centre.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "should be preferably done at a comprehensive thalassemia care center having a team of pediatric hematologist, pediatrician, transfusion medicine specialist, endocrinologist, psychologist, social worker, and the backup of a well-equipped blood bank."
+    }
+   ],
+   "title": "Care team"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Does deferiprone work well on its own?",
+   "a": {
+    "text": "In a study of 91 people, the authors noted that deferiprone alone had worked poorly compared with deferoxamine, so they tried combining the two.",
+    "evidence": [
+     {
+      "src": "S26",
+      "quote": "We studied 91 patients with beta thalassemia major (mean age+/-SD, 15.02+/-5.8; range 2-30 years)"
+     },
+     {
+      "src": "S26",
+      "quote": "The availability of oral iron chelation with deferiprone (L(1)) since 1987 is useful but showed poor efficacy when used alone as compared to DFX."
+     },
+     {
+      "src": "S26",
+      "quote": "We therefore decided to compare DFX alone with a prospective combined therapy with DFX and L(1) in beta thalassemia major patients with iron overload."
+     }
+    ]
+   },
+   "b": {
+    "text": "A randomised trial of 61 people already on deferoxamine found that switching to deferiprone alone improved heart iron more over 1 year.",
+    "evidence": [
+     {
+      "src": "S19",
+      "quote": "A randomized controlled trial was performed in 61 patients previously maintained on subcutaneous deferoxamine."
+     },
+     {
+      "src": "S19",
+      "quote": "Deferiprone monotherapy was significantly more effective than deferoxamine over 1 year in improving asymptomatic myocardial siderosis in beta-thalassemia major."
+     }
+    ]
+   }
+  },
+  {
+   "q": "From what age can deferiprone be used?",
+   "a": {
+    "text": "International guidelines recommend deferiprone from age 6.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Although the international guidelines recommend the use of deferiprone after the age of 6 years"
+     }
+    ]
+   },
+   "b": {
+    "text": "In some Gulf countries, a liquid form has been widely used from age 2, with good results and no serious complications reported.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "in some Arabian Gulf countries the syrup formulation has been widely used with good efficacy for children 2 years and above with no serious complications."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "Which gene changes does our child have, and what do they mean for us?",
+    "When will regular transfusions start, and how often will they be?",
+    "Should other family members, or a future partner, be tested?",
+    "Is a stem cell transplant possible for our child, and could a brother or sister be tested as a donor?"
+   ]
+  },
+  {
+   "when": "During regular care",
+   "qs": [
+    "Which iron medicine suits our child best, and what side effects should we look out for?",
+    "What should we do if our child gets a fever?",
+    "Which scans and blood tests are due this year?",
+    "Who can we talk to about how our child and family are coping emotionally?"
+   ]
+  },
+  {
+   "when": "Teenage years and adulthood",
+   "qs": [
+    "How will growth, puberty and bones be checked?",
+    "What should we know about fertility and planning a pregnancy?",
+    "How will care move from children's to adult services?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "How iron, blood-making cells and bone cells interact to cause bone disease has not been explained.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The interactions among iron, hemopoietic cells, osteoblasts, and osteoclasts in bone tissue have never been explained"
+    }
+   ]
+  },
+  {
+   "text": "Trials are still needed to find the best hormone replacement and vitamin D treatment for bone health.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "There is a need for clinical trials to determine the appropriate form of hormone replacement therapy along with vitamin D supplementation as other strategies to optimize bone accrual in this disease."
+    }
+   ]
+  },
+  {
+   "text": "There are no agreed guidelines yet for high blood pressure in the lungs (pulmonary hypertension) in thalassaemia.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Guidelines for the management of pulmonary hypertension in thalassemia have not yet been established, however, clinical trials are ongoing in an effort to guide future therapy"
+    }
+   ]
+  },
+  {
+   "text": "Gene therapy is still experimental, and its long-term effectiveness and safety are still being studied.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Gene therapy is in the experimental phase. It is emerging as a powerful approach without the immunological complications of HSCT, but with other possible drawbacks. Rapid progress is being made in this field, and long-term efficacy and safety studies are underway."
+    }
+   ]
+  },
+  {
+   "text": "How common the condition is worldwide is unknown.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: Unknown."
+    }
+   ]
+  },
+  {
+   "text": "Evidence on ciclosporin for children is limited and inconsistent.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "However, there are only a limited number and inconsistent reports related to cyclosporine usage in children"
+    }
+   ]
+  }
+ ]
+}

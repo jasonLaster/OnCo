@@ -1,0 +1,906 @@
+{
+ "orpha": "893",
+ "slug": "wagr-syndrome",
+ "name": "WAGR syndrome",
+ "synonyms": [
+  "Del(11)(p13)",
+  "Deletion 11p13",
+  "Monosomy 11p13",
+  "Wilms tumor-aniridia-genitourinary anomalies-intellectual disability syndrome"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:893",
+   "url": "https://www.orpha.net/en/disease/detail/893",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Duffy 2021: Results From the WAGR Syndrome Patient Registry: Characterization of WAGR Spectrum and Recommendations for Care Management",
+   "url": "https://doi.org/10.3389/fped.2021.733018",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Tracy 2024: Wilms tumor characteristics, surgical management, outcomes, and chronic kidney disease in children with WAGR syndrome: A report from the International WAGR Syndrome Association survey",
+   "url": "https://doi.org/10.1002/pbc.31172",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Rawlyk 2023: Transconjunctival XEN45 implantation for secondary open-angle glaucoma management in a pediatric patient with WAGR syndrome",
+   "url": "https://doi.org/10.1016/j.ajoc.2023.101888",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Ma 2025: Successful Management of Velopharyngeal Insufficiency in WAGR syndrome with Deletion of Chromosome 11p14.3",
+   "url": "https://doi.org/10.1097/scs.0000000000010436",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Mandal 2026: Ophthalmic features of WAGR syndrome: strategies for timely diagnosis, surveillance and improved quality of life",
+   "url": "https://doi.org/10.1136/bcr-2025-265300",
+   "kind": "study"
+  },
+  "S7": {
+   "label": "NCT01793168: Rare Disease Patient Registry & Natural History Study - Coordination of Rare Diseases at Sanford",
+   "url": "https://clinicaltrials.gov/study/NCT01793168",
+   "kind": "trial"
+  },
+  "S8": {
+   "label": "NCT06740162: Physical Activity and Community EmPOWERment Project",
+   "url": "https://clinicaltrials.gov/study/NCT06740162",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "WAGR syndrome is a rare genetic condition caused by a small missing piece of chromosome 11, at a spot called 11p13. The name stands for Wilms tumour (a childhood kidney cancer), aniridia (a missing or partly missing iris, the coloured part of the eye), genital and urinary differences, and a range of developmental delays.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "WAGR syndrome is a rare genetic disorder characterized by Wilms tumor, Aniridia, Genitourinary anomalies, and Range of developmental delays."
+   },
+   {
+    "src": "S2",
+    "quote": "The disorder is caused by a deletion in chromosome 11p13"
+   },
+   {
+    "src": "S2",
+    "quote": "Aniridia, characterized by complete or partial absence of the iris"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "WAGR syndrome is caused by a deletion at chromosome 11p13. Loss of genes in this region, including WT1 and PAX6, is thought to cause the main features. However, the exact molecular role of these genes is still not well understood. BDNF deletions are found in about half of patients, and BDNF has been linked to obesity.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The disorder is caused by a deletion in chromosome 11p13"
+    },
+    {
+     "src": "S2",
+     "quote": "Deleted genes in the region including WT1 and PAX6 are thought to cause the phenotypic features and clinical issues in patients; however, much is still unknown about the specific molecular role of these genes in patients with WAGR syndrome."
+    },
+    {
+     "src": "S2",
+     "quote": "More recently, deletions in BDNF have been found in ~50% of patients with WAGR and the BDNF gene has been associated with obesity"
+    }
+   ]
+  },
+  {
+   "text": "Aniridia is the most common feature and is often the first sign. Diagnosis has usually required aniridia plus at least one of the other three classic features. Registry authors propose the wider term 'WAGR spectrum disorder', because many features beyond the classic four were reported.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Aniridia, characterized by complete or partial absence of the iris, is the most common feature in patients and is often the presenting sign of WAGR syndrome."
+    },
+    {
+     "src": "S2",
+     "quote": "Standard criteria for WAGR diagnosis has included the presence of aniridia and at least one of the three other classic features"
+    },
+    {
+     "src": "S2",
+     "quote": "prompting the redefinition from WAGR syndrome to WAGR spectrum disorder to incorporate the phenotypic variations that occur"
+    }
+   ]
+  },
+  {
+   "text": "About half of patients develop Wilms tumour. In a survey of 145 children, 44.1% developed it. Screening is recommended from the time WAGR is first suspected, with kidney ultrasounds every 3 months until age 7 to 8 years. In the registry, tumours were mostly stage I or II, and all were reported as favourable histology.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Approximately 50% of patients develop WT and tumor screening is recommended at time of first suspected diagnosis to allow for early detection. Current tumor screening guidelines include renal (kidney) ultrasounds every 3 months until the age of 7–8 years"
+    },
+    {
+     "src": "S3",
+     "quote": "Sixty-four of 145 children with WAGR developed WT (44.1%)."
+    },
+    {
+     "src": "S2",
+     "quote": "The majority of tumors were reported as Stage I ( n = 18) or Stage II ( n = 8)"
+    },
+    {
+     "src": "S2",
+     "quote": "All tumors were reported as favorable histology."
+    }
+   ]
+  },
+  {
+   "text": "Chronic kidney disease (CKD), meaning the kidneys slowly work less well over time, is an important problem. In one survey, CKD developed in 34 of 64 children with Wilms tumour and in 5 of 81 without it. The authors call for more study of nephron-sparing surgery (removing the tumour while keeping as much kidney as possible) and of ways to delay or treat early CKD. In the registry, protein in the urine, kidney failure and FSGS (scarring of the kidney's filters) were each reported by between 20 and 33% of people. The registry authors suggest that heart and metabolism problems are likely linked to how severe the kidney disease is.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "CKD developed in five children with WAGR without WT (5/81, 6.2%), and in 34 with WAGR and WT (34/64, 28.3%)."
+    },
+    {
+     "src": "S3",
+     "quote": "Further study of the use of nephron-sparing surgery in children with WAGR and strategies to delay or treat early CKD are needed."
+    },
+    {
+     "src": "S2",
+     "quote": "with rates of proteinuria, kidney failure, and/or focal segmental glomerulosclerosis (FSGS) reported between 20 and 33% in the total cohort"
+    },
+    {
+     "src": "S2",
+     "quote": "These results suggest that adverse cardiometabolic profiles are likely correlated to severity of CKD issues and kidney failure stage."
+    }
+   ]
+  },
+  {
+   "text": "Much of the wider picture comes from a patient registry of 91 people. The health information was self-reported, with most surveys filled in by a parent or a legal representative. It found many common health problems beyond the classic features. The authors propose care from a multidisciplinary team.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In the present study, we collected information from 91 individuals enrolled in the registry to explore self-reported health issues in this patient population. A wide variety of common clinical issues not classically associated with the disorder were found"
+    },
+    {
+     "src": "S2",
+     "quote": "Participants were enrolled and surveys were completed by a parent of a child under the age of 18 years ( n = 66) or the legally authorized representative if the participant was an adult ( n = 24); one participant was an adult who self-enrolled."
+    },
+    {
+     "src": "S2",
+     "quote": "A comprehensive multidisciplinary team approach is needed to support patients affected by WAGR spectrum"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "WAGR syndrome is rare. Worldwide, about 1 to 9 babies in every million are born with it.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Prevalence at birth, Worldwide: 1-9 / 1 000 000."
+    }
+   ],
+   "value": "1 to 9 per million births"
+  },
+  {
+   "text": "A missing or partly missing iris (aniridia) is the most common feature. In a registry of people with WAGR, all but two had it.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The most common feature among the cohort was aniridia, present in all but two participants."
+    }
+   ],
+   "value": "Most common sign"
+  },
+  {
+   "text": "About half of people with WAGR develop Wilms tumour, a kidney cancer of childhood. In one survey of 145 children, 44.1% did.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Approximately 50% of patients develop WT"
+    },
+    {
+     "src": "S3",
+     "quote": "Sixty-four of 145 children with WAGR developed WT (44.1%)."
+    }
+   ],
+   "value": "About half"
+  },
+  {
+   "text": "About half of people with WAGR also have a missing copy of a gene called BDNF. This gene has been linked to obesity.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "deletions in BDNF have been found in ~50% of patients with WAGR and the BDNF gene has been associated with obesity"
+    }
+   ],
+   "value": "About 50%"
+  }
+ ],
+ "urgent": [],
+ "how": [
+  {
+   "text": "A small piece of chromosome 11 is missing, at a spot called 11p13.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The disorder is caused by a deletion in chromosome 11p13"
+    }
+   ]
+  },
+  {
+   "text": "Genes in that piece, including WT1 and PAX6, are lost. Doctors think this causes the main features, but exactly how is not yet known.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Deleted genes in the region including WT1 and PAX6 are thought to cause the phenotypic features and clinical issues in patients; however, much is still unknown about the specific molecular role of these genes"
+    }
+   ]
+  },
+  {
+   "text": "In about half of people, the missing piece also includes a gene called BDNF, which has been linked to obesity.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "deletions in BDNF have been found in ~50% of patients with WAGR and the BDNF gene has been associated with obesity"
+    }
+   ]
+  },
+  {
+   "text": "The result can be a missing iris, a higher chance of Wilms tumour, genital and urinary differences, and developmental delays. Many other parts of the body can be affected too.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "WAGR syndrome is a rare genetic disorder characterized by Wilms tumor, Aniridia, Genitourinary anomalies, and Range of developmental delays."
+    },
+    {
+     "src": "S2",
+     "quote": "A wide variety of common clinical issues not classically associated with the disorder were found"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "WAGR is present before birth. When the registry asked about problems present at birth, differences in the shape of the face or head were frequent, and almost half reported ear differences.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Antenatal, Neonatal."
+    },
+    {
+     "src": "S2",
+     "quote": "A variety of checkboxes related to problems present at birth were selected by participants and/or provided by free-text responses. Craniofacial abnormalities were frequent and almost half of participants reported ear abnormalities"
+    }
+   ],
+   "age": "Before birth and newborn",
+   "title": "Before and at birth"
+  },
+  {
+   "text": "The missing iris is often the first thing noticed. In one reported child, sensitivity to light and trouble focusing on objects started at 2 months old.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "is the most common feature in patients and is often the presenting sign of WAGR syndrome"
+    },
+    {
+     "src": "S6",
+     "quote": "A toddler presented with photophobia and difficulty in focusing on objects since the age of 2 months."
+    }
+   ],
+   "age": "Infancy",
+   "title": "Early months"
+  },
+  {
+   "text": "When kidney tumours or early tumour changes appeared, it was usually early. This comes from 42 registry participants. More than half were found by 18 months, more than three-quarters before age 3, and 95% by age 5.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "more than half were diagnosed by 18 months, more than three-quarters diagnosed before age 3 years, and 95% were diagnosed by age 5 years"
+    },
+    {
+     "src": "S2",
+     "quote": "Total diagnosed with tumor Age at development of first tumor Wilms tumor (WT) Nephrogenic rest (NR) only Cumulative incidence ( n = 42)"
+    }
+   ],
+   "age": "Birth to 5 years",
+   "title": "Early childhood: Wilms tumour"
+  },
+  {
+   "text": "A tumour can come back or a new one can appear later. In the registry, one person first diagnosed at 22 months had a relapse or new tumour at 19 years and 7 months. Experts have suggested that screening for Wilms tumour may need to be lifelong, along with checks for early signs of kidney failure.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The latter participant reported a Stage 5 diagnosis at 22 months, with relapse/new tumor occurring at 19 years and 7 months"
+    },
+    {
+     "src": "S2",
+     "quote": "The main changes suggested included consideration for screening patients for early signs of kidney failure as well as the potential for lifelong WT screening within the WAGR patient population"
+    }
+   ],
+   "age": "Older children and adults",
+   "title": "Later childhood and beyond"
+  }
+ ],
+ "body": [
+  {
+   "text": "Every registry participant who answered had at least one eye problem. Besides the missing iris, the most common were nystagmus (eyes that move or wobble on their own), cataracts (cloudy lens), glaucoma (high pressure in the eye) and short sight.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "All participants reported at least one issue within the ocular category"
+    },
+    {
+     "src": "S2",
+     "quote": "The most common issues included nystagmus, cataract(s), glaucoma, and/or myopia"
+    }
+   ],
+   "part": "Eyes",
+   "name": "Aniridia and other eye problems"
+  },
+  {
+   "text": "Besides the tumour risk, kidneys can slowly lose function over time (chronic kidney disease). This includes protein leaking into the urine and kidney failure. Some people had kidney failure or kidney scarring without ever having a tumour.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Participants were frequently affected by features of chronic kidney disease (CKD), with rates of proteinuria, kidney failure, and/or focal segmental glomerulosclerosis (FSGS) reported between 20 and 33% in the total cohort"
+    },
+    {
+     "src": "S2",
+     "quote": "Among those with kidney failure and/or FSGS, five participants (24%) did not report history of WT or NR development"
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Wilms tumour and chronic kidney disease"
+  },
+  {
+   "text": "More than half of registry participants had a difference in the genitals or urinary tract. Boys were affected twice as often as girls. Boys often had undescended testes, and girls often had underdeveloped ovaries ('streak ovaries'). Repeated urine infections were also common.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "More than half of the cohort was affected by a GU anomaly, with males affected at twice the rate of females"
+    },
+    {
+     "src": "S2",
+     "quote": "Female participants commonly reported streak ovaries and males frequently reported cryptorchidism"
+    },
+    {
+     "src": "S2",
+     "quote": "Recurrent infections of the urinary tract (UTIs) were common in the cohort"
+    }
+   ],
+   "part": "Genitals and urinary tract",
+   "name": "Genitourinary differences"
+  },
+  {
+   "text": "About 77% of registry participants reported learning difficulties or global developmental delay. Some reported no serious problems in this area.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Approximately 77% of all participants reported cognitive impairment and/or global developmental delay and some participants did not report any severe/significant issues within the categories."
+    }
+   ],
+   "part": "Learning and development",
+   "name": "Range of developmental delays"
+  },
+  {
+   "text": "Between 65 and 75% of the registry had at least one communication problem. Delays in speaking and in understanding language were the most common.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "with between 65 and 75% of the cohort affected by at least one communication issue"
+    },
+    {
+     "src": "S2",
+     "quote": "The most common issues involved speech (expressive) and/or language (receptive) delays"
+    }
+   ],
+   "part": "Speech and communication",
+   "name": "Speech and language delay"
+  },
+  {
+   "text": "Close to half of registry participants had at least one behavioural, emotional or psychiatric diagnosis from a health professional. Examples include ADHD, autism, OCD and anxiety.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Close to half of participants reported at least one behavioral, emotional, or psychiatric diagnosis by a healthcare provider."
+    },
+    {
+     "src": "S2",
+     "quote": "Between 25 and 29% of patients are estimated to be affected by ADD/ADHD, anxiety, autism, and/or OCD"
+    }
+   ],
+   "part": "Behaviour and emotions",
+   "name": "Behavioural and mental health conditions"
+  },
+  {
+   "text": "Obesity and short stature were the most common hormone and metabolism problems. More than a third of registry participants had high blood pressure.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Obesity and short stature were the most common endocrine/metabolic issues reported"
+    },
+    {
+     "src": "S2",
+     "quote": "hypertension was present in more than a third of the cohort"
+    }
+   ],
+   "part": "Weight, growth and blood pressure",
+   "name": "Obesity, short stature and high blood pressure"
+  },
+  {
+   "text": "About 20% of registry participants had a heart problem from birth. No single type was common.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Congenital heart defects were present in approximately 20% of participants and 15% were affected by a structural defect, however no specific type of cardiac defect was found to commonly occur"
+    }
+   ],
+   "part": "Heart",
+   "name": "Heart defects"
+  },
+  {
+   "text": "Breathing problems were common. More than 60% of participants reported frequent illnesses, and pauses in breathing (apnoea), asthma and obstructive sleep apnoea were common too.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Respiratory issues (Lung/Breathing category) were frequent, and more than 60% of participants reported frequent illnesses; additional common issues included apnea, asthma, and obstructive sleep apnea (OSA)"
+    }
+   ],
+   "part": "Lungs and breathing",
+   "name": "Breathing problems and frequent infections"
+  },
+  {
+   "text": "More than 75% of registry participants had at least one gut problem. About half had long-term constipation or feeding problems. A few (5 of 69) reported pancreatitis, an inflamed pancreas.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "More than 75% of the cohort was affected by at least one gastrointestinal (GI) condition, with approximately half reporting chronic constipation and/or feeding problems"
+    },
+    {
+     "src": "S2",
+     "quote": "we observed pancreatitis reported by 5 of 69 participants (7.2% of cohort)"
+    }
+   ],
+   "part": "Gut",
+   "name": "Digestive problems"
+  },
+  {
+   "text": "About two-thirds of the registry had problems with muscle control or tone, such as floppiness or stiffness. More than a third had at least one neurological problem, such as seizures.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Approximately two-thirds of the cohort was affected by abnormal muscle control or tone, and more than a third of the cohort was affected by at least one neurological problem"
+    },
+    {
+     "src": "S2",
+     "quote": "Neurological Problems 28/74 37.8% Seizures 12/66 18.1%"
+    }
+   ],
+   "part": "Muscles and nerves",
+   "name": "Muscle tone and neurological problems"
+  },
+  {
+   "text": "Close to 15% of registry participants reported hearing loss, and sleep problems were common.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Hearing loss was reported by close to 15% of participants, and sleep problems were common"
+    }
+   ],
+   "part": "Ears and sleep",
+   "name": "Hearing loss and sleep problems"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Regular kidney scans are recommended so that a Wilms tumour can be found early. They start as soon as WAGR is suspected. Experts have also suggested that tumour screening may need to continue throughout life.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "tumor screening is recommended at time of first suspected diagnosis to allow for early detection. Current tumor screening guidelines include renal (kidney) ultrasounds every 3 months until the age of 7–8 years"
+    },
+    {
+     "src": "S2",
+     "quote": "the potential for lifelong WT screening within the WAGR patient population"
+    }
+   ],
+   "organ": "Kidneys",
+   "test": "Kidney ultrasound to look for Wilms tumour",
+   "who": "Children with WAGR",
+   "start": "From the time WAGR is first suspected",
+   "repeat": "every 3 months until the age of 7 to 8 years"
+  },
+  {
+   "text": "Health supervision guidance suggests thinking about screening for early signs of kidney failure. The sources do not say how often.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The main changes suggested included consideration for screening patients for early signs of kidney failure"
+    }
+   ],
+   "organ": "Kidneys",
+   "test": "Checks for early signs of kidney failure",
+   "who": "People with WAGR",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the sources"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Doctors have usually diagnosed WAGR when a child has a missing iris plus at least one of the other three main features.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Standard criteria for WAGR diagnosis has included the presence of aniridia and at least one of the three other classic features"
+    }
+   ]
+  },
+  {
+   "text": "A genetic test can confirm the missing piece of chromosome. In one reported child, a completely missing iris, wobbling eyes and a history of genital and urinary differences raised the suspicion, and genetic testing then confirmed it.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Further examination revealed complete aniridia, horizontal jerk nystagmus and a history of genitourinary anomalies. The suspicion of WAGR syndrome, a rare genetic disorder, was raised. Genetic testing confirmed a pathogenic deletion associated with WAGR syndrome"
+    }
+   ]
+  },
+  {
+   "text": "Most people with WAGR have a missing iris (aniridia), but some people with WAGR have been reported without it. A small number in the registry had aniridia only.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "While aniridia is present in the large majority of patients, examples of patients without aniridia affected by WAGR have previously been reported"
+    },
+    {
+     "src": "S2",
+     "quote": "A small subset of participants were only affected by aniridia"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "A missing iris can happen on its own, without WAGR. The registry treated this as a different diagnosis. A WAGR diagnosis combines the signs a child has with a genetic finding of a missing piece at 11p13.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Participants in the initial dataset who reported a diagnosis other than WAGR syndrome (such as isolated aniridia or other chromosome 11p abnormalities) were excluded."
+    },
+    {
+     "src": "S2",
+     "quote": "The diagnosis of WAGR spectrum disorder can be considered the combination of clinical WAGR features and molecular abnormalities consistent with 11p13 deletion."
+    }
+   ],
+   "name": "Isolated aniridia (missing iris without WAGR)"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "A survey of children with WAGR found that cancer outcomes were good. However, children who had Wilms tumour often developed early kidney disease. Kidney-sparing surgery, which saves as much healthy kidney as possible, needs more study.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Epidemiological analysis of children with WAGR demonstrated favorable oncologic outcomes, but high rate of early CKD in those who developed WT. Further study of the use of nephron-sparing surgery in children with WAGR and strategies to delay or treat early CKD are needed."
+    }
+   ],
+   "name": "Treatment for Wilms tumour, including surgery",
+   "use": "Wilms tumour",
+   "watch": "High rate of early chronic kidney disease after Wilms tumour",
+   "standing": "In use"
+  },
+  {
+   "text": "This report is about one child, a 6-year-old girl. Her eye pressure stayed high despite two glaucoma medicines. After a tiny drainage tube was placed in the eye, her pressure was well controlled without medicines for 18 months, with no major problems from the stent.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "A 6-year-old female with a history of WAGR syndrome, bilateral congenital aniridia, pseudophakia OD and glaucoma OD, was referred for a XEN45 gel stent OD. IOP was persistently elevated at 24 mm Hg despite two glaucoma medications."
+    },
+    {
+     "src": "S4",
+     "quote": "There were no significant intra-or-postoperative adverse events associated with the stent. The patient achieved good IOP-lowering control without glaucoma medications across the 18-month follow-up period."
+    }
+   ],
+   "name": "XEN45 gel stent (glaucoma surgery)",
+   "use": "Glaucoma (high eye pressure) that medicines do not control",
+   "watch": "Evidence comes from a single child only",
+   "standing": "In use"
+  },
+  {
+   "text": "One patient with WAGR and this problem was treated successfully with this operation. Little is known about the problem in WAGR, and there is no treatment guideline yet.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The patient was successfully managed with a posterior pharyngeal flap."
+    },
+    {
+     "src": "S5",
+     "quote": "However, velopharyngeal insufficiency is little known, and its treatment guideline is yet to be established."
+    }
+   ],
+   "name": "Posterior pharyngeal flap (throat surgery)",
+   "use": "Velopharyngeal insufficiency, where the soft palate does not close properly during speech",
+   "watch": "Evidence comes from a single patient; no treatment guideline yet",
+   "standing": "In use"
+  },
+  {
+   "text": "One reported child was given tinted glasses and regular follow-up visits.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The child received tinted spectacle correction and regular follow-up visits."
+    }
+   ],
+   "name": "Tinted glasses",
+   "use": "Glasses to correct vision",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Almost all registry participants used at least one type of therapy. Occupational therapy, physical therapy and speech therapy were each used by more than 80%.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "almost all participants reported receiving at least one therapy type"
+    },
+    {
+     "src": "S2",
+     "quote": "Occupational Therapy (OT) 70/79 88.6% Physical Therapy (PT) 66/80 82.5% Speech therapy 67/77 87.0%"
+    }
+   ],
+   "name": "Occupational, physical and speech therapy",
+   "use": "Development, movement and communication",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Half of registry participants used at least one assistive device. The most common was a white cane for people with low vision. Others used orthotics, wheelchairs or a CPAP breathing machine.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Use of at least one assistive device 39/76 51.3% White cane for visually impaired 25/76 32.9% Orthotics 17/76 22.4% Manual wheelchair 8/76 10.5% Continuous positive airway pressure/CPAP 6/76 7.9%"
+    }
+   ],
+   "name": "Assistive devices",
+   "use": "Daily living, vision, movement and breathing support",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "A randomised trial is recruiting adults with intellectual disability in general, not WAGR specifically. It is testing an inclusive physical activity programme.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Physical Activity and Community EmPOWERment Project. Status: RECRUITING. Phase: NA."
+    },
+    {
+     "src": "S8",
+     "quote": "Conduct a wait-list randomized controlled trial (RCT) of an inclusive physical activity program called PACE for adults with intellectual disability (ID)"
+    }
+   ],
+   "name": "PACE physical activity programme (trial)",
+   "use": "Physical activity for adults with intellectual disability",
+   "watch": "Not specific to WAGR",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "The rare disease database Orphanet lists WAGR as autosomal dominant. Your genetics team can explain what this means for your own family.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Antenatal, Neonatal.\nInheritance: Autosomal dominant."
+    }
+   ],
+   "q": "How is WAGR inherited?"
+  },
+  {
+   "text": "In one reported case, the family was offered genetic counselling. They were also told about the need for ongoing check-ups and kidney checks.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The family was provided with genetic consultation and educated about the need for ongoing monitoring and renal evaluations."
+    }
+   ],
+   "q": "Should our family see a genetics team?"
+  },
+  {
+   "text": "A free registry (CoRDS) collects health information from people with rare diseases to support research. Its WAGR registry is run with the International WAGR Syndrome Association.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Individuals affected by rare diseases, undiagnosed conditions, and disorders of unknown prevalence may voluntarily contribute health information to support natural history studies, participant recruitment, and other research efforts."
+    },
+    {
+     "src": "S7",
+     "quote": "Participation is free of charge."
+    },
+    {
+     "src": "S2",
+     "quote": "an online specific rare disease registry platform managed through the Coordination of Rare Diseases at Sanford (CoRDS) in partnership with the International WAGR Syndrome Association (IWSA)"
+    }
+   ],
+   "q": "Can we take part in research?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Because WAGR can affect many parts of the body, experts suggest care from a team of different specialists working together.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "A comprehensive multidisciplinary team approach is needed to support patients affected by WAGR spectrum"
+    }
+   ],
+   "title": "Care team"
+  },
+  {
+   "text": "In the registry, 21 people aged 18 or over reported their education. Of these, 15 finished high school or the equivalent, and 4 went on to further study after high school.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Participants ≥18 years were asked to report the highest level of education achieved, and the majority of participants completed high school"
+    },
+    {
+     "src": "S2",
+     "quote": "High School (HS) diploma or equivalent 15/21 71.4% Did not graduate HS 6/21 28.6% Completed additional education after HS 4/21 19.1%"
+    }
+   ],
+   "title": "School and education"
+  },
+  {
+   "text": "Most registry participants were dependent on others and were students or not in work. A few had part-time or full-time jobs.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The majority of participants were reported as dependent and a student or unemployed"
+    },
+    {
+     "src": "S2",
+     "quote": "Employed (part-time) 5/70 7.1% Employed (full-time) 2/70 2.9%"
+    }
+   ],
+   "title": "Work and living arrangements"
+  },
+  {
+   "text": "Girls and women were more often affected by anxiety and depression, and boys and men more often by behaviour conditions such as OCD and autism.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Female participants were more commonly affected by anxiety disorder and depression"
+    },
+    {
+     "src": "S2",
+     "quote": "Male participants were more commonly affected by behavior conditions such as obsessive-compulsive disorder (OCD), autism spectrum disorder (ASD)"
+    }
+   ],
+   "title": "Mental health"
+  }
+ ],
+ "differ": [
+  {
+   "q": "How common is obesity in WAGR?",
+   "a": {
+    "text": "Orphanet lists obesity as occasional, affecting between 5% and 29% of people.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Intellectual disability: Frequent (79-30%). Obesity: Occasional (29-5%). Scoliosis: Occasional (29-5%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "In the registry, about half of those who answered (39 of 74) reported obesity.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Endocrine/metabolic issues 58/81 71.6% Obesity 39/74 52.7% Short stature 33/69 47.8%"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common is glaucoma in WAGR?",
+   "a": {
+    "text": "Orphanet lists glaucoma as occasional, affecting between 5% and 29% of people.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Hearing abnormality: Frequent (79-30%). Glaucoma: Occasional (29-5%). Visual impairment: Frequent (79-30%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "In the registry, more than half of those who answered (41 of 75) reported glaucoma.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Cataract(s) 68/79 86.1% Glaucoma 41/75 55.7% Myopia 29/60 48.3%"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Which specialists should be part of our child's care team?",
+    "How and where will kidney scans for Wilms tumour be done, and how often?",
+    "What do our child's genetic test results show about which genes are missing?",
+    "Should our family see a genetics counsellor?"
+   ]
+  },
+  {
+   "when": "During childhood",
+   "qs": [
+    "Which eye checks does our child need, and how often?",
+    "How will you keep an eye on our child's kidney function?",
+    "What therapy and school support could help our child's learning and speech?",
+    "What signs should make us contact you between appointments?"
+   ]
+  },
+  {
+   "when": "Growing up and adulthood",
+   "qs": [
+    "Which check-ups should continue into adult life?",
+    "How can we look after weight, blood pressure and kidney health over time?",
+    "Who will look after our child's care when they move to adult services?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "Exactly how the missing genes cause the features of WAGR is still not well understood.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "much is still unknown about the specific molecular role of these genes in patients with WAGR syndrome"
+    }
+   ]
+  },
+  {
+   "text": "The full range of problems that WAGR can cause still needs to be confirmed by more research.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Further research is needed to solidify the breath of the phenotype and confirm the observations in this study"
+    }
+   ]
+  },
+  {
+   "text": "It is not yet known how best to protect the kidneys. Researchers say kidney-sparing surgery, and ways to delay or treat early kidney disease, need more study.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Further study of the use of nephron-sparing surgery in children with WAGR and strategies to delay or treat early CKD are needed."
+    }
+   ]
+  },
+  {
+   "text": "Gut problems in WAGR are not yet well described and need more study.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "From the historical literature evidence perspective, gastrologic findings are less well-characterized but also appear common"
+    },
+    {
+     "src": "S2",
+     "quote": "the International WAGR Syndrome Association (IWSA) has provided anecdotal evidence that GI findings have been a common concern within the WAGR community for decades and the GI characteristics observed within the present study are generalizable to the population. Further data and characterization of these issues should be prioritized for future studies in WAGR spectrum populations."
+    }
+   ]
+  },
+  {
+   "text": "There is no treatment guideline yet for problems with soft palate closure (velopharyngeal insufficiency) in WAGR.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "velopharyngeal insufficiency is little known, and its treatment guideline is yet to be established"
+    }
+   ]
+  },
+  {
+   "text": "How many people are living with WAGR worldwide is not known.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: Unknown."
+    }
+   ]
+  }
+ ]
+}

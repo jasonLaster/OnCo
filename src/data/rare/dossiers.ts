@@ -4,6 +4,10 @@
  * The graph has no field for a recurring check or an age of onset, so this file is where the prototype keeps them.
  * Every row names the source it came from, by key into `sources`; `ref` links the record that says more.
  */
+import { dossier as nf1 } from "./hand/neurofibromatosis-type-1";
+import { dossier as vhl } from "./hand/von-hippel-lindau-disease";
+import { dossier as sm } from "./hand/systemic-mastocytosis";
+
 export type Src = { label: string; url: string };
 export type Dossier = {
   facts: Array<{ value: string; label: string; src: string }>;
@@ -311,4 +315,5 @@ const cloves: Dossier = {
   },
 };
 
-export const DOSSIERS: Record<string, Dossier> = { "tuberous-sclerosis-complex": tsc, "cloves-syndrome": cloves };
+/** Hand-built pages (src/data/rare/hand/) replace what the pipeline wrote for the same disease. */
+export const DOSSIERS: Record<string, Dossier> = { "tuberous-sclerosis-complex": tsc, "cloves-syndrome": cloves, "neurofibromatosis-type-1": nf1, "von-hippel-lindau-disease": vhl, "systemic-mastocytosis": sm };

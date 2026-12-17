@@ -1,0 +1,719 @@
+{
+ "orpha": "264675",
+ "slug": "hereditary-pulmonary-alveolar-proteinosis",
+ "name": "Hereditary pulmonary alveolar proteinosis",
+ "synonyms": [
+  "Congenital PAP",
+  "Congenital pulmonary alveolar proteinosis"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:264675",
+   "url": "https://www.orpha.net/en/disease/detail/264675",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Alavuk 2017: Congenital Pulmonary Alveolar Proteinosis: From Birth to Ten-years of Age",
+   "url": "https://doi.org/10.1007/s12098-017-2365-6",
+   "kind": "review"
+  },
+  "S3": {
+   "label": "Chen 2025: A Hereditary Pulmonary Alveolar Proteinosis Caused by a Novel Hemizygous Variation of the CSF2RA Gene Case Report and Literature Review",
+   "url": "https://doi.org/10.1002/mgg3.70158",
+   "kind": "review"
+  },
+  "S4": {
+   "label": "NCT05761899: Safety and Efficacy of PMT Therapy of hPAP",
+   "url": "https://clinicaltrials.gov/study/NCT05761899",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Hereditary pulmonary alveolar proteinosis is a rare inherited lung condition. Changes in the CSF2RA or CSF2RB genes make it harder for the lungs' cleaning cells to clear surfactant, a fatty liquid that lines the air sacs. The surfactant builds up and makes breathing harder. How mild or severe it is varies a lot.",
+  "evidence": [
+   {
+    "src": "S3",
+    "quote": "Hereditary pulmonary alveolar proteinosis (PAP) is a rare interstitial lung disease caused by variations in genes such as CSF2RA and CSF2RB, which disrupt granulocyte-macrophage colony-stimulating factor signaling and impair surfactant clearance."
+   },
+   {
+    "src": "S3",
+    "quote": "These defects lead to progressive surfactant accumulation in alveoli, resulting in respiratory dysfunction."
+   },
+   {
+    "src": "S3",
+    "quote": "These variations in the two genes disrupt the GM‐CSF signaling pathway, impairing the clearance of surfactant by alveolar macrophages and leading to the accumulation of surfactant‐derived lipoproteins in the alveoli"
+   },
+   {
+    "src": "S3",
+    "quote": "The clinical presentation of herPAP is highly heterogeneous, with symptoms ranging from mild respiratory abnormalities to severe hypoxemic respiratory failure."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Hereditary PAP (herPAP) is a primary surfactant clearance disorder caused by recessive variants in CSF2RA or CSF2RB, which encode the alpha (binding) and beta (signalling) subunits of the GM-CSF receptor. Loss of GM-CSF signalling impairs surfactant clearance by alveolar macrophages, so surfactant-derived lipoproteins accumulate in the alveoli.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "It is caused by recessive variations in GM‐CSF receptor subunit α/β genes ( CSF2RA / CSF2RB , respectively; Anne Schmidt et al. ). α is the binding subunit, β is the signaling subunit."
+    },
+    {
+     "src": "S3",
+     "quote": "These variations in the two genes disrupt the GM‐CSF signaling pathway, impairing the clearance of surfactant by alveolar macrophages and leading to the accumulation of surfactant‐derived lipoproteins in the alveoli"
+    }
+   ]
+  },
+  {
+   "text": "It is very rare. Orphanet gives a worldwide prevalence below 1 in 1 000 000, and one cited series found herPAP made up 3% of all PAP, against 91.5% for autoimmune PAP. Onset is reported from infancy to old age.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: &lt;1 / 1 000 000."
+    },
+    {
+     "src": "S3",
+     "quote": "McCarthy et al. () showed that among all PAP patients, autoimmune PAP accounted for 91.5%, herPAP accounted for 3%, secondary PAP accounted for 4%, and the remaining accounted for 1.5%."
+    },
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adolescent, Adult, Childhood, Elderly, Infancy."
+    }
+   ]
+  },
+  {
+   "text": "Presentation ranges from mild respiratory abnormalities to severe hypoxaemic respiratory failure. In one reported sibling pair with the same homozygous CSF2RA variant, the sister developed severe dyspnoea at age 3 while the brother was asymptomatic at age 5. One group found no correlation between phenotype severity and the extent of genetic damage. Orphanet lists a crazy-paving pattern on HRCT as frequent (30 to 79%).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The clinical presentation of herPAP is highly heterogeneous, with symptoms ranging from mild respiratory abnormalities to severe hypoxemic respiratory failure."
+    },
+    {
+     "src": "S3",
+     "quote": "Suzuki et al. () reported a pair of siblings with the same homozygous CSF2RA variation (c.649C>T), where the sister developed severe dyspnea at age 3, while the brother remained asymptomatic at age 5"
+    },
+    {
+     "src": "S3",
+     "quote": "They suggested that although all CSF2RA variations result in severe damage to the signal transducer and activator of transcription signaling pathway, there was no correlation between the severity of the clinical phenotype and the extent of genetic damage."
+    },
+    {
+     "src": "S1",
+     "quote": "Crazy paving pattern on pulmonary HRCT: Frequent (79-30%)."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis relies on HRCT, BAL and biopsy, with genetic testing and GM-CSF studies to separate it from other forms of PAP. CSF2RA lies in the pseudoautosomal region, which is incompletely sequenced and skipped by some analysis software, so variants can be missed. In the reported case, initial whole-exome analysis missed the CSF2RA variant and re-analysis with an optimised algorithm found it.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Traditional diagnostic methods, such as chest HRCT, BAL fluid analysis, and lung biopsy, remain essential for identifying PAP. However, distinguishing herPAP from other forms of PAP requires additional laboratory tests, including genetic analysis and evaluation of GM‐CSF levels and signaling pathway"
+    },
+    {
+     "src": "S3",
+     "quote": "the CSF2RA gene, which is closely associated with herPAP, is located in the pseudoautosomal region of the short arm of the X chromosome"
+    },
+    {
+     "src": "S3",
+     "quote": "This results in incomplete sequencing of the pseudo‐autosomal regions on sex chromosomes (Huddleston et al. ). Some gene‐sequencing companies' software avoids analyzing this region to reduce the error rate in interpreting sequence variants, which leads to the missed detection of gene variants in this region."
+    },
+    {
+     "src": "S3",
+     "quote": "In this case, the initial WES analysis failed to detect the CSF2RA variation due to technical limitations. However, reanalysis with an optimized algorithm successfully identified the pathogenic variant"
+    }
+   ]
+  },
+  {
+   "text": "Whole lung lavage is the most widely used treatment and relieves symptoms, but it is invasive and does not correct the defect. Haematopoietic stem cell transplantation has cured one reported child, but serious side effects such as severe respiratory infection and graft-versus-host disease cannot be ignored. Gene-corrected macrophages given by bronchoscopy are being tested in a recruiting trial for adults.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Current treatment options for herPAP are limited, with WLL being the most widely used therapeutic intervention. WLL effectively removes accumulated surfactant from the alveoli, providing symptomatic relief and improving lung function"
+    },
+    {
+     "src": "S3",
+     "quote": "However, WLL is an invasive procedure and does not address the underlying genetic defect."
+    },
+    {
+     "src": "S3",
+     "quote": "Fremond et al. successfully cured a 6.3‐year‐old girl with herPAP due to CSF2RA allele deletion by hematopoietic stem cell transplantation"
+    },
+    {
+     "src": "S3",
+     "quote": "but the serious side effects such as severe respiratory tract infection and graft‐versus‐host disease brought by this treatment technique cannot be ignored"
+    },
+    {
+     "src": "S4",
+     "quote": "Status: RECRUITING. Phase: PHASE1/PHASE2. Tests: Gene-Corrected Macrophages administered by bronchoscopic instillation. Ages: 18 Years to any."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "It affects fewer than 1 person in 1 000 000 worldwide.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: &lt;1 / 1 000 000."
+    }
+   ],
+   "value": "Under 1 in a million"
+  },
+  {
+   "text": "In one cited count, the hereditary form made up 3% of all people with pulmonary alveolar proteinosis. Most people with PAP have the autoimmune form.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "McCarthy et al. () showed that among all PAP patients, autoimmune PAP accounted for 91.5%, herPAP accounted for 3%, secondary PAP accounted for 4%, and the remaining accounted for 1.5%."
+    }
+   ],
+   "value": "3%"
+  },
+  {
+   "text": "It is caused by changes in either of two genes, CSF2RA or CSF2RB. These genes carry the instructions for a receptor that picks up a signal called GM-CSF.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The CSF2RA and CSF2RB genes encode the α and β subunits of the GM‐CSF receptor, which are critical for GM‐CSF binding and signal transduction. These variations in the two genes disrupt the GM‐CSF signaling pathway"
+    }
+   ],
+   "value": "Two genes"
+  },
+  {
+   "text": "It is inherited in a recessive way. A person has the condition only when both copies of the gene carry a change.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "This is because the gene resides in the pseudoautosomal region at the end of the short arm of the X/Y chromosome, and its inheritance pattern mirrors that of autosomal recessive inheritance. Consequently, the disease manifests only when there is a homozygous or compound heterozygous gene variation."
+    }
+   ],
+   "value": "Recessive"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "In pulmonary alveolar proteinosis, breathing problems can become severe enough to be life-threatening. In the hereditary form, needing help from a breathing machine is common.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Patients typically present with symptoms such as cough, dyspnea, hypoxemia, and fatigue, with disease severity ranging from asymptomatic to life‐threatening respiratory failure."
+    },
+    {
+     "src": "S1",
+     "quote": "Respiratory distress: Frequent (79-30%). Respiratory failure requiring assisted ventilation: Frequent (79-30%)."
+    }
+   ],
+   "sign": "Struggling to breathe"
+  },
+  {
+   "text": "In some people, pulmonary alveolar proteinosis can lead to breathing failure, which can be life-threatening.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "with disease severity ranging from asymptomatic to life-threatening respiratory failure"
+    }
+   ],
+   "sign": "Severe difficulty breathing"
+  }
+ ],
+ "how": [
+  {
+   "text": "The CSF2RA and CSF2RB genes hold the instructions for the two parts of a receptor. This receptor lets cells respond to a signal called GM-CSF.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The CSF2RA and CSF2RB genes encode the α and β subunits of the GM‐CSF receptor, which are critical for GM‐CSF binding and signal transduction."
+    }
+   ]
+  },
+  {
+   "text": "The condition appears when both copies of one of these genes are changed. The changes disrupt the GM-CSF signal, so the lungs' cleaning cells cannot clear surfactant properly.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Consequently, the disease manifests only when there is a homozygous or compound heterozygous gene variation."
+    },
+    {
+     "src": "S3",
+     "quote": "These variations in the two genes disrupt the GM‐CSF signaling pathway, impairing the clearance of surfactant by alveolar macrophages"
+    }
+   ]
+  },
+  {
+   "text": "Without this signal, the lungs' cleaning cells (alveolar macrophages) cannot clear surfactant, the fatty liquid that lines the air sacs. The surfactant builds up in the air sacs.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "These variations in the two genes disrupt the GM‐CSF signaling pathway, impairing the clearance of surfactant by alveolar macrophages and leading to the accumulation of surfactant‐derived lipoproteins in the alveoli"
+    }
+   ]
+  },
+  {
+   "text": "The build-up gets in the way of oxygen passing into the blood.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Pulmonary alveolar proteinosis is a rare lung disease in which lipoproteinaceous material accumulates within the alveoli, interfering with gas exchange."
+    }
+   ]
+  },
+  {
+   "text": "This can cause a cough, breathlessness, low oxygen levels and tiredness.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Patients typically present with symptoms such as cough, dyspnea, hypoxemia, and fatigue"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Symptoms can begin in infancy. Poor weight gain and growth (failure to thrive) and breathing difficulty are common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: Adolescent, Adult, Childhood, Elderly, Infancy."
+    },
+    {
+     "src": "S1",
+     "quote": "Failure to thrive in infancy: Frequent (79-30%). Restrictive ventilatory defect: Frequent (79-30%). Respiratory distress: Frequent (79-30%)."
+    }
+   ],
+   "age": "Infancy",
+   "title": "Can start in babies"
+  },
+  {
+   "text": "In one reported family, a girl became very short of breath at age 3, while her brother with the same gene change had no symptoms at age 5.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Suzuki et al. () reported a pair of siblings with the same homozygous CSF2RA variation (c.649C>T), where the sister developed severe dyspnea at age 3, while the brother remained asymptomatic at age 5"
+    }
+   ],
+   "age": "Early childhood",
+   "title": "Can start in early childhood"
+  },
+  {
+   "text": "In one pair of sisters, one had moderate symptoms at age 6. The other had no symptoms until age 19.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Hildebrandt et al. () described two sisters with an exon 8 duplication in the CSF2RA gene, one of whom presented with moderate pulmonary symptoms at age 6, while the other remained asymptomatic until age 19."
+    }
+   ],
+   "age": "Later childhood to adulthood",
+   "title": "Can appear later"
+  },
+  {
+   "text": "One woman first had symptoms at the age of 77.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Ito et al. () reported on a 77‐year‐old female patient with late‐onset PAP who experienced symptoms."
+    }
+   ],
+   "age": "Older age",
+   "title": "Rarely first appears in later life"
+  }
+ ],
+ "body": [
+  {
+   "text": "The lungs can become stiff (a restrictive defect), and oxygen levels in the blood can be low. Scans often show a 'crazy paving' pattern.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Restrictive ventilatory defect: Frequent (79-30%). Respiratory distress: Frequent (79-30%). Respiratory failure requiring assisted ventilation: Frequent (79-30%). Hypoxemia: Frequent (79-30%). Crazy paving pattern on pulmonary HRCT: Frequent (79-30%)."
+    }
+   ],
+   "part": "Lungs",
+   "name": "Surfactant build-up and breathing problems"
+  },
+  {
+   "text": "People with pulmonary alveolar proteinosis have a higher risk of chest infections. They also have a higher risk of scarring of the lungs (fibrosis).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Moreover, patients with PAP are at an elevated risk for pulmonary infections and the development of lung fibrosis"
+    }
+   ],
+   "part": "Lungs",
+   "name": "Infection and scarring"
+  },
+  {
+   "text": "Some people have a fast heart rate or fast breathing.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Tachycardia: Occasional (29-5%). Tachypnea: Occasional (29-5%)."
+    }
+   ],
+   "part": "Heart and breathing rate",
+   "name": "Fast heart rate and breathing"
+  },
+  {
+   "text": "Babies may not gain weight or grow as expected.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Failure to thrive in infancy: Frequent (79-30%)."
+    }
+   ],
+   "part": "Growth",
+   "name": "Failure to thrive"
+  },
+  {
+   "text": "Blood tests very often show abnormal protein levels. Sometimes a marker called carcinoembryonic antigen is raised.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal circulating protein level: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Elevated carcinoembryonic antigen level: Occasional (29-5%)."
+    }
+   ],
+   "part": "Blood",
+   "name": "Blood test changes"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "The first signs, such as a cough or breathlessness, are not specific to this condition. Doctors should consider it in any baby with breathing difficulty whose chest images show widespread changes.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The main symptoms are non-specific."
+    },
+    {
+     "src": "S2",
+     "quote": "Diagnosis of postnatal alveolar proteinosis should be considered in every infant with respiratory distress with diffuse alveolar and interstitial infiltrate."
+    }
+   ]
+  },
+  {
+   "text": "A detailed chest scan (HRCT), lung washing fluid (bronchoalveolar lavage) and sometimes a lung biopsy are used to find PAP. The washing fluid is especially important.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Traditional diagnostic methods, such as chest HRCT, BAL fluid analysis, and lung biopsy, remain essential for identifying PAP."
+    },
+    {
+     "src": "S2",
+     "quote": "Bronchoalveolar lavage is crucial for diagnosis of the disease."
+    }
+   ]
+  },
+  {
+   "text": "Telling the hereditary form apart from other types needs genetic testing and tests of GM-CSF levels and signalling.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "However, distinguishing herPAP from other forms of PAP requires additional laboratory tests, including genetic analysis and evaluation of GM‐CSF levels and signaling pathway"
+    }
+   ]
+  },
+  {
+   "text": "Genetic tests can miss it. CSF2RA sits in a part of the X chromosome that some testing software skips. In one child, the first whole-exome test missed the gene change, and re-analysis found it.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "the CSF2RA gene, which is closely associated with herPAP, is located in the pseudoautosomal region of the short arm of the X chromosome"
+    },
+    {
+     "src": "S3",
+     "quote": "This results in incomplete sequencing of the pseudo‐autosomal regions on sex chromosomes (Huddleston et al. ). Some gene‐sequencing companies' software avoids analyzing this region to reduce the error rate in interpreting sequence variants, which leads to the missed detection of gene variants in this region."
+    },
+    {
+     "src": "S3",
+     "quote": "In this case, the initial WES analysis failed to detect the CSF2RA variation due to technical limitations. However, reanalysis with an optimized algorithm successfully identified the pathogenic variant"
+    }
+   ]
+  },
+  {
+   "text": "In the same child, the first lung washing sample did not show the typical staining. A month later, when her cough got worse, the tests did show it.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "pathological examination of the fluid showed negative Periodic acid–Schiff (PAS) and D‐PAS staining, consistent with interstitial pneumonia."
+    },
+    {
+     "src": "S3",
+     "quote": "One month later, the patient's cough worsened, and she was diagnosed with parainfluenza virus and Aspergillus sydowii infection. BAL fluid analysis revealed pink‐stained granular protein‐like substances, and lung biopsy showed alveolar dilation with eosinophilic amorphous material. PAS and D‐PAS staining were positive"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Like the hereditary form, this type involves the GM-CSF pathway. Genetic testing and GM-CSF tests help tell the two apart. In one child with the hereditary form, the GM-CSF antibody level was normal.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The former encompasses autoimmune PAP and hereditary PAP (herPAP), resulting from mutations in the GM‐CSF receptor"
+    },
+    {
+     "src": "S3",
+     "quote": "However, distinguishing herPAP from other forms of PAP requires additional laboratory tests, including genetic analysis and evaluation of GM‐CSF levels and signaling pathway"
+    },
+    {
+     "src": "S3",
+     "quote": "the GM‐CSF antibody level was 0.72 μg/mL (normal: < 4.0 μg/mL"
+    }
+   ],
+   "name": "Autoimmune pulmonary alveolar proteinosis"
+  },
+  {
+   "text": "Changes in genes such as SFTPB, SFTPC and ABCA3 affect how surfactant is made, rather than how it is cleared.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Disorders of surfactant production include pulmonary surfactant metabolic dysfunction disorders. For example, gene mutations such as those in SFTPB , SFTPC , and ABCA3 can lead to deficiencies in pulmonary surfactant proteins, lipid transporters, or impact lung development."
+    }
+   ],
+   "name": "Surfactant production disorders"
+  },
+  {
+   "text": "In this type, the lungs' cleaning cells are reduced in number or work less well for another reason.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "secondary PAP, which involves diminished alveolar macrophage function or quantity."
+    }
+   ],
+   "name": "Secondary pulmonary alveolar proteinosis"
+  },
+  {
+   "text": "Its symptoms overlap with those of other lung diseases, and because it is rare it can be hard to diagnose.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The diagnosis of herPAP can be challenging due to its rarity and the overlap of symptoms with other interstitial lung diseases."
+    }
+   ],
+   "name": "Other interstitial lung diseases"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "This is the most widely used treatment. It removes the build-up, eases symptoms and improves lung function. In one 3-year-old girl, six sessions over 5 months lowered her breathing rate and raised her oxygen level from 92% to 98%.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Current treatment options for herPAP are limited, with WLL being the most widely used therapeutic intervention. WLL effectively removes accumulated surfactant from the alveoli, providing symptomatic relief and improving lung function"
+    },
+    {
+     "src": "S3",
+     "quote": "We describe a 3-year-old girl with Turner syndrome"
+    },
+    {
+     "src": "S3",
+     "quote": "Considering airway stenosis in children, the patient was treated with whole lung lavage (WLL) over 5 months, resulting in significant clinical improvement. The total volume of the lavage solution was 8220 mL, administered over six sessions."
+    },
+    {
+     "src": "S3",
+     "quote": "The patient's respiratory rate decreased from 60 breaths per minute before the lavage to 40–45 breaths per minute afterward."
+    },
+    {
+     "src": "S3",
+     "quote": "Additionally, the blood oxygen saturation increased from 92% to 98%."
+    },
+    {
+     "src": "S3",
+     "quote": "However, WLL is an invasive procedure and does not address the underlying genetic defect."
+    }
+   ],
+   "name": "Whole lung lavage",
+   "use": "Washing out the built-up surfactant from the lungs",
+   "watch": "It is an invasive procedure and does not fix the underlying genetic cause.",
+   "standing": "In use"
+  },
+  {
+   "text": "There is one report of a 6.3-year-old girl with the CSF2RA form who was cured by a stem cell transplant.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Fremond et al. successfully cured a 6.3‐year‐old girl with herPAP due to CSF2RA allele deletion by hematopoietic stem cell transplantation"
+    },
+    {
+     "src": "S3",
+     "quote": "but the serious side effects such as severe respiratory tract infection and graft‐versus‐host disease brought by this treatment technique cannot be ignored"
+    }
+   ],
+   "name": "Haematopoietic stem cell transplantation",
+   "use": "Replacing the blood-forming cells to treat the cause",
+   "watch": "Serious side effects such as severe chest infections and graft-versus-host disease, where the donor cells attack the body.",
+   "standing": "In use"
+  },
+  {
+   "text": "An early-stage (phase 1/2) trial is recruiting to test the safety and effect of gene-corrected macrophages given through a bronchoscope, a thin tube passed into the airways.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Status: RECRUITING. Phase: PHASE1/PHASE2. Tests: Gene-Corrected Macrophages administered by bronchoscopic instillation. Ages: 18 Years to any."
+    },
+    {
+     "src": "S4",
+     "quote": "The major goal of this study is to evaluate a new type of cell transplantation therapy for individuals with hereditary PAP"
+    }
+   ],
+   "name": "Gene-corrected macrophage transplantation (pulmonary macrophage transplantation)",
+   "use": "Putting corrected lung cleaning cells into the lungs to treat the cause",
+   "watch": "Only for people aged 18 and over in this trial. It is still experimental.",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "It is inherited in a recessive way. A person has the condition only when both copies of the gene are changed. CSF2RA sits on the sex chromosomes, but in a region that is inherited in the same way as other chromosomes, so boys and girls are affected equally.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Although the CSF2RA gene is located on the sex chromosome, the incidence of HerPAP is not influenced by gender. This is because the gene resides in the pseudoautosomal region at the end of the short arm of the X/Y chromosome, and its inheritance pattern mirrors that of autosomal recessive inheritance. Consequently, the disease manifests only when there is a homozygous or compound heterozygous gene variation."
+    }
+   ],
+   "q": "How is it inherited?"
+  },
+  {
+   "text": "Yes. Families have been reported where brothers or sisters with the same gene change differed: one was unwell while the other had no symptoms, or only small changes on a scan.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Suzuki et al. () reported a pair of siblings with the same homozygous CSF2RA variation (c.649C>T), where the sister developed severe dyspnea at age 3, while the brother remained asymptomatic at age 5, with only a small area of ground‐glass opacification indicated in the lungs on HRCT."
+    },
+    {
+     "src": "S3",
+     "quote": "the older brother and younger brother had the same CSF2RA gene homozygous deletion, but the older brother began to have the disease at age 3, and the younger brother had not reported any respiratory symptoms at age 4.5."
+    }
+   ],
+   "q": "Could a brother or sister have it without symptoms?"
+  },
+  {
+   "text": "In one girl with Turner syndrome, she had only one copy of the CSF2RA region, and that copy had a new change not found in either parent. A single changed copy then acted like two.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Sanger sequencing of the variant sequence in the patient and her parents confirmed that this variation was a de novo pathogenic variation"
+    },
+    {
+     "src": "S3",
+     "quote": "Because one of the CSF2RA alleles is missing, when the remaining allele is mutated, the genetic effect is equivalent to homozygous variation."
+    }
+   ],
+   "q": "Can it happen when neither parent carries the change?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In one child, being active became much easier after treatment. Before lavage she could only walk slowly for 5 minutes. Afterwards she could run and jump for more than 10 minutes without extra oxygen. This is one case.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Her tolerance for activity also improved, from only being able to walk slowly for 5 min to walking normally for over 10 min."
+    },
+    {
+     "src": "S3",
+     "quote": "Currently, she can run and jump for more than 10 min, with her respiratory rate around 30 breaths per minute, and her blood oxygen level can be maintained at over 98% without the need for oxygen inhalation."
+    }
+   ],
+   "title": "Movement and activity"
+  },
+  {
+   "text": "One review describes a ten-year-old boy in Croatia who has needed a breathing machine since the ninth month of his life.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "There is only one ten-year-old patient with diagnosed congenital form in Croatia. What makes him different from other children in the world is that since the ninth month of his life he has been mechanically ventilated."
+    }
+   ],
+   "title": "Long-term breathing support"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Does 'congenital PAP' mean only this GM-CSF receptor condition?",
+   "a": {
+    "text": "Orphanet also calls it congenital PAP or congenital pulmonary alveolar proteinosis.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Hereditary pulmonary alveolar proteinosis. ORPHA:264675. Also called: Congenital PAP; Congenital pulmonary alveolar proteinosis."
+     }
+    ]
+   },
+   "b": {
+    "text": "One review uses 'congenital' more widely, to include surfactant-making disorders and lysinuric protein intolerance as well as GM-CSF receptor changes.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "The congenital form includes inborn errors of surfactant metabolism, lysinuric protein intolerance and mutations in the components of granulocyte-macrophage colony-stimulating factor receptor."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Around diagnosis",
+   "qs": [
+    "Which gene is involved in our case, and how was it confirmed?",
+    "Could a genetic test have missed something, and should earlier results be re-analysed?",
+    "Should brothers and sisters be tested, even if they seem well?"
+   ]
+  },
+  {
+   "when": "Planning treatment",
+   "qs": [
+    "Is whole lung lavage right for us now, and what does it involve?",
+    "What are the possible benefits and risks of a stem cell transplant in our situation?",
+    "Are there any clinical trials we might be able to join?"
+   ]
+  },
+  {
+   "when": "Day to day",
+   "qs": [
+    "Which breathing changes mean we should seek help straight away?",
+    "How can we lower the risk of chest infections?",
+    "What activity is safe, and how will we know if it is too much?",
+    "Who should we contact out of hours?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "It is not known why people with the same gene change can be affected so differently. Other genes or the environment may play a part.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "These findings suggest that additional genetic or environmental modifiers may influence the clinical expressivity of CSF2RA variations."
+    },
+    {
+     "src": "S3",
+     "quote": "Future research should focus on elucidating the molecular mechanisms underlying the clinical heterogeneity of herPAP."
+    }
+   ]
+  },
+  {
+   "text": "It is not yet known whether other body signals can make up for the missing GM-CSF signal and keep the lungs clear.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Whether this compensation can also make up for the alveolar surfactant clearance disorder caused by CSF2RA deficiency requires further relevant research to provide evidence in support."
+    }
+   ]
+  },
+  {
+   "text": "Treatments that target the cause, such as macrophage transplantation and gene therapy, look promising but are still being studied.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Emerging therapies, including stem cells or macrophage transplantation, and gene therapy, hold promise for targeting the root cause of herPAP"
+    }
+   ]
+  }
+ ]
+}

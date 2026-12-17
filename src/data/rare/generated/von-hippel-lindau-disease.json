@@ -1,0 +1,1886 @@
+{
+ "hub": "vhl-disease",
+ "orpha": "892",
+ "slug": "von-hippel-lindau-disease",
+ "name": "Von Hippel-Lindau disease",
+ "synonyms": [
+  "Familial cerebelloretinal angiomatosis",
+  "Lindau disease",
+  "VHL",
+  "Von Hippel-Lindau syndrome"
+ ],
+ "generated": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:892",
+   "url": "https://www.orpha.net/en/disease/detail/892",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Lonser 2003: Surgical management of spinal cord hemangioblastomas in patients with von Hippel-Lindau disease",
+   "url": "https://doi.org/10.3171/jns.2003.98.1.0106",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Libutti 1998: Pancreatic neuroendocrine tumors associated with von Hippel Lindau disease: diagnostic and management recommendations",
+   "url": "https://doi.org/10.1067/msy.1998.91823",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Weil 2003: Surgical management of brainstem hemangioblastomas in patients with von Hippel-Lindau disease",
+   "url": "https://doi.org/10.3171/jns.2003.98.1.0095",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Louise 2022: von Hippel-Lindau disease: Updated guideline for diagnosis and surveillance",
+   "url": "https://doi.org/10.1016/j.ejmg.2022.104538",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Jagannathan 2008: Surgical management of cerebellar hemangioblastomas in patients with von Hippel-Lindau disease",
+   "url": "https://doi.org/10.3171/jns/2008/108/2/0210",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Keutgen 2016: Evaluation and management of pancreatic lesions in patients with von Hippel-Lindau disease",
+   "url": "https://doi.org/10.1038/nrclinonc.2016.37",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Wiley 2019: MANAGEMENT OF RETINAL HEMANGIOBLASTOMA IN VON HIPPEL-LINDAU DISEASE",
+   "url": "https://doi.org/10.1097/iae.0000000000002572",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Binderup 2013: Von Hippel-Lindau disease (vHL). National clinical guideline for diagnosis and surveillance in Denmark. 3rd edition",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24355456/",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Varshney 2017: A Review of Von Hippel-Lindau Syndrome",
+   "url": "https://doi.org/10.15586/jkcvhl.2017.88",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Kaelin 2022: Von Hippel-Lindau disease: insights into oxygen sensing, protein degradation, and cancer",
+   "url": "https://doi.org/10.1172/jci162480",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Nielsen 2016: Von Hippel-Lindau Disease: Genetics and Role of Genetic Counseling in a Multiple Neoplasia Syndrome",
+   "url": "https://doi.org/10.1200/jco.2015.65.6140",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Gläsker 2020: Von Hippel-Lindau Disease: Current Challenges and Future Prospects",
+   "url": "https://doi.org/10.2147/ott.s190753",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Kim 2018: Renal Cell Carcinoma in von Hippel-Lindau Disease-From Tumor Genetics to Novel Therapeutic Strategies",
+   "url": "https://doi.org/10.3389/fped.2018.00016",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Dornbos 2018: Review of the Neurological Implications of von Hippel-Lindau Disease",
+   "url": "https://doi.org/10.1001/jamaneurol.2017.4469",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Crespigio 2018: Von Hippel-Lindau disease: a single gene, several hereditary tumors",
+   "url": "https://doi.org/10.1007/s40618-017-0683-1",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Jonasch 2021: Belzutifan for Renal Cell Carcinoma in von Hippel-Lindau Disease",
+   "url": "https://doi.org/10.1056/nejmoa2103425",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Maher 1990: Clinical features and natural history of von Hippel-Lindau disease",
+   "url": "https://doi.org/10.1093/qjmed/77.2.1151",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Wanebo 2003: The natural history of hemangioblastomas of the central nervous system in patients with von Hippel-Lindau disease",
+   "url": "https://doi.org/10.3171/jns.2003.98.1.0082",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Blansfield 2007: Clinical, genetic and radiographic analysis of 108 patients with von Hippel-Lindau disease (VHL) manifested by pancreatic neuroendocrine neoplasms (PNETs)",
+   "url": "https://doi.org/10.1016/j.surg.2007.09.012",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Lonser 2014: Prospective natural history study of central nervous system hemangioblastomas in von Hippel-Lindau disease",
+   "url": "https://doi.org/10.3171/2014.1.jns131431",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Ammerman 2006: Long-term natural history of hemangioblastomas in patients with von Hippel-Lindau disease: implications for treatment",
+   "url": "https://doi.org/10.3171/jns.2006.105.2.248",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Jonasch 2011: Pilot trial of sunitinib therapy in patients with von Hippel-Lindau disease",
+   "url": "https://doi.org/10.1093/annonc/mdr011",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Steinbach 1995: Treatment of renal cell carcinoma in von Hippel-Lindau disease: a multicenter study",
+   "url": "https://doi.org/10.1016/s0022-5347(01)67318-x",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Jonasch 2018: Pazopanib in patients with von Hippel-Lindau disease: a single-arm, single-centre, phase 2 trial",
+   "url": "https://doi.org/10.1016/s1470-2045(18)30487-x",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Asthagiri 2010: Prospective evaluation of radiosurgery for hemangioblastomas in von Hippel-Lindau disease",
+   "url": "https://doi.org/10.1093/neuonc/nop018",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Bender 2000: Differential genetic alterations in von Hippel-Lindau syndrome-associated and sporadic pheochromocytomas",
+   "url": "https://doi.org/10.1210/jcem.85.12.7015",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Schmidt 2000: Long-term results of laser treatment for retinal angiomatosis in von Hippel-Lindau disease",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10720563/",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "Dahr 2007: Intravitreal anti-vascular endothelial growth factor therapy with pegaptanib for advanced von Hippel-Lindau disease of the retina",
+   "url": "https://doi.org/10.1097/iae.0b013e318030a290",
+   "kind": "study"
+  },
+  "S34": {
+   "label": "NCT04074135: Natural History and Management of Von Hippel-Lindau (VHL) Associated Pancreatic Neuroendocrine Tumors",
+   "url": "https://clinicaltrials.gov/study/NCT04074135",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT02420067: Screening for Endolymphatic Sac Tumours (ELSTs) in Von Hippel-Lindau (vHL) Patients",
+   "url": "https://clinicaltrials.gov/study/NCT02420067",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT03749980: MyVHL: Patient Natural History Study",
+   "url": "https://clinicaltrials.gov/study/NCT03749980",
+   "kind": "trial"
+  },
+  "S41": {
+   "label": "NCT04924075: Belzutifan/MK-6482 for the Treatment of Advanced Pheochromocytoma/Paraganglioma (PPGL), Pancreatic Neuroendocrine Tumor (pNET), Von Hippel-Lindau (VHL) Disease-Associated Tumors, Advanced Gastrointestinal Stromal Tumor (wt GIST), or Solid Tumors With HIF-2α Related Genetic Alterations (MK-6482-015)",
+   "url": "https://clinicaltrials.gov/study/NCT04924075",
+   "kind": "trial"
+  },
+  "S43": {
+   "label": "NCT07167329: Real-World Effectiveness and Pharmacogenetics of Belzutifan in VHL Syndrome: The BELIEVE-VHL Trial",
+   "url": "https://clinicaltrials.gov/study/NCT07167329",
+   "kind": "trial"
+  },
+  "S46": {
+   "label": "NCT05737602: Promoting Stress Management and Resilience Among Individuals With Von Hippel- Lindau Disease",
+   "url": "https://clinicaltrials.gov/study/NCT05737602",
+   "kind": "trial"
+  },
+  "S49": {
+   "label": "NCT00005902: Study of Brain and Spinal Cord Tumor Growth and Cyst Development in Patients With Von Hippel Lindau Disease",
+   "url": "https://clinicaltrials.gov/study/NCT00005902",
+   "kind": "trial"
+  },
+  "S50": {
+   "label": "NCT07705529: Pediatric Von Hippel-Lindau Disease: Natural History, Predictive Factors, and Long-Term Functional Outcomes of Central Nervous System Hemangioblastomas",
+   "url": "https://clinicaltrials.gov/study/NCT07705529",
+   "kind": "trial"
+  },
+  "S51": {
+   "label": "NCT07275099: Quality of Life, Psychological Impact, and Care-related Challenges in Patients Affected by Von Hippel-Lindau Syndrome.",
+   "url": "https://clinicaltrials.gov/study/NCT07275099",
+   "kind": "trial"
+  },
+  "S52": {
+   "label": "FDA label: WELIREG",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13e15ee0-d679-4fa9-9430-e2e2170474da",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Von Hippel-Lindau disease (VHL) is an inherited condition that makes people likely to grow several kinds of growths, mainly in the eyes, brain and spine, kidneys, adrenal glands, pancreas and inner ear. Some growths are harmless and some can be cancers. Regular check-ups that start in childhood help find them early.",
+  "evidence": [
+   {
+    "src": "S5",
+    "quote": "von Hippel Lindau disease (vHL) is caused by a hereditary predisposition to multiple neoplasms, especially hemangioblastomas in the retina and CNS, renal cell carcinomas (RCC), pheochromocytomas, neuroendocrine pancreatic tumours (PNET) and endolymphatic sac tumours."
+   },
+   {
+    "src": "S10",
+    "quote": "VHL syndrome is characterized by the presence of benign and malignant tumors affecting the central nervous system, kidneys, adrenals, pancreas, and reproductive organs."
+   },
+   {
+    "src": "S5",
+    "quote": "Surveillance should be initiated in childhood in persons with, or at risk of, vHL"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "VHL is an autosomal dominant multi-tumour syndrome caused by germline mutations in the VHL tumour suppressor gene on the short arm of chromosome 3. It is seen in about 1 in 36,000 live births, and up to 20% of cases come from de novo mutations.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "vHL is a hereditary multi-tumour disease caused by germline mutations in the VHL gene. vHL is inherited in an autosomal dominant manner."
+    },
+    {
+     "src": "S10",
+     "quote": "Von Hippel-Lindau syndrome (VHL) is a familial neoplastic condition seen in approximately 1 in 36,000 live births. It is caused by germline mutations of the tumor suppressor gene VHL, located on the short arm of chromosome 3. While the majority of the affected individuals have a positive family history, up to 20% of cases arise from de novo mutations."
+    }
+   ]
+  },
+  {
+   "text": "Typical lesions are haemangioblastomas of the retina and CNS, clear cell renal cell carcinoma, phaeochromocytoma and paraganglioma, pancreatic cysts and neuroendocrine tumours, endolymphatic sac tumours and cystadenomas of the epididymis and broad ligament. In a series of 152 patients, 59% developed cerebellar haemangioblastoma, 59% retinal angioma, 28% renal cell carcinoma, 13% spinal haemangioblastoma and 7% phaeochromocytoma.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Common manifestations include hemangioblastomas of the brain, spinal cord, and retina; pheochromocytoma and paraganglioma; renal cell carcinoma; pancreatic cysts and neuroendocrine tumors; and endolymphatic sac tumors."
+    },
+    {
+     "src": "S10",
+     "quote": "The most common VHL-associated tumors are hemangioblastomas involving brain, spinal cord, and retina; clear cell renal cell carcinoma (RCC); pheochromocytomas and paragangliomas; and pancreatic neuroendocrine tumors (PNETs) (). Other findings include endolymphatic sac tumors (ELSTs) and papillary cystadenomas of the epididymis and broad ligament."
+    },
+    {
+     "src": "S19",
+     "quote": "The clinical features, age at onset and survival of 152 patients with von Hippel-Lindau disease were studied."
+    },
+    {
+     "src": "S19",
+     "quote": "Overall, 89 patients (59 per cent) developed a cerebellar haemangioblastoma, 89 (59 per cent) a retinal angioma, 43 (28 per cent) renal cell carcinoma, 20 (13 per cent) spinal haemangioblastoma and 11 (7 per cent) a phaeochromocytoma."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis can rest on clinical criteria alone, but in most cases it is supported by finding a pathogenic or likely pathogenic VHL variant. Genetic testing finds a mutation in 95% to 100% of people with a clinical diagnosis. Testing is also worth considering in apparently sporadic tumours: up to 40% of CNS haemangioblastomas carry a germline VHL mutation without other features.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "vHL can be diagnosed on clinical criteria, only; however, in most cases the diagnosis can be supported by identification of a pathogenic or likely pathogenic variant in VHL."
+    },
+    {
+     "src": "S12",
+     "quote": "Genetic testing for VHL is widely available and will detect a disease-causing mutation in rate 95% to 100% of individuals who have a clinical diagnosis of VHL"
+    },
+    {
+     "src": "S12",
+     "quote": "as ≤ 10% of pheochromocytoma or early-onset renal cell carcinoma and ≤ 40% of CNS hemangioblastoma harbor germline VHL mutations without a family history or additional features of VHL disease."
+    }
+   ]
+  },
+  {
+   "text": "Surveillance should begin in childhood and include the retina, CNS, inner ear, kidneys, neuroendocrine glands and pancreas, coordinated by a multidisciplinary team. CNS haemangioblastomas grow in a saltatory way, so resection is generally kept for symptomatic lesions. Renal tumours are usually watched until about 3 cm and then treated with nephron-sparing surgery. Newly found endolymphatic sac tumours are now resected early.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Surveillance should be initiated in childhood in persons with, or at risk of, vHL, and include regular examination of the retina, CNS, inner ear, kidneys, neuroendocrine glands, and pancreas."
+    },
+    {
+     "src": "S5",
+     "quote": "Diagnostics, surveillance, and treatment of vHL can be undertaken successfully by experts collaborating in multidisciplinary teams."
+    },
+    {
+     "src": "S16",
+     "quote": "Prospective natural history studies demonstrate that CNS hemangioblastomas typically grow in a saltatory pattern. Due to this unpredictable growth pattern, surgical resection is reserved for symptomatic lesions, as many tumors do not become symptomatic."
+    },
+    {
+     "src": "S10",
+     "quote": "Partial nephrectomy is the treatment of choice for tumors that have reached the 3 cm threshold to reduce the risk of metastasis while maintaining kidney function."
+    },
+    {
+     "src": "S16",
+     "quote": "Resection is reserved for symptomatic hemangioblastomas, but early resection of newly detected ELSTs is now recommended."
+    }
+   ]
+  },
+  {
+   "text": "Most manifestations are still treated surgically. The HIF-2α inhibitor belzutifan is FDA-approved for adults with VHL-associated renal cell carcinoma, CNS haemangioblastomas or pancreatic neuroendocrine tumours that do not need immediate surgery. In the phase 2 trial of 61 patients, the objective response rate in renal cell carcinoma was 49%. Anaemia was the most common adverse event.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Most manifestations are currently treated by surgery. However, belzutifan, that targets HIF-2α was recently approved by the U.S. Food and Drug Administration (FDA) for adult patients with vHL-associated RCC, CNS hemangioblastomas, or PNETs, not requiring immediate surgery."
+    },
+    {
+     "src": "S11",
+     "quote": "belzutifan, was recently FDA approved for VHL disease based on a phase II trial of 61 VHL patients with at least one measurable ccRCC"
+    },
+    {
+     "src": "S18",
+     "quote": "the percentage of patients with renal cell carcinoma who had an objective response was 49%"
+    },
+    {
+     "src": "S18",
+     "quote": "The most common adverse events were anemia (in 90% of the patients) and fatigue (in 66%)."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "VHL is rare. One review puts it at about 1 in every 36,000 babies born.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Von Hippel-Lindau syndrome (VHL) is a familial neoplastic condition seen in approximately 1 in 36,000 live births."
+    }
+   ],
+   "value": "About 1 in 36,000"
+  },
+  {
+   "text": "VHL is passed down in families in an 'autosomal dominant' way. This means one changed copy of the VHL gene is enough to cause the condition.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "vHL is inherited in an autosomal dominant manner."
+    },
+    {
+     "src": "S11",
+     "quote": "VHL disease patients carry a wild-type allele and a defective VHL allele."
+    }
+   ],
+   "value": "Autosomal dominant"
+  },
+  {
+   "text": "Most people with VHL inherit it from a parent. Up to 20% are the first in their family, because the gene change happened new in them.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "While the majority of the affected individuals have a positive family history, up to 20% of cases arise from de novo mutations."
+    }
+   ],
+   "value": "Up to 20% new"
+  },
+  {
+   "text": "Almost everyone who carries the gene change will show signs of VHL at some point: more than 90% by the age of 65.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "with a penetrance of over 90% by the age of 65"
+    }
+   ],
+   "value": "Over 90% by 65"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "These can be signs of a phaeochromocytoma, an adrenal gland tumour that releases stress hormones. Sources say finding these tumours matters because they can cause life-threatening attacks of very high blood pressure, so tell your medical team about these symptoms promptly.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "These tumors produce catecholamines, such as excessive norepinephrine, causing hypertension, tachycardia, palpitations, headaches, sweating, pallor, and nausea"
+    },
+    {
+     "src": "S13",
+     "quote": "The detection of a pheochromocytoma in patients with VHL syndrome is important to prevent life-threatening hypertensive attacks."
+    }
+   ],
+   "sign": "Bouts of a pounding or racing heart, headaches, sweating, going pale or feeling sick, especially with high blood pressure"
+  },
+  {
+   "text": "A tumour in the inner ear (an endolymphatic sac tumour) can bleed and cause sudden hearing loss and balance problems. These problems may become permanent, so the team needs to know quickly.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Tumor-associated intralabyrinthine hemorrhage may lead to acute hearing loss and vestibulopathy due to endolymphatic hydrops."
+    },
+    {
+     "src": "S13",
+     "quote": "In general, early surgical resection is recommended to enhance the possibility of complete resection and avoid hearing loss or vestibular symptoms, which may be irreversible."
+    }
+   ],
+   "sign": "Sudden hearing loss, ringing in the ear, or dizziness and poor balance"
+  },
+  {
+   "text": "Growths in the back of the brain (cerebellum) most often showed up as headache, unsteadiness (ataxia) and clumsy, poorly aimed movements. A build-up of fluid in the brain (hydrocephalus) was also seen. Brain and spine growths in VHL can cause serious problems, so new symptoms like these need a doctor's review.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Symptoms and signs included headache (94 operations; 75%), ataxia (55%), dysmetria (29%), and hydrocephalus (28%)."
+    },
+    {
+     "src": "S16",
+     "quote": "von Hippel-Lindau (VHL) disease-associated central nervous system (CNS) lesions include hemangioblastomas and endolymphatic sac tumors (ELSTs), which are associated with significant neurological morbidity and mortality."
+    }
+   ],
+   "sign": "New headaches, unsteadiness or clumsiness when walking or reaching"
+  },
+  {
+   "text": "Untreated growths in the retina (the light-sensing layer at the back of the eye) can lead to retinal detachment and serious loss of sight. Eye growths treat best when they are small.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "In von Hippel-Lindau disease (VHL), retinal detachment is often a real threat if the retinal angiomas are left untreated."
+    },
+    {
+     "src": "S30",
+     "quote": "Early ophthalmological examination of patients with retinal angiomatosis is a great challenge, since these lesions can only be successfully treated at an early stage."
+    }
+   ],
+   "sign": "Any change in eyesight"
+  }
+ ],
+ "how": [
+  {
+   "text": "A person with VHL has one changed (faulty) copy of the VHL gene in every cell of the body.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "In affected individuals, germline mutations of the gene are present in all cell types of the body (first hit)"
+    }
+   ]
+  },
+  {
+   "text": "A growth can only start when the second, working copy of the gene is also lost in a particular cell. This is called the 'second hit'.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "only those cell types with a somatic inactivation of the normal allele are prone to tumor formation (second hit)"
+    }
+   ]
+  },
+  {
+   "text": "Without a working VHL protein, a signal called HIF builds up in the cell. HIF normally tells cells that oxygen is low.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "When pVHL is defective, or oxygen levels are low, HIFα escapes ubiquitylation and accumulates in cells"
+    }
+   ]
+  },
+  {
+   "text": "HIF switches on growth signals such as VEGF. These make cells multiply and new blood vessels form. Losing the gene alone is not enough to cause kidney cancer; other changes are needed too.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "hypoxic conditions or functional loss of pVHL leads to stabilizations of HIF-α molecules, leading to sustained expression of pro-tumorigenic molecules including vascular endothelial growth factor (VEGF)"
+    },
+    {
+     "src": "S10",
+     "quote": "Subsequently, the upregulated target factors lead to rapid proliferations, tumorigenesis, and angiogenesis."
+    },
+    {
+     "src": "S14",
+     "quote": "showing that loss of VHL function alone is insufficient for ccRCC formation"
+    }
+   ]
+  },
+  {
+   "text": "Symptoms come from where a growth sits and what it presses on. In the brain and spine, a fluid-filled cyst next to the growth is often what causes the symptoms.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Peritumoral cysts frequently underlie the clinical findings associated with hemangioblastomas (>90% of symptomatic tumors)."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Eye growths (retinal haemangioblastomas) have the youngest typical starting age of the VHL features, with a median of 21 years. They have been found as young as 1 year, and yearly eye checks are advised from age 1.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The median age of onset is 21, which is the lowest among the other clinical features"
+    },
+    {
+     "src": "S10",
+     "quote": "Retinal hemangioblastoma 25 (1–67) 49–62%"
+    },
+    {
+     "src": "S10",
+     "quote": "Screening exams should be conducted annually beginning at age 1, with dilated fundoscopy"
+    }
+   ],
+   "age": "From birth to early childhood",
+   "title": "Eye checks begin early"
+  },
+  {
+   "text": "Phaeochromocytomas (adrenal gland tumours) can appear in childhood. More than 70% of those found in children are linked to VHL. One review advises screening from age 4.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "More than 70% of pediatric pheochromocytomas are VHL related."
+    },
+    {
+     "src": "S13",
+     "quote": "It is recommended that pheochromocytoma screening should be started already in childhood at the age of 4 years"
+    }
+   ],
+   "age": "Childhood",
+   "title": "Adrenal tumours can appear in children"
+  },
+  {
+   "text": "The first signs of VHL often appear in the teenage years, and nearly 50% of people already have symptoms when it is found. Phaeochromocytomas (adrenal gland tumours) usually appear in this decade too.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Early manifestations of VHL syndrome occur in the second decade of life and nearly 50% of patients are symptomatic at presentation."
+    },
+    {
+     "src": "S10",
+     "quote": "Pheochromocytomas usually present in the second decade of life in VHL patients and rarely transform into malignant tumors."
+    }
+   ],
+   "age": "Teenage years (second decade)",
+   "title": "First signs often start"
+  },
+  {
+   "text": "In a study of 152 people, the average age when first signs appeared was 26.3 years. Growths in the brain and spine are first found at an average age of about 30, and inner ear tumours at around 31.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "The clinical features, age at onset and survival of 152 patients with von Hippel-Lindau disease were studied."
+    },
+    {
+     "src": "S19",
+     "quote": "Mean age at onset was 26.3 years and 97 per cent of patients had presented by aged 60 years."
+    },
+    {
+     "src": "S10",
+     "quote": "CNS hemangioblastoma 30 (9–78) 60–80%"
+    },
+    {
+     "src": "S10",
+     "quote": "Endolymphatic sac tumors 31 (12–50) 6–15%"
+    }
+   ],
+   "age": "Twenties and thirties",
+   "title": "Brain, spine and ear growths"
+  },
+  {
+   "text": "Kidney cysts and kidney cancers usually first show up in young adult life. Up to 70% of people with VHL develop kidney cancer by the age of 60.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Bilateral RCCs and renal cysts present in the third or fourth decade of life in these patients"
+    },
+    {
+     "src": "S10",
+     "quote": "Up to 70% of VHL patients develop RCC by 60 years of age"
+    }
+   ],
+   "age": "Young adulthood and later",
+   "title": "Kidney cysts and kidney cancer"
+  }
+ ],
+ "body": [
+  {
+   "text": "Blood-vessel growths in the retina are found in up to 60% of people with VHL, and they are often the first sign. In 5 to 8% of people they lead to blindness or severe sight loss.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "They are seen in as many as 60% of patients"
+    },
+    {
+     "src": "S10",
+     "quote": "Although not the most common tumor in VHL, they are often the first manifestation."
+    },
+    {
+     "src": "S10",
+     "quote": "Complications of retinal hemangioblastomas include blindness or severe visual deficits in 5–8% of VHL patients"
+    }
+   ],
+   "part": "Eyes",
+   "name": "Retinal haemangioblastoma"
+  },
+  {
+   "text": "These non-cancerous blood-vessel growths are the most common tumours in VHL, affecting 60 to 80% of people. They are found in the back of the brain (cerebellum), the brainstem and the spinal cord. They grow in stops and starts, and many never cause symptoms.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "CNS hemangioblastomas are the most common tumors in VHL syndrome affecting 60–80% of all patients"
+    },
+    {
+     "src": "S16",
+     "quote": "Craniospinal hemangioblastomas are almost entirely (99%) found in the cerebellum, brainstem, and spinal cord."
+    },
+    {
+     "src": "S20",
+     "quote": "These tumors often have multiple periods of tumor growth separated by periods of arrested growth, and many untreated tumors may remain the same size for several years."
+    },
+    {
+     "src": "S16",
+     "quote": "Due to this unpredictable growth pattern, surgical resection is reserved for symptomatic lesions, as many tumors do not become symptomatic."
+    }
+   ],
+   "part": "Brain and spine",
+   "name": "Central nervous system haemangioblastoma"
+  },
+  {
+   "text": "These tumours of the inner ear affect 6 to 15% of people with VHL. They typically cause hearing loss, ringing in the ears (tinnitus), poor balance and, less often, weakness of the face.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "These tumors are found in 6–15% of VHL patients"
+    },
+    {
+     "src": "S13",
+     "quote": "Patients will typically present with hypoakusis or hearing loss (100%), tinnitus (77%), dysequilibrium (62%), and facial paresis (8%)."
+    }
+   ],
+   "part": "Inner ear",
+   "name": "Endolymphatic sac tumour"
+  },
+  {
+   "text": "Many cysts in both kidneys are found on screening in 50 to 70% of people with VHL. VHL kidney cancers tend to be low grade (slower-growing), but how fast they grow varies widely. Unlike polycystic kidney disease, the cysts rarely cause kidney failure.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Multiple bilateral renal cysts are found on screening in 50–70% of VHL patients"
+    },
+    {
+     "src": "S13",
+     "quote": "VHL-disease-associated RCCs tend to be low grade and minimally invasive, their rate of growth varies widely."
+    },
+    {
+     "src": "S10",
+     "quote": "Renal cysts are asymptomatic, and unlike autosomal dominant polycystic kidney disease, the incidence of chronic renal failure is low."
+    }
+   ],
+   "part": "Kidneys",
+   "name": "Kidney cysts and clear cell kidney cancer"
+  },
+  {
+   "text": "These tumours can release stress hormones, which can cause high blood pressure, a fast heartbeat, palpitations, headaches, sweating and paleness. They can affect both adrenal glands (in up to 39% of people who have them). They can also grow along nerve chains outside the adrenals, where they mostly do not release these hormones.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Pheochromocytomas usually present in the second decade of life in VHL patients and rarely transform into malignant tumors. These tumors produce catecholamines, such as excessive norepinephrine, causing hypertension, tachycardia, palpitations, headaches, sweating, pallor, and nausea"
+    },
+    {
+     "src": "S13",
+     "quote": "The tumors occur bilaterally in up to 39% of patients."
+    },
+    {
+     "src": "S13",
+     "quote": "The tumors can also be found in the sympathetic chain and are then mostly unable to produce and secrete catecholamines."
+    }
+   ],
+   "part": "Adrenal glands and nerve tissue",
+   "name": "Phaeochromocytoma and paraganglioma"
+  },
+  {
+   "text": "About two in three people with VHL have changes in the pancreas at some point. Cysts are almost always harmless. Solid lumps are often neuroendocrine tumours (growths from hormone-making cells), which can spread. In a large centre, 17% of people with VHL had one.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Pancreatic lesions are detected in approximately two-thirds of patients with VHL disease at some point during their lifetime. In these patients, cystic pancreatic lesions are almost exclusively benign"
+    },
+    {
+     "src": "S7",
+     "quote": "solid pancreatic lesions can often be recognized through imaging screens, and are commonly found to be nonfunctioning pancreatic neuroendocrine tumours (pNETs) with malignant potential"
+    },
+    {
+     "src": "S21",
+     "quote": "Overall, 108 vHL patients had PNETs (17%)."
+    }
+   ],
+   "part": "Pancreas",
+   "name": "Pancreatic cysts and neuroendocrine tumours"
+  },
+  {
+   "text": "About half of males with VHL get harmless lumps in the epididymis. In rare cases they can block tubes and affect fertility. Women can get similar lumps near the womb (in the broad ligament), but how often is unknown.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "About 50% of male VHL patients develop these non-malignant tumors."
+    },
+    {
+     "src": "S13",
+     "quote": "Obstruction of efferent ductules and spermatic cords may result in fertility problems in rare cases."
+    },
+    {
+     "src": "S10",
+     "quote": "They may be present unilaterally or bilaterally in women with VHL syndrome. The incidence is unknown"
+    }
+   ],
+   "part": "Reproductive organs",
+   "name": "Epididymal and broad ligament cystadenomas"
+  },
+  {
+   "text": "About 10% of people have too many red blood cells. This may lead to blood clots. Removing the largest haemangioblastoma (blood-vessel growth) usually settles it.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Polyglobulia occurs in 10% of patients and may cause thrombosis. Removal of the largest hemangioblastoma usually resolves polyglobulia."
+    }
+   ],
+   "part": "Blood",
+   "name": "Too many red blood cells (polyglobulia)"
+  }
+ ],
+ "checks": [
+  {
+   "text": "The Danish national guideline advises starting in infancy with a yearly children's health check and a look at the back of the eye.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The examinations are recommended to start in infancy with annual paediatric examinations and ophthalmoscopy until the age of five years."
+    }
+   ],
+   "organ": "Whole body and eyes",
+   "test": "Children's health check and eye examination (ophthalmoscopy)",
+   "who": "Children with VHL, at risk of VHL, or carrying the gene change",
+   "start": "Infancy",
+   "repeat": "annual, until the age of five years"
+  },
+  {
+   "text": "From age five to 14, yearly blood tests for phaeochromocytoma are added.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "From five to 14 years, annual plasma-metanephrine and plasma-normetanephrine tests, as well as annual hearing examinations are added."
+    }
+   ],
+   "organ": "Adrenal glands",
+   "test": "Blood tests for stress hormones (plasma metanephrine and normetanephrine)",
+   "who": "Children with or at risk of VHL",
+   "start": "Age 5",
+   "repeat": "annual"
+  },
+  {
+   "text": "From age five to 14, yearly hearing tests are added.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "From five to 14 years, annual plasma-metanephrine and plasma-normetanephrine tests, as well as annual hearing examinations are added."
+    }
+   ],
+   "organ": "Ears",
+   "test": "Hearing test",
+   "who": "Children with or at risk of VHL",
+   "start": "Age 5",
+   "repeat": "annual"
+  },
+  {
+   "text": "An MRI scan of the brain and spine and of the abdomen is advised at some point between the ages of eight and 14.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Also, an MRI (Magnetic Resonance Imaging) examination of the CNS and abdomen should be done between the ages of eight and 14 years."
+    }
+   ],
+   "organ": "Brain, spine and abdomen",
+   "test": "MRI scan",
+   "who": "Children with or at risk of VHL",
+   "start": "Between 8 and 14 years",
+   "repeat": "between the ages of eight and 14 years"
+  },
+  {
+   "text": "After age 15, a yearly eye examination with widened pupils is advised.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "After the age of 15 years, individuals should be referred to: a) annual ophthalmoscopy in dilation, b) annual neurological examination, c) every two years: MRIs of the CNS, including the inner ear, d) annual ultrasound/MRI of the abdomen, e) annual plasma-metanephrine, plasma-normetanephrine, and plasma-chromogranin A tests, and f) annual hearing examination at a department of audiology."
+    }
+   ],
+   "organ": "Eyes",
+   "test": "Eye examination with drops to widen the pupils",
+   "who": "People with or at risk of VHL",
+   "start": "After age 15",
+   "repeat": "annual"
+  },
+  {
+   "text": "After age 15, a yearly check of nerve function is advised.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "After the age of 15 years, individuals should be referred to: a) annual ophthalmoscopy in dilation, b) annual neurological examination"
+    }
+   ],
+   "organ": "Nervous system",
+   "test": "Neurological examination",
+   "who": "People with or at risk of VHL",
+   "start": "After age 15",
+   "repeat": "annual"
+  },
+  {
+   "text": "After age 15, an MRI of the brain and spine, including the inner ear, is advised every two years.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "After the age of 15 years, individuals should be referred to"
+    },
+    {
+     "src": "S9",
+     "quote": "c) every two years: MRIs of the CNS, including the inner ear"
+    }
+   ],
+   "organ": "Brain, spine and inner ear",
+   "test": "MRI scan",
+   "who": "People with or at risk of VHL",
+   "start": "After age 15",
+   "repeat": "every two years"
+  },
+  {
+   "text": "After age 15, a yearly ultrasound or MRI scan of the abdomen is advised.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "After the age of 15 years, individuals should be referred to"
+    },
+    {
+     "src": "S9",
+     "quote": "d) annual ultrasound/MRI of the abdomen"
+    }
+   ],
+   "organ": "Kidneys, pancreas and adrenals",
+   "test": "Ultrasound or MRI of the abdomen",
+   "who": "People with or at risk of VHL",
+   "start": "After age 15",
+   "repeat": "annual"
+  },
+  {
+   "text": "After age 15, yearly blood tests for hormone-making tumours are advised.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "After the age of 15 years, individuals should be referred to"
+    },
+    {
+     "src": "S9",
+     "quote": "e) annual plasma-metanephrine, plasma-normetanephrine, and plasma-chromogranin A tests"
+    }
+   ],
+   "organ": "Adrenal glands and pancreas",
+   "test": "Blood tests: plasma metanephrine, normetanephrine and chromogranin A",
+   "who": "People with or at risk of VHL",
+   "start": "After age 15",
+   "repeat": "annual"
+  },
+  {
+   "text": "After age 15, a yearly hearing test at a hearing clinic is advised.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "After the age of 15 years, individuals should be referred to"
+    },
+    {
+     "src": "S9",
+     "quote": "f) annual hearing examination at a department of audiology."
+    }
+   ],
+   "organ": "Ears",
+   "test": "Hearing test at an audiology department",
+   "who": "People with or at risk of VHL",
+   "start": "After age 15",
+   "repeat": "annual"
+  },
+  {
+   "text": "VHL Alliance recommendations, as summarised in a review, advise regular eye checks in pregnancy because growths may grow faster. They also advise tests for phaeochromocytoma in early, mid and late pregnancy, and an MRI without contrast dye in the fourth month.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "summarizes the recommendations made by the VHL Alliance in conjunction with their Medical Advisory Board."
+    },
+    {
+     "src": "S10",
+     "quote": "During pregnancy Regular retinal checkup to anticipate potentially more rapid progression of lesions Test for pheochromcytoma in early, mid, and late pregnancy During the fourth month of pregnancy, MRI (without contrast)."
+    }
+   ],
+   "organ": "Eyes, adrenal glands, brain and spine",
+   "test": "Eye checks, tests for phaeochromocytoma, and an MRI without contrast dye",
+   "who": "Pregnant women with VHL",
+   "start": "During pregnancy",
+   "repeat": "Regular eye checks; phaeochromocytoma tests in early, mid and late pregnancy; MRI during the fourth month"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "VHL can be diagnosed from a person's growths alone. In most cases, though, a blood test that finds a change in the VHL gene supports the diagnosis. The test finds the change in 95% to 100% of people with a clinical diagnosis.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "vHL can be diagnosed on clinical criteria, only; however, in most cases the diagnosis can be supported by identification of a pathogenic or likely pathogenic variant in VHL."
+    },
+    {
+     "src": "S12",
+     "quote": "Genetic testing for VHL is widely available and will detect a disease-causing mutation in rate 95% to 100% of individuals who have a clinical diagnosis of VHL"
+    }
+   ]
+  },
+  {
+   "text": "Doctors should think of VHL when there is a family history, or a typical growth. Examples are a haemangioblastoma in the eye, brain or spine; phaeochromocytomas in both adrenals or in relatives; kidney cancer that is in the family, multiple or early; or an inner ear tumour. These people should be referred to a clinical genetics department.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "vHL should be suspected in individuals with a family history of the disease, and/or in individuals with a vHL-associated manifestation; i.e. a hemangioblastoma in the retina or the central nervous system, familial or bilateral pheochromocytomas, familial, multiple, or early onset renal cell carcinomas, and in individuals with an endolymphatic sac tumour in the inner ear."
+    },
+    {
+     "src": "S9",
+     "quote": "Individuals suspected of vHL should be referred to a department of clinical genetics for genetic work-up and counselling"
+    }
+   ]
+  },
+  {
+   "text": "VHL can be missed when a tumour seems to be a one-off. Up to 40% of brain and spine haemangioblastomas, and up to 10% of phaeochromocytomas or early kidney cancers, come from a VHL gene change even with no family history or other signs.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "as ≤ 10% of pheochromocytoma or early-onset renal cell carcinoma and ≤ 40% of CNS hemangioblastoma harbor germline VHL mutations without a family history or additional features of VHL disease."
+    }
+   ]
+  },
+  {
+   "text": "A family history can look clear when it is not, for example if a parent died young or had few signs. Some people carry the gene change in only some of their cells (mosaicism).",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Family history may appear to be negative for a number of reasons, such as the early death of a parent or reduced penetrance."
+    },
+    {
+     "src": "S11",
+     "quote": "less frequently, have a mosaic loss-of-function VHL mutation that was acquired after conception"
+    }
+   ]
+  },
+  {
+   "text": "Contrast-enhanced MRI is the best scan for brain and spine growths. For phaeochromocytoma, a blood test for 'free metanephrines' is the most sensitive test. A 24-hour urine test can give falsely normal results, and a few tumours make no hormones at all.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The modality of choice for detecting CNS hemangioblastomas is contrast-enhanced magnetic resonance (MR) imaging"
+    },
+    {
+     "src": "S10",
+     "quote": "Plasma free metanephrines is the most sensitive method (97% sensitivity) for detecting pheochromocytoma more so than the 24-h urinary measurement of catecholamines which can yield false negative results"
+    },
+    {
+     "src": "S13",
+     "quote": "Few tumors are hormonally inactive with plasma-free metanephrine levels within the normal reference range."
+    }
+   ]
+  },
+  {
+   "text": "Inner ear tumours are often found only after hearing has already been lost. Special MRI methods can show the damage even when no lump can be seen.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "However, the ELSTs are often not found before hearing loss has already occurred."
+    },
+    {
+     "src": "S16",
+     "quote": "Specialized magnetic resonance imaging techniques have been defined to elucidate each of these mechanisms, even when a tumor mass is not identified on imaging."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Some VHL gene changes cause a different condition, with too many red blood cells rather than VHL. In this condition both copies of the gene are mildly faulty. In animal studies it did not bring a high risk of VHL tumours.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Some VHL mutations have been linked to familial polycythemia rather than to VHL disease. These individuals carry homozygous (or, less commonly, compound heterozygous) hypomorphic VHL alleles (Chuvash polycythemia)."
+    },
+    {
+     "src": "S11",
+     "quote": "As expected based on their human counterparts, these mice develop florid polycythemia but are not at high risk of the tumors seen in VHL disease."
+    }
+   ],
+   "name": "Chuvash polycythaemia"
+  },
+  {
+   "text": "Both conditions cause many kidney cysts. In VHL, though, the cysts rarely lead to kidney failure.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Renal cysts are asymptomatic, and unlike autosomal dominant polycystic kidney disease, the incidence of chronic renal failure is low."
+    }
+   ],
+   "name": "Autosomal dominant polycystic kidney disease"
+  },
+  {
+   "text": "Phaeochromocytomas also happen in other inherited conditions, including multiple endocrine neoplasia type 2 (MEN 2), neurofibromatosis type 1 and familial paraganglioma syndromes. VHL is caused by changes in the VHL gene, MEN 2 by changes in the RET gene, and some familial paraganglioma syndromes by changes in SDH genes.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "Pheochromocytomas arise sporadically and as a component tumor of the inherited cancer syndromes von Hippel-Lindau disease (VHL), multiple endocrine neoplasia type 2 (MEN 2), and type 1 neurofibromatosis. Germline mutations of the VHL tumor suppressor gene (VHL) are responsible for VHL, and germline RET protooncogene mutations are associated with MEN 2."
+    },
+    {
+     "src": "S10",
+     "quote": "Familial paraganglioma syndrome type 1, 3, 4 SDHA, SDHB, SDHC"
+    }
+   ],
+   "name": "Other inherited causes of phaeochromocytoma (MEN 2, neurofibromatosis type 1, familial paraganglioma syndromes)"
+  },
+  {
+   "text": "A single haemangioblastoma may look like a one-off. Because it is the key tumour of VHL, a careful family history, checks for other VHL growths and genetic testing are advised for everyone who has one.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "A careful family history and screening for other lesions associated with VHL should be performed in all patients with hemangioblastoma, the index tumor of VHL disease. Genetic testing for VHL disease is recommended for all patients with hemangioblastoma."
+    }
+   ],
+   "name": "A one-off (sporadic) haemangioblastoma"
+  },
+  {
+   "text": "In the pancreas, VHL neuroendocrine tumours can be hard to tell apart from spread of a kidney cancer or from a microcystic adenoma (a cystic pancreatic lump). On scans, neuroendocrine tumours are usually solid, while microcystic adenomas look like many small cysts.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Compared to sporadic neuroendocrine tumors, VHL-associated neuroendocrine tumors more frequently exhibit clear cell morphology which may be challenging to differentiate from metastatic renal cell carcinoma or pancreatic microcystic adenoma which may occur in the same pancreas."
+    },
+    {
+     "src": "S13",
+     "quote": "Pancreatic neuroendocrine tumors are usually solid lesions, whereas microcystic adenomas reveal a multicystic appearance."
+    }
+   ],
+   "name": "Other pancreatic lumps"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Belzutifan is a medicine taken by mouth. It blocks a protein called HIF-2α, and the US FDA has approved it for this use. In a trial of 61 people with VHL kidney cancers, 49% had their kidney tumours shrink enough to count as a response. Growths in the pancreas responded in 47 of 61 people, and brain or spine growths in 15 of 50. Anaemia affected 90% of people in that trial.",
+   "evidence": [
+    {
+     "src": "S52",
+     "quote": "WELIREG is indicated for treatment of adult patients with von Hippel-Lindau (VHL) disease who require therapy for associated renal cell carcinoma (RCC), central nervous system (CNS) hemangioblastomas, or pancreatic neuroendocrine tumors (pNET), not requiring immediate surgery."
+    },
+    {
+     "src": "S5",
+     "quote": "belzutifan, that targets HIF-2α was recently approved by the U.S. Food and Drug Administration (FDA) for adult patients with vHL-associated RCC, CNS hemangioblastomas, or PNETs, not requiring immediate surgery."
+    },
+    {
+     "src": "S18",
+     "quote": "administered orally at a dose of 120 mg daily"
+    },
+    {
+     "src": "S52",
+     "quote": "The safety of WELIREG was evaluated in an open-label clinical trial (LITESPARK-004) in 61 patients with VHL disease who had at least one measurable solid tumor localized to the kidney"
+    },
+    {
+     "src": "S18",
+     "quote": "the percentage of patients with renal cell carcinoma who had an objective response was 49%"
+    },
+    {
+     "src": "S18",
+     "quote": "Responses were also observed in patients with pancreatic lesions (47 of 61 patients [77%]) and central nervous system hemangioblastomas (15 of 50 patients [30%])."
+    },
+    {
+     "src": "S18",
+     "quote": "The most common adverse events were anemia (in 90% of the patients) and fatigue (in 66%)."
+    },
+    {
+     "src": "S52",
+     "quote": "WELIREG can cause severe anemia that can require blood transfusion."
+    },
+    {
+     "src": "S52",
+     "quote": "WELIREG can cause severe hypoxia that may require discontinuation"
+    },
+    {
+     "src": "S52",
+     "quote": "Based on findings in animal studies, WELIREG can cause fetal harm when administered to a pregnant woman."
+    },
+    {
+     "src": "S52",
+     "quote": "WELIREG can render some hormonal contraceptives ineffective"
+    }
+   ],
+   "name": "Belzutifan (Welireg)",
+   "use": "Adults with VHL who need treatment for kidney cancer, brain or spine haemangioblastomas, or pancreatic neuroendocrine tumours, and who do not need surgery straight away",
+   "watch": "Anaemia (low red blood cells), which can be severe; low oxygen levels; it can harm an unborn baby and can stop some hormonal contraceptives working",
+   "standing": "Approved"
+  },
+  {
+   "text": "In a series of forty-four people from one centre, spinal cord haemangioblastomas could be removed safely in most people. People with few or no nerve problems before surgery, and with smaller growths, were more likely to end up with little or no nerve damage. In a small study of nineteen people, almost all growths grew over time, but only 41% caused symptoms.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Forty-four consecutive patients with VHL disease (26 men and 18 women) who underwent 55 operations with resection of 86 spinal cord hemangioblastomas"
+    },
+    {
+     "src": "S2",
+     "quote": "Spinal cord hemangioblastomas can be safely removed in the majority of patients with VHL disease. Generally in these patients, hemangioblastomas of the spinal cord should be removed when they produce symptoms or signs."
+    },
+    {
+     "src": "S2",
+     "quote": "Patients with no or minimal preoperative neurological dysfunction, with lesions smaller than 500 mm3, and with dorsal lesions were more likely to have no or minimal neurological impairment."
+    },
+    {
+     "src": "S4",
+     "quote": "they generally should be resected when they become symptomatic or when the tumor has reached a size such that further growth will increase the risks associated with surgery, or in the presence of an enlarging cyst."
+    },
+    {
+     "src": "S4",
+     "quote": "Preoperative neurological function was the best predictor of long-term outcome."
+    },
+    {
+     "src": "S23",
+     "quote": "Nineteen patients (10 men and nine women; mean age 32.6 +/- 11.6 years) harboring a total of 143 hemangioblastomas were identified"
+    },
+    {
+     "src": "S23",
+     "quote": "Despite measurable growth in almost all hemangioblastomas (138 lesions, 97% of patients), only 58 (41% of patients) became symptomatic."
+    },
+    {
+     "src": "S23",
+     "quote": "unqualified radiographic progression is not an indication for treatment"
+    }
+   ],
+   "name": "Surgery to remove brain and spine haemangioblastomas",
+   "use": "Haemangioblastomas that cause symptoms; for brainstem growths, also ones that are getting large or have a growing cyst",
+   "watch": "Results are best when nerve function is still good before the operation. Many growths never cause symptoms, so growth on a scan alone is not a reason to operate.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of twenty people with 44 treated growths, the growths were controlled in 91% at 2 years, falling to 51% at 15 years. There were no long-term side effects from the radiation. The authors advise keeping it for growths that cannot be operated on.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "Twenty VHL patients (10 males and 10 females) underwent SRS treatment of 44 CNS hemangioblastomas (39 cerebellar and 5 brainstem)."
+    },
+    {
+     "src": "S28",
+     "quote": "Local control rate at 2, 5, 10, and 15 years after SRS treatment was 91%, 83%, 61%, and 51%, respectively."
+    },
+    {
+     "src": "S28",
+     "quote": "There were no long-term adverse radiation effects."
+    },
+    {
+     "src": "S28",
+     "quote": "These results indicate that SRS should not be used to prophylactically treat asymptomatic tumors and should be reserved for the treatment of tumors that are not surgically resectable."
+    }
+   ],
+   "name": "Stereotactic radiosurgery (focused radiation)",
+   "use": "Brain haemangioblastomas that cannot be removed by surgery",
+   "watch": "Control of the growth fades over the years; not advised for growths that cause no symptoms",
+   "standing": "In use"
+  },
+  {
+   "text": "Removing just the tumour, rather than the whole kidney, is the preferred treatment once a tumour reaches 3 cm. It lowers the risk of spread while keeping the kidney working. In a study of 65 people across 8 centres, 49 had this surgery. About half of them (51%) later had the cancer come back in the kidney, but only 2 also had spread.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Partial nephrectomy is the treatment of choice for tumors that have reached the 3 cm threshold to reduce the risk of metastasis while maintaining kidney function."
+    },
+    {
+     "src": "S26",
+     "quote": "A total of 65 patients with von Hippel-Lindau disease underwent surgery for renal cell carcinoma (54 bilaterally and 11 unilaterally) at 8 medical centers."
+    },
+    {
+     "src": "S26",
+     "quote": "Radical nephrectomy and nephron sparing surgery were performed in 16 and 49 patients, respectively."
+    },
+    {
+     "src": "S26",
+     "quote": "Of the latter patients 25 (51%) had postoperative local tumor recurrence but only 2 had concomitant metastatic disease."
+    },
+    {
+     "src": "S14",
+     "quote": "However, repeated partial nephrectomy reduces renal function, eventually causing ESRD."
+    }
+   ],
+   "name": "Kidney-sparing surgery (partial nephrectomy)",
+   "use": "Kidney cancers that reach about 3 cm",
+   "watch": "Cancers often come back in the kidney, and repeated operations can wear down kidney function until dialysis or a transplant is needed",
+   "standing": "In use"
+  },
+  {
+   "text": "Radiofrequency ablation uses heat, through a needle or keyhole surgery, to destroy small kidney tumours. It works for tumours under 3 cm with few complications. In a small study of 9 people with VHL, 20 treated tumours did not come back and kidney function was kept.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Percutaneous and laparoscopic radiofrequency ablation therapy has been proven to be effective in treating smaller tumors (<3 cm) with low complication rates"
+    },
+    {
+     "src": "S14",
+     "quote": "Tumor necrosis is achieved with the heat of 50–100°C of radiofrequency energy transmitted by one or multiple needles in the tumor tissue. Placement of these needles can be achieved both laparoscopically or percutaneous"
+    },
+    {
+     "src": "S14",
+     "quote": "A recent study of 20 RCCs of 1–4 cm diameter in 9 VHL patients treated with RFA showed no recurrence and preserved kidney function with a median follow-up of 102 months"
+    },
+    {
+     "src": "S10",
+     "quote": "However, lesions ablated with radiofrequency need frequent monitoring and intervention."
+    },
+    {
+     "src": "S14",
+     "quote": "Although RFA is performed in many centers, conclusions about long-term efficacy are limited by the relatively short follow-up interval and small study sizes."
+    }
+   ],
+   "name": "Radiofrequency ablation of kidney tumours",
+   "use": "Smaller kidney tumours",
+   "watch": "Treated tumours need frequent checks and sometimes more treatment; long-term results are limited by short follow-up and small studies",
+   "standing": "In use"
+  },
+  {
+   "text": "Where possible, surgeons remove only the tumour and keep the rest of the adrenal gland. Hormone-making tumours are usually treated before other VHL operations. Medicines that block stress hormones (alpha and beta blockers) are needed beforehand.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Treatment of nonmetastatic adrenal pheochromocytoma consists of adrenal cortical sparing (partial) tumor removal, whenever possible."
+    },
+    {
+     "src": "S13",
+     "quote": "Hormonally active pheochromocytomas should generally be treated before surgical treatment of other VHL lesions to prevent intraoperative hypertensive complications and require perioperative blockade."
+    },
+    {
+     "src": "S10",
+     "quote": "Perioperative management of pheochromocytomas with a combination of alpha-adrenergic and beta-adrenergic blockade is necessary to prevent catecholamine-mediated life-threatening complications such as cardiac arrhythmias, hypertensive crisis, and myocardial infarction. Pharmacological intervention for 10–14 days is required prior to surgery."
+    }
+   ],
+   "name": "Adrenal-sparing removal of phaeochromocytoma, with blood pressure medicines beforehand",
+   "use": "Phaeochromocytomas",
+   "watch": "Without alpha- and beta-blocker medicines for 10 to 14 days before surgery, the operation can trigger dangerous heart rhythm problems, a blood pressure crisis or a heart attack",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of 256 people with VHL, larger tumours were linked with spread to the liver. Removing tumours at 2 to 3 cm may prevent this. Cysts are almost always harmless and do not need surgery unless they cause symptoms.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "256 patients with VHL were screened with imaging studies"
+    },
+    {
+     "src": "S3",
+     "quote": "Larger primary tumors were associated with liver metastases. Pancreatic imaging to identify neuroendocrine tumors and resection when they reach 2 to 3 cm may prevent the development of hepatic metastases."
+    },
+    {
+     "src": "S7",
+     "quote": "cystic pancreatic lesions are almost exclusively benign and, unless symptomatic, do not require surgical or endoscopic intervention"
+    },
+    {
+     "src": "S7",
+     "quote": "Treatment options for such lesions, which range from active surveillance to surgical intervention, can nevertheless be associated with considerable morbidity"
+    }
+   ],
+   "name": "Surgery for pancreatic neuroendocrine tumours",
+   "use": "Solid pancreatic tumours that reach a size linked with spread",
+   "watch": "Treatment, from close watching to surgery, can carry considerable harm; pancreatic cysts usually need no treatment unless they cause symptoms",
+   "standing": "In use"
+  },
+  {
+   "text": "Early removal is now recommended once a tumour is found. Most people who have the whole tumour removed keep their hearing, and the tumour comes back in about 3%.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "resection is now recommended at initial discovery of a tumor mass or a tumor-associated mechanism of morbidity"
+    },
+    {
+     "src": "S10",
+     "quote": "Most patients who undergo total resection of tumors retain their hearing ability. Rates of recurrence are minimal in the majority of cases, approximately 3%"
+    },
+    {
+     "src": "S13",
+     "quote": "The timing of surgery depends on the severity of symptoms, the slow but variable growth of the tumors, the possibility of injury to the 7th and 8th cranial nerves and possible bilateral occurrence."
+    }
+   ],
+   "name": "Surgery for inner ear (endolymphatic sac) tumours",
+   "use": "Inner ear tumours, removed early to protect hearing",
+   "watch": "Timing has to weigh the risk of injury to nearby nerves",
+   "standing": "In use"
+  },
+  {
+   "text": "Experts suggest considering vitrectomy (surgery inside the eye) for blood-vessel changes that affect vision. It is used when the retina is being pulled off and fluid is leaking.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "observation of asymptomatic retinal vascular proliferation, with consideration of vitrectomy for lesions exerting effects on vision"
+    },
+    {
+     "src": "S10",
+     "quote": "Vitreoretinal surgery is utilized in cases where retinal detachment due to traction occurs and exudation is present."
+    }
+   ],
+   "name": "Eye surgery (vitrectomy)",
+   "use": "Eye problems that affect vision, such as the retina being pulled away (traction detachment)",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "These injections into the eye block the growth signal VEGF. In a small study of 5 people given pegaptanib, 2 had less fluid and thickening, and 1 saw better. The growths did not shrink, and 1 person had a retinal detachment.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "We conclude that monoclonal antibodies directed against VEGF are mainly applied as adjunctive treatment to reduce macular exudation; in VHL patients with advanced juxtapapillary or peripheral retinal hemangioblastomas, which are ineligible for conventional treatment. However, because of mixed results, larger prospective randomized trials may be needed to evaluate their efficacy and safety."
+    },
+    {
+     "src": "S31",
+     "quote": "Five patients with severe ocular VHL lesions were enrolled in the study."
+    },
+    {
+     "src": "S31",
+     "quote": "Two of five patients completed the course of treatment and 1 year of follow-up. These two patients had progressive decrease in retinal hard exudate and reduction in central retinal thickness measured by optical coherence tomography. One of these two patients had improvement in visual acuity of 3 lines."
+    },
+    {
+     "src": "S31",
+     "quote": "One patient developed a tractional retinal detachment."
+    },
+    {
+     "src": "S31",
+     "quote": "because there was no apparent effect of treatment on the size of the primary retinal angiomas in this small pilot study."
+    }
+   ],
+   "name": "Anti-VEGF eye injections (bevacizumab, ranibizumab, pegaptanib)",
+   "use": "Extra treatment to reduce fluid leaking in the eye from advanced growths that cannot be treated in the usual ways",
+   "watch": "Mixed results; they reduce leakage in some people but do not seem to shrink the growths. Retinal detachment occurred in a small study.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a trial of 31 people, 42% had tumours shrink. This happened in 52% of kidney cancers and 53% of pancreatic lumps, but only 4% of brain and spine growths. Four people withdrew because of severe liver inflammation.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "The proportion of patients who achieved an objective response was 42% (13 of 31 patients). By lesion sites responses were observed in 31 (52%) of 59 renal cell carcinomas, nine (53%) of 17 pancreatic lesions, and two (4%) of 49 CNS haemangioblastomas."
+    },
+    {
+     "src": "S27",
+     "quote": "Four (13%) of 31 patients withdrew from the study because of grade 3 or 4 transaminitis"
+    },
+    {
+     "src": "S27",
+     "quote": "one patient had a fatal CNS bleed"
+    },
+    {
+     "src": "S27",
+     "quote": "Pazopanib could be considered as a treatment choice for patients with von Hippel-Lindau disease and growing lesions, or to reduce the size of unresectable lesions in these patients."
+    }
+   ],
+   "name": "Pazopanib",
+   "use": "Tested for growing VHL tumours, or to shrink tumours that cannot be removed",
+   "watch": "Liver inflammation made some people stop; one person had a fatal bleed in the brain",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a small trial of fifteen people, 6 of eighteen kidney cancers (33%) partly shrank, but none of the haemangioblastomas did. Most people needed a lower dose.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "Fifteen patients were treated. Grade 3 toxicity included fatigue in five patients. Dose reductions were needed in 10 patients. Eighteen RCC and 21 HB lesions were evaluable. Six of the RCCs (33%) responded partially, versus none of the HBs (P = 0.014)."
+    },
+    {
+     "src": "S13",
+     "quote": "Sunitinib is mainly used as a palliative treatment modality for temporary symptom control of renal cell carcinomas and pancreatic neuroendocrine tumors."
+    },
+    {
+     "src": "S13",
+     "quote": "However, side effects often lead to disruption of treatment"
+    }
+   ],
+   "name": "Sunitinib",
+   "use": "Tested in VHL tumours; used mainly to control kidney and pancreatic tumours for a time",
+   "watch": "Side effects often interrupt treatment, including tiredness; no effect on haemangioblastomas",
+   "standing": "In trials"
+  },
+  {
+   "text": "Several medicines that block VEGF or its receptors, mTOR blockers and immunotherapy are used for advanced clear cell kidney cancer. Eight VEGF-blocking drugs are FDA-approved for clear cell kidney cancer in general.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "For advanced metastatic disease, systemic treatment, including inhibition of vascular endothelial growth factor pathways and mTOR pathways, as well as immunotherapy are available."
+    },
+    {
+     "src": "S11",
+     "quote": "Drugs that inhibit VEGF or one of its key receptors, KDR, have become mainstays of ccRCC treatment. Indeed, eight such drugs are now FDA approved for this indication"
+    },
+    {
+     "src": "S11",
+     "quote": "Nonetheless, not all ccRCC patients respond to VEGF inhibitors, and virtually all ccRCC patients who do initially respond to VEGF inhibitors will eventually progress."
+    }
+   ],
+   "name": "Medicines for kidney cancer that has spread (VEGF blockers, mTOR blockers, immunotherapy)",
+   "use": "Advanced or spread kidney cancer",
+   "watch": "Not everyone responds, and those who do usually see the cancer grow again in time",
+   "standing": "In use"
+  },
+  {
+   "text": "Studies are recruiting to learn more about belzutifan. One is a real-life study in VHL open from age 14. Another, in advanced tumours including VHL-related tumours, is open from age 12.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "The BELIEVE-VHL Trial is a prospective real-life study designed to evaluate the therapeutic effects, benefits, and adverse effects of belzutifan, as well as the timing of treatment response and disease progression in patients with von Hippel-Lindau (VHL) syndrome."
+    },
+    {
+     "src": "S43",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: Belzutifan. Ages: 14 Years to any."
+    },
+    {
+     "src": "S41",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: Belzutifan. Ages: 12 Years to any."
+    }
+   ],
+   "name": "Belzutifan studies now recruiting",
+   "use": "Learning more about belzutifan's benefits, side effects and use in younger people",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A recruiting study for people aged 12 and over is testing whether adding this kind of scan finds more pancreatic tumours in VHL.",
+   "evidence": [
+    {
+     "src": "S34",
+     "quote": "Objective: To better understand VHL disease that affects the pancreas and to test whether adding a certain type of scan (68-Gallium DOTATATE PET/CT) can further detect tumors."
+    },
+    {
+     "src": "S34",
+     "quote": "Status: RECRUITING. Phase: PHASE2. Tests: 68-Gallium DOTATATE. Ages: 12 Years to any."
+    }
+   ],
+   "name": "68-Gallium DOTATATE PET/CT scan study",
+   "use": "Better finding of pancreatic tumours",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "VHL is autosomal dominant: one changed copy of the gene is enough to cause it. Most people with VHL inherit the changed copy from a parent who has it, and a working copy from the other parent.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "vHL is inherited in an autosomal dominant manner."
+    },
+    {
+     "src": "S10",
+     "quote": "Most patients with VHL syndrome inherit a germline mutation of the VHL gene from affected parents and a wild-type gene from the unaffected parent."
+    }
+   ],
+   "q": "How is VHL passed on?"
+  },
+  {
+   "text": "About 80% of people diagnosed have an affected parent. About 20% have no family history and a new gene change. In that case, genetic testing is recommended for both parents. If the exact gene change is not known, parents should at least be offered eye checks and an abdominal ultrasound.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Approximately 80% of patients diagnosed with VHL have one affected parent. About 20% of individuals are without a positive family history and have a de novo pathogenic variant. Genetic testing is recommended for parents of an individual/proband with a de novo pathogenic variant"
+    },
+    {
+     "src": "S10",
+     "quote": "If the pathogenic variant in the proband is not known, screening for retinal lesions and abdominal ultrasound should be offered to the parents at the very minimum."
+    }
+   ],
+   "q": "Could my child be the first in the family?"
+  },
+  {
+   "text": "The risk to brothers and sisters depends on whether a parent carries the gene change. Family members at risk, and anyone carrying the change, are advised to follow the check-up programme.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The risk of VHL to other family members, such as the siblings of the proband, depends on the status of the proband’s parents."
+    },
+    {
+     "src": "S9",
+     "quote": "Individuals who are affected with vHL, individuals at risk of vHL, and VHL-mutation carriers are advised to follow the surveillance program which consists of regular prophylactic examinations relevant to different age groups."
+    }
+   ],
+   "q": "What about brothers and sisters, and relatives?"
+  },
+  {
+   "text": "For people with mosaicism, the risk to children depends on whether the egg or sperm cells carry the change. This is hard to tell, so these people should have counselling about the risk.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Among patients with somatic mosaicism, the risk to offspring depends on whether the germ tissue carried the mutation. Since it is difficult to determine clinically, patients with documented mosaicism should be counseled regarding the risk."
+    }
+   ],
+   "q": "What if only some of my cells carry the change (mosaicism)?"
+  },
+  {
+   "text": "The best time to work out genetic risk and set up testing in pregnancy is before a pregnancy. Genetic counselling for young adults covers the risk to children and the choices available.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Families should keep in mind that the best time to determine genetic risk of VHL and establish prenatal testing is before a pregnancy. Genetic counseling, which includes an explanation of potential risk to offspring and reproductive options, is appropriate for young adult patients who are affected or at risk."
+    }
+   ],
+   "q": "When should we think about testing in pregnancy?"
+  },
+  {
+   "text": "Families are grouped into types by their risk of phaeochromocytoma. Type 1 has a low risk and type 2 a high risk. Type 2 is split further by kidney cancer risk, and type 2C causes only phaeochromocytomas. In practice, families can move between types.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "VHL families are said to have type 1 disease if they display a low risk of paraganglioma and type 2 disease if they display a high risk of paraganglioma. Type 2 disease can be subdivided into type 2A disease (low risk of ccRCC), type 2B disease (high risk of ccRCC), and type 2C disease (paraganglioma only)."
+    },
+    {
+     "src": "S14",
+     "quote": "Practically, however, practitioners do not rely on this classification because families can move between clinical subtypes."
+    }
+   ],
+   "q": "Does the type of gene change matter?"
+  },
+  {
+   "text": "Experts note that knowing how to share this sensitive information in a way that suits a child's age is among the most important parts of care for families at risk.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "perhaps most importantly, how to communicate this sensitive information in an age-appropriate manner to at-risk families"
+    }
+   ],
+   "q": "How do we talk to children about it?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Extra checks are recommended in pregnancy, because eye growths may grow faster. These include tests for phaeochromocytoma in early, mid and late pregnancy. If there are known eye, brain or spine growths, a caesarean section may be considered. A research study is also looking at whether pregnancy affects the growth of brain and spine growths.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "During pregnancy Regular retinal checkup to anticipate potentially more rapid progression of lesions Test for pheochromcytoma in early, mid, and late pregnancy During the fourth month of pregnancy, MRI (without contrast). If known retinal, brain, or spinal lesions, consider cesarean section"
+    },
+    {
+     "src": "S49",
+     "quote": "It will examine how fast the tumors grow and try to determine what factors (for example, puberty , pregnancy, menopause, blood proteins, etc.) affect their growth."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Belzutifan may affect fertility in men and women, and should not be taken while breastfeeding. Women who could become pregnant are advised to use effective non-hormonal contraception during treatment and for 1 week after.",
+   "evidence": [
+    {
+     "src": "S52",
+     "quote": "Lactation : Advise not to breastfeed. ( 8.2 ) Infertility : May impair fertility in males and females."
+    },
+    {
+     "src": "S52",
+     "quote": "Advise females of reproductive potential to use effective non-hormonal contraception during treatment with WELIREG and for 1 week after the last dose."
+    }
+   ],
+   "title": "Fertility and belzutifan"
+  },
+  {
+   "text": "Guidelines aim to keep care good while limiting the burden on families. They advise that one doctor coordinates the many examinations and talks with the patient. A personal record that the patient carries can help.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Evidence based approaches are needed to ensure an optimal clinical care, while minimizing the burden for the patients and their families."
+    },
+    {
+     "src": "S9",
+     "quote": "It is advised that one doctor takes on the responsibility of coordination of and referral to the many examinations, and the communication with the patient. To facilitate the coordination, and especially for the patients' own use, a mobile chart can be used."
+    }
+   ],
+   "title": "Coping with many appointments"
+  },
+  {
+   "text": "Living with VHL can be stressful. Studies are looking at the emotional burden and quality of life, and one is piloting a stress-management and resilience programme adapted for people with VHL.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "This is a single-centre, cross-sectional observational study aiming to assess the psychological burden, quality of life, and perceived barriers to care in patients with von Hippel-Lindau syndrome (VHL)."
+    },
+    {
+     "src": "S46",
+     "quote": "This study proposes to pilot test an adapted version of the 3RP among patients living with VHL."
+    }
+   ],
+   "title": "Mental health and stress"
+  },
+  {
+   "text": "The risk of new growths lasts for life, so check-ups continue into adulthood. Regular MRI scans use a contrast dye (gadolinium) that builds up in the brain, but no harm from this is known so far. A shorter whole-body MRI using one injection has been suggested.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "they are at lifelong risk of developing multiple cysts and tumours"
+    },
+    {
+     "src": "S13",
+     "quote": "While CNS gadolinium accumulation will eventually occur in virtually all VHL patients, no pathological effect of this accumulation is known so far."
+    },
+    {
+     "src": "S13",
+     "quote": "A shortened 35-mins whole-body MRI protocol with only one Gd injection has been recently suggested making VHL screening also quicker and more convenient for patients."
+    }
+   ],
+   "title": "Lifelong scans"
+  },
+  {
+   "text": "As people live longer with VHL, they are more likely to have several kidney tumours over time. Care aims to balance stopping spread with keeping the kidneys working.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Through better surveillance by regularly scheduled imaging, individuals are living longer; however, a longer lifespan increases the probability of developing multiple RCCs and other sequelae of the disease."
+    },
+    {
+     "src": "S14",
+     "quote": "To improve the quality of life and survival of these patients, a balance between two goals is paramount: preventing metastases and preserving renal function."
+    }
+   ],
+   "title": "Getting older: protecting the kidneys"
+  },
+  {
+   "text": "Families can share information through patient databases such as MyVHL. These help researchers learn how lifestyle, medicines and other factors affect VHL.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "MyVHL is a multi-patient database which helps researchers identify patterns across VHL patients. MyVHL provides you -and researchers -with more complete information about VHL, like how your lifestyle, medications, and other factors impact the disease and quality of life."
+    }
+   ],
+   "title": "Patient registries"
+  }
+ ],
+ "differ": [
+  {
+   "q": "How common are phaeochromocytomas in VHL?",
+   "a": {
+    "text": "One review says they occur in up to 20% of people with VHL.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "Pheochromocytomas occur in up to 20% of VHL patients"
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review says they are found in 35% of people with VHL.",
+    "evidence": [
+     {
+      "src": "S17",
+      "quote": "The particular relevance to endocrinologists is the detection of pheochromocytomas in 35% and islet cell tumors in 17% of VHL patients"
+     }
+    ]
+   }
+  },
+  {
+   "q": "At what size should pancreatic neuroendocrine tumours be removed?",
+   "a": {
+    "text": "An earlier study of 256 people suggested removing them when they reach 2 to 3 cm.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "256 patients with VHL were screened with imaging studies"
+     },
+     {
+      "src": "S3",
+      "quote": "Pancreatic imaging to identify neuroendocrine tumors and resection when they reach 2 to 3 cm may prevent the development of hepatic metastases."
+     }
+    ]
+   },
+   "b": {
+    "text": "A later review lists a size over 3 cm, together with the type of gene change and fast growth, as reasons to operate.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "Resection criteria involve tumor size greater than 3 cm, a pathogenic variant in exon 3, and tumor with a doubling growth rate in less than 500 days, all of which increases the risk of metastasis"
+     }
+    ]
+   }
+  },
+  {
+   "q": "At what size should kidney cancers be operated on?",
+   "a": {
+    "text": "One review gives 3 cm as the point for surgery.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "Partial nephrectomy is the treatment of choice for tumors that have reached the 3 cm threshold"
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review says watching until 3 to 4 cm is recommended.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "Currently, active surveillance until a threshold size of 3–4 cm is recommended for surgical intervention"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should blood vessels feeding a brainstem growth be blocked before surgery (embolisation)?",
+   "a": {
+    "text": "One review says blocking the blood supply before surgery is needed for large tumours.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "Preoperative arterial embolization is indicated for extensive tumors to control tumor vascularity"
+     }
+    ]
+   },
+   "b": {
+    "text": "A surgical series of brainstem growths found it unnecessary.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "Magnetic resonance imaging is usually sufficient for preoperative evaluation and presurgical embolization is unnecessary."
+     }
+    ]
+   }
+  },
+  {
+   "q": "When should eye checks start?",
+   "a": {
+    "text": "One review advises yearly eye checks from age 1.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "Annual screening by fundoscopy and if necessary fluorescence angiography is recommended for VHL patients starting at 1 year of age."
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review says guidelines recommend starting eye checks at 2 to 5 years.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "guidelines recommend starting surveillance programs for eye examination at 2–5 years and abdominal imaging at 6–10 years"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How common is a high red blood cell count?",
+   "a": {
+    "text": "One review says it happens in 10% of people.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "Polyglobulia occurs in 10% of patients and may cause thrombosis."
+     }
+    ]
+   },
+   "b": {
+    "text": "Orphanet lists it as very rare, in under 4% of people.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Polycythemia: Very rare (<4-1%)."
+     }
+    ]
+   }
+  },
+  {
+   "q": "What do types 2A and 2B mean?",
+   "a": {
+    "text": "One review describes type 2A as having a low risk of kidney cancer and type 2B a high risk.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "Type 2 disease can be subdivided into type 2A disease (low risk of ccRCC), type 2B disease (high risk of ccRCC), and type 2C disease (paraganglioma only)."
+     }
+    ]
+   },
+   "b": {
+    "text": "Another review describes them the other way round: 2A with kidney cancer, 2B without.",
+    "evidence": [
+     {
+      "src": "S13",
+      "quote": "VHL type 2 is further subdivided into type 2A (with renal cancer) and type 2B (without renal cancer)."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Just after diagnosis",
+   "qs": [
+    "Has a change in the VHL gene been found, and what does our type of change mean for us?",
+    "Who else in our family should be offered testing or check-ups?",
+    "Who will coordinate all our different appointments?",
+    "Can we see a genetic counsellor?"
+   ]
+  },
+  {
+   "when": "About check-ups",
+   "qs": [
+    "Which scans and tests does our child need this year, and at what age do new ones start?",
+    "Which symptoms should make us call you before the next check-up?",
+    "How can we reduce the number of scans or the time spent in the scanner?",
+    "How will results be shared with us?"
+   ]
+  },
+  {
+   "when": "When a growth is found",
+   "qs": [
+    "Is this growth one to watch, or one to treat now, and why?",
+    "What are the options, including surgery, other procedures or medicines, and what are the risks of each?",
+    "Could a medicine such as belzutifan or a clinical trial be suitable for us?",
+    "How will treatment affect hearing, sight, kidney function or fertility?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "Exactly how VHL growths start is still not fully understood, and little is known about blood markers and targeted medicines.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "The exact mechanisms of tumorigenesis in VHL disease are, however, still not entirely understood and knowledge on biomarkers and targeted therapy is scarce."
+    }
+   ]
+  },
+  {
+   "text": "For pancreatic neuroendocrine tumours, there are no clinical or scan features yet that predict which will grow or spread.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The natural history of these VHL-associated pNETs is variable, and lacks clinical or imaging features that predict disease progression or metastatic potential"
+    }
+   ]
+  },
+  {
+   "text": "Brain and spine growths grow unpredictably, which makes it hard to judge whether non-surgical treatments work.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Unpredictable growth of hemangioblastomas compromises assessment of nonsurgical therapies."
+    }
+   ]
+  },
+  {
+   "text": "There is no agreement on whether phaeochromocytomas that make no hormones need treatment.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "There is no consensus on whether hormonally inactive pheochromocytomas require treatment."
+    }
+   ]
+  },
+  {
+   "text": "How brain and spine growths behave in children is still poorly understood.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "The natural history of these lesions in pediatric patients remains poorly characterized"
+    }
+   ]
+  },
+  {
+   "text": "It is not known whether medicines that boost red blood cells are safe for treating anaemia caused by belzutifan in VHL.",
+   "evidence": [
+    {
+     "src": "S52",
+     "quote": "The safety of erythropoiesis stimulating agents (ESAs) for treatment of anemia in patients with VHL disease treated with WELIREG has not been established."
+    }
+   ]
+  },
+  {
+   "text": "Why different gene changes lead to different patterns of growths is not completely understood.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Nor do we completely understand the genotype-phenotype correlations in VHL disease"
+    }
+   ]
+  },
+  {
+   "text": "Focused radiation (stereotactic radiosurgery) has been used for small brain and spine growths that cannot be operated on. More studies are needed on its long-term effects and benefits.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Stereotactic radiosurgery (SRS) has been used to control solid, small CNS lesions (<3 cm diameter) in inoperable cases to prevent complications associated with microsurgery."
+    },
+    {
+     "src": "S10",
+     "quote": "Future studies are needed to assess the potential long-term effects and benefits of SRS."
+    }
+   ]
+  }
+ ]
+}

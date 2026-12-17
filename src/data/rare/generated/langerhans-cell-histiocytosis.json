@@ -1,0 +1,2065 @@
+{
+ "hub": "langerhans-cell-histiocytosis",
+ "orpha": "389",
+ "slug": "langerhans-cell-histiocytosis",
+ "name": "Langerhans cell histiocytosis",
+ "synonyms": [
+  "Histiocytosis X",
+  "Langerhans cell granulomatosis"
+ ],
+ "generated": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:389",
+   "url": "https://www.orpha.net/en/disease/detail/389",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Haupt 2013: Langerhans cell histiocytosis (LCH): guidelines for diagnosis, clinical work-up, and treatment for patients till the age of 18 years",
+   "url": "https://doi.org/10.1002/pbc.24367",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Howarth 1999: Langerhans cell histiocytosis: diagnosis, natural history, management, and outcome",
+   "url": "https://doi.org/10.1002/(sici)1097-0142(19990515)85:10<2278::aid-cncr25>3.0.co;2-u",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Girschikofsky 2013: Management of adult patients with Langerhans cell histiocytosis: recommendations from an expert panel on behalf of Euro-Histio-Net",
+   "url": "https://doi.org/10.1186/1750-1172-8-72",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Goyal 2022: International expert consensus recommendations for the diagnosis and treatment of Langerhans cell histiocytosis in adults",
+   "url": "https://doi.org/10.1182/blood.2021014343",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Goyal 2019: The Mayo Clinic Histiocytosis Working Group Consensus Statement for the Diagnosis and Evaluation of Adult Patients With Histiocytic Neoplasms: Erdheim-Chester Disease, Langerhans Cell Histiocytosis, and Rosai-Dorfman Disease",
+   "url": "https://doi.org/10.1016/j.mayocp.2019.02.023",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Phillips 2009: Comparison of FDG-PET scans to conventional radiography and bone scans in management of Langerhans cell histiocytosis",
+   "url": "https://doi.org/10.1002/pbc.21782",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Rodriguez-Galindo 2020: Langerhans cell histiocytosis",
+   "url": "https://doi.org/10.1182/blood.2019000934",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Krooks 2018: Langerhans cell histiocytosis in children: History, classification, pathobiology, clinical manifestations, and prognosis",
+   "url": "https://doi.org/10.1016/j.jaad.2017.05.059",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Kobayashi 2018: Langerhans cell histiocytosis in adults: Advances in pathophysiology and treatment",
+   "url": "https://doi.org/10.1111/cas.13817",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Leung 2019: Childhood Langerhans cell histiocytosis: a disease with many faces",
+   "url": "https://doi.org/10.1007/s12519-019-00304-9",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Gulati 2021: Langerhans cell histiocytosis: Version 2021",
+   "url": "https://doi.org/10.1002/hon.2857",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Diamond 2018: Vemurafenib for BRAF V600-Mutant Erdheim-Chester Disease and Langerhans Cell Histiocytosis: Analysis of Data From the Histology-Independent, Phase 2, Open-label VE-BASKET Study",
+   "url": "https://doi.org/10.1001/jamaoncol.2017.5029",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Gadner 2013: Therapy prolongation improves outcome in multisystem Langerhans cell histiocytosis",
+   "url": "https://doi.org/10.1182/blood-2012-09-455774",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Aricò 2003: Langerhans cell histiocytosis in adults. Report from the International Registry of the Histiocyte Society",
+   "url": "https://doi.org/10.1016/s0959-8049(03)00672-5",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Gadner 2001: A randomized trial of treatment for multisystem Langerhans' cell histiocytosis",
+   "url": "https://doi.org/10.1067/mpd.2001.111331",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Donadieu 2015: Cladribine and cytarabine in refractory multisystem Langerhans cell histiocytosis: results of an international phase 2 study",
+   "url": "https://doi.org/10.1182/blood-2015-03-635151",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Dunger 1989: The frequency and natural history of diabetes insipidus in children with Langerhans-cell histiocytosis",
+   "url": "https://doi.org/10.1056/nejm198910263211704",
+   "kind": "study"
+  },
+  "S33": {
+   "label": "NCT07371182: Luvometinib in Pediatric SS-LCH With Special-site Single/Multifocal Bone Lesions",
+   "url": "https://clinicaltrials.gov/study/NCT07371182",
+   "kind": "trial"
+  },
+  "S35": {
+   "label": "NCT02425904: Study of Clofarabine in Patients With Recurrent or Refractory Langerhans Cell Histiocytosis and LCH-related Disorders",
+   "url": "https://clinicaltrials.gov/study/NCT02425904",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT05997602: To Evaluate the Efficacy, Safety, and PK Characteristics of FCN-159 in Pediatric Patients With Refractory/Recurrent LCH",
+   "url": "https://clinicaltrials.gov/study/NCT05997602",
+   "kind": "trial"
+  },
+  "S38": {
+   "label": "NCT02205762: LCH-IV, International Collaborative Treatment Protocol for Children and Adolescents With Langerhans Cell Histiocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT02205762",
+   "kind": "trial"
+  },
+  "S40": {
+   "label": "NCT07022834: Real-world Study of Darafenib or Trametinib and Clofarabine for High-risk/Recurrent/Refractory Langerhans Cell Histiocytosis in Children",
+   "url": "https://clinicaltrials.gov/study/NCT07022834",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "NCT07204041: Efficacy and Safety of XTD Regimen (Selinexor, Thalidomide and Dexamethasone) in Adult Patients With Relapsed/Refractory LCH",
+   "url": "https://clinicaltrials.gov/study/NCT07204041",
+   "kind": "trial"
+  },
+  "S43": {
+   "label": "NCT06153173: Mirdametinib in Histiocytic Disorders",
+   "url": "https://clinicaltrials.gov/study/NCT06153173",
+   "kind": "trial"
+  },
+  "S45": {
+   "label": "NCT05828069: A Study With Tovorafenib (DAY101) as a Treatment Option for Progressive, Relapsed, or Refractory Langerhans Cell Histiocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT05828069",
+   "kind": "trial"
+  },
+  "S47": {
+   "label": "NCT07440290: DETERMINE Trial Treatment Arm 07: Dabrafenib in Combination With Trametinib in Adult, Paediatric and Teenage/Young Adult Patients With BRAF V600 Mutation-Positive Cancers.",
+   "url": "https://clinicaltrials.gov/study/NCT07440290",
+   "kind": "trial"
+  },
+  "S49": {
+   "label": "FDA label: Cotellic",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c387579e-cee0-4334-bd1e-73f93ac1bde6",
+   "kind": "label"
+  },
+  "S50": {
+   "label": "FDA label: Vinblastine",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b8052de1-dc63-4bac-a2de-b932f6a31bd7",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Langerhans cell histiocytosis (LCH) is a rare condition in which a type of immune cell builds up in the body and forms patches of disease, most often in the bones, skin and pituitary gland. It can start at any age. Some people have a single patch that heals with little treatment, while others have disease in several organs and need medicine.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "Langerhans cell histiocytosis (LCH) is a heterogeneous disease, characterized by accumulation of dendritic cells with features similar to epidermal Langerhans cells in various organs."
+   },
+   {
+    "src": "S2",
+    "quote": "Any organ or system of the human body can be affected, but those more frequently involved are the skeleton (80% of cases), the skin (33%), and the pituitary (25%)."
+   },
+   {
+    "src": "S1",
+    "quote": "Age of onset: All ages."
+   },
+   {
+    "src": "S10",
+    "quote": "Treatment of LCH is risk-adapted: patients with single lesions may respond well to local treatment, whereas patients with multisystem disease require systemic therapy."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "LCH is now defined as an inflammatory myeloid neoplasm. The disease cells have the MAPK signalling pathway switched on. About half of cases carry a BRAF V600E mutation, and in about half of the rest the change is in another MAPK-pathway gene, MAP2K1.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Langerhans cell histiocytosis is now defined as an inflammatory myeloid neoplasm in the revised 2016 Histiocyte Society classification."
+    },
+    {
+     "src": "S10",
+     "quote": "The pathogenic cells are defined by constitutive activation of the MAPK signaling pathway."
+    },
+    {
+     "src": "S5",
+     "quote": "the discovery of BRAF -V600E mutation in about 50% of cases solidified the notion that LCH is a neoplastic disease."
+    },
+    {
+     "src": "S12",
+     "quote": "MAP2K1 mutation is reported to occur in ~50% of LCH patients with wild-type BRAF ."
+    }
+   ]
+  },
+  {
+   "text": "Disease is staged as single-system (one organ or system) or multisystem. In children the risk organs are the blood-forming system, spleen and liver. Skull bone lesions (except the vault) are treated as 'CNS-risk' lesions, on the assumption that what raises the risk of diabetes insipidus also raises the risk of later brain changes. In the LCH-IV trial for children, the lung is no longer counted as a risk organ.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The current classification differentiates between single system disease (SS-LCH) and multisystem disease (MS-LCH), a distinction based on the extent of involvement at diagnosis."
+    },
+    {
+     "src": "S2",
+     "quote": "Risk organs include the hematologic system, the spleen and the liver (evidence: B, agreement: 2)"
+    },
+    {
+     "src": "S2",
+     "quote": "Therefore, skull bone lesions, with the exception of the vault, are considered as CNS risk lesions, assuming that risk factors for DI can also be considered as risk factors of neuro-degenerative changes (evidence C; agreement: 1)."
+    },
+    {
+     "src": "S2",
+     "quote": "In the upcoming clinical trial for LCH in children (LCH-IV), the lung will be no longer considered a risk organ."
+    }
+   ]
+  },
+  {
+   "text": "A definite diagnosis needs a biopsy that stains positive for CD1a and/or CD207 (langerin). The adult consensus recommends BRAF V600E testing for everyone, and next-generation sequencing when BRAF V600E is not found. It also favours baseline whole-body FDG-PET/CT for adults.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "positive CD1a and/or CD207 (Langerin) staining of the lesional cells is required for a definitive diagnosis"
+    },
+    {
+     "src": "S5",
+     "quote": "All patients with LCH should undergo BRAF -V600E mutational testing to aid in diagnosis and treatment."
+    },
+    {
+     "src": "S5",
+     "quote": "For BRAF -V600-wt LCH cases, next-generation sequencing should be undertaken to assess for MAPK-ERK pathway mutations, especially in situations where the diagnosis is questionable or second-line treatment is needed."
+    },
+    {
+     "src": "S5",
+     "quote": "Baseline full-body (vertex-to-toes) FDG-PET/CT, including the distal extremities, is recommended to aid in diagnosis and defining the extent of disease."
+    }
+   ]
+  },
+  {
+   "text": "In children with multisystem disease, standard treatment is vinblastine with steroids. The response at 6 weeks guides further treatment, and at least 1 year of treatment reduces reactivation. In LCH-III (more than 400 patients randomised), 12 months of treatment in patients without risk-organ involvement lowered 5-year reactivation to 37%, compared with 54% after 6 months. Disease that does not respond, with blood or liver involvement, may be treated with cladribine plus cytarabine or with a stem cell transplant.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "(i) standard treatment is based on steroids and VBL, (ii) Clinical response after the first 6 weeks of treatment is a good marker of further disease evolution. (iii) Prolonged treatment for at least 1 year reduces the risk of disease reactivations."
+    },
+    {
+     "src": "S19",
+     "quote": "Stratified by risk organ involvement (high [RO+] or low [RO-] risk groups), > 400 patients were randomized."
+    },
+    {
+     "src": "S19",
+     "quote": "RO- patients received vinblastine+prednisone throughout. Response by 6 weeks triggered randomization to 6 or 12 months total treatment. Significantly lower 5-year reactivation rates characterized the 12-month Arm D (37%) compared with 6-month Arm C (54%, P = .03)"
+    },
+    {
+     "src": "S2",
+     "quote": "Refractory disease in patients with hematological involvement or liver dysfunction is a rare but life-threatening situation"
+    },
+    {
+     "src": "S2",
+     "quote": "Therapeutic options (evidence: C) include combination chemotherapy with cladribine (2-CdA) and cytarabine (Ara-C) [] or hematopoietic stem cell transplantation using reduced intensity conditioning regimen"
+    }
+   ]
+  },
+  {
+   "text": "In adults, unifocal disease is often cured with local treatment. For single-system pulmonary LCH, stopping smoking comes first. Preferred systemic treatments in adults include cladribine or cytarabine, and BRAF and MEK inhibitors play an emerging role. Cobimetinib has an FDA label for adults with histiocytic neoplasms.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Most adults with unifocal disease may be cured by local therapies, while the first-line treatment for single-system pulmonary LCH remains smoking cessation."
+    },
+    {
+     "src": "S5",
+     "quote": "Preferred systemic treatments in adults with LCH include cladribine or cytarabine, with the emerging role of targeted (BRAF and MEK inhibitor) therapies."
+    },
+    {
+     "src": "S49",
+     "quote": "COTELLIC®, as a single agent, is indicated for the treatment of adult patients with histiocytic neoplasms."
+    }
+   ]
+  },
+  {
+   "text": "Between 30% and 40% of patients develop permanent sequelae. The most common are endocrine, hearing and orthopaedic problems. Neurocognitive, lung and liver sequelae are rarer but can be serious. Reactivation rates remain above 30%, and standard second-line therapy has not yet been established.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Between 30% and 40% of patients may develop permanent adverse sequelae."
+    },
+    {
+     "src": "S2",
+     "quote": "The most common permanent consequences are endocrine, auditory, and orthopedic. Neurocognitive, pulmonary, and hepatic sequelae are rare but may cause significant morbidity."
+    },
+    {
+     "src": "S10",
+     "quote": "Despite progress made in the treatment of LCH, disease reactivation rates remain above 30%, and standard second-line treatment is yet to be established."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "In Europe, between 1 and 9 people in every 100 000 have LCH at any one time.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "How common: Point prevalence, Europe: 1-9 / 100 000."
+    }
+   ],
+   "value": "1-9 in 100 000"
+  },
+  {
+   "text": "The bones are affected in about 80% of cases, which makes them the most common site. The skin and pituitary gland come next.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Any organ or system of the human body can be affected, but those more frequently involved are the skeleton (80% of cases), the skin (33%), and the pituitary (25%)."
+    }
+   ],
+   "value": "80%"
+  },
+  {
+   "text": "About half of cases have a change in a gene called BRAF (BRAF V600E) inside the disease cells. This is one reason doctors now see LCH as a kind of neoplasm, meaning an abnormal growth of cells.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "the discovery of BRAF -V600E mutation in about 50% of cases solidified the notion that LCH is a neoplastic disease."
+    }
+   ],
+   "value": "About 50%"
+  },
+  {
+   "text": "Between 30% and 40% of people are left with lasting effects. These most often affect hormones, hearing or bones.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Between 30% and 40% of patients may develop permanent adverse sequelae."
+    },
+    {
+     "src": "S2",
+     "quote": "The most common permanent consequences are endocrine, auditory, and orthopedic."
+    }
+   ],
+   "value": "30-40%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "This can mean a collapsed lung (pneumothorax). A guideline describes this as an acute, severe complication of lung LCH, so it needs urgent medical help. It can come back in about half of people.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "isolated lung involvement can be very challenging due to the risk of acute severe complications such as pneumothorax, or cardiopulmonary arrest."
+    },
+    {
+     "src": "S4",
+     "quote": "Patients with PLCH often present with a non-productive cough or dyspnoea, chest pain"
+    },
+    {
+     "src": "S5",
+     "quote": "Pneumothorax management may be particularly difficult as it may recur in half of the patients."
+    }
+   ],
+   "sign": "Sudden breathlessness or chest pain in someone with LCH in the lungs"
+  },
+  {
+   "text": "Chest infections often make lung LCH worse. Guidelines say they should be treated promptly.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Lower respiratory tract infection is a common cause of deterioration of PLCH and should lead to prompt treatment."
+    }
+   ],
+   "sign": "Signs of a chest infection in someone with LCH in the lungs"
+  },
+  {
+   "text": "Jaundice can be a sign that LCH is affecting the liver and bile ducts. The late, scarring form of liver disease (sclerosing cholangitis) can move quickly to severe liver failure, so it needs prompt assessment.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Liver Jaundice with direct hyperbilirubinemia Chronic destructive cholangitis"
+    },
+    {
+     "src": "S5",
+     "quote": "2) late-stage sclerosing cholangitis-like disease (severe cholestasis) that can quickly progress to end-stage liver failure and be lethal."
+    }
+   ],
+   "sign": "Yellowing of the skin or eyes (jaundice)"
+  },
+  {
+   "text": "In some children LCH spreads quickly through many organs and lowers blood counts. This form can be life-threatening and needs urgent care.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "an acute fulminant disseminated multisystem condition presenting with fever, skin rash, anemia, thrombocytopenia, lymphadenopathy, and hepatosplenomegaly"
+    },
+    {
+     "src": "S16",
+     "quote": "The clinical spectrum is broad, ranging from an asymptomatic isolated skin or bone lesion to a life-threatening multisystem condition."
+    }
+   ],
+   "sign": "A young child with fever and a rash, together with swollen glands or an enlarged liver and spleen"
+  },
+  {
+   "text": "When LCH has reduced the pituitary hormone ACTH, stress can trigger a sudden, serious shortage of adrenal hormones (acute adrenal insufficiency). This needs urgent help.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "ACTH deficiency may be partial or complete and present either with non-specific symptoms or as acute adrenal insufficiency following stressful events."
+    }
+   ],
+   "sign": "Becoming suddenly very unwell after an illness, injury or other stress, in someone known to have pituitary hormone problems"
+  }
+ ],
+ "how": [
+  {
+   "text": "A gene change happens in an early blood-forming cell. The change is in a group of genes called the MAPK pathway.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "This finding indicated that LCH occurs as the result of a MAPK mutation of a hematopoietic progenitor cell line."
+    }
+   ]
+  },
+  {
+   "text": "The change leaves a growth signal stuck 'on'. The affected cells mature into abnormal immune cells that do not move on and do not die when they should, so they pile up and draw in other immune cells.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "MAPK activation in LCH precursor cells drives myeloid differentiation, inhibits migration, and inhibits apoptosis, resulting in accumulation of resilient pathologic dendritic cells that recruit and activate T cells."
+    }
+   ]
+  },
+  {
+   "text": "These build-ups form lumps or patches in tissues such as bone, skin, lungs and the pituitary gland, and can damage them.",
+   "evidence": [
+    {
+     "src": "S45",
+     "quote": "When these cells build up, they can form tumors in certain tissues and organs including bones, skin, lungs and pituitary gland and can damage them."
+    }
+   ]
+  },
+  {
+   "text": "How early in a cell's development the gene change happens seems to decide how widespread the disease becomes, and the risk of later brain problems.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Further, the stage of myeloid differentiation in which the mutation arises defines the extent of disease and risk of developing LCH-associated neurodegeneration."
+    }
+   ]
+  },
+  {
+   "text": "LCH that affects only the lungs is closely linked to smoking. Stopping smoking can lead to remission without other treatment.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Pulmonary LCH is strongly related to smoking; more than 90% of patients are smokers and quitting smoking could lead to remission without treatment."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "LCH that affects only the skin is rare, but it is most common in newborns and babies. It often fades by itself, but it often spreads to other organs too, so close follow-up is needed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "LCH confined to the skin is rare and accounts for about 5% of the LCH population. It can occur at any age, but is most common in newborns and infants. In most of these cases LCH tends to regress spontaneously, but progression to MS-LCH is common."
+    }
+   ],
+   "age": "Newborns and infants",
+   "title": "Skin-only LCH"
+  },
+  {
+   "text": "Most people with LCH are children under 3. Children with disease in several organs (multisystem LCH) tend to be diagnosed before age 5.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "the majority of patients are children younger than 3 years"
+    },
+    {
+     "src": "S16",
+     "quote": "Patients with isolated bone lesions typically present between 5 and 15 years of age, whereas those with multisystem LCH tend to present before 5 years of age."
+    }
+   ],
+   "age": "Under 5 years",
+   "title": "Most cases start in young children"
+  },
+  {
+   "text": "Children with LCH in the bones only are usually diagnosed between the ages of 5 and 15.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Patients with isolated bone lesions typically present between 5 and 15 years of age, whereas those with multisystem LCH tend to present before 5 years of age."
+    }
+   ],
+   "age": "5 to 15 years",
+   "title": "Single bone lesions"
+  },
+  {
+   "text": "Diabetes insipidus is a hormone problem that causes great thirst and passing a lot of urine. In a study of 52 children, only 2 had it when LCH was diagnosed, but the chance of it developing within 4 years was 42%.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "Of 52 children with histiocytosis whom we studied, 12 (23 percent) had diabetes insipidus. Only two children had diabetes insipidus at presentation with histiocytosis, but the cumulative risk that it would develop during the first four years after the presentation and diagnosis of histiocytosis was found to be 42 percent."
+    }
+   ],
+   "age": "First years after diagnosis",
+   "title": "Diabetes insipidus can appear later"
+  },
+  {
+   "text": "When several bones of the spine have been affected, a curve in the spine (scoliosis) may show up later, especially during fast growth such as puberty.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "When several vertebrae are affected, scoliosis may become manifest later in life, in particular during periods of rapid growth such as puberty."
+    }
+   ],
+   "age": "Puberty and growth spurts",
+   "title": "Spine curvature"
+  },
+  {
+   "text": "LCH that affects the lungs mainly occurs in young adults who smoke. It is most common between 20 and 40 years of age.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "PLCH affects mainly young, predominantly smoking (> 90%) adults with a peak at 20-40 years of age and a slight predominance of women."
+    }
+   ],
+   "age": "Young adults (20 to 40 years)",
+   "title": "Lung LCH"
+  },
+  {
+   "text": "In an international registry of 274 adults, the average age when symptoms began was 33.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "From January 2000 to June 2001, 274 adults from 13 countries, with biopsy-proven adult LCH, were registered with the International Histiocyte Society Registry."
+    },
+    {
+     "src": "S20",
+     "quote": "the mean ages at the onset and diagnosis of disease were 33 years (standard deviation (S.D.) 15 years) and 35 years (S.D. 14 years), respectively."
+    }
+   ],
+   "age": "Adults",
+   "title": "LCH in adults"
+  },
+  {
+   "text": "Some lasting effects only appear years or even decades after diagnosis. Brain changes linked to LCH may show up 10 to 20 years later.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Some may be present at diagnosis, while others may become manifest up to years and decades later."
+    },
+    {
+     "src": "S5",
+     "quote": "There may be a lag of 10-20 y between the diagnosis of LCH and LACI/LACS."
+    }
+   ],
+   "age": "Years to decades later",
+   "title": "Late effects"
+  }
+ ],
+ "body": [
+  {
+   "text": "Bone pain and 'punched-out' holes in the bone are very common. These often involve flat bones such as the skull, breastbone, ribs and pelvis. In one clinic series, the skull and upper thigh bone were the commonest sites.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Bone pain: Very frequent (99-80%). Osteolysis: Very frequent (99-80%)."
+    },
+    {
+     "src": "S5",
+     "quote": "Punched-out lytic osseous lesions, often involving flat bones (skull, sternum, ribs, pelvis)"
+    },
+    {
+     "src": "S3",
+     "quote": "The most common sites of osseous LCH were the skull and proximal femur."
+    }
+   ],
+   "part": "Bones",
+   "name": "Bone lesions"
+  },
+  {
+   "text": "In children, skin LCH most often looks like cradle cap (seborrhoeic dermatitis) or eczema on the scalp and body. Most children with skin LCH also have other organs involved, so doctors check the whole body.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "When disease involves the skin, LCH most commonly presents as a seborrheic dermatitis or eczematous eruption on the scalp and trunk. Evaluation for involvement of other organ systems is essential, because 9 of 10 patients presenting with cutaneous disease also have multisystem involvement."
+    }
+   ],
+   "part": "Skin",
+   "name": "Rash"
+  },
+  {
+   "text": "Diabetes insipidus is the most common hormone problem, affecting 15% to 30% of people. Heavy thirst and passing a lot of urine are reasons to test for it. Growth hormone shortage is the most common loss among the hormones from the front of the pituitary gland, and affects up to 10%.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "DI is the most frequent endocrinopathy associated with LCH with a frequency from 15% to 30% of cases"
+    },
+    {
+     "src": "S4",
+     "quote": "Polyuria and polydipsia, and/or structural abnormalities of the HP region dictate investigations to confirm DI."
+    },
+    {
+     "src": "S2",
+     "quote": "Growth hormone deficiency is the most frequent anterior pituitary hormone loss and occurs in up to 10% of patients."
+    }
+   ],
+   "part": "Hormones (pituitary gland)",
+   "name": "Diabetes insipidus and growth hormone"
+  },
+  {
+   "text": "Children with multisystem LCH can later develop unsteadiness (cerebellar ataxia) and learning difficulties, so they need regular check-ups.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Children with multisystem LCH should be regularly followed up clinically since they are at risk of developing late neuropsychological sequelae, in particular cerebellar ataxia and learning difficulties."
+    }
+   ],
+   "part": "Brain and nerves",
+   "name": "Late brain effects"
+  },
+  {
+   "text": "In adults, LCH affects the lungs in 40% to 50% of cases. Most have breathing symptoms, and some first show up with a collapsed lung. Over time, lung disease can cause scarring and breathing failure.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "PLCH can occur in 40-50% of cases, mostly presenting as single-system disease; 60-70% have respiratory symptoms, 10% may present as pneumothorax."
+    },
+    {
+     "src": "S2",
+     "quote": "Pulmonary involvement may also lead to respiratory insufficiency due to fibrosis and emphysema."
+    }
+   ],
+   "part": "Lungs",
+   "name": "Lung LCH"
+  },
+  {
+   "text": "An enlarged liver or spleen is common. Some young children with liver involvement later develop scarring of the bile ducts (sclerosing cholangitis), which can lead to cirrhosis and may need a liver transplant.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Splenomegaly: Frequent (79-30%). Fever: Frequent (79-30%). Hepatomegaly: Frequent (79-30%)."
+    },
+    {
+     "src": "S2",
+     "quote": "A subset of young children with liver involvement may subsequently develop sclerosing cholangitis that progresses to cirrhosis; treatment for these children includes liver transplantation."
+    }
+   ],
+   "part": "Liver and spleen",
+   "name": "Liver and spleen involvement"
+  },
+  {
+   "text": "Low platelet and white cell counts can happen, and abnormal blood counts may point to LCH in the bone marrow. The blood-forming system is counted as one of the 'risk organs'.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Thrombocytopenia: Occasional (29-5%). Leukopenia: Occasional (29-5%)."
+    },
+    {
+     "src": "S5",
+     "quote": "Presence of peripheral blood count abnormalities may point toward bone marrow infiltration by LCH or another myeloid neoplasm."
+    },
+    {
+     "src": "S2",
+     "quote": "Risk organs include the hematologic system, the spleen and the liver (evidence: B, agreement: 2)"
+    }
+   ],
+   "part": "Blood",
+   "name": "Low blood counts"
+  },
+  {
+   "text": "LCH can cause ear infections or a discharging ear, and some people lose some hearing. Finding hearing loss early and using hearing aids can protect schoolwork.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Ear involvement with external otitis, otitis media, or otorrhea"
+    },
+    {
+     "src": "S1",
+     "quote": "Hearing impairment: Occasional (29-5%)."
+    },
+    {
+     "src": "S2",
+     "quote": "Early diagnosis and interventional strategies such as hearing aids can avoid deterioration of school performance and significantly improve learning outcome."
+    }
+   ],
+   "part": "Ears",
+   "name": "Ear discharge and hearing"
+  },
+  {
+   "text": "LCH in the gums often goes with disease in the jaw bone and loose teeth. Experts advise against pulling the teeth, because with treatment they can settle back into the healing bone.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Gingival involvement is frequently associated with alveolar bone involvement and loosening of teeth. Tooth extraction should be avoided as with treatment they will embed into the recovering alveolar bone."
+    }
+   ],
+   "part": "Mouth and teeth",
+   "name": "Gums and jaw"
+  },
+  {
+   "text": "Gut involvement is rare. When there are many patches, it can cause tummy pain, diarrhoea and a low level of the blood protein albumin.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Gastrointestinal (GI) tract involvement by LCH is rare"
+    },
+    {
+     "src": "S4",
+     "quote": "Multiple infiltrations are associated with abdominal pain, diarrhea, and hypoalbuinemia."
+    }
+   ],
+   "part": "Gut",
+   "name": "Bowel involvement"
+  }
+ ],
+ "checks": [
+  {
+   "text": "Every child should have routine check-ups. These include questions about thirst and passing urine, growth and puberty, a nerve check, and blood tests.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "All patients Routine assessment at clinically appropriate intervals including: History of thirst, polyuria Height, weight, pubertal status, neurological assesment FBC (CBC), ESR, Liver enzymes, Albumin"
+    }
+   ],
+   "organ": "Whole body",
+   "test": "History of thirst and urine, height, weight, puberty, nerve check, blood count, ESR, liver tests and albumin",
+   "who": "Specialist team",
+   "start": "After diagnosis (children)",
+   "repeat": "at clinically appropriate intervals"
+  },
+  {
+   "text": "When a bone is affected, it is X-rayed at set times to see how it is healing.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Bone involvement X-ray oriented to the pathologic area at 6 weeks, 3 and 6 months and then depending on clinical findings"
+    }
+   ],
+   "organ": "Bones",
+   "test": "X-ray of the affected area",
+   "who": "Specialist team",
+   "start": "When bones are involved",
+   "repeat": "at 6 weeks, 3 and 6 months and then depending on clinical findings"
+  },
+  {
+   "text": "Growth and puberty are checked regularly because growth hormone shortage can happen.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Growth hormone deficiency is the most frequent anterior pituitary hormone loss and occurs in up to 10% of patients. Measurement of height and weight and assessment of puberty is therefore recommended every 6 months or 1 year until growth is completed."
+    }
+   ],
+   "organ": "Growth and puberty",
+   "test": "Height, weight and puberty assessment",
+   "who": "Specialist team",
+   "start": "After diagnosis (children)",
+   "repeat": "every 6 months or 1 year until growth is completed"
+  },
+  {
+   "text": "When several spine bones are affected, spine curvature (scoliosis) can appear later, especially in growth spurts. Children are checked at least yearly for early signs, and referred to an orthopaedic surgeon to start preventive treatment such as a brace or neck collar.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "When several vertebrae are affected, scoliosis may become manifest later in life, in particular during periods of rapid growth such as puberty. Children should be assessed clinically at least annually in order to identify any early signs of scoliosis. They should be referred to the orthopedic surgeon in order to start preventive physical therapies (e.g., orthopedic corset/brace or neck collar)"
+    }
+   ],
+   "organ": "Spine",
+   "test": "Clinical check for scoliosis",
+   "who": "Specialist team, with orthopaedic referral",
+   "start": "When several vertebrae are affected",
+   "repeat": "at least annually"
+  },
+  {
+   "text": "Hearing is tested when the ear or nearby skull bone is involved, and tested again at key times.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Subjects with involvement of the middle or inner ear and the temporal bone should be monitored with audiometry at diagnosis and at end of treatment and reassessed at start of school and if any new symptoms develop."
+    }
+   ],
+   "organ": "Ears",
+   "test": "Hearing test (audiometry)",
+   "who": "Hearing assessment team",
+   "start": "At diagnosis when the ear or temporal bone is affected",
+   "repeat": "at end of treatment and reassessed at start of school and if any new symptoms develop"
+  },
+  {
+   "text": "When the lungs are involved, breathing tests are done regularly, with X-ray or CT scans if results change.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Pulmonary involvement Spirometry should be performed regularly (every 6–12 months) and if abnormal X-ray and high resolution computed tomography of chest may be needed"
+    }
+   ],
+   "organ": "Lungs",
+   "test": "Breathing tests (spirometry)",
+   "who": "Specialist team",
+   "start": "When lungs are involved",
+   "repeat": "every 6 to 12 months"
+  },
+  {
+   "text": "If LCH has affected the pituitary area, head MRI scans are repeated over the following years.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "If proven hypothalamic-pituitary dysfunction Head MRI, repeated after 1 year and then at 2, 4, 7, and 10 years"
+    }
+   ],
+   "organ": "Pituitary",
+   "test": "Head MRI scan",
+   "who": "Specialist team",
+   "start": "When hypothalamic-pituitary problems are proven",
+   "repeat": "after 1 year and then at 2, 4, 7, and 10 years"
+  },
+  {
+   "text": "If a scan shows brain changes linked to LCH, the scan is repeated over the following years even when there are no symptoms.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "If neurodegenerative findings on MRI, even without symptoms Repeat head MRI is performed after 1 year and then at 2, 4, 7, and 10 years"
+    }
+   ],
+   "organ": "Brain",
+   "test": "Head MRI scan",
+   "who": "Specialist team",
+   "start": "When an MRI shows neurodegenerative changes, even without symptoms",
+   "repeat": "after 1 year and then at 2, 4, 7, and 10 years"
+  },
+  {
+   "text": "Children should stay in follow-up for long enough. That means at least 5 years after treatment ends, or until growth and puberty are complete.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "All patients should be followed for a sufficient time period, defined as (i) at least 5 years after the end of therapy; or (ii) 5 years after the last disease reactivation, in those who did not receive systemic therapy; or (iii) until final growth and pubertal development have occurred."
+    },
+    {
+     "src": "S2",
+     "quote": "Every patient should be followed by the local physician and if at any time a particular issue needs to be addressed, referral to a specialist is recommended."
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Length of follow-up",
+   "who": "Local doctor, with specialist referral when needed",
+   "start": "After treatment or last reactivation",
+   "repeat": "at least 5 years after the end of therapy; or (ii) 5 years after the last disease reactivation, in those who did not receive systemic therapy; or (iii) until final growth and pubertal development have occurred"
+  },
+  {
+   "text": "Adults who had single-system LCH and have no active disease have regular check-ups after treatment.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "SS-LCH And No Disease Activity History (especially of thirst, polyuria, cough, dyspnea, bone pain, skin changes, neurological symptoms) • Every clinic visit D2 Clinical assessment, blood count and blood chemistry (as described in baseline diagnostics), ultrasound • End of therapy D2 • every 6 month (for the next 2 years) • then once a year (for at least 3 years)"
+    }
+   ],
+   "organ": "Whole body (adults, single-system)",
+   "test": "Clinical check, blood count, blood chemistry and ultrasound",
+   "who": "Specialist team",
+   "start": "End of therapy (adults with no active disease)",
+   "repeat": "every 6 month (for the next 2 years) • then once a year (for at least 3 years)"
+  },
+  {
+   "text": "Adults who had multisystem LCH, with no active disease, have yearly thyroid blood tests.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "a number of experts in this field cooperated to develop the first recommendations for management of adult patients with LCH"
+    },
+    {
+     "src": "S4",
+     "quote": "After MS-LCH And With No Disease Activity History (especially of thirst, polyuria, cough, dyspnea, bone pain, skin changes, neurological symptoms) • Every clinic visit D2 Clinical assessment, blood count and blood chemistry (as described in baseline diagnostics), ultrasound • End of therapy D2 • every 3 month (for the next 2 years) • every 6 month (for the next 3 years) • then once a year (for at least 5 years) Chest XR • annually (for at least 3 years) D2 TSH, freeT4 • Once a year (until end of routinely follow up) D2"
+    }
+   ],
+   "organ": "Thyroid (adults)",
+   "test": "TSH and free T4 blood tests",
+   "who": "Specialist team",
+   "start": "After multisystem LCH (adults)",
+   "repeat": "Once a year (until end of routinely follow up)"
+  },
+  {
+   "text": "Adults with lung-only LCH have breathing tests and detailed chest scans first after 3 to 6 months, then every 6 to 12 months.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Single-system PLCH PFTs and HRCT chest in 3-6 mo PFTs and HRCT chest 6-12 mo"
+    }
+   ],
+   "organ": "Lungs (adults)",
+   "test": "Breathing tests and HRCT chest scan",
+   "who": "Specialist team",
+   "start": "3-6 months after starting (adults with lung-only LCH)",
+   "repeat": "6-12 mo"
+  },
+  {
+   "text": "Adults with LCH only in the pituitary area have a hormone check at 3 months, then every year. Hormone problems may not get better with LCH treatment, so levels are monitored and replacement continues.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Table 8 Response assessment and disease surveillance recommendations for LCH in adults Type of LCH First response assessment Subsequent assessments Comments Skin only Skin exam at each visit Skin exam at each visit Bone only FDG-PET/CT in 2-3 mo FDG-PET/CT every 3-6 mo Pituitary and hypothalamus only Endocrine evaluation in 3 mo Endocrine evaluation annually"
+    },
+    {
+     "src": "S5",
+     "quote": "As endocrinopathies involving the pituitary or hypothalamus may not resolve with LCH-specific therapy, it is necessary to monitor the hormone levels and continue replacement, preferably in collaboration with an endocrinologist."
+    }
+   ],
+   "organ": "Pituitary (adults)",
+   "test": "Hormone (endocrine) check",
+   "who": "Specialist team, preferably with an endocrinologist",
+   "start": "3 months (adults with pituitary-only LCH)",
+   "repeat": "annually"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "LCH is confirmed by taking a small sample (biopsy) from an affected area and looking at it under the microscope. The cells must stain positive for the markers CD1a and/or CD207 (langerin).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "LCH diagnosis should always be based on histological and immunophenotypic examination of lesional tissue (agreement: 2), that should be taken from the most easily accessible, yet representative lesion."
+    },
+    {
+     "src": "S2",
+     "quote": "positive CD1a and/or CD207 (Langerin) staining of the lesional cells is required for a definitive diagnosis"
+    }
+   ]
+  },
+  {
+   "text": "Children then have blood tests, a tummy ultrasound, a chest X-ray and a set of X-rays of the skeleton to see where the disease is.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Abdominal ultrasound (in particular for young children) Size and structure of liver and spleen Abdominal lymph-nodes Coagulation studies INR/PT APTT/PTT Fibrinogen/factor I Chest Radiograph (CXR) Skeletal radiograph survey"
+    }
+   ]
+  },
+  {
+   "text": "For adults, a whole-body PET-CT scan is recommended. Testing the sample for the BRAF gene change is recommended for everyone, to help with diagnosis and treatment choice.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Baseline full-body (vertex-to-toes) FDG-PET/CT, including the distal extremities, is recommended to aid in diagnosis and defining the extent of disease."
+    },
+    {
+     "src": "S5",
+     "quote": "All patients with LCH should undergo BRAF -V600E mutational testing to aid in diagnosis and treatment."
+    }
+   ]
+  },
+  {
+   "text": "In rare cases a biopsy is riskier than it is worth, for example with a single flattened spine bone. If so, the person is watched with scans for at least 6 months to decide whether a biopsy is still needed.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "In rare cases the risk of biopsy may outweigh the need for a definitive diagnosis, and therefore the risk/benefit ratio should be carefully assessed. This is the case in patients with isolated involvement of a vertebral body without an adjacent soft tissue component, as in case of vertebra plana, or with isolated involvement of the odontoid peg."
+    },
+    {
+     "src": "S2",
+     "quote": "Patients without a histologically confirmed diagnosis need to be carefully monitored by appropriate imaging for at least the next 6 months in order to reassess the need for biopsy and its justification, in order to exclude a malignancy."
+    }
+   ]
+  },
+  {
+   "text": "Skin LCH is easily missed. Many people are only diagnosed after creams for presumed eczema have not worked.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "most patients with isolated cutaneous LCH are often diagnosed after unsuccessful treatment with topical steroids for other presumed diagnoses such as eczema"
+    }
+   ]
+  },
+  {
+   "text": "Adults may see a doctor who looks only at the most obvious problem, so other affected sites can be missed.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Adult LCH patients are often evaluated by physicians who focus on only the most obviously affected organ without sufficient evaluation of other systems, resulting in patients being underdiagnosed and/or incompletely staged."
+    }
+   ]
+  },
+  {
+   "text": "Diabetes insipidus can appear years before LCH is diagnosed.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Most commonly presents as DI (25%) and may precede LCH diagnosis by years."
+    }
+   ]
+  },
+  {
+   "text": "Normal Langerhans cells in the skin and lymph nodes can be confused with LCH, which has led to wrong diagnoses.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Misdiagnoses of LCH have occurred, as the presence of normal reactive LCs in skin and regional lymph nodes may be confusing."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "The skin rash of LCH can look like seborrhoeic dermatitis. That rash usually has marked scaling and no tiny bleeding spots (petechiae). A biopsy tells them apart.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Seborrheic dermatitis (eczema; usually no petechiae and marked scaling)"
+    },
+    {
+     "src": "S4",
+     "quote": "These lesions frequently show scaling or crusting, often leading to a misdiagnosis of seborrheic dermatitis."
+    },
+    {
+     "src": "S4",
+     "quote": "Cutaneous LCH has so many different manifestations that one needs a high level of suspicion and biopsy is essential."
+    }
+   ],
+   "name": "Seborrhoeic dermatitis (eczema)"
+  },
+  {
+   "text": "Itching from LCH can be mistaken for scabies. With scabies, other family members may also be affected.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Pruritus Scabies (other family members may be affected)"
+    }
+   ],
+   "name": "Scabies"
+  },
+  {
+   "text": "A flattened spine bone can also come from Ewing sarcoma, bone infection (osteomyelitis), CRMO, leukaemia or lymphoma. A biopsy is usually needed to tell them apart.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Vertebra plana Ewing sarcoma Septic osteomyelitis Chronic relapsing multifocal osteomyelitis (CRMO) Leukemia Lymphoma"
+    },
+    {
+     "src": "S2",
+     "quote": "LCH diagnosis should always be based on histological and immunophenotypic examination of lesional tissue (agreement: 2), that should be taken from the most easily accessible, yet representative lesion."
+    }
+   ],
+   "name": "Bone tumours and bone infection"
+  },
+  {
+   "text": "LCH in the skull bone behind the ear can look like a long-lasting middle ear infection, mastoiditis or cholesteatoma.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Temporal bone Chronic otitis media Mastoiditis Cholesteatoma Soft tissue sarcoma"
+    }
+   ],
+   "name": "Ear infections"
+  },
+  {
+   "text": "Lung nodules with holes in them can also be caused by infections or sarcoidosis.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Lung In particular systemic symptoms and cavitated pulmonary nodules Pneumocystis jirovecii cavitated infection Mycobacterial or other pulmonary infections Sarcoidosis"
+    }
+   ],
+   "name": "Lung infections and sarcoidosis"
+  },
+  {
+   "text": "Diabetes insipidus can also be caused by a germ cell tumour in the brain or by inflammation of the pituitary gland (hypophysitis).",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Endocrine Diabetes insipidus Central nervous sysytem germ cell tumor Hypophisitis"
+    }
+   ],
+   "name": "Other causes of diabetes insipidus"
+  },
+  {
+   "text": "These are related rare conditions. Under the microscope, their cells carry the marker CD163 but lack CD1a and langerin, unlike LCH cells.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In contrast to LCH, the histiocytes of ECD and RDD express CD163 and lack expression of CD1a, langerin, and ZBTB46."
+    }
+   ],
+   "name": "Erdheim-Chester disease and Rosai-Dorfman disease"
+  },
+  {
+   "text": "This is a malignant (cancerous) relative of LCH. It is told apart by how the cells look under the microscope, and genetic tests can help.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The distinction between LCH and Langerhans cell sarcoma (LCS) is currently based on morphologic criteria"
+    },
+    {
+     "src": "S5",
+     "quote": "Chromosome and molecular genetic studies may be helpful, as LCH generally has a normal karyotype and <5 somatic mutations"
+    }
+   ],
+   "name": "Langerhans cell sarcoma"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Cobimetinib is a MEK inhibitor, a type of targeted medicine. Its FDA label covers adults with histiocytic neoplasms, and LCH is one of these. In adults, BRAF and MEK inhibitors have given near-universal responses, mostly lasting while treatment continues.",
+   "evidence": [
+    {
+     "src": "S49",
+     "quote": "COTELLIC®, as a single agent, is indicated for the treatment of adult patients with histiocytic neoplasms."
+    },
+    {
+     "src": "S6",
+     "quote": "Histiocytic neoplasms, a rare and heterogeneous group of disorders, primarily include Erdheim-Chester disease, Langerhans cell histiocytosis, and Rosai-Dorfman disease."
+    },
+    {
+     "src": "S5",
+     "quote": "Responses were near-universal regardless of the site of involvement, and most had a sustained complete remission as long as treatment continued."
+    },
+    {
+     "src": "S49",
+     "quote": "New primary malignancies, cutaneous and non-cutaneous : Monitor patients for new malignancies prior to initiation of therapy, while on therapy, and for up to 6 months following the last dose of COTELLIC."
+    },
+    {
+     "src": "S49",
+     "quote": "Hemorrhage : Major hemorrhagic events can occur with COTELLIC."
+    },
+    {
+     "src": "S49",
+     "quote": "Cardiomyopathy : The risk of cardiomyopathy is increased in patients receiving COTELLIC with vemurafenib compared with vemurafenib as a single agent."
+    },
+    {
+     "src": "S49",
+     "quote": "Serous Retinopathy and Retinal Vein Occlusion : Perform an ophthalmological evaluation at regular intervals and for any visual disturbances."
+    },
+    {
+     "src": "S49",
+     "quote": "Hepatotoxicity : Monitor liver laboratory tests during treatment and as clinically indicated."
+    },
+    {
+     "src": "S49",
+     "quote": "Severe Photosensitivity : Advise patients to avoid sun exposure."
+    },
+    {
+     "src": "S49",
+     "quote": "Embryo-Fetal Toxicity : Can cause fetal harm."
+    },
+    {
+     "src": "S49",
+     "quote": "The safety and effectiveness of COTELLIC have not been established in pediatric patients."
+    },
+    {
+     "src": "S5",
+     "quote": "Similar to the experience in ECD, discontinuation of these agents will likely result in disease relapse, necessitating prolonged therapy."
+    }
+   ],
+   "name": "Cobimetinib (Cotellic)",
+   "use": "Single medicine for adults with histiocytic neoplasms, a group that includes LCH",
+   "watch": "It can cause new skin and other cancers, bleeding, heart muscle problems, eye problems, liver problems and severe sun sensitivity. It can harm an unborn baby. Safety in children has not been established. Stopping usually leads to the disease coming back.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Vinblastine's FDA label lists 'Letterer-Siwe disease (histiocytosis X)', and histiocytosis X is an old name for LCH. With prednisone (a steroid), it is the standard treatment for children. In a trial of more than 400 patients, giving it for 12 months instead of 6 lowered the chance of the disease coming back within 5 years from 54% to 37% in patients without risk-organ involvement.",
+   "evidence": [
+    {
+     "src": "S50",
+     "quote": "Vinblastine sulfate is indicated in the palliative treatment of the following: 1. Frequently Responsive Malignancies: Generalized Hodgkin’s disease (Stages III and IV, Ann Arbor modification of Rye staging system) Lymphocytic lymphoma (nodular and diffuse, poorly and well differentiated) Histiocytic lymphoma Mycosis fungoides (advanced stages) Advanced carcinoma of the testis Kaposi’s sarcoma Letterer-Siwe disease (histiocytosis X)"
+    },
+    {
+     "src": "S1",
+     "quote": "Langerhans cell histiocytosis. ORPHA:389. Also called: Histiocytosis X"
+    },
+    {
+     "src": "S2",
+     "quote": "The most commonly used therapy for multifocal skeletal LCH consists of steroids and vinblastine (VBL), a relatively non-toxic, and well tolerated combination."
+    },
+    {
+     "src": "S2",
+     "quote": "(i) standard treatment is based on steroids and VBL"
+    },
+    {
+     "src": "S19",
+     "quote": "Stratified by risk organ involvement (high [RO+] or low [RO-] risk groups), > 400 patients were randomized."
+    },
+    {
+     "src": "S19",
+     "quote": "RO- patients received vinblastine+prednisone throughout. Response by 6 weeks triggered randomization to 6 or 12 months total treatment. Significantly lower 5-year reactivation rates characterized the 12-month Arm D (37%) compared with 6-month Arm C (54%, P = .03)"
+    },
+    {
+     "src": "S50",
+     "quote": "Leukopenia, the most common adverse reaction, is usually the dose-limiting factor."
+    },
+    {
+     "src": "S5",
+     "quote": "Vinblastine + prednisone is a reasonable alternative, although it is not the preferred choice of therapy in adults given the high risk of relapse and potential for peripheral neuropathy."
+    }
+   ],
+   "name": "Vinblastine with prednisone",
+   "use": "Standard first treatment for children with multisystem LCH or several bone lesions. It is an alternative for adults.",
+   "watch": "Low white blood cell counts are the most common side effect. In adults it is not the preferred choice, because the disease comes back more often and nerve damage (peripheral neuropathy) can occur.",
+   "standing": "Approved"
+  },
+  {
+   "text": "For multisystem LCH where risk organs (the blood system, spleen or liver) are involved, mercaptopurine is added to 12 months of prednisone and vinblastine.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "The current recommended first-line therapy for patients with multisystem LCH is 12 months therapy with prednisone and vinblastine. Mercaptopurine is added for patients with risk organ involvements."
+    },
+    {
+     "src": "S2",
+     "quote": "Risk organs include the hematologic system, the spleen and the liver (evidence: B, agreement: 2)"
+    }
+   ],
+   "name": "Mercaptopurine",
+   "use": "Added to vinblastine and prednisone when risk organs are involved",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small forward-looking study in 13 adults, 75% responded. In lung LCH it is the preferred medicine, and its use has been linked to better lung function.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Table 6 Treatment regimens for multifocal or multisystem adult LCH (series of >10 patients) Treatment Dose Type of study n Overall response Median duration of response (range) Progression rate at 3 y (%) Comments Reference Cladribine Cladribine 0.14 mg/kg IV d 1-5 (total of 6 cycles; 28 d/cycle) P 13 75"
+    },
+    {
+     "src": "S5",
+     "quote": "Vinblastine has limited efficacy in PLCH. Cladribine (2-chlorodeoxyadenosine) use was associated with improved lung function in multiple studies and is the preferred systemic therapy."
+    },
+    {
+     "src": "S5",
+     "quote": "Preferred systemic treatments in adults with LCH include cladribine or cytarabine"
+    },
+    {
+     "src": "S5",
+     "quote": "Limiting cladribine treatment to 4 cycles may reduce the rate of severe cytopenias, and maximum response is attained usually within 4 cycles of treatment."
+    }
+   ],
+   "name": "Cladribine (2-CdA)",
+   "use": "Preferred systemic treatment for adults, including lung LCH",
+   "watch": "It can lower blood counts. Limiting treatment to 4 cycles may reduce severe drops in blood counts.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a look back at 24 adults with bone lesions, 79% responded.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Cytarabine 100 mg/m 2 IV d 1-5 (6 cycles; 28 d/cycle) R 24 79 ND ND Newly diagnosed and relapsed/refractory settings; all with unifocal or multifocal bone lesions ± other organ involvement; grade 3/4 cytopenias, 20% Cantu 2012"
+    },
+    {
+     "src": "S5",
+     "quote": "Preferred systemic treatments in adults with LCH include cladribine or cytarabine"
+    }
+   ],
+   "name": "Cytarabine",
+   "use": "Preferred systemic treatment for adults",
+   "watch": "Serious drops in blood counts happened in 20%.",
+   "standing": "In use"
+  },
+  {
+   "text": "In an international study of 27 patients with risk-organ disease that had not responded to vinblastine with steroids, 92% responded after 2 courses.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "An international phase 2 study combining cladribine and cytarabine (Ara-C) was initiated for patients with refractory, risk-organ-positive Langerhans cell histiocytosis (LCH) in 2005."
+    },
+    {
+     "src": "S25",
+     "quote": "was administered to 27 patients (median age at diagnosis, 0.7 years; median follow-up, 5.3 years)"
+    },
+    {
+     "src": "S25",
+     "quote": "At inclusion, all patients were refractory after at least 1 course of vinblastine (VBL) plus corticosteroid, all had liver and spleen involvement"
+    },
+    {
+     "src": "S25",
+     "quote": "After 2 courses, disease status was nonactive (n = 2), better (n = 23), or stable (n = 2), with an overall response rate of 92%."
+    },
+    {
+     "src": "S25",
+     "quote": "All patients experienced severe toxicity, with World Health Organization grade 4 hematologic toxicity and 6 documented severe infections."
+    }
+   ],
+   "name": "Cladribine plus cytarabine",
+   "use": "Risk-organ LCH that has not responded to vinblastine and steroids",
+   "watch": "High toxicity. All patients had severe side effects, including very low blood counts and serious infections.",
+   "standing": "In use"
+  },
+  {
+   "text": "In an international randomised study in multisystem LCH, etoposide and vinblastine (each with one dose of steroids) worked about equally well.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "To compare 2 active agents, vinblastine and etoposide, in the treatment of multisystem Langerhans' cell histiocytosis (LCH) in an international randomized study."
+    },
+    {
+     "src": "S21",
+     "quote": "Vinblastine and etoposide, with one dose of corticosteroids, are equally effective treatments for multisystem LCH"
+    },
+    {
+     "src": "S2",
+     "quote": "Myeloid leukemias usually follow LCH especially in those patients exposed to etoposide, alkylating agents and/or radiotherapy."
+    }
+   ],
+   "name": "Etoposide",
+   "use": "Alternative chemotherapy",
+   "watch": "Leukaemias of the myeloid type have followed LCH, especially in people given etoposide.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a study of 26 adults (only 4 had LCH; the rest had the related Erdheim-Chester disease), 61.5% of the group responded.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "A total of 26 patients from the VE-BASKET trial (22 with ECD, 4 with LCH) were included in the present study"
+    },
+    {
+     "src": "S18",
+     "quote": "To determine the efficacy and safety of vemurafenib in adults with ECD or LCH enrolled in the VE-BASKET study."
+    },
+    {
+     "src": "S18",
+     "quote": "The confirmed ORR was 61.5% (95% CI, 40.6%-79.8%) in the overall cohort"
+    },
+    {
+     "src": "S12",
+     "quote": "Despite the efficacy of vemurafenib, severe adverse events, including the development of squamous cell carcinoma, have been reported and the majority of patients experienced early relapse after discontinuation of the therapy."
+    }
+   ],
+   "name": "Vemurafenib",
+   "use": "Adults with LCH carrying the BRAF V600 gene change",
+   "watch": "Serious side effects, including a type of skin cancer, have been reported. Most people relapsed soon after stopping.",
+   "standing": "In use"
+  },
+  {
+   "text": "Often, simply scraping out the lesion during the diagnostic biopsy is enough for it to heal.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Often, simple curettage during the diagnostic biopsy will result in healing, and further intervention may not be necessary"
+    },
+    {
+     "src": "S2",
+     "quote": "However, radical excision of large lesions (>5 cm) is not indicated since it increases the size of the bony defect, could prolong the time to healing, and might result in permanent skeletal defects."
+    }
+   ],
+   "name": "Curettage (scraping out) of a single bone lesion",
+   "use": "Single bone lesions",
+   "watch": "Removing large lesions entirely is not advised, as it can make the bone defect bigger and leave lasting damage.",
+   "standing": "In use"
+  },
+  {
+   "text": "A steroid injected straight into the lesion may help it heal faster.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Depending on the size and location of the lesion, an intralesional injection of methylprednisolone may be administered"
+    },
+    {
+     "src": "S4",
+     "quote": "Intralesional injection of steroid may hasten healing."
+    }
+   ],
+   "name": "Steroid injection into a bone lesion",
+   "use": "Single bone lesions",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Stopping all smoking, including cannabis and vaping, is essential. It is often the only treatment needed to bring complete remission.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In all cases, smoking cessation (all forms, including marijuana and vaping) is mandatory, which remains difficult to achieve in practice (CS#23). It is often the only required intervention that results in complete remission."
+    }
+   ],
+   "name": "Stopping smoking",
+   "use": "Lung LCH",
+   "watch": "It can be hard to achieve.",
+   "standing": "In use"
+  },
+  {
+   "text": "Desmopressin replaces the missing hormone in diabetes insipidus. In one clinic series of 44 people with this problem, all needed it long term.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "DI should be treated with desmopressin. The timing and dosage must be individualized."
+    },
+    {
+     "src": "S3",
+     "quote": "Pituitary-thalamic axis LCH, characterized by diabetes insipidus, was found in 44 patients."
+    },
+    {
+     "src": "S3",
+     "quote": "After treatment, 30 of these patients had disease free survival, but all required long term hormone replacement with desmopressin acetate."
+    }
+   ],
+   "name": "Desmopressin",
+   "use": "Diabetes insipidus",
+   "watch": "Timing and dose have to be set for each person.",
+   "standing": "In use"
+  },
+  {
+   "text": "For skin-only LCH, careful watching is recommended. Lymph-node-only disease without symptoms can be monitored and may settle by itself.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Watchful waiting is recommended for patients with skin-only LCH."
+    },
+    {
+     "src": "S5",
+     "quote": "Patients with asymptomatic lymph node-only disease can be monitored closely without treatment and may result in spontaneous remissions"
+    }
+   ],
+   "name": "Watchful waiting",
+   "use": "Skin-only LCH, and lymph-node-only disease without symptoms",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Skin LCH that covers a large area usually responds to hydroxyurea or low-dose methotrexate.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Locally extensive LCH of the skin is usually less sensitive to topical or systemic steroid therapy but usually responds to treatment with hydroxyurea or low-dose methotrexate."
+    }
+   ],
+   "name": "Low-dose methotrexate or hydroxyurea",
+   "use": "Extensive skin LCH",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "An ointment containing 20% nitrogen mustard has worked for skin LCH.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Topical caryolysine (20% nitrogen mustard ointment) has been shown to be effective on skin LCH"
+    },
+    {
+     "src": "S2",
+     "quote": "Unfortunately, it is not easily available and necessitates application by trained personnel."
+    }
+   ],
+   "name": "Topical nitrogen mustard",
+   "use": "Skin LCH",
+   "watch": "It is not easy to get and must be applied by trained staff.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one series of adults and children, bisphosphonates were linked to lasting relief of bone pain and healing of lesions in 92% of cases.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In a combined adult and pediatric series of patients with skeletal disease, the use of bisphosphonate therapy (alendronate, pamidronate, or zoledronate) was associated with durable resolution of bone pains as well as radiographic ossification and normalization of bone lesions in the majority of the cases (92%)."
+    },
+    {
+     "src": "S4",
+     "quote": "Some investigators have used bisphosphonates for multifocal bone disease, but patients have to be advised to the risk of osteonecrosis of the jaw and its prevention"
+    }
+   ],
+   "name": "Bisphosphonates",
+   "use": "Bone disease",
+   "watch": "Patients should be told about the risk of jaw bone damage (osteonecrosis of the jaw).",
+   "standing": "In use"
+  },
+  {
+   "text": "Thalidomide has been shown to work in skin LCH. Both thalidomide and lenalidomide have produced responses, some lasting more than a year.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Thalidomide: is a TNF-α antagonist and has been shown to be effective in treating cutaneous LCH"
+    },
+    {
+     "src": "S5",
+     "quote": "Of the IMiDs, both thalidomide and lenalidomide have been reported to elicit responses, with some lasting over a year. However, maintenance therapy was required, and relapses occurred almost uniformly after discontinuation of therapy."
+    },
+    {
+     "src": "S4",
+     "quote": "Dose of 100mg/day in adults is generally used but toxicity with peripheral neuropathy must be monitored"
+    }
+   ],
+   "name": "Thalidomide and lenalidomide",
+   "use": "Skin LCH and some other forms of LCH",
+   "watch": "The disease almost always came back after stopping. Nerve damage from thalidomide must be watched for.",
+   "standing": "In use"
+  },
+  {
+   "text": "For adults, radiotherapy is described as effective with acceptable side effects in selected situations.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "In contrast to pediatric recommendations, radiotherapy is an effective treatment option with acceptable side-effects for adult patients with LCH in selected situations"
+    },
+    {
+     "src": "S2",
+     "quote": "Most experts in this field would no longer recommend radiotherapy due to the risk of long term sequelae, including the potential risk of developing a malignant tumor in the field of the radiotherapy"
+    }
+   ],
+   "name": "Radiotherapy",
+   "use": "Selected bone lesions in adults",
+   "watch": "Most experts no longer recommend it for children, because of long-term effects including a possible risk of cancer in the treated area.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a very small series, 5 of 8 patients improved. Those who responded had had symptoms for less than 18 months before starting.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Cytarabine with or without Vincristine provided improvement in 5/8 patients of which 4/8 remained stable over more than 7 years of follow-up"
+    },
+    {
+     "src": "S4",
+     "quote": "Patients who responded to Cytarabine/Vincristine had symptoms for less than 18 months before starting treatment"
+    },
+    {
+     "src": "S2",
+     "quote": "To date, intensive therapies have not shown any effect and should thus be avoided, especially as they may add to the morbidity."
+    }
+   ],
+   "name": "Cytarabine with or without vincristine for brain changes",
+   "use": "Neurodegenerative LCH (brain changes)",
+   "watch": "Intensive treatments have not helped brain changes and should be avoided.",
+   "standing": "In use"
+  },
+  {
+   "text": "Among 6 published adults with hard-to-treat LCH who had a transplant, most achieved lasting remission.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "There are 6 published cases of adults with refractory LCH (age range 21-35 years) who underwent HSCT, with most cases achieving sustained remissions."
+    },
+    {
+     "src": "S5",
+     "quote": "With the advent of targeted inhibitors, the role of HSCT in adults with refractory LCH is unclear."
+    }
+   ],
+   "name": "Stem cell transplant",
+   "use": "Severe disease that has not responded to other treatment",
+   "watch": "Now that targeted medicines exist, its role in adults is unclear.",
+   "standing": "In use"
+  },
+  {
+   "text": "People with advanced lung-only LCH may be candidates for a lung transplant.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Patients with advanced single-system PLCH may be candidates for lung transplantation, although the disease may relapse in the transplanted lungs (CS#25)."
+    }
+   ],
+   "name": "Lung transplant",
+   "use": "Advanced lung LCH",
+   "watch": "The disease may come back in the new lungs.",
+   "standing": "In use"
+  },
+  {
+   "text": "Long remissions after liver transplant have been reported, so early referral is advised for otherwise fit adults.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Prolonged remissions following liver transplant have been reported, , , ; therefore, early transplant referral should be undertaken in otherwise fit patients."
+    },
+    {
+     "src": "S5",
+     "quote": "In a study of mostly pediatric patients with LCH, disease relapse in the transplanted liver was seen in 8% of cases."
+    }
+   ],
+   "name": "Liver transplant",
+   "use": "Sclerosing cholangitis (bile duct scarring)",
+   "watch": "In a study of mostly children, the disease came back in the new liver in 8% of cases.",
+   "standing": "In use"
+  },
+  {
+   "text": "These targeted medicines are being studied, including a trial for children combining them with clofarabine.",
+   "evidence": [
+    {
+     "src": "S47",
+     "quote": "Dabrafenib and trametinib work in patients with a particular mutation in their cancer known as BRAF V600."
+    },
+    {
+     "src": "S40",
+     "quote": "Real-world Study of Darafenib or Trametinib and Clofarabine for High-risk/Recurrent/Refractory Langerhans Cell Histiocytosis in Children. Status: RECRUITING."
+    }
+   ],
+   "name": "Dabrafenib and/or trametinib (trials)",
+   "use": "Disease with the BRAF V600 change; high-risk, returning or hard-to-treat LCH in children",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A phase II trial is testing the safety, side effects, best dose and activity of tovorafenib.",
+   "evidence": [
+    {
+     "src": "S45",
+     "quote": "This phase II trial tests the safety, side effects, best dose and activity of tovorafenib (DAY101) in treating patients with Langerhans cell histiocytosis that is growing, spreading, or getting worse (progressive), has come back (relapsed) after previous treatment, or does not respond to therapy (refractory)."
+    }
+   ],
+   "name": "Tovorafenib (trial)",
+   "use": "LCH that is worsening, has come back or has not responded",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing whether mirdametinib works better than current treatments, with fewer side effects.",
+   "evidence": [
+    {
+     "src": "S43",
+     "quote": "The purpose of this study is to see if treatment with mirdametinib in patients with Langerhans cell histiocytosis (LCH) or other histiocytic disorders will be better than current treatments and with fewer side effects."
+    }
+   ],
+   "name": "Mirdametinib (trial)",
+   "use": "LCH and other histiocytic disorders",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "These are two medicines being tested in children.",
+   "evidence": [
+    {
+     "src": "S33",
+     "quote": "Luvometinib in Pediatric SS-LCH With Special-site Single/Multifocal Bone Lesions. Status: RECRUITING."
+    },
+    {
+     "src": "S36",
+     "quote": "This is a rare disease, single-arm, open-label,multi-center, non-randomized Phase 2 clinical study to evaluate the efficacy, safety, and pharmacokinetic characteristics of FCN-159 monotherapy in pediatric patients with refractory/recurrent Langerhans cell histiocytosis (LCH)."
+    }
+   ],
+   "name": "Luvometinib and FCN-159 (trials in children)",
+   "use": "Children with special-site bone lesions, or with LCH that has come back or not responded",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Clofarabine has worked in hard-to-treat childhood LCH and is being studied in a trial.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Clofarabine has been effective for refractory childhood LCH"
+    },
+    {
+     "src": "S35",
+     "quote": "This research study is evaluating a drug called clofarabine as a possible treatment for Langerhans Cell Histiocytosis (LCH) and and other histiocytic disorders."
+    }
+   ],
+   "name": "Clofarabine (trial)",
+   "use": "LCH that has come back or not responded",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is studying this three-medicine combination in adults.",
+   "evidence": [
+    {
+     "src": "S42",
+     "quote": "In adult patients with relapsed/refractory Langerhans cell histiocytosis (LCH), a treatment regimen of XTD regimen (Selinexor, Thalidomide and Dexamethasone) is planned to be used."
+    }
+   ],
+   "name": "Selinexor, thalidomide and dexamethasone (trial)",
+   "use": "Adults with LCH that has come back or not responded",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "This is an international treatment study for children and teenagers.",
+   "evidence": [
+    {
+     "src": "S38",
+     "quote": "LCH-IV, International Collaborative Treatment Protocol for Children and Adolescents With Langerhans Cell Histiocytosis. Status: ACTIVE_NOT_RECRUITING."
+    }
+   ],
+   "name": "LCH-IV international trial",
+   "use": "Children and teenagers with LCH",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "The cause of LCH is not known. Only a very small number of families with more than one affected person have been reported.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The etiology of LCH is unknown. LCH cells are clonal (except primary pulmonary LCH)"
+    },
+    {
+     "src": "S4",
+     "quote": "A very small number of familial cases are reported"
+    }
+   ],
+   "q": "Is LCH inherited?"
+  },
+  {
+   "text": "The BRAF changes found in LCH are described as 'somatic', meaning they are found in the disease cells. They were reported in about half of patients.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "reported somatic mutations of the BRAF oncogene in about half of the LCH patients in their series"
+    }
+   ],
+   "q": "Where do the gene changes come from?"
+  },
+  {
+   "text": "In a registry of 274 adults with LCH, only 1 had a family history of LCH.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "From January 2000 to June 2001, 274 adults from 13 countries, with biopsy-proven adult LCH, were registered with the International Histiocyte Society Registry."
+    },
+    {
+     "src": "S20",
+     "quote": "2 patients had consanguineous parents, and 1 had a family history of LCH"
+    }
+   ],
+   "q": "How often is there a family history?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Hearing loss can affect schoolwork. Finding it early and using hearing aids can help a lot. Children with multisystem LCH are checked for later learning difficulties.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Early diagnosis and interventional strategies such as hearing aids can avoid deterioration of school performance and significantly improve learning outcome."
+    },
+    {
+     "src": "S2",
+     "quote": "Children with multisystem LCH should be regularly followed up clinically since they are at risk of developing late neuropsychological sequelae, in particular cerebellar ataxia and learning difficulties."
+    }
+   ],
+   "title": "School and learning"
+  },
+  {
+   "text": "The dangers of smoking should be explained, and smoking avoided.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The dangers of smoking should be explained and smoking avoided."
+    }
+   ],
+   "title": "Smoking"
+  },
+  {
+   "text": "For adults with lung LCH, flu, pneumococcal and COVID-19 vaccines are recommended unless there is a reason not to have them.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Seasonal influenza, pneumococcal, and COVID-19 vaccinations are recommended for all patients barring contraindications."
+    }
+   ],
+   "title": "Vaccines for lung LCH"
+  },
+  {
+   "text": "A flattened spine bone is not by itself a reason for a back brace. A physiotherapy assessment should be considered, though short rest may help pain early on.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "“Vertebra plana” per se is not an indication for an orthopedic corset, and expert physiotherapy assessment should be considered; however, temporary immobilization may be required for symptomatic relief in the early phases of vertebral involvement."
+    }
+   ],
+   "title": "Movement and the spine"
+  },
+  {
+   "text": "Many adults with LCH live with long-lasting pain, tiredness and 'brain fog'. Early psychological support and counselling for coping with pain is recommended, and treating depression and anxiety may help.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In the collective experience of the authors, patients with LCH frequently endorse disabling chronic musculoskeletal pain, fatigue, and mental fogging that diminish their quality of life."
+    },
+    {
+     "src": "S5",
+     "quote": "Optimum management of concomitant depression and anxiety is also recommended and may improve quality of life, fatigue, and the burden of chronic pain."
+    },
+    {
+     "src": "S5",
+     "quote": "Early referral for psychological support and counseling for coping with chronic pain is recommended and may be the most beneficial strategy for many patients."
+    }
+   ],
+   "title": "Pain, tiredness and mood"
+  },
+  {
+   "text": "Only a few reports exist. They suggest LCH does not harm pregnancy or birth, though some women needed a caesarean section. Diabetes insipidus may get worse during pregnancy.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The scant literature suggests there is no adverse impact of LCH on pregnancy or birth, with exception of need for cesarean section in selected cases"
+    },
+    {
+     "src": "S4",
+     "quote": "Deterioration was mainly related to diabetes insipidus."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Some effects appear years later, so follow-up continues at least until growth is finished and possibly into adult life. Adults with LCH may have lower bone density.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "It is thus important to monitor these patients at least until growth is completed and possibly into adult life."
+    },
+    {
+     "src": "S4",
+     "quote": "Adults with LCH may present with a lower than expected bone mineral density at any age especially during periods of active disease"
+    }
+   ],
+   "title": "Growing up and getting older"
+  },
+  {
+   "text": "LCH is linked with some other cancers, which can come before, at the same time as, or after LCH. Doctors keep this in mind at every visit. Anyone who had radiotherapy should see a doctor about any symptoms in the treated area.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "There is a recognized association between LCH and malignancies"
+    },
+    {
+     "src": "S2",
+     "quote": "The malignancies may precede, occur concurrently or follow the diagnosis of LCH and should be considered at every clinical visit."
+    },
+    {
+     "src": "S2",
+     "quote": "Patients treated with radiotherapy should see their doctor in case of symptoms involving the irradiated area."
+    }
+   ],
+   "title": "Other illnesses"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should adults be treated with vinblastine and prednisone?",
+   "a": {
+    "text": "A review says vinblastine with prednisolone could serve as the standard option for adults, as it does for children.",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "No standard treatments have been identified but a combination of vinblastine and prednisolone therapy could serve as the standard option, as in pediatric LCH"
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer adult consensus says it is a reasonable alternative but not the preferred choice, because the disease often comes back and it can damage nerves.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Vinblastine + prednisone is a reasonable alternative, although it is not the preferred choice of therapy in adults given the high risk of relapse and potential for peripheral neuropathy."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is lung-only LCH the same kind of clonal disease?",
+   "a": {
+    "text": "Older sources say most of the cell growth in lung-only LCH is not clonal (polyclonal).",
+    "evidence": [
+     {
+      "src": "S12",
+      "quote": "Although PLCH cells have similar histopathologic characteristics, the majority of cell proliferation is polyclonal."
+     },
+     {
+      "src": "S4",
+      "quote": "LCH cells are clonal (except primary pulmonary LCH)"
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer consensus says gene changes found in 85% of these lung lesions support lung-only LCH being a clonal process (cells grown from one changed cell).",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "but more recent studies have identified recurrent MAPK pathway alterations in 85% of these lesions, including BRAF -V600E in 36% to 50% of cases., The latter finding supports the contention that single-system PLCH is indeed a clonal process"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should 'risk organs' guide treatment in adults?",
+   "a": {
+    "text": "An earlier adult guideline accepts 'risk organs' for adults, though it notes this has never been proven.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "Although this has never been proven for adults, retrospective analyses of national registries and the experts’ experience support the existence of the above mentioned “risk organs”."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer adult consensus does not treat risk-organ disease as a separate group in adults, because of a lack of data.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "we do not differentiate risk-organ disease as a separate entity due to a lack of data on prognostic and therapeutic implications in adults in the era of targeted therapies."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should pleurodesis be used for a collapsed lung?",
+   "a": {
+    "text": "Older guidelines say pleurodesis (a procedure to stop the lung collapsing again) may be used or considered after a repeat collapse.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Pneumothoraces should be treated by standard techniques such as drainage and possibly pleurodesis."
+     },
+     {
+      "src": "S4",
+      "quote": "Pneumothorax requires drainage and pleurodesis should be considered in case of recurrence"
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer adult consensus says surgical pleurodesis should ideally be avoided, because a lung transplant may be needed later.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Surgical pleurodesis should ideally be avoided in these young patients who may need lung transplantation in the future."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Which scan should be used to look for bone lesions?",
+   "a": {
+    "text": "The children's guideline says PET scans and other imaging are not an alternative to the standard set of skeleton X-rays.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Note that other imaging techniques as bone Tc scan, PET scan, or MRI are not an alternative to the standard skeletal survey."
+     }
+    ]
+   },
+   "b": {
+    "text": "A newer adult consensus recommends a whole-body PET-CT scan. A study of 44 patients (41 children, 3 adults) found that, for LCH in the bones and soft tissues, PET picked up disease activity and early response to treatment more accurately than other scans.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Baseline full-body (vertex-to-toes) FDG-PET/CT, including the distal extremities, is recommended to aid in diagnosis and defining the extent of disease."
+     },
+     {
+      "src": "S8",
+      "quote": "One hundred and two PET scans for 44 patients (41 children, 3 adults) with biopsy-proven LCH"
+     },
+     {
+      "src": "S8",
+      "quote": "Whole body FDG-PET scans can detect LCH activity and early response to therapy with greater accuracy than other imaging modalities in patients with LCH lesions in the bones and soft tissues."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should radiotherapy be used?",
+   "a": {
+    "text": "For children, most experts no longer recommend radiotherapy.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Most experts in this field would no longer recommend radiotherapy due to the risk of long term sequelae, including the potential risk of developing a malignant tumor in the field of the radiotherapy"
+     }
+    ]
+   },
+   "b": {
+    "text": "For adults, a guideline says it is effective with acceptable side effects in selected situations.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "In contrast to pediatric recommendations, radiotherapy is an effective treatment option with acceptable side-effects for adult patients with LCH in selected situations"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Is this single-system or multisystem LCH, and which parts of the body are involved?",
+    "Has the biopsy been tested for BRAF or other gene changes, and does it matter for treatment?",
+    "What scans and blood tests are still needed, and why?",
+    "Who should we call if new symptoms appear?"
+   ]
+  },
+  {
+   "when": "Choosing and during treatment",
+   "qs": [
+    "What are the options for us, including watching and waiting?",
+    "How will you tell whether treatment is working, and when?",
+    "What side effects should we look out for at home?",
+    "Is there a clinical trial that might suit us?"
+   ]
+  },
+  {
+   "when": "After treatment and long term",
+   "qs": [
+    "How often will check-ups be, and for how many years?",
+    "Which signs could mean the disease has come back?",
+    "Should hearing, growth, hormones or the spine be checked, and by whom?",
+    "What support is there for school, work, pain, tiredness or worry?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The underlying cause of LCH is not known.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The etiology of LCH is unknown."
+    }
+   ]
+  },
+  {
+   "text": "It is not yet clear whether BRAF or MEK inhibitors can cure LCH.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Early case series report promising clinical responses in patients with relapsed and refractory LCH treated with BRAF or MEK inhibitors, although potential for this strategy to achieve cure remains uncertain."
+    }
+   ]
+  },
+  {
+   "text": "There is no agreed standard treatment for when LCH comes back.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "standard second-line treatment is yet to be established."
+    }
+   ]
+  },
+  {
+   "text": "The best treatment for adults with disease in several places is still undefined, because few forward-looking studies have been done.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The optimal treatment of single-system multifocal and multisystem disease remains undefined in adult LCH because of a paucity of prospective studies."
+    }
+   ]
+  },
+  {
+   "text": "The best treatment for bile duct scarring (sclerosing cholangitis) caused by LCH is unknown, and data on treating brain changes in adults are lacking.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "For LCH-associated sclerosing cholangitis, the optimum therapy is unknown."
+    },
+    {
+     "src": "S5",
+     "quote": "The treatment data on adults with neurodegenerative disease are lacking"
+    }
+   ]
+  },
+  {
+   "text": "How common lung LCH is, and how pregnancy affects the course of LCH, are not known.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "The incidence of pulmonary LCH (PLCH) is unknown."
+    },
+    {
+     "src": "S4",
+     "quote": "It is unpredictable if and in which way pregnancy may influence the course of LCH."
+    }
+   ]
+  }
+ ]
+}

@@ -4,9 +4,24 @@ import { v } from "convex/values";
 // Additive read-model & full-corpus catalog tables powering the Convex-only OnCo Explorer.
 // Canonical paper-result and reasoning-graph bodies stay in `evidenceTables` (`heads`, `bodies`, `revisions`, `dataEditions`)
 // and are hydrated on demand by the explorer queries so full-text bodies are never duplicated.
+export const articleFiles = {
+  pdfStorageId: v.optional(v.id("_storage")),
+  pdfSha256: v.optional(v.string()),
+  pdfBytes: v.optional(v.number()),
+  pdfSourceUrl: v.optional(v.string()),
+  pdfStatus: v.optional(v.string()),
+  xmlStorageId: v.optional(v.id("_storage")),
+  xmlSha256: v.optional(v.string()),
+  xmlBytes: v.optional(v.number()),
+};
+
 export const explorerTables = {
   explorerArticles: defineTable({
     key: v.string(),
+    pmid: v.optional(v.string()),
+    doi: v.optional(v.string()),
+    sourceKind: v.optional(v.string()),
+    ...articleFiles,
     pmcid: v.optional(v.string()),
     fetchedAt: v.number(),
     payloadJson: v.string(),

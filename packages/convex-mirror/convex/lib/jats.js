@@ -235,3 +235,67 @@ export function capArticle(article, limit = 750_000) {
   }
   return result;
 }
+
+// Both the on-demand reader and the backfill persist this exact representation.
+export function buildArticle(record, full, pmcid) {
+  const pmid = record?.pmid || full?.pmid || "";
+  const confirmedPmc = record?.pmcid || (full ? pmcid : "");
+  const doi = record?.doi || full?.doi || "";
+  const sections = full?.sections ?? [];
+  const hasBody = sections.some(s => s.blocks.length);
+  const abstract = full?.abstract.length ? full.abstract : parseAbstract(record?.abstractText);
+  return capArticle({
+    pmid,
+    pmcid: confirmedPmc,
+    doi,
+    title: full?.title || parseAbstract(record?.title)[0]?.text || "",
+    authors: record?.authorString || full?.authors || "",
+    journal: record?.journalInfo?.journal?.title || full?.journal || "",
+    year: record?.pubYear || full?.year || "",
+    pubType: record?.pubTypeList?.pubType?.join(", ") || full?.pubType || "",
+    isOpenAccess: record ? record.isOpenAccess === "Y" : hasBody,
+    sourceKind: hasBody ? "pmc-fulltext" : abstract.length ? "abstract-only" : "metadata-only",
+    externalUrls: {
+      ...(pmid && { pubmed: "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/" }),
+      ...(confirmedPmc && { pmc: "https://pmc.ncbi.nlm.nih.gov/articles/" + confirmedPmc + "/" }),
+      ...(doi && { doi: "https://doi.org/" + doi }),
+    },
+    abstract,
+    sections,
+  });
+}
+
+// EFetch PubMed XML uses different tags from JATS. Only read the citation's
+// identifiers, never an ArticleId from a reference or a related publication.
+export function parsePubmed(xml, pmid) {
+  const paper = find(tree(xml), "pubmedarticle");
+  const citation = child(paper, "medlinecitation");
+  if (content(child(citation, "pmid")) !== pmid) return;
+  const article = child(citation, "article");
+  const ids = children(child(child(paper, "pubmeddata"), "articleidlist"), "articleid");
+  const id = type => content(ids.find(node => attr(node, "IdType") === type));
+  const journal = child(article, "journal");
+  return {
+    pmid,
+    pmcid: id("pmc"),
+    doi: id("doi"),
+    title: content(child(article, "articletitle")),
+    abstractText: children(child(article, "abstract"), "abstracttext")
+      .map(
+        node =>
+          (attr(node, "Label") ? `<h4>${attr(node, "Label")}</h4>` : "") +
+          `<p>${content(node).replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</p>`,
+      )
+      .join(""),
+    authorString: children(child(article, "authorlist"), "author")
+      .map(
+        node =>
+          content(child(node, "collectivename")) ||
+          [content(child(node, "lastname")), content(child(node, "initials"))].filter(Boolean).join(" "),
+      )
+      .join(", "),
+    journalInfo: { journal: { title: content(child(journal, "title")) } },
+    pubYear: content(find(child(journal, "journalissue"), "year")),
+    pubTypeList: { pubType: children(child(article, "publicationtypelist"), "publicationtype").map(content) },
+  };
+}

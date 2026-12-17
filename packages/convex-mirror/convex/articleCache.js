@@ -1,27 +1,149 @@
 import { internalMutationGeneric, internalQueryGeneric } from "convex/server";
 import { v } from "convex/values";
+import { articleFiles } from "./explorerSchema.js";
 
-function lookup(ctx, key) {
-  const table = ctx.db.query("explorerArticles");
-  return key.startsWith("PMC")
-    ? table.withIndex("by_pmcid", q => q.eq("pmcid", key)).unique()
-    : table.withIndex("by_key", q => q.eq("key", key)).unique();
+async function lookup(ctx, key) {
+  const by = field =>
+    ctx.db
+      .query("explorerArticles")
+      .withIndex("by_" + field, q => q.eq(field, key))
+      .unique();
+  return key.startsWith("PMC") ? ((await by("pmcid")) ?? by("key")) : by("key");
 }
 
 export const read = internalQueryGeneric({
   args: { key: v.string() },
   handler: async (ctx, { key }) => {
     const entry = await lookup(ctx, key);
-    return entry && { fetchedAt: entry.fetchedAt, payloadJson: entry.payloadJson };
+    if (!entry) return null;
+    const { fetchedAt, payloadJson, pdfStorageId, pdfBytes, pdfStatus } = entry;
+    return { fetchedAt, payloadJson, pdfStorageId, pdfBytes, pdfStatus };
   },
 });
 
+const fields = { key: v.string(), pmcid: v.optional(v.string()), payloadJson: v.string() };
+const kinds = ["metadata-only", "abstract-only", "pmc-fulltext"];
+
+function summary(row) {
+  // Rows written before the backfill kept these fields only in the JSON.
+  const legacy = row.sourceKind ? null : JSON.parse(row.payloadJson);
+  return {
+    key: row.key,
+    pmid: row.pmid || legacy?.pmid || (!row.key.startsWith("PMC") ? row.key : undefined),
+    pmcid: row.pmcid || legacy?.pmcid,
+    sourceKind: row.sourceKind || legacy?.sourceKind,
+    pdfStatus: row.pdfStatus,
+    pdfStorageId: row.pdfStorageId,
+    xmlStorageId: row.xmlStorageId,
+    fetchedAt: row.fetchedAt,
+  };
+}
+
+export const articleBackfillStatus = internalQueryGeneric({
+  args: { cursor: v.optional(v.string()) },
+  handler: async (ctx, { cursor }) => {
+    // The DB reads the entire document, even though the response omits payloadJson.
+    const page = await ctx.db.query("explorerArticles").paginate({
+      cursor: cursor ?? null,
+      numItems: 100,
+      maximumBytesRead: 6_000_000,
+    });
+    return { rows: page.page.map(summary), isDone: page.isDone, continueCursor: page.continueCursor };
+  },
+});
+
+export const articleUploadUrl = internalMutationGeneric({
+  args: {},
+  handler: ctx => ctx.storage.generateUploadUrl(),
+});
+
+async function verifyFile(ctx, args, kind) {
+  const id = args[kind + "StorageId"];
+  const digest = args[kind + "Sha256"];
+  const size = args[kind + "Bytes"];
+  if (!id && digest === undefined && size === undefined) return;
+  if (!id || !digest || !size) throw Error("Incomplete article file");
+  const meta = await ctx.db.system.get("_storage", id);
+  if (!meta || meta.size !== size || meta.contentType !== "application/" + kind)
+    throw Error("Invalid article file");
+  const hex = /^[0-9a-f]{64}$/.test(meta.sha256)
+    ? meta.sha256
+    : Array.from(atob(meta.sha256), c => c.charCodeAt(0).toString(16).padStart(2, "0")).join("");
+  if (hex !== digest) throw Error("Article digest mismatch");
+}
+
+async function save(ctx, args) {
+  const article = JSON.parse(args.payloadJson);
+  const { pmid, pmcid, doi, sourceKind } = article;
+  if (
+    !kinds.includes(sourceKind) ||
+    (pmid || pmcid) !== args.key ||
+    (args.pmid && args.pmid !== pmid) ||
+    (args.pmcid && args.pmcid !== pmcid) ||
+    (args.doi && args.doi !== doi) ||
+    (args.sourceKind && args.sourceKind !== sourceKind)
+  ) {
+    throw Error("Article identity mismatch");
+  }
+  const existing = (await lookup(ctx, args.key)) ?? (pmcid && (await lookup(ctx, pmcid)));
+  const prior = existing && summary(existing);
+  if ((prior?.pmid && pmid && prior.pmid !== pmid) || (prior?.pmcid && pmcid && prior.pmcid !== pmcid)) {
+    throw Error("Conflicting article identifiers");
+  }
+  const { payloadJson, key, pdfOnly, ...files } = args;
+  const row = {
+    ...files,
+    key: pmid || prior?.pmid || key,
+    ...(pmid && { pmid }),
+    ...(pmcid && { pmcid }),
+    ...(doi && { doi }),
+    payloadJson,
+    sourceKind,
+    fetchedAt: Date.now(),
+  };
+  // A PDF retry or an upstream outage must never erase better cached text.
+  if (prior && (pdfOnly || kinds.indexOf(prior.sourceKind) > kinds.indexOf(sourceKind))) {
+    row.payloadJson = existing.payloadJson;
+    row.sourceKind = prior.sourceKind;
+    row.fetchedAt = existing.fetchedAt;
+  }
+  if (row.pdfStorageId || existing?.pdfStorageId) row.pdfStatus = "stored";
+  if (existing) {
+    await ctx.db.patch(existing._id, row);
+    for (const field of ["pdfStorageId", "xmlStorageId"]) {
+      if (row[field] && existing[field] && row[field] !== existing[field])
+        await ctx.storage.delete(existing[field]);
+    }
+  } else {
+    await ctx.db.insert("explorerArticles", row);
+  }
+  return summary({ ...existing, ...row });
+}
+
 export const write = internalMutationGeneric({
-  args: { key: v.string(), pmcid: v.optional(v.string()), payloadJson: v.string() },
+  args: fields,
+  handler: save,
+});
+
+export const articleUpsert = internalMutationGeneric({
+  args: {
+    ...fields,
+    ...articleFiles,
+    pdfOnly: v.optional(v.boolean()),
+    pmid: v.string(),
+    doi: v.optional(v.string()),
+    sourceKind: v.string(),
+  },
   handler: async (ctx, args) => {
-    const existing = (await lookup(ctx, args.key)) ?? (args.pmcid && (await lookup(ctx, args.pmcid)));
-    const row = { ...args, fetchedAt: Date.now() };
-    if (existing) await ctx.db.replace(existing._id, row);
-    else await ctx.db.insert("explorerArticles", row);
+    if (
+      (args.pdfStatus && !["stored", "non-oa", "unavailable", "error"].includes(args.pdfStatus)) ||
+      (args.pdfStatus === "stored" && !args.pdfStorageId) ||
+      (args.pdfSourceUrl && !args.pdfStorageId)
+    ) {
+      throw Error("Invalid article PDF status");
+    }
+    await verifyFile(ctx, args, "pdf");
+    await verifyFile(ctx, args, "xml");
+    return save(ctx, args);
   },
 });

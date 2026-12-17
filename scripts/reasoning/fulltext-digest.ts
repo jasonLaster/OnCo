@@ -337,8 +337,11 @@ export function checkSpan(text: string, article: ReturnType<typeof checkedArticl
   return classify({ section: "full-text", text }, article).startsWith("matched-");
 }
 
+type SupportingQuote = { location?: string; text: string };
+type BatchSpan = Span & { context?: SupportingQuote; sourceConflict?: SupportingQuote & { note?: string } };
+
 /** Check the final location and cell ordering before starting the independent remote audit. */
-export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
+export function checkBatch(batch: Record<string, BatchSpan[]>, cache = CACHE) {
   const problems: string[] = [];
   let matched = 0, appendices = 0;
   const pmcOf = (source: Span["source"]) => /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
@@ -359,14 +362,30 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
         doc = checkedArticle(readFileSync(path, "utf8"), { pmid, pmcid }, "cache");
         docs.set(pmcid, doc);
       }
-      if (source.section === "abstract") {
-        // Use the same main abstract as --abstract. A body or teaser match is insufficient.
-        doc.abstract ??= normalize(digest(doc.xml, doc.article.tables).abstract ?? "");
-        if (matchesFullTextSpan(source.text, doc.abstract)) matched++;
-        else problems.push(`${id}: ${doc.abstract ? "mismatch at abstract" : "missing JATS abstract"}`);
-        continue;
+      const quotes = resultQuotes(id, source, row.contextHeader);
+      // Only supporting quotes may mark omissions. Keep the source and header contiguous.
+      for (const field of ["context", "sourceConflict"] as const) {
+        const quote = row[field];
+        if (!quote) continue;
+        const fragments = quote.text.split(/…|\.{3}/u).map(s => s.trim()).filter(Boolean);
+        if (!fragments.length) problems.push(`${id}#${field}: empty quote`);
+        // A methods excerpt and a figure caption can have separate locators in the same order.
+        const locations = quote.location?.split(/\s*;\s*/);
+        for (const [i, text] of fragments.entries()) {
+          const location = locations?.length === fragments.length ? locations[i] : quote.location;
+          const suffix = fragments.length > 1 ? `[${i}]` : "";
+          quotes.push({ id: `${id}#${field}${suffix}`, text, location, header: false });
+        }
       }
-      for (const quote of resultQuotes(id, source, row.contextHeader)) {
+      for (const quote of quotes) {
+        const abstract = quote.id === id ? source.section === "abstract" : /^\s*abstract\b/i.test(quote.location ?? "");
+        if (abstract) {
+          // Use the same main abstract as --abstract. A body or teaser match is insufficient.
+          doc.abstract ??= normalize(digest(doc.xml, doc.article.tables).abstract ?? "");
+          if (matchesFullTextSpan(quote.text, doc.abstract)) matched++;
+          else problems.push(`${quote.id}: ${doc.abstract ? "mismatch at abstract" : "missing JATS abstract"}`);
+          continue;
+        }
         const status = classify({ ...source, text: quote.text, location: quote.location }, doc.article, quote.header);
         if (status === "in-supplementary-appendix") appendices++;
         else if (status.startsWith("matched-")) matched++;
@@ -388,7 +407,7 @@ function digestTable<T extends { label: string }>(tables: T[], selector: string)
 const help = `Usage: npx tsx scripts/reasoning/fulltext-digest.ts --pmid ID [--pmcid PMC…] [selection]
   --available ID,ID     PMCID and corpus files for each PMID
   --sources ID,ID       Public copies and PDF leads
-  --check-batch FILE    Check final JSON locations against cached XML
+  --check-batch FILE    Check sources, headers, context and conflict quotes against cached XML
 
 With --pmid (default: outline)
   --abstract                 Print the main JATS abstract, including section headings

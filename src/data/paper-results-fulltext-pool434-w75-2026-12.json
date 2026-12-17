@@ -1,0 +1,3562 @@
+{
+  "30880072": [
+    {
+      "id": "30880072-dose",
+      "cohort": "p434-escalation",
+      "kind": "dose-escalation",
+      "endpoint": "Maximum tolerated dose and recommended phase 2 dose",
+      "endpointType": "safety",
+      "population": "Recurrent ovarian or breast cancer, alpelisib plus olaparib across dose levels during escalation",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "design": "Open-label dose escalation followed by ovarian expansion",
+      "dltWindow": "First cycle",
+      "timeOrigin": "start-of-treatment",
+      "doseLevels": [
+        {
+          "level": "Initial level 1",
+          "regimen": "Alpelisib 250 mg once daily plus olaparib 200 mg twice daily",
+          "nWithDlt": 0,
+          "nTreated": 4
+        },
+        {
+          "level": "Return to level 1",
+          "regimen": "Alpelisib 250 mg once daily plus olaparib 200 mg twice daily",
+          "nWithDlt": 2,
+          "dlts": [
+            "Grade 3 hyperglycaemia",
+            "Unable to take more than 75% of study drugs"
+          ],
+          "nTreated": 7
+        },
+        {
+          "level": "Level 3",
+          "regimen": "Alpelisib 200 mg once daily plus olaparib 200 mg twice daily",
+          "nWithDlt": 1,
+          "dlts": [
+            "Grade 3 hyperglycaemia"
+          ],
+          "nTreated": 6
+        }
+      ],
+      "rp2d": "Alpelisib 200 mg once daily plus olaparib 200 mg twice daily",
+      "mtd": "Alpelisib 200 mg once daily plus olaparib 200 mg twice daily",
+      "context": {
+        "location": "Table 2, escalation cohorts and Discussion",
+        "text": "Dose Level 0 (starting dose) a 250 mg 100 mg 5 0 5 b None Dose Level 1 250 mg 200 mg 3 1 4 None Dose Level 2 300 mg 200 mg 4 2 6 b 2 DLTs * Dose Level 1 250 mg 200 mg 7 0 7 2 DLTs ** Dose Level 3 200 mg 200 mg 5 1 6 1 DLT ***\nThis phase 1b dose escalation study showed that combining alpelisib and olaparib produced no unexpected toxicities or safety signals and determined the maximum tolerated dose to be alpelisib to 200 mg q.d. with olaparib 200 mg b.i.d. which we consider as the RP2D."
+      },
+      "sourceConflict": {
+        "location": "Table 2, footnote b",
+        "text": "One EOC patient in DL0 and one EOC patient in DL2 never started protocol therapy because of elevated liver function tests elevated amylase levels at the day of scheduled initiation of protocol therapy",
+        "note": "The text gives six patients at level 2. The table counts enrolment and flags one untreated patient each at levels 0 and 2. Treated counts at those levels are left unspecified."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Dose escalation, PK studies and toxicities",
+        "text": "Four dose levels were evaluated (Table 2). The starting dose level (DL0) of alpelisib 250 mg q.d. plus olaparib 100 mg b.i.d. was well tolerated without DLTs. When the olaparib dose was escalated to 200 mg b.i.d. with alpelisib 250 mg q.d. (DL1), there were no DLTs, but most patients had to dose reduce alpelisib to 200 mg q.d. after the DLT period. Subsequent escalation of alpelisib to 300 mg q.d. with olaparib 200 mg b.i.d. (DL2) was associated with 2 DLTs (G4 hyperglycemia and G4 neutropenia and fever) in 6 patients. Alpelisib was de-escalated back to 250 mg q.d. with olaparib 200 mg b.i.d. (DL1), but this dose level was also associated with 2 DLTs (G3 hyperglycemia and inability to take >75% of study drugs). This prompted de-escalation of alpelisib to 200 mg q.d. with olaparib 200 mg b.i.d. (DL3), which was associated with 1 DLT (G3 hyperglycemia) in 6 patients. Thus, DL3 was deemed safe and selected as the MTD; the 6 EOC patients on the expansion cohort were treated at this dose level."
+      }
+    },
+    {
+      "id": "30880072-dlt-counts",
+      "cohort": "p434-escalation",
+      "kind": "event-count",
+      "endpoint": "First-cycle dose-limiting toxicities at levels with untreated enrollees",
+      "endpointType": "safety",
+      "population": "Recurrent ovarian or breast cancer, alpelisib plus olaparib across dose levels during escalation",
+      "groupBasis": "received-treatment",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Alpelisib 250 mg once daily plus olaparib 100 mg twice daily",
+          "events": 0
+        },
+        {
+          "group": "Alpelisib 300 mg once daily plus olaparib 200 mg twice daily",
+          "events": 2
+        }
+      ],
+      "endpointDefinition": "Level 0 and level 2 include untreated patients in the enrolment table. The events at level 2 were severe high blood sugar and neutropenia with fever.",
+      "context": {
+        "location": "Table 2, footnote b",
+        "text": "One EOC patient in DL0 and one EOC patient in DL2 never started protocol therapy because of elevated liver function tests elevated amylase levels at the day of scheduled initiation of protocol therapy"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Dose escalation, PK studies and toxicities",
+        "text": "The starting dose level (DL0) of alpelisib 250 mg q.d. plus olaparib 100 mg b.i.d. was well tolerated without DLTs. When the olaparib dose was escalated to 200 mg b.i.d. with alpelisib 250 mg q.d. (DL1), there were no DLTs, but most patients had to dose reduce alpelisib to 200 mg q.d. after the DLT period. Subsequent escalation of alpelisib to 300 mg q.d. with olaparib 200 mg b.i.d. (DL2) was associated with 2 DLTs (G4 hyperglycemia and G4 neutropenia and fever) in 6 patients."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Recurrent ovarian or breast cancer, alpelisib plus olaparib across dose levels",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE v4.03",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "denominator": 32
+        }
+      ],
+      "events": [
+        {
+          "term": "Nausea",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 23,
+              "percent": 71.9
+            }
+          ]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 3,
+              "percent": 9.4
+            }
+          ]
+        },
+        {
+          "term": "Hyperglycemia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 17,
+              "percent": 53.1
+            }
+          ]
+        },
+        {
+          "term": "Hyperglycemia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 3,
+              "percent": 9.4
+            }
+          ]
+        },
+        {
+          "term": "Hyperglycemia",
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 2,
+              "percent": 6.3
+            }
+          ]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 18,
+              "percent": 56.3
+            }
+          ]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 2,
+              "percent": 6.3
+            }
+          ]
+        },
+        {
+          "term": "Diarrhea",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 16,
+              "percent": 50.0
+            }
+          ]
+        },
+        {
+          "term": "Vomiting",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 14,
+              "percent": 43.8
+            }
+          ]
+        },
+        {
+          "term": "Vomiting",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 2,
+              "percent": 6.3
+            }
+          ]
+        },
+        {
+          "term": "Anorexia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 10,
+              "percent": 31.3
+            }
+          ]
+        },
+        {
+          "term": "Headache",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 8,
+              "percent": 25.0
+            }
+          ]
+        },
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 7,
+              "percent": 21.9
+            }
+          ]
+        },
+        {
+          "term": "Constipation",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 5,
+              "percent": 15.6
+            }
+          ]
+        },
+        {
+          "term": "Creatinine increased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 5,
+              "percent": 15.6
+            }
+          ]
+        },
+        {
+          "term": "Platelet count decreased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 5,
+              "percent": 15.6
+            }
+          ]
+        },
+        {
+          "term": "Rash acneiform",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Rash acneiform",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Rash maculo-papular",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Rash maculo-papular",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Serum amylase increased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Serum amylase increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Abdominal pain",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Alanine aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Alanine aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 3,
+              "percent": 9.4
+            }
+          ]
+        },
+        {
+          "term": "Dry skin",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Dysgeusia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Dyspnea",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Lipase increased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 2,
+              "percent": 6.3
+            }
+          ]
+        },
+        {
+          "term": "Lipase increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 2,
+              "percent": 6.3
+            }
+          ]
+        },
+        {
+          "term": "Mucositis oral",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 4,
+              "percent": 12.5
+            }
+          ]
+        },
+        {
+          "term": "Investigations - Other, specify",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 2,
+              "percent": 6.3
+            }
+          ]
+        },
+        {
+          "term": "Investigations - Other, specify",
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Aspartate aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Aspartate aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Febrile neutropenia",
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "GGT increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Pain",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Rectal pain",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        },
+        {
+          "term": "Renal Insufficiency",
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Alpelisib plus olaparib",
+              "n": 1,
+              "percent": 3.1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Table 3, maximum grade by toxicity",
+        "text": "Nausea 23 (71.9%) 3 (9.4%) - Hyperglycemia 17 (53.1%) 3 (9.4%) 2 (6.3%) Fatigue 18 (56.3%) 2 (6.3%) - Diarrhea 16 (50%) - - Vomiting 14 (43.8%) 2 (6.3%) - Anorexia 10 (31.3%) - - Headache 8 (25%) - - Anemia 7 (21.9%) - - Constipation 5 (15.6%) - - Creatinine increased 5 (15.6%) - - Platelet count decreased 5 (15.6%) - - Rash acneiform 4 (12.5%) 1 (3.1%) - Rash maculo-papular 4 (12.5%) 1 (3.1%) - Serum amylase increased 4 (12.5%) 1 (3.1%) - Abdominal pain 4 (12.5%) - - Alanine aminotransferase increased 1 (3.1%) 3 (9.4%) - Dry skin 4 (12.5%) - - Dysgeusia 4 (12.5%) - - Dyspnea 4 (12.5%) - - Lipase increased 2 (6.3%) 2 (6.3%) - Mucositis oral 4 (12.5%) - - Investigations - Other, specify 2 (6.3%) - 1 (3.1%) Aspartate aminotransferase increased 1 (3.1%) 1 (3.1%) - Febrile neutropenia - - 1 (3.1%) GGT increased - 1 (3.1%) - Pain - 1 (3.1%) - Rectal pain - 1 (3.1%) - Renal Insufficiency - - 1 (3.1%)"
+      },
+      "context": {
+        "location": "Table 3, caption",
+        "text": "Treatment-related toxicities that are grade 3+ or occurring in ≥10% of patients (n=32)."
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "1 – 2 | 3 | 4"
+      },
+      "sourceConflict": {
+        "location": "Results, Dose escalation, PK studies and toxicities",
+        "text": "Transaminase elevations, also a known toxicity of PI3Kis, were seen in 4 (12.5)% of patients who had increased alanine aminotransferase (3 with G3) and 2 (6.3%) of patients with increased aspartate aminotransferase (1 with G3); 4 (9.4%) patients exhibited lipase elevations (G3 in 2 patients), which were reversible.",
+        "note": "The text pairs four lipase elevations with 9.4%. The table gives two at grades 1 to 2 and two at grade 3. The table cells are retained separately."
+      }
+    },
+    {
+      "id": "30880072-stopped",
+      "cohort": "p434-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to drug-related toxicity",
+      "endpointType": "safety",
+      "population": "Recurrent ovarian or breast cancer, alpelisib plus olaparib across dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "safety",
+      "assessment": "During protocol treatment at all dose levels",
+      "nAnalysed": 32,
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "numerator": 3,
+          "denominator": 32
+        }
+      ],
+      "context": {
+        "location": "Table 3, caption",
+        "text": "Treatment-related toxicities that are grade 3+ or occurring in ≥10% of patients (n=32)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Dose escalation, PK studies and toxicities",
+        "text": "Three patients discontinued therapy for drug-related toxicity, two for hyperglycemia (G3 and G4 respectively) and one for nausea/vomiting (G2)."
+      }
+    },
+    {
+      "id": "30880072-fatal",
+      "cohort": "p434-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "Recurrent ovarian or breast cancer, alpelisib plus olaparib across dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "safety",
+      "assessment": "During protocol treatment at all dose levels",
+      "nAnalysed": 32,
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "numerator": 0,
+          "denominator": 32
+        }
+      ],
+      "context": {
+        "location": "Table 3, caption",
+        "text": "Treatment-related toxicities that are grade 3+ or occurring in ≥10% of patients (n=32)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Dose escalation, PK studies and toxicities",
+        "text": "There were no treatment-related deaths; furthermore, no deaths while on protocol treatment were observed."
+      }
+    },
+    {
+      "id": "30880072-response",
+      "cohort": "p434-ov",
+      "kind": "reported-percentage",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "Best response on treatment by RECIST 1.1. Scans were scheduled every eight weeks, then every twelve weeks after cycle sixteen. Confirmation was not required.",
+      "nAnalysed": 28,
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "numerator": 10,
+          "denominator": 28,
+          "percent": 36
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "Of the 28 EOC patients included in analysis, 10 (36%) had a partial response (PR), 14 (50%) had stable disease (SD), 3 (11%) had progressive disease (PD) and 1 (4%) was unevaluable for best overall response using RECIST 1.1, Figure 2."
+      }
+    },
+    {
+      "id": "30880072-best",
+      "cohort": "p434-ov",
+      "kind": "categorical-distribution",
+      "endpoint": "Best overall response",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "endpointDefinition": "Best response on treatment by RECIST 1.1. Scans were scheduled every eight weeks, then every twelve weeks after cycle sixteen. Confirmation was not required.",
+      "nAnalysed": 28,
+      "timeOrigin": "start-of-treatment",
+      "categories": [
+        "Partial response",
+        "Stable disease",
+        "Progression",
+        "Unevaluable"
+      ],
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "denominator": 28,
+          "counts": [
+            {
+              "category": "Partial response",
+              "n": 10,
+              "percent": 36
+            },
+            {
+              "category": "Stable disease",
+              "n": 14,
+              "percent": 50
+            },
+            {
+              "category": "Progression",
+              "n": 3,
+              "percent": 11
+            },
+            {
+              "category": "Unevaluable",
+              "n": 1,
+              "percent": 4
+            }
+          ]
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "Of the 28 EOC patients included in analysis, 10 (36%) had a partial response (PR), 14 (50%) had stable disease (SD), 3 (11%) had progressive disease (PD) and 1 (4%) was unevaluable for best overall response using RECIST 1.1, Figure 2."
+      }
+    },
+    {
+      "id": "30880072-stable-six",
+      "cohort": "p434-ov",
+      "kind": "reported-percentage",
+      "endpoint": "Stable disease lasting at least six months",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib",
+      "groupBasis": "single-group",
+      "assessment": "Of all treated ovarian patients, by best response on treatment",
+      "nAnalysed": 28,
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "numerator": 8,
+          "denominator": 28,
+          "percent": 29
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "Of the 28 EOC patients included in analysis, 10 (36%) had a partial response (PR), 14 (50%) had stable disease (SD), 3 (11%) had progressive disease (PD) and 1 (4%) was unevaluable for best overall response using RECIST 1.1, Figure 2. Of the 14 patients with SD, 8 (29% of all EOC patients) patients had SD for ≥6 months."
+      }
+    },
+    {
+      "id": "30880072-dor",
+      "cohort": "p434-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib who had a partial response",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "n": 10,
+          "median": 5.5,
+          "range": {
+            "lower": 0.5,
+            "upper": 13.1
+          }
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 10,
+      "timeOrigin": "first-response",
+      "endpointDefinition": "From first response to progression or stopping treatment, whichever came first.",
+      "subgroup": {
+        "definition": "Ovarian patients with a partial response",
+        "basis": "observed-outcome"
+      },
+      "analysis": "exploratory",
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual and Methods, Statistical Analysis",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months).\nDuration of response (DOR) was defined as from the first date of the overall response to the date of documented disease progression or the date off treatment, whichever occurred first."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "Among the 10 patients with PRs, 8 progressed while on treatment and 2 discontinued treatment because of intolerability. Best overall response by initial dose level is presented in the Appendix pp 4. Duration of response (Figure 3) ranged from 0.5 to 13.1 months, with a median of 5.5 months."
+      },
+      "sourceConflict": {
+        "location": "Figure 3, caption",
+        "text": "Duration and TTP are defined as the interval from date of enrollment to date of either progression or date of last disease assessment. Median duration among patients with a partial response was 5.5 months (maximum 13.1 months).",
+        "note": "The Methods start duration at first response and end at progression or stopping treatment. Figure 3 starts at enrolment and ends at progression or last assessment. The Results and figure give the same median. The structured start follows the Methods."
+      }
+    },
+    {
+      "id": "30880072-pfs",
+      "cohort": "p434-ov",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "n": 28,
+          "median": 7.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.9,
+            "upper": 9
+          }
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 28,
+      "timeOrigin": "registration",
+      "endpointDefinition": "From registration to radiographic or clinical progression or death from any cause.",
+      "nEvents": 23,
+      "maturity": {
+        "eventsObserved": 23,
+        "note": "Events reported at the data cut."
+      },
+      "analysis": "exploratory",
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual and Objective Responses",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months).\nOf the 28 EOC patients included in analysis, 10 (36%) had a partial response (PR), 14 (50%) had stable disease (SD), 3 (11%) had progressive disease (PD) and 1 (4%) was unevaluable for best overall response using RECIST 1.1, Figure 2."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "A total of 23 PFS events are reported with a median PFS of 7.2 months (95% CI 4.9 – 9.0 months), Appendix pp 7."
+      }
+    },
+    {
+      "id": "30880072-os",
+      "cohort": "p434-ov",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "n": 28,
+          "median": 21.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.4,
+            "upper": 23.7
+          }
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 28,
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "The main article does not specify the starting point for overall survival.",
+      "nEvents": 11,
+      "maturity": {
+        "eventsObserved": 11,
+        "note": "Events reported at the data cut."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual and Objective Responses",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months).\nOf the 28 EOC patients included in analysis, 10 (36%) had a partial response (PR), 14 (50%) had stable disease (SD), 3 (11%) had progressive disease (PD) and 1 (4%) was unevaluable for best overall response using RECIST 1.1, Figure 2."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "Eleven patients have died with a median OS of 21.3 months (95% CI 11.4–23.7 months), Appendix pp 7."
+      }
+    },
+    {
+      "id": "30880072-germline",
+      "cohort": "p434-ov",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response by germline BRCA status",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib, comparison restricted to known germline BRCA status. Table 4 also reports a response in one patient of unknown status",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Carrier",
+          "numerator": 3,
+          "denominator": 10,
+          "percent": 30
+        },
+        {
+          "group": "Non-carrier",
+          "numerator": 6,
+          "denominator": 17,
+          "percent": 35
+        }
+      ],
+      "analysis": "exploratory",
+      "timeOrigin": "start-of-treatment",
+      "assessment": "Best response on treatment by RECIST 1.1. Scans were scheduled every eight weeks, then every twelve weeks after cycle sixteen. Confirmation was not required.",
+      "subgroup": {
+        "definition": "known germline BRCA status",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual and best response and totals",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months).\nBest Response | 3 | 30.0 | 6 | 35.3 | 1 | 100 | 10 | 35.7\nTotal | 10 | 100 | 17 | 100 | 1 | 100 | 28 | 100"
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.42,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "In EOC, the objective response rate (ORR) [complete (CR)+PR] was similar for gBRCAmut and gBRCAwt patients, 30% and 35% respectively, Table 4, (Fisher’s exact test p=0.42). Nine of 10 gBRCAmut and 16 of 17 gBRCAwt patients had platinum resistant/refractory disease; ORR was 33% (3 of 9 patients) and 31% (5 of 16) in gBRCAmut and gBRCAwt platinum resistant/refractory populations respectively."
+      }
+    },
+    {
+      "id": "30880072-resistant",
+      "cohort": "p434-resistant",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response by germline BRCA status",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib, platinum-resistant or refractory disease with known germline BRCA status",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Carrier",
+          "numerator": 3,
+          "denominator": 9,
+          "percent": 33
+        },
+        {
+          "group": "Non-carrier",
+          "numerator": 5,
+          "denominator": 16,
+          "percent": 31
+        }
+      ],
+      "analysis": "exploratory",
+      "timeOrigin": "start-of-treatment",
+      "assessment": "Best response on treatment by RECIST 1.1. Scans were scheduled every eight weeks, then every twelve weeks after cycle sixteen. Confirmation was not required.",
+      "subgroup": {
+        "definition": "platinum-resistant or refractory disease with known germline BRCA status",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "Nine of 10 gBRCAmut and 16 of 17 gBRCAwt patients had platinum resistant/refractory disease; ORR was 33% (3 of 9 patients) and 31% (5 of 16) in gBRCAmut and gBRCAwt platinum resistant/refractory populations respectively."
+      }
+    },
+    {
+      "id": "30880072-wild-type",
+      "cohort": "p434-wild",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib, platinum-resistant or refractory disease without germline or somatic BRCA mutations",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "numerator": 4,
+          "denominator": 12,
+          "percent": 33
+        }
+      ],
+      "analysis": "exploratory",
+      "timeOrigin": "start-of-treatment",
+      "assessment": "Best response on treatment by RECIST 1.1. Scans were scheduled every eight weeks, then every twelve weeks after cycle sixteen. Confirmation was not required.",
+      "subgroup": {
+        "definition": "platinum-resistant or refractory disease without germline or somatic BRCA mutations",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months)."
+      },
+      "nAnalysed": 12,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Targeted next generation sequencing and correlation with response",
+        "text": "Overall, the objective response rate in patients which were BRCAwt (germline and somatic) was 33% (4 out of 12 patients); all these patients had platinum resistant/refractory tumors."
+      }
+    },
+    {
+      "id": "30880072-somatic",
+      "cohort": "p434-somatic",
+      "kind": "observed-proportion",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib, somatic BRCA mutations",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "numerator": 1,
+          "denominator": 3
+        }
+      ],
+      "analysis": "exploratory",
+      "timeOrigin": "start-of-treatment",
+      "assessment": "Best response on treatment by RECIST 1.1. Scans were scheduled every eight weeks, then every twelve weeks after cycle sixteen. Confirmation was not required.",
+      "subgroup": {
+        "definition": "somatic BRCA mutations",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months)."
+      },
+      "nAnalysed": 3,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Targeted next generation sequencing and correlation with response",
+        "text": "Of these 15 patients, 3 patients harbored tumors with somatic BRCA mutations (all BRCA2 mutations); one of these 3 patients exhibited an objective response (PR), Figure 4."
+      }
+    },
+    {
+      "id": "30880072-pathways",
+      "cohort": "p434-panel",
+      "kind": "observed-proportion",
+      "endpoint": "Partial response by tumour pathway alterations",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib, tumours classified by the panel analysis",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Somatic homologous recombination repair mutations",
+          "numerator": 2,
+          "denominator": 6
+        },
+        {
+          "group": "PIK3CA pathway mutations only",
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "group": "Neither pathway altered",
+          "numerator": 2,
+          "denominator": 6
+        }
+      ],
+      "analysis": "exploratory",
+      "timeOrigin": "start-of-treatment",
+      "assessment": "Best response on treatment by RECIST 1.1. Scans were scheduled every eight weeks, then every twelve weeks after cycle sixteen. Confirmation was not required.",
+      "subgroup": {
+        "definition": "tumours classified by the panel analysis",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual and Targeted next generation sequencing and correlation with response",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months).\nOf these 15 patients, 3 patients harbored tumors with somatic BRCA mutations (all BRCA2 mutations); one of these 3 patients exhibited an objective response (PR), Figure 4."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Targeted next generation sequencing and correlation with response",
+        "text": "Based on the Oncopanel analysis, a total of 6 patients harbored somatic mutations involving HRR genes (3 patients had BRCA2 somatic mutations as stated above), 3 patients had somatic mutations involving only the PIK3CA pathway, and 6 patients did not harbor any somatic mutations in the HRR and PIK3CA pathways (Figure 4). Objective responses were seen across all these patient cohorts; specifically, 2 of 6 patients with somatic HRR mutations, 1 of 3 patients with only PIK3CA mutations and 2 of 6 patients without HRR and PIK3CA mutations had a PR (Figure 4)."
+      },
+      "nAnalysed": 15
+    },
+    {
+      "id": "30880072-pathway-consistency",
+      "cohort": "p434-wild",
+      "kind": "effect-modification-claim",
+      "endpoint": "Consistency of partial responses across tumour profiles",
+      "endpointType": "clinical",
+      "population": "Recurrent epithelial ovarian, fallopian tube or primary peritoneal cancer treated with alpelisib plus olaparib with pathway results",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "start-of-treatment",
+      "modifier": "Somatic alterations in homologous recombination repair and PIK3CA pathways",
+      "contrast": "Response on alpelisib plus olaparib across tumour profiles",
+      "strata": [
+        "Alterations in DNA repair or PIK3CA pathways",
+        "No alterations in either pathway"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 8,
+          "upper": 17
+        }
+      },
+      "context": {
+        "location": "Results, Patient accrual and Targeted next generation sequencing and correlation with response",
+        "text": "At the time of cut-off (2/15/2018), only 2 EOC patients remained on protocol treatment, with a median follow-up of 12 months (IQR 8–17 months).\nOverall, the objective response rate in patients which were BRCAwt (germline and somatic) was 33% (4 out of 12 patients); all these patients had platinum resistant/refractory tumors."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Discussion",
+        "text": "Furthermore, when we analyzed BRCAwt tumors for HRR and PI3K pathway alterations, we noted consistent objective responses across all different populations including 2 (33.3%) of 6 patients without any HRR and PI3K pathway alterations (Figure 4), one of which had platinum refractory disease and 5 prior lines of therapy."
+      },
+      "endpointDefinition": "The discussion describes consistency in BRCA wild-type tumours. The pathway counts in Results also include somatic BRCA mutations. No treatment interaction was tested.",
+      "nAnalysed": 12
+    },
+    {
+      "id": "30880072-breast-stable",
+      "cohort": "p434-bc",
+      "kind": "observed-proportion",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "Recurrent breast cancer in dose escalation",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "assessment": "During dose escalation. The report lists durations by patient and does not give separate breast cancer follow-up.",
+      "groups": [
+        {
+          "group": "Alpelisib plus olaparib",
+          "numerator": 3,
+          "denominator": 4
+        }
+      ],
+      "nAnalysed": 4,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025391/",
+        "location": "Results, Objective Responses",
+        "text": "Of the 4 BC patients in dose escalation, 3 patients had stable disease for 12, 3 and 10 cycles respectively while one patient was removed from protocol treatment before cycle 1 (this was the patient with the DLT of grade 3 hyperglycemia in DL3)."
+      }
+    }
+  ],
+  "43007671": [
+    {
+      "id": "43007671-anthracycline-remaining-30-39",
+      "cohort": "p434-model-30-39",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 30 to 39",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 50.4
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 44.8
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 41.3
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 38.7
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 36.3
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 32.6
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 30 to 39 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 30 to 39",
+        "text": "30-39 | 50.4 | 44.8 | −5.6 | 41.3 | −9.1 | 38.7 | −11.7 | 36.3 | −14.1 | 32.6 | −17.8",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-projected-lifetime-30-39",
+      "cohort": "p434-model-30-39",
+      "kind": "median-time-to-event",
+      "endpoint": "Projected median lifetime after breast cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 30 to 39",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "timeOrigin": "diagnosis",
+      "unit": "years",
+      "subgroup": {
+        "definition": "Age at diagnosis 30 to 39 years",
+        "basis": "measured-characteristic"
+      },
+      "endpointDefinition": "The model followed simulated women until death. The interval describes the spread across biological ageing scenarios. It is not a confidence interval or a measure of observed follow-up.",
+      "missingData": "The article gives no separate count of simulated women or deaths for this age group and no observed follow-up duration.",
+      "groups": [
+        {
+          "group": "Simulated anthracycline chemotherapy with biological age acceleration",
+          "median": 38.7,
+          "interquartileRange": {
+            "lower": 36.3,
+            "upper": 41.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, title and Methods, Population",
+        "text": "Life-Years After Diagnosis Among Breast Cancer Survivor Who Received Chemotherapy by Regimen, Age, and Distribution of Senescence-Related Biological Age Acceleration\nWe simulated a multicohort population of US women, using birth year distribution from 1890 to 2010, followed from birth to death. We summarized results for the population of women aged 30 to 79 years who developed a primary breast cancer between 1990 and 2030 and were treated with adjuvant or neoadjuvant chemotherapy."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, Chemotherapy-Associated Biological Aging and Life-Years",
+        "text": "Based on chronological age, women treated at ages 30 to 39 years would be expected to live 50.4 years; when modeling the influence of the more cytotoxic chemotherapy on age acceleration, these women were projected to live a median of 38.7 (IQR, 36.3-41.3) years due to earlier death from non–breast cancer mortality, for a net loss of 11.7 years."
+      }
+    },
+    {
+      "id": "43007671-anthracycline-change-30-39",
+      "cohort": "p434-model-30-39",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 30 to 39",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.6
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -9.1
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -11.7
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -14.1
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -17.8
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 30 to 39 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 30 to 39",
+        "text": "30-39 | 50.4 | 44.8 | −5.6 | 41.3 | −9.1 | 38.7 | −11.7 | 36.3 | −14.1 | 32.6 | −17.8",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-remaining-40-49",
+      "cohort": "p434-model-40-49",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 40 to 49",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 45.1
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 39.3
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 35.9
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 33.6
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 31.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 28.2
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 40 to 49 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 40 to 49",
+        "text": "40-49 | 45.1 | 39.3 | −5.8 | 35.9 | −9.2 | 33.6 | −11.5 | 31.2 | −13.9 | 28.2 | −16.9",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-change-40-49",
+      "cohort": "p434-model-40-49",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 40 to 49",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.8
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -9.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -11.5
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -13.9
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -16.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 40 to 49 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 40 to 49",
+        "text": "40-49 | 45.1 | 39.3 | −5.8 | 35.9 | −9.2 | 33.6 | −11.5 | 31.2 | −13.9 | 28.2 | −16.9",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-remaining-50-59",
+      "cohort": "p434-model-50-59",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 50 to 59",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 36.3
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 31.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 28.1
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 26.3
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 24.5
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 21.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 50 to 59 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 50 to 59",
+        "text": "50-59 | 36.3 | 31.0 | −5.3 | 28.1 | −8.2 | 26.3 | −10.0 | 24.5 | −11.8 | 21.9 | −14.4",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-change-50-59",
+      "cohort": "p434-model-50-59",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 50 to 59",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.3
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -8.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -10.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -11.8
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -14.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 50 to 59 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 50 to 59",
+        "text": "50-59 | 36.3 | 31.0 | −5.3 | 28.1 | −8.2 | 26.3 | −10.0 | 24.5 | −11.8 | 21.9 | −14.4",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-remaining-60-69",
+      "cohort": "p434-model-60-69",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 60 to 69",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 28.9
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 24.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 22.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 20.5
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 18.9
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 16.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 60 to 69 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 60 to 69",
+        "text": "60-69 | 28.9 | 24.2 | −4.7 | 22.0 | −6.9 | 20.5 | −8.4 | 18.9 | −10.0 | 16.9 | −12.0",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-change-60-69",
+      "cohort": "p434-model-60-69",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 60 to 69",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -4.7
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -6.9
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -8.4
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -10.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -12.0
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 60 to 69 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 60 to 69",
+        "text": "60-69 | 28.9 | 24.2 | −4.7 | 22.0 | −6.9 | 20.5 | −8.4 | 18.9 | −10.0 | 16.9 | −12.0",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-remaining-70-79",
+      "cohort": "p434-model-70-79",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 70 to 79",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 20.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 16.9
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 15.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 14.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 13.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 11.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 70 to 79 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 70 to 79",
+        "text": "70-79 | 20.2 | 16.9 | −3.3 | 15.2 | −5.0 | 14.2 | −6.0 | 13.2 | −7.0 | 11.9 | −8.3",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-change-70-79",
+      "cohort": "p434-model-70-79",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 70 to 79",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.3
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -6.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -7.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -8.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 70 to 79 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, 70 to 79",
+        "text": "70-79 | 20.2 | 16.9 | −3.3 | 15.2 | −5.0 | 14.2 | −6.0 | 13.2 | −7.0 | 11.9 | −8.3",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-remaining-all",
+      "cohort": "p434-model",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, all ages combined",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 34.4
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 29.4
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 26.8
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 25.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 23.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 20.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, All ages",
+        "text": "All ages | 34.4 | 29.4 | −5.0 | 26.8 | −7.6 | 25.0 | −9.4 | 23.2 | −11.2 | 20.9 | −13.5",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-anthracycline-change-all",
+      "cohort": "p434-model",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, all ages combined",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.0
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -7.6
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -9.4
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -11.2
+          }
+        },
+        {
+          "group": "Anthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -13.5
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Anthracycline chemotherapy, All ages",
+        "text": "All ages | 34.4 | 29.4 | −5.0 | 26.8 | −7.6 | 25.0 | −9.4 | 23.2 | −11.2 | 20.9 | −13.5",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-remaining-30-39",
+      "cohort": "p434-model-30-39",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 30 to 39",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 43.6
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 43.7
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 42.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 41.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 39.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 37.7
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 30 to 39 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 30 to 39",
+        "text": "30-39 | 43.6 | 43.7 | 0.1 | 42.5 | −1.1 | 41.5 | −2.1 | 39.5 | −4.1 | 37.7 | −5.9",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-change-30-39",
+      "cohort": "p434-model-30-39",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 30 to 39",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -2.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -4.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 30 to 39 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 30 to 39",
+        "text": "30-39 | 43.6 | 43.7 | 0.1 | 42.5 | −1.1 | 41.5 | −2.1 | 39.5 | −4.1 | 37.7 | −5.9",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-remaining-40-49",
+      "cohort": "p434-model-40-49",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 40 to 49",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 39.8
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 40.9
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 39.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 37.7
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 36.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 33.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 40 to 49 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 40 to 49",
+        "text": "40-49 | 39.8 | 40.9 | 1.1 | 39.1 | −0.7 | 37.7 | −2.1 | 36.1 | −3.7 | 33.9 | −5.9",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-change-40-49",
+      "cohort": "p434-model-40-49",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 40 to 49",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.7
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -2.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.7
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 40 to 49 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 40 to 49",
+        "text": "40-49 | 39.8 | 40.9 | 1.1 | 39.1 | −0.7 | 37.7 | −2.1 | 36.1 | −3.7 | 33.9 | −5.9",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-remaining-50-59",
+      "cohort": "p434-model-50-59",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 50 to 59",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 31.6
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 32.6
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 31.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 29.8
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 28.4
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 26.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 50 to 59 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 50 to 59",
+        "text": "50-59 | 31.6 | 32.6 | 1.0 | 31.1 | −0.5 | 29.8 | −1.8 | 28.4 | −3.2 | 26.3 | −5.3",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-change-50-59",
+      "cohort": "p434-model-50-59",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 50 to 59",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.0
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.8
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.2
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 50 to 59 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 50 to 59",
+        "text": "50-59 | 31.6 | 32.6 | 1.0 | 31.1 | −0.5 | 29.8 | −1.8 | 28.4 | −3.2 | 26.3 | −5.3",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-remaining-60-69",
+      "cohort": "p434-model-60-69",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 60 to 69",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 24.9
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 26.1
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 24.3
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 23.2
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 21.9
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 20.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 60 to 69 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 60 to 69",
+        "text": "60-69 | 24.9 | 26.1 | 1.2 | 24.3 | −0.6 | 23.2 | −1.7 | 21.9 | −3.0 | 20.3 | −4.6",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-change-60-69",
+      "cohort": "p434-model-60-69",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 60 to 69",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.2
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.6
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.7
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.0
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -4.6
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 60 to 69 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 60 to 69",
+        "text": "60-69 | 24.9 | 26.1 | 1.2 | 24.3 | −0.6 | 23.2 | −1.7 | 21.9 | −3.0 | 20.3 | −4.6",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-remaining-70-79",
+      "cohort": "p434-model-70-79",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 70 to 79",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 17.9
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 18.3
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 17.4
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 16.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 15.7
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 14.6
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 70 to 79 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 70 to 79",
+        "text": "70-79 | 17.9 | 18.3 | 0.4 | 17.4 | −0.5 | 16.5 | −1.4 | 15.7 | −2.2 | 14.6 | −3.3",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-change-70-79",
+      "cohort": "p434-model-70-79",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, diagnosed at age 70 to 79",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.4
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.4
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -2.2
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "subgroup": {
+        "definition": "Age at diagnosis 70 to 79 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The table gives no simulation count for this age group.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, 70 to 79",
+        "text": "70-79 | 17.9 | 18.3 | 0.4 | 17.4 | −0.5 | 16.5 | −1.4 | 15.7 | −2.2 | 14.6 | −3.3",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-remaining-all",
+      "cohort": "p434-model",
+      "kind": "continuous-summary",
+      "endpoint": "Projected remaining lifetime",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, all ages combined",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Absolute life-years",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, chronological age only",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 31.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 32.5
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 30.9
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 29.7
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 28.3
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 26.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, All ages",
+        "text": "All ages | 31.5 | 32.5 | 1.0 | 30.9 | −0.6 | 29.7 | −1.8 | 28.3 | −3.2 | 26.4 | −5.1",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-nonanthracycline-change-all",
+      "cohort": "p434-model",
+      "kind": "continuous-summary",
+      "endpoint": "Projected change in remaining lifetime with biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, nonanthracycline chemotherapy, all ages combined",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Signed difference from the chronological age projection",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Nonanthracycline chemotherapy, 5th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.0
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 25th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.6
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 50th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.8
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 75th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.2
+          }
+        },
+        {
+          "group": "Nonanthracycline chemotherapy, 95th percentile of biological age acceleration",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.1
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "The columns describe the distribution of biological ageing in the model. They are not confidence limits. Negative changes mean fewer projected years.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Table, Nonanthracycline chemotherapy, All ages",
+        "text": "All ages | 31.5 | 32.5 | 1.0 | 30.9 | −0.6 | 29.7 | −1.8 | 28.3 | −3.2 | 26.4 | −5.1",
+        "tableHeader": "Age at diagnosis, y | Life-years using chronological age a | Life-years using biological age acceleration by percentile subgroups of breast cancer survivors b / 5th Percentile c | 25th Percentile | 50th Percentile | 75th Percentile | 95th Percentile / Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost | Absolute | Lost"
+      }
+    },
+    {
+      "id": "43007671-age-variation",
+      "cohort": "p434-model",
+      "kind": "effect-modification-claim",
+      "endpoint": "Variation by age in projected years lost to biological ageing",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "timeOrigin": "diagnosis",
+      "modifier": "Age at diagnosis",
+      "modifierBasis": "measured-characteristic",
+      "contrast": "Anthracycline versus nonanthracycline chemotherapy",
+      "strata": [
+        "30 to 39 years",
+        "40 to 49 years",
+        "50 to 59 years",
+        "60 to 69 years",
+        "70 to 79 years"
+      ],
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "The primary outcomes included the cumulative risk of breast cancer vs non–breast cancer death, life-years lived after chemotherapy, and all-cause survival based on biological age for more vs less toxic chemotherapy regimens and 6 age groups at diagnosis: 30 to 39, 40 to 49, 50 to 59, 60 to 69, 70 to 79 years, and combined 30 to 79 years."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, Chemotherapy-Associated Biological Aging and Life-Years",
+        "text": "The impact of biological age acceleration on the difference in remaining life-years lost after more vs less cytotoxic treatment regimens varied by age. The greatest potential years of life lost occurred among women diagnosed and treated at ages 30 to 39 years. Based on chronological age, women treated at ages 30 to 39 years would be expected to live 50.4 years; when modeling the influence of the more cytotoxic chemotherapy on age acceleration, these women were projected to live a median of 38.7 (IQR, 36.3-41.3) years due to earlier death from non–breast cancer mortality, for a net loss of 11.7 years. In contrast, if these women had less cytotoxic therapy, they would have lost a median of 2.1 (IQR, 1.1-4.1) years due to age acceleration, for a median difference of 9.6 (IQR, 8.0-10.0) life-years lost with more vs less cytotoxic treatment. Because older women have a shorter life expectancy than younger women, the impact of age acceleration was less."
+      }
+    },
+    {
+      "id": "43007671-loss-gap-all",
+      "cohort": "p434-model",
+      "kind": "continuous-summary",
+      "endpoint": "Extra life-years lost to accelerated ageing in the model",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, all ages",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "measure": "Median difference in modelled years lost",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline versus nonanthracycline chemotherapy",
+          "summary": {
+            "statistic": "median",
+            "value": 7.6,
+            "spread": {
+              "type": "iqr",
+              "lower": 7,
+              "upper": 8
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "Each regimen has its own chronological age projection. The difference in losses is distinct from the difference in absolute remaining lifetimes.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, Chemotherapy-Associated Biological Aging and Life-Years",
+        "text": "The median difference in posttreatment life-years lost due to biological age acceleration was projected to be 7.6 (IQR, 7.0-8.0) years for the more vs less cytotoxic treatment regimens (Table)."
+      }
+    },
+    {
+      "id": "43007671-loss-gap-30-39",
+      "cohort": "p434-model-30-39",
+      "kind": "continuous-summary",
+      "endpoint": "Extra life-years lost to accelerated ageing in the model",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, diagnosed at age 30 to 39",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "measure": "Median difference in modelled years lost",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Anthracycline versus nonanthracycline chemotherapy",
+          "summary": {
+            "statistic": "median",
+            "value": 9.6,
+            "spread": {
+              "type": "iqr",
+              "lower": 8,
+              "upper": 10
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "endpointDefinition": "Each regimen has its own chronological age projection. The difference in losses is distinct from the difference in absolute remaining lifetimes.",
+      "subgroup": {
+        "definition": "Age at diagnosis 30 to 39 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The number of simulations in this age group was not reported.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, Chemotherapy-Associated Biological Aging and Life-Years",
+        "text": "Based on chronological age, women treated at ages 30 to 39 years would be expected to live 50.4 years; when modeling the influence of the more cytotoxic chemotherapy on age acceleration, these women were projected to live a median of 38.7 (IQR, 36.3-41.3) years due to earlier death from non–breast cancer mortality, for a net loss of 11.7 years. In contrast, if these women had less cytotoxic therapy, they would have lost a median of 2.1 (IQR, 1.1-4.1) years due to age acceleration, for a median difference of 9.6 (IQR, 8.0-10.0) life-years lost with more vs less cytotoxic treatment."
+      }
+    },
+    {
+      "id": "43007671-crossover-baseline",
+      "cohort": "p434-model",
+      "kind": "continuous-summary",
+      "endpoint": "Time until mortality from other causes exceeds breast cancer mortality",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, chronological age scenario",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Projected years to crossover",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Chronological age",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 33
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, competing mortality risks",
+        "text": "For all ages combined, the non–breast cancer mortality risk based on chronological age exceeded breast cancer mortality risk 33 years after diagnosis (eFigures 3 and 4 in Supplement 1)."
+      }
+    },
+    {
+      "id": "43007671-earlier-all",
+      "cohort": "p434-model",
+      "kind": "continuous-summary",
+      "endpoint": "How much sooner mortality from other causes exceeds breast cancer mortality",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Median years earlier",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Biological versus chronological age after anthracycline chemotherapy",
+          "summary": {
+            "statistic": "median",
+            "value": 16,
+            "spread": {
+              "type": "iqr",
+              "lower": 12,
+              "upper": 19
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, competing mortality risks",
+        "text": "For all ages combined, the non–breast cancer mortality risk based on chronological age exceeded breast cancer mortality risk 33 years after diagnosis (eFigures 3 and 4 in Supplement 1). However, biological age acceleration due to more cytotoxic chemotherapy caused this transition at a median of 16 (IQR, 12-19) years earlier."
+      }
+    },
+    {
+      "id": "43007671-earlier-40-49",
+      "cohort": "p434-model-40-49",
+      "kind": "continuous-summary",
+      "endpoint": "How much sooner mortality from other causes exceeds breast cancer mortality",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery, anthracycline chemotherapy, diagnosed at age 40 to 49",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Median years earlier",
+      "measureUnit": "years",
+      "timeOrigin": "diagnosis",
+      "timepoint": "Lifetime projection from diagnosis until death",
+      "groups": [
+        {
+          "group": "Biological versus chronological age after anthracycline chemotherapy",
+          "summary": {
+            "statistic": "median",
+            "value": 19,
+            "spread": {
+              "type": "iqr",
+              "lower": 16,
+              "upper": 23
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "subgroup": {
+        "definition": "Age at diagnosis 40 to 49 years",
+        "basis": "measured-characteristic"
+      },
+      "missingData": "The number of simulations in this age group was not reported.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, competing mortality risks",
+        "text": "For example, for women diagnosed at ages 40 to 49 years, the point at which non–breast cancer mortality exceeded breast cancer mortality occurred at a median difference of 19 (IQR, 16-23) years earlier, with biological aging associated with more cytotoxic chemotherapy."
+      }
+    },
+    {
+      "id": "43007671-validation-all",
+      "cohort": "p434-validation",
+      "kind": "stated-comparison",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "population": "Simulated breast cancer survivors matched to the ABC trials",
+      "groupBasis": "assigned-strategy",
+      "groups": [
+        {
+          "group": "Anthracycline and taxane"
+        },
+        {
+          "group": "Cyclophosphamide and taxane"
+        }
+      ],
+      "direction": "No difference in the simulated validation sample over eight years.",
+      "nAnalysed": 40166,
+      "followUp": {
+        "statistic": "maximum",
+        "value": 8,
+        "unit": "years"
+      },
+      "timeOrigin": "diagnosis",
+      "numbersIn": "Figure 3",
+      "validation": "external",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, Model Validation",
+        "text": "The validation analysis included a simulated population of breast cancer survivors aged 30 to 79 years whose characteristics matched those of the participants in the ABC trials (n = 40 166). The model demonstrated the same pattern of outcomes as the ABC trials: breast cancer survival was higher with anthracycline-based vs nonanthracycline-based regimens, but all-cause mortality did not differ in 8 years of follow-up (Figure 3). The anthracycline-based chemotherapy in the ABC trials was anthracycline plus taxane, and the nonanthracycline-based regimen was cyclophosphamide plus taxane."
+      },
+      "endpointDefinition": "Eight-year comparison from breast cancer diagnosis, as labelled on the time axis in Figure 3. The report gives the combined simulation size only.",
+      "context": {
+        "location": "Figure 3, JATS description of the time axis",
+        "text": "Horizontal axis label: Time since breast cancer diagnosis, y, with tick marks from 0 through 8."
+      }
+    },
+    {
+      "id": "43007671-validation-breast",
+      "cohort": "p434-validation",
+      "kind": "stated-comparison",
+      "endpoint": "Breast cancer survival",
+      "endpointType": "clinical",
+      "population": "Simulated breast cancer survivors matched to the ABC trials",
+      "groupBasis": "assigned-strategy",
+      "groups": [
+        {
+          "group": "Anthracycline and taxane"
+        },
+        {
+          "group": "Cyclophosphamide and taxane"
+        }
+      ],
+      "direction": "Higher with anthracycline chemotherapy in the simulated validation sample.",
+      "nAnalysed": 40166,
+      "followUp": {
+        "statistic": "maximum",
+        "value": 8,
+        "unit": "years"
+      },
+      "timeOrigin": "diagnosis",
+      "numbersIn": "Figure 3",
+      "validation": "external",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, Model Validation",
+        "text": "The validation analysis included a simulated population of breast cancer survivors aged 30 to 79 years whose characteristics matched those of the participants in the ABC trials (n = 40 166). The model demonstrated the same pattern of outcomes as the ABC trials: breast cancer survival was higher with anthracycline-based vs nonanthracycline-based regimens, but all-cause mortality did not differ in 8 years of follow-up (Figure 3). The anthracycline-based chemotherapy in the ABC trials was anthracycline plus taxane, and the nonanthracycline-based regimen was cyclophosphamide plus taxane."
+      },
+      "endpointDefinition": "Eight-year comparison from breast cancer diagnosis, as labelled on the time axis in Figure 3. The report gives the combined simulation size only.",
+      "context": {
+        "location": "Figure 3, JATS description of the time axis",
+        "text": "Horizontal axis label: Time since breast cancer diagnosis, y, with tick marks from 0 through 8."
+      }
+    },
+    {
+      "id": "43007671-early",
+      "cohort": "p434-model",
+      "kind": "stated-comparison",
+      "endpoint": "All-cause survival during the first five to ten years",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy"
+        },
+        {
+          "group": "Nonanthracycline chemotherapy"
+        }
+      ],
+      "direction": "The two projections were within 5% of each other.",
+      "timeOrigin": "post-treatment",
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "numbersIn": "Supplement 1, eFigure 5",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, All-Cause Survival in the Overall Breast Cancer Survivor Population",
+        "text": "During the first 5 to 10 years after chemotherapy, all-cause survival for more vs less cytotoxic regimens were within 5% of each other."
+      }
+    },
+    {
+      "id": "43007671-late",
+      "cohort": "p434-model",
+      "kind": "stated-comparison",
+      "endpoint": "All-cause mortality after twenty years",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy"
+        },
+        {
+          "group": "Nonanthracycline chemotherapy"
+        }
+      ],
+      "direction": "Projected mortality was 10% to 25% higher with the more cytotoxic regimen. The article does not specify a percentage point difference.",
+      "timeOrigin": "post-treatment",
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "numbersIn": "Supplement 1, eFigure 5",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Results, All-Cause Survival in the Overall Breast Cancer Survivor Population",
+        "text": "However, after 20 years, all-cause mortality rates were 10% to 25% higher among breast cancer survivors who received more vs less cytotoxic regimens due to higher levels of competing non–breast cancer mortality."
+      }
+    },
+    {
+      "id": "43007671-lifetime-overall",
+      "cohort": "p434-model",
+      "kind": "stated-comparison",
+      "endpoint": "Lifetime all-cause survival",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery",
+      "groupBasis": "assigned-strategy",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy"
+        },
+        {
+          "group": "Nonanthracycline chemotherapy"
+        }
+      ],
+      "direction": "Similar across regimens.",
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "timeOrigin": "post-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Discussion",
+        "text": "We also found that over the lifetime, although an anthracycline-based regimen was associated with higher breast cancer survival, non–breast cancer survival was lower, and all-cause survival was similar in the anthracycline and nonanthracycline groups."
+      }
+    },
+    {
+      "id": "43007671-lifetime-other",
+      "cohort": "p434-model",
+      "kind": "stated-comparison",
+      "endpoint": "Lifetime survival from causes other than breast cancer",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery",
+      "groupBasis": "assigned-strategy",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy"
+        },
+        {
+          "group": "Nonanthracycline chemotherapy"
+        }
+      ],
+      "direction": "Lower with anthracycline chemotherapy.",
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "timeOrigin": "post-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Discussion",
+        "text": "We also found that over the lifetime, although an anthracycline-based regimen was associated with higher breast cancer survival, non–breast cancer survival was lower, and all-cause survival was similar in the anthracycline and nonanthracycline groups."
+      }
+    },
+    {
+      "id": "43007671-lifetime-cancer",
+      "cohort": "p434-model",
+      "kind": "stated-comparison",
+      "endpoint": "Lifetime breast cancer survival",
+      "endpointType": "clinical",
+      "population": "Simulated US breast cancer survivors treated with chemotherapy before or after surgery",
+      "groupBasis": "assigned-strategy",
+      "groups": [
+        {
+          "group": "Anthracycline chemotherapy"
+        },
+        {
+          "group": "Nonanthracycline chemotherapy"
+        }
+      ],
+      "direction": "Higher with anthracycline chemotherapy.",
+      "context": {
+        "location": "Results, competing mortality risks",
+        "text": "Among a simulated population of 400 million women and breast cancer diagnosis at ages 30 to 79 years between 1990 and 2030, we found that survivors faced competing risks of breast cancer and non–breast cancer mortality."
+      },
+      "timeOrigin": "post-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752737/",
+        "location": "Discussion",
+        "text": "We also found that over the lifetime, although an anthracycline-based regimen was associated with higher breast cancer survival, non–breast cancer survival was lower, and all-cause survival was similar in the anthracycline and nonanthracycline groups."
+      }
+    }
+  ]
+}

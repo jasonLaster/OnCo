@@ -1208,7 +1208,9 @@ export const searchClaims = query({
                 b.length - a.length ||
                 a.localeCompare(b),
             );
-            const probeWords = rankedWords.slice(0, 4);
+            // Cap initial probes to the 2 most specific words (<= 2,048 docs) so the optional 3-signal split
+            // stays safely under Convex's 16 MiB per-query read budget.
+            const probeWords = rankedWords.slice(0, 2);
             const wordBuckets = await Promise.all(probeWords.map(w => runSearch(w, null)));
             const complete = wordBuckets.filter(b => b.length < 1024).sort((a, b) => a.length - b.length);
             if (complete.length > 0) {

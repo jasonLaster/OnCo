@@ -15,6 +15,9 @@ N="$1"; S="$2"; shift 2; CHECKS=("$@")
 # machine agents are usually building in other worktrees, so the guard measures contention rather than the code:
 # chain 150 failed on all four at 149 seconds and every one passed on a re-run. The chain says how loaded it is.
 export SLOW_TEST_MS=600000
+# The full local run below is deliberate and nothing else may run beside a ship, so it passes the guard that
+# sends broad runs to Modal (scripts/vitest-local-guard.ts).
+export ONCO_LOCAL_OK=1
 npx tsx scripts/changelog-sync.ts "$S" && npm run -s validate
 rc=$?; if [ $rc -ne 0 ]; then echo "GATES-FAILED rc=$rc"; exit 1; fi
 # Typecheck and lint do not depend on the tests or on each other, so they run beside them (9 December 2026: this

@@ -66,6 +66,12 @@ learn the hard way and cannot be a test. Everything else is enforced or written 
   position with and without the feature, and put the labelled comparison in the PR description.
 - **A fragment in a pattern needs word boundaries.** `imid` matched inside `pyrimidine` and put a myeloma drug's
   blood-clot warning on every fluoropyrimidine page, including one about a skin cream. Six review passes missed it.
+- **Run broad tests on Modal, not on the laptop.** On 17 December 2026 parallel agents each ran whole test
+  directories with a worker per core, about 3 GB a worker, and the 36 GB Mac panicked four times in six hours,
+  coming straight back up into the same runs. Locally, name up to six test files. The whole suite, a directory,
+  `typecheck`, `validate` and long `tsx` scripts go through the `onco-modal-runner` skill.
+  `scripts/vitest-local-guard.ts` refuses a broad Vitest run on macOS. Set `ONCO_LOCAL_OK=1` only when nothing
+  else is running.
 - **A full-suite failure under load is usually the machine.** Five whole-page render files (`nested-anchors`,
   `mechanics`, `record-fold`, `record-top`, `EntityDetail`) time out on their own 120-second guard when other
   worktrees are building, and pass alone. Re-run the file before reporting it, and use `SLOW_TEST_MS`, which is

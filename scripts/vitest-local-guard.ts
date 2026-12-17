@@ -38,7 +38,7 @@ export function fileFilters(argv: readonly string[]): string[] {
 }
 
 /** Why the run is refused, or null when it may go ahead. `argv` is process.argv without node and the binary. */
-export function localRunRefusal(argv: readonly string[], env: NodeJS.ProcessEnv, platform: NodeJS.Platform): string | null {
+export function localRunRefusal(argv: readonly string[], env: Record<string, string | undefined>, platform: NodeJS.Platform): string | null {
   if (platform !== "darwin") return null;               // CI and Modal sandboxes are Linux
   if (env.ONCO_LOCAL_OK === "1") return null;
   if (env.VITEST_WORKER_ID || env.VITEST_POOL_ID) return null;

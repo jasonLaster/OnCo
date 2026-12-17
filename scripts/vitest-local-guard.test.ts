@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fileFilters, localRunRefusal, MAX_LOCAL_FILES } from "./vitest-local-guard";
 
-const mac = (argv: string[], env: NodeJS.ProcessEnv = {}) => localRunRefusal(argv, env, "darwin");
+const mac = (argv: string[], env: Record<string, string | undefined> = {}) => localRunRefusal(argv, env, "darwin");
 
 describe("the local Vitest guard", () => {
   it("refuses the whole suite on a Mac", () => {

@@ -43,6 +43,7 @@
   },
   {
    "id": "p13-rare-heat-dfs",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Disease-free survival",
@@ -77,6 +78,7 @@
   },
   {
    "id": "p13-rare-heat-dfs-months",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Disease-free survival",
@@ -121,6 +123,7 @@
   },
   {
    "id": "p13-rare-heat-os",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -155,6 +158,7 @@
   },
   {
    "id": "p13-rare-heat-os-months",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -238,6 +242,7 @@
   },
   {
    "id": "p13-rare-heat-dfs-2",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Disease-free survival",
@@ -285,6 +290,7 @@
   },
   {
    "id": "p13-rare-heat-os-2",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -381,6 +387,7 @@
   },
   {
    "id": "p13-rare-heat-dfs-4",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Disease-free survival",
@@ -428,6 +435,7 @@
   },
   {
    "id": "p13-rare-heat-os-4",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -498,7 +506,8 @@
    },
    "subgroup": {
     "definition": "extremity soft-tissue sarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
    "timeOrigin": "randomization",
@@ -515,6 +524,7 @@
   },
   {
    "id": "p13-rare-heat-limb-dfs",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat-limb",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Disease-free survival",
@@ -538,7 +548,8 @@
    },
    "subgroup": {
     "definition": "extremity soft-tissue sarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -553,6 +564,7 @@
   },
   {
    "id": "p13-rare-heat-limb-os",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat-limb",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -576,7 +588,8 @@
    },
    "subgroup": {
     "definition": "extremity soft-tissue sarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -614,7 +627,8 @@
    },
    "subgroup": {
     "definition": "non-extremity soft-tissue sarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
    "timeOrigin": "randomization",
@@ -631,6 +645,7 @@
   },
   {
    "id": "p13-rare-heat-other-dfs",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat-other",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Disease-free survival",
@@ -654,7 +669,8 @@
    },
    "subgroup": {
     "definition": "non-extremity soft-tissue sarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -669,6 +685,7 @@
   },
   {
    "id": "p13-rare-heat-other-os",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat-other",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -692,7 +709,8 @@
    },
    "subgroup": {
     "definition": "non-extremity soft-tissue sarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -743,6 +761,7 @@
   },
   {
    "id": "p13-rare-heat-centres-dfs",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat-centres",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Disease-free survival",
@@ -777,6 +796,7 @@
   },
   {
    "id": "p13-rare-heat-centres-os",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat-centres",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -811,6 +831,7 @@
   },
   {
    "id": "p13-rare-heat-protocol-os",
+   "timeOrigin": "randomization",
    "cohort": "p13-rare-heat-protocol",
    "population": "Localised high-risk soft-tissue sarcoma",
    "endpoint": "Overall survival",
@@ -875,7 +896,8 @@
    ],
    "subgroup": {
     "definition": "Measurable disease at baseline",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -1426,6 +1448,7 @@
  "27291997": [
   {
    "id": "p13-rare-ola-pfs",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-ola",
    "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
    "endpoint": "Progression-free survival",
@@ -1461,6 +1484,7 @@
   },
   {
    "id": "p13-rare-ola-pfs-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-ola",
    "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
    "endpoint": "Progression-free survival",
@@ -1505,6 +1529,7 @@
   },
   {
    "id": "p13-rare-ola-review",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-ola",
    "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
    "endpoint": "Progression-free survival by retrospective blinded independent review",
@@ -1539,6 +1564,7 @@
   },
   {
    "id": "p13-rare-ola-review-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-ola",
    "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
    "endpoint": "Progression-free survival by retrospective blinded independent review",
@@ -1583,6 +1609,7 @@
   },
   {
    "id": "p13-rare-ola-os",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-ola",
    "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
    "endpoint": "Overall survival",
@@ -1617,6 +1644,7 @@
   },
   {
    "id": "p13-rare-ola-os-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-ola",
    "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
    "endpoint": "Overall survival",
@@ -2152,6 +2180,7 @@
  "31065111": [
   {
    "id": "p13-rare-lms-os-months",
+   "timeOrigin": "not-stated",
    "cohort": "sts-eri-lms",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Overall survival",
@@ -2162,7 +2191,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2191,6 +2221,7 @@
   },
   {
    "id": "p13-rare-lms-uterine-os-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-uterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Overall survival",
@@ -2200,7 +2231,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with uterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2229,6 +2261,7 @@
   },
   {
    "id": "p13-rare-lms-uterine-os",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-uterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Overall survival",
@@ -2238,7 +2271,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with uterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "relative-effect",
    "measure": "hazard-ratio",
@@ -2263,6 +2297,7 @@
   },
   {
    "id": "p13-rare-lms-nonuterine-os-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-nonuterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Overall survival",
@@ -2272,7 +2307,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with nonuterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2301,6 +2337,7 @@
   },
   {
    "id": "p13-rare-lms-nonuterine-os",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-nonuterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Overall survival",
@@ -2310,7 +2347,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with nonuterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "relative-effect",
    "measure": "hazard-ratio",
@@ -2335,6 +2373,7 @@
   },
   {
    "id": "p13-rare-lms-male-os-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-male",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Overall survival",
@@ -2344,7 +2383,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "men with leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2373,6 +2413,7 @@
   },
   {
    "id": "p13-rare-lms-pfs-months",
+   "timeOrigin": "not-stated",
    "cohort": "sts-eri-lms",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Progression-free survival",
@@ -2383,7 +2424,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2412,6 +2454,7 @@
   },
   {
    "id": "p13-rare-lms-uterine-pfs-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-uterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Progression-free survival",
@@ -2421,7 +2464,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with uterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2450,6 +2494,7 @@
   },
   {
    "id": "p13-rare-lms-uterine-pfs",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-uterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Progression-free survival",
@@ -2459,7 +2504,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with uterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "relative-effect",
    "measure": "hazard-ratio",
@@ -2484,6 +2530,7 @@
   },
   {
    "id": "p13-rare-lms-nonuterine-pfs-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-nonuterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Progression-free survival",
@@ -2493,7 +2540,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with nonuterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2522,6 +2570,7 @@
   },
   {
    "id": "p13-rare-lms-nonuterine-pfs",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-nonuterine",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Progression-free survival",
@@ -2531,7 +2580,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "patients with nonuterine leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "relative-effect",
    "measure": "hazard-ratio",
@@ -2556,6 +2606,7 @@
   },
   {
    "id": "p13-rare-lms-male-pfs-months",
+   "timeOrigin": "not-stated",
    "cohort": "p13-rare-lms-male",
    "population": "Previously treated advanced leiomyosarcoma",
    "endpoint": "Progression-free survival",
@@ -2565,7 +2616,8 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "men with leiomyosarcoma",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "kind": "median-time-to-event",
    "unit": "months",
@@ -2604,7 +2656,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "reported-percentage",
    "assessment": "Tumour response assessment",
@@ -2653,7 +2706,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Tumour response assessment",
@@ -2691,7 +2745,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2729,7 +2784,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2767,7 +2823,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2805,7 +2862,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2843,7 +2901,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2881,7 +2940,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2919,7 +2979,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2957,7 +3018,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",
@@ -2995,7 +3057,8 @@
    "subgroup": {
     "definition": "Leiomyosarcoma",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "observed-proportion",
    "assessment": "Safety assessment during the trial",

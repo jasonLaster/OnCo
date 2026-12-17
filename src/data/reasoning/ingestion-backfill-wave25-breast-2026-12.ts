@@ -90,8 +90,9 @@ nala("nala-os", os,
   "After 410 deaths in NALA, the trial had not established an overall survival difference between the two combinations (hazard ratio 0.88).",
   "The abstract and Results give slightly different P values. Both exceed the trial’s threshold for overall survival.", "randomized-comparison", uncertain);
 const nalaInteraction = "The authors found no significant interaction for overall survival. Testing several subgroups also increases the chance of a positive finding.";
+const nalaReceptorInteraction = "Stratum-specific hazard ratios appear only in image-only Appendix Figures A1A and A2 (absent from the full-text XML). " + nalaInteraction;
 nala("nala-receptor", pfs,
-  "In NALA, the effect on progression-free survival differed by hormone receptor status (interaction P < 0.001).", nalaInteraction, "randomized-subgroup");
+  "In NALA (HER2-positive metastatic breast cancer after at least two HER2-directed regimens), progression-free survival with neratinib plus capecitabine versus lapatinib plus capecitabine differed by hormone receptor status (interaction P < 0.001), with hormone receptor-negative disease deriving the greatest benefit.", nalaReceptorInteraction, "randomized-subgroup");
 nala("nala-site", pfs,
   "In NALA, the effect on progression-free survival differed between people with and without visceral disease (interaction P = 0.007).", nalaInteraction, "randomized-subgroup");
 nala("nala-serious", ae,

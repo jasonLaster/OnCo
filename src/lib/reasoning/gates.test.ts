@@ -893,3 +893,115 @@ describe("cuts, provenance, grading and crossover", () => {
   });
 });
 
+describe("statement completeness, sample-size and design ratchets", () => {
+  const trialNames = new Set<string>();
+  for (const t of corpus.kind("trial")) {
+    const short = t.name.split(/\s*[:(\[]/)[0].trim();
+    if (short.length >= 3) trialNames.add(short);
+    if ("aliases" in t && Array.isArray(t.aliases)) {
+      for (const a of t.aliases) if (typeof a === "string" && a.length >= 3) trialNames.add(a.trim());
+    }
+  }
+  const trialNamesArr = [...trialNames];
+  const paperByPmid = new Map<string, { trials?: readonly string[]; authors?: string }>();
+  for (const p of corpus.kind("paper")) {
+    const rec = p as { pmid?: string; pubmedIndex?: { pmid?: string }; trials?: readonly string[]; authors?: string };
+    const pmid = rec.pmid ?? rec.pubmedIndex?.pmid;
+    if (pmid) paperByPmid.set(String(pmid), rec);
+  }
+
+  const STUDY_ACRONYM_RE = /\b(?:[A-Z]{2,}[A-Za-z]*[-– ]?\d+[A-Za-z0-9-]*|[A-Z][a-z]+[A-Z][A-Za-z0-9-]*|[A-Z]{4,}(?:-[A-Z0-9]+)?|EORTC|RTOG|SWOG|ECOG|CALGB|NSABP|ACOSOG|NRG|GOG|ENGOT|JCOG|COG|IFM|BFM|EBCTCG|ACCENT|SEER|NCDB|NICE|ESMO|ASCO|NCCN|FDA|EMA|WHO|IARC|USPSTF|Cochrane|CIBMTR|EBMT)\b/g;
+  const NON_STUDY_TOKEN = /^(?:NSCLC|SCLC|TNBC|HRD|MMR|MSI|MSS|TMB|CPS|TPS|PFS|OS|DFS|EFS|RFS|DMFS|IDFS|ORR|CR|PR|SD|PD|DOR|HR|CI|OR|RR|AE|SAE|TRAE|QOL|HRQL|OHQL|ECOG|RECIST|CTCAE|TNM|AJCC|FIGO|IHC|FISH|NGS|PCR|PCRS|CTDNA|MRD|EGFR|ALK|ROS1|RET|MET|KRAS|BRAF|NTRK|HER2|ERBB2|BRCA1|BRCA2|PALB2|PIK3CA|TP53|CDK4|CDK6|FGFR2|FGFR3|IDH1|IDH2|CLDN18|TROP2|PD-L1|PD-1|CTLA-4|BCMA|CD19|CD20|CD30|CD38|FLT3|NPM1|BCR-ABL1|T315I|L858R|C797S|G12C|V600E|MGMT|HPV|EBV|HIV|HBV|HCV|CNS|CSF|PET|MRI|CT|RT|CRT|SBRT|IMRT|WBRT|SRS|ADT|ARPI|TKI|ADC|ICI|CAR-T|HSCT|ASCT|RVD|VRD|FOLFOX|FOLFIRI|FOLFIRINOX|NALIRIFOX|CAPOX|XELOX|ABVD|R-CHOP|CHOP|BEACOPP|AC-T|TC|FEC|CMF|T-DM1|T-DXd|5-FU|S-1|IIIA|IIIB|IIIC|IVA|IVB|22C3|SP263|SP142|QLQ-C30|EQ-5D|BPI-SF|IPSS|FACT-P|RANO|RAPNO|UICC|N0M0|N1M0|M1A|M1B|M1C|IVM1C|CLL|AML|ALL|CML|MDS|MPN|DLBCL|FL|MCL|MZL|HL|MM|RCC|HCC|BTC|GIST|GTN|PCNSL|HNSCC|NPC|CSCC|BCC|SCC|ACC|STS|NSGCT|PMBCL|ATLL|ALCL|PTCL|ENKTL|SLL|WM|MALT|CUP|NEC|NET|GEP|GEJ|EGJ|CRC|MBC|EBC|CRPC|HSPC|MHSPC|MCRPC|NMCRPC|NMIBC|MIBC|UTUC|OC|EOC|HGSOC|OCCC|EC|CC|VC|UM|CM|GBM|LGG|HGG|DIPG|DMG|ATRT|PNET|NB|RMS|ES|OSCC|OPSCC|LSCC|SGC|TC|ATC|MTC|DTC|PTC|FTC|ER|AR|PRL|PSA|ALP|ALT|AST|LDH|ULN|LLN|ITT|MITT|PP|FAS|SAS|BICR|INV|IRF|IRC|DMC|IDMC|DSMB|PFS2|TTDM|TTR|TTNT|TTF|DOC|CBR|DCR|MPR|RCB|ALND|SLNB|BCS|NSM|SSM|IMN|PMRT|APBI|WBI|PBI|IORT|LCT|ORD|TVEC|T-VEC|PARP|VEGF|MTOR|PI3K|AKT|MEK|ERK|RAF|BTK|BCL2|XPO1|EZH2|MENIN|SHP2|G12D|G12V|EXON|GRADE|STAGE|PHASE)$/i;
+
+  function hasStudyOrTrialToken(c: Claim): boolean {
+    const s = c.statement;
+    const sl = s.toLowerCase();
+    for (const l of c.evidence) {
+      if (!l.result) continue;
+      const cited = g.results.get(l.result);
+      const res = cited?.result;
+      if (res && "cohort" in res && res.cohort) {
+        const cohort = g.cohorts.get(res.cohort);
+        if (cohort?.trial) {
+          const short = corpus.get(cohort.trial)?.name.split(/\s*[:(\[]/)[0].trim();
+          if (short && short.length >= 3 && sl.includes(short.toLowerCase())) return true;
+        }
+      }
+      if (cited?.pmid) {
+        const paper = paperByPmid.get(cited.pmid);
+        for (const tid of paper?.trials ?? []) {
+          const short = corpus.get(tid)?.name.split(/\s*[:(\[]/)[0].trim();
+          if (short && short.length >= 3 && sl.includes(short.toLowerCase())) return true;
+        }
+        const first = paper?.authors?.split(/[,;]/)[0]?.trim().split(/\s+/)[0];
+        if (first && first.length >= 3 && new RegExp(`\\b${first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(s)) return true;
+      }
+    }
+    for (const name of trialNamesArr) {
+      if (name.length >= 4 && sl.includes(name.toLowerCase())) return true;
+    }
+    if (/\b[A-Z][a-z]{2,}\s+(?:and colleagues|et al\.)/.test(s)) return true;
+    for (const m of s.match(STUDY_ACRONYM_RE) ?? []) {
+      if (!NON_STUDY_TOKEN.test(m)) return true;
+    }
+    return false;
+  }
+
+  it("ratchets decision-cited numeric claim statements against omitting figures or trial/study names", () => {
+    // Upper-bound ratchets pinned at exact post-Track-3 counts (never raise; tighten as older claims are backfilled).
+    const decisionClaimIds = new Set<string>();
+    for (const m of decisionModels) {
+      for (const o of m.options) {
+        for (const a of [...o.argumentsFor, ...o.argumentsAgainst]) decisionClaimIds.add(a.claim);
+      }
+    }
+    const decisionNumeric = [...decisionClaimIds]
+      .map(id => g.claims.get(id)!)
+      .filter(c => c && c.kind !== "absence" && c.kind !== "practice" && c.evidence.some(l => l.result));
+    const zeroDigits = decisionNumeric.filter(c => !/\d/.test(c.statement));
+    const missingStudy = decisionNumeric.filter(c => !hasStudyOrTrialToken(c));
+    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(251);
+    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(375);
+  });
+
+  it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {
+    // Lower-bound ratchets pinned at exact post-Track-3 counts and shares (never lower; raise as extractions deepen).
+    let total = 0;
+    let withN = 0;
+    let withClock = 0;
+    let withBoth = 0;
+    let withEvents = 0;
+    for (const { result: r } of g.results.values()) {
+      const isTte = r.kind === "median-time-to-event" || r.kind === "landmark-rate" || r.kind === "restricted-mean-time"
+        || (r.kind === "relative-effect" && r.measure === "hazard-ratio");
+      if (!isTte) continue;
+      total++;
+      const hasN = ("nAnalysed" in r && typeof r.nAnalysed === "number")
+        || ("groups" in r && Array.isArray(r.groups) && r.groups.some(gr => ("n" in gr && typeof gr.n === "number") || ("denominator" in gr && typeof gr.denominator === "number")));
+      const hasClock = "timeOrigin" in r && typeof r.timeOrigin === "string" && r.timeOrigin !== "not-stated";
+      const hasEvents = "nEvents" in r && typeof r.nEvents === "number";
+      if (hasN) withN++;
+      if (hasClock) withClock++;
+      if (hasN && hasClock) withBoth++;
+      if (hasEvents) withEvents++;
+    }
+    expect(withN).toBeGreaterThanOrEqual(1372);
+    expect(withClock).toBeGreaterThanOrEqual(7881);
+    expect(withBoth).toBeGreaterThanOrEqual(906);
+    expect(withEvents).toBeGreaterThanOrEqual(283);
+    expect(withN / total).toBeGreaterThanOrEqual(1372 / 10621 - 1e-6);
+    expect(withClock / total).toBeGreaterThanOrEqual(7881 / 10621 - 1e-6);
+  });
+
+  it("forbids open uncontrolled or no-control defeaters on randomized-comparison or randomized-subgroup claims", () => {
+    const NO_CONTROL_RE = /\bno\s+(?:separate\s+)?control\s+group\b|\buncontrolled\b/i;
+    const bad = claims.filter(c =>
+      c.evidence.some(l => l.inference === "randomized-comparison" || l.inference === "randomized-subgroup")
+      && g.defeatersOn(c.id).some(d => d.status === "open" && (/(?:^|-)no-(?:control|comparator)$/.test(d.id) || NO_CONTROL_RE.test(d.statement))),
+    ).map(c => c.id);
+    expect(bad).toEqual([]);
+    // Regression check for BOOSTER (randomized phase II trial): procedure-arm ablation safety rate must not carry an open no-control defeater.
+    expect(g.defeatersOn("p16-tg-boost-effusion-claim").filter(d => d.status === "open" && /(?:^|-)no-control$/.test(d.id))).toEqual([]);
+  });
+});
+

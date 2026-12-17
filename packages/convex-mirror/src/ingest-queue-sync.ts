@@ -350,7 +350,12 @@ type Summary = { title?: string; source?: string; fulljournalname?: string; pubd
 export async function resolveSummaries(pmids: string[], get: Get): Promise<Map<string, Hint>> {
   const out = new Map<string, Hint>();
   for (const batch of chunks(pmids, CHUNK)) {
-    const json = (await get(ESUMMARY + batch.join(","))) as { result?: Record<string, Summary | string[]> };
+    let json: { result?: Record<string, Summary | string[]> };
+    try {
+      json = (await get(ESUMMARY + batch.join(","))) as { result?: Record<string, Summary | string[]> };
+    } catch {
+      continue;
+    }
     for (const pmid of batch) {
       const item = json.result?.[pmid] as Summary | undefined;
       if (!item?.title) continue;
@@ -372,8 +377,14 @@ export async function resolveSummaries(pmids: string[], get: Get): Promise<Map<s
 type Conversion = { pmid?: string; pmcid?: string; doi?: string; status?: string };
 export async function resolveIdentifiers(ids: string[], get: Get): Promise<Conversion[]> {
   const out: Conversion[] = [];
-  for (const batch of chunks(ids, CHUNK)) {
-    const json = (await get(IDCONV + batch.map(encodeURIComponent).join(","))) as { records?: Conversion[] };
+  // Keep URL length well below NCBI's GET limit when batching long DOIs.
+  for (const batch of chunks(ids, 40)) {
+    let json: { records?: Conversion[] };
+    try {
+      json = (await get(IDCONV + batch.map(encodeURIComponent).join(","))) as { records?: Conversion[] };
+    } catch {
+      continue;
+    }
     for (const record of json.records ?? []) if (record.status !== "error") out.push(record);
   }
   return out;

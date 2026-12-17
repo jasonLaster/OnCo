@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { annotationsFor, preferred } from "./annotations";
 import { ClaimCard } from "./Claims";
 import type { ClaimFacets, ClaimRow } from "./api";
 
@@ -177,6 +178,11 @@ describe("claim card rendering", () => {
     expect(html).toContain("Source conflict");
     expect(html).toContain("1 open defeater");
     expect(html).toContain("Trial conduct");
+    expect(html).toContain("Read in article");
+    expect(html.match(/Jump to passage/g)).toHaveLength(2);
+    const entries = annotationsFor(empiricalRow);
+    expect(entries.map(a => a.article)).toEqual(["32275467", "32275467"]);
+    expect(entries[1]?.passage).toBe("p66-cbc-withdrawal~conflict");
   });
 
   it("renders decision-model links, exact claimId premises, premise conflict, extrapolation, assumption, and verified registry searches", () => {
@@ -231,6 +237,8 @@ describe("claim card rendering", () => {
     expect(html).toContain("78 hits");
     expect(html).toContain("Open query ↗");
     expect(html).toContain("Disputes");
+    expect(html.match(/Jump to passage/g)).toHaveLength(2);
+    expect(preferred(annotationsFor(richSynthesis))?.article).toBe("32101663");
     expect(html).toContain("KEYNOTE-522 abstract");
     expect(html).toContain("Pathological complete response was assessed at surgery.");
   });

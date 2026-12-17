@@ -5,6 +5,13 @@ import { v } from "convex/values";
 // Canonical paper-result and reasoning-graph bodies stay in `evidenceTables` (`heads`, `bodies`, `revisions`, `dataEditions`)
 // and are hydrated on demand by the explorer queries so full-text bodies are never duplicated.
 export const explorerTables = {
+  explorerArticles: defineTable({
+    key: v.string(),
+    pmcid: v.optional(v.string()),
+    fetchedAt: v.number(),
+    payloadJson: v.string(),
+  }).index("by_key", ["key"]).index("by_pmcid", ["pmcid"]),
+
   explorerEntities: defineTable({
     entityId: v.string(),
     kind: v.string(),

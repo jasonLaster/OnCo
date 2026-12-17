@@ -37,10 +37,10 @@ const imports = new Set([
 ]);
 
 describe("Convex isolation", () => {
-  it("references only public explorer queries", () => {
-    expect(Object.keys(api).sort()).toEqual([...expected].sort());
+  it("references only public explorer queries and the read-only article action", () => {
+    expect(Object.keys(api).sort()).toEqual([...expected, "getArticle"].sort());
     for (const ref of Object.keys(api) as (keyof typeof api)[])
-      expect(getFunctionName(api[ref])).toBe("explorer:" + ref);
+      expect(getFunctionName(api[ref])).toBe(ref === "getArticle" ? "articles:getArticle" : "explorer:" + ref);
   });
   it("keeps every source file inside the package and free of corpus imports", () => {
     const subscriptions = new Set<string>();
@@ -67,7 +67,10 @@ describe("Convex isolation", () => {
           if (node.expression.kind === ts.SyntaxKind.ImportKeyword || fn === "require")
             checkImport(node.arguments[0]!);
           if (!name.includes(".test.")) {
-            expect(fn, name).not.toMatch(
+            if (fn === "useAction") {
+              expect(name).toBe("ArticlePane.tsx");
+              expect(node.arguments[0]?.getText(file)).toBe("api.getArticle");
+            } else expect(fn, name).not.toMatch(
               /(?:^|\.)(?:fetch|query|action|mutation|useMutation|useAction|glob|readFileSync)$/,
             );
             if (fn === "useQuery") {

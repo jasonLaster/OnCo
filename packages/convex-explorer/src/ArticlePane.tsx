@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useAction } from "convex/react";
-import { BookOpen, ChevronLeft, ChevronRight, TriangleAlert, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { api, type Article, type ArticleTable } from "./api";
 import { closedReader, openAnnotation, type Annotation } from "./annotations";
 import { formatPaperResultEstimate, label, object, text } from "./format";
@@ -23,12 +23,14 @@ function Callout({
   return (
     <aside className="article-note" aria-label="OnCo evidence">
       <div className="line">
-        <span className="tag">{label(claim.claimKind)}</span>
+        <span className="badge">{label(claim.claimKind)}</span>
         {!conflict && item.direction && (
-          <span className={"evidence-dir " + item.direction}>{label(item.direction)}</span>
+          <span className={"badge " + (item.direction === "disputes" ? "badge-conflict" : "badge-sage")}>
+            {label(item.direction)}
+          </span>
         )}
         {claim.openDefeatersCount > 0 && (
-          <span className="signal-pill defeater">
+          <span className="badge badge-conflict">
             {claim.openDefeatersCount} open {claim.openDefeatersCount === 1 ? "defeater" : "defeaters"}
           </span>
         )}
@@ -42,7 +44,7 @@ function Callout({
         <a href={buildHash("claims", "", { claimKey: claim.key })}>{claim.statement}</a>
       </p>
       {estimate && (
-        <p className="estimate">
+        <p className="estimate-callout">
           {conflict && "Kept estimate · "}
           {estimate}
         </p>
@@ -64,14 +66,11 @@ function Callout({
         </p>
       ))}
       {(item.hasConflict || note || counterpart) && (
-        <div className="warn">
-          <strong className="line">
-            <TriangleAlert size={14} />
-            {conflict ? "Conflicting passage" : "Source conflict"}
-          </strong>
+        <div className="note-block is-conflict">
+          <strong className="note-label">{conflict ? "Conflicting passage" : "Source conflict"}</strong>
           {note && <p>{note}</p>}
           {counterpart && (
-            <button className="subtle" onClick={() => openAnnotation(counterpart)}>
+            <button className="btn-secondary btn-sm" onClick={() => openAnnotation(counterpart)}>
               {conflict ? "Jump to kept passage" : "Jump to conflicting passage"}
             </button>
           )}
@@ -81,7 +80,17 @@ function Callout({
   );
 }
 
-function Table({ table, match, note }: { table: ArticleTable; match: Match | null; note: React.ReactNode }) {
+function Table({
+  table,
+  match,
+  note,
+  conflict,
+}: {
+  table: ArticleTable;
+  match: Match | null;
+  note: React.ReactNode;
+  conflict?: boolean;
+}) {
   const { headers, rows, label, caption, foot, spans } = table;
   // Repeat the actual column headings at distant hits so the reader can
   // check which arm each number belongs to without losing their place.
@@ -110,7 +119,7 @@ function Table({ table, match, note }: { table: ArticleTable; match: Match | nul
                 return (
                   <Fragment key={i}>
                     {hit && i > 6 && !hasRowGroups && headerRows}
-                    <tr className={hit ? "article-row-highlight" : undefined}>
+                    <tr className={hit ? "article-row-highlight" + (conflict ? " is-conflict" : "") : undefined}>
                       {row.map((cell, j) => (
                         <td key={j} {...spans?.["r" + i + "-" + j]}>
                           {cell}
@@ -212,7 +221,7 @@ export function ArticleReader({
       <>
         <p>
           {p.text.slice(0, match.start)}
-          <mark className="article-highlight">{p.text.slice(match.start, match.end)}</mark>
+          <mark className={"article-highlight" + (active.conflict ? " is-conflict" : "")}>{p.text.slice(match.start, match.end)}</mark>
           {p.text.slice(match.end)}
         </p>
         {note}
@@ -223,20 +232,18 @@ export function ArticleReader({
     <>
       <div className="article-tools">
         <div className="spread">
-          <strong className="line">
-            <BookOpen size={16} /> Article reader
-          </strong>
+          <strong className="reader-kicker">Annotated article reader</strong>
           <div className="line">
-            <button aria-label="Previous annotation" disabled={annotations.length < 2} onClick={() => step(-1)}>
+            <button className="btn-close-reader" aria-label="Previous annotation" disabled={annotations.length < 2} onClick={() => step(-1)}>
               <ChevronLeft size={16} />
             </button>
             <span className="meta">
               {index + 1} of {annotations.length}
             </span>
-            <button aria-label="Next annotation" disabled={annotations.length < 2} onClick={() => step(1)}>
+            <button className="btn-close-reader" aria-label="Next annotation" disabled={annotations.length < 2} onClick={() => step(1)}>
               <ChevronRight size={16} />
             </button>
-            <button aria-label="Close article" onClick={() => setParams(closedReader)}>
+            <button className="btn-close-reader" aria-label="Close article" onClick={() => setParams(closedReader)}>
               <X size={16} />
             </button>
           </div>
@@ -330,7 +337,7 @@ export function ArticleReader({
                   b.type === "paragraph" ? (
                     <div key={b.id}>{paragraph(b)}</div>
                   ) : (
-                    <Table key={b.id} table={b} match={match} note={note} />
+                    <Table key={b.id} table={b} match={match} note={note} conflict={active.conflict} />
                   ),
                 )}
               </section>

@@ -72,7 +72,7 @@ export const olaparibClaims: ClaimInput[] = [
   },
   {
     id: "olaparib-effect-carries-over-after-io",
-    statement: "For pathogenic or likely pathogenic germline BRCA1 or BRCA2 residual disease after neoadjuvant pembrolizumab, olaparib's benefit is extrapolated from OlympiA, in which no patient received pembrolizumab, and in the exploratory neoadjuvant subgroup its survival estimate (hazard ratio 0.774) still includes no effect.",
+    statement: "For residual disease after neoadjuvant pembrolizumab in people with a pathogenic or likely pathogenic germline BRCA1 or BRCA2 variant, olaparib's benefit is extrapolated from OlympiA, in which no patient received pembrolizumab, and in the exploratory neoadjuvant subgroup its survival estimate (hazard ratio 0.774) still includes no effect.",
     kind: "translation",
     situation: RESIDUAL_AFTER_IO_BRCA,
     intervention: ["olaparib"],

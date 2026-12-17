@@ -964,9 +964,9 @@ async function buildCorpusInMemory() {
     const paperEntity = entityId ? g.get(entityId) : undefined;
     const pidFallback = paperIdsRaw[pmid];
     const paperTitle = paperEntity?.name
-      ? clip(paperEntity.name, 160)
+      ? clip(paperEntity.name, 260)
       : pidFallback?.title
-        ? clip(pidFallback.title, 160)
+        ? clip(pidFallback.title, 260)
         : undefined;
     const paperYear =
       paperEntity && typeof (paperEntity as unknown as Record<string, unknown>).year === "number"
@@ -1449,8 +1449,8 @@ async function buildCorpusInMemory() {
     claimKinds: toOptions(facetCounts.claimKinds, v => humanizeSlug(v), 20),
   };
 
-  // Precompute O(1) B-tree seek checkpoints (every 400 claims) and exact global counts + single-cancer subtype map
-  // so deep pagination (offset 0..25580) never exceeds Convex's 16 MiB read limit and global facet counts are exact.
+  // Precompute O(1) B-tree seek checkpoints (every 400 claims) across both priority and newest sorts,
+  // exact global counts, single-cancer facet inference maps, and per-cancer partitions for large facets.
   const CP_STEP = 400;
   const cmpPriorityDesc = (a: ExplorerClaimDoc, b: ExplorerClaimDoc) =>
     b.priorityScore - a.priorityScore || (a.claimKey < b.claimKey ? 1 : a.claimKey > b.claimKey ? -1 : 0);
@@ -1472,29 +1472,118 @@ async function buildCorpusInMemory() {
   };
   const byPrioAll = [...claimDocs].sort(cmpPriorityDesc);
   const byNewestAll = [...claimDocs].sort(cmpNewestDesc);
-  const safetyAll = byPrioAll.filter(c => c.signal === "safety");
-  const efficacyAll = byPrioAll.filter(c => c.signal === "efficacy");
-  const conductAll = byPrioAll.filter(c => c.signal === "conduct");
-  const clinicalAll = byPrioAll.filter(c => c.signal !== "conduct");
-  const decisionFalseAll = byPrioAll.filter(c => !c.inDecision);
-  const conflictFalseAll = byPrioAll.filter(c => !c.hasConflict);
-  const nonZeroAll = byPrioAll.filter(c => !c.isZeroCount);
+  const safetyPrio = byPrioAll.filter(c => c.signal === "safety");
+  const efficacyPrio = byPrioAll.filter(c => c.signal === "efficacy");
+  const conductPrio = byPrioAll.filter(c => c.signal === "conduct");
+  const clinicalPrio = byPrioAll.filter(c => c.signal !== "conduct");
+  const decisionFalsePrio = byPrioAll.filter(c => !c.inDecision);
+  const conflictFalsePrio = byPrioAll.filter(c => !c.hasConflict);
+  const nonZeroPrio = byPrioAll.filter(c => !c.isZeroCount);
 
-  const subtypeCancers = new Map<string, Set<string>>();
-  for (const c of claimDocs) {
-    if (!c.cancer) continue;
-    for (const st of c.subtypes) {
-      let s = subtypeCancers.get(st);
-      if (!s) {
-        s = new Set();
-        subtypeCancers.set(st, s);
+  const safetyNewest = byNewestAll.filter(c => c.signal === "safety");
+  const efficacyNewest = byNewestAll.filter(c => c.signal === "efficacy");
+  const clinicalNewest = byNewestAll.filter(c => c.signal !== "conduct");
+  const decisionFalseNewest = byNewestAll.filter(c => !c.inDecision);
+  const conflictFalseNewest = byNewestAll.filter(c => !c.hasConflict);
+  const nonZeroNewest = byNewestAll.filter(c => !c.isZeroCount);
+
+  const kindGroupsPrio = new Map<string, ExplorerClaimDoc[]>();
+  const kindGroupsNewest = new Map<string, ExplorerClaimDoc[]>();
+  const endpointGroupsPrio = new Map<string, ExplorerClaimDoc[]>();
+  const endpointGroupsNewest = new Map<string, ExplorerClaimDoc[]>();
+  for (const c of byPrioAll) {
+    let kl = kindGroupsPrio.get(c.claimKind);
+    if (!kl) {
+      kl = [];
+      kindGroupsPrio.set(c.claimKind, kl);
+    }
+    kl.push(c);
+    if (c.endpoint) {
+      let el = endpointGroupsPrio.get(c.endpoint);
+      if (!el) {
+        el = [];
+        endpointGroupsPrio.set(c.endpoint, el);
       }
-      s.add(c.cancer);
+      el.push(c);
     }
   }
-  const subtypeToCancer: Record<string, string> = {};
-  for (const [st, set] of subtypeCancers) {
-    if (set.size === 1) subtypeToCancer[st] = [...set][0];
+  for (const c of byNewestAll) {
+    let kl = kindGroupsNewest.get(c.claimKind);
+    if (!kl) {
+      kl = [];
+      kindGroupsNewest.set(c.claimKind, kl);
+    }
+    kl.push(c);
+    if (c.endpoint) {
+      let el = endpointGroupsNewest.get(c.endpoint);
+      if (!el) {
+        el = [];
+        endpointGroupsNewest.set(c.endpoint, el);
+      }
+      el.push(c);
+    }
+  }
+  const kindTotals: Record<string, number> = {};
+  const kindPriority: Record<string, Array<[number, string]>> = {};
+  const kindNewest: Record<string, Array<[number, number, string]>> = {};
+  for (const [k, list] of kindGroupsPrio) {
+    kindTotals[k] = list.length;
+    kindPriority[k] = pickPrioCps(list);
+    kindNewest[k] = pickNewestCps(kindGroupsNewest.get(k) ?? []);
+  }
+  const endpointTotals: Record<string, number> = {};
+  const endpointPriority: Record<string, Array<[number, string]>> = {};
+  const endpointNewest: Record<string, Array<[number, number, string]>> = {};
+  for (const [ep, list] of endpointGroupsPrio) {
+    endpointTotals[ep] = list.length;
+    endpointPriority[ep] = pickPrioCps(list);
+    endpointNewest[ep] = pickNewestCps(endpointGroupsNewest.get(ep) ?? []);
+  }
+
+  // Track which cancers contain each facet value to enable single-cancer auto-routing
+  // and per-cancer partitioned search for large multi-cancer facets (900 < count <= 3600).
+  const facetDims: Array<readonly [string, (c: ExplorerClaimDoc) => string[]]> = [
+    ["subtype", c => c.subtypes],
+    ["rcb", c => c.rcb],
+    ["drug", c => c.drugs],
+    ["target", c => c.targets],
+    ["payload", c => c.payloads],
+    ["stage", c => c.stages],
+    ["setting", c => c.settings],
+  ];
+  const singleCancer: Record<string, Record<string, string>> = {};
+  const facetCountsMap: Record<string, Record<string, number>> = {};
+  const facetCancers: Record<string, string[]> = {};
+  for (const [dim, getter] of facetDims) {
+    const cancersByVal = new Map<string, Set<string>>();
+    const countByVal = new Map<string, number>();
+    for (const c of claimDocs) {
+      for (const v of getter(c)) {
+        countByVal.set(v, (countByVal.get(v) ?? 0) + 1);
+        if (c.cancer) {
+          let s = cancersByVal.get(v);
+          if (!s) {
+            s = new Set();
+            cancersByVal.set(v, s);
+          }
+          s.add(c.cancer);
+        }
+      }
+    }
+    const dimCounts: Record<string, number> = {};
+    const dimSingle: Record<string, string> = {};
+    for (const [v, cnt] of countByVal) {
+      dimCounts[v] = cnt;
+      const cSet = cancersByVal.get(v);
+      if (dim !== "setting" && cSet && cSet.size === 1) {
+        dimSingle[v] = [...cSet][0];
+      }
+      if (cnt > 900 && cnt <= 3600 && cSet && cSet.size > 1) {
+        facetCancers[`${dim}:${v}`] = [...cSet].sort();
+      }
+    }
+    facetCountsMap[dim] = dimCounts;
+    if (dim !== "setting") singleCancer[dim] = dimSingle;
   }
 
   const claimCheckpoints = {
@@ -1502,24 +1591,39 @@ async function buildCorpusInMemory() {
     totals: {
       all: byPrioAll.length,
       signal: {
-        efficacy: efficacyAll.length,
-        safety: safetyAll.length,
-        conduct: conductAll.length,
-        clinical: clinicalAll.length,
+        efficacy: efficacyPrio.length,
+        safety: safetyPrio.length,
+        conduct: conductPrio.length,
+        clinical: clinicalPrio.length,
       },
-      inDecision: { true: byPrioAll.length - decisionFalseAll.length, false: decisionFalseAll.length },
-      hasConflict: { true: byPrioAll.length - conflictFalseAll.length, false: conflictFalseAll.length },
-      nonZero: nonZeroAll.length,
+      inDecision: { true: byPrioAll.length - decisionFalsePrio.length, false: decisionFalsePrio.length },
+      hasConflict: { true: byPrioAll.length - conflictFalsePrio.length, false: conflictFalsePrio.length },
+      nonZero: nonZeroPrio.length,
+      claimKind: kindTotals,
+      endpoint: endpointTotals,
     },
-    subtypeToCancer,
+    subtypeToCancer: singleCancer.subtype ?? {},
+    singleCancer,
+    facetCounts: facetCountsMap,
+    facetCancers,
     priority: pickPrioCps(byPrioAll),
     newest: pickNewestCps(byNewestAll),
-    signalSafety: pickPrioCps(safetyAll),
-    signalEfficacy: pickPrioCps(efficacyAll),
-    signalClinical: pickPrioCps(clinicalAll),
-    inDecisionFalse: pickPrioCps(decisionFalseAll),
-    hasConflictFalse: pickPrioCps(conflictFalseAll),
-    nonZero: pickPrioCps(nonZeroAll),
+    signalSafety: pickPrioCps(safetyPrio),
+    signalEfficacy: pickPrioCps(efficacyPrio),
+    signalClinical: pickPrioCps(clinicalPrio),
+    inDecisionFalse: pickPrioCps(decisionFalsePrio),
+    hasConflictFalse: pickPrioCps(conflictFalsePrio),
+    nonZero: pickPrioCps(nonZeroPrio),
+    newestSignalSafety: pickNewestCps(safetyNewest),
+    newestSignalEfficacy: pickNewestCps(efficacyNewest),
+    newestSignalClinical: pickNewestCps(clinicalNewest),
+    newestInDecisionFalse: pickNewestCps(decisionFalseNewest),
+    newestHasConflictFalse: pickNewestCps(conflictFalseNewest),
+    newestNonZero: pickNewestCps(nonZeroNewest),
+    kindPriority,
+    kindNewest,
+    endpointPriority,
+    endpointNewest,
   };
 
   const stats: Record<string, unknown> = {

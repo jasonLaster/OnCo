@@ -256,7 +256,14 @@ export const api = {
   searchClaims: makeFunctionReference<
     "query",
     ClaimSearchArgs,
-    { items: ClaimRow[]; totalMatched: number; offset: number; hasMore: boolean; truncated: boolean }
+    {
+      items: ClaimRow[];
+      totalMatched: number;
+      offset: number;
+      hasMore: boolean;
+      truncated: boolean;
+      truncationReason?: "scan" | "search" | null;
+    }
   >("explorer:searchClaims"),
   getSlice: makeFunctionReference<
     "query",

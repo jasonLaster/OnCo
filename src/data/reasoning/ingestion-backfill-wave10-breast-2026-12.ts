@@ -62,7 +62,7 @@ tnbc.claims.push({
   intervention: ["capecitabine", "docetaxel", "epirubicin", "cyclophosphamide"],
   comparator: ["docetaxel", "fluorouracil", "epirubicin", "cyclophosphamide"],
   outcome: { endpoint: "distant-disease-free-survival" },
-  statement: "In CBCSG010 (early triple-negative breast cancer after primary surgery), the capecitabine regimen favoured 5-year distant disease-free survival versus the fluorouracil regimen (89.8% versus 84.2%; hazard ratio 0.63, 95% CI 0.39 to 1.0; P = 0.048), with an upper confidence limit reaching 1.0 at the precision printed.",
+  statement: "In CBCSG010 (early triple-negative breast cancer after primary surgery), the capecitabine regimen favoured 5-year distant disease-free survival versus the docetaxel plus fluorouracil, epirubicin and cyclophosphamide regimen (89.8% versus 84.2%; hazard ratio 0.63, 95% CI 0.39 to 1.0; P = 0.048), with an upper confidence limit reaching 1.0 at the precision printed.",
   evidence: [supports("wave10h-cbcsg010-ddfs", "randomized-comparison", {
     analysis: "Distant disease-free survival was a secondary endpoint in the modified intention-to-treat analysis.",
     imprecise: "The upper confidence limit was printed as 1.0.",
@@ -198,7 +198,7 @@ tnbc.claims.push({
   id: "wave10h-tnbc-positive-ctdna-survival-search", kind: "absence",
   situation: { ...RESIDUAL_AFTER_IO, ctdna: ["detected"] },
   outcome: { endpoint: "overall-survival" },
-  statement: "The registry search found no established survival benefit from starting treatment solely because circulating tumour DNA was detected after treatment for early triple-negative breast cancer.",
+  statement: "In a ClinicalTrials.gov search, no trial established a survival benefit from starting treatment solely because circulating tumour DNA was detected after treatment for early triple-negative breast cancer.",
   searches: [registrySearch(
     '("circulating tumor DNA" OR ctDNA OR "molecular residual disease") AND ("triple negative" OR TNBC) AND (niraparib OR sacituzumab OR tislelizumab OR camrelizumab)',
     10, ["NCT04915755", "NCT04434040"],

@@ -1022,8 +1022,19 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       ) : !items.length ? (
         <Empty>
           {data.truncated
-            ? "No matches found within the first 1,024 search candidates. Add a Cancer, Subtype, or Drug filter to search all claims completely. "
-            : "No claims match this filter combination. "}
+            ? data.truncationReason === "scan"
+              ? "Reached the 3,500-row scan window for this compound filter combination without reaching this page. Add a Cancer or Slice filter to browse all matching claims. "
+              : "No matches found within the search candidate window (up to 1,024 rows). Add a Cancer or Slice filter to search all claims completely. "
+            : offset > 0 && totalMatched > 0
+              ? `This page is past the end of the ${count(totalMatched)} matching claims. `
+              : "No claims match this filter combination. "}
+          {offset > 0 && (
+            <>
+              <button type="button" className="text" onClick={() => setParams({ offset: undefined })}>
+                Back to page 1
+              </button>{" "}
+            </>
+          )}
           {hasAnyFilter && (
             <button type="button" className="text" onClick={clearAll}>
               Reset filters

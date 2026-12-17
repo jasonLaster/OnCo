@@ -220,7 +220,7 @@ function tableClaim(r: Result): Detail {
   const phase = post ? "adjuvant phase after surgery" : r.id.startsWith("p88-early-") ? "combined neoadjuvant and adjuvant phases" : "first-line metastatic treatment";
   const limit = post ? "post" : r.source.location.includes("Immune-mediated") ? "immune" : r.endpointDefinition ? "doseMod" : "trialSafety";
   const fmtArm = (g: typeof a) =>
-    g.numerator != null ? `${g.percent}% (${g.numerator === 1 ? "1 event" : `${g.numerator} events`})` : `${g.percent}%`;
+    g.numerator != null ? `${g.percent}% (${g.numerator === 1 ? "1 patient" : `${g.numerator} patients`})` : `${g.percent}%`;
   return [endpoint, limit, `In the ${trialName} Asia subgroup (triple-negative breast cancer, ${phase}), the reported rates for ${label} were ${fmtArm(a)} with pembrolizumab and ${fmtArm(b)} with placebo.`];
 }
 

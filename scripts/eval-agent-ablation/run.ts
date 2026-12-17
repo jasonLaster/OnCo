@@ -1,0 +1,92 @@
+/** bun run scripts/eval-agent-ablation/run.ts --limit 1 --arms bare,full-graph --model haiku */
+import { execFile } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs, promisify } from "node:util";
+import { z } from "zod";
+import { arms, type Arm } from "./mcp-server";
+import { tasks, type Task } from "./tasks";
+import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
+
+const prompt = "Answer the research question concisely in English. Use the provided evidence tools if available to verify your answer. Distinguish evidence from inference and state uncertainty. Cite only identifiers you can verify. Use PMID or NCT prefixes. Never guess.";
+const server = fileURLToPath(new URL("./mcp-server.ts", import.meta.url));
+const execute = promisify(execFile);
+
+export function cliArgs(arm: Arm, model: string, log: string, question: string) {
+  const mcpServers = arm === "bare" ? {} : {
+    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log] },
+  };
+  return ["-p", "--model", model, "--tools", "", "--strict-mcp-config", "--mcp-config",
+    JSON.stringify({ mcpServers }), "--allowedTools", "mcp__onco__*", "--no-session-persistence",
+    "--restricted", "--no-chrome", "--setting-sources", "", "--disable-slash-commands", "--output-format", "json",
+    "--system-prompt", prompt, "--", question];
+}
+
+const response = z.object({
+  result: z.string().trim().min(1), is_error: z.literal(false), total_cost_usd: z.number(),
+  usage: z.record(z.string(), z.unknown()), num_turns: z.number(), duration_ms: z.number(),
+});
+
+async function runOne(task: Task, arm: Arm, model: string, root: string, out: string) {
+  const key = arm + "-" + task.id;
+  const cwd = join(root, "sandbox", key);
+  mkdirSync(cwd, { recursive: true, mode: 0o700 });
+  const log = join(out, key + ".jsonl");
+  const base = { id: task.id, category: task.category, arm, model, question: task.question };
+  // Local Claude login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
+  const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
+    .map(k => [k, process.env[k]]));
+  try {
+    const { stdout } = await execute("claude", cliArgs(arm, model, log, task.question), {
+      cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
+    });
+    const parsed = response.safeParse(JSON.parse(stdout));
+    if (!parsed.success) throw new Error("Invalid Claude response");
+    const data = parsed.data;
+    const audit = existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").map(row => JSON.parse(row)) : [];
+    return { ...base, error: undefined, ...data, grade: gradeAnswer(task, data.result), toolCalls: audit.length,
+      toolErrors: audit.filter(r => r.isError).length, audit: audit.length ? log : null };
+  } catch (e) {
+    // ChildProcess errors include the full command. Do not copy environment or stderr into reports.
+    const code = e && typeof e === "object" && "code" in e ? String(e.code) : "invalid output";
+    return { ...base, toolCalls: undefined, error: "Claude invocation failed (" + code + ")", grade: gradeAnswer(task, "") };
+  }
+}
+
+async function main() {
+  const { values: v } = parseArgs({ options: {
+    model: { type: "string", default: "haiku" }, arms: { type: "string", default: arms.join(",") },
+    limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
+  } });
+  const model = z.enum(["haiku", "sonnet", "opus"]).parse(v.model);
+  const selected = [...new Set(v.arms!.split(",").map(a => z.enum(arms).parse(a)))];
+  const limit = z.coerce.number().int().positive().parse(v.limit ?? tasks.length);
+  const concurrency = z.coerce.number().int().positive().parse(v.concurrency);
+  const root = mkdtempSync("/tmp/onco-ablation-run-" + Date.now() + "-");
+  const out = v.out ? resolve(v.out) : join(root, "output");
+  mkdirSync(out, { recursive: true, mode: 0o700 });
+  const jobs = tasks.slice(0, limit).flatMap(task => selected.map(arm => ({ task, arm })));
+  for (const file of ["results.json", "REPORT.md", ...jobs.map(j => j.arm + "-" + j.task.id + ".jsonl")]) {
+    if (existsSync(join(out, file))) throw new Error("Output already exists. Choose a fresh --out directory.");
+  }
+  const { stdout: revision } = await execute("git", ["rev-parse", "HEAD"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
+  const results: Awaited<ReturnType<typeof runOne>>[] = [];
+  let next = 0;
+  console.log("Output", out);
+  async function worker() {
+    while (next < jobs.length) {
+      const index = next++;
+      const { task, arm } = jobs[index];
+      const r = results[index] = await runOne(task, arm, model, root, out);
+      console.log(arm, task.id, r.error ?? (r.grade.overallPass ? "PASS" : "FAIL"), r.toolCalls ?? 0, "calls");
+      const done: Result[] = results.filter(Boolean);
+      writeFileSync(join(out, "results.json"), JSON.stringify({ revision: revision.trim(), model, results: done, summary: summarizeRun(done) }, null, 2) + "\n");
+      writeFileSync(join(out, "REPORT.md"), report(done, model));
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
+  if (results.some(r => r.error)) process.exitCode = 1;
+}
+
+if (process.argv[1]?.endsWith("/run.ts")) void main();

@@ -1449,6 +1449,7 @@ export function numericText(text: string, decimalSeparator?: ","): string {
     .replace(/(?<!\d[.,])\b\d{1,3}(?:[\u00a0\u2008\u2009\u202f]\d{3})+\b/g, n => n.replace(/\s/g, ""))
     .normalize("NFKC")
     .replace(/\bno (?=dose-limiting toxicities\b|serious adverse events or TLTs\b)/gi, "0 ")
+    .replace(/\babsence of (?=(?:reported )?(?:protocol-defined )?dose-limiting toxicities\b)/gi, "0 ")
     // Toxicity grades printed as Roman numerals: "grade III-IV", "grade III+".
     .replace(/\b(grades?\s+)(IV|I{1,3}|V)((?:\s*(?:-|–|to|or)\s*(?:IV|I{1,3}|V))?)(?![A-Za-z])/gi,
       (_, grade, low, rest) => grade + ROMAN[low.toUpperCase()] + rest.replace(/\b(?:IV|I{1,3}|V)\b/gi, (r: string) => String(ROMAN[r.toUpperCase()])))
@@ -1647,7 +1648,7 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
       (noSafetyEvent.test(result.source.text) || noCount.test(result.source.text) ||
         noGenomicHit.test(result.source.text) || noneObserved.test(result.source.text))) return;
     if (n === 0 && ["n", "nWithDlt", "events", "numerator", "percent"].includes(key) &&
-      /\b(?:no (?:patients|DLT|objective response|(?:unexpected or )?(?:cardiac|treatment-related) deaths|drug-related side effects)|absent in all)\b/i.test(text)) return;
+      /\b(?:no (?:patients|DLT|objective responses?|(?:unexpected or )?(?:cardiac|treatment-related) deaths|drug-related side effects)|absent in all)\b/i.test(text)) return;
     if (key === "nWithDlt" && n === 0 && typeof row.level === "string") {
       // Some tables enumerate the affected patients by dose level in footnotes.
       const levels = [...text.matchAll(/\bpatient \w+ \((DL\d+)\)/g)].map(m => m[1]);

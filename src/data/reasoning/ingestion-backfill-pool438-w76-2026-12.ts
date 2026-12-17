@@ -10,8 +10,9 @@ import { definePool } from "./ingestion-pool";
 // - PMID 40522144 (PMC12402790; Srinivasan et al., Clin Cancer Res 2025; NCT04106492 / SQ3370-001): preclinical
 //   murine/canine evaluation and first-in-human phase 1 dose-escalation trial of click-activated doxorubicin prodrug
 //   SQ3370 in 38 adults with locally advanced or metastatic solid tumours (74% sarcoma, 79% metastatic). The declared
-//   primary safety/RP2D endpoint and pooled phase 1 grade >=3 hematologic TEAE rates are bound to soft-tissue-sarcoma
-//   via a union population binding with an explicit cancer applicability note and open no-control defeaters. Disease
+//   primary safety result (reported DLTs), objective responses and pooled phase 1 grade >=3 hematologic TEAE rates
+//   use a union population binding with an explicit cancer applicability note and open no-control defeaters.
+//   The RP2D multiple provides dose context only and stays unbound. Disease
 //   control rates, stable-disease durations, all-cause discontinuation, cumulative exposure, the by-volume TEAE table,
 //   exploratory multiplex IHC biomarker associations, and murine/canine preclinical results stay unbound at paper level.
 
@@ -31,12 +32,16 @@ const pooledBinding = {
   regimen: sq3370Regimen,
 };
 
-const pooledSafetyClaim = {
-  kind: "safety" as const,
+const pooledClaim = {
   situation: sarcoma,
   intervention: ["sq3370"],
   comparator: [],
   regimen: sq3370Regimen,
+};
+
+const pooledSafetyClaim = {
+  ...pooledClaim,
+  kind: "safety" as const,
   outcome: { endpoint: "adverse-event" as const, timeOrigin: "start-of-treatment" as const },
 };
 
@@ -78,8 +83,15 @@ export const pool438 = definePool({
       ],
       bindings: [
         {
-          result: "p438-sq3370-rp2d",
+          result: "p438-sq3370-dlt",
           endpoint: "adverse-event",
+          ...pooledBinding,
+          intervention: [...pooledBinding.intervention],
+          comparator: [...pooledBinding.comparator],
+        },
+        {
+          result: "p438-sq3370-objective-response",
+          endpoint: "objective-response",
           ...pooledBinding,
           intervention: [...pooledBinding.intervention],
           comparator: [...pooledBinding.comparator],
@@ -111,10 +123,26 @@ export const pool438 = definePool({
           ...pooledSafetyClaim,
           id: "p438-sq3370-rp2d-claim",
           statement:
-            "In the SQ3370-001 phase 1 dose-escalation trial of 38 adults with advanced solid tumours (74% sarcoma) treated across nine SQP33 dose levels from 0.38 to 15 times the conventional doxorubicin dose of 75 mg/m2 per cycle, no protocol-defined maximum tolerated dose was reached in the absence of reported dose-limiting toxicities, and 12 times the conventional doxorubicin dose was selected as the recommended phase 2 dose.",
+            "The SQ3370-001 phase 1 trial enrolled 38 adults with advanced solid tumours (74% sarcoma). Investigators reported no dose-limiting toxicities during dose escalation and did not reach the protocol-defined maximum tolerated dose. They selected a dose equivalent to 12 times the conventional doxorubicin dose for phase 2.",
           evidence: [
             {
-              result: "p438-sq3370-rp2d",
+              result: "p438-sq3370-dlt",
+              direction: "supports",
+              inference: "single-arm",
+              applicability: cancerNote,
+            },
+          ],
+        },
+        {
+          ...pooledClaim,
+          kind: "effect",
+          id: "p438-sq3370-objective-response-claim",
+          outcome: { endpoint: "objective-response", timeOrigin: "start-of-treatment" },
+          statement:
+            "In the SQ3370-001 phase 1 trial of SQ3370 in adults with advanced solid tumours, investigators saw no objective responses by the December 9, 2022 data cutoff. The main text does not say how many patients they assessed for response.",
+          evidence: [
+            {
+              result: "p438-sq3370-objective-response",
               direction: "supports",
               inference: "single-arm",
               applicability: cancerNote,
@@ -168,11 +196,20 @@ export const pool438 = definePool({
         {
           id: "p438-sq3370-rp2d-claim-no-control",
           target: { claim: "p438-sq3370-rp2d-claim" },
-          basis: { result: "p438-sq3370-rp2d" },
+          basis: { result: "p438-sq3370-dlt" },
           kind: "undercutting",
           status: "open",
           statement:
-            "This first-in-human phase 1 dose-escalation trial had no concurrent control arm, pooled nine dose levels and two SQL70 volumes across mixed solid tumours (74% sarcoma), and saw no objective responses by the December 2022 cutoff. The pharmacokinetics section prints the 12-times recommended dose ambiguously as 1,250 mg/m2 per cycle and 250 mg/m2 without specifying per day, and long-term cardiac follow-up was not yet established.",
+            "This first-in-human trial had no control group and pooled nine dose levels across different solid tumours. The main text gives no separate count of patients assessed for dose-limiting toxicity. The pharmacokinetics section lists two different amounts for the selected dose without clarifying the dosing period. Long-term cardiac safety remains uncertain.",
+        },
+        {
+          id: "p438-sq3370-objective-response-claim-no-control",
+          target: { claim: "p438-sq3370-objective-response-claim" },
+          basis: { result: "p438-sq3370-objective-response" },
+          kind: "undercutting",
+          status: "open",
+          statement:
+            "The trial had no control group and included several tumour types and dose levels. The main text gives no separate response count for people with sarcoma.",
         },
         {
           id: "p438-sq3370-g3-anemia-claim-no-control",

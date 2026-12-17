@@ -99,6 +99,47 @@ it("checks abstract quotes only against the main JATS abstract and respects numb
   expect(checkBatch({ "123": [rows[0]] }, dir).problems).toEqual(["quote-0: missing PMCID"]);
 });
 
+it("rejects invented periods and silent omissions in supporting quotes", () => {
+  const dir = mkdtempSync(join(home, "support-"));
+  writeFileSync(join(dir, "PMC456.xml"), xml.replace("Age   15\u2009years.",
+    "Age 15 years (median). All enrolled. None withdrew."));
+  const source = { section: "full-text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/", text: "All enrolled." };
+  const row = {
+    id: "study", source,
+    context: { location: "Methods", text: "Age 15 years." },
+    sourceConflict: { location: "Methods", text: "Age 15 years (median). None withdrew." },
+  };
+  expect(checkBatch({ "123": [row] }, dir)).toEqual({ matched: 1, appendices: 0, problems: [
+    "study#context: mismatch at Methods", "study#sourceConflict: mismatch at Methods",
+  ] });
+  row.context.text = "Age 15 years (median). … None withdrew.";
+  row.sourceConflict.text = "Age 15 years...None withdrew.";
+  expect(checkBatch({ "123": [row] }, dir)).toEqual({ matched: 5, appendices: 0, problems: [] });
+  row.sourceConflict.text = "Age 15 years...One withdrew.";
+  row.context.text = "…";
+  expect(checkBatch({ "123": [row] }, dir).problems).toEqual([
+    "study#context: empty quote", "study#sourceConflict[1]: mismatch at Methods",
+  ]);
+});
+
+it("checks supporting spans at their own locations even when the result is in the abstract", () => {
+  const dir = mkdtempSync(join(home, "support-locations-"));
+  writeFileSync(join(dir, "PMC456.xml"), xml.replace("</article-meta>",
+    "<abstract><p>Initial estimate.</p></abstract></article-meta>"));
+  const row = {
+    id: "study",
+    source: { section: "abstract", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/", text: "Initial estimate." },
+    context: { location: "Methods; Figure 1 caption", text: "Age 15 years. … Distribution by age." },
+    sourceConflict: { location: "Abstract, Results", text: "Initial estimate." },
+  };
+  expect(checkBatch({ "123": [row] }, dir)).toEqual({ matched: 4, appendices: 0, problems: [] });
+  row.sourceConflict.text = "Age 15 years.";
+  row.context.text = "Age 15 years. … Histogram of counts.";
+  expect(checkBatch({ "123": [row] }, dir).problems).toEqual([
+    "study#context[1]: in-figure at Figure 1 caption", "study#sourceConflict: mismatch at abstract",
+  ]);
+});
+
 it("skips supplement requests when JATS lists none and keeps inventory output valid JSON", () => {
   const message = "no supplements listed in JATS XML\n";
   const plain = cachedRun(xml, "--supplement");

@@ -21,6 +21,8 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
 - Use `npx tsx scripts/reasoning/fulltext-digest.ts --available <pmid,pmid>` and narrow searches for PMID, DOI and
   NCT ID. Read the owning record once by ID. Upgrade existing records and results in place, including IDs,
   cohorts, tests, analysis and timing. Coverage excludes unmerged work.
+- When upgrading an existing paper to full text, update its abstract-only caveat in `src/data/` in place.
+  Run `eval-corpus-consistency.ts --check` and confirm `stale: 0`.
 - Read only via the digest with `--pmid ID --pmcid PMC…`. Without a selector it prints the outline. Narrow with
   `--grep`, `--section`, `--table` or `--region`. Use `--help` for options. Save cohort `--inventory` once to a
   temporary file. Select rows by ID, showing shared headings and notes once. Keep logs and large JSON on disk.
@@ -36,6 +38,11 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
   run digest `--check "<span>"` (add `--supplement` for appendices). It has no table location, so the final
   batch check takes precedence. Compare `--abstract` with Results and counts. Preserve conflicting versions
   with `sourceConflict` on the later one. Flag contradictions and withhold unsupported directions.
+- Quote `context.text` and `sourceConflict.text` as one verbatim span or join verbatim fragments
+  with “…” to mark omissions. Never add a period where you stopped quoting or silently join non-adjacent sentences.
+- Keep printed categories such as pN3 and stage labels as printed. Add a definition only if the paper gives it.
+- When log-rank and Cox results disagree for the same contrast, extract both and document the disagreement
+  in `sourceConflict`.
 - Prefer compact `--grid --table "Table 1"`. Use `--grid --json` only to machine-parse footnote or candidate strings.
   Inspect flags. `?` marks a lead. Use `columns[].contextHeaderRow` to find the arm or unit in `headers`.
   Copy only location and text. Verify arm alignment. Paths and later headings cannot supply a `contextHeader`.
@@ -92,6 +99,10 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
 - Before Modal, always address `check-results.ts` TTE sample-size and `timeOrigin` warnings locally using the source so the `gates.test.ts` ratchets pass on the first batch.
 - `observed-proportion` and `reported-percentage` require `assessment`, even for safety.
   Omit ID and cohort for `adverse-event-table`, `diagnostic-accuracy` and `correlation`.
+- Extract explicit null results on their exact endpoint. For “no objective responses” without a denominator,
+  use `event-count` with `events: 0` and bind to `objective-response`. Never substitute enrolment for the denominator.
+- Bind reported dose-limiting toxicities to `adverse-event`. Keep the recommended dose in the statement
+  and leave the dose multiple unbound unless there is a matching dose endpoint.
 - Add a missing paper in dated `src/data/papers-*.ts`, registered in `src/data/index.ts`, with DOI, PMID,
   trial, registration, `studyRole`, sourced caveat and inbound link. Name records for their subject.
 - Use dated `src/data/paper-results-fulltext-pool<N>-<area>-<date>.json` and

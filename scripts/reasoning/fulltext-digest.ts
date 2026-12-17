@@ -178,7 +178,7 @@ function digest(xml: string, tables: ReturnType<typeof checkedArticle>["article"
 
   spaceFigureCaptions(article);
   const figures = [...article.querySelectorAll("fig")].map(f =>
-    clip(squash(`${f.querySelector("label")?.textContent ?? ""} ${f.querySelector("caption")?.textContent ?? ""}`), 140));
+    squash(`${f.querySelector(":scope > label")?.textContent ?? ""} ${f.querySelector(":scope > caption")?.textContent ?? ""}`));
   const supplements = [...article.querySelectorAll("supplementary-material")].map(s =>
     clip(squash(`${s.querySelector("label, caption > title")?.textContent ?? ""} ${s.getAttribute("xlink:href") ?? s.querySelector("media")?.getAttribute("xlink:href") ?? ""}`), 140));
   // Sections without their tables and figures, so a grep hit in prose is prose.
@@ -392,6 +392,7 @@ const help = `Usage: npx tsx scripts/reasoning/fulltext-digest.ts --pmid ID [--p
 
 With --pmid (default: outline)
   --abstract                 Print the main JATS abstract, including section headings
+  --figures                  Print all figure labels and full captions. Cached XML can use --pmcid alone.
   --grep REGEX [--max N]     Search sentences and rows (default limit 40)
   --section REGEX | --table LABEL    Repeat in order. Use "Table 2" for a label or 2 for document order.
   --inventory | --region ID  Source inventory or one region (e.g. t1.r3), with JATS breaks spaced as in --grid
@@ -411,7 +412,7 @@ async function main() {
   const { values, tokens } = parseArgs({ tokens: true, options: {
     help: { type: "boolean", short: "h" },
     grid: { type: "boolean" }, "max-rows": { type: "string" }, json: { type: "boolean" },
-    abstract: { type: "boolean" }, inventory: { type: "boolean" }, region: { type: "string" },
+    abstract: { type: "boolean" }, figures: { type: "boolean" }, inventory: { type: "boolean" }, region: { type: "string" },
     "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
     grep: { type: "string" }, section: { type: "string", multiple: true }, table: { type: "string", multiple: true },
@@ -445,9 +446,9 @@ async function main() {
     for (const id of ids) console.log([id, pmc.get(id) ?? "no-pmc", inCorpus.get(id)!.join(",") || "new"].join("\t"));
     return;
   }
-  // A cached table can be selected by PMCID alone. Require both identifiers in that XML
+  // Cached tables and figures can be selected by PMCID alone. Require both identifiers in that XML
   // before letting the usual checkedArticle path validate the document.
-  if (!values.pmid && values.pmcid && /^PMC[1-9]\d*$/.test(values.pmcid) && (values.grid || values.table)) {
+  if (!values.pmid && values.pmcid && /^PMC[1-9]\d*$/.test(values.pmcid) && (values.grid || values.table || values.figures)) {
     const dom = new JSDOM(readFileSync(join(CACHE, values.pmcid + ".xml"), "utf8"), { contentType: "text/xml" });
     const meta = dom.window.document.querySelector("article > front > article-meta");
     const id = (type: string) => meta?.querySelector(`:scope > article-id[pub-id-type="${type}"]`)?.textContent?.trim();
@@ -458,8 +459,8 @@ async function main() {
   }
   if (!values.pmid || !/^[1-9]\d*$/.test(values.pmid)) throw new Error("Expected --pmid <id> or --available <ids>");
   if (values["force-supplement"] && !values.supplement) throw Error("--force-supplement requires --supplement");
-  if (values.abstract && (values.grid || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement))
-    throw Error("--abstract can be combined with --section and --table only");
+  if ((values.abstract || values.figures) && (values.grid || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement))
+    throw Error("--abstract and --figures can be combined with each other, --section and --table only");
   if (values.grid) {
     if (values.section || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement)
       throw Error("--grid accepts table selections only");
@@ -505,16 +506,19 @@ async function main() {
     }
     return;
   }
-  if (values.abstract || values.table || values.section) {
+  if (values.abstract || values.figures || values.table || values.section) {
     // The two value arrays lose the order of interleaved selections.
     let first = true;
     for (const token of tokens) {
-      if (token.kind !== "option" || (token.name !== "abstract" && token.name !== "table" && token.name !== "section")) continue;
+      if (token.kind !== "option" || (token.name !== "abstract" && token.name !== "figures" && token.name !== "table" && token.name !== "section")) continue;
       if (!first) console.log("\n---\n");
       first = false;
       if (token.name === "abstract") {
         if (!d.abstract) throw Error(`${pmcid}: no abstract in JATS XML`);
         console.log(d.abstract);
+      } else if (token.name === "figures") {
+        if (!d.figures.length) console.log(`${pmcid}: no figures in JATS XML`);
+        for (const [i, figure] of d.figures.entries()) console.log(`[f${i + 1}] ${figure}`);
       } else if (token.name === "section") {
         const re = new RegExp(token.value, "i");
         for (const s of d.sections.filter(s => re.test(s.path))) console.log(`## ${s.path}\n${s.text}\n`);
@@ -549,7 +553,7 @@ async function main() {
   console.log(`\ntables (${d.tables.length}):`);
   for (const t of d.tables) console.log(`  ${t.label || "?"}  ${t.rows.length}×${Math.max(0, ...t.rows.map(r => r.length))}  ${clip(t.caption, 100)}`);
   console.log(`\nfigures (${d.figures.length}):`);
-  for (const f of d.figures) console.log(`  ${f}`);
+  for (const f of d.figures) console.log(`  ${clip(f, 140)}`);
   if (d.supplements.length) {
     console.log(`\nsupplements (${d.supplements.length}): verify appendix text separately`);
     for (const s of d.supplements) console.log(`  ${s}`);

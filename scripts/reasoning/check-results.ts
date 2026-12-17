@@ -16,7 +16,9 @@ let problems = 0;
 let checked = 0;
 const ids = new Map<string, string>();
 const files = process.argv.slice(2);
-if (!files.length) {
+const auditAll = !files.length;
+const tteWarnings: string[] = [];
+if (auditAll) {
   const dir = fileURLToPath(new URL("../../src/data/", import.meta.url));
   for (const name of readdirSync(dir).sort()) {
     if (/paper-results.*\.json$/.test(name)) files.push(join(dir, name));
@@ -36,6 +38,16 @@ for (const file of files) {
       }
       checked++;
       const r = parsed.data;
+      // Mirror gates.test.ts for explicit batches. The full audit includes thousands of legacy gaps.
+      if (!auditAll && (r.kind === "median-time-to-event" || r.kind === "landmark-rate" || r.kind === "restricted-mean-time"
+        || (r.kind === "relative-effect" && r.measure === "hazard-ratio"))) {
+        const hasN = typeof r.nAnalysed === "number" || ("groups" in r && r.groups.some(g =>
+          typeof g.n === "number" || ("denominator" in g && typeof g.denominator === "number")));
+        const gaps = [];
+        if (!hasN) gaps.push("missing structured n");
+        if (r.timeOrigin === "not-stated") gaps.push("timeOrigin=not-stated");
+        if (gaps.length) tteWarnings.push(`  ${where}${r.id ? " " + r.id : ""}: ${gaps.join(", ")}`);
+      }
       for (const problem of resultProblems(r)) {
         problems++;
         console.log(`${where}: ${problem}`);
@@ -48,6 +60,11 @@ for (const file of files) {
   }
 }
 if (!checked && !problems) throw new Error("No publication results to check");
-if (process.argv.length === 2) console.log(`Raw JSON audit: ${files.length} files, ${checked} schema-valid results`);
+if (auditAll) console.log(`Raw JSON audit: ${files.length} files, ${checked} schema-valid results`);
+if (tteWarnings.length) {
+  console.warn(`WARNING: ${tteWarnings.length} time-to-event (TTE) result(s) need review before Modal (advisory).`);
+  console.warn("gates.test.ts enforces strict corpus-wide ratchets on structured n (nAnalysed or arm n/denominator) and timeOrigin. Use only values the paper supports.");
+  console.warn(tteWarnings.join("\n"));
+}
 console.log(problems ? `${problems} problem(s)` : `ok: ${checked} results`);
-process.exit(problems ? 1 : 0);
+process.exitCode = problems ? 1 : 0;

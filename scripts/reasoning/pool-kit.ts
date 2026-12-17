@@ -2,6 +2,8 @@
  * Everything a full-text pool needs to know about the code, in one read of about 5,000 tokens.
  *
  *   npx tsx scripts/reasoning/pool-kit.ts
+ *   npx tsx scripts/reasoning/pool-kit.ts --slices
+ *   npx tsx scripts/reasoning/pool-kit.ts --kind relative-effect,observed-proportion
  *   npx tsx scripts/reasoning/pool-kit.ts --kind relative-effect --kind observed-proportion
  *   npx tsx scripts/reasoning/pool-kit.ts --kind continuous-summary --field groups --field difference
  *   npx tsx scripts/reasoning/pool-kit.ts --slice metastatic-colorectal
@@ -18,7 +20,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { PaperResultSchema } from "../../src/lib/paper-result";
-import { DefeaterSchema, GAP_KEYS, type ClaimInput, type Cohort, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
+import { DefeaterSchema, ENDPOINTS, GAP_KEYS, type ClaimInput, type Cohort, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
 import { INFERENCES } from "../../src/lib/reasoning/inferences";
 import { interventionKey } from "../../src/lib/reasoning/intervention";
 import { DIMENSIONS, SituationOrUnionSchema, describeSituation, situationBranches, situationDimensions, type SituationOrUnion } from "../../src/lib/reasoning/situation";
@@ -112,7 +114,7 @@ type Wiring = {
   bindings: readonly ResultBindingInput[];
 };
 
-// Keep whole IDs, in registry order (the original trial cohorts come first).
+// Keep whole IDs in the supplied order.
 // A slice can have more than 7 KB of IDs alone, so show counts and allow lookup.
 function compactList(items: string[], budget: number, total: number) {
   if (!items.length && total) return `(0 matching of ${total} total)`;
@@ -126,6 +128,14 @@ function compactList(items: string[], budget: number, total: number) {
 }
 
 type Preset = { name: string; situation: SituationOrUnion };
+
+// One index per slice. Check against namedSlices in tests so discovery needn't load every pool.
+function sliceIds() {
+  const dir = resolve("src/data/reasoning");
+  return readdirSync(dir, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && existsSync(join(dir, entry.name, "index.ts")))
+    .map(entry => entry.name).sort();
+}
 
 // Read evaluated exports so spreads, factory calls and eligibility unions retain their actual values.
 export async function sliceGuide(name: string, slice: Wiring, match = "") {
@@ -144,10 +154,12 @@ export function describeSlice(name: string, slice: Wiring, match = "", presets: 
   const { cohorts, claims, bindings } = slice;
   const situations = [...bindings.flatMap(b => situationBranches(b.population)), ...claims.map(c => c.situation)];
   const keys = situationDimensions(...situations, ...presets.flatMap(p => situationBranches(p.situation)));
-  const examples = presets.map(p => p.name + ": " + describeSituation(p.situation)).join("\n");
   const query = match.toLowerCase();
-  const ids = cohorts.filter(c => c.id.includes(query) || c.trial?.includes(query) ||
-    c.description.toLowerCase().includes(query)).map(c => c.id);
+  const matches = cohorts.filter(c => c.id.includes(query) || c.trial?.includes(query) ||
+    c.description.toLowerCase().includes(query));
+  // Give more studies room on the shorter list. Preserve registry order within each tier and for --match.
+  if (!query) matches.sort((a, b) => Number(!!a.containedIn) - Number(!!b.containedIn));
+  const ids = matches.map(c => c.id);
   const allTokens = new Set([...bindings, ...claims].flatMap(row =>
     [...(row.intervention ?? []), ...(row.comparator ?? [])].map(interventionKey)));
   const tokens = [...allTokens].filter(token => token.toLowerCase().includes(query));
@@ -155,18 +167,29 @@ export function describeSlice(name: string, slice: Wiring, match = "", presets: 
     "slice " + name,
     "situation keys: cancer (corpus ID) and allowed values",
     ...keys.map(key => key + ": " + DIMENSIONS[key].join("|")),
-    ...(examples ? ["presets (cancer first)", examples] : []),
     "example: " + (situations.length ? JSON.stringify(situations[0]) : "(none)"),
+    "ENDPOINTS (readings and bindings): " + ENDPOINTS.join(" "),
+    "PaperResult.endpoint is free-form. Use observation for comparatorKind or a typed intervention, never as an endpoint ID.",
     "applicability (actual gaps only): " + GAP_KEYS.join(" "),
     "Warning: use a situation key in applicability only if binding.population differs from claim.situation on that key. Otherwise put the note in defeater text to avoid stale keys in gates.test.ts.",
     "applicability (actual doubts only): " + doubtKeys().join(" "),
     "defeater kinds: " + DefeaterSchema.shape.kind.options.join(" "),
     "Use --match TEXT to filter cohorts (ID, trial, description) and intervention tokens.",
   ].join("\n");
-  // Keep the original sheet budget, with up to 2 KB extra for the new preset lines.
-  const available = 3900 + Math.min(2000, Buffer.byteLength(examples)) - Buffer.byteLength(guide);
+  // Keep the original sheet budget, with up to 2 KB extra for presets. If the full descriptions
+  // crowd out the IDs, list every name and let --match expand a whole preset without truncation.
+  const describePreset = (p: Preset) => p.name + ": " + describeSituation(p.situation);
+  const examples = presets.map(describePreset).join("\n");
+  const budget = 3900 + Math.min(2000, Buffer.byteLength(examples));
+  let presetText = examples ? "\npresets (cancer first)\n" + examples : "";
+  if (examples && Buffer.byteLength(guide + presetText) > budget - 200) {
+    const selected = presets.find(p => p.name.toLowerCase() === query);
+    presetText = "\npresets (Use --match NAME to expand: " + presets.map(p => p.name).join(" ") + ")";
+    if (selected) presetText += "\n" + describePreset(selected);
+  }
+  const available = budget - Buffer.byteLength(guide + presetText);
   const arms = compactList(tokens, available * 0.45, allTokens.size);
-  return [guide, "cohort IDs " + compactList(ids, available - Buffer.byteLength(arms), cohorts.length),
+  return [guide + presetText, "cohort IDs " + compactList(ids, available - Buffer.byteLength(arms), cohorts.length),
     "intervention/comparator " + arms].join("\n");
 }
 
@@ -210,7 +233,8 @@ export function kit() {
 
 const help = `Usage: npx tsx scripts/reasoning/pool-kit.ts [options]
   No options                  Print the pool guide and examples
-  --kind KIND [--field NAME]  Show result fields or a specific input schema
+  --kind KIND[,KIND] [--field NAME]  Show result fields or a specific input schema
+  --slices                    List all slice IDs
   --slice NAME [--match TEXT] Show slice details and filter cohorts and interventions
   -h, --help                  Show this help
 Repeat --kind, --field or --slice to request more than one.`;
@@ -218,17 +242,20 @@ Repeat --kind, --field or --slice to request more than one.`;
 async function main() {
   const { values } = parseArgs({ options: { help: { type: "boolean", short: "h" },
     kind: { type: "string", multiple: true }, field: { type: "string", multiple: true },
-    slice: { type: "string", multiple: true }, match: { type: "string" } } });
+    slices: { type: "boolean" }, slice: { type: "string", multiple: true }, match: { type: "string" } } });
   if (values.help) return console.log(help);
   if (values.field && !values.kind) throw Error("--field requires --kind");
   if (values.match && !values.slice) throw Error("--match requires --slice");
-  const sections = values.kind?.map(kind => describeKind(kind, values.field)) ?? [];
+  const sections = values.slices ? sliceIds() : [];
+  for (const kinds of values.kind ?? []) {
+    for (const kind of kinds.split(",")) sections.push(describeKind(kind.trim(), values.field));
+  }
   if (values.slice) {
     // Include previous pools, but keep the corpus out of --kind and --field.
     const { namedSlices } = await import("../../src/data/reasoning/index");
     for (const name of values.slice) {
       const entry = namedSlices.find(([key]) => key === name);
-      if (!entry) throw Error("Unknown slice " + name);
+      if (!entry) throw Error("Unknown slice " + name + ". Use --slices to list valid IDs.");
       sections.push(await sliceGuide(name, entry[1] as Wiring, values.match));
     }
   }

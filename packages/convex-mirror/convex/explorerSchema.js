@@ -30,6 +30,9 @@ export const claimFacetFields = {
   settingAliases: v.optional(v.array(v.string())),
   isSingleArmDesign: v.optional(v.boolean()),
   substantiveOpenDefeatersCount: v.optional(v.number()),
+  hasTypedAssumptions: v.optional(v.boolean()),
+  assumptionsJson: v.optional(v.string()),
+  compositionsJson: v.optional(v.string()),
 };
 
 export const explorerTables = {

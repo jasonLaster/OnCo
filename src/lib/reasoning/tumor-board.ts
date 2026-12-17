@@ -348,6 +348,7 @@ export type BoardVerdict = OptionComparison["verdict"] | "prerequisite-unmet";
 
 export type Prerequisite = { drug: string; status: "met" | "carried" | "unmet" | "unknown"; detail: string };
 
+/** Includes the argument-by-argument transferability advisory for the board's reconciled patient. */
 export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
   verdict: BoardVerdict;
   /** Options open for this patient that a head-to-head claim shows to have the stronger case on every count. */

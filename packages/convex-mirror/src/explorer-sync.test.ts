@@ -5,6 +5,7 @@ import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type R
 import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
 import {
   buildClaimFacetDoc,
+  buildTransferabilityIndex,
   classifySourceConflict,
   buildEdgesForEntity,
   buildEntityDoc,
@@ -567,18 +568,59 @@ describe("Explorer claim facets and read model", () => {
       expect(JSON.parse(mutation.exportArgs()).value.entries.fieldType.value.value).toEqual(fields);
       const added = ["conflictKind", "conflictAffectsEstimate"];
       if (name === "explorerClaims") added.push("interventionDrugs", "comparatorDrugs", "settingAliases",
-        "isSingleArmDesign", "substantiveOpenDefeatersCount");
+        "isSingleArmDesign", "substantiveOpenDefeatersCount", "hasTypedAssumptions", "assumptionsJson", "compositionsJson");
       for (const field of added) expect(fields[field].optional).toBe(true);
     }
   });
+
+  const from = (row: object) => ({
+    db: { query: (table: string) => ({ withIndex: () => ({ unique: () => table === "explorerClaims" ? row : null }) }) },
+  });
+
+  test("serializes and hydrates the contested capecitabine bridge and its worked composition", async () => {
+    const transferability = await buildTransferabilityIndex();
+    const { argumentGraph } = await import("../../../src/data/reasoning/index");
+    const g = argumentGraph();
+    const id = "capecitabine-effect-carries-over-after-io";
+    const doc = buildClaimFacetDoc("tnbc-residual", id, "rev", g.claims.get(id)!, { ...lookups, transferability });
+    expect(doc).toMatchObject({
+      hasTypedAssumptions: true, isExtrapolated: true, extrapolatedFrom: "Bridges neoadjuvantImmunotherapy, endpoint",
+    });
+    const assumptions = JSON.parse(doc.assumptionsJson!);
+    expect(assumptions).toHaveLength(2);
+    expect(assumptions[0]).toMatchObject({
+      ...g.claims.get(id)!.assumptions![0], status: "contested", parameter: null, warrant: [],
+      untestedPer: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab",
+    });
+    expect(assumptions[0].sourceSummary).toContain("Neoadjuvant immunotherapy — Not given");
+    expect(assumptions[0].targetSummary).toContain("Neoadjuvant immunotherapy — Given");
+    expect(assumptions[1].status).toBe("unchallenged");
+    const compositions = JSON.parse(doc.compositionsJson!);
+    expect(compositions).toHaveLength(1);
+    expect(compositions[0]).toMatchObject({
+      inputId: "capecitabine-rcb2-efs-36m-composed", endpoint: "event-free-survival", timeOrigin: "randomization",
+      landmarkValue: 36, landmarkUnit: "months", baselineClaimId: "residual-after-io-prognosis",
+      baselineGroup: "Pembrolizumab plus chemotherapy", baselinePercent: 75.7, centralPercent: 85.1, standing: "contested",
+      scenarios: [
+        { kind: "central", valuePercent: 85.1 },
+        { kind: "assumption-fails", valuePercent: 75.7, assumption: { claim: id, assumption: "ratio-holds-after-io" } },
+        { kind: "ci-lower", valuePercent: 89.7 },
+        { kind: "ci-upper", valuePercent: 78.5 },
+      ],
+    });
+    expect(transferability.compositions.get(compositions[0].baselineClaimId)).toContainEqual(compositions[0]);
+    const holder = "capecitabine-ratio-carried-to-rcb2-event-free-survival";
+    expect(transferability.compositions.get(holder)).toEqual(compositions);
+    expect(g.claims.has(holder)).toBe(false);
+    expect(g.inputs.some(i => i.id === compositions[0].inputId)).toBe(false);
+    const page = await searchClaims._handler(from(doc), { claimKey: doc.claimKey });
+    expect(page.items[0]).toMatchObject({ hasTypedAssumptions: true, assumptions, compositions });
+  }, 120_000);
 
   test("searchClaims matches broad settings and comparator drugs, hydrates both generations of rows", async () => {
     const doc = build({
       intervention: ["nivolumab"], comparator: ["carboplatin"], situation: { phase: "metastatic-first-line" },
       evidence: [{ result: "different p-value" }],
-    });
-    const from = (row: object) => ({
-      db: { query: (table: string) => ({ withIndex: () => ({ unique: () => table === "explorerClaims" ? row : null }) }) },
     });
     const page = await searchClaims._handler(from(doc), { claimKey: doc.claimKey, setting: "first-line", drug: "carboplatin" });
     expect(page.items[0]).toMatchObject({
@@ -592,6 +634,9 @@ describe("Explorer claim facets and read model", () => {
     const old = await searchClaims._handler(from(legacy), { claimKey: doc.claimKey, setting: "metastatic" });
     expect(old.items[0].interventionDrugs).toBeUndefined();
     expect(old.items[0].drugs).toEqual(doc.drugs);
+    expect(old.items[0]).toMatchObject({ hasTypedAssumptions: false, assumptions: [], compositions: [] });
+    const malformed = await searchClaims._handler(from({ ...doc, assumptionsJson: "{", compositionsJson: "null" }), { claimKey: doc.claimKey });
+    expect(malformed.items[0]).toMatchObject({ assumptions: [], compositions: [] });
   });
 
   test("seeks deep first-line pages with the setting-specific stride in either sort order", async () => {

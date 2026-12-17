@@ -1,5 +1,5 @@
 import type { PaperResult } from "@/lib/paper-result";
-import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
+import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Assumption, type AssumptionRef, type AssumptionStatus, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
 import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./patient-safety";
@@ -391,6 +391,11 @@ function addDefeaterEntries(g: ArgumentGraph, claim: Claim, ledger: GradeEntry[]
 
 export type GradedArgument = { claim: string; summary: string; tier: GradeTier; independentCohorts: number; openDoubts: number };
 
+export type ArgumentTransferability =
+  | { claim: string; kind: "direct" }
+  | { claim: string; kind: "bridged"; assumptions: (AssumptionRef & { status: AssumptionStatus; failsTo: Assumption["failsTo"] })[] }
+  | { claim: string; kind: "unbridged"; gaps: (Dimension | "cancer")[]; missingClaim?: true };
+
 export type OptionComparison = {
   id: string;
   label: string;
@@ -400,6 +405,8 @@ export type OptionComparison = {
   eligibilityGaps: DimensionGap[];
   for: GradedArgument[];
   against: GradedArgument[];
+  /** Advisory only, in the order of the arguments on each side. Never used to score an option. */
+  transferability: { for: ArgumentTransferability[]; against: ArgumentTransferability[] };
   /** The most certain argument for and against; `untested` when there is none. */
   strongestFor: GradeTier;
   strongestAgainst: GradeTier;
@@ -487,10 +494,25 @@ const strongest = (args: GradedArgument[]): GradeTier =>
 
 const keySet = (xs: readonly InterventionItem[]) => [...new Set(xs.map(interventionKey))].sort().join("+");
 
-/** Whether nothing in the claim's situation contradicts the patient's: no dimension with no value in common, same cancer family. */
+/** Only outright contradictions count here. An unstated patient fact does not exclude the patient. */
+function patientGaps(g: ArgumentGraph, situation: Situation, patient: Situation): (Dimension | "cancer")[] {
+  const gaps: (Dimension | "cancer")[] = [];
+  if (cancerRelation(situation.cancer, patient.cancer, g.cancerParents) === "differs") gaps.push("cancer");
+  return gaps.concat(situationDimensions(situation).filter(d => situation[d] && dimensionRelation(situation, patient, d) === "differs"));
+}
+
 function speaksFor(g: ArgumentGraph, situation: Situation, patient: Situation): boolean {
-  if (cancerRelation(situation.cancer, patient.cancer, g.cancerParents) === "differs") return false;
-  return situationDimensions(situation).every(d => !situation[d] || dimensionRelation(situation, patient, d) !== "differs");
+  return patientGaps(g, situation, patient).length === 0;
+}
+
+function argumentTransferability(g: ArgumentGraph, patient: Situation, claim: string): ArgumentTransferability {
+  const c = g.claims.get(claim);
+  if (!c) return { claim, kind: "unbridged", gaps: [], missingClaim: true };
+  // A bridge ends at the claim's target population. It cannot be used backwards or extended to a third population.
+  const gaps = patientGaps(g, c.situation, patient);
+  if (gaps.length) return { claim, kind: "unbridged", gaps };
+  const assumptions = g.assumptionsUnder(claim).map(({ ref, status, assumption }) => ({ ...ref, status, failsTo: assumption.failsTo }));
+  return assumptions.length ? { claim, kind: "bridged", assumptions } : { claim, kind: "direct" };
 }
 
 /**
@@ -651,6 +673,7 @@ export function optionPairs(g: ArgumentGraph, model: DecisionModel, patient: Sit
 }
 
 export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation, context: EvaluationContext = {}): { model: string; options: OptionComparison[]; ranking: string[]; pairs: OptionPair[] } {
+  const advisory = (a: GradedArgument) => argumentTransferability(g, patient, a.claim);
   const graded = (args: { claim: string; summary: string; openDoubts: number; independentCohorts: number }[]): GradedArgument[] =>
     args.map(a => ({ claim: a.claim, summary: a.summary, tier: g.claims.has(a.claim) ? gradeClaim(g, a.claim).tier : "untested", independentCohorts: a.independentCohorts, openDoubts: a.openDoubts }));
   const options: OptionComparison[] = evaluateDecision(g, model, patient, context).map(o => {
@@ -666,6 +689,7 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
     return {
       id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
       for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
+      transferability: { for: forArgs.map(advisory), against: against.map(advisory) },
       independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
       openDefeaters: o.openDefeaters, uncertainties: o.uncertainties, verdict, dominatedBy: [],
     };

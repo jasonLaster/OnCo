@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { composedInputs, compositionClaims, COMPOSITION_HOLDER } from "@/data/reasoning/tnbc-residual/compositions";
-import { RESIDUAL_AFTER_IO_NO_BRCA } from "@/data/reasoning/tnbc-residual/situations";
+import { RESIDUAL_AFTER_IO_NO_BRCA, RESIDUAL_WITHOUT_IO } from "@/data/reasoning/tnbc-residual/situations";
 import { graph } from "@/lib/graph";
 import {
   allowedNumbers, ArgumentGraph, cancerParentsFrom, ClaimSchema, DefeaterSchema, ModelInputSchema, statementNumbers,
@@ -10,6 +10,7 @@ import {
 import { traceLineage, walkLineage } from "./lineage";
 import { directCitationGrade, GRADE_TIERS, type GradeTier } from "./reasoner";
 import { legacyTranslationClaims, withoutAssumption } from "./transferability";
+import { compareOptionsForBoard } from "./tumor-board";
 
 /**
  * Typed transferability assumptions, worked on the triple-negative residual-disease slice (docs/TRANSFERABILITY-ASSUMPTIONS.md).
@@ -68,6 +69,35 @@ describe("schema: typed assumptions are additive", () => {
     expect(d.target).toEqual(RATIO_AFTER_IO);
     expect(DefeaterSchema.safeParse(d).success).toBe(true);
     expect(g.defeatersOn(CARRIES).map(x => x.id)).toContain(d.id);
+  });
+});
+
+describe("advisory transferability on both sides of the decision", () => {
+  const option = "opt-tnbc-adjuvant-capecitabine";
+  const source = "capecitabine-dfs-residual-tnbc-without-io";
+  it("keeps the comparison and board verdicts while distinguishing the translation from its source", () => {
+    const comparison = g.compareOptions(model, RESIDUAL_AFTER_IO_NO_BRCA);
+    const cap = comparison.options.find(o => o.id === option)!;
+    for (const side of ["for", "against"] as const) {
+      expect(cap.transferability[side].map(a => a.claim)).toEqual(cap[side].map(a => a.claim));
+    }
+    expect(cap.transferability.for).toContainEqual({ claim: source, kind: "unbridged", gaps: ["neoadjuvantImmunotherapy"] });
+    expect(cap.transferability.for).toContainEqual({ claim: CARRIES, kind: "bridged", assumptions: [
+      { ...RATIO_AFTER_IO, status: "contested", failsTo: "no-effect" },
+      { claim: CARRIES, assumption: "dfs-benefit-points-to-survival", status: "unchallenged", failsTo: "source-does-not-apply" },
+    ] });
+    expect(cap.transferability.against).toContainEqual({ claim: "capecitabine-plus-pembrolizumab-toxicity", kind: "direct" });
+    expect(cap).toMatchObject({ verdict: "contested", dominatedBy: [] });
+    expect(comparison.ranking.slice(0, 2)).toEqual(["opt-tnbc-adjuvant-pembrolizumab", option]);
+    const board = compareOptionsForBoard(g, model, RESIDUAL_AFTER_IO_NO_BRCA);
+    expect(board.options.find(o => o.id === option)).toMatchObject({ transferability: cap.transferability, verdict: "contested", dominatedBy: [] });
+    expect(board.strata[0]).toContain(option);
+  });
+
+  it("does not use a bridge in reverse when the patient matches the source", () => {
+    const cap = g.compareOptions(model, RESIDUAL_WITHOUT_IO).options.find(o => o.id === option)!;
+    expect(cap.transferability.for).toContainEqual({ claim: source, kind: "direct" });
+    expect(cap.transferability.for).toContainEqual({ claim: CARRIES, kind: "unbridged", gaps: ["neoadjuvantImmunotherapy"] });
   });
 });
 

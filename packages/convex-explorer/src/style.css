@@ -2934,3 +2934,144 @@ main.shell:has(.claims-page) {
     min-width: 7em;
   }
 }
+
+/* Scannable claim cards: labelled estimates, evidence grouped by study, typed conflicts */
+.claims-page .estimate-callout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.claims-page .estimate-label {
+  font-family: var(--j-font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--j-muted-2);
+}
+.claims-page .estimate-value {
+  font-family: var(--j-font-mono);
+}
+.claims-page .estimate-meta {
+  font-family: var(--j-font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 400;
+  color: var(--j-muted-4);
+}
+.claims-page .estimate-callout.is-empty {
+  border-left-color: var(--j-rule-strong);
+}
+.claims-page .study-block + .study-block,
+.claims-page .more-evidence .study-block:first-child {
+  padding-top: 10px;
+  border-top: 1px solid var(--j-rule-light);
+}
+.claims-page .study-population {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--j-muted-3);
+  margin: -2px 0 8px;
+}
+.claims-page .study-block .evidence-item + .evidence-item,
+.claims-page .more-evidence .evidence-item {
+  padding-top: 8px;
+  border-top: 1px dashed var(--j-rule-light);
+}
+.claims-page .study-block .note-block,
+.claims-page .claim-defeaters .note-block {
+  padding: 7px 10px;
+  margin-bottom: 8px;
+}
+.claims-page .evidence-foot {
+  margin-bottom: 8px;
+}
+.claims-page .more-evidence {
+  margin-bottom: 8px;
+}
+.claims-page .more-evidence > .disclosure-trigger {
+  color: var(--j-ink);
+}
+.claims-page .badge-design {
+  background: var(--j-surface);
+  border-style: dashed;
+  color: var(--j-muted-2);
+}
+.claims-page .facet-tag.is-intervention {
+  color: var(--j-ink-strong);
+  border-color: var(--j-muted-4);
+  font-weight: 500;
+}
+.claims-page .facet-tag.is-comparator {
+  color: var(--j-muted-3);
+  border-style: dashed;
+}
+.claims-page .facet-vs {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--j-muted-4);
+}
+.claims-page .diff-token {
+  background: var(--j-sage-bg);
+  color: var(--j-ink-strong);
+  border-radius: 2px;
+  padding: 0 1px;
+  box-shadow: inset 0 -2px 0 var(--j-sage);
+}
+.claims-page .diff-token.is-conflict {
+  background: var(--j-conflict-bg);
+  box-shadow: inset 0 -2px 0 var(--j-conflict-ink);
+}
+.claims-page .conflict-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.claims-page .conflict-kind {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  line-height: 14px;
+  padding: 1px 6px;
+}
+.claims-page .conflict-effect {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.claims-page .defeater-row.design {
+  border: 1px dashed var(--j-rule-strong);
+}
+.claims-page .defeater-kind {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.claims-page .claim-defeaters .disclosure-block {
+  margin-bottom: 8px;
+}
+.claims-page .no-article {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--j-muted-3);
+  max-width: 420px;
+}
+.claims-page .article-row-highlight.is-focus td:first-child {
+  box-shadow: inset 3px 0 0 var(--j-sage);
+}
+.claims-page .article-row-highlight.is-conflict.is-focus td:first-child {
+  box-shadow: inset 3px 0 0 var(--j-conflict-ink);
+}
+.claims-page .article-note .claim-link {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.claims-page .article-note blockquote {
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

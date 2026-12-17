@@ -1,7 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "convex/react";
 import {
   api,
+  type ClaimDefeater,
+  type ClaimEvidenceItem,
   type ClaimFacets,
   type ClaimRow,
   type ClaimSort,
@@ -9,7 +11,24 @@ import {
   type Fields,
   type Stats,
 } from "./api";
-import { count, formatPaperResultEstimate, label, object, text } from "./format";
+import { count, estimateParts, label, object, text } from "./format";
+import { classifyConflict, diffTokens, type DiffToken } from "./conflict";
+import {
+  defeaterKind,
+  defeaterStatus,
+  drugRoles,
+  groupEvidence,
+  inferenceLabel,
+  isDesignDefeater,
+  mergeNotes,
+  mergeSettings,
+  noteKey,
+  openDefeaters,
+  quoteSummary,
+  strategyChips,
+  type MergedNote,
+  type StudyGroup as EvidenceGroup,
+} from "./claimView";
 import { annotation, annotationsFor, closedReader, evidenceFor, openAnnotation, preferred, type Annotation } from "./annotations";
 import { ArticlePane } from "./ArticlePane";
 import { FilterMenu, type FacetFilterKey, type FilterCategoryId } from "./FilterMenu";
@@ -58,11 +77,6 @@ const PRESETS: ReadonlyArray<{
 }> = [
   { title: "Breast · TNBC", icon: PresetGridIcon, params: { cancer: "breast-cancer", subtype: "triple-negative" } },
   {
-    title: "Breast · TNBC · Adjuvant",
-    icon: PresetGridIcon,
-    params: { cancer: "breast-cancer", subtype: "triple-negative", setting: "adjuvant" },
-  },
-  {
     title: "Breast · Post-neoadjuvant RCB",
     icon: PresetGridIcon,
     params: { cancer: "breast-cancer", setting: "post-neoadjuvant", rcb: "rcb-any" },
@@ -72,14 +86,12 @@ const PRESETS: ReadonlyArray<{
     icon: PresetCircleIcon,
     params: { cancer: "breast-cancer", target: "her2", payload: "dxd" },
   },
-  { title: "Breast · Metastatic", icon: PresetCircleIcon, params: { cancer: "breast-cancer", setting: "metastatic" } },
-  {
-    title: "Breast · Neoadjuvant · pCR",
-    icon: PresetCircleIcon,
-    params: { cancer: "breast-cancer", setting: "neoadjuvant", rcb: "pcr" },
-  },
   { title: "NSCLC · EGFR", icon: PresetCrossIcon, params: { cancer: "nsclc", subtype: "egfr-sensitizing" } },
-  { title: "ADC · SN-38 payload", icon: PresetPairIcon, params: { payload: "sn-38" } },
+  { title: "Colorectal · Metastatic", icon: PresetCircleIcon, params: { cancer: "colorectal", setting: "metastatic" } },
+  { title: "Prostate · mCRPC", icon: PresetCrossIcon, params: { cancer: "prostate", subtype: "mcrpc" } },
+  { title: "Melanoma", icon: PresetPairIcon, params: { cancer: "melanoma" } },
+  { title: "Myeloma", icon: PresetPairIcon, params: { cancer: "multiple-myeloma" } },
+  { title: "CLL · BTK", icon: PresetGridIcon, params: { cancer: "cll", target: "btk" } },
 ];
 
 function optionLabel(options: readonly FacetOption[] | undefined, value: string): string {
@@ -94,23 +106,43 @@ function SourceLink({ url, children = "Source ↗" }: { url: string; children?: 
   ) : null;
 }
 
+function Tokens({ tokens, conflict }: { tokens: DiffToken[]; conflict?: boolean }) {
+  return (
+    <>
+      {tokens.map((t, i) =>
+        t.changed ? (
+          <mark key={i} className={"diff-token" + (conflict ? " is-conflict" : "")}>
+            {t.text}
+          </mark>
+        ) : (
+          <Fragment key={i}>{t.text}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
 function QuotePanel({
   source,
   kicker,
   conflict,
   action,
+  tokens,
 }: {
   source: Fields;
   kicker: string;
   conflict?: boolean;
   action?: ReactNode;
+  tokens?: DiffToken[];
 }) {
   const cite = [text(source.section) && label(text(source.section)), text(source.location)].filter(Boolean).join(" · ");
   return (
     <div className={"quote-panel " + (conflict ? "is-conflict" : "is-kept")}>
       <div>
         <div className="quote-kicker">{kicker}</div>
-        <blockquote className="quote-text">{text(source.text) || "Quote unavailable"}</blockquote>
+        <blockquote className="quote-text">
+          {tokens ? <Tokens tokens={tokens} conflict={conflict} /> : text(source.text) || "Quote unavailable"}
+        </blockquote>
       </div>
       <div className="quote-footer">
         <span className="quote-cite">
@@ -136,9 +168,19 @@ function Jump({ target, primary }: { target: Annotation; primary?: boolean }) {
   );
 }
 
-function Disclosure({ summary, children }: { summary: ReactNode; children: ReactNode }) {
+function Disclosure({
+  summary,
+  children,
+  open,
+  className = "",
+}: {
+  summary: ReactNode;
+  children: ReactNode;
+  open?: boolean;
+  className?: string;
+}) {
   return (
-    <details className="disclosure-block">
+    <details className={"disclosure-block " + className} open={open}>
       <summary className="disclosure-trigger">
         <ChevronRightIcon className="chevron" />
         {summary}
@@ -148,31 +190,90 @@ function Disclosure({ summary, children }: { summary: ReactNode; children: React
   );
 }
 
+/** What was measured and when, the numbers, then who stands behind them. Never a bare number. */
+export function EstimateBlock({ body, population }: { body: Fields; population?: string }) {
+  const { label: what, value, details } = estimateParts(body);
+  if (!value && !details.length) {
+    if (!what.length) return null;
+    return (
+      <div className="estimate-callout is-empty">
+        <span className="estimate-label">{what.join(" · ")}</span>
+        <span className="estimate-meta">No numeric estimate recorded for this result</span>
+      </div>
+    );
+  }
+  return (
+    <div className="estimate-callout">
+      {what.length > 0 && <span className="estimate-label">{what.join(" · ")}</span>}
+      {value && <span className="estimate-value">{value}</span>}
+      {(details.length > 0 || population) && (
+        <span className="estimate-meta">{[...details, population].filter(Boolean).join(" · ")}</span>
+      )}
+    </div>
+  );
+}
+
+function DirectionBadge({ item }: { item: ClaimEvidenceItem }) {
+  const isDisputes = item.direction === "disputes";
+  const isIndirect =
+    !isDisputes && Object.values(item.applicability ?? {}).some(v => /indirect contextual/i.test(String(v)));
+  const text = isIndirect ? "Indirect evidence" : item.direction ? label(item.direction) : "";
+  if (!text) return null;
+  return (
+    <span className={"badge evidence-dir " + (isDisputes ? "badge-conflict" : isIndirect ? "" : "badge-sage")}>
+      {text}
+    </span>
+  );
+}
+
 function StudyLine({
   item,
   dir,
+  inference,
+  compact,
 }: {
-  item: ReturnType<typeof evidenceFor>[number];
+  item: ClaimEvidenceItem;
   dir?: ReactNode;
+  inference?: string;
+  compact?: boolean;
 }) {
   const sourceUrl = text(object(item.body?.source).url) || item.quoteUrl || "";
+  if (!item.paperTitle && !item.pmid && !item.paperId) {
+    return (
+      <p className="study-line">
+        {dir}
+        <span>{item.quoteLabel || "Quoted source"}</span>
+        {inference && <span> · {inferenceLabel(inference)}</span>}
+        {item.quoteCheckedOn && <span> · Checked {item.quoteCheckedOn}</span>}
+        {/^https?:\/\//i.test(sourceUrl) && (
+          <>
+            {" · "}
+            <SourceLink url={sourceUrl} />
+          </>
+        )}
+      </p>
+    );
+  }
   const title = item.paperTitle || (item.pmid ? `PMID ${item.pmid}` : item.resultId);
+  const year = item.paperYear ? ` (${item.paperYear})` : "";
   return (
     <p className="study-line">
       {dir}
-      {item.paperId ? (
+      {compact ? (
+        <span>This study</span>
+      ) : item.paperId ? (
         <a href={buildHash("entity", item.paperId)}>
           {title}
-          {item.paperYear ? ` (${item.paperYear})` : ""}
+          {year}
         </a>
       ) : (
         <span>
           {title}
-          {item.paperYear ? ` (${item.paperYear})` : ""}
+          {year}
         </span>
       )}
-      {item.pmid && <span> · PMID {item.pmid}</span>}
-      {item.inference && <span> · {label(item.inference)}</span>}
+      {item.pmid && !compact && <span> · PMID {item.pmid}</span>}
+      {inference && <span> · {inferenceLabel(inference)}</span>}
       {/^https?:\/\//i.test(sourceUrl) && (
         <>
           {" · "}
@@ -183,125 +284,119 @@ function StudyLine({
   );
 }
 
-function EvidenceBlock({
-  target,
-  conflicting,
-  showStudyHeader,
-  showEstimate,
-  seenApplicability,
-}: {
-  target: Annotation;
-  conflicting: Annotation;
-  showStudyHeader: boolean;
-  showEstimate: boolean;
-  seenApplicability?: Set<string>;
-}) {
-  const { item } = target;
-  const ev = item.body;
-  const estimate = ev ? formatPaperResultEstimate(ev) : "";
-  const evSource = ev ? object(ev.source) : {};
-  const evConflict = ev ? object(ev.sourceConflict) : {};
-  const hasQuote = Boolean(text(evSource.text));
-  const isQuoteOnly = !ev && Boolean(item.quoteText);
-  const hasConflict = Boolean(item.hasConflict || text(evConflict.note) || text(evConflict.text));
-  const sourceUrl = text(evSource.url) || item.quoteUrl || "";
-  const rawAppEntries = item.applicability ? Object.entries(item.applicability) : [];
-  const appEntries = seenApplicability
-    ? rawAppEntries.filter(([k, v]) => {
-        const sig = `${k}::${v.trim()}`;
-        if (seenApplicability.has(sig)) return false;
-        seenApplicability.add(sig);
-        return true;
-      })
-    : rawAppEntries;
-  const isDisputes = item.direction === "disputes";
-  const isIndirect =
-    !isDisputes &&
-    rawAppEntries.some(([, v]) => /indirect contextual/i.test(String(v)));
-  const dirLabel = isIndirect ? "Indirect evidence" : item.direction ? label(item.direction) : "";
-  const dirClass = isDisputes ? "badge-conflict" : isIndirect ? "" : "badge-sage";
-  const dir = dirLabel ? <span className={"badge evidence-dir " + dirClass}>{dirLabel}</span> : null;
-
+function Notes({ notes }: { notes: MergedNote[] }) {
   return (
-    <div className={"evidence-item" + (isDisputes ? " is-disputes" : "")}>
-      {isQuoteOnly ? (
-        <p className="study-line">
-          {dir}
-          <span>{item.quoteLabel || "Quoted source"}</span>
-          {item.inference && <span> · {label(item.inference)}</span>}
-          {item.quoteCheckedOn && <span> · Checked {item.quoteCheckedOn}</span>}
-          {/^https?:\/\//i.test(sourceUrl) && (
-            <>
-              {" · "}
-              <SourceLink url={sourceUrl} />
-            </>
-          )}
-        </p>
-      ) : (
-        (showStudyHeader || isDisputes) &&
-        (item.paperTitle || item.pmid || isDisputes) && <StudyLine item={item} dir={dir} />
-      )}
-
-      {showEstimate && estimate && (
-        <div className="estimate-callout">
-          {estimate}
-          {ev && text(ev.population) && <span className="estimate-population">{text(ev.population)}</span>}
-        </div>
-      )}
-
-      {appEntries.map(([k, v]) => (
-        <div key={k} className="note-block">
-          <span className="note-label">Applicability · {label(k)}</span>
-          {v}
+    <>
+      {notes.map(n => (
+        <div key={n.labels.join("|") + n.text} className="note-block">
+          <span className="note-label">{n.labels.join(" · ")}</span>
+          {n.text}
         </div>
       ))}
+    </>
+  );
+}
 
-      {item.overlapNote && (
+function ConflictPanel({
+  row,
+  item,
+  target,
+  conflicting,
+}: {
+  row: ClaimRow;
+  item: ClaimEvidenceItem;
+  target: Annotation;
+  conflicting: Annotation;
+}) {
+  const ev = item.body;
+  const evSource = ev ? object(ev.source) : {};
+  const evConflict = ev ? object(ev.sourceConflict) : {};
+  const keptText = text(evSource.text) || item.quoteText || "";
+  const conflictText = text(evConflict.text);
+  const note = text(evConflict.note);
+  const kind = classifyConflict(keptText, conflictText, note, item.conflictKind ?? row.conflictKind);
+  const affects = item.conflictAffectsEstimate ?? row.conflictAffectsEstimate;
+  const diff = conflictText && keptText ? diffTokens(keptText, conflictText) : null;
+  return (
+    <div className="claim-conflict">
+      <div className="note-block is-conflict">
+        <span className="note-label conflict-head">
+          <span className="badge badge-conflict conflict-kind">{kind}</span>
+          Source conflict
+          {affects != null && (
+            <span className="conflict-effect">{affects ? "· changes the estimate" : "· kept estimate unchanged"}</span>
+          )}
+        </span>
+        {note}
+      </div>
+      <div className={"conflict-grid" + (conflictText ? "" : " is-single")}>
+        <QuotePanel
+          source={{ ...evSource, text: keptText }}
+          kicker={conflictText ? "Kept source" : "Source conflict · kept source"}
+          action={<Jump target={target} primary />}
+          tokens={diff?.a}
+        />
+        {conflictText && (
+          <QuotePanel
+            source={evConflict}
+            kicker="Conflicting source"
+            conflict
+            action={<Jump target={conflicting} />}
+            tokens={diff?.b}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function EvidenceRow({
+  row,
+  item,
+  target,
+  conflicting,
+  shownNotes,
+  showPopulation,
+  badge,
+}: {
+  row: ClaimRow;
+  item: ClaimEvidenceItem;
+  target: Annotation;
+  conflicting: Annotation;
+  shownNotes: Set<string>;
+  showPopulation: boolean;
+  badge?: ReactNode;
+}) {
+  const ev = item.body;
+  const evSource = ev ? object(ev.source) : {};
+  const evConflict = ev ? object(ev.sourceConflict) : {};
+  const hasConflict = Boolean(item.hasConflict || text(evConflict.note) || text(evConflict.text));
+  const sourceUrl = text(evSource.url) || item.quoteUrl || "";
+  const notes = mergeNotes(Object.entries(item.applicability ?? {}), shownNotes);
+  for (const n of notes) shownNotes.add(noteKey(n.text));
+  const overlap = item.overlapNote && !shownNotes.has(noteKey(item.overlapNote)) ? item.overlapNote : "";
+  if (overlap) shownNotes.add(noteKey(overlap));
+  return (
+    <div className={"evidence-item" + (item.direction === "disputes" ? " is-disputes" : "")}>
+      {badge && <p className="study-line">{badge}</p>}
+      {ev && <EstimateBlock body={ev} population={showPopulation ? text(ev.population) : undefined} />}
+      <Notes notes={notes} />
+      {overlap && (
         <div className="note-block">
-          <span className="note-label">Overlap note</span>
-          {item.overlapNote}
+          <span className="note-label">Overlap</span>
+          {overlap}
         </div>
       )}
-
       {hasConflict ? (
-        <div className="claim-conflict">
-          {text(evConflict.note) && (
-            <div className="note-block is-conflict">
-              <span className="note-label">Source conflict</span>
-              {text(evConflict.note)}
-            </div>
-          )}
-          <div className={"conflict-grid" + (text(evConflict.text) ? "" : " is-single")}>
-            <QuotePanel
-              source={hasQuote ? evSource : { ...evSource, text: item.quoteText ?? "" }}
-              kicker={text(evConflict.text) ? "Kept source" : "Source conflict · kept source"}
-              action={<Jump target={target} primary />}
-            />
-            {text(evConflict.text) && (
-              <QuotePanel
-                source={evConflict}
-                kicker="Conflicting source"
-                conflict
-                action={<Jump target={conflicting} />}
-              />
-            )}
-          </div>
-        </div>
+        <ConflictPanel row={row} item={item} target={target} conflicting={conflicting} />
       ) : (
         <div className="evidence-foot">
-          {isQuoteOnly && item.quoteText ? (
-            <Disclosure summary={<>Verbatim source quote · {item.quoteLabel || "Quoted passage"}</>}>
+          {!ev && item.quoteText ? (
+            <Disclosure summary={<>Source quote · {item.quoteLabel || "quoted passage"}</>}>
               <QuotePanel source={{ text: item.quoteText, url: sourceUrl }} kicker={item.quoteLabel || "Quoted passage"} />
             </Disclosure>
-          ) : hasQuote ? (
-            <Disclosure
-              summary={
-                <>
-                  Verbatim source quote{" "}
-                  {[text(evSource.section), text(evSource.location)].filter(Boolean).join(" · ")}
-                </>
-              }
-            >
+          ) : text(evSource.text) ? (
+            <Disclosure summary={quoteSummary(text(evSource.section), text(evSource.location))}>
               <QuotePanel source={evSource} kicker="Source" />
             </Disclosure>
           ) : (
@@ -311,6 +406,101 @@ function EvidenceBlock({
         </div>
       )}
     </div>
+  );
+}
+
+const uniform = (items: ClaimEvidenceItem[], pick: (i: ClaimEvidenceItem) => string | undefined) => {
+  const values = new Set(items.map(pick));
+  return values.size === 1 ? [...values][0] : undefined;
+};
+
+function StudyBlock({
+  row,
+  group,
+  targets,
+  shownNotes,
+  compact,
+  pinned,
+}: {
+  row: ClaimRow;
+  group: EvidenceGroup;
+  targets: Annotation[];
+  shownNotes: Set<string>;
+  compact: boolean;
+  /** Rows a reader must see without a click: the first, and any that conflict or dispute. */
+  pinned: (index: number) => boolean;
+}) {
+  const first = group.items[0]!;
+  const direction = uniform(group.items, i => i.direction);
+  const inference = uniform(group.items, i => i.inference);
+  const population = uniform(group.items, i => text(i.body?.population));
+  const own = compact && (first.pmid === row.pmid || first.paperId === row.paperId) && Boolean(row.pmid || row.paperId);
+  const rowFor = (item: ClaimEvidenceItem, k: number) => {
+    const index = group.indices[k]!;
+    return (
+      <EvidenceRow
+        key={item.key || item.resultId || index}
+        row={row}
+        item={item}
+        target={targets[index]!}
+        conflicting={annotation(row, item, index, true)}
+        shownNotes={shownNotes}
+        showPopulation={!population}
+        badge={
+          (direction === undefined && item.direction) || (inference === undefined && item.inference) ? (
+            <>
+              {direction === undefined && <DirectionBadge item={item} />}
+              {inference === undefined && item.inference && <span>{inferenceLabel(item.inference)}</span>}
+            </>
+          ) : undefined
+        }
+      />
+    );
+  };
+  const shown = group.items.map((item, k) => ({ item, k })).filter(({ k }) => pinned(group.indices[k]!));
+  const hidden = group.items.map((item, k) => ({ item, k })).filter(({ k }) => !pinned(group.indices[k]!));
+  return (
+    <section className="study-block">
+      <StudyLine
+        item={first}
+        dir={direction !== undefined ? <DirectionBadge item={first} /> : undefined}
+        inference={inference}
+        compact={own}
+      />
+      {population && <p className="study-population">{population}</p>}
+      {shown.map(({ item, k }) => rowFor(item, k))}
+      {hidden.length > 0 && (
+        <Disclosure
+          className="more-evidence"
+          summary={
+            <>
+              Show {hidden.length} more evidence {hidden.length === 1 ? "row" : "rows"} from this study
+            </>
+          }
+        >
+          {hidden.map(({ item, k }) => rowFor(item, k))}
+        </Disclosure>
+      )}
+    </section>
+  );
+}
+
+function DefeaterList({ defeaters }: { defeaters: ClaimDefeater[] }) {
+  return (
+    <>
+      {defeaters.map(d => {
+        const design = d.status === "open" && isDesignDefeater(d);
+        return (
+          <div key={d.id} className={"note-block defeater-row " + (design ? "design" : d.status)} title={label(d.kind)}>
+            <span className="note-label">
+              {design ? "Design limitation" : defeaterStatus(d.status)}
+              <span className="defeater-kind"> · {defeaterKind(d.kind)}</span>
+            </span>
+            {d.statement}
+          </div>
+        );
+      })}
+    </>
   );
 }
 
@@ -331,37 +521,74 @@ export function ClaimCard({
   const evItems = evidenceFor(row);
   const targets = evItems.map((item, i) => annotation(row, item, i));
   const primary = preferred(targets);
-  const primaryItem = evItems[0];
   const hasConflict = Boolean(row.hasConflict || evItems.some(i => i.hasConflict));
+  const conflictItem = evItems.find(i => i.hasConflict || text(object(i.body?.sourceConflict).text));
+  const conflictKind =
+    conflictItem &&
+    classifyConflict(
+      text(object(conflictItem.body?.source).text) || conflictItem.quoteText || "",
+      text(object(conflictItem.body?.sourceConflict).text),
+      text(object(conflictItem.body?.sourceConflict).note),
+      conflictItem.conflictKind ?? row.conflictKind,
+    );
   const assumption = text(b?.assumption);
   const rawSearches = Array.isArray(b?.searches) ? b.searches.map(s => object(s)) : [];
-  const single = evItems.length === 1;
-  const singleEstimate = single && primaryItem?.body ? formatPaperResultEstimate(primaryItem.body) : "";
-  const singlePopulation = single && primaryItem?.body ? text(primaryItem.body.population) : "";
+  const synthesis = row.claimKind === "absence" || row.claimKind === "translation";
+  const lastChecked = rawSearches.map(s => text(s.on)).filter(Boolean).sort().at(-1);
 
-  const visibleSettings = row.settings.filter(
-    s => !(s === "adjuvant" && row.settings.some(other => other !== "adjuvant" && other.includes("adjuvant"))),
-  );
+  const visibleSettings = mergeSettings(row.settings);
   const allGenericResidual =
     row.rcb.includes("rcb-i") &&
     row.rcb.includes("rcb-ii") &&
     row.rcb.includes("rcb-iii") &&
     row.rcb.includes("residual-class-not-stated");
   const visibleRcb = allGenericResidual ? ["rcb-any"] : row.rcb.filter(r => r !== "rcb-any");
-  const openDefs = row.defeaters.filter(d => d.status === "open");
-  const seenApplicability = new Set<string>();
+  const { open: openDefs, singleArm, substantive } = openDefeaters(row);
+  const drugName = (d: string) => optionLabel(facets?.drugs, d);
+  const roles = drugRoles(row, drugName);
+  const inspect = roles.intervention[0] ?? row.drugs[0];
 
-  const facet = (key: FilterKey, dim: string, value: string, shown: string, visibleDim = false) => (
+  // Defeaters are shown on the card; a note repeating one verbatim is not shown again.
+  const shownNotes = new Set(row.defeaters.map(d => noteKey(d.statement)));
+  const groups = groupEvidence(evItems);
+  const pinned = (index: number) => {
+    const item = evItems[index]!;
+    return index === 0 || item.hasConflict || item.direction === "disputes" || Boolean(text(object(item.body?.sourceConflict).text));
+  };
+  const visibleGroups = groups.filter((g, i) => i === 0 || g.indices.some(pinned));
+  const hiddenGroups = groups.filter((g, i) => i !== 0 && !g.indices.some(pinned));
+  const hiddenResults = hiddenGroups.reduce((n, g) => n + g.items.length, 0);
+  const inlineDefeaters = row.defeaters.filter(d => d.status === "open" && !isDesignDefeater(d));
+  const otherDefeaters = row.defeaters.filter(d => !inlineDefeaters.includes(d));
+  const otherSummary = (["residual", "design", "resolved"] as const)
+    .map(kind => {
+      const n = otherDefeaters.filter(d =>
+        kind === "design" ? d.status === "open" : d.status === kind,
+      ).length;
+      if (!n) return "";
+      return kind === "residual"
+        ? `${n} accepted ${n === 1 ? "limitation" : "limitations"}`
+        : kind === "design"
+          ? `${n} design ${n === 1 ? "limitation" : "limitations"}`
+          : `${n} resolved`;
+    })
+    .filter(Boolean)
+    .join(" · ");
+
+  const facet = (key: FilterKey, dim: string, value: string, shown: string, visibleDim = false, extra = "") => (
     <button
       key={key + ":" + value}
       type="button"
-      className="facet-tag"
+      className={"facet-tag" + extra}
       onClick={() => onFilter(key, value)}
       title={`Filter by ${dim}: ${shown}`}
     >
       <strong className={visibleDim ? undefined : "sr-only"}>{dim}</strong> {shown}
     </button>
   );
+  const drugChips = [...roles.intervention, ...roles.other, ...roles.comparator].slice(0, 6);
+  const isComparator = (d: string) => roles.comparator.includes(d);
+  const marked = roles.explicit || roles.comparator.length > 0;
 
   return (
     <article className={"claim-card" + (selected ? " is-selected" : "")} data-claim={row.key}>
@@ -395,7 +622,9 @@ export function ClaimCard({
               {optionLabel(facets?.endpoints, row.endpoint)}
             </button>
           )}
-          {hasConflict && <span className="badge badge-conflict">Source conflict</span>}
+          {hasConflict && (
+            <span className="badge badge-conflict">Source conflict{conflictKind ? ` · ${conflictKind}` : ""}</span>
+          )}
           {!hasConflict && row.premiseHasConflict && (
             <span
               className="badge badge-conflict"
@@ -404,9 +633,14 @@ export function ClaimCard({
               Premise source conflict
             </span>
           )}
-          {openDefs.length > 0 && (
-            <span className="badge badge-conflict">
-              {openDefs.length} open {openDefs.length === 1 ? "defeater" : "defeaters"}
+          {singleArm && (
+            <span className="badge badge-design" title="The study had no control group. This is a property of the design, not an open dispute.">
+              No control group
+            </span>
+          )}
+          {substantive > 0 && (
+            <span className="badge badge-conflict" title={`${openDefs.length} open in total`}>
+              {substantive} open {substantive === 1 ? "defeater" : "defeaters"}
             </span>
           )}
           <a className="badge badge-mono" href={buildHash("slices", row.sliceId, { kind: "claim" })}>
@@ -416,18 +650,7 @@ export function ClaimCard({
         <span className="claim-id">{row.claimId}</span>
       </div>
 
-      {!compactStudy && single && primaryItem && primaryItem.direction !== "disputes" && (primaryItem.paperTitle || primaryItem.pmid) && (
-        <StudyLine item={primaryItem} />
-      )}
-
       <h3 className="claim-statement">{row.statement}</h3>
-
-      {singleEstimate && (
-        <div className="estimate-callout">
-          {singleEstimate}
-          {singlePopulation && <span className="estimate-population">{singlePopulation}</span>}
-        </div>
-      )}
 
       <div className="card-facets" aria-label="Claim facets">
         {row.cancer && facet("cancer", "Cancer", row.cancer, optionLabel(facets?.cancers, row.cancer))}
@@ -435,8 +658,22 @@ export function ClaimCard({
         {visibleSettings.map(v => facet("setting", "Setting", v, optionLabel(facets?.settings, v)))}
         {row.stages.map(v => facet("stage", "Stage", v, v, true))}
         {visibleRcb.map(v => facet("rcb", "RCB", v, optionLabel(facets?.rcb, v)))}
-        {row.drugs.slice(0, 6).map(v => facet("drug", "Drug", v, optionLabel(facets?.drugs, v)))}
-        {(row.strategies ?? []).map(s => (
+        {drugChips.map((v, i) => (
+          <Fragment key={"drug:" + v}>
+            {marked && isComparator(v) && !isComparator(drugChips[i - 1] ?? "") && (
+              <span className="facet-vs">vs</span>
+            )}
+            {facet(
+              "drug",
+              isComparator(v) ? "Comparator" : "Drug",
+              v,
+              drugName(v),
+              false,
+              marked ? (isComparator(v) ? " is-comparator" : roles.intervention.includes(v) ? " is-intervention" : "") : "",
+            )}
+          </Fragment>
+        ))}
+        {strategyChips(row.strategies).map(s => (
           <span key={"str:" + s} className="facet-tag is-static">
             <strong className="sr-only">Strategy</strong> {s}
           </span>
@@ -447,32 +684,59 @@ export function ClaimCard({
 
       {assumption && (
         <div className="note-block">
-          <span className="note-label">Key assumption:</span>
+          <span className="note-label">Key assumption</span>
           {assumption}
         </div>
       )}
 
-      {evItems.length > 0 && (
+      {groups.length > 0 && (
         <div className="evidence-chain">
-          {evItems.map((item, idx) => (
-            <EvidenceBlock
-              key={item.key || item.resultId || idx}
-              target={targets[idx]!}
-              conflicting={annotation(row, item, idx, true)}
-              showStudyHeader={evItems.length > 1}
-              showEstimate={!single}
-              seenApplicability={seenApplicability}
+          {visibleGroups.map(g => (
+            <StudyBlock
+              key={g.id}
+              row={row}
+              group={g}
+              targets={targets}
+              shownNotes={shownNotes}
+              compact={compactStudy}
+              pinned={pinned}
             />
           ))}
+          {hiddenGroups.length > 0 && (
+            <Disclosure
+              className="more-evidence"
+              summary={
+                <>
+                  Show {hiddenGroups.length} more {hiddenGroups.length === 1 ? "study" : "studies"}
+                  {hiddenResults > hiddenGroups.length ? ` (${hiddenResults} results)` : ""}
+                </>
+              }
+            >
+              {hiddenGroups.map(g => (
+                <StudyBlock
+                  key={g.id}
+                  row={row}
+                  group={g}
+                  targets={targets}
+                  shownNotes={shownNotes}
+                  compact={compactStudy}
+                  pinned={() => true}
+                />
+              ))}
+            </Disclosure>
+          )}
         </div>
       )}
 
       {row.premises && row.premises.length > 0 && (
         <div aria-label="Supporting premises">
           <Disclosure
+            open={synthesis}
             summary={
               <>
                 Built from {row.premises.length} {row.premises.length === 1 ? "premise" : "premises"}
+                {" · "}
+                {[...new Set(row.premises.map(p => label(p.kind).toLowerCase()))].join(", ")}
               </>
             }
           >
@@ -504,7 +768,7 @@ export function ClaimCard({
                       )}
                       {p.hasConflict && <span className="badge badge-conflict">Source conflict</span>}
                     </div>
-                    {p.applicabilityNotes.map((n, i) => (
+                    {[...new Set(p.applicabilityNotes.map(n => n.trim()))].map((n, i) => (
                       <div key={i} className="premise-caveat">
                         ↳ {n}
                       </div>
@@ -520,9 +784,11 @@ export function ClaimCard({
       {rawSearches.length > 0 && (
         <div aria-label="Registry searches">
           <Disclosure
+            open={synthesis}
             summary={
               <>
-                Verified registry {rawSearches.length === 1 ? "search" : "searches"} ({rawSearches.length})
+                Logged registry {rawSearches.length === 1 ? "search" : "searches"} ({rawSearches.length})
+                {lastChecked && <> · last checked {lastChecked}</>}
               </>
             }
           >
@@ -533,7 +799,7 @@ export function ClaimCard({
                   <div className="premise-main">
                     <div className="premise-meta">
                       {s.on && <span>Checked {text(s.on)}</span>}
-                      {s.found !== undefined && <span>{String(s.found)} hits</span>}
+                      {s.found !== undefined && <span>{String(s.found)} {s.found === 1 ? "hit" : "hits"}</span>}
                       <SourceLink url={text(s.url)}>Open query ↗</SourceLink>
                     </div>
                     {text(s.reading) && <div className="premise-reading">{text(s.reading)}</div>}
@@ -548,34 +814,44 @@ export function ClaimCard({
 
       {row.defeaters.length > 0 && (
         <div className="claim-defeaters">
-          {row.defeaters.map(d => (
-            <div key={d.id} className={"note-block defeater-row " + d.status}>
-              <span className="note-label">
-                {label(d.status)} · {label(d.kind)}
-              </span>
-              {d.statement}
-            </div>
-          ))}
+          <DefeaterList defeaters={inlineDefeaters} />
+          {otherDefeaters.length > 0 &&
+            (inlineDefeaters.length === 0 && otherDefeaters.length === 1 ? (
+              <DefeaterList defeaters={otherDefeaters} />
+            ) : (
+              <Disclosure summary={otherSummary}>
+                <DefeaterList defeaters={otherDefeaters} />
+              </Disclosure>
+            ))}
         </div>
       )}
 
       <div className="card-actions">
         <div className="action-group">
-          <button
-            type="button"
-            className="btn-primary read-article"
-            disabled={!primary}
-            title={primary ? primary.item.paperTitle || primary.item.quoteLabel : "No direct source for this claim"}
-            onClick={() => primary && openAnnotation(primary)}
-          >
-            <ArticleIcon />
-            Read in article
-          </button>
+          {primary ? (
+            <button
+              type="button"
+              className="btn-primary read-article"
+              title={primary.item.paperTitle || primary.item.quoteLabel}
+              onClick={() => openAnnotation(primary)}
+            >
+              <ArticleIcon />
+              Read in article
+            </button>
+          ) : (
+            <span className="no-article">
+              {row.premises?.length
+                ? `No article of its own: this claim is reasoned from ${row.premises.length} ${row.premises.length === 1 ? "premise" : "premises"}${rawSearches.length ? " and logged searches" : ""}.`
+                : rawSearches.length
+                  ? "No article of its own: this claim rests on the logged registry searches."
+                  : "No source article is linked to this claim."}
+            </span>
+          )}
         </div>
         <div className="action-group">
-          {row.drugs[0] && (
-            <a className="card-link" href={buildHash("entity", row.drugs[0])}>
-              Inspect {optionLabel(facets?.drugs, row.drugs[0])} →
+          {inspect && (
+            <a className="card-link" href={buildHash("entity", inspect)}>
+              Inspect {drugName(inspect)} →
             </a>
           )}
           <HistoryButton row={row} className="btn-secondary btn-sm" label="Claim history" />

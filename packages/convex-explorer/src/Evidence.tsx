@@ -29,7 +29,8 @@ function Passage({ source, title }: { source: Fields; title: string }) {
 function PaperResult({ body: b, note }: { body: Fields; note?: string | null }) {
   const conflict = object(b.sourceConflict);
   const estimate = formatPaperResultEstimate(b);
-  const subgroup = text(object(b.subgroup).definition) || text(b.subgroup);
+  // The estimate line already names the endpoint, time point, analysis, subgroup and assessment.
+  const subgroup = estimate ? "" : text(object(b.subgroup).definition) || text(b.subgroup);
   return (
     <>
       <p>
@@ -37,8 +38,8 @@ function PaperResult({ body: b, note }: { body: Fields; note?: string | null }) 
           text(b.population),
           subgroup && "Subgroup · " + subgroup,
           text(b.groupBasis),
-          text(b.analysisMethod),
-          text(b.assessment),
+          estimate ? "" : text(b.analysisMethod),
+          estimate ? "" : text(b.assessment),
           text(b.attribution),
           text(b.leadingTo),
         ]

@@ -160,7 +160,7 @@ const synthesisRow: ClaimRow = {
 };
 
 describe("claim card rendering", () => {
-  it("renders clinical facets, strategy badges, study link, estimate, applicability, source conflict, and open defeaters", () => {
+  it("renders clinical facets, strategy badges, study link, estimate, applicability, source conflict, and a design defeater", () => {
     const html = renderToStaticMarkup(<ClaimCard row={empiricalRow} facets={facets} onFilter={() => {}} />);
     expect(html).toContain("Breast cancer");
     expect(html).toContain("Triple-negative (TNBC)");
@@ -173,10 +173,15 @@ describe("claim card rendering", () => {
     expect(html).toContain("Adjuvant chemotherapy · CBCSG010 arms pooled");
     expect(html).toContain("CBCSG010 Phase III Trial (2020)");
     expect(html).toContain("PMID 32275467");
-    expect(html).toContain("both randomised groups combined 25/610");
+    expect(html).toContain("both randomised groups combined 25/610 (4.1%)");
     expect(html).toContain("Not recorded in trial.");
     expect(html).toContain("Source conflict");
-    expect(html).toContain("1 open defeater");
+    // "No control group" is a property of the design, shown as a badge, not as an open dispute.
+    expect(html).toContain("No control group");
+    expect(html).not.toContain("1 open defeater");
+    expect(html).toContain("Design limitation");
+    expect(html).toContain("Source conflict · Analysis set");
+    expect(html).toContain('<mark class="diff-token">');
     expect(html).toContain("Trial conduct");
     expect(html).toContain("Read in article");
     expect(html.match(/Jump to passage/g)).toHaveLength(2);
@@ -232,8 +237,10 @@ describe("claim card rendering", () => {
     expect(html).toContain("claimId=brt-no-randomized-timing-capecitabine");
     expect(html).toContain("cross-slice · tnbc-residual");
     expect(html).toContain("Cohort excluded concurrent pembrolizumab.");
-    expect(html).toContain("Key assumption:");
-    expect(html).toContain("Verified registry search (1)");
+    expect(html).toContain("Key assumption");
+    expect(html).toContain("Logged registry search (1) · last checked 2026-12-11");
+    // Translation cards show premises and searches open, and explain the missing article.
+    expect(html.match(/<details class="disclosure-block " open="">/g)).toHaveLength(2);
     expect(html).toContain("78 hits");
     expect(html).toContain("Open query ↗");
     expect(html).toContain("Disputes");
@@ -241,5 +248,152 @@ describe("claim card rendering", () => {
     expect(preferred(annotationsFor(richSynthesis))?.article).toBe("32101663");
     expect(html).toContain("KEYNOTE-522 abstract");
     expect(html).toContain("Pathological complete response was assessed at surgery.");
+  });
+});
+
+const adauraItem = (
+  id: string,
+  paper: 1 | 2,
+  body: Record<string, unknown>,
+  extra: Partial<ClaimRow["evidenceItems"][number]> = {},
+): ClaimRow["evidenceItems"][number] => ({
+  resultId: id,
+  key: (paper === 1 ? "42732874/" : "37272535/") + id,
+  rev: "r",
+  pmid: paper === 1 ? "42732874" : "37272535",
+  paperId: paper === 1 ? "paper-adaura-2026" : "paper-adaura-2023",
+  paperTitle: paper === 1 ? "ADAURA eight-year update" : "Overall Survival with Osimertinib",
+  paperYear: paper === 1 ? 2026 : 2023,
+  hasConflict: false,
+  direction: "supports",
+  inference: "randomized-subgroup",
+  body: {
+    endpoint: "Overall survival",
+    population: "Resected EGFR-mutant stage II to IIIA NSCLC",
+    groupBasis: "assigned-treatment",
+    ...body,
+  } as ClaimRow["evidenceItems"][number]["body"],
+  ...extra,
+});
+
+const adaura: ClaimRow = {
+  ...empiricalRow,
+  key: "nsclc-resected/nsclc-osimertinib-os-egfr-stage-ii-iiia",
+  sliceId: "nsclc-resected",
+  claimId: "nsclc-osimertinib-os-egfr-stage-ii-iiia",
+  claimKind: "effect",
+  signal: "efficacy",
+  statement: "In stage II to IIIA, 5-year overall survival was 85% with osimertinib and 73% with placebo.",
+  cancer: "nsclc",
+  subtypes: [],
+  settings: ["first-line", "metastatic", "metastatic-first-line"],
+  rcb: [],
+  stages: [],
+  targets: [],
+  payloads: [],
+  drugs: ["carboplatin", "osimertinib"],
+  strategies: ["Durvalumab · consolidation-after-chemoradiotherapy", "Focus4 registration"],
+  hasConflict: false,
+  defeaters: [
+    {
+      id: "d1",
+      kind: "undercutting",
+      status: "residual",
+      statement: "Overall survival follow-up was ongoing. Few deaths had occurred.",
+    },
+  ],
+  openDefeatersCount: 0,
+  evidenceItems: [
+    adauraItem(
+      "os-hr-2026",
+      1,
+      { kind: "relative-effect", measure: "hazard-ratio", estimate: 0.53, group: "Osimertinib", referenceGroup: "Placebo", analysis: "post-hoc", confidenceInterval: { levelPercent: 95, lower: 0.38, upper: 0.75 } },
+      {
+        applicability: {
+          immature: "The interim analysis; the final analysis reports the same comparison.",
+          superseded: "The interim analysis; the final analysis reports the same comparison.",
+          imprecise: "Overall survival follow-up was ongoing. Few deaths had occurred.",
+        },
+      },
+    ),
+    adauraItem("os-8y-2026", 1, { kind: "landmark-rate", landmark: { value: 8, unit: "years" }, groups: [{ group: "Osimertinib", percent: 74 }, { group: "Placebo", percent: 58 }] }),
+    adauraItem("os-hr-2023", 2, { kind: "relative-effect", measure: "hazard-ratio", estimate: 0.49, group: "Osimertinib", referenceGroup: "Placebo", analysis: "secondary", hypothesisTest: { pValue: 0.001, relation: "less-than" } }),
+    adauraItem("os-5y-2023", 2, { kind: "landmark-rate", landmark: { value: 5, unit: "years" }, groups: [{ group: "Osimertinib", percent: 85 }, { group: "Placebo", percent: 73 }] }),
+  ],
+};
+
+describe("scannable claim cards", () => {
+  const html = renderToStaticMarkup(<ClaimCard row={adaura} facets={facets} onFilter={() => {}} />);
+  it("prints each study, population and direction once and collapses the rest behind a disclosure", () => {
+    expect(html.match(/>ADAURA eight-year update/g)).toHaveLength(1); // plus the Read button tooltip
+    expect(html.match(/Overall Survival with Osimertinib/g)).toHaveLength(1);
+    expect(html.match(/Resected EGFR-mutant stage II to IIIA NSCLC/g)).toHaveLength(2);
+    expect(html.match(/>Supports</g)).toHaveLength(2);
+    expect(html).toContain("Show 1 more evidence row from this study");
+    expect(html).toContain("Show 1 more study (2 results)");
+    // Every block says what it measures.
+    expect(html).toContain("Overall survival · Post hoc analysis");
+    expect(html).toContain("Overall survival · At 8 years");
+    expect(html).toContain("Overall survival · At 5 years");
+    expect(html).toContain("Randomized subgroup");
+  });
+  it("merges identical notes under both labels and drops a note a defeater already says", () => {
+    expect(html).toContain("Immature data · Superseded");
+    expect(html.match(/The interim analysis; the final analysis reports the same comparison\./g)).toHaveLength(1);
+    expect(html.match(/Overall survival follow-up was ongoing\. Few deaths had occurred\./g)).toHaveLength(1);
+    expect(html).toContain("Accepted limitation");
+    expect(html).not.toContain("Residual");
+  });
+  it("merges compound settings, humanises slug strategies and hides registration bookkeeping", () => {
+    expect(html).toContain("Metastatic first line");
+    expect(html).not.toMatch(/Setting<\/strong> First line/);
+    expect(html).toContain("Durvalumab · consolidation after chemoradiotherapy");
+    expect(html).not.toContain("Focus4 registration");
+  });
+  it("points Inspect at the intervention drug, not an alphabetical comparator", () => {
+    expect(html).toContain("Inspect Osimertinib →");
+    const explicit = renderToStaticMarkup(
+      <ClaimCard
+        row={{ ...adaura, drugs: ["carboplatin", "durvalumab"], interventionDrugs: ["durvalumab"], comparatorDrugs: ["carboplatin"] }}
+        facets={facets}
+        onFilter={() => {}}
+      />,
+    );
+    expect(explicit).toContain("Inspect Durvalumab →");
+    expect(explicit).toContain('<span class="facet-vs">vs</span>');
+    expect(explicit.indexOf("is-intervention")).toBeLessThan(explicit.indexOf("is-comparator"));
+  });
+  it("counts only substantive open defeaters and explains a card with no article", () => {
+    const row: ClaimRow = {
+      ...synthesisRow,
+      substantiveOpenDefeatersCount: 2,
+      isSingleArmDesign: false,
+      defeaters: [
+        { id: "a", kind: "undermining", status: "open", statement: "The study took place in Asia." },
+        { id: "b", kind: "undercutting", status: "open", statement: "Crossover after progression." },
+      ],
+    };
+    const out = renderToStaticMarkup(<ClaimCard row={row} facets={facets} onFilter={() => {}} />);
+    expect(out).toContain("2 open defeaters");
+    expect(out).not.toContain("No control group");
+    expect(out).not.toContain("disabled");
+    expect(out).toContain("No article of its own: this claim is reasoned from 2 premises and logged searches.");
+  });
+  it("uses plain labels for inference and source quotes", () => {
+    const row: ClaimRow = {
+      ...adaura,
+      evidenceItems: [
+        adauraItem("rate", 1, {
+          kind: "observed-proportion",
+          groups: [{ group: "All", numerator: 58, denominator: 297 }],
+          source: { section: "abstract", text: "58 of 297 patients" },
+        }, { inference: "rate-description" }),
+      ],
+    };
+    const out = renderToStaticMarkup(<ClaimCard row={row} facets={facets} onFilter={() => {}} />);
+    expect(out).toContain("Observed rate");
+    expect(out).toContain("Source quote (abstract)");
+    expect(out).toContain("All 58/297 (19.5%)");
+    expect(out).not.toContain("Verbatim");
   });
 });

@@ -67,6 +67,9 @@ export type ClaimEvidenceItem = {
   quoteUrl?: string;
   quoteCheckedOn?: string;
   quoteText?: string;
+  /** Optional (newer editions): what a source conflict is about, and whether it changes the kept estimate. */
+  conflictKind?: string | null;
+  conflictAffectsEstimate?: boolean | null;
   body: Fields | null;
 };
 export type ClaimRow = Row & {
@@ -103,6 +106,17 @@ export type ClaimRow = Row & {
   defeaters: ClaimDefeater[];
   evidenceItems: ClaimEvidenceItem[];
   evidenceBody?: Fields | null;
+  /**
+   * Optional fields from newer editions. Each has a client-side fallback, so older data still renders:
+   * the design flag and substantive count separate "no control group" from a real open dispute, and the drug roles
+   * order intervention before comparator.
+   */
+  isSingleArmDesign?: boolean | null;
+  substantiveOpenDefeatersCount?: number | null;
+  interventionDrugs?: string[] | null;
+  comparatorDrugs?: string[] | null;
+  conflictKind?: string | null;
+  conflictAffectsEstimate?: boolean | null;
 };
 export type ClaimSort = "priority" | "relevance" | "newest";
 export type ClaimSearchArgs = {

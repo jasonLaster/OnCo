@@ -39,7 +39,13 @@ const article: Article = {
   ],
 };
 
-function render(text: string, paper: Article | null = article, selected = 0) {
+function render(
+  text: string,
+  paper: Article | null = article,
+  selected = 0,
+  applicability: Record<string, string> = { cohort: "Trial only" },
+  location?: string,
+) {
   const claim: ClaimRow = {
     sliceId: "slice",
     claimId: "claim",
@@ -80,11 +86,11 @@ function render(text: string, paper: Article | null = article, selected = 0) {
         rev: "1",
         direction: "supports",
         hasConflict: true,
-        applicability: { cohort: "Trial only" },
+        applicability,
         body: {
           kind: "observed-proportion",
           groups: [{ group: "all", numerator: 9, denominator: 100 }],
-          source: { text, section: "full-text" },
+          source: { text, section: "full-text", ...(location ? { location } : {}) },
           sourceConflict: { text: "The abstract reports 10 cases.", location: "Abstract", note: "Counts differ." },
         },
       },
@@ -138,5 +144,57 @@ describe("annotated article", () => {
       expect(html).toContain("all 9/100");
       expect(html).not.toContain("<mark");
     }
+  });
+  it("highlights every row of a flattened multi-row quote and attaches one note after the block", () => {
+    const multi: Article = {
+      ...article,
+      sections: [
+        {
+          id: "s0",
+          level: 1,
+          heading: "Safety",
+          blocks: [
+            {
+              type: "table",
+              id: "t2",
+              label: "Table 2",
+              headers: [["Event", "Arm A", "Arm B"]],
+              rows: [
+                ["Any grade 3/4 event", "96 (43)", "149 (67)"],
+                ["Serious event", "64 (29)", "61 (28)"],
+                ["Event leading to discontinuation", "11 (5)", "20 (9)"],
+                ["Event leading to death", "6 (3)", "8 (4)"],
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const html = render(
+      "Any grade 3/4 event 96 (43) 149 (67)\nSerious event 64 (29) 61 (28)\nEvent leading to discontinuation 11 (5) 20 (9)",
+      multi,
+      0,
+      undefined,
+      "Table 2, Event leading to discontinuation",
+    );
+    expect(html.match(/class="article-row-highlight/g)).toHaveLength(3);
+    expect(html).toContain('<tr class="article-row-highlight is-focus"><td>Event leading to discontinuation</td>');
+    expect(html.match(/article-row-note/g)).toHaveLength(1);
+    expect(html).toContain(
+      '<td>20 (9)</td></tr><tr class="article-row-note">',
+    );
+    expect(html).toContain("Matched in full text · Safety · Table 2 · 3 rows");
+    expect(html).not.toContain("pinned-quote");
+  });
+  it("keeps the stored PDF link and shows each repeated note once", () => {
+    const html = render(
+      "9 cases were reported",
+      { ...article, pdfUrl: "https://files.example/paper.pdf", pdfBytes: 2_400_000 },
+      0,
+      { immature: "Few events so far.", imprecise: "Few events so far." },
+    );
+    expect(html).toContain("PDF (2.3 MB) ↗");
+    expect(html).toContain("Immature data · Imprecise");
+    expect(html.match(/Few events so far\./g)).toHaveLength(1);
   });
 });

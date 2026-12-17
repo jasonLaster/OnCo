@@ -36,8 +36,9 @@ describe("evidence rendering", () => {
   });
   it("keeps the population and subgroup next to the estimate", () => {
     const html = renderToStaticMarkup(<EvidenceCard row={row} />);
-    expect(html).toContain("Population A · Subgroup · Group A");
-    expect(html).toContain("A 2/8");
+    expect(html).toContain("Population A");
+    expect(html).toContain("Response · Subgroup: Group A · A 2/8 (25%)");
+    expect(html.match(/Group A/g)).toHaveLength(1);
   });
   it("uses the owning entity ID and retains history access if the body is absent", () => {
     const html = renderToStaticMarkup(<EvidenceCard row={{ ...row, body: null }} />);

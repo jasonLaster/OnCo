@@ -4,9 +4,19 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { api, type Article, type ArticleTable } from "./api";
 import { closedReader, openAnnotation, type Annotation } from "./annotations";
 import { formatPaperResultEstimate, label, object, text } from "./format";
+import { mergeNotes } from "./claimView";
 import { matchPassage, type Match } from "./passageMatch";
 import { buildHash, setParams } from "./router";
 
+const where = (match: Match) =>
+  (match.approximate ? "Possible match in " : "Matched in ") +
+  match.location +
+  (match.rows && match.rows.length > 1 ? " · " + match.rows.length + " rows" : "");
+
+/**
+ * The note beside a highlighted passage. The claim card already carries the study, population and full notes, so
+ * this keeps to where the passage is, what it shows, the notes that qualify it and the way to its counterpart.
+ */
 function Callout({
   active,
   match,
@@ -20,6 +30,7 @@ function Callout({
   const estimate = item.body && formatPaperResultEstimate(item.body);
   const note = text(object(item.body?.sourceConflict).note);
   const href = text(source.url);
+  const notes = mergeNotes(Object.entries(item.applicability ?? {}));
   return (
     <aside className="article-note" aria-label="OnCo evidence">
       <div className="line">
@@ -34,14 +45,12 @@ function Callout({
             {claim.openDefeatersCount} open {claim.openDefeatersCount === 1 ? "defeater" : "defeaters"}
           </span>
         )}
-        <span className="meta">
-          {match
-            ? (match.approximate ? "Possible match in " : "Matched in ") + match.location
-            : text(source.location) || label(text(source.section))}
-        </span>
+        <span className="meta">{match ? where(match) : text(source.location) || label(text(source.section))}</span>
       </div>
       <p>
-        <a href={buildHash("claims", "", { claimKey: claim.key })}>{claim.statement}</a>
+        <a className="claim-link" href={buildHash("claims", "", { claimKey: claim.key })} title={claim.statement}>
+          {claim.statement}
+        </a>
       </p>
       {estimate && (
         <p className="estimate-callout">
@@ -60,9 +69,9 @@ function Callout({
           )}
         </>
       )}
-      {Object.entries(item.applicability ?? {}).map(([k, v]) => (
-        <p key={k}>
-          <strong>{label(k)}</strong> · {v}
+      {notes.map(n => (
+        <p key={n.labels.join("|")}>
+          <strong>{n.labels.join(" · ")}</strong> · {n.text}
         </p>
       ))}
       {(item.hasConflict || note || counterpart) && (
@@ -115,18 +124,29 @@ function Table({
             <thead>{headerRows}</thead>
             <tbody>
               {rows.map((row, i) => {
-                const hit = match?.block === table.id && match.row === i;
+                const mine = match?.block === table.id;
+                const hits = mine ? (match.rows ?? (match.row != null ? [match.row] : [])) : [];
+                const hit = hits.includes(i);
+                const focus = hit && hits.length > 1 && match?.row === i;
+                // A multi-row passage keeps its rows together and puts the note after the last of them.
+                const last = hit && i === hits[hits.length - 1];
                 return (
                   <Fragment key={i}>
-                    {hit && i > 6 && !hasRowGroups && headerRows}
-                    <tr className={hit ? "article-row-highlight" + (conflict ? " is-conflict" : "") : undefined}>
+                    {hit && i === hits[0] && i > 6 && !hasRowGroups && headerRows}
+                    <tr
+                      className={
+                        hit
+                          ? "article-row-highlight" + (focus ? " is-focus" : "") + (conflict ? " is-conflict" : "")
+                          : undefined
+                      }
+                    >
                       {row.map((cell, j) => (
                         <td key={j} {...spans?.["r" + i + "-" + j]}>
                           {cell}
                         </td>
                       ))}
                     </tr>
-                    {hit && !hasRowGroups && (
+                    {last && !hasRowGroups && (
                       <tr className="article-row-note">
                         <td colSpan={row.reduce((n, _, j) => n + (spans?.["r" + i + "-" + j]?.colSpan ?? 1), 0)}>
                           {note}
@@ -201,11 +221,13 @@ export function ArticleReader({
       : !match
         ? "Passage shown in pinned quote card"
         : (match.approximate ? "Possible match in " : "Matched in ") +
-          (match.location === "Abstract" ? "abstract" : "full text · " + match.location);
+          (match.location === "Abstract" ? "abstract" : "full text · " + match.location) +
+          (match.rows && match.rows.length > 1 ? " · " + match.rows.length + " rows" : "");
 
   function jump() {
     scrollToReaderElement(
-      scroll.current?.querySelector(".article-highlight, .article-row-highlight, .pinned-quote"),
+      scroll.current?.querySelector(".article-row-highlight.is-focus") ??
+        scroll.current?.querySelector(".article-highlight, .article-row-highlight, .pinned-quote"),
     );
   }
   useEffect(() => {
@@ -213,7 +235,7 @@ export function ArticleReader({
     else scroll.current?.scrollTo({ top: 0 });
     window.addEventListener("onco:revisit-passage", jump);
     return () => window.removeEventListener("onco:revisit-passage", jump);
-  }, [article, active.passage, active.claim.key, match?.block, match?.row]);
+  }, [article, active.passage, active.claim.key, match?.block, match?.row, match?.rows?.length]);
 
   function paragraph(p: { id: string; text: string }) {
     if (p.id !== match?.block) return <p>{p.text}</p>;

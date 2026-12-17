@@ -1,11 +1,14 @@
-import type { Article, Fields } from "./api";
+import type { Article, ArticleTable, Fields } from "./api";
 import { text } from "./format";
 
 export type Match = {
   block: string;
   location: string;
   approximate?: boolean;
+  /** The row the note attaches to: the one the recorded location names, or the first matched. */
   row?: number;
+  /** Every row a flattened multi-row table quote covers, in table order. */
+  rows?: number[];
   start?: number;
   end?: number;
 };
@@ -74,6 +77,53 @@ function fuzzy(quote: string, paragraph: string) {
 function cell(s: string) {
   return normalize(s).trim().replace(/\s+/g, "");
 }
+const compact = (s: string) => normalize(s).replace(/[\s|]+/g, "");
+
+/**
+ * A quote that flattens several rows of one table ("Any TEAE 221 (99) 219 (99)\nAny grade 3/4 TEAE 96 (43) ...")
+ * matches no single row. Find each row (or a run of its cells that starts at its label) inside the quote. It counts
+ * only if at least two rows are found and every digit of the quote lies inside a found row or header, so a changed
+ * number never matches.
+ */
+function multiRow(quote: string, table: Pick<ArticleTable, "headers" | "rows">, hint: string) {
+  if (quote.length < 20 || !/\d/.test(quote)) return;
+  const covered = new Uint8Array(quote.length);
+  const mark = (cells: string[], requireLabel: boolean) => {
+    const windows: string[] = [];
+    for (let i = 0; i < (requireLabel && cells[0]?.trim() ? 1 : cells.length); i++)
+      for (let j = cells.length; j >= i + 2; j--) windows.push(compact(cells.slice(i, j).join("")));
+    for (const w of windows.sort((a, b) => b.length - a.length)) {
+      if (w.length < 6) continue;
+      let found = false;
+      for (let at = quote.indexOf(w); at >= 0; at = quote.indexOf(w, at + 1)) {
+        const before = quote.slice(0, at),
+          after = quote.slice(at + w.length);
+        if ((/^\d/.test(w) && /[\d.]$/.test(before)) || (/[\d)%]$/.test(w) && /^[\d.]/.test(after))) continue;
+        covered.fill(1, at, at + w.length);
+        found = true;
+      }
+      if (found) return /\d/.test(w);
+    }
+    return false;
+  };
+  for (const header of table.headers) mark(header, false);
+  const hits = table.rows.flatMap((row, index) => (mark(row, true) ? [index] : []));
+  if (hits.length < 2) return;
+  for (let i = 0; i < quote.length; i++) if (/\d/.test(quote[i]!) && !covered[i]) return;
+  const coverage = covered.reduce((n, c) => n + c, 0) / quote.length;
+  if (coverage < 0.8) return;
+  // Attach the note to the row the recorded location names, if it names one.
+  let focus = hits[0]!,
+    longest = 0;
+  for (const index of hits) {
+    const name = normalize(table.rows[index]![0] ?? "").trim();
+    if (name.length > 3 && name.length > longest && hint.includes(name)) {
+      focus = index;
+      longest = name.length;
+    }
+  }
+  return { rows: hits, row: focus, approximate: coverage < 0.98 };
+}
 
 export function matchPassage(article: Pick<Article, "abstract" | "sections">, source: Fields): Match | null {
   const quote = normalize(text(source.text)).trim();
@@ -81,6 +131,7 @@ export function matchPassage(article: Pick<Article, "abstract" | "sections">, so
   const hint = normalize(text(source.section) + " " + text(source.location));
   const wanted = tableNumber(hint);
   const cells = quote.includes("|") ? quote.split("|").map(cell) : null;
+  const flat = compact(text(source.text));
   let best: Match | null = null;
   let score = 0;
   function consider(candidate: Match, rank: number) {
@@ -165,6 +216,8 @@ export function matchPassage(article: Pick<Article, "abstract" | "sections">, so
         )
           consider({ ...candidate, approximate: true }, 50 + rank);
       });
+      const rows = multiRow(flat, b, hint);
+      if (rows) consider({ block: b.id, location, ...rows }, (rows.approximate ? 45 : 90) + tableRank);
     }
   }
   return best;

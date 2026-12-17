@@ -54,7 +54,12 @@ describe("schema: typed assumptions are additive", () => {
     expect("assumptions" in parsed).toBe(false);
     const input = ModelInputSchema.parse({ id: "i", use: "u", label: "l", basis: "judgment", note: "n" });
     expect("composition" in input).toBe(false);
-    expect([...g.claims.values()].filter(c => c.id !== CARRIES && c.assumptions !== undefined)).toEqual([]);
+    const typedClaims = [...g.claims.values()].filter(c => c.assumptions !== undefined);
+    expect(typedClaims.length).toBeGreaterThanOrEqual(53);
+    expect(typedClaims.map(c => c.id)).toContain(CARRIES);
+    for (const c of g.claims.values()) {
+      if (c.assumptions === undefined) expect("assumptions" in c).toBe(false);
+    }
     expect(g.inputs.filter(i => i.composition !== undefined)).toEqual([]);
   });
 

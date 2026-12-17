@@ -3075,3 +3075,411 @@ main.shell:has(.claims-page) {
   overflow: auto;
   white-space: pre-wrap;
 }
+
+/* Typed transferability: the bridge an estimate crosses, and composed estimates shown as conditional scenarios */
+.claims-page {
+  --j-amber-bg: #fdf6ea;
+  --j-amber-border: #e6cc9c;
+  --j-amber-ink: #8a5a14;
+  --j-slate-bg: #eef2f7;
+  --j-slate-border: #c3cfdc;
+  --j-slate-ink: #45607e;
+}
+:root[data-theme="dark"] .claims-page {
+  --j-amber-bg: #2b2317;
+  --j-amber-border: #5c4626;
+  --j-amber-ink: #e6bf84;
+  --j-slate-bg: #1b2430;
+  --j-slate-border: #3a4b5f;
+  --j-slate-ink: #a9bdd4;
+}
+.claims-page .transfer-status.is-contested,
+.claims-page .badge-transfer.is-contested {
+  background: var(--j-amber-bg);
+  border-color: var(--j-amber-border);
+  color: var(--j-amber-ink);
+}
+.claims-page .transfer-status.is-qualified,
+.claims-page .badge-transfer.is-qualified {
+  background: var(--j-slate-bg);
+  border-color: var(--j-slate-border);
+  color: var(--j-slate-ink);
+}
+.claims-page .transfer-status.is-unchallenged,
+.claims-page .badge-transfer.is-unchallenged {
+  background: var(--j-sage-bg);
+  border-color: var(--j-sage-border);
+  color: var(--j-sage-ink);
+}
+.claims-page .badge-transfer:hover {
+  border-color: currentColor;
+}
+.claims-page .transfer-bridge,
+.claims-page .composed-estimate {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--j-rule-med);
+  border-left: 3px solid var(--j-slate-border);
+  border-radius: var(--j-radius-sm);
+  background: var(--j-surface);
+  scroll-margin-top: 16px;
+}
+.claims-page .transfer-bridge.is-contested {
+  border-left-color: var(--j-amber-border);
+}
+.claims-page .transfer-bridge.is-unchallenged {
+  border-left-color: var(--j-sage-border);
+}
+.claims-page .transfer-bridge:focus {
+  outline: none;
+}
+.claims-page .transfer-bridge:focus-visible {
+  outline: 2px solid var(--j-focus-ring);
+  outline-offset: 2px;
+}
+.claims-page .transfer-head,
+.claims-page .composed-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 8px;
+}
+.claims-page .transfer-title,
+.claims-page .composed-kicker {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--j-muted-2);
+}
+.claims-page .transfer-head .badge,
+.claims-page .composed-head .badge,
+.claims-page .transfer-item-head .badge {
+  font-size: 11px;
+  line-height: 14px;
+  padding: 1px 6px;
+}
+.claims-page .transfer-count {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--j-muted-4);
+}
+.claims-page .transfer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.claims-page .transfer-item + .transfer-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--j-rule-med);
+}
+.claims-page .transfer-item-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.claims-page .transfer-id {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--j-muted-3);
+}
+.claims-page .transfer-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.claims-page .transfer-end {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 8px;
+  border-radius: var(--j-radius-sm);
+  background: var(--j-excerpt-bg);
+  border: 1px solid var(--j-rule-light);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--j-ink);
+}
+.claims-page .transfer-end.is-target {
+  border-style: dashed;
+  border-color: var(--j-rule-strong);
+}
+.claims-page .transfer-end-label {
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--j-muted-4);
+}
+.claims-page .transfer-arrow {
+  align-self: center;
+  font-family: var(--j-font-mono);
+  color: var(--j-muted-3);
+}
+.claims-page .transfer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.claims-page .transfer-chip {
+  font-size: 11px;
+  line-height: 15px;
+  padding: 1px 6px;
+  border-radius: var(--j-radius-sm);
+  border: 1px solid var(--j-rule-med);
+  background: var(--j-paper);
+  color: var(--j-muted-2);
+}
+.claims-page .transfer-chip.is-kind {
+  color: var(--j-ink-strong);
+  border-color: var(--j-muted-4);
+  font-weight: 500;
+}
+.claims-page .transfer-chip.is-fails {
+  border-style: dashed;
+}
+.claims-page .transfer-statement {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--j-muted-1);
+}
+.claims-page .transfer-param {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--j-muted-2);
+  margin-bottom: 6px;
+}
+.claims-page .transfer-param-value {
+  font-family: var(--j-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--j-ink-strong);
+}
+.claims-page .transfer-param-note {
+  flex-basis: 100%;
+  color: var(--j-muted-3);
+}
+.claims-page .transfer-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 11px;
+  line-height: 16px;
+}
+.claims-page .transfer-refs-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+}
+.claims-page .transfer-ref-label {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-size: 10px;
+  color: var(--j-muted-4);
+}
+.claims-page .transfer-ref {
+  font-family: var(--j-font-mono);
+  font-size: 11px;
+  color: var(--j-muted-2);
+  text-decoration: underline;
+  text-decoration-color: var(--j-rule-strong);
+  text-underline-offset: 2px;
+}
+.claims-page .transfer-ref:hover,
+.claims-page .transfer-untested:hover {
+  color: var(--j-ink);
+  text-decoration-color: currentColor;
+}
+.claims-page .transfer-untested {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: var(--j-radius-sm);
+  border: 1px dashed var(--j-amber-border);
+  background: var(--j-amber-bg);
+  color: var(--j-amber-ink);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.claims-page .transfer-untested code {
+  font-size: 10px;
+  color: inherit;
+  min-width: 0;
+}
+.claims-page .transfer-untested-label {
+  white-space: nowrap;
+}
+.claims-page .composed-estimate {
+  border-style: dashed;
+  border-left-style: solid;
+}
+.claims-page .composed-estimate.is-contested {
+  border-left-color: var(--j-amber-border);
+}
+.claims-page .composed-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--j-ink);
+}
+.claims-page .composed-headline {
+  display: flex;
+  align-items: stretch;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+.claims-page .composed-figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 0;
+  padding: 6px 10px;
+  border-radius: var(--j-radius-sm);
+  background: var(--j-excerpt-bg);
+  border: 1px solid var(--j-rule-light);
+}
+.claims-page .composed-figure.is-central {
+  border: 1px dashed var(--j-muted-4);
+}
+.claims-page .composed-figure-label {
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--j-muted-4);
+}
+.claims-page .composed-figure-value {
+  font-family: var(--j-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--j-ink-strong);
+}
+.claims-page .composed-figure-meta {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--j-muted-3);
+}
+.claims-page a.composed-figure-meta {
+  text-decoration: underline;
+  text-decoration-color: var(--j-rule-strong);
+  text-underline-offset: 2px;
+}
+.claims-page .composed-arrow {
+  align-self: center;
+  font-family: var(--j-font-mono);
+  font-size: 16px;
+  color: var(--j-muted-3);
+}
+.claims-page .composed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 17px;
+  margin-bottom: 8px;
+}
+.claims-page .composed-table th,
+.claims-page .composed-table td {
+  padding: 5px 0;
+  border-top: 1px solid var(--j-rule-light);
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: 400;
+}
+.claims-page .composed-table thead th {
+  border-top: 0;
+  padding-top: 0;
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--j-muted-4);
+}
+.claims-page .composed-table th[scope="row"] {
+  padding-right: 12px;
+  color: var(--j-muted-1);
+}
+.claims-page .composed-table td,
+.claims-page .composed-table thead th:last-child {
+  text-align: right;
+  width: 1%;
+}
+.claims-page .composed-table td {
+  white-space: nowrap;
+}
+.claims-page .composed-table thead th:last-child {
+  min-width: 9em;
+}
+.claims-page .composed-table td {
+  font-family: var(--j-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--j-ink-strong);
+}
+.claims-page .composed-table tr.is-central td,
+.claims-page .composed-table tr.is-central .composed-scenario {
+  font-weight: 600;
+}
+.claims-page .composed-table tr.is-range th,
+.claims-page .composed-table tr.is-range td {
+  border-top-style: dashed;
+  color: var(--j-muted-2);
+}
+.claims-page .composed-kind {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--j-muted-4);
+}
+.claims-page .composed-table .transfer-ref {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 10px;
+}
+.claims-page .composed-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--j-muted-3);
+  font-style: italic;
+}
+@media (max-width: 440px) {
+  .claims-page .transfer-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .claims-page .transfer-arrow {
+    transform: rotate(90deg);
+    justify-self: start;
+    margin-left: 8px;
+  }
+  .claims-page .composed-kind {
+    display: block;
+  }
+}

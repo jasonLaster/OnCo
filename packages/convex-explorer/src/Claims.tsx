@@ -2,6 +2,8 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useState, type ReactNode
 import { useQuery } from "convex/react";
 import {
   api,
+  type ClaimAssumptionSummary,
+  type ClaimCompositionSummary,
   type ClaimDefeater,
   type ClaimEvidenceItem,
   type ClaimFacets,
@@ -14,8 +16,18 @@ import {
 import { count, estimateParts, label, object, text } from "./format";
 import { classifyConflict, diffTokens, type DiffToken } from "./conflict";
 import {
+  assumptionStatus,
+  assumptionStatusLabel,
+  bridgeSummary,
+  bridgesLabel,
+  carriesLabel,
+  compositionView,
   defeaterKind,
   defeaterStatus,
+  failsToLabel,
+  percent,
+  scenarioKindLabel,
+  transferKindLabel,
   drugRoles,
   groupEvidence,
   inferenceLabel,
@@ -505,6 +517,228 @@ function DefeaterList({ defeaters }: { defeaters: ClaimDefeater[] }) {
   );
 }
 
+const claimHref = (id: string) => buildHash("claims", "", { claimId: id });
+/** An element id for the card's bridge block; claim keys hold a slash. */
+export const bridgeAnchor = (row: Pick<ClaimRow, "key">) => "transfer-" + row.key.replace(/[^\w-]+/g, "-");
+
+function ClaimRefs({ ids, label: name, titles }: { ids: string[]; label: string; titles?: Map<string, string> }) {
+  if (!ids.length) return null;
+  return (
+    <span className="transfer-refs-group">
+      <span className="transfer-ref-label">{name}</span>
+      {ids.map(id => (
+        <a key={id} className="transfer-ref" href={claimHref(id)} title={titles?.get(id) ?? `Open claim ${id}`}>
+          {id}
+        </a>
+      ))}
+    </span>
+  );
+}
+
+function AssumptionItem({
+  a,
+  showStatus,
+  premises,
+}: {
+  a: ClaimAssumptionSummary;
+  showStatus: boolean;
+  premises: Map<string, string>;
+}) {
+  const status = assumptionStatus(a.status);
+  const source = a.sourceSummary?.trim() ?? "";
+  const target = a.targetSummary?.trim() ?? "";
+  const bridges = bridgesLabel(a.bridges ?? []);
+  const p = a.parameter;
+  return (
+    <li className={"transfer-item is-" + status}>
+      <div className="transfer-item-head">
+        <code className="transfer-id">{a.id}</code>
+        {showStatus && <span className={"badge transfer-status is-" + status}>{assumptionStatusLabel(status)}</span>}
+      </div>
+      {(source || target) && (
+        <div className="transfer-line" title={[source, target].filter(Boolean).join(" → ")}>
+          {source && (
+            <span className="transfer-end is-source">
+              <span className="transfer-end-label">From</span>
+              {source}
+            </span>
+          )}
+          <span className="transfer-arrow" aria-hidden="true">
+            →
+          </span>
+          <span className="sr-only">carried to</span>
+          {target && (
+            <span className="transfer-end is-target">
+              <span className="transfer-end-label">To</span>
+              {target}
+            </span>
+          )}
+        </div>
+      )}
+      <div className="transfer-chips">
+        <span className="transfer-chip is-kind">{transferKindLabel(a.kind)}</span>
+        {a.carries && <span className="transfer-chip">{carriesLabel(a.carries)}</span>}
+        {bridges && <span className="transfer-chip">{bridges}</span>}
+        {a.failsTo && <span className="transfer-chip is-fails">{failsToLabel(a.failsTo)}</span>}
+      </div>
+      <p className="transfer-statement">{a.statement}</p>
+      {p && (
+        <div className="transfer-param">
+          <span className="transfer-ref-label">Sets</span>
+          <span className="transfer-param-value">
+            {p.value} {p.unit}
+          </span>
+          {p.basis && <span> · {label(p.basis)}</span>}
+          {p.claim && (
+            <>
+              {" · "}
+              <a className="transfer-ref" href={claimHref(p.claim)}>
+                {p.claim}
+              </a>
+            </>
+          )}
+          {p.note && <span className="transfer-param-note">{p.note}</span>}
+        </div>
+      )}
+      {Boolean(a.from?.length || a.warrant?.length || a.untestedPer) && (
+        <div className="transfer-refs">
+          <ClaimRefs ids={a.from ?? []} label="Carried from" titles={premises} />
+          <ClaimRefs ids={a.warrant ?? []} label="Warrant" titles={premises} />
+          {a.untestedPer && (
+            <a
+              className="transfer-untested"
+              href={claimHref(a.untestedPer)}
+              title={premises.get(a.untestedPer) ?? "Open the search that found no direct test"}
+            >
+              <span className="transfer-untested-label">Untested:</span> <code>{a.untestedPer}</code> →
+            </a>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** Typed transferability assumptions: what is carried, across which differences, and what follows if it is wrong. */
+export function TransferabilityBridge({ row }: { row: ClaimRow }) {
+  const assumptions = row.assumptions ?? [];
+  if (!assumptions.length) return null;
+  const summary = bridgeSummary(assumptions);
+  const premises = new Map((row.premises ?? []).map(p => [p.id, p.statement]));
+  return (
+    <section
+      id={bridgeAnchor(row)}
+      tabIndex={-1}
+      className={"transfer-bridge is-" + summary.status}
+      aria-label="Transferability bridge"
+    >
+      <div className="transfer-head">
+        <span className="transfer-title">Transferability bridge</span>
+        <span className={"badge transfer-status is-" + summary.status}>{assumptionStatusLabel(summary.status)}</span>
+        <span className="transfer-count">
+          {summary.total} typed {summary.total === 1 ? "assumption" : "assumptions"}
+          {summary.total > 1 && <> · {summary.detail}</>}
+        </span>
+      </div>
+      <ol className="transfer-list">
+        {assumptions.map(a => (
+          <AssumptionItem key={a.id} a={a} showStatus={summary.total > 1} premises={premises} />
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export const COMPOSED_NOTE =
+  "Conditional scenario composed from baseline rate and carried ratio; not a directly measured trial rate.";
+
+function CompositionCard({ c }: { c: ClaimCompositionSummary }) {
+  const v = compositionView(c);
+  return (
+    <section className={"composed-estimate is-" + v.tone} aria-label={"Composed estimate: " + c.label}>
+      <div className="composed-head">
+        <span className="composed-kicker">Composed estimate</span>
+        {v.estimand && <span className="badge composed-estimand">{v.estimand}</span>}
+        <span className={"badge transfer-status is-" + v.tone}>{v.standing}</span>
+      </div>
+      <p className="composed-title">{c.label}</p>
+      <div className="composed-headline">
+        <div className="composed-figure is-baseline">
+          <span className="composed-figure-label">Baseline</span>
+          <span className="composed-figure-value">{percent(c.baselinePercent)}</span>
+          <a className="composed-figure-meta" href={claimHref(c.baselineClaimId)} title={c.baselineClaimId}>
+            {c.baselineGroup || c.baselineClaimId}
+          </a>
+        </div>
+        <span className="composed-arrow" aria-hidden="true">
+          →
+        </span>
+        <div className="composed-figure is-central">
+          <span className="composed-figure-label">Central scenario</span>
+          <span className="composed-figure-value">{percent(c.centralPercent)}</span>
+          <span className="composed-figure-meta">
+            if every assumption holds{v.timeOrigin ? ` · clock from ${v.timeOrigin}` : ""}
+          </span>
+        </div>
+      </div>
+      {v.scenarios.length > 0 && (
+        <table className="composed-table">
+          <caption className="sr-only">Scenarios for {c.label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Scenario</th>
+              <th scope="col">{v.estimand || "Estimate"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {v.scenarios.map((s, i) => (
+              <tr key={s.kind + i} className={"is-" + s.kind}>
+                <th scope="row">
+                  <span className="composed-kind">{scenarioKindLabel(s.kind)}</span>
+                  {noteKey(s.label) !== noteKey(scenarioKindLabel(s.kind)) && (
+                    <span className="composed-scenario">{s.label}</span>
+                  )}
+                  {s.assumption && (
+                    <a className="transfer-ref" href={claimHref(s.assumption.claim)} title={s.assumption.claim}>
+                      {s.assumption.assumption}
+                    </a>
+                  )}
+                </th>
+                <td>{percent(s.valuePercent)}</td>
+              </tr>
+            ))}
+            {v.ciRange && (
+              <tr className="is-range">
+                <th scope="row">
+                  <span className="composed-kind">Range</span>
+                  <span className="composed-scenario">Across the ratio's 95% confidence interval</span>
+                </th>
+                <td>
+                  {percent(v.ciRange[0])}–{percent(v.ciRange[1])}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      )}
+      <p className="composed-note">{COMPOSED_NOTE}</p>
+    </section>
+  );
+}
+
+/** Composed estimates the claim holds. Each is a conditional scenario, shown so it cannot pass for a trial rate. */
+export function ComposedEstimates({ row }: { row: ClaimRow }) {
+  const compositions = row.compositions ?? [];
+  if (!compositions.length) return null;
+  return (
+    <>
+      {compositions.map(c => (
+        <CompositionCard key={c.inputId} c={c} />
+      ))}
+    </>
+  );
+}
+
 export function ClaimCard({
   row,
   facets,
@@ -533,6 +767,7 @@ export function ClaimCard({
       conflictItem.conflictKind ?? row.conflictKind,
     );
   const assumption = text(b?.assumption);
+  const typed = row.assumptions?.length ? bridgeSummary(row.assumptions) : null;
   const rawSearches = Array.isArray(b?.searches) ? b.searches.map(s => object(s)) : [];
   const synthesis = row.claimKind === "absence" || row.claimKind === "translation";
   const lastChecked = rawSearches.map(s => text(s.on)).filter(Boolean).sort().at(-1);
@@ -608,10 +843,25 @@ export function ClaimCard({
               </a>
             ))}
           {row.signal === "conduct" && <span className="badge">Trial conduct</span>}
-          {row.isExtrapolated && (
-            <span className="badge badge-extrapolated" title={row.extrapolatedFrom || "Cross-trial or cross-cancer extrapolation"}>
-              Extrapolated{row.extrapolatedFrom ? ` · ${row.extrapolatedFrom}` : ""}
-            </span>
+          {typed ? (
+            <button
+              type="button"
+              className={"badge badge-button badge-transfer is-" + typed.status}
+              title={[row.extrapolatedFrom, "Show the transferability bridge"].filter(Boolean).join(" · ")}
+              onClick={() => {
+                const el = document.getElementById(bridgeAnchor(row));
+                el?.scrollIntoView({ block: "nearest" });
+                el?.focus({ preventScroll: true });
+              }}
+            >
+              Typed transfer ({typed.total})
+            </button>
+          ) : (
+            row.isExtrapolated && (
+              <span className="badge badge-extrapolated" title={row.extrapolatedFrom || "Cross-trial or cross-cancer extrapolation"}>
+                Extrapolated{row.extrapolatedFrom ? ` · ${row.extrapolatedFrom}` : ""}
+              </span>
+            )
           )}
           {row.endpoint && (
             <button
@@ -689,6 +939,9 @@ export function ClaimCard({
           {assumption}
         </div>
       )}
+
+      <TransferabilityBridge row={row} />
+      <ComposedEstimates row={row} />
 
       {groups.length > 0 && (
         <div className="evidence-chain">

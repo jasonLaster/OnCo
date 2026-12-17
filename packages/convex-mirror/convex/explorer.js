@@ -634,47 +634,47 @@ export const searchClaims = query({
         return { collected, matched, hitEnd, hitScanCap: scanned >= maxScan };
       };
 
-      const makePrioSegments = (indexName, eqField, eqVal, cpScore, ck) => [
-        ctx.db
-          .query("explorerClaims")
-          .withIndex(indexName, idx =>
-            eqField
-              ? idx.eq(eqField, eqVal).eq("priorityScore", cpScore).lte("claimKey", ck)
-              : idx.eq("priorityScore", cpScore).lte("claimKey", ck),
-          )
-          .order("desc"),
-        ctx.db
-          .query("explorerClaims")
-          .withIndex(indexName, idx =>
-            eqField ? idx.eq(eqField, eqVal).lt("priorityScore", cpScore) : idx.lt("priorityScore", cpScore),
-          )
-          .order("desc"),
-      ];
+      const makePrioSegments = (indexName, eqPairs, cpScore, ck) => {
+        const applyEq = idx => {
+          let b = idx;
+          for (const [f, v] of eqPairs) b = b.eq(f, v);
+          return b;
+        };
+        return [
+          ctx.db
+            .query("explorerClaims")
+            .withIndex(indexName, idx => applyEq(idx).eq("priorityScore", cpScore).lte("claimKey", ck))
+            .order("desc"),
+          ctx.db
+            .query("explorerClaims")
+            .withIndex(indexName, idx => applyEq(idx).lt("priorityScore", cpScore))
+            .order("desc"),
+        ];
+      };
 
-      const makeNewestSegments = (indexName, eqField, eqVal, cy, cpScore, ck) => [
-        ctx.db
-          .query("explorerClaims")
-          .withIndex(indexName, idx =>
-            eqField
-              ? idx.eq(eqField, eqVal).eq("paperYearSort", cy).eq("priorityScore", cpScore).lte("claimKey", ck)
-              : idx.eq("paperYearSort", cy).eq("priorityScore", cpScore).lte("claimKey", ck),
-          )
-          .order("desc"),
-        ctx.db
-          .query("explorerClaims")
-          .withIndex(indexName, idx =>
-            eqField
-              ? idx.eq(eqField, eqVal).eq("paperYearSort", cy).lt("priorityScore", cpScore)
-              : idx.eq("paperYearSort", cy).lt("priorityScore", cpScore),
-          )
-          .order("desc"),
-        ctx.db
-          .query("explorerClaims")
-          .withIndex(indexName, idx =>
-            eqField ? idx.eq(eqField, eqVal).lt("paperYearSort", cy) : idx.lt("paperYearSort", cy),
-          )
-          .order("desc"),
-      ];
+      const makeNewestSegments = (indexName, eqPairs, cy, cpScore, ck) => {
+        const applyEq = idx => {
+          let b = idx;
+          for (const [f, v] of eqPairs) b = b.eq(f, v);
+          return b;
+        };
+        return [
+          ctx.db
+            .query("explorerClaims")
+            .withIndex(indexName, idx =>
+              applyEq(idx).eq("paperYearSort", cy).eq("priorityScore", cpScore).lte("claimKey", ck),
+            )
+            .order("desc"),
+          ctx.db
+            .query("explorerClaims")
+            .withIndex(indexName, idx => applyEq(idx).eq("paperYearSort", cy).lt("priorityScore", cpScore))
+            .order("desc"),
+          ctx.db
+            .query("explorerClaims")
+            .withIndex(indexName, idx => applyEq(idx).lt("paperYearSort", cy))
+            .order("desc"),
+        ];
+      };
 
       // Check whether this exact filter combination has precomputed O(1) checkpoints & exact total.
       const singleFilterCount =
@@ -694,7 +694,7 @@ export const searchClaims = query({
         if (singleFilterCount === 0) {
           checkpointList = isNewest ? cp.newest : cp.priority;
           exactTotal = cp.totals?.all ?? null;
-          cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqField: null, eqVal: null };
+          cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqPairs: [] };
         } else if (singleFilterCount === 1) {
           if (exactSignal === "safety") {
             checkpointList = isNewest ? cp.newestSignalSafety : cp.signalSafety;
@@ -702,8 +702,7 @@ export const searchClaims = query({
             cpSpec = {
               isNewest,
               index: isNewest ? "by_signal_newest" : "by_signal_priority",
-              eqField: "signal",
-              eqVal: "safety",
+              eqPairs: [["signal", "safety"]],
             };
           } else if (exactSignal === "efficacy") {
             checkpointList = isNewest ? cp.newestSignalEfficacy : cp.signalEfficacy;
@@ -711,21 +710,19 @@ export const searchClaims = query({
             cpSpec = {
               isNewest,
               index: isNewest ? "by_signal_newest" : "by_signal_priority",
-              eqField: "signal",
-              eqVal: "efficacy",
+              eqPairs: [["signal", "efficacy"]],
             };
           } else if (signal === "clinical") {
             checkpointList = isNewest ? cp.newestSignalClinical : cp.signalClinical;
             exactTotal = cp.totals?.signal?.clinical ?? null;
-            cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqField: null, eqVal: null };
+            cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqPairs: [] };
           } else if (inDecision === false) {
             checkpointList = isNewest ? cp.newestInDecisionFalse : cp.inDecisionFalse;
             exactTotal = cp.totals?.inDecision?.false ?? null;
             cpSpec = {
               isNewest,
               index: isNewest ? "by_decision_newest" : "by_decision_priority",
-              eqField: "inDecision",
-              eqVal: false,
+              eqPairs: [["inDecision", false]],
             };
           } else if (hasConflict === false) {
             checkpointList = isNewest ? cp.newestHasConflictFalse : cp.hasConflictFalse;
@@ -733,21 +730,19 @@ export const searchClaims = query({
             cpSpec = {
               isNewest,
               index: isNewest ? "by_conflict_newest" : "by_conflict_priority",
-              eqField: "hasConflict",
-              eqVal: false,
+              eqPairs: [["hasConflict", false]],
             };
           } else if (hideZero) {
             checkpointList = isNewest ? cp.newestNonZero : cp.nonZero;
             exactTotal = cp.totals?.nonZero ?? null;
-            cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqField: null, eqVal: null };
+            cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqPairs: [] };
           } else if (claimKind) {
             checkpointList = isNewest ? cp.kindNewest?.[claimKind] : cp.kindPriority?.[claimKind];
             exactTotal = cp.totals?.claimKind?.[claimKind] ?? 0;
             cpSpec = {
               isNewest,
               index: isNewest ? "by_kind_newest" : "by_kind_priority",
-              eqField: "claimKind",
-              eqVal: claimKind,
+              eqPairs: [["claimKind", claimKind]],
             };
           } else if (endpoint) {
             checkpointList = isNewest ? cp.endpointNewest?.[endpoint] : cp.endpointPriority?.[endpoint];
@@ -755,8 +750,48 @@ export const searchClaims = query({
             cpSpec = {
               isNewest,
               index: isNewest ? "by_endpoint_newest" : "by_endpoint_priority",
-              eqField: "endpoint",
-              eqVal: endpoint,
+              eqPairs: [["endpoint", endpoint]],
+            };
+          }
+        } else if (singleFilterCount === 2) {
+          if (claimKind && endpoint && !isNewest) {
+            const ke = `${claimKind}|${endpoint}`;
+            if (cp.kindEndpointPriority?.[ke]) {
+              checkpointList = cp.kindEndpointPriority[ke];
+              exactTotal = cp.totals?.kindEndpoint?.[ke] ?? null;
+              cpSpec = {
+                isNewest: false,
+                index: "by_kind_endpoint_priority",
+                eqPairs: [
+                  ["claimKind", claimKind],
+                  ["endpoint", endpoint],
+                ],
+              };
+            }
+          } else if (claimKind && exactSignal && !isNewest) {
+            const ks = `${claimKind}|${exactSignal}`;
+            if (cp.kindSignalPriority?.[ks]) {
+              checkpointList = cp.kindSignalPriority[ks];
+              exactTotal = cp.totals?.kindSignal?.[ks] ?? null;
+              cpSpec = {
+                isNewest: false,
+                index: "by_kind_signal_priority",
+                eqPairs: [
+                  ["claimKind", claimKind],
+                  ["signal", exactSignal],
+                ],
+              };
+            }
+          } else if (exactSignal && inDecision === false && cp.signalDecFalsePriority?.[exactSignal]) {
+            checkpointList = isNewest ? cp.signalDecFalseNewest?.[exactSignal] : cp.signalDecFalsePriority[exactSignal];
+            exactTotal = cp.totals?.signalDecFalse?.[exactSignal] ?? null;
+            cpSpec = {
+              isNewest,
+              index: isNewest ? "by_signal_decision_newest" : "by_signal_decision_priority",
+              eqPairs: [
+                ["signal", exactSignal],
+                ["inDecision", false],
+              ],
             };
           }
         }
@@ -772,8 +807,8 @@ export const searchClaims = query({
         const rem = start - cpIdx * step;
         const entry = checkpointList[cpIdx];
         const segments = cpSpec.isNewest
-          ? makeNewestSegments(cpSpec.index, cpSpec.eqField, cpSpec.eqVal, entry[0], entry[1], entry[2])
-          : makePrioSegments(cpSpec.index, cpSpec.eqField, cpSpec.eqVal, entry[0], entry[1]);
+          ? makeNewestSegments(cpSpec.index, cpSpec.eqPairs, entry[0], entry[1], entry[2])
+          : makePrioSegments(cpSpec.index, cpSpec.eqPairs, entry[0], entry[1]);
         const res = await streamSegments(segments, rem, 3500);
         page = res.collected;
         totalMatched = exactTotal ?? cpIdx * step + res.matched;
@@ -782,53 +817,140 @@ export const searchClaims = query({
         hasMore = exactTotal !== null ? !truncated && start + page.length < exactTotal : res.matched > rem + take;
       } else {
         // Fallback bounded stream for compound multi-filter global combinations (safe <= 3,500 docs so it never hits 16 MiB).
+        // Always choose the SMALLEST indexed candidate population using precomputed checkpoint counts so selective
+        // endpoints (e.g. early-death: 24, pCR: 211) or kind+signal pairs (rate+safety: 24) scan 100% completely.
         const isNewest = activeSort === "newest";
-        let stream;
-        if (exactSignal && inDecision !== undefined && !isNewest) {
-          stream = ctx.db
-            .query("explorerClaims")
-            .withIndex("by_signal_decision_priority", idx => idx.eq("signal", exactSignal).eq("inDecision", inDecision))
-            .order("desc");
-        } else if (exactSignal) {
-          stream = ctx.db
-            .query("explorerClaims")
-            .withIndex(isNewest ? "by_signal_newest" : "by_signal_priority", idx => idx.eq("signal", exactSignal))
-            .order("desc");
-        } else if (endpoint) {
-          stream = ctx.db
-            .query("explorerClaims")
-            .withIndex(isNewest ? "by_endpoint_newest" : "by_endpoint_priority", idx => idx.eq("endpoint", endpoint))
-            .order("desc");
-        } else if (claimKind) {
-          stream = ctx.db
-            .query("explorerClaims")
-            .withIndex(isNewest ? "by_kind_newest" : "by_kind_priority", idx => idx.eq("claimKind", claimKind))
-            .order("desc");
-        } else if (inDecision !== undefined) {
-          stream = ctx.db
-            .query("explorerClaims")
-            .withIndex(isNewest ? "by_decision_newest" : "by_decision_priority", idx =>
-              idx.eq("inDecision", inDecision),
-            )
-            .order("desc");
-        } else if (hasConflict !== undefined) {
-          stream = ctx.db
-            .query("explorerClaims")
-            .withIndex(isNewest ? "by_conflict_newest" : "by_conflict_priority", idx =>
-              idx.eq("hasConflict", hasConflict),
-            )
-            .order("desc");
-        } else if (isNewest) {
-          stream = ctx.db.query("explorerClaims").withIndex("by_newest").order("desc");
-        } else {
-          stream = ctx.db.query("explorerClaims").withIndex("by_priority").order("desc");
+        const streamOptions = [];
+        if (claimKind && endpoint && !isNewest) {
+          const ke = `${claimKind}|${endpoint}`;
+          const cnt = cp?.totals?.kindEndpoint?.[ke] ?? Math.min(cp?.totals?.endpoint?.[endpoint] ?? 400, cp?.totals?.claimKind?.[claimKind] ?? 400);
+          streamOptions.push({
+            count: cnt,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex("by_kind_endpoint_priority", idx => idx.eq("claimKind", claimKind).eq("endpoint", endpoint))
+                .order("desc"),
+          });
         }
-        const res = await streamSegments([stream], start, 3500);
-        page = res.collected;
-        totalMatched = res.matched;
-        truncated = !res.hitEnd;
+        if (claimKind && exactSignal && !isNewest) {
+          const ks = `${claimKind}|${exactSignal}`;
+          const cnt = cp?.totals?.kindSignal?.[ks] ?? 400;
+          streamOptions.push({
+            count: cnt,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex("by_kind_signal_priority", idx => idx.eq("claimKind", claimKind).eq("signal", exactSignal))
+                .order("desc"),
+          });
+        }
+        if (exactSignal && inDecision !== undefined) {
+          const cnt =
+            inDecision === false
+              ? (cp?.totals?.signalDecFalse?.[exactSignal] ?? cp?.totals?.signal?.[exactSignal] ?? 999999)
+              : (cp?.totals?.inDecision?.true ?? 999999);
+          streamOptions.push({
+            count: cnt,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex(isNewest ? "by_signal_decision_newest" : "by_signal_decision_priority", idx =>
+                  idx.eq("signal", exactSignal).eq("inDecision", inDecision),
+                )
+                .order("desc"),
+          });
+        }
+        if (endpoint) {
+          streamOptions.push({
+            count: cp?.totals?.endpoint?.[endpoint] ?? 999999,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex(isNewest ? "by_endpoint_newest" : "by_endpoint_priority", idx => idx.eq("endpoint", endpoint))
+                .order("desc"),
+          });
+        }
+        if (claimKind) {
+          streamOptions.push({
+            count: cp?.totals?.claimKind?.[claimKind] ?? 999999,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex(isNewest ? "by_kind_newest" : "by_kind_priority", idx => idx.eq("claimKind", claimKind))
+                .order("desc"),
+          });
+        }
+        if (exactSignal) {
+          streamOptions.push({
+            count: cp?.totals?.signal?.[exactSignal] ?? 999999,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex(isNewest ? "by_signal_newest" : "by_signal_priority", idx => idx.eq("signal", exactSignal))
+                .order("desc"),
+          });
+        }
+        if (inDecision !== undefined) {
+          streamOptions.push({
+            count: cp?.totals?.inDecision?.[String(inDecision)] ?? 999999,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex(isNewest ? "by_decision_newest" : "by_decision_priority", idx =>
+                  idx.eq("inDecision", inDecision),
+                )
+                .order("desc"),
+          });
+        }
+        if (hasConflict !== undefined) {
+          streamOptions.push({
+            count: cp?.totals?.hasConflict?.[String(hasConflict)] ?? 999999,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex(isNewest ? "by_conflict_newest" : "by_conflict_priority", idx =>
+                  idx.eq("hasConflict", hasConflict),
+                )
+                .order("desc"),
+          });
+        }
+        streamOptions.sort((a, b) => a.count - b.count);
+        const bestStreamOpt = streamOptions[0];
+        const stream = bestStreamOpt
+          ? bestStreamOpt.build()
+          : ctx.db
+              .query("explorerClaims")
+              .withIndex(isNewest ? "by_newest" : "by_priority")
+              .order("desc");
+
+        // When the smallest candidate index fits within 3,500 docs, scan all of it so totalMatched is 100% exact!
+        const smallEnoughForExactCount = Boolean(bestStreamOpt && bestStreamOpt.count <= 3500);
+        let collected = [];
+        let matched = 0;
+        let scanned = 0;
+        let hitEnd = true;
+        const need = start + take + 1;
+        for await (const d of stream) {
+          scanned++;
+          if (matchesFilters(d)) {
+            if (matched >= start && collected.length < take) collected.push(d);
+            matched++;
+            if (!smallEnoughForExactCount && matched >= need) {
+              hitEnd = false;
+              break;
+            }
+          }
+          if (scanned >= 3500) {
+            hitEnd = false;
+            break;
+          }
+        }
+        page = collected;
+        totalMatched = matched;
+        truncated = !hitEnd;
         if (truncated) truncationReason = "scan";
-        hasMore = res.matched > start + take || (truncated && page.length === take);
+        hasMore = matched > start + take || (truncated && page.length === take);
       }
     } else {
       let docs = [];
@@ -937,7 +1059,7 @@ export const searchClaims = query({
             .query("explorerClaims")
             .withSearchIndex("search_claims", sq => {
               let builder = sq.search("searchText", queryStr);
-              if (cancerFilter) builder = builder.eq("cancer", cancerFilter);
+              if (cancerFilter !== null && cancerFilter !== undefined) builder = builder.eq("cancer", cancerFilter);
               if (claimKind) builder = builder.eq("claimKind", claimKind);
               if (endpoint) builder = builder.eq("endpoint", endpoint);
               if (exactSignal) builder = builder.eq("signal", exactSignal);
@@ -949,12 +1071,25 @@ export const searchClaims = query({
           const cancerList = best.count > 900 ? cp?.facetCancers?.[`${best.dim}:${best.val}`] : null;
           if (cancerList && cancerList.length > 0) {
             const buckets = await Promise.all(cancerList.map(c => runSearch(best.token, c)));
-            for (const b of buckets) {
-              if (b.length >= 1024) {
+            for (let i = 0; i < buckets.length; i++) {
+              let bucket = buckets[i];
+              const cancerVal = cancerList[i];
+              // If an individual cancer bucket saturated the 1,024 ceiling (e.g. stage=III in breast-cancer),
+              // retry that cancer with alternative active structured facets (e.g. target=pd1) to recover 100% of matches.
+              if (bucket.length >= 1024 && candidates.length > 1) {
+                for (let j = 1; j < candidates.length; j++) {
+                  const altBucket = await runSearch(candidates[j].token, cancerVal);
+                  if (altBucket.length < 1024) {
+                    bucket = altBucket;
+                    break;
+                  }
+                }
+              }
+              if (bucket.length >= 1024) {
                 truncated = true;
                 truncationReason = "search";
               }
-              for (const d of b) docs.push(d);
+              for (const d of bucket) docs.push(d);
             }
           } else {
             docs = await runSearch(best.token, null);
@@ -964,10 +1099,35 @@ export const searchClaims = query({
             }
           }
         } else {
-          docs = await runSearch(text, null);
-          if (docs.length >= 1024) {
-            truncated = true;
-            truncationReason = "search";
+          // Pure free-text global search: run each distinct word (up to 3) so every word gets prefix matching
+          // regardless of word order (fixes "pembro residual" vs "residual pembro").
+          const qWords = [...new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))];
+          if (qWords.length >= 2 && qWords.length <= 4) {
+            const wordBuckets = await Promise.all(qWords.slice(0, 3).map(w => runSearch(w, null)));
+            const complete = wordBuckets.filter(b => b.length < 1024).sort((a, b) => a.length - b.length);
+            if (complete.length > 0) {
+              // Any complete (<1024) single-word bucket is a guaranteed 100% superset of the multi-word AND query.
+              docs = complete[0];
+              truncated = false;
+            } else {
+              const seenKeys = new Set();
+              for (const b of wordBuckets) {
+                for (const d of b) {
+                  if (!seenKeys.has(d.claimKey)) {
+                    seenKeys.add(d.claimKey);
+                    docs.push(d);
+                  }
+                }
+              }
+              truncated = true;
+              truncationReason = "search";
+            }
+          } else {
+            docs = await runSearch(text, null);
+            if (docs.length >= 1024) {
+              truncated = true;
+              truncationReason = "search";
+            }
           }
         }
       }

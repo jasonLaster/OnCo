@@ -1415,7 +1415,7 @@ async function buildCorpusInMemory() {
   };
 
   const claimFacets: ClaimFacets = {
-    cancers: toOptions(facetCounts.cancers, v => g.get(v)?.name ?? humanizeSlug(v), 120),
+    cancers: toOptions(facetCounts.cancers, v => g.get(v)?.name ?? humanizeSlug(v), 250),
     subtypes: toOptions(facetCounts.subtypes, v => SUBTYPE_LABELS[v] ?? humanizeSlug(v), 120),
     settings: toOptions(facetCounts.settings, v => SETTING_LABELS[v] ?? humanizeSlug(v), 40, [
       "metastatic",
@@ -1540,8 +1540,74 @@ async function buildCorpusInMemory() {
     endpointNewest[ep] = pickNewestCps(endpointGroupsNewest.get(ep) ?? []);
   }
 
-  // Track which cancers contain each facet value to enable single-cancer auto-routing
-  // and per-cancer partitioned search for large multi-cancer facets (900 < count <= 3600).
+  // Compound checkpoints for high-volume 2-filter global combinations (kind+endpoint, kind+signal, signal+inDecision=false)
+  const kindEndpointGroups = new Map<string, ExplorerClaimDoc[]>();
+  const kindSignalGroups = new Map<string, ExplorerClaimDoc[]>();
+  const signalDecFalsePrio = new Map<string, ExplorerClaimDoc[]>();
+  const signalDecFalseNewest = new Map<string, ExplorerClaimDoc[]>();
+  for (const c of byPrioAll) {
+    if (c.endpoint) {
+      const ke = `${c.claimKind}|${c.endpoint}`;
+      let list = kindEndpointGroups.get(ke);
+      if (!list) {
+        list = [];
+        kindEndpointGroups.set(ke, list);
+      }
+      list.push(c);
+    }
+    const ks = `${c.claimKind}|${c.signal}`;
+    let ksList = kindSignalGroups.get(ks);
+    if (!ksList) {
+      ksList = [];
+      kindSignalGroups.set(ks, ksList);
+    }
+    ksList.push(c);
+    if (!c.inDecision && (c.signal === "safety" || c.signal === "efficacy")) {
+      let sdList = signalDecFalsePrio.get(c.signal);
+      if (!sdList) {
+        sdList = [];
+        signalDecFalsePrio.set(c.signal, sdList);
+      }
+      sdList.push(c);
+    }
+  }
+  for (const c of byNewestAll) {
+    if (!c.inDecision && (c.signal === "safety" || c.signal === "efficacy")) {
+      let sdList = signalDecFalseNewest.get(c.signal);
+      if (!sdList) {
+        sdList = [];
+        signalDecFalseNewest.set(c.signal, sdList);
+      }
+      sdList.push(c);
+    }
+  }
+  const kindEndpointTotals: Record<string, number> = {};
+  const kindEndpointPriority: Record<string, Array<[number, string]>> = {};
+  for (const [k, list] of kindEndpointGroups) {
+    if (list.length > 400) {
+      kindEndpointTotals[k] = list.length;
+      kindEndpointPriority[k] = pickPrioCps(list);
+    }
+  }
+  const kindSignalTotals: Record<string, number> = {};
+  const kindSignalPriority: Record<string, Array<[number, string]>> = {};
+  for (const [k, list] of kindSignalGroups) {
+    if (list.length > 400) {
+      kindSignalTotals[k] = list.length;
+      kindSignalPriority[k] = pickPrioCps(list);
+    }
+  }
+  const signalDecFalseTotals: Record<string, number> = {};
+  const signalDecFalsePriority: Record<string, Array<[number, string]>> = {};
+  const signalDecFalseNewestMap: Record<string, Array<[number, number, string]>> = {};
+  for (const [sig, list] of signalDecFalsePrio) {
+    signalDecFalseTotals[sig] = list.length;
+    signalDecFalsePriority[sig] = pickPrioCps(list);
+    signalDecFalseNewestMap[sig] = pickNewestCps(signalDecFalseNewest.get(sig) ?? []);
+  }
+
+  // Track which cancers contain each facet value (including "" if any claim lacks a cancer) to enable safe
+  // single-cancer auto-routing and per-cancer partitioned search for large multi-cancer facets (900 < count <= 3600).
   const facetDims: Array<readonly [string, (c: ExplorerClaimDoc) => string[]]> = [
     ["subtype", c => c.subtypes],
     ["rcb", c => c.rcb],
@@ -1558,16 +1624,15 @@ async function buildCorpusInMemory() {
     const cancersByVal = new Map<string, Set<string>>();
     const countByVal = new Map<string, number>();
     for (const c of claimDocs) {
+      const cancerKey = c.cancer ?? "";
       for (const v of getter(c)) {
         countByVal.set(v, (countByVal.get(v) ?? 0) + 1);
-        if (c.cancer) {
-          let s = cancersByVal.get(v);
-          if (!s) {
-            s = new Set();
-            cancersByVal.set(v, s);
-          }
-          s.add(c.cancer);
+        let s = cancersByVal.get(v);
+        if (!s) {
+          s = new Set();
+          cancersByVal.set(v, s);
         }
+        s.add(cancerKey);
       }
     }
     const dimCounts: Record<string, number> = {};
@@ -1576,7 +1641,8 @@ async function buildCorpusInMemory() {
       dimCounts[v] = cnt;
       const cSet = cancersByVal.get(v);
       if (dim !== "setting" && cSet && cSet.size === 1) {
-        dimSingle[v] = [...cSet][0];
+        const onlyCancer = [...cSet][0];
+        if (onlyCancer) dimSingle[v] = onlyCancer;
       }
       if (cnt > 900 && cnt <= 3600 && cSet && cSet.size > 1) {
         facetCancers[`${dim}:${v}`] = [...cSet].sort();
@@ -1601,6 +1667,9 @@ async function buildCorpusInMemory() {
       nonZero: nonZeroPrio.length,
       claimKind: kindTotals,
       endpoint: endpointTotals,
+      kindEndpoint: kindEndpointTotals,
+      kindSignal: kindSignalTotals,
+      signalDecFalse: signalDecFalseTotals,
     },
     subtypeToCancer: singleCancer.subtype ?? {},
     singleCancer,
@@ -1624,6 +1693,10 @@ async function buildCorpusInMemory() {
     kindNewest,
     endpointPriority,
     endpointNewest,
+    kindEndpointPriority,
+    kindSignalPriority,
+    signalDecFalsePriority,
+    signalDecFalseNewest: signalDecFalseNewestMap,
   };
 
   const stats: Record<string, unknown> = {

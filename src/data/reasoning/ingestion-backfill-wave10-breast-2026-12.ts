@@ -198,7 +198,7 @@ tnbc.claims.push({
   id: "wave10h-tnbc-positive-ctdna-survival-search", kind: "absence",
   situation: { ...RESIDUAL_AFTER_IO, ctdna: ["detected"] },
   outcome: { endpoint: "overall-survival" },
-  statement: "In a ClinicalTrials.gov search, no trial established a survival benefit from starting treatment solely because circulating tumour DNA was detected after treatment for early triple-negative breast cancer.",
+  statement: "In a ClinicalTrials.gov search for niraparib, sacituzumab, tislelizumab or camrelizumab, no trial established a survival benefit from starting treatment solely because circulating tumour DNA was detected after treatment for early triple-negative breast cancer.",
   searches: [registrySearch(
     '("circulating tumor DNA" OR ctDNA OR "molecular residual disease") AND ("triple negative" OR TNBC) AND (niraparib OR sacituzumab OR tislelizumab OR camrelizumab)',
     10, ["NCT04915755", "NCT04434040"],

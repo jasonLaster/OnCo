@@ -645,12 +645,16 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const claimId = params.get("claimId") ?? "";
   const claimKey = params.get("claimKey") ?? "";
   const signal = params.get("signal") ?? "";
-  const conflictParam = params.get("conflict");
-  const hasConflictFilter = conflictParam === "1" ? true : conflictParam === "0" ? false : undefined;
+  const parseTriBool = (raw: string | null): boolean | undefined => {
+    if (raw === "1" || raw === "true") return true;
+    if (raw === "0" || raw === "false") return false;
+    return undefined;
+  };
+  const conflictParam = params.get("conflict") ?? params.get("hasConflict");
+  const hasConflictFilter = parseTriBool(conflictParam);
   const hasConflict = hasConflictFilter === true;
-  const hideZero = params.get("hideZero") === "1";
-  const inDecisionParam = params.get("inDecision");
-  const inDecisionFilter = inDecisionParam === "1" ? true : inDecisionParam === "0" ? false : undefined;
+  const hideZero = parseTriBool(params.get("hideZero")) === true;
+  const inDecisionFilter = parseTriBool(params.get("inDecision"));
   const inDecision = inDecisionFilter === true;
   const groupByStudy = params.get("view") === "study";
   const offsetRaw = Number(params.get("offset") ?? "0");
@@ -707,6 +711,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       claimKey: undefined,
       signal: undefined,
       conflict: undefined,
+      hasConflict: undefined,
       hideZero: undefined,
       inDecision: undefined,
       sort: undefined,
@@ -722,6 +727,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       claimKey: undefined,
       signal: undefined,
       conflict: undefined,
+      hasConflict: undefined,
       hideZero: undefined,
       inDecision: undefined,
       offset: undefined,
@@ -964,7 +970,9 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                 <input
                   type="checkbox"
                   checked={hasConflict}
-                  onChange={e => setParams({ conflict: e.target.checked ? "1" : undefined, offset: undefined })}
+                  onChange={e =>
+                    setParams({ conflict: e.target.checked ? "1" : undefined, hasConflict: undefined, offset: undefined })
+                  }
                 />
                 Source conflicts only
               </label>
@@ -1007,7 +1015,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
               <button
                 type="button"
                 className="active-chip"
-                onClick={() => setParams({ conflict: undefined, offset: undefined })}
+                onClick={() => setParams({ conflict: undefined, hasConflict: undefined, offset: undefined })}
                 title="Remove Source conflicts exclusion filter"
               >
                 <span>Source conflicts:</span> Excluded <X size={12} />
@@ -1045,13 +1053,24 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         <>
           <div className="spread results-bar">
             <p className="meta">
-              Showing {count(pageStart)}–{count(pageEnd)} of {count(totalMatched)}
-              {data.truncated ? "+" : ""} matching {totalMatched === 1 ? "claim" : "claims"} across {groups.length}{" "}
-              {groups.length === 1 ? "group" : "groups"}
+              {data.truncated &&
+              data.truncationReason === "scan" &&
+              totalMatched === offset + items.length + 1 ? (
+                <>
+                  Showing {count(pageStart)}–{count(pageEnd)} (more available) across {groups.length}{" "}
+                  {groups.length === 1 ? "group" : "groups"}
+                </>
+              ) : (
+                <>
+                  Showing {count(pageStart)}–{count(pageEnd)} of {count(totalMatched)}
+                  {data.truncated ? "+" : ""} matching {totalMatched === 1 ? "claim" : "claims"} across {groups.length}{" "}
+                  {groups.length === 1 ? "group" : "groups"}
+                </>
+              )}
               {decisionClaimCount > 0 && ` · ${decisionClaimCount} in decision models`}
               {conflictCount > 0 && ` · ${conflictCount} source ${conflictCount === 1 ? "conflict" : "conflicts"}`}
               {openDefeaterClaims > 0 && ` · ${openDefeaterClaims} with open defeaters`}
-              {data.truncated && " · Narrow filters for complete ranking"}
+              {data.truncated && " · Some matches may be omitted — narrow filters for complete results"}
             </p>
             <div className="view-switch" role="group" aria-label="Display mode">
               <button type="button" aria-pressed={!groupByStudy} onClick={() => setParams({ view: undefined })}>

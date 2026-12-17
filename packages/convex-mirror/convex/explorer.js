@@ -5,6 +5,10 @@ import {
 } from "convex/server";
 import { v } from "convex/values";
 import { sequence } from "./changesets.js";
+import { claimFacetFields, conflictFields } from "./explorerSchema.js";
+import { pick } from "./lib/canonical.js";
+
+const conflictSummary = doc => pick(doc, ["conflictKind", "conflictAffectsEstimate"]);
 
 const entityFields = {
   entityId: v.string(),
@@ -39,6 +43,7 @@ const edgeFields = {
 };
 
 const evidenceIndexFields = {
+  ...conflictFields,
   kind: v.string(),
   key: v.string(),
   group: v.optional(v.string()),
@@ -53,6 +58,7 @@ const evidenceIndexFields = {
 };
 
 const claimFields = {
+  ...claimFacetFields,
   claimKey: v.string(),
   sliceId: v.string(),
   claimId: v.string(),
@@ -462,6 +468,7 @@ export const searchEvidence = query({
           subtitle: d.subtitle ?? null,
           hasConflict: d.hasConflict,
           conflictNote: d.conflictNote ?? null,
+          ...conflictSummary(d),
           resultKind: d.resultKind ?? null,
           entityId: d.entityId ?? null,
           body: body ? JSON.parse(body.json) : null,
@@ -575,7 +582,7 @@ export const searchClaims = query({
       if (hideZero && d.isZeroCount) return false;
       if (inDecision !== undefined && Boolean(d.inDecision) !== inDecision) return false;
       if (subtype && !d.subtypes.includes(subtype)) return false;
-      if (setting && !d.settings.includes(setting)) return false;
+      if (setting && !d.settings.includes(setting) && !d.settingAliases?.includes(setting)) return false;
       if (stage && !d.stages.includes(stage)) return false;
       if (rcb && !d.rcb.includes(rcb)) return false;
       if (drug && !d.drugs.includes(drug)) return false;
@@ -592,7 +599,7 @@ export const searchClaims = query({
     let truncationReason = null;
 
     const hasOtherArrayFacet = Boolean(subtype || stage || rcb || drug || target || payload);
-    const onlyMetastaticSetting = setting === "metastatic" && !hasOtherArrayFacet;
+    const onlySetting = setting && !hasOtherArrayFacet;
     const hasArrayFacet = Boolean(setting || hasOtherArrayFacet);
     const useStreamingBrowse =
       !exactKey &&
@@ -603,11 +610,11 @@ export const searchClaims = query({
       hasConflict !== true &&
       exactSignal !== "conduct" &&
       !text &&
-      (!hasArrayFacet || onlyMetastaticSetting);
+      (!hasArrayFacet || (onlySetting && Array.isArray((await loadCheckpoints())?.settingPriority?.[setting])));
 
     if (useStreamingBrowse) {
       const cp = await loadCheckpoints();
-      const step = cp?.step ?? 400;
+      const step = (onlySetting && cp?.settingSteps?.[setting]) || cp?.step || 400;
 
       // Helper: stream across 1..3 B-tree range segments starting at an exact checkpoint key.
       const streamSegments = async (segments, skipCount, maxScan) => {
@@ -713,10 +720,10 @@ export const searchClaims = query({
 
       if (cp) {
         const isNewest = activeSort === "newest";
-        if (onlyMetastaticSetting) {
-          if (singleFilterCount === 0 && cp.settingPriority?.metastatic) {
-            checkpointList = isNewest ? cp.settingNewest?.metastatic : cp.settingPriority.metastatic;
-            exactTotal = cp.totals?.setting?.metastatic ?? null;
+        if (onlySetting) {
+          if (singleFilterCount === 0 && cp.settingPriority?.[setting]) {
+            checkpointList = isNewest ? cp.settingNewest?.[setting] : cp.settingPriority[setting];
+            exactTotal = cp.totals?.setting?.[setting] ?? null;
             cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqPairs: [] };
           }
         } else if (singleFilterCount === 0) {
@@ -1440,6 +1447,7 @@ export const searchClaims = query({
                       paperTitle: d.paperTitle ?? null,
                       paperYear: d.paperYear ?? null,
                       hasConflict: Boolean(d.hasConflict),
+                      ...conflictSummary(d),
                       body: evBody ? JSON.parse(evBody.json) : null,
                     })),
                 ]
@@ -1460,6 +1468,8 @@ export const searchClaims = query({
           stages: d.stages,
           rcb: d.rcb,
           drugs: d.drugs,
+          ...pick(d, ["interventionDrugs", "comparatorDrugs", "isSingleArmDesign", "substantiveOpenDefeatersCount"]),
+          ...conflictSummary(d),
           strategies: d.strategies ?? [],
           targets: d.targets,
           payloads: d.payloads,
@@ -1643,7 +1653,7 @@ export const evidenceIndexRevs = internalQuery({
       .query("explorerEvidenceIndex")
       .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 2000, 3000) });
     return {
-      rows: page.page.map(d => ({ kind: d.kind, key: d.key, rev: d.rev })),
+      rows: page.page.map(d => ({ kind: d.kind, key: d.key, rev: d.rev, ...conflictSummary(d) })),
       isDone: page.isDone,
       continueCursor: page.continueCursor,
     };
@@ -1662,8 +1672,10 @@ export const upsertEvidenceIndex = internalMutation({
       if (!existing) {
         await ctx.db.insert("explorerEvidenceIndex", entry);
         inserted++;
-      } else if (existing.rev !== entry.rev || existing.entityId !== entry.entityId) {
-        await ctx.db.patch(existing._id, entry);
+      } else if (existing.rev !== entry.rev || existing.entityId !== entry.entityId ||
+                 existing.conflictKind !== entry.conflictKind ||
+                 existing.conflictAffectsEstimate !== entry.conflictAffectsEstimate) {
+        await ctx.db.replace(existing._id, entry);
         updated++;
       } else {
         unchanged++;
@@ -1718,7 +1730,7 @@ export const upsertClaims = internalMutation({
         await ctx.db.insert("explorerClaims", entry);
         inserted++;
       } else if (existing.sha256 !== entry.sha256) {
-        await ctx.db.patch(existing._id, entry);
+        await ctx.db.replace(existing._id, entry);
         updated++;
       } else {
         unchanged++;

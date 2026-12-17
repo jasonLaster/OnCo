@@ -73,6 +73,25 @@ test("bounded requests back off on 429/503, reject non-200 and skip oversized bo
   expect(await fetchBytes(url)).toBeUndefined();
 });
 
+test("repeated 503 outages trip a temporary per-host circuit breaker", async () => {
+  let calls = 0;
+  const fetchBytes = downloader(
+    async () => {
+      calls++;
+      return new Response("503", { status: 503 });
+    },
+    async () => {},
+    60_000,
+  );
+  const url = "https://outage.example.org/search";
+  expect(await fetchBytes(url)).toBeUndefined();
+  expect(await fetchBytes(url)).toBeUndefined();
+  expect(calls).toBe(6);
+  // Third call during cooldown returns immediately without hitting the host.
+  expect(await fetchBytes(url)).toBeUndefined();
+  expect(calls).toBe(6);
+});
+
 test("OA links are deduplicated and subscription links, unrelated IDs and unsafe URLs are ignored", () => {
   const link = record.fullTextUrlList.fullTextUrl[0];
   const urls = pdfUrls({

@@ -101,13 +101,22 @@ async function readBytes(response: Response) {
 
 // Share start times across workers, including retries. No cookies, browser
 // impersonation, or redirects to sign-in pages or unrelated hosts.
-export function downloader(request: Fetch = fetch, sleep = (ms: number) => Bun.sleep(ms)): Download {
+export function downloader(
+  request: Fetch = fetch,
+  sleep = (ms: number) => Bun.sleep(ms),
+  cooldownMs = 60_000,
+): Download {
   const next = new Map<string, number>();
+  const outageCount = new Map<string, number>();
+  const coolUntil = new Map<string, number>();
   return async url => {
     const host = new URL(url).hostname;
+    if (Date.now() < (coolUntil.get(host) ?? 0)) return;
+    const spacing = host === "pmc-oa-opendata.s3.amazonaws.com" ? 50 : host.endsWith("ncbi.nlm.nih.gov") ? 360 : 250;
+    let sawOutage = false;
     for (let attempt = 0; attempt < 3; attempt++) {
       const start = Math.max(Date.now(), next.get(host) ?? 0);
-      next.set(host, start + (host.endsWith("ncbi.nlm.nih.gov") ? 360 : 250));
+      next.set(host, start + spacing);
       await sleep(Math.max(0, start - Date.now()));
       try {
         const res = await request(url, {
@@ -115,9 +124,16 @@ export function downloader(request: Fetch = fetch, sleep = (ms: number) => Bun.s
           redirect: "error",
           signal: AbortSignal.timeout(30_000),
         });
-        if (res.status === 200) return await readBytes(res);
+        if (res.status === 200) {
+          outageCount.set(host, 0);
+          return await readBytes(res);
+        }
         await res.body?.cancel();
-        if (![429, 502, 503, 504].includes(res.status)) return;
+        if (![429, 502, 503, 504].includes(res.status)) {
+          outageCount.set(host, 0);
+          return;
+        }
+        sawOutage = true;
         const retry = res.headers.get("retry-after");
         const delay = retry ? Number(retry) * 1000 || Date.parse(retry) - Date.now() : 0;
         if (delay > 0) next.set(host, Math.max(next.get(host)!, Date.now() + delay));
@@ -126,6 +142,11 @@ export function downloader(request: Fetch = fetch, sleep = (ms: number) => Bun.s
         return;
       }
       if (attempt < 2) await sleep(750 * 2 ** attempt + Math.random() * 400);
+    }
+    if (sawOutage) {
+      const strikes = (outageCount.get(host) ?? 0) + 1;
+      outageCount.set(host, strikes);
+      if (strikes >= 2) coolUntil.set(host, Date.now() + cooldownMs);
     }
   };
 }
@@ -192,9 +213,9 @@ export async function fullText({ record, copy }: Source, get: Download) {
   const { pmid, pmcid } = record;
   if (!pmcid || record.isOpenAccess !== "Y") return;
   for (const url of [
+    copy?.xml,
     `${europe}/${pmcid}/fullTextXML`,
     `${efetch}?db=pmc&id=${pmcid.slice(3)}&retmode=xml`,
-    copy?.xml,
   ]) {
     if (!url) continue;
     const bytes = await get(url);
@@ -211,6 +232,10 @@ export async function findPdf({ record, copy }: Source, get: Download) {
     const bytes = await get(url);
     if (bytes && validPdf(bytes)) return { bytes, url };
   };
+  if (copy?.pdf) {
+    const pdf = await download(copy.pdf);
+    if (pdf) return pdf;
+  }
   const urls = pdfUrls(record);
   for (const url of urls) {
     const pdf = await download(url);
@@ -218,10 +243,12 @@ export async function findPdf({ record, copy }: Source, get: Download) {
   }
   const { pmcid, pmid } = record;
   if (pmcid && record.isOpenAccess === "Y") {
-    const open = copy ?? (await cloudCopy(get, pmid, pmcid));
-    if (open?.pdf) {
-      const pdf = await download(open.pdf);
-      if (pdf) return pdf;
+    if (!copy) {
+      const open = await cloudCopy(get, pmid, pmcid);
+      if (open?.pdf) {
+        const pdf = await download(open.pdf);
+        if (pdf) return pdf;
+      }
     }
     const oa = decoder.decode(await get(`https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=${pmcid}`));
     for (const [tag] of oa.matchAll(/<link\b[^>]*>/gi)) {

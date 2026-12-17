@@ -266,6 +266,8 @@ const SUBTYPE_LABELS: Record<string, string> = {
   "no-egfr-alk": "No EGFR / ALK",
   "ras-wild-type": "RAS wild-type",
   "ras-other-mutant": "RAS other mutant",
+  "ntrk-fusion": "NTRK fusion",
+  ntrk: "NTRK fusion",
   mcrpc: "mCRPC",
   mhspc: "mHSPC",
   nmcrpc: "nmCRPC",
@@ -1617,6 +1619,62 @@ async function buildCorpusInMemory() {
     signalDecFalseNewestMap[sig] = pickNewestCps(signalDecFalseNewest.get(sig) ?? []);
   }
 
+  // Redundancy metadata so redundant predicates (e.g. adverse-event + clinical, safety+adverse-event+safety)
+  // reuse exact precomputed checkpoints instead of dropping to a capped fallback scan.
+  const endpointHasConduct: Record<string, boolean> = {};
+  const kindHasConduct = new Set<string>();
+  const kindEndpointSignals = new Map<string, Set<string>>();
+  for (const c of claimDocs) {
+    if (c.signal === "conduct") {
+      kindHasConduct.add(c.claimKind);
+      if (c.endpoint) endpointHasConduct[c.endpoint] = true;
+    }
+    if (c.endpoint) {
+      const ke = `${c.claimKind}|${c.endpoint}`;
+      let s = kindEndpointSignals.get(ke);
+      if (!s) {
+        s = new Set();
+        kindEndpointSignals.set(ke, s);
+      }
+      s.add(c.signal);
+    }
+  }
+  const kindPureClinical: Record<string, boolean> = {};
+  for (const k of kindGroupsPrio.keys()) {
+    if (!kindHasConduct.has(k)) kindPureClinical[k] = true;
+  }
+  const kindEndpointPureSignal: Record<string, string> = {};
+  for (const [ke, s] of kindEndpointSignals) {
+    if (s.size === 1) kindEndpointPureSignal[ke] = [...s][0];
+  }
+
+  // Setting checkpoints for broad settings (> 3,600 rows, e.g. metastatic: 6,214) so unfiltered browse paginates completely.
+  const metastaticPrio = byPrioAll.filter(c => c.settings.includes("metastatic"));
+  const metastaticNewest = byNewestAll.filter(c => c.settings.includes("metastatic"));
+  const settingTotals: Record<string, number> = { metastatic: metastaticPrio.length };
+  const settingPriority: Record<string, Array<[number, string]>> = { metastatic: pickPrioCps(metastaticPrio) };
+  const settingNewest: Record<string, Array<[number, number, string]>> = { metastatic: pickNewestCps(metastaticNewest) };
+
+  // Non-zero (hideZero=true) checkpoints for high-volume (> 3,000 rows) single and 2-filter indexed populations.
+  const nonZeroTotals: Record<string, number> = {};
+  const nonZeroPrioMap: Record<string, Array<[number, string]>> = {};
+  const nonZeroNewestMap: Record<string, Array<[number, number, string]>> = {};
+  const registerNonZero = (key: string, prioList: ExplorerClaimDoc[], newestList: ExplorerClaimDoc[]) => {
+    if (prioList.length <= 3000) return;
+    const nzP = prioList.filter(c => !c.isZeroCount);
+    const nzN = newestList.filter(c => !c.isZeroCount);
+    nonZeroTotals[key] = nzP.length;
+    nonZeroPrioMap[key] = pickPrioCps(nzP);
+    nonZeroNewestMap[key] = pickNewestCps(nzN);
+  };
+  registerNonZero("sig:safety", safetyPrio, safetyNewest);
+  registerNonZero("sig:efficacy", efficacyPrio, efficacyNewest);
+  for (const [k, list] of kindGroupsPrio) registerNonZero(`kind:${k}`, list, kindGroupsNewest.get(k) ?? []);
+  for (const [ep, list] of endpointGroupsPrio) registerNonZero(`ep:${ep}`, list, endpointGroupsNewest.get(ep) ?? []);
+  for (const [ke, list] of kindEndpointPrio) registerNonZero(`ke:${ke}`, list, kindEndpointNew.get(ke) ?? []);
+  for (const [ks, list] of kindSignalPrio) registerNonZero(`ks:${ks}`, list, kindSignalNew.get(ks) ?? []);
+  for (const [es, list] of endpointSignalPrio) registerNonZero(`es:${es}`, list, endpointSignalNew.get(es) ?? []);
+
   // Track which cancers contain each facet value (including "" if any claim lacks a cancer) to enable safe
   // single-cancer auto-routing and per-cancer partitioned search for large multi-cancer facets (900 < count <= 3600).
   const facetDims: Array<readonly [string, (c: ExplorerClaimDoc) => string[]]> = [
@@ -1682,7 +1740,12 @@ async function buildCorpusInMemory() {
       kindSignal: kindSignalTotals,
       endpointSignal: endpointSignalTotals,
       signalDecFalse: signalDecFalseTotals,
+      setting: settingTotals,
+      nonZeroMap: nonZeroTotals,
     },
+    endpointHasConduct,
+    kindPureClinical,
+    kindEndpointPureSignal,
     subtypeToCancer: singleCancer.subtype ?? {},
     singleCancer,
     facetCounts: facetCountsMap,
@@ -1713,6 +1776,10 @@ async function buildCorpusInMemory() {
     endpointSignalNewest,
     signalDecFalsePriority,
     signalDecFalseNewest: signalDecFalseNewestMap,
+    settingPriority,
+    settingNewest,
+    nonZeroPrioMap,
+    nonZeroNewestMap,
   };
 
   const stats: Record<string, unknown> = {

@@ -969,6 +969,11 @@ dialog::backdrop {
   background: var(--wash);
   color: var(--accent);
 }
+.evidence-dir.indirect {
+  background: var(--tint);
+  color: var(--blue);
+  border: 1px solid color-mix(in srgb, var(--blue) 28%, transparent);
+}
 .evidence-dir.disputes {
   background: var(--warning);
   color: var(--amber);

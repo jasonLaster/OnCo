@@ -591,7 +591,9 @@ export const searchClaims = query({
     let truncated = false;
     let truncationReason = null;
 
-    const hasArrayFacet = Boolean(subtype || setting || stage || rcb || drug || target || payload);
+    const hasOtherArrayFacet = Boolean(subtype || stage || rcb || drug || target || payload);
+    const onlyMetastaticSetting = setting === "metastatic" && !hasOtherArrayFacet;
+    const hasArrayFacet = Boolean(setting || hasOtherArrayFacet);
     const useStreamingBrowse =
       !exactKey &&
       !exactId &&
@@ -601,7 +603,7 @@ export const searchClaims = query({
       hasConflict !== true &&
       exactSignal !== "conduct" &&
       !text &&
-      !hasArrayFacet;
+      (!hasArrayFacet || onlyMetastaticSetting);
 
     if (useStreamingBrowse) {
       const cp = await loadCheckpoints();
@@ -676,14 +678,34 @@ export const searchClaims = query({
         ];
       };
 
-      // Check whether this exact filter combination has precomputed O(1) checkpoints & exact total.
-      const singleFilterCount =
-        (signal ? 1 : 0) +
+      // Eliminate mathematically redundant predicates for checkpoint routing (matchesFilters still checks all args).
+      let effSignal = signal;
+      let effExactSignal = exactSignal;
+      if (cp) {
+        if (
+          effSignal === "clinical" &&
+          ((endpoint && !cp.endpointHasConduct?.[endpoint]) || (claimKind && cp.kindPureClinical?.[claimKind]))
+        ) {
+          effSignal = "";
+        }
+        if (
+          effExactSignal &&
+          claimKind &&
+          endpoint &&
+          cp.kindEndpointPureSignal?.[`${claimKind}|${endpoint}`] === effExactSignal
+        ) {
+          effSignal = "";
+          effExactSignal = "";
+        }
+      }
+
+      const baseFilterCount =
+        (effSignal ? 1 : 0) +
         (endpoint ? 1 : 0) +
         (claimKind ? 1 : 0) +
         (inDecision !== undefined ? 1 : 0) +
-        (hasConflict !== undefined ? 1 : 0) +
-        (hideZero ? 1 : 0);
+        (hasConflict !== undefined ? 1 : 0);
+      const singleFilterCount = baseFilterCount + (hideZero ? 1 : 0);
 
       let checkpointList = null;
       let exactTotal = null;
@@ -691,12 +713,86 @@ export const searchClaims = query({
 
       if (cp) {
         const isNewest = activeSort === "newest";
-        if (singleFilterCount === 0) {
+        if (onlyMetastaticSetting) {
+          if (singleFilterCount === 0 && cp.settingPriority?.metastatic) {
+            checkpointList = isNewest ? cp.settingNewest?.metastatic : cp.settingPriority.metastatic;
+            exactTotal = cp.totals?.setting?.metastatic ?? null;
+            cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqPairs: [] };
+          }
+        } else if (singleFilterCount === 0) {
           checkpointList = isNewest ? cp.newest : cp.priority;
           exactTotal = cp.totals?.all ?? null;
           cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqPairs: [] };
+        } else if (hideZero && baseFilterCount >= 1 && baseFilterCount <= 2) {
+          // Check precomputed non-zero checkpoints for high-volume single & 2-filter indexed combinations.
+          let nzKey = null;
+          let nzSpec = null;
+          if (baseFilterCount === 1) {
+            if (effExactSignal === "safety" || effExactSignal === "efficacy") {
+              nzKey = `sig:${effExactSignal}`;
+              nzSpec = {
+                isNewest,
+                index: isNewest ? "by_signal_newest" : "by_signal_priority",
+                eqPairs: [["signal", effExactSignal]],
+              };
+            } else if (claimKind) {
+              nzKey = `kind:${claimKind}`;
+              nzSpec = {
+                isNewest,
+                index: isNewest ? "by_kind_newest" : "by_kind_priority",
+                eqPairs: [["claimKind", claimKind]],
+              };
+            } else if (endpoint) {
+              nzKey = `ep:${endpoint}`;
+              nzSpec = {
+                isNewest,
+                index: isNewest ? "by_endpoint_newest" : "by_endpoint_priority",
+                eqPairs: [["endpoint", endpoint]],
+              };
+            }
+          } else if (baseFilterCount === 2) {
+            if (claimKind && endpoint) {
+              nzKey = `ke:${claimKind}|${endpoint}`;
+              nzSpec = {
+                isNewest,
+                index: isNewest ? "by_kind_endpoint_newest" : "by_kind_endpoint_priority",
+                eqPairs: [
+                  ["claimKind", claimKind],
+                  ["endpoint", endpoint],
+                ],
+              };
+            } else if (claimKind && effExactSignal) {
+              nzKey = `ks:${claimKind}|${effExactSignal}`;
+              nzSpec = {
+                isNewest,
+                index: isNewest ? "by_kind_signal_newest" : "by_kind_signal_priority",
+                eqPairs: [
+                  ["claimKind", claimKind],
+                  ["signal", effExactSignal],
+                ],
+              };
+            } else if (endpoint && effExactSignal) {
+              nzKey = `es:${endpoint}|${effExactSignal}`;
+              nzSpec = {
+                isNewest,
+                index: isNewest ? "by_endpoint_signal_newest" : "by_endpoint_signal_priority",
+                eqPairs: [
+                  ["endpoint", endpoint],
+                  ["signal", effExactSignal],
+                ],
+              };
+            }
+          }
+          if (nzKey && nzSpec) {
+            const nzList = isNewest ? cp.nonZeroNewestMap?.[nzKey] : cp.nonZeroPrioMap?.[nzKey];
+            if (nzList) {
+              checkpointList = nzList;
+              exactTotal = cp.totals?.nonZeroMap?.[nzKey] ?? null;
+              cpSpec = nzSpec;
+            }
+          }
         } else if (singleFilterCount === 1) {
-          if (exactSignal === "safety") {
+          if (effExactSignal === "safety") {
             checkpointList = isNewest ? cp.newestSignalSafety : cp.signalSafety;
             exactTotal = cp.totals?.signal?.safety ?? null;
             cpSpec = {
@@ -704,7 +800,7 @@ export const searchClaims = query({
               index: isNewest ? "by_signal_newest" : "by_signal_priority",
               eqPairs: [["signal", "safety"]],
             };
-          } else if (exactSignal === "efficacy") {
+          } else if (effExactSignal === "efficacy") {
             checkpointList = isNewest ? cp.newestSignalEfficacy : cp.signalEfficacy;
             exactTotal = cp.totals?.signal?.efficacy ?? null;
             cpSpec = {
@@ -712,7 +808,7 @@ export const searchClaims = query({
               index: isNewest ? "by_signal_newest" : "by_signal_priority",
               eqPairs: [["signal", "efficacy"]],
             };
-          } else if (signal === "clinical") {
+          } else if (effSignal === "clinical") {
             checkpointList = isNewest ? cp.newestSignalClinical : cp.signalClinical;
             exactTotal = cp.totals?.signal?.clinical ?? null;
             cpSpec = { isNewest, index: isNewest ? "by_newest" : "by_priority", eqPairs: [] };
@@ -769,8 +865,8 @@ export const searchClaims = query({
                 ],
               };
             }
-          } else if (claimKind && exactSignal) {
-            const ks = `${claimKind}|${exactSignal}`;
+          } else if (claimKind && effExactSignal) {
+            const ks = `${claimKind}|${effExactSignal}`;
             const list = isNewest ? cp.kindSignalNewest?.[ks] : cp.kindSignalPriority?.[ks];
             if (list) {
               checkpointList = list;
@@ -780,12 +876,12 @@ export const searchClaims = query({
                 index: isNewest ? "by_kind_signal_newest" : "by_kind_signal_priority",
                 eqPairs: [
                   ["claimKind", claimKind],
-                  ["signal", exactSignal],
+                  ["signal", effExactSignal],
                 ],
               };
             }
-          } else if (endpoint && exactSignal) {
-            const es = `${endpoint}|${exactSignal}`;
+          } else if (endpoint && effExactSignal) {
+            const es = `${endpoint}|${effExactSignal}`;
             const list = isNewest ? cp.endpointSignalNewest?.[es] : cp.endpointSignalPriority?.[es];
             if (list) {
               checkpointList = list;
@@ -795,18 +891,18 @@ export const searchClaims = query({
                 index: isNewest ? "by_endpoint_signal_newest" : "by_endpoint_signal_priority",
                 eqPairs: [
                   ["endpoint", endpoint],
-                  ["signal", exactSignal],
+                  ["signal", effExactSignal],
                 ],
               };
             }
-          } else if (exactSignal && inDecision === false && cp.signalDecFalsePriority?.[exactSignal]) {
-            checkpointList = isNewest ? cp.signalDecFalseNewest?.[exactSignal] : cp.signalDecFalsePriority[exactSignal];
-            exactTotal = cp.totals?.signalDecFalse?.[exactSignal] ?? null;
+          } else if (effExactSignal && inDecision === false && cp.signalDecFalsePriority?.[effExactSignal]) {
+            checkpointList = isNewest ? cp.signalDecFalseNewest?.[effExactSignal] : cp.signalDecFalsePriority[effExactSignal];
+            exactTotal = cp.totals?.signalDecFalse?.[effExactSignal] ?? null;
             cpSpec = {
               isNewest,
               index: isNewest ? "by_signal_decision_newest" : "by_signal_decision_priority",
               eqPairs: [
-                ["signal", exactSignal],
+                ["signal", effExactSignal],
                 ["inDecision", false],
               ],
             };
@@ -1110,7 +1206,7 @@ export const searchClaims = query({
             .take(1024);
 
         const ALL_SIGNALS = ["efficacy", "safety", "conduct"];
-        const ALL_KINDS = ["safety", "rate", "effect", "prognosis", "absence", "translation", "mechanism"];
+        const ALL_KINDS = ["safety", "rate", "effect", "practice", "prognosis", "absence", "translation", "mechanism"];
 
         // Disjoint sub-partition recovery when a single cancer bucket saturates 1,024 rows:
         // splits by indexed `signal` (3 disjoint partitions), then by `claimKind` if any signal still saturates.
@@ -1137,7 +1233,11 @@ export const searchClaims = query({
           return { docs: out, truncated: anyTrunc };
         };
 
-        if (best) {
+        // Prefer the text driver whenever the best structured facet is very broad (> 3,600 rows, e.g. setting=metastatic)
+        // and free text (e.g. q=tnbc, q=sacituzumab, q=pembro tnbc) is present so selective text never gets clipped by a 1,024 cap.
+        const useFacetDriver = Boolean(best && (!text || best.count <= 3600));
+
+        if (useFacetDriver) {
           const cancerList = best.count > 900 ? cp?.facetCancers?.[`${best.dim}:${best.val}`] : null;
           if (cancerList && cancerList.length > 0) {
             const buckets = await Promise.all(cancerList.map(c => runSearch(best.token, c)));
@@ -1174,8 +1274,9 @@ export const searchClaims = query({
             }
           }
         } else {
-          // Pure free-text global search: prioritize specific (non-generic) words so every word gets prefix matching
-          // regardless of word order or query length, and use disjoint signal splitting on the rarest word when safe.
+          // Free-text driven global search (pure free text OR broad facet > 3,600 + free text such as metastatic + tnbc).
+          // Uses efficacy-probe selection + disjoint 3-signal split so both 1-word (q=tnbc) and multi-word
+          // (pembro residual, pembro tnbc, metastatic + pembro tnbc) achieve symmetric complete recall within read budget.
           const GENERIC_WORDS = new Set([
             "cancer",
             "breast",
@@ -1208,26 +1309,44 @@ export const searchClaims = query({
                 b.length - a.length ||
                 a.localeCompare(b),
             );
-            // Cap initial probes to the 2 most specific words (<= 2,048 docs) so the optional 3-signal split
-            // stays safely under Convex's 16 MiB per-query read budget.
             const probeWords = rankedWords.slice(0, 2);
-            const wordBuckets = await Promise.all(probeWords.map(w => runSearch(w, null)));
-            const complete = wordBuckets.filter(b => b.length < 1024).sort((a, b) => a.length - b.length);
-            if (complete.length > 0) {
-              docs = complete[0];
-              truncated = false;
-            } else {
-              // Try disjoint signal split on the most specific word (e.g. "tnbc", "residual") — if all 3 signal
-              // buckets are < 1,024, their union is a 100% complete superset of the multi-word AND query!
-              const splitWord = probeWords[0];
-              const sigs = exactSignal ? [exactSignal] : ALL_SIGNALS;
-              const sigBuckets = await Promise.all(sigs.map(s => runSearch(splitWord, null, s)));
-              if (sigBuckets.every(sb => sb.length < 1024)) {
-                for (const sb of sigBuckets) for (const d of sb) docs.push(d);
+            if (exactSignal) {
+              const wordBuckets = await Promise.all(probeWords.map(w => runSearch(w, null, exactSignal)));
+              const complete = wordBuckets.filter(b => b.length < 1024).sort((a, b) => a.length - b.length);
+              if (complete.length > 0) {
+                docs = complete[0];
                 truncated = false;
               } else {
                 const seenKeys = new Set();
-                for (const b of [...wordBuckets, ...sigBuckets]) {
+                for (const b of wordBuckets) {
+                  for (const d of b) {
+                    if (!seenKeys.has(d.claimKey)) {
+                      seenKeys.add(d.claimKey);
+                      docs.push(d);
+                    }
+                  }
+                }
+                truncated = true;
+                truncationReason = "search";
+              }
+            } else {
+              // Probe "efficacy" for both specific words (<= 2,048 docs), pick the rarer word, then fetch only its
+              // remaining "safety" and "conduct" buckets (total <= ~3,900 docs, always well under 16 MiB).
+              const effBuckets = await Promise.all(probeWords.map(w => runSearch(w, null, "efficacy")));
+              const winIdx = effBuckets.length > 1 && effBuckets[1].length < effBuckets[0].length ? 1 : 0;
+              const winWord = probeWords[winIdx];
+              const [safBucket, conBucket] = await Promise.all([
+                runSearch(winWord, null, "safety"),
+                runSearch(winWord, null, "conduct"),
+              ]);
+              const winAll = [effBuckets[winIdx], safBucket, conBucket];
+              if (winAll.every(b => b.length < 1024)) {
+                for (const b of winAll) for (const d of b) docs.push(d);
+                truncated = false;
+              } else {
+                const seenKeys = new Set();
+                const allBuckets = [...winAll, ...(effBuckets.length > 1 ? [effBuckets[1 - winIdx]] : [])];
+                for (const b of allBuckets) {
                   for (const d of b) {
                     if (!seenKeys.has(d.claimKey)) {
                       seenKeys.add(d.claimKey);
@@ -1242,8 +1361,16 @@ export const searchClaims = query({
           } else {
             docs = await runSearch(text, null);
             if (docs.length >= 1024) {
-              truncated = true;
-              truncationReason = "search";
+              const sigs = exactSignal ? [exactSignal] : ALL_SIGNALS;
+              const sigBuckets = await Promise.all(sigs.map(s => runSearch(text, null, s)));
+              if (sigBuckets.every(sb => sb.length < 1024)) {
+                docs = [];
+                for (const sb of sigBuckets) for (const d of sb) docs.push(d);
+                truncated = false;
+              } else {
+                truncated = true;
+                truncationReason = "search";
+              }
             }
           }
         }

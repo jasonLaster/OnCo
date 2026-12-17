@@ -164,17 +164,18 @@ function EvidenceBlock({
       })
     : rawAppEntries;
   const isDisputes = item.direction === "disputes";
+  const isIndirect =
+    !isDisputes &&
+    rawAppEntries.some(([, v]) => /indirect contextual/i.test(String(v)));
+  const dirLabel = isIndirect ? "Indirect evidence" : item.direction ? label(item.direction) : "";
+  const dirClass = isDisputes ? "disputes" : isIndirect ? "indirect" : "supports";
 
   return (
     <div className={"evidence-item" + (isDisputes ? " is-disputes" : "")}>
       {isQuoteOnly ? (
         <div className="claim-study quote-only-head">
           <FileText size={14} />
-          {item.direction && (
-            <span className={"evidence-dir " + (isDisputes ? "disputes" : "supports")}>
-              {label(item.direction)}
-            </span>
-          )}
+          {dirLabel && <span className={"evidence-dir " + dirClass}>{dirLabel}</span>}
           <span>{item.quoteLabel || "Quoted source"}</span>
           {item.inference && <span className="meta">· {label(item.inference)}</span>}
           {item.quoteCheckedOn && <span className="meta">· Checked {item.quoteCheckedOn}</span>}
@@ -189,11 +190,7 @@ function EvidenceBlock({
         (item.paperTitle || item.pmid || isDisputes) && (
           <div className="claim-study">
             <FileText size={14} />
-            {item.direction && (
-              <span className={"evidence-dir " + (isDisputes ? "disputes" : "supports")}>
-                {label(item.direction)}
-              </span>
-            )}
+            {dirLabel && <span className={"evidence-dir " + dirClass}>{dirLabel}</span>}
             {item.paperId ? (
               <a href={buildHash("entity", item.paperId)}>
                 {item.paperTitle || `PMID ${item.pmid}`}

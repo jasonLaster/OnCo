@@ -197,19 +197,19 @@ test("legacy PMC OA FTP links are fetched only over HTTPS", async () => {
 
 // Convex exposes _handler at runtime but hides it from the public client types.
 function handlerOf(fn: unknown) {
-  return (fn as { _handler: (ctx: unknown, args: unknown) => Promise<any> })._handler;
+  return (fn as { _handler: (ctx: unknown, args: unknown) => Promise<unknown> })._handler;
 }
 
 // Exercise the actual mutation/query handlers with an in-memory DB and storage.
 function fixture() {
   const files = new Map();
   const deleted: string[] = [];
-  const rows: Record<string, any>[] = [];
+  const rows: Record<string, unknown>[] = [];
   const ctx = {
     db: {
       system: { get: async (_: string, id: string) => files.get(id) },
       query: () => ({
-        withIndex: (index: string, filter: Function) => ({
+        withIndex: (index: string, filter: (q: { eq: (field: string, key: string) => boolean }) => boolean) => ({
           unique: async () =>
             rows.find(row =>
               filter({ eq: (field: string, key: string) => index === "by_" + field && row[field] === key }),

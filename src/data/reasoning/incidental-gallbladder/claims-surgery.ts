@@ -36,7 +36,27 @@ export const surgeryClaims: ClaimInput[] = [
     id: "igbc-t1b-choice", kind: "translation", situation: { ...T1B, cysticDuctMargin: ["clear"] },
     premises: ["igbc-t1b-trial", "igbc-completion", "igbc-t1b-dss", "igbc-t1b-os"],
     statement: "Discuss the consensus recommendation alongside uncertainty about the added benefit of a second operation for clear-margin T1b disease.",
-    assumption: "The broader T1b comparisons can inform discussion after incidental discovery, but the comparison of primary operations may differ from the choice faced after cholecystectomy.",
+    assumptions: [
+      {
+        id: "completion-with-clear-margin",
+        kind: "mechanism",
+        statement: "The recommendation for completion surgery across invasive stages can guide discussion in incidental T1b disease even when the cystic duct margin is clear.",
+        from: ["igbc-completion"],
+        bridges: ["gallbladderT", "cysticDuctMargin"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+      {
+        id: "t1b-comparisons-with-clear-margin",
+        kind: "effect-homogeneity",
+        statement: "The broader T1b comparisons can inform discussion after incidental discovery, but the comparison of primary operations may differ from the choice faced after cholecystectomy.",
+        from: ["igbc-t1b-dss", "igbc-t1b-os"],
+        bridges: ["cysticDuctMargin"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "igbc-t1b-trial",
+      },
+    ],
   },
   {
     id: "igbc-deep-os", kind: "effect", situation: DEEP, outcome: { endpoint: "overall-survival", timeOrigin: "diagnosis" },
@@ -63,7 +83,18 @@ export const surgeryClaims: ClaimInput[] = [
   {
     id: "igbc-timing", kind: "translation", situation: INVASIVE, premises: ["igbc-window", "igbc-pool", "igbc-timing-trial", "igbc-stage"],
     statement: "The US window can frame a scheduling discussion while staging proceeds, but the studies do not establish an optimal week.",
-    assumption: "An interval observed in selected reoperated patients may help organise referral. It cannot establish the safety of delaying surgery for an individual.",
+    assumptions: [
+      {
+        id: "timing-across-depths",
+        kind: "effect-homogeneity",
+        statement: "The timing studies may inform scheduling across depths of invasion even though they included a broader mix of stages. An interval observed in selected reoperated patients may help organise referral. It cannot establish the safety of delaying surgery for an individual.",
+        from: ["igbc-window", "igbc-pool"],
+        bridges: ["gallbladderT"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "igbc-timing-trial",
+      },
+    ],
   },
   {
     id: "igbc-uk-rate", kind: "rate", situation: IGBC, outcome: { endpoint: "treatment-received" },
@@ -113,7 +144,26 @@ export const surgeryClaims: ClaimInput[] = [
   {
     id: "igbc-invasion", kind: "translation", situation: { ...INDEX, gallbladderInvasion: ["present"] }, premises: ["igbc-pni", "igbc-completion"],
     statement: "Clarify whether the report describes nerve invasion, vessel invasion or both before applying the UK finding.",
-    assumption: "The broader surgical cohort may inform prognosis after incidental discovery only where the same pathological finding was assessed.",
+    assumptions: [
+      {
+        id: "nerve-invasion-after-cholecystectomy",
+        kind: "effect-homogeneity",
+        statement: "The broader surgical cohort may inform prognosis after incidental discovery only where the same pathological finding was assessed.",
+        from: ["igbc-pni"],
+        bridges: ["cancer", "gallbladderOperation", "gallbladderInvasion"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+      {
+        id: "completion-after-invasion-finding",
+        kind: "mechanism",
+        statement: "The recommendation for completion surgery in invasive disease may still apply when the first operation reveals nerve or vessel invasion.",
+        from: ["igbc-completion"],
+        bridges: ["gallbladderOperation", "gallbladderInvasion"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+    ],
   },
   {
     id: "igbc-depth", kind: "prognosis", situation: IGBC,

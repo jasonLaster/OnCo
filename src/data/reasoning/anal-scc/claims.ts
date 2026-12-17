@@ -47,6 +47,16 @@ export const claims: ClaimInput[] = [
     id: id("first-choice"), kind: "translation", situation: s.combination,
     premises: ["interaact-orr", "interaact-sae", "interaact-os", "podium-pfs", "podium-sae"].map(id),
     statement: "Discuss adding retifanlimab to carboplatin and paclitaxel for longer control of the cancer, weighing the higher frequency of serious adverse events.",
-    assumption: "The immunotherapy trial used the same chemotherapy in both groups. It did not compare the combination directly with cisplatin and fluorouracil.",
+    assumptions: [
+      {
+        id: "interaact-in-combination-candidates",
+        kind: "effect-homogeneity",
+        statement: "The InterAACT chemotherapy comparisons may inform the choice of chemotherapy for people with good performance status and no prior PD-1 therapy. The immunotherapy trial used the same chemotherapy in both groups. It did not compare the combination directly with cisplatin and fluorouracil.",
+        from: [id("interaact-orr"), id("interaact-sae"), id("interaact-os")],
+        bridges: ["performanceStatus", "analPriorPd1"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+    ],
   },
 ];

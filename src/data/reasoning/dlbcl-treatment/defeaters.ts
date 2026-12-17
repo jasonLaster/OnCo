@@ -179,7 +179,7 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "dlbcl-bispecific-cross-trial-caveat",
-    target: { claim: "dlbcl-bispecific-versus-car-t-indirect" },
+    target: { claim: "dlbcl-bispecific-versus-car-t-indirect", assumption: "second-line-car-t-as-context" },
     kind: "undercutting",
     statement: "The epcoritamab authors themselves caution that comparisons with CAR T-cell therapy depend on differences in patient populations and study designs, which is why no hazard ratio between the two is stated.",
     basis: {

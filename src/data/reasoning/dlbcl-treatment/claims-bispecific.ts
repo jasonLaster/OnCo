@@ -101,6 +101,17 @@ export const bispecificClaims: ClaimInput[] = [
     id: "dlbcl-bispecific-versus-car-t-indirect", kind: "translation", situation: THIRD_LINE_PLUS, intervention: ["epcoritamab", "glofitamab"],
     statement: "A reader weighing a CD20xCD3 bispecific antibody against CAR T-cell therapy has the bispecifics' single-arm response rates and the CAR T-cell products' randomized second-line results, which were measured in different people, so neither shows which is better.",
     premises: ["dlbcl-glofitamab-single-arm", "dlbcl-epcoritamab-single-arm", "dlbcl-zuma7-efs", "dlbcl-transform-efs", "dlbcl-no-car-t-vs-bispecific-randomized"],
-    assumption: "Setting a single-arm response rate after two or more lines beside a randomized event-free survival result in second-line early failure assumes the two populations, endpoints and eras can be compared; they cannot be, which is why the claim stops at stating what each trial measured.",
+    assumptions: [
+      {
+        id: "second-line-car-t-as-context",
+        kind: "effect-homogeneity",
+        statement: "Setting a single-arm response rate after two or more lines beside a randomized event-free survival result in second-line early failure assumes the two populations, endpoints and eras can be compared; they cannot be, which is why the claim stops at stating what each trial measured.",
+        from: ["dlbcl-zuma7-efs", "dlbcl-transform-efs"],
+        bridges: ["dlbclLine", "intervention"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "dlbcl-no-car-t-vs-bispecific-randomized",
+      },
+    ],
   },
 ];

@@ -36,6 +36,17 @@ export const absenceClaims: ClaimInput[] = [
     id: "gbpolyp-bridge", kind: "translation", situation: MID,
     premises: ["gbpolyp-no-trial", "gbpolyp-by-size", "gbpolyp-operate-risk", "gbpolyp-watch-mid"],
     statement: "For intermediate sizes the European pathway uses risk factors to guide discussion of surgery or surveillance without a direct randomised estimate of benefit.",
-    assumption: "Size and clinical risk factors can help guide a discussion even though observed cancer rates cannot quantify the benefit of removing the gallbladder.",
+    assumptions: [
+      {
+        id: "size-gradient-in-intermediate-polyps",
+        kind: "mechanism",
+        statement: "Size and clinical risk factors can help guide a discussion even though observed cancer rates cannot quantify the benefit of removing the gallbladder.",
+        from: ["gbpolyp-by-size"],
+        bridges: ["polypSizeBand"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "gbpolyp-no-trial",
+      },
+    ],
   },
 ];

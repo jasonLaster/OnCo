@@ -167,6 +167,26 @@ export const practiceAndAbsenceClaims: ClaimInput[] = [
     intervention: ["oxaliplatin"],
     comparator: ["fluorouracil"],
     premises: ["colon-oxaliplatin-os-stage3", "colon-oxaliplatin-older", "colon-no-reported-rct-oxaliplatin-dedicated-older-stage3"],
-    assumption: "Assumes the non-significant age-by-treatment interaction in ACCENT reflects limited power and competing non-cancer deaths rather than true loss of oxaliplatin efficacy in fit people aged 70 or older; no dedicated randomized trial in older patients has yet reported survival.",
+    assumptions: [
+      {
+        id: "stage-iii-benefit-in-older-patients",
+        kind: "effect-homogeneity",
+        statement: "Assumes the non-significant age-by-treatment interaction in ACCENT reflects limited power and competing non-cancer deaths rather than true loss of oxaliplatin efficacy in fit people aged 70 or older; no dedicated randomized trial in older patients has yet reported survival.",
+        from: ["colon-oxaliplatin-os-stage3"],
+        bridges: ["ageBand"],
+        carries: "relative-effect",
+        failsTo: "no-effect",
+        untestedPer: "colon-no-reported-rct-oxaliplatin-dedicated-older-stage3",
+      },
+      {
+        id: "pooled-null-informs-stage-iii",
+        kind: "effect-homogeneity",
+        statement: "ACCENT's pooled survival result for older people with stage II or III disease can raise doubt about benefit in stage III alone without settling that question.",
+        from: ["colon-oxaliplatin-older"],
+        bridges: ["clinicalStage"],
+        carries: "null-effect",
+        failsTo: "source-does-not-apply",
+      },
+    ],
   },
 ];

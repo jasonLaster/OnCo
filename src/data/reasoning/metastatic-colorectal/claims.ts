@@ -57,7 +57,18 @@ export const claims: ClaimInput[] = [
     id: "mcrc-io-choice", kind: "translation", situation: io,
     statement: "Both approaches delayed progression compared with chemotherapy. The comparison against nivolumab alone cannot rank dual therapy against pembrolizumab.",
     premises: ["mcrc-kn-pfs", "mcrc-cm-first-pfs", "mcrc-cm-all-pfs", "mcrc-no-direct-io"],
-    assumption: "A comparison across these trials would need comparable populations, confirmation of mismatch repair status and follow-up.",
+    assumptions: [
+      {
+        id: "nivolumab-comparison-in-first-line",
+        kind: "effect-homogeneity",
+        statement: "The direction of the comparison with nivolumab alone across treatment lines may also hold in first-line treatment. A comparison across these trials would need comparable populations, confirmation of mismatch repair status and follow-up.",
+        from: ["mcrc-cm-all-pfs"],
+        bridges: ["phase"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "mcrc-no-direct-io",
+      },
+    ],
   },
 
   claim("left", "left-os", os,

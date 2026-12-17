@@ -46,7 +46,17 @@ export const trialClaims: ClaimInput[] = [
   {
     id: "igbc-adjuvant", kind: "translation", ...cape, premises: ["igbc-offer", "igbc-bilcap", "igbc-sensitivity", "igbc-toxicity"],
     statement: "After recovery from definitive surgery for muscle-invasive incidental cancer, discuss capecitabine without promising a stage-specific survival gain.",
-    assumption: "Applying the mixed-site evidence assumes the benefit and harms transfer to patients with incidentally detected disease at a similar level of fitness.",
+    assumptions: [
+      {
+        id: "bilcap-after-incidental-discovery",
+        kind: "effect-homogeneity",
+        statement: "Applying the mixed-site evidence assumes the benefit and harms transfer to patients with incidentally detected disease at a similar level of fitness.",
+        from: ["igbc-bilcap", "igbc-sensitivity", "igbc-toxicity"],
+        bridges: ["cancer", "gallbladderT", "gallbladderOperation"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+    ],
   },
   {
     id: "igbc-acticca", kind: "effect", ...doublet, outcome: { endpoint: "disease-free-survival" },

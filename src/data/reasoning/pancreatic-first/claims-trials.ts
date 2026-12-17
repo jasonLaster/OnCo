@@ -91,7 +91,17 @@ export const trialClaims: ClaimInput[] = [
     id: "panc-mpact-less-fit", situation: lessFit(MET), intervention: nab, comparator: gem, kind: "translation",
     statement: "Applying MPACT to someone unable to tolerate FOLFIRINOX but able to have a gentler combination requires a separate assessment of fitness.",
     premises: ["panc-mpact-os", "panc-nice-less-fit"],
-    assumption: "The trial effect carries to people who meet the local fitness and access criteria. MPACT selected by Karnofsky score and did not require FOLFIRINOX intolerance.",
+    assumptions: [
+      {
+        id: "mpact-benefit-in-less-fit-patients",
+        kind: "effect-homogeneity",
+        statement: "The trial effect carries to people who meet the local fitness and access criteria. MPACT selected by Karnofsky score and did not require FOLFIRINOX intolerance.",
+        from: ["panc-mpact-os"],
+        bridges: ["treatmentFitness"],
+        carries: "relative-effect",
+        failsTo: "unknown-direction",
+      },
+    ],
   },
   {
     id: "panc-neuropathy", situation: MET, intervention: nab, comparator: gem, kind: "safety", outcome: ae,

@@ -103,7 +103,17 @@ export const claims: ClaimInput[] = [
     id: "sclc-mri-context", kind: "translation", situation: mriPci,
     statement: "The survival benefit seen with symptom-triggered imaging did not recur when a negative baseline MRI and regular MRI follow-up were required.",
     premises: ["sclc-slotman-brain", "sclc-slotman-os", "sclc-takahashi-os"],
-    assumption: "Different populations and imaging strategies limit what this comparison can say about why the survival results differed.",
+    assumptions: [
+      {
+        id: "symptom-triggered-imaging-as-context",
+        kind: "effect-homogeneity",
+        statement: "The results with symptom-triggered imaging can provide context for people whose initial brain MRI was negative. Different populations and imaging strategies limit what this comparison can say about why the survival results differed.",
+        from: ["sclc-slotman-brain", "sclc-slotman-os"],
+        bridges: ["cnsMetastasisStatus"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+    ],
   },
   claim("dellphi301-response", "rate", tarlatamabEarly, orr,
     "In the lower-dose tarlatamab cohort after at least two prior lines, 40% had an objective response without a chemotherapy control.",

@@ -10,7 +10,18 @@ export const claims: ClaimInput[] = [
     id: "mm-quadruplet-choice", kind: "translation", situation: ineligible,
     statement: "Both quadruplets delayed progression against their respective controls, leaving their relative benefit uncertain in transplant-ineligible patients.",
     premises: ["mm-cepheus-pfs", "mm-imroz-pfs", "mm-no-quadruplet-comparison"],
-    assumption: "Applying both estimates to one person assumes comparable fitness and applicability of the mixed CEPHEUS population, which included people who deferred transplant.",
+    assumptions: [
+      {
+        id: "cepheus-in-transplant-ineligible",
+        kind: "effect-homogeneity",
+        statement: "Applying both estimates to one person assumes comparable fitness and applicability of the mixed CEPHEUS population, which included people who deferred transplant.",
+        from: ["mm-cepheus-pfs"],
+        bridges: ["myelomaTransplant"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "mm-no-quadruplet-comparison",
+      },
+    ],
   },
   {
     id: "mm-bcma-choice", kind: "translation", situation: bcmaNaive,

@@ -1361,11 +1361,11 @@ export const searchClaims = query({
           } else {
             docs = await runSearch(text, null);
             if (docs.length >= 1024) {
-              const sigs = exactSignal ? [exactSignal] : ALL_SIGNALS;
-              const sigBuckets = await Promise.all(sigs.map(s => runSearch(text, null, s)));
-              if (sigBuckets.every(sb => sb.length < 1024)) {
-                docs = [];
-                for (const sb of sigBuckets) for (const d of sb) docs.push(d);
+              // Disjoint signal -> claimKind sub-partition recovers complete 1-word results (e.g. q=tnbc: 1,788)
+              // while staying safely inside the 16 MiB budget.
+              const recovered = await recoverSaturatedBucket(text, null);
+              if (!recovered.truncated) {
+                docs = recovered.docs;
                 truncated = false;
               } else {
                 truncated = true;

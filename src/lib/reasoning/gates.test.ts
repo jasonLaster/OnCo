@@ -109,6 +109,39 @@ describe("argument graph: identity and references", () => {
   });
 });
 
+describe("argument graph: typed transferability assumptions", () => {
+  // docs/TRANSFERABILITY-ASSUMPTIONS.md. Each rule is assumptionAudit's; one test per rule so a failure names it.
+  const audit = g.assumptionAudit();
+  const issues = (...codes: string[]) => audit.filter(x => codes.includes(x.code)).map(x => x.detail);
+
+  it("gives every typed assumption an id unique within its claim", () => {
+    expect(issues("duplicate-id")).toEqual([]);
+  });
+
+  it("resolves every assumption's premises, warrants and untested record, and every defeater aimed at an assumption", () => {
+    expect(issues("unknown-premise", "not-a-premise", "unknown-warrant", "self-warrant", "unknown-untested", "untested-not-absence", "unknown-target")).toEqual([]);
+    const aimed = argumentData.defeaters.filter(d => "assumption" in d.target);
+    expect(aimed.length).toBeGreaterThan(0);
+    for (const d of aimed) expect(g.defeatersOn((d.target as { claim: string }).claim).map(x => x.id), d.id).toContain(d.id);
+  });
+
+  it("bridges every difference between a typed claim and a premise it carries from, and bridges nothing that does not differ", () => {
+    expect(issues("unbridged-gap")).toEqual([]);
+    expect(issues("stale-bridge")).toEqual([]);
+  });
+
+  it("carries no absolute figure across an assumption that carries a relative effect", () => {
+    expect(issues("absolute-transported")).toEqual([]);
+    expect(claims.flatMap(c => g.doubts(c).filter(d => d.key.endsWith("/absolute-transported")).map(d => d.key))).toEqual([]);
+  });
+
+  it("does not add a translation stated only as an untyped sentence (ratchet: 97 on 16 December 2026)", () => {
+    // Claims that are translations, or held by an assumption, without typed assumptions. Type one and lower this.
+    const legacy = claims.filter(c => (c.kind === "translation" || c.assumption !== undefined) && !c.assumptions?.length);
+    expect(legacy.length).toBeLessThanOrEqual(97);
+  });
+});
+
 describe("argument graph: structure", () => {
   it("has no cycle among premises", () => {
     const cyclic = claims.filter(c => g.premisesOf(c.id).includes(c.id)).map(c => c.id);
@@ -116,7 +149,7 @@ describe("argument graph: structure", () => {
   });
 
   it("rests every claim on evidence, a premise, a stated assumption, or the search that looked", () => {
-    const bare = claims.filter(c => !c.evidence.length && !c.premises.length && !c.assumption && !c.searches.length).map(c => c.id);
+    const bare = claims.filter(c => !c.evidence.length && !c.premises.length && !c.assumption && !c.assumptions?.length && !c.searches.length).map(c => c.id);
     expect(bare).toEqual([]);
   });
 
@@ -611,7 +644,8 @@ describe("wave 2 engine", () => {
   it("names the cause of every downgrade, leaves absence untested, and holds every claim under its weakest premise", () => {
     for (const c of claims) {
       const gr = g.gradeClaim(c.id);
-      const keys = new Set([...g.doubts(c).map(d => d.key), ...g.defeatersOn(c.id).map(d => d.id), ...c.premises, `${c.id}/assumption`, ...c.evidence.map(l => `${c.id}/${l.result}/disputes`)]);
+      const keys = new Set([...g.doubts(c).map(d => d.key), ...g.defeatersOn(c.id).map(d => d.id), ...c.premises, `${c.id}/assumption`,
+        ...(c.assumptions ?? []).map(a => `${c.id}/assumption/${a.id}`), ...c.evidence.map(l => `${c.id}/${l.result}/disputes`)]);
       // A design ceiling must trace directly to a supporting single-arm line or a one-group result.
       const designKeys = new Set(c.evidence.flatMap(l => {
         if (!l.result || l.direction !== "supports") return [];

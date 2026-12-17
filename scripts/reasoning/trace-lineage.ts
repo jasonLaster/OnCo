@@ -39,6 +39,7 @@ function line(n: LineageNode): string {
     case "figure": return `FIGURE ${d.number} in ${d.claimId}${d.verbatim ? " (verbatim)" : ""}`;
     case "claim": return `CLAIM ${d.claimId} <${d.role}> [${d.tier}${d.downgrades.length ? `; ${d.downgrades.map(x => `${x.domain} -${x.steps}`).join(", ")}` : ""}] ${d.statement}`;
     case "claim-ref": return `CLAIM ${d.claimId} <${d.role}> (${d.reason === "cycle" ? "cycle" : "see above"})`;
+    case "assumption": return `ASSUMPTION ${d.claimId}/${d.assumptionId} [${d.assumptionKind}, ${d.status}] carries ${d.carries} from ${d.from.join(",")} across ${d.bridges.join(",")}; fails to ${d.failsTo}`;
     case "defeater": return `DEFEATER ${d.defeaterId} [${d.defeaterKind}, ${d.status}] ${d.statement}`;
     case "evidence-line": return `LINE ${d.direction} ${d.inference}${d.result ? ` ${d.result}` : " quote"}${d.endpoint ? ` | ${d.endpoint}` : ""}${d.timeOrigin ? ` from ${d.timeOrigin}` : ""}${d.superseded ? ` | superseded -> ${d.superseded.latest}` : ""}`;
     case "paper-result": return `RESULT ${d.resultId} ${d.figures.metric}${d.figures.value !== undefined ? ` ${d.figures.value}` : ""}${d.figures.ci ? ` (${d.figures.ci.lower}-${d.figures.ci.upper})` : ""}${d.figures.pValue !== undefined ? ` p=${d.figures.pValue}` : ""} | span: "${d.sourceSpan.text.replace(/\s+/g, " ").slice(0, 160)}"`;

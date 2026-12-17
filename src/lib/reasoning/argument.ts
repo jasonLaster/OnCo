@@ -1,7 +1,7 @@
 import { compileDepth, type Publication } from "./cohort-depth";
 import {
-  cohortParents, ENDPOINT_FAMILY, type ArgumentData, type CitedResult, type Claim, type Cohort,
-  type Defeater, type Endpoint, type EvidenceLine, type ModelInput, type ResultBinding,
+  cohortParents, ENDPOINT_FAMILY, type ArgumentData, type AssumptionRef, type CitedResult, type Claim, type Cohort,
+  type Composition, type CompositionInput, type Defeater, type Endpoint, type EvidenceLine, type ModelInput, type ResultBinding,
 } from "./argument-schema";
 import { effectTimeText } from "@/lib/effect-time";
 import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
@@ -10,6 +10,7 @@ import { interventionKey, interventionKind, type InterventionItem } from "./inte
 import { INFERENCES } from "./inferences";
 import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
+import * as transfer from "./transferability";
 import {
   NUMERIC_DIMENSIONS, cancerRelation, jointCoverageGaps, numericBands, situationBranches, situationGaps,
   type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation, type SituationOrUnion,
@@ -17,6 +18,13 @@ import {
 
 export * from "./argument-schema";
 export { INFERENCES };
+export {
+  absoluteTransported, allAssumptions, assumptionAudit, assumptionOf, assumptionsUnder, assumptionStatus, componentGaps, composeEstimate,
+  compositionStanding, CONCEPT_DIMENSIONS, defeatersOnAssumption, impactOfAssumption, legacyTranslationClaims, NON_SITUATION_BRIDGES,
+  parseComposition, premiseTransferGaps, refKey, whatIfFails, withoutAssumption,
+  type AssumptionImpact, type AssumptionIssue, type AssumptionIssueCode, type AssumptionStatus, type ComposedEstimate, type CompositionIssue,
+  type CompositionIssueCode, type CompositionScenario, type HeldAssumption, type TransferGap, type WhatIfFails,
+} from "./transferability";
 export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 
 /**
@@ -59,6 +67,8 @@ export type LineGap = { key: string; detail: string; population?: DimensionGap; 
 export type ArgumentGraphOptions = {
   /** Opt-in during the parallel cohort audit. */
   publications?: Publication[];
+  /** Analysis links already compiled from the same results and cohorts: a derived graph (`derive`) reuses its source's. */
+  analysisLinks?: ReadonlyMap<string, string[]>;
   /** Corpus cancer id to its parent (`colon-cancer` -> `colorectal`), so that cancer containment is not a difference. */
   cancerParents?: ReadonlyMap<string, string>;
 };
@@ -99,7 +109,11 @@ function computeStanding(g: ArgumentGraph, claimId: string) {
     independentCohorts: g.independentCohorts(claim),
     own: count(own),
     inherited: count(inherited),
-    assumption: claim.assumption !== undefined,
+    assumption: claim.assumption !== undefined || claim.assumptions !== undefined,
+    // Additive: present only on a claim with typed assumptions, so every other claim's standing is as it was.
+    ...(claim.assumptions?.length ? {
+      assumptions: claim.assumptions.map(a => ({ id: a.id, kind: a.kind, carries: a.carries, failsTo: a.failsTo, status: transfer.assumptionStatus(g, { claim: claim.id, assumption: a.id }) })),
+    } : {}),
   };
 }
 
@@ -143,7 +157,15 @@ export class ArgumentGraph {
     for (const c of data.cohorts) this.cohorts.set(c.id, c);
     this.defeaters = data.defeaters;
     this.consumers = data.consumers;
-    this.analysisLinks = compileDepth(this, options.publications ?? []);
+    this.analysisLinks = options.analysisLinks ?? compileDepth(this, options.publications ?? []);
+  }
+
+  /**
+   * A new graph over edited claims, defeaters or inputs and the same results, bindings' cohorts and cancer hierarchy:
+   * what `whatIfFails` compares against. Bindings and cohorts must be this graph's, since the analysis links are reused.
+   */
+  derive(data: ArgumentData): ArgumentGraph {
+    return new ArgumentGraph(data, this.results, { cancerParents: this.cancerParents, analysisLinks: this.analysisLinks });
   }
 
   /** All cohorts a cohort lies inside (BFS across multi-parent `containedIn`), itself first. */
@@ -472,6 +494,14 @@ export class ArgumentGraph {
         }
       }
     }
+    // Scale legality: an absolute figure of a premise carried by an assumption on a relative scale.
+    for (const t of transfer.absoluteTransported(this, claim)) {
+      out.push({
+        key: `${claim.id}/assumption/${t.assumption}/absolute-transported`, kind: "undercutting", on: { claim: claim.id },
+        statement: `states ${t.numbers.join(", ")}, an absolute figure of ${t.premise}, carried by ${t.assumption}, which carries a relative effect only; an absolute figure needs a baseline-exchangeability assumption`,
+        status: "open",
+      });
+    }
     // A claim-level doubt for people no supporting line measured, cell by cell. Advisory, like an uncovered narrower
     // line: reported and counted, not yet owed a note. It is stated (residual) when every dimension the empty cells
     // turn on carries a note on some supporting line.
@@ -711,7 +741,8 @@ export class ArgumentGraph {
    */
   defeatersOn(target: string | Claim): Defeater[] {
     // An edited claim may cite different results under the same id. Share the target index,
-    // but cache its matches by the exact claim whose evidence was examined.
+    // but cache its matches by the exact claim whose evidence was examined. A defeater aimed at one of a claim's typed
+    // assumptions (`{ claim, assumption }`) is indexed under the claim: it is a doubt about the claim's carrying.
     const claim = typeof target === "string" ? this.claims.get(target) : target;
     const claimId = typeof target === "string" ? target : target.id;
     if (!this.defeaterIndex || this.defeaterIndex.size !== this.defeaters.length) {
@@ -798,6 +829,8 @@ export class ArgumentGraph {
    * unsourced: as declared. missing-claim: the claim named does not exist.
    */
   inputStanding(input: ModelInput) {
+    // A composed figure stands on its composition (`compositionStanding`): conditional on its named assumptions at best.
+    if (input.composition) return transfer.compositionStanding(this, input);
     if (input.basis !== "claim") return { verdict: input.basis, unsourcedValues: [] as number[], open: [] as string[], warnings: [] as string[] };
     const claim = this.claims.get(input.claim!);
     if (!claim) return { verdict: "missing-claim" as const, unsourcedValues: [] as number[], open: [] as string[], warnings: [] as string[] };
@@ -833,7 +866,46 @@ export class ArgumentGraph {
     }
     const verdict = unsourcedValues.length && !input.derivation ? "unsourced-value" as const
       : open.length ? "contested" as const : "traceable" as const;
-    return { verdict, unsourcedValues, open, warnings };
+    // Additive: the typed assumptions under the input's claim, only when there are some.
+    const assumptions = transfer.assumptionsUnder(this, claim.id).map(a => ({ ref: a.ref, status: a.status }));
+    return { verdict, unsourcedValues, open, warnings, ...(assumptions.length ? { assumptions } : {}) };
+  }
+
+  // ------------------------------------------------------------------------------------------------- transferability
+
+  /** How a claim departs from one of its premises (`premiseTransferGaps`). */
+  premiseTransferGaps(claim: Claim, premiseId: string): transfer.TransferGap[] {
+    return transfer.premiseTransferGaps(this, claim, premiseId);
+  }
+
+  /** Every broken rule of the typed assumptions, for one claim or all (`assumptionAudit`). */
+  assumptionAudit(claimId?: string): transfer.AssumptionIssue[] {
+    return transfer.assumptionAudit(this, claimId);
+  }
+
+  /** contested, qualified or unchallenged, by the defeaters aimed at the assumption. */
+  assumptionStatus(ref: AssumptionRef): transfer.AssumptionStatus {
+    return transfer.assumptionStatus(this, ref);
+  }
+
+  /** The typed assumptions a claim rests on, its own and its premises'. */
+  assumptionsUnder(claimId: string): transfer.HeldAssumption[] {
+    return transfer.assumptionsUnder(this, claimId);
+  }
+
+  /** The claims, inputs, cards and decision options that would move if the assumption failed. */
+  impactOfAssumption(ref: AssumptionRef, models: readonly DecisionModel[] = []): transfer.AssumptionImpact {
+    return transfer.impactOfAssumption(this, ref, models);
+  }
+
+  /** A decision model before and after one typed assumption is removed. */
+  whatIfFails(model: DecisionModel, patient: Situation, ref: AssumptionRef): transfer.WhatIfFails {
+    return transfer.whatIfFails(this, model, patient, ref);
+  }
+
+  /** A landmark rate and carried hazard ratios composed for an estimand, with every scenario (`composeEstimate`). */
+  composeEstimate(source: ModelInput | Composition | CompositionInput, options: { failed?: AssumptionRef[] } = {}): transfer.ComposedEstimate {
+    return transfer.composeEstimate(this, source, options);
   }
 
   /** GRADE-style certainty tier for a claim, with its ledger of downgrades (src/lib/reasoning/reasoner.ts). */
@@ -859,9 +931,12 @@ export class ArgumentGraph {
     return reasoner.covariateOverlaps(this, claimIds);
   }
 
-  /** Open defeaters and ongoing trials, ranked by the options, claims and inputs an answer would move. */
-  whatIfResolved(model: DecisionModel, patient: Situation) {
-    return reasoner.whatIfResolved(this, model, patient);
+  /**
+   * Open defeaters and ongoing trials, ranked by the options, claims and inputs an answer would move; with
+   * `assumptions`, also the contested typed assumptions under the options' claims.
+   */
+  whatIfResolved(model: DecisionModel, patient: Situation, opts: { assumptions?: boolean } = {}) {
+    return reasoner.whatIfResolved(this, model, patient, opts);
   }
 
   /** Trials whose arms received different subsequent therapy, and the overall-survival claims that carry it. */

@@ -842,7 +842,8 @@ export function runReasoningEval(options: {
       const gr = g.gradeClaim(c.id);
       const doubtKeys = new Set(g.doubts(c).map(x => x.key));
       const defeaterIds = new Set(g.defeatersOn(c.id).map(x => x.id));
-      const known = (k: string) => doubtKeys.has(k) || defeaterIds.has(k) || c.premises.includes(k) || k === `${c.id}/assumption`
+      const typed = new Set((c.assumptions ?? []).map(a => `${c.id}/assumption/${a.id}`));
+      const known = (k: string) => doubtKeys.has(k) || defeaterIds.has(k) || c.premises.includes(k) || k === `${c.id}/assumption` || typed.has(k)
         || c.evidence.some(l => (l.direction === "disputes" && `${c.id}/${l.result}/disputes` === k) || `${c.id}/${l.result}/single-arm` === k);
       for (const e of gr.ledger) {
         if (!e.steps) continue;

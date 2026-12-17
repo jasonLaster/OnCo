@@ -1065,14 +1065,17 @@ function stress(ctx: ProbeContext) {
     const rename = (p: string) => (id: string) => `${p}${[...id].reverse().join("").replace(/^-+|-+$/g, "").replace(/-+/g, "-")}`;
     const rc = rename("zc-"), rr = rename("zr-"), rh = rename("zh-"), rd = rename("zd-");
     L.check(new Set(claims.map(c => rc(c.id))).size === claims.length && new Set([...g.results.keys()].map(rr)).size === g.results.size && new Set(g.defeaters.map(x => rd(x.id))).size === g.defeaters.length, "the renaming is not a bijection");
-    const T = (t: Defeater["target"]): Defeater["target"] => ("claim" in t && "result" in t ? { claim: rc(t.claim), result: rr(t.result) } : "claim" in t ? { claim: rc(t.claim) } : { result: rr((t as { result: string }).result) });
+    // A typed transferability assumption is addressed by its claim's id and its own; only the claim's id is renamed.
+    const T = (t: Defeater["target"]): Defeater["target"] => ("claim" in t && "result" in t ? { claim: rc(t.claim), result: rr(t.result) } : "claim" in t && "assumption" in t ? { claim: rc(t.claim), assumption: t.assumption } : "claim" in t ? { claim: rc(t.claim) } : { result: rr((t as { result: string }).result) });
     const B = (b: Defeater["basis"]): Defeater["basis"] => ("quote" in b ? b : "claim" in b ? { claim: rc(b.claim) } : { result: rr(b.result) });
     const results = new Map<string, CitedResult>([...g.results].map(([id, c]) => {
       const x = c.result as unknown as ClinicalResult;
       return [rr(id), { pmid: c.pmid, result: { ...x, id: rr(id), ...(x.cohort ? { cohort: rh(x.cohort) } : {}), ...(x.supersedes ? { supersedes: rr(x.supersedes) } : {}) } as unknown as CitedResult["result"] }];
     }));
     const G2 = new A.ArgumentGraph({
-      claims: claims.map(c => ({ ...c, id: rc(c.id), premises: c.premises.map(rc), evidence: c.evidence.map(l => (l.result ? { ...l, result: rr(l.result) } : l)) })),
+      // Typed assumptions name claims (the premises they carry from, their warrants, the search that found no test).
+      claims: claims.map(c => ({ ...c, id: rc(c.id), premises: c.premises.map(rc), evidence: c.evidence.map(l => (l.result ? { ...l, result: rr(l.result) } : l)),
+        ...(c.assumptions ? { assumptions: c.assumptions.map(a => ({ ...a, from: a.from.map(rc), ...(a.warrant ? { warrant: a.warrant.map(rc) } : {}), ...(a.untestedPer ? { untestedPer: rc(a.untestedPer) } : {}) })) } : {}) })),
       defeaters: g.defeaters.map(x => ({ ...x, id: rd(x.id), target: T(x.target), basis: B(x.basis), ...(x.resolution ? { resolution: { ...x.resolution, basis: B(x.resolution.basis) } } : {}) })) as Defeater[],
       bindings: [...g.bindings.values()].map(b => ({ ...b, result: rr(b.result) })),
       cohorts: [...g.cohorts.values()].map(c => ({ ...c, id: rh(c.id), ...(c.containedIn ? { containedIn: Array.isArray(c.containedIn) ? c.containedIn.map(rh) : rh(c.containedIn) } : {}), ...(c.overlapsWith ? { overlapsWith: c.overlapsWith.map(rh) } : {}) })),

@@ -74,7 +74,8 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "capecitabine-after-io-extrapolation-untested",
-    target: { claim: "capecitabine-effect-carries-over-after-io" },
+    // Aimed at the assumption that carries the effect across, not at the claim's own retrospective lines.
+    target: { claim: "capecitabine-effect-carries-over-after-io", assumption: "ratio-holds-after-io" },
     kind: "undercutting",
     statement: "No randomized trial has tested adjuvant capecitabine after neoadjuvant pembrolizumab; retrospective cohorts where prior pembrolizumab was absent, unrecorded, or unspecified show mixed overall survival estimates across settings.",
     basis: { claim: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab" },

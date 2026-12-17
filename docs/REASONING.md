@@ -148,3 +148,8 @@ a separate slope for residual cancer burden can count the same information twice
 [The overlap check](../src/lib/reasoning/reasoner.ts) flags shared adjustments.
 Check the starting point too. A rate measured from randomisation answers a different question
 from one measured from surgery.
+
+An assumption that carries an estimate to another setting can be typed, so the program checks what
+it bridges, grades it and can ask what happens if it fails. A composed estimate combines a baseline
+rate with hazard ratios under named assumptions. Both are described in
+[Transferability assumptions](TRANSFERABILITY-ASSUMPTIONS.md).

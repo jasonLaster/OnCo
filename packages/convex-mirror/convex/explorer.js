@@ -1213,6 +1213,11 @@ export const searchClaims = query({
         const recoverSaturatedBucket = async (token, cancerVal) => {
           const signalsToRun = exactSignal ? [exactSignal] : ALL_SIGNALS;
           const sigBuckets = await Promise.all(signalsToRun.map(s => runSearch(token, cancerVal, s)));
+          const satCount = sigBuckets.filter(sb => sb.length >= 1024).length;
+          // If >=2 signals saturate (e.g. ultra-broad q="cancer"), skip the 8-kind sub-split to stay safely < 16 MiB.
+          if (satCount > 1) {
+            return { docs: sigBuckets.flat(), truncated: true };
+          }
           const out = [];
           let anyTrunc = false;
           for (let si = 0; si < sigBuckets.length; si++) {

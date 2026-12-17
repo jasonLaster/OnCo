@@ -45,6 +45,10 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
   or relevant quoted context. Use `context` for Methods, follow-up or rate footnotes and `contextHeader` only
   for a single verified thead or all-th row of the named table. Legacy `source.tableHeader` supplies no numbers.
   Keep the actual `perPersonYears` denominator in source or context. For split thousands see workflow stage 3.
+- A row's structured numbers (`nAnalysed`, group `n`, `followUp`) must appear in `source.text`, `context.text` (max 700
+  characters) or a verified `contextHeader`, so a table row can carry n or follow-up, not both. Keep n, which the TTE
+  ratchet needs. A `source.text` may be a contiguous multi-sentence span. Copy a `contextHeader` from
+  `--grid --json` `headers[].text`, blank cells included. Run `fulltext-digest.ts --check-batch FILE` before Modal.
 - Check arm totals, percentages, rounding, cell shifts and missingness against denominators. Compare eligibility,
   baseline, measurement timing and analysis populations. Keep pooled estimates out of conflicting subgroups.
   Check signed differences against arm order, rates and model coding. Preserve the sign even if direction is unclear.

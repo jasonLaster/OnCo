@@ -297,7 +297,7 @@ export function QueueRowView({ item }: { item: QueueItem }) {
         <span>
           {count(item.resultsCount)} results · {count(item.claimsCount)} claims
         </span>
-        {done && item.pmid && <a href={`#/papers/${item.pmid}`}>Inspect results</a>}
+        {done && item.pmid && <a href={`#/claims?q=${item.pmid}`}>Inspect results</a>}
       </td>
     </tr>
   );

@@ -13,6 +13,7 @@ import {
   Search,
   Sun,
   WifiOff,
+  Workflow,
 } from "lucide-react";
 import "@fontsource-variable/public-sans";
 import "./style.css";
@@ -25,6 +26,7 @@ import { EntityPage } from "./Entity";
 import { Claims } from "./Claims";
 import { Slices } from "./Slices";
 import { Conflicts } from "./Evidence";
+import { Ingest } from "./Ingest";
 import { Editions, RevisionDrawer } from "./Editions";
 
 const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
@@ -34,6 +36,7 @@ const tabs = [
   ["claims", "Claims", Quote],
   ["slices", "Slices", GitFork],
   ["conflicts", "Conflicts", CircleAlert],
+  ["ingest", "Ingest", Workflow],
   ["editions", "Editions", Layers3],
 ] as const;
 
@@ -139,6 +142,7 @@ function DataView({ route }: { route: Route }) {
                 {page === "claims" && <Claims stats={stats} params={params} />}
                 {page === "slices" && <Slices stats={stats} id={id} params={params} />}
                 {page === "conflicts" && <Conflicts params={params} />}
+                {page === "ingest" && <Ingest />}
               </>
             )
           )}

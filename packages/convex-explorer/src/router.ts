@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const pages = ["", "catalog", "entity", "claims", "slices", "conflicts", "editions"] as const;
+const pages = ["", "catalog", "entity", "claims", "slices", "conflicts", "ingest", "editions"] as const;
 export type Page = (typeof pages)[number];
 export type Route = { page: Page; id: string; params: URLSearchParams };
 type Params = Record<string, string | undefined>;

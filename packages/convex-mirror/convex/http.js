@@ -27,6 +27,9 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   if (op === "articleBackfillStatus") return Response.json(await ctx.runQuery(anyApi.articleCache.articleBackfillStatus, args));
   if (op === "articleUploadUrl") return Response.json(await ctx.runMutation(anyApi.articleCache.articleUploadUrl, args));
   if (op === "articleUpsert") return Response.json(await ctx.runMutation(anyApi.articleCache.articleUpsert, args));
+  if (op === "ingestQueueUpsertBatch") return Response.json(await ctx.runMutation(anyApi.ingestQueue.upsertBatch, args));
+  if (op === "ingestQueueSetSummary") return Response.json(await ctx.runMutation(anyApi.ingestQueue.setSummary, args));
+  if (op === "ingestQueueStatus") return Response.json(await ctx.runQuery(anyApi.ingestQueue.status, args));
   if (op === "explorerEntityHashes") return Response.json(await ctx.runQuery(anyApi.explorer.entityHashes, args));
   if (op === "explorerEvidenceRevs") return Response.json(await ctx.runQuery(anyApi.explorer.evidenceIndexRevs, args));
   if (op === "explorerUpsertEntities") return Response.json(await ctx.runMutation(anyApi.explorer.upsertEntities, args));

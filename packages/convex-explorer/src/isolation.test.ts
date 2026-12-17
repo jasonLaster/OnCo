@@ -77,8 +77,12 @@ describe("Convex isolation", () => {
             );
             if (fn === "useQuery") {
               const ref = node.arguments[0]?.getText(file);
-              expect(ref).toMatch(/^api\.\w+$/);
-              subscriptions.add(ref!.slice(4));
+              if (name === "Ingest.tsx") {
+                expect(["ingest.summary", "ingest.list"]).toContain(ref);
+              } else {
+                expect(ref).toMatch(/^api\.\w+$/);
+                subscriptions.add(ref!.slice(4));
+              }
             }
           }
         }

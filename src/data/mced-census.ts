@@ -246,7 +246,7 @@ export const mcedPapers: PaperInput[] = [
     journal: "British Journal of Cancer", year: 2023, doi: "10.1038/s41416-023-02423-7", pmid: "37717120", authors: "Cameron JM, Sala A, Antoniou G, et al.", paperType: "translational", participants: 2092, changedPractice: false,
     findings: ["Eight cancer types, areas under the curve 0.76 to 0.91.", "64% of stage I cancers at 99% specificity; overall sensitivity 57%."],
     whatItMeans: "A cheap, fast signal with promising discovery-stage figures; it has not been tested in a screening population.",
-    caveats: ["Discovery study with known cancers.", "Authors include Dxcover staff."],
+    caveats: ["The researchers repeatedly split the same group of known cases and controls into training and test sets.", "For individual cancers, the stage and grade analyses used different cutoffs from the main analysis.", "Authors include Dxcover staff."],
     links: [DOI("British Journal of Cancer 2023", "10.1038/s41416-023-02423-7"), PUBMED("37717120")],
     drugs: ["dxcover-cancer-liquid-biopsy"], companies: ["dxcover"], technologies: ["mced"], journals: ["british-journal-of-cancer"] }),
 

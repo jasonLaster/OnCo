@@ -130,7 +130,7 @@ const trials: TrialInput[] = [
     tldr: "Camrelizumab after radiotherapy kept more people free of relapse.",
     summary: "450 people at 11 centres in China were randomised after finishing chemoradiotherapy. The primary end point was event-free survival.",
     result: "Three-year event-free survival 86.9% against 77.3% (hazard ratio 0.56).",
-    drugs: ["camrelizumab"], cancers: LA, companies: ["hengrui"], institutions: ["sysucc"], keyPapers: ["paper-dipper-adjuvant-camrelizumab-npc-jama-2025"],
+    drugs: ["camrelizumab"], cancers: LA, companies: ["hengrui"], institutions: ["sysucc"], keyPapers: ["paper-dipper-adjuvant-camrelizumab-npc-jama-2025", "paper-continuum-dipper-metabolic-subtypes-huang-jco-2026"],
     journal: "JAMA 2025", doi: "10.1001/jama.2025.1132",
   }),
   trial({

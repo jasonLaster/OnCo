@@ -793,7 +793,7 @@ export const trialsSocWave: TrialInput[] = [
       { endpoint: "Grade 3 to 4 adverse events", unit: "%", arms: [{ name: "Sintilimab + chemoradiotherapy", n: 210, value: 74 }, { name: "Chemoradiotherapy", n: 215, value: 65 }], source: doi("10.1016/S0140-6736(24)00594-4") },
       { endpoint: "Grade 3 to 4 immune-related adverse events", unit: "%", arms: [{ name: "Sintilimab + chemoradiotherapy", n: 210, value: 10, note: "20 patients; 2 immune-related deaths" }], source: doi("10.1016/S0140-6736(24)00594-4") },
     ],
-    drugs: ["sintilimab", "gemcitabine", "cisplatin"], cancers: ["locoregionally-advanced-nasopharyngeal-carcinoma", "nasopharyngeal"], companies: ["innovent"], institutions: ["sysucc"], keyPapers: ["paper-continuum-sintilimab-nasopharyngeal-liu-lancet-2024"], links: [ct("NCT03700476")] }),
+    drugs: ["sintilimab", "gemcitabine", "cisplatin"], cancers: ["locoregionally-advanced-nasopharyngeal-carcinoma", "nasopharyngeal"], companies: ["innovent"], institutions: ["sysucc"], keyPapers: ["paper-continuum-sintilimab-nasopharyngeal-liu-lancet-2024", "paper-continuum-dipper-metabolic-subtypes-huang-jco-2026"], links: [ct("NCT03700476")] }),
 
   // ---------------------------------------------------------------- Ovarian
   t({ id: "aurelia", name: "AURELIA", aka: ["MO22224"], nct: "NCT00976911", phase: "3", status: "positive", yearReported: 2014, sponsor: "Hoffmann-La Roche", enrolled: 361,

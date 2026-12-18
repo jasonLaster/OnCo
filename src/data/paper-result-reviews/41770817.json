@@ -1,0 +1,142 @@
+{
+  "pmid": "41770817",
+  "reviewedBy": "Codex",
+  "groups": {
+    "venetoclax plus obinutuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "venetoclax-obinutuzumab (VenO)",
+      "evidence": "The phase 3 CRISTALLO trial compared first-line fixed-duration venetoclax-obinutuzumab (VenO) vs fludarabine, cyclophosphamide, and rituximab (FCR)/bendamustine-rituximab (BR)",
+      "drugIds": [
+        "venetoclax",
+        "obinutuzumab"
+      ]
+    },
+    "FCR or BR chemoimmunotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "fludarabine, cyclophosphamide, and rituximab (FCR)/bendamustine-rituximab (BR)",
+      "evidence": "The phase 3 CRISTALLO trial compared first-line fixed-duration venetoclax-obinutuzumab (VenO) vs fludarabine, cyclophosphamide, and rituximab (FCR)/bendamustine-rituximab (BR)",
+      "note": "The comparison arm allowed either regimen. A single list of drugs would combine the two."
+    }
+  },
+  "endpoints": {
+    "Undetectable residual disease in blood at month 15": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "At the primary analysis, the primary end point was met: 81.3% of patients treated with VenO achieved uMRD (<10−4) in PB at month 15 vs 54.7% with FCR/BR (difference, 26.6 [95% CI, 12.3-40.9]; P = .0004; Figure 2)."
+    },
+    "Undetectable residual disease in blood at the end of treatment": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "uMRD (<10−4) rates in PB at EOT were also higher with VenO vs FCR/BR (81.3% vs 60.5%; difference, 20.8 [95% CI, 6.7-34.9]; P = .0053)."
+    },
+    "Undetectable residual disease in bone marrow at the end of treatment": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "Similarly, uMRD (<10−4) rates in BM at EOT were higher with VenO vs FCR/BR (70.0% vs 38.4%; difference, 31.6 [95% CI, 16.6-46.7]; P < .0001)."
+    },
+    "Progression or death by the interim analysis": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Fewer patients experienced a PFS event with VenO (7/80 [8.8%]; 3 died [2 due to COVID-19 pneumonia and 1 due to pneumonia] and 4 progressed) vs FCR/BR (13/86 [15.1%]; 3 died [COVID-19, COVID-19 pneumonia, and sepsis] and 10 progressed; HR, 0.49; 95% CI, 0.2-1.3; P = .13; Figure 3); 2-year PFS rates were 95.7% and 90.4%, respectively."
+    },
+    "Residual disease below one cell in a hundred thousand in blood at month 15": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "At deeper cutoffs, 76.3% and 65.0% of patients in the VenO arm achieved uMRD (<10−5) and uMRD (<10−6) in PB at month 15, respectively, vs 43.0% and 25.6% of patients in the FCR/BR arm (supplemental Table 3)."
+    },
+    "Residual disease below one cell in a million in blood at month 15": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "At deeper cutoffs, 76.3% and 65.0% of patients in the VenO arm achieved uMRD (<10−5) and uMRD (<10−6) in PB at month 15, respectively, vs 43.0% and 25.6% of patients in the FCR/BR arm (supplemental Table 3)."
+    },
+    "Residual disease below one cell in a hundred thousand in bone marrow at the end of treatment": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "Similarly, 58.8% and 32.5% of patients in the VenO arm achieved uMRD (<10−5) and uMRD (<10−6) in BM at EOT, respectively, vs 30.2% and 15.1% of patients in the FCR/BR arm (supplemental Table 4)."
+    },
+    "Residual disease below one cell in a million in bone marrow at the end of treatment": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "Similarly, 58.8% and 32.5% of patients in the VenO arm achieved uMRD (<10−5) and uMRD (<10−6) in BM at EOT, respectively, vs 30.2% and 15.1% of patients in the FCR/BR arm (supplemental Table 4)."
+    },
+    "Undetectable residual disease in blood at month 15 among complete responders": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "In patients with CR/CRi at month 15, uMRD (<10−4) rate in PB was higher with VenO vs FCR/BR (39/40 [97.5%] vs 22/28 [78.6%]; P = .0054)."
+    },
+    "Undetectable residual disease in bone marrow at the end of treatment among complete responders": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "In these patients, uMRD (<10−4) rate in BM at EOT was also higher with VenO vs FCR/BR (35/40 [87.5%] vs 17/28 [60.7%]; P = .0038)."
+    },
+    "An adverse event of grade 3 to 5": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 3-5 AEs"
+    },
+    "A fatal adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "AEs with fatal outcome"
+    },
+    "Treatment withdrawal due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs leading to treatment withdrawal"
+    },
+    "Dose modification or interruption due to an adverse event": {
+      "decision": "none",
+      "note": "The authors combined dose changes and interruptions in one outcome."
+    },
+    "A treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Related AEs"
+    },
+    "Treatment withdrawal due to a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Related AEs leading to treatment withdrawal"
+    },
+    "Dose modification or interruption due to a treatment-related adverse event": {
+      "decision": "none",
+      "note": "The authors combined dose changes and interruptions in one outcome."
+    },
+    "A serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "SAEs"
+    },
+    "Treatment withdrawal due to a serious adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "SAEs leading to treatment withdrawal"
+    },
+    "Dose modification or interruption due to a serious adverse event": {
+      "decision": "none",
+      "note": "The authors combined dose changes and interruptions in one outcome."
+    },
+    "A serious treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Related SAEs"
+    },
+    "An infection of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Overall, 55 of 77 (71.4%) and 51 of 85 patients (60.0%) in the VenO and FCR/BR arms experienced an infection, respectively; of these, 26.0% (20/77) and 24.7% (21/85) were grade ≥3."
+    },
+    "Grade 3 to 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 to 4 neutropenia occurred in 42 of 77 patients (54.5%) and 44 of 85 patients (51.8%) in the VenO and FCR/BR arms, respectively; rates were 56.5% (26/46) in patients treated with FCR and 47.4% (18/38) in patients treated with BR."
+    },
+    "Grade 3 to 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 to 4 thrombocytopenia occurred in 23 of 77 (29.9%) and 11 of 85 patients (12.9%) in the VenO and FCR/BR arms, respectively; rates were 15.2% (7/46) in patients treated with FCR and 10.5% (4/38) in patients treated with BR."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "pmid": "41819560",
+  "reviewedBy": "Codex",
+  "groups": {
+    "CAPOX alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CAPOX alone",
+      "evidence": "To compare camrelizumab plus capecitabine and oxaliplatin followed by camrelizumab plus apatinib (camre+CAPOX followed by camre+apa), CAPOX alone, and camrelizumab plus CAPOX followed by camrelizumab (camre+CAPOX followed by camre) as initial treatment for gastric or gastro-oesophageal junction adenocarcinoma.",
+      "drugIds": [
+        "capecitabine",
+        "oxaliplatin"
+      ]
+    },
+    "camrelizumab plus CAPOX then camrelizumab alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "camrelizumab plus CAPOX followed by camrelizumab",
+      "evidence": "To compare camrelizumab plus capecitabine and oxaliplatin followed by camrelizumab plus apatinib (camre+CAPOX followed by camre+apa), CAPOX alone, and camrelizumab plus CAPOX followed by camrelizumab (camre+CAPOX followed by camre) as initial treatment for gastric or gastro-oesophageal junction adenocarcinoma.",
+      "drugIds": [
+        "camrelizumab",
+        "capecitabine",
+        "oxaliplatin"
+      ]
+    },
+    "camrelizumab plus CAPOX then camrelizumab plus apatinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "camre+CAPOX followed by camre+apa",
+      "evidence": "To compare camrelizumab plus capecitabine and oxaliplatin followed by camrelizumab plus apatinib (camre+CAPOX followed by camre+apa), CAPOX alone, and camrelizumab plus CAPOX followed by camrelizumab (camre+CAPOX followed by camre) as initial treatment for gastric or gastro-oesophageal junction adenocarcinoma.",
+      "drugIds": [
+        "camrelizumab",
+        "capecitabine",
+        "oxaliplatin",
+        "rivoceranib"
+      ]
+    }
+  },
+  "endpoints": {
+    "A treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "We reported adverse events related to treatment in 351 (99.7%) of 352 patients in the camre+CAPOX followed by camre+apa group, 341 (97.7%) of 349 patients in the CAPOX group, and 175 (98.9%) of 177 patients in the camre+CAPOX followed by camre group (see supplementary table S5; table 4)."
+    },
+    "A treatment-related adverse event of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 3 or higher adverse events related to treatment occurred in 239 (67.9%) of 352 participants, 158 (45.3%) of 349 participants, and 83 (46.9%) of 177 participants in the three groups, respectively."
+    },
+    "Discontinuation of any drug due to treatment-related toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment related adverse events leading to discontinuation of any study drug occurred in 81 (23.0%) of 352 patients in the camre+CAPOX followed by camre+apa group, 21 (6.0%) of 349 patients in the CAPOX group, and 18 (10.2%) of 177 patients in the camre+CAPOX followed by camre group (see supplementary table S6)."
+    },
+    "A serious treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "We reported serious treatment related adverse events in 126 (35.8%) of 352 patients, 53 (15.2%) of 349 patients, and 37 (20.9%) of 177 patients in the camre+CAPOX followed by camre+apa group, the CAPOX group, and the camre+CAPOX followed by camre group, respectively (see supplementary table S7)."
+    },
+    "A treatment-related death": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Deaths related to treatment occurred in 10 (2.8%) of 352 patients in the camre+CAPOX followed by camre+apa group"
+    },
+    "An immune-mediated event of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or higher immune mediated adverse events were reported in 49 (13.9%) of 352 patients in the camre+CAPOX followed by camre+apa group and 16 (9.0%) of 177 patients in the camre+CAPOX followed by camre group."
+    },
+    "Deaths by cutoff": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "In the overall population, 709 (80.8%) of 878 patients had died at the end of data collection."
+    },
+    "Progression or death by cutoff": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "As of the data cut off, disease progression or death had occurred in 609 (69.4%) of 878 patients."
+    }
+  }
+}

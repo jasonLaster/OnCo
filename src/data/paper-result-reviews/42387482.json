@@ -1,0 +1,174 @@
+{
+  "pmid": "42387482",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Benmelstobart plus anlotinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Benmelstobart plus anlotinib",
+      "evidence": "Eligible patients were randomly assigned in a 1:1 ratio to receive benmelstobart plus anlotinib or sunitinib monotherapy.",
+      "drugIds": [
+        "benmelstobart",
+        "anlotinib"
+      ]
+    },
+    "Sunitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Sunitinib",
+      "evidence": "Eligible patients were randomly assigned in a 1:1 ratio to receive benmelstobart plus anlotinib or sunitinib monotherapy.",
+      "drugIds": [
+        "sunitinib"
+      ]
+    },
+    "Age 65 years or older": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age under 65 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Body mass index at least 25": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Body mass index below 25": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Hypertension": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No hypertension": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Diabetes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No diabetes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Intermediate IMDC risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Favourable IMDC risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Poor IMDC risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Karnofsky score 70 to 80": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "Karnofsky score 90 to 100": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "Performance status 1": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "Performance status 0": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "Prior nephrectomy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "No prior nephrectomy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Estimated filtration rate at least 90": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Estimated glomerular filtration rate"
+    },
+    "Estimated filtration rate below 90": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Estimated glomerular filtration rate"
+    }
+  },
+  "endpoints": {
+    "Serum creatinine elevation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In this study, serum creatinine and proteinuria were graded according to the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0, with abnormalities defined as values reaching or exceeding grade 1 (G1)."
+    },
+    "Proteinuria": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In this study, serum creatinine and proteinuria were graded according to the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0, with abnormalities defined as values reaching or exceeding grade 1 (G1)."
+    },
+    "Percentage decline in creatinine clearance": {
+      "decision": "none",
+      "note": "Change in kidney function or recovery rather than a count of adverse events."
+    },
+    "Absolute decline in creatinine clearance": {
+      "decision": "none",
+      "note": "Change in kidney function or recovery rather than a count of adverse events."
+    },
+    "Return to normal after serum creatinine elevation": {
+      "decision": "none",
+      "note": "Change in kidney function or recovery rather than a count of adverse events."
+    },
+    "Interruption of benmelstobart due to serum creatinine elevation": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Due to serum creatinine elevation, 2 (2.00%) and 3 (3.00%) of 100 patients experienced treatment interruption of benmelstobart and anlotinib, respectively, with no related permanent discontinuations observed (Additional file 1: Table S3)."
+    },
+    "Interruption of anlotinib due to serum creatinine elevation": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Due to serum creatinine elevation, 2 (2.00%) and 3 (3.00%) of 100 patients experienced treatment interruption of benmelstobart and anlotinib, respectively, with no related permanent discontinuations observed (Additional file 1: Table S3)."
+    },
+    "Permanent discontinuation due to serum creatinine elevation": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Due to serum creatinine elevation, 2 (2.00%) and 3 (3.00%) of 100 patients experienced treatment interruption of benmelstobart and anlotinib, respectively, with no related permanent discontinuations observed (Additional file 1: Table S3)."
+    },
+    "Return to normal after proteinuria": {
+      "decision": "none",
+      "note": "Change in kidney function or recovery rather than a count of adverse events."
+    },
+    "Interruption of benmelstobart due to proteinuria": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Due to proteinuria, 17 (10.06%) and 3 (1.78%) of 169 patients experienced treatment interruption and permanent discontinuation of benmelstobart, respectively, while the corresponding numbers for anlotinib were 23 (13.61%) and 4 (2.37%), respectively (Additional file 1: Table S3)."
+    },
+    "Permanent discontinuation of benmelstobart due to proteinuria": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Due to proteinuria, 17 (10.06%) and 3 (1.78%) of 169 patients experienced treatment interruption and permanent discontinuation of benmelstobart, respectively, while the corresponding numbers for anlotinib were 23 (13.61%) and 4 (2.37%), respectively (Additional file 1: Table S3)."
+    },
+    "Interruption of anlotinib due to proteinuria": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Due to proteinuria, 17 (10.06%) and 3 (1.78%) of 169 patients experienced treatment interruption and permanent discontinuation of benmelstobart, respectively, while the corresponding numbers for anlotinib were 23 (13.61%) and 4 (2.37%), respectively (Additional file 1: Table S3)."
+    },
+    "Permanent discontinuation of anlotinib due to proteinuria": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Due to proteinuria, 17 (10.06%) and 3 (1.78%) of 169 patients experienced treatment interruption and permanent discontinuation of benmelstobart, respectively, while the corresponding numbers for anlotinib were 23 (13.61%) and 4 (2.37%), respectively (Additional file 1: Table S3)."
+    }
+  }
+}

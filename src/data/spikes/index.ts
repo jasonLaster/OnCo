@@ -55,6 +55,7 @@ export type SpikeSupplement = { id: string } & Record<string, unknown>;
 export type Spike = { cancerId: string; entities: EntityInput[]; patch: CancerPatch; supplements?: SpikeSupplement[] };
 
 // Register spikes here. Each file default-exports a Spike.
+import { trialLinks496 } from "../papers-trials-pool496-2026-12-18";
 import nsclc from "./nsclc";
 import prostate from "./prostate";
 import pancreatic from "./pancreatic";
@@ -200,6 +201,7 @@ const spikes: Spike[] = [nsclc, prostate, pancreatic, pancreaticCore, pancreatic
   cupPapers,
   neuroblastomaPapers,
   extragonadalGctPapers,
+  ...trialLinks496,
 ];
 
 /**

@@ -1,0 +1,64 @@
+{
+  "pmid": "41628350",
+  "reviewedBy": "OpenAI Codex GPT-6.3 Astra",
+  "groups": {
+    "Conventional 7+3": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "7+3",
+      "drugIds": [
+        "cytarabine-7-3"
+      ],
+      "evidence": "a multicenter, randomized phase 3 study comparing CPX-351 vs 7+3 in patients aged 60 to 75 years with newly diagnosed high-risk AML"
+    },
+    "CPX-351": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CPX-351",
+      "drugIds": [
+        "cpx-351"
+      ],
+      "evidence": "a multicenter, randomized phase 3 study comparing CPX-351 vs 7+3 in patients aged 60 to 75 years with newly diagnosed high-risk AML"
+    },
+    "TP53-AML": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "DDX41-AML": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DDX41"
+    },
+    "AML-MR": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "note": "Group from hierarchical molecular classification."
+    },
+    "Other AML": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "note": "Group from hierarchical molecular classification."
+    },
+    "Single-hit TP53": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "Multihit TP53": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    }
+  },
+  "endpoints": {
+    "Neutrophil recovery time": {
+      "decision": "none"
+    },
+    "Early mortality by molecular group": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Mortality at 30 and 60 days was similar among AML-MR (8% and 18%), other-AML (4% and 17%), and TP53single (5.9% and 11.8%) groups"
+    }
+  }
+}

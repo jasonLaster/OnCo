@@ -112,7 +112,17 @@ const interval = <T extends z.ZodType>(bound: T) => z.strictObject({
   upper: bound,
 });
 const numericInterval = interval(z.number()).refine(ci => ci.lower <= ci.upper, "Reversed confidence interval");
-const percentInterval = interval(percent).refine(ci => ci.lower >= 0 && ci.lower <= ci.upper, "Invalid percent interval");
+/**
+ * The scale an interval's bounds are printed on, when it differs from the scale of the estimate beside them.
+ * "45.9%, 95% CI 0.38 to 0.54" is a percentage with proportion-scale bounds: `{ lower: 0.38, upper: 0.54, scale:
+ * "proportion" }`. A proportion of 0.459 printed with "95% CI 38% to 54%" takes `scale: "percent"`. Absent means the
+ * bounds are on the estimate's own scale. Bounds are kept as printed and never converted. Version 2 reads this as
+ * `Interval.scale` (docs/proposals/paper-result-schema-v2-reconciled.md, "Interval scale").
+ */
+export const INTERVAL_SCALES = ["percent", "proportion"] as const;
+const percentInterval = interval(percent).extend({ scale: z.enum(INTERVAL_SCALES).optional() })
+  .refine(ci => ci.lower >= 0 && ci.lower <= ci.upper, "Invalid percent interval")
+  .refine(ci => ci.scale !== "proportion" || ci.upper <= 1, "Proportion-scale bounds lie between 0 and 1");
 const probabilityInterval = interval(probability).refine(ci => ci.lower >= 0 && ci.lower <= ci.upper, "Invalid probability interval");
 
 const hypothesisTestFields = z.strictObject({
@@ -527,6 +537,23 @@ const continuousValue = z.strictObject({
   .refine(v => v.relation === undefined || v.value !== undefined, "A bound qualifies a value");
 
 /** Distinguish what was counted, estimated, stated or measured, and cite the document that reports it. */
+/**
+ * True when an interval marks its printed scale as the scale its estimate already has. The estimate beside it is a
+ * proportion when its object holds `proportion`, `auroc` or `auprc`, and a percentage otherwise (a percent, a
+ * percentage range, an estimated percent, or the share counts imply).
+ */
+function intervalScaleRepeats(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(intervalScaleRepeats);
+  if (!value || typeof value !== "object") return false;
+  const o = value as Record<string, unknown>;
+  const estimate = [o.proportion, o.auroc, o.auprc].some(v => typeof v === "number") ? "proportion" : "percent";
+  for (const key of ["confidenceInterval", "credibleInterval"]) {
+    const ci = o[key] as { scale?: string } | undefined;
+    if (ci?.scale === estimate) return true;
+  }
+  return Object.entries(o).some(([k, v]) => k !== "source" && k !== "context" && intervalScaleRepeats(v));
+}
+
 export const PaperResultSchema = z.discriminatedUnion("kind", [
   /** Both numerator and denominator are stated. */
   z.strictObject({
@@ -603,7 +630,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     })
       .refine(g => (g.percent === undefined) !== (g.proportion === undefined), "Give the rate as a percent or as a proportion, as printed")
       .refine(g => g.percent !== "not-estimable" || g.confidenceInterval === undefined, "A not-estimable rate has no confidence interval")
-      .refine(g => g.proportion === undefined || !g.confidenceInterval || (g.confidenceInterval.upper <= 1), "A proportion takes proportion bounds")),
+      .refine(g => g.proportion === undefined || !g.confidenceInterval || g.confidenceInterval.upper <= 1 || ("scale" in g.confidenceInterval && g.confidenceInterval.scale === "percent"),
+        "A proportion takes proportion bounds, unless they are printed as percents (scale: percent)")),
     difference: difference.optional(),
   })
     .refine(r => !r.hypothesisTest || hasTestProbability(r.hypothesisTest) || r.difference?.confidenceInterval || r.difference?.confidenceBound,
@@ -884,13 +912,17 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       denominator: z.number().int().positive().optional(),
       /** Bounds on the same scale as the estimate. */
       confidenceInterval: z.union([percentInterval, probabilityInterval]).optional(),
-      /** Some figures print a percentage estimate with its confidence interval on the proportion scale. */
+      /**
+       * Some figures print a percentage estimate with its confidence interval on the proportion scale. The older spelling
+       * of `confidenceInterval` with `scale: "proportion"`, which new readings use; both mean the same.
+       */
       confidenceIntervalProportion: probabilityInterval.optional(),
     })
       .refine(m => [m.percent, m.proportion, m.percentRange].filter(v => v !== undefined).length === 1, "Give the measure as a percent, a proportion or a percent range, as printed")
-      .refine(m => m.proportion === undefined || !m.confidenceInterval || m.confidenceInterval.upper <= 1, "A proportion takes proportion bounds")
-      .refine(m => m.percent === undefined || m.percent <= 1 || !m.confidenceInterval || m.confidenceInterval.upper > 1,
-        "Use confidenceIntervalProportion for proportion-scale bounds beside a percentage estimate")
+      .refine(m => m.proportion === undefined || !m.confidenceInterval || m.confidenceInterval.upper <= 1 || ("scale" in m.confidenceInterval && m.confidenceInterval.scale === "percent"),
+        "A proportion takes proportion bounds, unless they are printed as percents (scale: percent)")
+      .refine(m => m.percent === undefined || m.percent <= 1 || !m.confidenceInterval || m.confidenceInterval.upper > 1 || ("scale" in m.confidenceInterval && m.confidenceInterval.scale === "proportion"),
+        "Mark proportion-scale bounds beside a percentage estimate with scale: proportion")
       .refine(m => m.confidenceIntervalProportion === undefined || (m.percent !== undefined && m.confidenceInterval === undefined), "A proportion-scale interval for a percentage estimate replaces the usual interval"))
       .min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each measure appears once"),
     ...assayContext,
@@ -1402,6 +1434,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => r.groupBasis !== "single-group", "An effect compares groups")
     .refine(r => r.hypothesisTest === undefined, "A claim backed by an interaction test is an interaction-test"),
 ]).refine(r => !r.contextHeader || r.source.section === "full-text", "A table heading requires a full-text source")
+  .refine(r => !intervalScaleRepeats(r), "An interval's scale marks bounds printed on a different scale from their estimate; omit it when the two match")
   .refine(r => !("statedSignificance" in r && r.statedSignificance && "hypothesisTest" in r && r.hypothesisTest),
     "Use stated significance only when a numeric test result is unavailable")
   .refine(r => r.kind !== "effect-modification-claim" || r.statedSignificance === undefined,
@@ -1637,8 +1670,9 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
       return;
     }
     // A probability can be transcribed on a percentage scale, including
-    // the two limits of an interval around a percentage.
-    if ((key === "percent" || (parent === "confidenceInterval" &&
+    // the two limits of an interval around a percentage. An interval that
+    // names its printed scale is held as printed, so it gets no such allowance.
+    if ((key === "percent" || (parent === "confidenceInterval" && row.scale === undefined &&
       (result.kind === "reported-percentage" || result.kind === "landmark-rate"))) && n > 1 && printed.has(n / 100)) return;
     if (key === "prespecifiedAlpha" && [...text.matchAll(/(\d+(?:\.\d+)?)%\s*(CI\b)?/gi)].some(m =>
       (m[2] ? 100 - Number(m[1]) : Number(m[1])) / 100 === n)) return;

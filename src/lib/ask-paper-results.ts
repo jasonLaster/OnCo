@@ -79,8 +79,9 @@ export function asksForPaperResult(q: string) {
     /\b(?:how many|how often|how common|how much|rates?|numbers?|sensitivity|specificity|predictive value|accuracy|ppv|npv|survival|survived|[perd]fs|idfs|os|asi?r|percent|percentages?|prevalence|incidence|frequenc(?:y|ies)|fractions?|shares?|proportions?|counts?|cases|screening|screened|litigation|lawsuits?|stage distribution|mutation frequency|positivity|coverage|uptake|diagnosed|averages?|mean|detection|distribution|detected|outcomes?|results?|reported|findings?|find|show|median|ratios?)\b/i.test(q);
 }
 
-type Interval = { levelPercent?: number; lower: string | number; upper: string | number };
-function formatInterval(printed: (n: number) => string, ci?: Interval, label = "CI") {
+type Interval = { levelPercent?: number; lower: string | number; upper: string | number; scale?: string };
+// Bounds printed on another scale than their estimate say so, as the paper printed them.
+function formatInterval(printed: (n: number) => string, ci?: Interval, label = ci?.scale ? `CI on the ${ci.scale} scale` : "CI") {
   const bound = (x: string | number) => typeof x === "string" ? x.replace("-", " ") : printed(x);
   return ci ? ` (${ci.levelPercent ? ci.levelPercent + "% " : ""}${label} ${bound(ci.lower)} to ${bound(ci.upper)})` : "";
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyPaper, endOfDate, isClosed, parsePubmedXml, priorityFor, readingRoute } from "./trial-result-papers";
+import { classifyPaper, endOfDate, isClosed, isRecommended, parsePubmedXml, priorityFor, readingRoute } from "./trial-result-papers";
 
 const XML = `<PubmedArticleSet>
 <PubmedArticle><MedlineCitation><PMID Version="1">111</PMID>
@@ -41,6 +41,7 @@ describe("trial-result-papers", () => {
       .toEqual({ keep: true, confidence: "high", reason: "pubType:Clinical Trial, Phase III" });
     expect(classifyPaper({ title: "Patient-reported outcomes from the X trial", pubTypes: ["Journal Article"] }))
       .toMatchObject({ keep: true, confidence: "medium" });
+    expect(classifyPaper({ title: "Docetaxel versus observation: a randomised study", pubTypes: ["research-article"] }).keep).toBe(true);
   });
 
   it("drops protocols, reviews, pooled analyses and bare journal articles", () => {
@@ -50,6 +51,8 @@ describe("trial-result-papers", () => {
     expect(classifyPaper({ title: "Study protocol for a randomised trial", pubTypes: ["Randomized Controlled Trial"] }).keep).toBe(false);
     expect(classifyPaper({ title: "Cost-effectiveness of Z", pubTypes: ["Randomized Controlled Trial"] }).reason).toBe("title:economic");
     expect(classifyPaper({ title: "The biology of cancer", pubTypes: ["Journal Article"] })).toEqual({ keep: false, reason: "no-trial-signal" });
+    expect(classifyPaper({ title: "Outcomes of radiotherapy in a retrospective cohort study", pubTypes: ["Journal Article"] }).keep).toBe(false);
+    expect(classifyPaper({ title: "A review of treatment", pubTypes: ["review-article"] }).keep).toBe(false);
   });
 
   it("ranks phase 3 over 2 over the rest, then newer over older", () => {
@@ -60,6 +63,12 @@ describe("trial-result-papers", () => {
     expect(p2).toBeGreaterThan(p1);
     expect(priorityFor(["PHASE3"], 2025, 2026)).toBeGreaterThan(priorityFor(["PHASE3"], 2005, 2026));
     expect(priorityFor(["PHASE2", "PHASE3"], 2020, 2026)).toBe(priorityFor(["PHASE3"], 2020, 2026));
+  });
+
+  it("holds back a title-only match that PubMed alone found", () => {
+    expect(isRecommended({ confidence: "high", linkedBy: ["pubmed-secondary-source"] })).toBe(true);
+    expect(isRecommended({ confidence: "medium", linkedBy: ["ctgov-result-reference"] })).toBe(true);
+    expect(isRecommended({ confidence: "medium", linkedBy: ["pubmed-secondary-source"] })).toBe(false);
   });
 
   it("reads full text only when S3 has the open copy for the same PMID", () => {

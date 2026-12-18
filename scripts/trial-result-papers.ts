@@ -119,7 +119,7 @@ export type Resolved = {
 const CLINICAL_TRIAL_TYPE =
   /^(clinical trial(, phase [ivx]+| phase [ivx]+)?|randomized controlled trial|controlled clinical trial|pragmatic clinical trial|equivalence trial|adaptive clinical trial)$/i;
 const EXCLUDED_TYPE =
-  /^(review|systematic review|meta-analysis|editorial|comment|letter|published erratum|erratum|retraction of publication|retracted publication|expression of concern|news|newspaper article|guideline|practice guideline|biography|interview|lecture|congress|consensus development conference|introductory journal article|case reports|webcast|patient education handout|clinical trial protocol|clinical trial, veterinary|preprint|portrait|historical article|personal narrative|autobiography|published erratum)$/i;
+  /^(review|systematic review|meta-analysis|editorial|comment|letter|published erratum|erratum|retraction of publication|retracted publication|expression of concern|news|newspaper article|guideline|practice guideline|biography|interview|lecture|congress|consensus development conference|introductory journal article|case reports|webcast|patient education handout|clinical trial protocol|clinical trial, veterinary|preprint|portrait|historical article|personal narrative|autobiography|review-article|case-report|letter-to-the-editor|editorial-material|news-item|book-review|obituary|discussion|abstract|systematic-review|editorial|article-commentary|correction|letter|consensus statement|technical report|network meta-analysis|scoping review|conference proceedings|clinical conference|video-audio media|seminal article|report|other)$/i;
 const EXCLUDED_TITLE: Array<[string, RegExp]> = [
   ["protocol", /\b(study protocol|trial protocol|protocol for|protocol of|statistical analysis plan|rationale and design|design and rationale|study design|trial design|design of the|methodology of|trial in progress|is ongoing|ongoing (phase|trial|study|randomi))\b/i],
   ["baseline-only", /\bbaseline (characteristics|data)\b/i],
@@ -130,7 +130,8 @@ const EXCLUDED_TITLE: Array<[string, RegExp]> = [
   ["commentary", /^(comment on|reply to|response to|re:)\b/i],
 ];
 const RESULT_LANGUAGE =
-  /\b(results?|outcomes?|survival|efficacy|safety|response|randomi[sz]ed|phase\s*(?:[1-4]|i{1,3}v?)\b|versus|vs\.?|compared|follow-up|final analysis|interim|long-term|updated|toxicity|tolerability|quality of life|patient-reported|adjuvant|neoadjuvant|combination|plus)\b/i;
+  /\b(randomi[sz]ed|randomi[sz]ation|phase\s*(?:[1-4]|i{1,3}v?)\b|trial|versus|vs\.?|compared (?:with|to)|interim|final analysis|long-term (?:follow-up|results|outcomes)|follow-up (?:of|from|analysis)|secondary analysis|post[- ]hoc|exploratory analysis|subgroup|patient-reported|quality of life|overall survival|progression-free|efficacy|toxicity|tolerability|safety and)\b/i;
+const OBSERVATIONAL_TITLE = /\b(retrospective|cohort study|case series|registry|survey|real-world|real world|database|SEER|nationwide|population-based)\b/i;
 
 export type Verdict = {
   keep: boolean;
@@ -146,8 +147,8 @@ export function classifyPaper(p: Pick<Resolved, "title" | "pubTypes">): Verdict 
   for (const [name, re] of EXCLUDED_TITLE) if (re.test(p.title)) return { keep: false, reason: `title:${name}` };
   const trialType = p.pubTypes.find(t => CLINICAL_TRIAL_TYPE.test(t));
   if (trialType) return { keep: true, confidence: "high", reason: `pubType:${trialType}` };
-  if (p.pubTypes.some(t => /^journal article$/i.test(t)) && RESULT_LANGUAGE.test(p.title))
-    return { keep: true, confidence: "medium", reason: "journal article, title reads as a result" };
+  if (RESULT_LANGUAGE.test(p.title) && !OBSERVATIONAL_TITLE.test(p.title))
+    return { keep: true, confidence: "medium", reason: "no clinical-trial publication type; title reads as a trial result" };
   return { keep: false, reason: "no-trial-signal" };
 }
 
@@ -156,6 +157,14 @@ export function priorityFor(phases: string[], year: number | undefined, asOfYear
   const base = PHASE_RANK(phases) === 3 ? 70 : PHASE_RANK(phases) === 2 ? 50 : 30;
   const age = year ? Math.min(Math.max(asOfYear - year, 0), 30) : 30;
   return base + Math.round(((30 - age) / 30) * 19);
+}
+
+/**
+ * A title-only match found through PubMed alone is the noisiest tier (recruitment studies, plain-language summaries,
+ * biomarker papers). It is held back, with its reason, until a person or a better rule clears it.
+ */
+export function isRecommended(c: { confidence: "high" | "medium"; linkedBy: string[] }): boolean {
+  return c.confidence === "high" || c.linkedBy.includes("ctgov-result-reference");
 }
 
 /** Full text only when the PMC open-access copy exists on S3 and names the same PMID. */
@@ -431,6 +440,8 @@ async function stageBuild() {
     if (c.key in queue) { alreadyQueued++; continue; }
     fresh.push(c);
   }
+  const held = fresh.filter(c => !isRecommended(c));
+  fresh.splice(0, fresh.length, ...fresh.filter(isRecommended));
   fresh.sort((a, b) => b.priority - a.priority || (b.year ?? 0) - (a.year ?? 0) || a.pmid.localeCompare(b.pmid));
 
   const byPhaseTrials = (rank: number) => closed.filter(t => PHASE_RANK(t.phases) === rank);
@@ -444,12 +455,13 @@ async function stageBuild() {
     keptBeforeDedupe: count(kept), alreadyInCorpus, alreadyInQueue: alreadyQueued, newCandidates: count(fresh),
     newByConfidence: { high: fresh.filter(c => c.confidence === "high").length, medium: fresh.filter(c => c.confidence === "medium").length },
     newByPhase: { "3": fresh.filter(c => c.phase === "3").length, "2": fresh.filter(c => c.phase === "2").length, other: fresh.filter(c => c.phase === "other").length },
+    held: { papers: held.length, reason: "medium confidence and linked through PubMed only; listed under `held`, not enqueued" },
     enqueued: 0,
     enqueueBlocked: "ingestSchema.js sourceBuckets has no trial-result, and the queue write needs the sync token; candidates only.",
   };
   const outPath = process.env.TRIAL_RESULT_OUT ?? join(homedir(), ".onco-modal", "ingestion-manager", "trial-result-candidates.json");
   mkdirSync(join(outPath, ".."), { recursive: true });
-  writeFileSync(outPath, JSON.stringify({ summary, candidates: fresh }, null, 1));
+  writeFileSync(outPath, JSON.stringify({ summary, candidates: fresh, held }, null, 1));
   console.log(JSON.stringify(summary, null, 1));
 }
 

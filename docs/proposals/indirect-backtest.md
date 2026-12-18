@@ -6,8 +6,8 @@ the graph already holds. Nothing here is on a page and nothing here ranks one tr
 
 ## 1. Can a standard error be rebuilt from a printed interval?
 
-The graph cites 3,453 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
-rebuilt from 3,307 of them and refused for 146.
+The graph cites 3,470 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
+rebuilt from 3,324 of them and refused for 146.
 
 | Refused because | Intervals |
 | --- | --- |
@@ -15,8 +15,8 @@ rebuilt from 3,307 of them and refused for 146.
 | The estimate is not the geometric centre of its bounds at the printed precision (`ci-log-asymmetry`) | 136 |
 | The three numbers are not an estimate inside a positive interval (`invalid-log-estimate`) | 5 |
 
-120 intervals are printed at a level other than 95%, from 60% to 99.9%: 44 below it and 76 above.
-The commonest are 90% (30), 97.5% (13), 80% (8), 99% (5). Each is converted at its own level. Read as 95%, a 99.9%
+133 intervals are printed at a level other than 95%, from 60% to 99.9%: 54 below it and 79 above.
+The commonest are 90% (40), 97.5% (13), 99% (9), 80% (8). Each is converted at its own level. Read as 95%, a 99.9%
 interval gives a standard error 1.68 times too large.
 
 The log-symmetry refusals rise with the precision of the print, which is what a real effect looks like: the finer
@@ -26,7 +26,7 @@ the print, the less rounding can hide an interval that was not built as estimate
 | --- | --- | --- |
 | 0 | 1 | 0 |
 | 1 | 70 | 6 |
-| 2 | 3160 | 99 |
+| 2 | 3177 | 99 |
 | 3 | 212 | 28 |
 | 4 | 4 | 1 |
 | 5 | 2 | 0 |
@@ -68,8 +68,8 @@ None. The graph holds no direct randomised contrast whose two arms were each als
 common third arm, with every arm named. That is itself a finding: the cross-trial case, which is the one that
 matters for patients, cannot yet be back-tested on this graph.
 
-Part of the reason is how results are bound. Of 1,471 cited whole-population randomised hazard ratios with an interval,
-483 name no comparator and 971 name both arms. An empty comparator can be a placebo, an observation arm or a
+Part of the reason is how results are bound. Of 1,480 cited whole-population randomised hazard ratios with an interval,
+486 name no comparator and 977 name both arms. An empty comparator can be a placebo, an observation arm or a
 backbone both arms received, and nothing here may treat two of them as the same control.
 
 ## 3. The comparisons the proposal names
@@ -84,6 +84,7 @@ refused or capped in Phase 2.
 | Nivolumab plus cabozantinib against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk (sunitinib) | `cm9er-os-hr-ip-2024`, `cm214-os-hr-ip-2026` | 0.94 (0.70 to 1.27) | 0.705 to 1.260 | not distinguished | 44 months of follow-up against 9.3 years. CheckMate 214 excluded brain metastases. IMDC risk score was a stratification factor in both trials; in CheckMate 9ER the combined group is a prespecified subgroup analysed with an unstratified Cox model. |
 | Lenvatinib plus pembrolizumab against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk (sunitinib) | `clear-os-hr-ip-2024`, `cm214-os-hr-ip-2026` | 1.07 (0.78 to 1.47) | 0.791 to 1.455 | not distinguished | IMDC risk was a subgroup in CLEAR and not a stratification factor. Crossover differed between the trials. |
 | Abemaciclib against ribociclib, invasive disease-free survival, node-positive (endocrine therapy alone) | `monarche-idfs-hr-itt-2026`, `p46-nat-nodes` | 1.00 (0.82 to 1.21) | 0.823 to 1.205 | not distinguished | Neither result names its comparator in the graph. The endocrine backbones differ. NATALEE's node-positive result is a subgroup. |
-| Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival (placebo) | `combi-ad-rfs-hr-final`, `keynote-054-rfs-hr-7y-2024` | 0.83 (0.63 to 1.08) | 0.641 to 1.064 | not distinguished | COMBI-AD enrolled BRAF V600-mutant disease only; KEYNOTE-054 enrolled any. The graph holds no BRAF-mutant result for KEYNOTE-054. |
+| Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival (placebo) | `combi-ad-rfs-hr-final`, `keynote-054-rfs-hr-7y-2024` | 0.83 (0.63 to 1.08) | 0.641 to 1.064 | not distinguished | COMBI-AD enrolled BRAF V600-mutant disease only; KEYNOTE-054 enrolled any, so this whole-trial leg mixes BRAF types. The next row uses the matching subgroup. |
+| Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival, BRAF V600E/K-mutant leg for KEYNOTE-054 (placebo) | `combi-ad-rfs-hr-final`, `32946353-braf-mutant-hr` | 1.02 (0.72 to 1.44) | 0.733 to 1.418 | not distinguished | KEYNOTE-054's leg is a subgroup at three years of follow-up, printed with a 99% interval, against COMBI-AD's final analysis. BRAF status was not a stratification factor in KEYNOTE-054 and its report does not say the subgroup analysis was prespecified. |
 
 "Not distinguished" means the interval contains 1. It does not mean the two treatments are equivalent.

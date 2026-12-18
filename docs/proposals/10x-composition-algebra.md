@@ -577,8 +577,8 @@ test and its report, and the extraction results below are one data commit. Nothi
 - `hazard-shape-unstated` is a counted gap on five ratios, as planned. Phase 1B closes it.
 - The explorer mirror still walks `baseline` and `modifiers` by hand. It is not in `src/lib` and was left alone.
 
-**What the back-test found** (`docs/proposals/indirect-backtest.md`). A standard error can be rebuilt from 3,307
-of 3,453 cited hazard-ratio intervals. 136 are refused as not log-symmetric beyond rounding, 5 state no level
+**What the back-test found** (`docs/proposals/indirect-backtest.md`). After the rebase onto the fork's main branch, a standard
+error can be rebuilt from 3,324 of 3,470 cited hazard-ratio intervals. 136 are refused as not log-symmetric beyond rounding, 5 state no level
 and 5 are not valid on the log scale. The graph holds four triangles inside one report and none across separate
 trials. In all four the direct estimate lies inside the indirect interval, and the indirect standard error is
 1.19 to 1.37 times the direct one. The method is therefore checked only where the three arms were randomised
@@ -592,7 +592,7 @@ together. Phase 2 should not be read as validated across trials.
 | The five left unset | PALLAS (`pallas-idfs-hr-itt-2022`) prints "CI, 0.81 to 1.14" with no level. HD21 (`chl-hd21-pfs`) and ImadGIST (`gist-imadgist-dfs`) print a bare interval and their full texts are not open. TRACC (`p128-tracc-landmark-hr`) and ICON6's time to next treatment (`p77-i-tfst-hr`) print a bare interval in the full text, and the methods name no level | PMID 34874182, 38971175, 39241959, 38864835, 33610123 |
 | S1801's hazard ratio | Not found. The report's text gives a log-rank P of 0.004 and two-year rates of 72% and 49%. The only hazard ratio in the text is the design assumption of 0.64. Figure 1 could not be read: it is an image and the archive refused the download. `mel-s1801-efs-hr` stays a `landmark-difference` candidate | PMID 36856617, PMC10410527 |
 | S1801's clock | Stated: "Event-free survival was measured from the date of randomization". Events before adjuvant therapy were assigned to day 84. `s1801-efs-2y-2023` and `s1801-efs-logrank-2023` now say `randomization` | Same |
-| KEYNOTE-054, BRAF-mutant recurrence-free survival | Found in the three-year report, which the corpus does not hold: "HR, 0.51 [99% CI, 0.36 to 0.73] v 0.66 [99% CI, 0.46 to 0.95] for V600E/K v wild type". The interval is at 99%, not 95%. Ingested in Wave 80 after this was written: the fork's main branch holds it from `ea6701128` as `32946353-braf-mutant-hr` and `32946353-braf-wild-type-hr`, clock from randomisation, `prespecified` unset because the full text does not say. This branch does not have those records until it is rebased | PMID 32946353, J Clin Oncol 2020, PMC7676886 |
+| KEYNOTE-054, BRAF-mutant recurrence-free survival | Found in the three-year report, which the corpus does not hold: "HR, 0.51 [99% CI, 0.36 to 0.73] v 0.66 [99% CI, 0.46 to 0.95] for V600E/K v wild type". The interval is at 99%, not 95%. Ingested in Wave 80 after this was written: the fork's main branch holds it from `ea6701128` as `32946353-braf-mutant-hr` and `32946353-braf-wild-type-hr`, clock from randomisation, `prespecified` unset because the full text does not say | PMID 32946353, J Clin Oncol 2020, PMC7676886 |
 | KEYNOTE-426, IMDC intermediate or poor risk | Not found in text. The five-year report gives survival by risk group only in a figure (Fig. 2c). The three earlier reports are not open and their abstracts print no such ratio | PMID 40750932; 30779529, 33284113, 37500340 |
 | `timeOrigin` on the candidate legs | None could be set. Eight legs say `not-stated`. CheckMate 9ER (2024), CLEAR (2024) and NATALEE (2025) do not define the clock in the report read; CheckMate 9ER says its methods "have been previously reported". RELATIVITY-047, CheckMate 214, monarchE, COMBI-AD and KEYNOTE-054 at seven years are not open and their abstracts do not say. The definitions are in each trial's first report | PMID 38642472, 38227898, 41320342; 42926136, 41786248, 41110697, 38899716, 39288737 |
 | Was the subgroup a stratification factor | CheckMate 9ER: yes, by IMDC score, and the combined intermediate or poor group is a prespecified subgroup analysed with an unstratified Cox model. The record said "an additional subgroup analysis" and is corrected. CheckMate 214: yes, already recorded. CLEAR: no, already recorded. KEYNOTE-426: yes, by IMDC risk group and region. KEYNOTE-054: no, randomisation was stratified by stage and region, not BRAF status. NATALEE: the five-year report names no stratification factors, so nodal status is unknown | PMID 38642472, 41786248, 38227898, 40750932, 29658430, 41320342 |
@@ -601,8 +601,8 @@ One consequence for candidate 6 (dabrafenib plus trametinib against pembrolizuma
 at its stated 99% level, the script's formula gives 1.02 (0.72 to 1.44), against 0.83 (0.64 to 1.06) from the
 whole-trial ratio. Read as a 95% interval by mistake, the same figures give 0.67 to 1.54. Both contain 1, which
 is not a finding of equivalence. The two legs also differ in follow-up, three years against the final COMBI-AD
-analysis. This is arithmetic on two printed figures, shown to make the point about levels. It is not a result
-in the graph and nothing cites it.
+analysis. The back-test report now carries this as its sixth comparison, computed from the ingested
+record. It is a comparison in a script's report: no claim, input or page cites it.
 
 **Tests at this base.** `src/lib/reasoning/lineage.test.ts` fails two assertions at the parent commit and with
 this work alike: a paper record missing for PMID 42743832 and five figures in two Wave 77 claims. Both are

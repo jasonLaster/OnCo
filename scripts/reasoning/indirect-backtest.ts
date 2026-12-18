@@ -9,7 +9,7 @@
  *   indirect         the formula: estimate, standard error, 95% interval, and a verdict read from the unrounded interval
  *   findTriangles    every place the graph holds a direct randomised contrast and both legs against a third arm
  *   backtest         the indirect estimate beside the direct one for each triangle, with the ratio of standard errors
- *   candidates       the five comparisons the proposal names, computed
+ *   candidates       the comparisons the proposal names, computed
  *
  * It reads the graph and changes nothing. A triangle found here is found mechanically: same endpoint, same cancer, both
  * arms of every result named. Whether its three results really share an anchor is a judgement, and the report says
@@ -219,7 +219,8 @@ export const CANDIDATES: readonly { label: string; anchor: string; left: string;
   { label: "Nivolumab plus cabozantinib against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk", anchor: "sunitinib", left: "cm9er-os-hr-ip-2024", right: "cm214-os-hr-ip-2026", caveat: "44 months of follow-up against 9.3 years. CheckMate 214 excluded brain metastases. IMDC risk score was a stratification factor in both trials; in CheckMate 9ER the combined group is a prespecified subgroup analysed with an unstratified Cox model." },
   { label: "Lenvatinib plus pembrolizumab against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk", anchor: "sunitinib", left: "clear-os-hr-ip-2024", right: "cm214-os-hr-ip-2026", caveat: "IMDC risk was a subgroup in CLEAR and not a stratification factor. Crossover differed between the trials." },
   { label: "Abemaciclib against ribociclib, invasive disease-free survival, node-positive", anchor: "endocrine therapy alone", left: "monarche-idfs-hr-itt-2026", right: "p46-nat-nodes", caveat: "Neither result names its comparator in the graph. The endocrine backbones differ. NATALEE's node-positive result is a subgroup." },
-  { label: "Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival", anchor: "placebo", left: "combi-ad-rfs-hr-final", right: "keynote-054-rfs-hr-7y-2024", caveat: "COMBI-AD enrolled BRAF V600-mutant disease only; KEYNOTE-054 enrolled any. The graph holds no BRAF-mutant result for KEYNOTE-054." },
+  { label: "Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival", anchor: "placebo", left: "combi-ad-rfs-hr-final", right: "keynote-054-rfs-hr-7y-2024", caveat: "COMBI-AD enrolled BRAF V600-mutant disease only; KEYNOTE-054 enrolled any, so this whole-trial leg mixes BRAF types. The next row uses the matching subgroup." },
+  { label: "Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival, BRAF V600E/K-mutant leg for KEYNOTE-054", anchor: "placebo", left: "combi-ad-rfs-hr-final", right: "32946353-braf-mutant-hr", caveat: "KEYNOTE-054's leg is a subgroup at three years of follow-up, printed with a 99% interval, against COMBI-AD's final analysis. BRAF status was not a stratification factor in KEYNOTE-054 and its report does not say the subgroup analysis was prespecified." },
 ];
 
 const f2 = (n: number) => n.toFixed(2);

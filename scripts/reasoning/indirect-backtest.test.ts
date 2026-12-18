@@ -142,6 +142,8 @@ describe("the back-test on the live graph", () => {
       ["1.072", "0.791", "1.455", "not-distinguished"],
       ["0.996", "0.823", "1.205", "not-distinguished"],
       ["0.825", "0.641", "1.064", "not-distinguished"],
+      // COMBI-AD against KEYNOTE-054's BRAF-mutant subgroup, whose interval is printed at 99%. Read as 95% it would be 0.682 to 1.524.
+      ["1.020", "0.733", "1.418", "not-distinguished"],
     ]);
   });
 

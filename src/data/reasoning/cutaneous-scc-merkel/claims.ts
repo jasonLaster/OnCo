@@ -76,7 +76,14 @@ export const claims: ClaimInput[] = [
     id: csccm("advanced-choice"), kind: "translation", situation: { cancer: "cutaneous-scc", csccSetting: ["recurrent-or-metastatic"] },
     premises: [csccm("emp-mets-orr"), csccm("kn629-rm-orr"), csccGap.id],
     statement: "Cemiplimab and pembrolizumab each have response data from single-group studies, and no trial compared them, so their separate figures do not rank them.",
-    assumption: "The two studies enrolled different people and followed them for different lengths of time.",
+    regimen: "cemiplimab-versus-pembrolizumab",
+    assumptions: [{
+      id: "single-group-studies-read-side-by-side", kind: "baseline-exchangeability",
+      statement: "The cemiplimab and pembrolizumab response figures, each from a single-group study, are read side by side for one choice. The two studies enrolled different people and followed them for different lengths of time.",
+      from: [csccm("emp-mets-orr"), csccm("kn629-rm-orr")],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+      untestedPer: csccGap.id,
+    }],
   },
   {
     id: csccm("merkel-choice"), kind: "translation", situation: { cancer: "merkel-cell-carcinoma", mccSetting: ["metastatic"], mccPriorSystemic: ["none"] },

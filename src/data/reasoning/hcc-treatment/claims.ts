@@ -88,6 +88,12 @@ export const claims: ClaimInput[] = [
     id: "hcc-indirect-choice", kind: "translation", situation: first,
     statement: "The first-line trials cannot rank the immunotherapy combinations by overall survival.",
     premises: ["hcc-im150-os", "hcc-stride-os", "hcc-cm9dw-os", ...firstLineGaps.map(c => c.id)],
-    assumption: "Ranking the combinations would require comparable bleeding exclusions, control treatments and follow-up across trials.",
+    regimen: "choice-among-atezolizumab-bevacizumab-stride-and-nivolumab-ipilimumab",
+    assumptions: [{
+      id: "separate-trials-read-side-by-side", kind: "baseline-exchangeability",
+      statement: "Each combination's survival result against its own control is read side by side for one first-line choice. Ranking the combinations would require comparable bleeding exclusions, control treatments and follow-up across trials.",
+      from: ["hcc-im150-os", "hcc-stride-os", "hcc-cm9dw-os"],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
   },
 ];

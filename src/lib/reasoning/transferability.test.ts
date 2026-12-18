@@ -53,7 +53,7 @@ describe("schema: typed assumptions are additive", () => {
     const input = ModelInputSchema.parse({ id: "i", use: "u", label: "l", basis: "judgment", note: "n" });
     expect("composition" in input).toBe(false);
     const typedClaims = [...g.claims.values()].filter(c => c.assumptions !== undefined);
-    expect(typedClaims.length).toBeGreaterThanOrEqual(53);
+    expect(typedClaims.length).toBeGreaterThanOrEqual(80);
     expect(typedClaims.map(c => c.id)).toContain(CARRIES);
     for (const c of g.claims.values()) {
       if (c.assumptions === undefined) expect("assumptions" in c).toBe(false);
@@ -406,8 +406,8 @@ describe("worked example 2: a composed estimate for RCB-II after pembrolizumab, 
 });
 
 describe("ratchet: translations still stated as an untyped sentence", () => {
-  it("does not grow (98 before typed assumptions; one typed so far)", () => {
-    expect(legacyTranslationClaims(g).length).toBeLessThanOrEqual(97);
+  it("does not grow (98 before typed assumptions; 22 left on 17 December 2026)", () => {
+    expect(legacyTranslationClaims(g).length).toBeLessThanOrEqual(22);
     expect(legacyTranslationClaims(g)).not.toContain(CARRIES);
   });
 });

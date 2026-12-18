@@ -12,7 +12,7 @@ export const defeaters: Defeater[] = [
     basis: { result: "sclc-convert-os" },
   },
   {
-    id: "sclc-first-line-indirect", kind: "undercutting", status: "residual", target: { claim: "sclc-indirect-first-line" },
+    id: "sclc-first-line-indirect", kind: "undercutting", status: "residual", target: { claim: "sclc-indirect-first-line", assumption: "separate-trials-read-side-by-side" },
     statement: "A comparison of the published survival estimates cannot separate the effects of checkpoint choice, platinum choice, chemotherapy duration and patient selection.",
     basis: { claim: "sclc-no-head-to-head" },
   },

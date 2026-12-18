@@ -63,7 +63,25 @@ Each typed assumption writes an indirectness entry to the claim's ledger with th
   (`directCitationGrade`). Carrying an estimate cannot make it more certain than the estimate itself.
 
 Legacy claims with a free-text `assumption` keep their old route. The gate counts them and the count can only go
-down: there were 97 on 16 December 2026.
+down: there were 97 on 16 December 2026 and 22 on 17 December 2026.
+
+### What is still untyped
+
+A typed assumption has to name a recorded difference between the claim and a premise. The 22 claims left have none,
+so typing them would mean writing a bridge over nothing, which the audit reports as `stale-bridge`.
+
+- Twenty are `translation` claims that read a subgroup, an interaction test or a sensitivity analysis from their own
+  evidence lines. They state no assumption and most have no premise. The strata they compare (liver metastases,
+  mismatch-repair status, a risk score) are not situation dimensions, so there is no key to bridge. Re-kinding them
+  as `effect` claims would take them off the list, but it opens interaction, imprecision and immortal-time doubts on
+  seven of them that each need an answer written from the paper first.
+- `bone-sarcoma-map-choice` applies a trial that included people with and without metastases, and its premises are
+  recorded in the same situation as the claim, so the graph holds no difference to bridge. `gbpolyp-scope` rests on
+  whether a published guideline is still current, and time is not a dimension.
+
+Where a claim compares treatments that no premise compared (two regimens each tested against its own control), the
+claim now names that comparison in `regimen` and its assumption bridges `regimen`. That difference counts as serious,
+so five such claims moved from low to very low, where the other cross-trial choices already stood.
 
 ## Questions the graph can answer
 

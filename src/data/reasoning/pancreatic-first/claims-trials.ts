@@ -132,7 +132,14 @@ export const trialClaims: ClaimInput[] = [
     id: "panc-triplet-choice", kind: "translation", situation: goodPS(MET),
     statement: "For a fit patient, the separate randomized comparisons support discussing both regimens but leave their relative survival benefit unresolved.",
     premises: ["panc-folfirinox-os", "panc-nalirifox-os", "panc-no-triplet-comparison"],
-    assumption: "The patient meets both trials’ fitness requirements. The comparators differ, so even matching median survival times cannot establish equivalence.",
+    regimen: "nalirifox-versus-folfirinox",
+    assumptions: [{
+      id: "patient-fits-both-trials", kind: "baseline-exchangeability",
+      statement: "Each regimen's survival result against its own comparator is read for one choice between the two. The patient meets both trials’ fitness requirements. The comparators differ, so even matching median survival times cannot establish equivalence.",
+      from: ["panc-folfirinox-os", "panc-nalirifox-os"],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+      untestedPer: "panc-no-triplet-comparison",
+    }],
   },
   {
     id: "panc-maintenance-harm", kind: "safety", situation: MAINTENANCE, intervention: ["olaparib"], outcome: ae,

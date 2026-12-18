@@ -89,6 +89,13 @@ export const claims: ClaimInput[] = [
     id: meso("first-line-choice"), kind: "translation", situation: first,
     premises: [meso("cm-os"), meso("kn-os"), meso("cm-histology"), meso("kn-ae"), comparisonGap.id],
     statement: "Both combinations improved survival against their own chemotherapy controls. Discuss cell type, side effects and whether to include chemotherapy without ranking the combinations by separate trials.",
-    assumption: "Neither trial randomly assigned patients between the two immunotherapy strategies.",
+    regimen: "nivolumab-ipilimumab-versus-pembrolizumab-with-platinum-and-pemetrexed",
+    assumptions: [{
+      id: "separate-trials-read-side-by-side", kind: "baseline-exchangeability",
+      statement: "Each combination's results against its own chemotherapy control are read side by side for one first-line choice. Neither trial randomly assigned patients between the two immunotherapy strategies.",
+      from: [meso("cm-os"), meso("kn-os"), meso("cm-histology"), meso("kn-ae")],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+      untestedPer: comparisonGap.id,
+    }],
   },
 ];

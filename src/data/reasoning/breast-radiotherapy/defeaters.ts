@@ -34,17 +34,17 @@ export const defeaters: Defeater[] = [
     basis: { claim: "olaparib-with-radiotherapy-skin" },
   },
   {
-    id: "brt-pembrolizumab-timing-retrospective-series", target: { claim: "brt-pembrolizumab-timing" }, kind: "undercutting", status: "open",
+    id: "brt-pembrolizumab-timing-retrospective-series", target: { claim: "brt-pembrolizumab-timing", assumption: "radiotherapy-alone-stands-in-for-sequential" }, kind: "undercutting", status: "open",
     statement: "Evidence rests on a single retrospective 89-patient Institut Curie series comparing concurrent pembrolizumab against radiotherapy alone rather than a randomized sequential pembrolizumab schedule, with 16 months median follow-up.",
     basis: { claim: "brt-pembro" },
   },
   {
-    id: "brt-capecitabine-timing-no-io-cohort", target: { claim: "brt-capecitabine-timing" }, kind: "undercutting", status: "open",
+    id: "brt-capecitabine-timing-no-io-cohort", target: { claim: "brt-capecitabine-timing", assumption: "cohort-toxicity-carries-after-immunotherapy" }, kind: "undercutting", status: "open",
     statement: "Neither the Turkish TROD cohort nor the Korean KROG cohort established skin toxicity or survival after neoadjuvant pembrolizumab, and treatment timing was non-randomized.",
     basis: { claim: "capecitabine-with-radiotherapy" },
   },
   {
-    id: "brt-olaparib-timing-subadjuvant-dose", target: { claim: "brt-olaparib-timing" }, kind: "undercutting", status: "open",
+    id: "brt-olaparib-timing-subadjuvant-dose", target: { claim: "brt-olaparib-timing", assumption: "subadjuvant-dose-toxicity-carries-to-standard-dose" }, kind: "undercutting", status: "open",
     statement: "SWOG S1706 tested 25 mg twice daily and RadioPARP tested 50 to 200 mg twice daily, well below standard 300 mg twice-daily adjuvant olaparib monotherapy; RadioPARP also carries a toxicity reporting conflict between its Key Points/Findings summary (no grade 3 or higher toxicity) and its Results body (acute grade 3 radiodermatitis in 2 of 24 patients, distinct from the abstract's statement on late toxicity).",
     basis: { claim: "olaparib-with-radiotherapy-skin" },
   },

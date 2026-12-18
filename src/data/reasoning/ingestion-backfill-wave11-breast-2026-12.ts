@@ -356,12 +356,33 @@ tnbc.bindings.push(
   },
 );
 tnbc.claims.push({
+  id: "wave11i-goodman-chronic-irae-in-melanoma",
+  kind: "rate",
+  situation: melanomaAdjuvant,
+  intervention: [adjuvantAntiPd1],
+  outcome: { endpoint: "adverse-event" },
+  statement: "After adjuvant anti-PD-1 for resected melanoma, 147 of 318 patients in the Goodman et al. extended follow-up cohort developed chronic immune-related adverse events, and 93 of 318 retained persistent toxicity at last follow-up.",
+  evidence: [
+    supports("wave11i-goodman-melanoma-chronic-irae", "rate-description"),
+    {
+      ...supports("wave11i-goodman-melanoma-persistent-last-followup", "rate-description"),
+      overlapNote: "Counts persistent unresolved toxicity at last follow-up within the same 318-patient melanoma cohort.",
+    },
+  ],
+});
+tnbc.claims.push({
   id: "wave11i-goodman-chronic-irae-melanoma-extended",
   kind: "translation",
   situation: earlyPembrolizumab,
   intervention: ["pembrolizumab"],
   statement: "In the Goodman et al. extended follow-up cohort of resected melanoma treated with adjuvant anti-PD-1, 147 of 318 patients developed chronic immune-related adverse events and 93 of 318 retained persistent toxicity at last follow-up.",
-  assumption: "Extrapolating extended melanoma anti-PD-1 persistence to early triple-negative breast cancer assumes comparable chronicity and late resolution after pembrolizumab given with and after cytotoxic chemotherapy.",
+  premises: ["wave11i-goodman-chronic-irae-in-melanoma"],
+  assumptions: [{
+    id: "melanoma-persistence-stands-for-tnbc", kind: "baseline-exchangeability",
+    statement: "Extrapolating extended melanoma anti-PD-1 persistence to early triple-negative breast cancer assumes comparable chronicity and late resolution after pembrolizumab given with and after cytotoxic chemotherapy.",
+    from: ["wave11i-goodman-chronic-irae-in-melanoma"],
+    bridges: ["cancer", "receptorStatus", "phase"], carries: "absolute-risk", failsTo: "source-does-not-apply",
+  }],
   evidence: [
     supports("wave11i-goodman-melanoma-chronic-irae", "cross-trial", melanomaApplicability),
     {
@@ -370,12 +391,15 @@ tnbc.claims.push({
     },
   ],
 });
-limit(
-  tnbc,
-  "wave11i-goodman-chronic-irae-melanoma-extended",
-  "wave11i-goodman-melanoma-chronic-irae",
-  "Eligibility required resected melanoma and extended evaluable follow-up after single-agent checkpoint inhibitor cessation, without concurrent neoadjuvant chemotherapy.",
-);
+// The limitation contests the carry-over itself, so it aims at the assumption rather than at the claim as a whole.
+tnbc.defeaters.push({
+  id: "wave11i-goodman-chronic-irae-melanoma-extended-limitation",
+  kind: "undercutting",
+  target: { claim: "wave11i-goodman-chronic-irae-melanoma-extended", assumption: "melanoma-persistence-stands-for-tnbc" },
+  basis: { result: "wave11i-goodman-melanoma-chronic-irae" },
+  statement: "Eligibility required resected melanoma and extended evaluable follow-up after single-agent checkpoint inhibitor cessation, without concurrent neoadjuvant chemotherapy.",
+  status: "residual",
+});
 
 // PMID 38025838 — Marhold 2023 irAE emergence and pCR correlation in eTNBC (Q15)
 const marholdNeoTnbc: Situation = {

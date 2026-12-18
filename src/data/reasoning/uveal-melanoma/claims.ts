@@ -49,7 +49,13 @@ export const claims: ClaimInput[] = [
     id: id("local-choice"), kind: "translation", situation: s.localMedium,
     premises: ["coms-5y-os", "coms-12y-os", "coms-12y-melanoma-death", "coms-vision"].map(id),
     statement: "For a medium-sized choroidal melanoma suited to either treatment, a radiation plaque keeps the eye without a demonstrated survival cost, though vision is often lost.",
-    assumption: "COMS compared one kind of plaque with removal of the eye in medium-sized tumours. It did not test small or large tumours or proton beam treatment.",
+    regimen: "radiation-plaque-versus-removal-of-the-eye",
+    assumptions: [{
+      id: "iodine-plaque-stands-for-a-radiation-plaque", kind: "exposure-equivalence",
+      statement: "The COMS results for an iodine-125 plaque are read for a radiation plaque in general. COMS compared one kind of plaque with removal of the eye in medium-sized tumours. It did not test small or large tumours or proton beam treatment.",
+      from: ["coms-5y-os", "coms-12y-os", "coms-12y-melanoma-death", "coms-vision"].map(id),
+      bridges: ["regimen"], carries: "direction-only", failsTo: "source-does-not-apply",
+    }],
   },
   claim("202-os", "In the Piperno-Neumann et al. and Nathan et al. trial, tebentafusp prolonged overall survival compared with investigator's choice: the hazard ratio was 0.51 (95% CI 0.37 to 0.71, P < 0.001; 1-year survival 73% versus 59%) at the primary analysis, 0.68 (95% CI 0.54 to 0.87) after at least 36 months, and 0.67 (95% CI 0.54 to 0.85) after at least 5 years, when median survival was 21.6 versus 16.9 months and 5-year survival was 16% versus 8%.",
     { result: "202-os-hr-5y", more: [

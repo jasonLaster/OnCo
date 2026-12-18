@@ -72,7 +72,13 @@ export const claims: ClaimInput[] = [
     id: id("first-line-tradeoffs"), kind: "translation", situation: s.first,
     premises: ["dasision-mmr", "dasision-effusion", "enestnd-deep-10y", "enestnd-cv", "bfore-mmr", "bfore-liver", "no-second-generation-os", "no-first-line-t315i"].map(id),
     statement: "If T315I is present at diagnosis, review the mutation with a CML specialist before applying these comparisons. Discuss the chance of a deeper molecular response alongside lung, cardiovascular and liver risks. A survival advantage over imatinib remains unproven.",
-    assumption: "These are separate trials with different follow-up periods and response thresholds. They cannot rank the drugs against each other.",
+    regimen: "choice-among-dasatinib-nilotinib-and-bosutinib",
+    assumptions: [{
+      id: "separate-imatinib-controlled-trials-read-side-by-side", kind: "baseline-exchangeability",
+      statement: "The dasatinib, nilotinib and bosutinib results, each measured against imatinib, are read side by side for one first-line choice. These are separate trials with different follow-up periods and response thresholds. They cannot rank the drugs against each other.",
+      from: ["dasision-mmr", "dasision-effusion", "enestnd-deep-10y", "enestnd-cv", "bfore-mmr", "bfore-liver"].map(id),
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
   },
   {
     id: id("second-line-evidence-limit"), kind: "translation", situation: s.secondNonT315i,

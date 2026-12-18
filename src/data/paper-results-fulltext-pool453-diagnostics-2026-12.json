@@ -5449,6 +5449,58 @@
         "location": "Results, Repeat Biopsy Subpopulation",
         "text": "The repeat biopsy population included 247 men with median (IQR) PSA level of 7.2 (5.5-9.8) ng/mL, of which 18 (7.3%) were found to have high-grade cancer (eTable 5 in Supplement 1)."
       }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MPS2 without prostate volume",
+      "predictionTask": "Grade group 2 or higher prostate cancer on systematic biopsy",
+      "evaluationPopulation": "University of Michigan development cohort of men referred for prostate biopsy",
+      "evaluationUnit": "patient",
+      "validation": "cross-validated",
+      "metric": "auroc",
+      "auroc": 0.802,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190811/",
+        "location": "Supplement 1, jamaoncol-e240455-s001.pdf, eTable 11, PDF page 13, footnote a",
+        "text": "The AUC of the cross validated models differed by 1% for MPS2 (0.802 vs. 0.792) and 0.1% for MPS2+ (0.821 vs. 0.822)."
+      },
+      "n": 761,
+      "endpointDefinition": "Area under the curve averaged over repeated cross-validation in the cohort the model was built in. The footnote gives two areas for each model without naming them. The first is the original model's, which eFigure 6 (an image, PDF page 19) prints as a percentage. The second is for a model refitted to the highest grade found on later biopsy or surgery.",
+      "context": {
+        "location": "Results",
+        "text": "Among 815 participants in the development cohort, qPCR yielded valid results in 761 (93.4%) (eFigure 4 in Supplement 1)."
+      },
+      "development": {
+        "selection": "elastic-net",
+        "chosenOnEvaluationData": true
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MPS2+ with prostate volume",
+      "predictionTask": "Grade group 2 or higher prostate cancer on systematic biopsy",
+      "evaluationPopulation": "University of Michigan development cohort of men referred for prostate biopsy",
+      "evaluationUnit": "patient",
+      "validation": "cross-validated",
+      "metric": "auroc",
+      "auroc": 0.821,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190811/",
+        "location": "Supplement 1, jamaoncol-e240455-s001.pdf, eTable 11, PDF page 13, footnote a",
+        "text": "The AUC of the cross validated models differed by 1% for MPS2 (0.802 vs. 0.792) and 0.1% for MPS2+ (0.821 vs. 0.822)."
+      },
+      "n": 761,
+      "endpointDefinition": "Area under the curve averaged over repeated cross-validation in the cohort the model was built in. The footnote gives two areas for each model without naming them. The first is the original model's, which eFigure 6 (an image, PDF page 19) prints as a percentage. The second is for a model refitted to the highest grade found on later biopsy or surgery.",
+      "context": {
+        "location": "Results",
+        "text": "Among 815 participants in the development cohort, qPCR yielded valid results in 761 (93.4%) (eFigure 4 in Supplement 1)."
+      },
+      "development": {
+        "selection": "elastic-net",
+        "chosenOnEvaluationData": true
+      }
     }
   ],
   "39886137": [
@@ -5947,8 +5999,8 @@
       },
       "threshold": "Specificity set to 99%",
       "context": {
-        "location": "Results, Sex-specific cancer detection panel",
-        "text": "At stage I and at the specificity of 99%, our panel was able to identify 93% (CI 77%, 100%) of cancers among males and 84% (CI 68%, 100%) of cancers among females."
+        "location": "Figure 3 caption",
+        "text": "Sensitivity of the detection panel at the specificity of 99% for each stage of the cancer for males and females (B)."
       },
       "subgroup": {
         "definition": "males, Stage II",
@@ -6008,8 +6060,8 @@
       },
       "threshold": "Specificity set to 99%",
       "context": {
-        "location": "Results, Sex-specific cancer detection panel",
-        "text": "At stage I and at the specificity of 99%, our panel was able to identify 93% (CI 77%, 100%) of cancers among males and 84% (CI 68%, 100%) of cancers among females."
+        "location": "Figure 3 caption",
+        "text": "Sensitivity of the detection panel at the specificity of 99% for each stage of the cancer for males and females (B)."
       },
       "subgroup": {
         "definition": "females, Stage II",
@@ -6069,8 +6121,8 @@
       },
       "threshold": "Specificity set to 99%",
       "context": {
-        "location": "Results, Sex-specific cancer detection panel",
-        "text": "At stage I and at the specificity of 99%, our panel was able to identify 93% (CI 77%, 100%) of cancers among males and 84% (CI 68%, 100%) of cancers among females."
+        "location": "Figure 3 caption",
+        "text": "Sensitivity of the detection panel at the specificity of 99% for each stage of the cancer for males and females (B)."
       },
       "subgroup": {
         "definition": "males, Stage III",
@@ -6130,8 +6182,8 @@
       },
       "threshold": "Specificity set to 99%",
       "context": {
-        "location": "Results, Sex-specific cancer detection panel",
-        "text": "At stage I and at the specificity of 99%, our panel was able to identify 93% (CI 77%, 100%) of cancers among males and 84% (CI 68%, 100%) of cancers among females."
+        "location": "Figure 3 caption",
+        "text": "Sensitivity of the detection panel at the specificity of 99% for each stage of the cancer for males and females (B)."
       },
       "subgroup": {
         "definition": "females, Stage III",

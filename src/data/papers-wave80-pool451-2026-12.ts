@@ -97,9 +97,9 @@ export const papersWave80Pool451 = [
     caveats: [
       "The survival comparisons are unadjusted and come from one hospital. The article text gives no group sizes, event counts or follow-up for them, and the authors say sampling artefacts cannot be ruled out.",
       "The paper prints its hazard ratios on a scale where a value below 1 means poorer survival with HLA loss. It does not state which group is the numerator.",
-      "The abstract does not say whether its two hazard ratios are measured from diagnosis or from the diagnosis of advanced disease. The article reports both analyses in figures.",
+      "Survival was analysed twice: from first diagnosis, and from the diagnosis of advanced disease. The two hazard ratios are printed without the name of the analysis they come from. For bowel cancer, the Results say the A*02:01 finding reached statistical significance when measured from diagnosis, and Figure 3E prints the same p value (0.0094) above the from-diagnosis curves, so that ratio belongs to the from-diagnosis analysis. For lung cancer, nothing in the text or the supplementary files says which starting point the ratio of 1.249 uses. The article says the lung cancer trends were stronger when measured from advanced disease, and Figure 3D plots both analyses without printing their numbers.",
       "The HLA data for the survival analysis came from a manuscript that was under review when this paper was published.",
-      "The extracted results quote the abstract and the article text. The supplementary tables are spreadsheets and were not read, and figures were not used as a source of numbers.",
+      "The extracted results quote the abstract and the article text. The supplementary spreadsheets list cancer groups, patient characteristics and counts of HLA loss. They hold no hazard ratios, and no result was taken from them. Figures were not used as a source of numbers.",
     ],
     links: [{ label: "Full text and supplementary files", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12421593/" }],
   },

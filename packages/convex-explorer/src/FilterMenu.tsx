@@ -8,8 +8,11 @@ import {
   FiltersIcon,
   PresetCircleIcon,
   PresetGridIcon,
+  QuickViewIcon,
   SearchIcon,
+  TransferIcon,
 } from "./icons";
+import { TRANSFER_OPTIONS } from "./transfer";
 
 export type FacetFilterKey =
   | "cancer"
@@ -23,7 +26,10 @@ export type FacetFilterKey =
   | "endpoint"
   | "claimKind";
 
-export type FilterCategoryId = FacetFilterKey | "signal" | "scope";
+export type FilterCategoryId = FacetFilterKey | "signal" | "scope" | "transfer" | "preset";
+
+/** A saved combination of URL params, offered as a "quick view" in the menu. */
+export type FilterPreset = { id: string; title: string; params: Record<string, string> };
 
 export type FilterMenuEntry = {
   id: string;
@@ -36,8 +42,10 @@ export type FilterMenuEntry = {
   /** Category-drill shortcut row when searching by category name */
   drillOnly?: boolean;
   /** For scope toggles */
-  scopeKey?: "inDecision" | "conflict" | "hideZero";
+  scopeKey?: "inDecision" | "conflict" | "hideZero" | "transfer";
   scopeNext?: string | undefined;
+  /** For quick views */
+  presetParams?: Record<string, string>;
 };
 
 export const FACET_CATEGORIES: ReadonlyArray<{
@@ -71,6 +79,8 @@ export type ActiveFilterSnapshot = {
   inDecision: boolean | undefined;
   hasConflict: boolean | undefined;
   hideZero: boolean;
+  /** `?transfer=` (typed | contested); absent on pages without the transferability filter. */
+  transfer?: string;
 };
 
 /** Pure helper: rank a candidate label/slug against a normalized search query (lower score = better). */
@@ -96,8 +106,19 @@ export function scoreFilterMatch(query: string, ...fields: string[]): number {
 export function buildAllFilterEntries(
   facets: ClaimFacets | null | undefined,
   active: ActiveFilterSnapshot,
+  presets: readonly FilterPreset[] = [],
 ): FilterMenuEntry[] {
   const out: FilterMenuEntry[] = [];
+  for (const p of presets)
+    out.push({
+      id: `preset:${p.id}`,
+      category: "preset",
+      categoryLabel: "View",
+      value: p.id,
+      label: p.title,
+      active: false,
+      presetParams: p.params,
+    });
   for (const cat of FACET_CATEGORIES) {
     const opts: readonly FacetOption[] = facets?.[cat.optionsKey] ?? [];
     const current = active.facets[cat.key];
@@ -126,6 +147,19 @@ export function buildAllFilterEntries(
         active: current === opt.value,
       });
     }
+  }
+  for (const opt of TRANSFER_OPTIONS) {
+    const on = active.transfer === opt.value;
+    out.push({
+      id: `transfer:${opt.value}`,
+      category: "transfer",
+      categoryLabel: "Transfer",
+      value: opt.value,
+      label: opt.label,
+      active: on,
+      scopeKey: "transfer",
+      scopeNext: on ? undefined : opt.value,
+    });
   }
   for (const [val, longLabel] of SIGNAL_OPTIONS) {
     out.push({
@@ -220,6 +254,8 @@ export function searchFilterEntries(
     ...FACET_CATEGORIES.map(c => ({ id: c.key as FilterCategoryId, title: c.title, short: c.shortTitle })),
     { id: "signal", title: "Clinical signal", short: "Signal" },
     { id: "scope", title: "Scope (decision / conflicts / 0-event)", short: "Scope" },
+    { id: "transfer", title: "Transferability (typed / contested assumptions)", short: "Transfer" },
+    { id: "preset", title: "Quick views", short: "Views" },
   ];
   for (const c of allCats) {
     const catRank = scoreFilterMatch(q, c.title, c.id);
@@ -241,7 +277,8 @@ export function searchFilterEntries(
 
   for (const entry of allEntries) {
     const rank = scoreFilterMatch(q, entry.label, entry.value, entry.categoryLabel, entry.category);
-    if (rank >= 0) scored.push({ entry, rank });
+    // A quick view replaces every filter, so a filter of the same name is offered first: Enter then adds to the set.
+    if (rank >= 0) scored.push({ entry, rank: entry.presetParams ? rank + 0.75 : rank });
   }
 
   scored.sort(
@@ -257,6 +294,8 @@ export function searchFilterEntries(
 function CategoryIcon({ id }: { id: FilterCategoryId }) {
   if (id === "signal") return <PresetGridIcon />;
   if (id === "scope") return <PresetCircleIcon />;
+  if (id === "transfer") return <TransferIcon />;
+  if (id === "preset") return <QuickViewIcon />;
   const Icon = FACET_ICONS[id];
   return Icon ? <Icon /> : <FiltersIcon />;
 }
@@ -265,7 +304,13 @@ function categoryMeta(
   id: FilterCategoryId,
   facets: ClaimFacets | null | undefined,
   active: ActiveFilterSnapshot,
+  presetCount = 0,
 ): { title: string; countLabel: string; activeText: string | null } {
+  if (id === "preset") return { title: "Quick views", countLabel: String(presetCount), activeText: null };
+  if (id === "transfer") {
+    const found = TRANSFER_OPTIONS.find(o => o.value === active.transfer);
+    return { title: "Transferability", countLabel: String(TRANSFER_OPTIONS.length), activeText: found ? found.short : null };
+  }
   if (id === "signal") {
     const found = SIGNAL_OPTIONS.find(([v]) => v === active.signal);
     return { title: "Clinical signal", countLabel: String(SIGNAL_OPTIONS.length), activeText: found ? found[2] : null };
@@ -293,6 +338,8 @@ export function FilterMenu({
   onSelectFacet,
   onSelectSignal,
   onSelectScope,
+  presets = [],
+  onSelectPreset,
   trigger,
 }: {
   open: boolean;
@@ -303,6 +350,8 @@ export function FilterMenu({
   onSelectFacet: (key: FacetFilterKey, value: string) => void;
   onSelectSignal: (value: string) => void;
   onSelectScope: (changes: Record<string, string | undefined>) => void;
+  presets?: readonly FilterPreset[];
+  onSelectPreset?: (params: Record<string, string>) => void;
   trigger: ReactNode;
 }) {
   const [query, setQuery] = useState("");
@@ -340,10 +389,16 @@ export function FilterMenu({
     };
   }, [open, onClose]);
 
-  const allEntries = useMemo(() => buildAllFilterEntries(facets, active), [facets, active]);
+  const allEntries = useMemo(() => buildAllFilterEntries(facets, active, presets), [facets, active, presets]);
   const rootCategories: FilterCategoryId[] = useMemo(
-    () => [...FACET_CATEGORIES.map(c => c.key), "signal", "scope"],
-    [],
+    () => [
+      ...(presets.length && onSelectPreset ? (["preset"] as const) : []),
+      ...FACET_CATEGORIES.map(c => c.key),
+      "transfer",
+      "signal",
+      "scope",
+    ],
+    [presets.length, onSelectPreset],
   );
 
   const showingRootMenu = !category && !query.trim();
@@ -369,9 +424,14 @@ export function FilterMenu({
       inputRef.current?.focus();
       return;
     }
+    if (entry.presetParams) {
+      onSelectPreset?.(entry.presetParams);
+      onClose();
+      return;
+    }
     if (entry.category === "signal") {
       onSelectSignal(entry.active ? "" : entry.value);
-    } else if (entry.category === "scope" && entry.scopeKey) {
+    } else if (entry.scopeKey) {
       if (entry.scopeKey === "conflict") {
         onSelectScope({ conflict: entry.scopeNext, hasConflict: undefined, offset: undefined });
       } else {
@@ -414,7 +474,7 @@ export function FilterMenu({
     }
   };
 
-  const activeCategoryMeta = category ? categoryMeta(category, facets, active) : null;
+  const activeCategoryMeta = category ? categoryMeta(category, facets, active, presets.length) : null;
 
   return (
     <div className="filter-menu-anchor" ref={rootRef}>
@@ -450,7 +510,7 @@ export function FilterMenu({
               placeholder={
                 activeCategoryMeta
                   ? `Search ${activeCategoryMeta.title.toLowerCase()}…`
-                  : "Filter by cancer, drug, target, subtype, setting…"
+                  : "Filter by cancer, drug, subtype, setting, transfer…"
               }
               value={query}
               onChange={e => setQuery(e.target.value)}
@@ -474,7 +534,7 @@ export function FilterMenu({
           <div className="filter-popover-list" role="listbox" ref={listRef}>
             {showingRootMenu ? (
               rootCategories.map((catId, idx) => {
-                const meta = categoryMeta(catId, facets, active);
+                const meta = categoryMeta(catId, facets, active, presets.length);
                 return (
                   <button
                     key={catId}
@@ -517,7 +577,7 @@ export function FilterMenu({
                   onClick={e => applyEntry(entry, e.shiftKey)}
                 >
                   <span className="filter-option-left">
-                    {entry.drillOnly ? (
+                    {entry.drillOnly || entry.presetParams ? (
                       <CategoryIcon id={entry.category} />
                     ) : (
                       <span className={"filter-check" + (entry.active ? " is-on" : "")} aria-hidden="true" />

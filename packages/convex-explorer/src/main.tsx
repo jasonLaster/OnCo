@@ -11,6 +11,7 @@ import {
   Network,
   Quote,
   Search,
+  Sparkles,
   Sun,
   WifiOff,
   Workflow,
@@ -24,6 +25,7 @@ import { Overview } from "./Overview";
 import { Catalog } from "./Catalog";
 import { EntityPage } from "./Entity";
 import { Claims } from "./Claims";
+import { Ask } from "./Ask";
 import { Slices } from "./Slices";
 import { Conflicts } from "./Evidence";
 import { Ingest } from "./Ingest";
@@ -34,6 +36,7 @@ const tabs = [
   ["", "Overview", LayoutGrid],
   ["catalog", "Catalog", BookOpen],
   ["claims", "Claims", Quote],
+  ["ask", "Ask", Sparkles],
   ["slices", "Slices", GitFork],
   ["conflicts", "Conflicts", CircleAlert],
   ["ingest", "Ingest", Workflow],
@@ -140,6 +143,7 @@ function DataView({ route }: { route: Route }) {
                 {page === "catalog" && <Catalog stats={stats} params={params} />}
                 {page === "entity" && <EntityPage key={id} id={id} />}
                 {page === "claims" && <Claims stats={stats} params={params} />}
+                {page === "ask" && <Ask stats={stats} params={params} />}
                 {page === "slices" && <Slices stats={stats} id={id} params={params} />}
                 {page === "conflicts" && <Conflicts params={params} />}
                 {page === "ingest" && <Ingest params={params} />}

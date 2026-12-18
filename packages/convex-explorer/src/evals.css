@@ -634,7 +634,9 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 .ev-scenario-line > :is(strong, span):nth-child(3) { color: var(--blue); }
 .ev-scenario-line > :not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .ev-scenario-topic { display: block; margin-bottom: 3px; }
+.ev-scenario-line > span:first-child strong { color: var(--ink); font-weight: 600; }
 .ev-scenario summary { cursor: pointer; list-style: none; }
+.ev-scenario > summary { min-height: 48px; }
 .ev-scenario summary::-webkit-details-marker, .ev-metrics-expanded summary::-webkit-details-marker { display: none; }
 .ev-scenario summary:hover, .ev-scenario[open] { background: var(--ev-soft); }
 .ev-scenario[open] > summary svg { transform: rotate(180deg); }

@@ -119,6 +119,15 @@ describe("decision detail", () => {
     expect(groupDecisions(models, inputs, page("case=Trodelvy&topic=nipple"))).toHaveLength(0);
     expect(html(<ScenarioTable models={models} inputs={inputs} params={page("case=nothing")} />)).toContain("Clear filters");
   });
+  it("filters by recorded tool use without treating missing measurements as zero", () => {
+    const sample = (n?: number) => [{ run: sonnet, rows: [{ ...rows[0]!,
+      metrics: n === undefined ? [] : [{ name: "Tool calls", unit: "number" as const, value: n }] }] }];
+    expect(groupDecisions(models, inputs, page("outcome=used"))).toHaveLength(2);
+    expect(groupDecisions(models, inputs, page("outcome=unused"))).toHaveLength(0);
+    expect(groupDecisions(sample(), inputs, page("outcome=unused"))).toHaveLength(0);
+    expect(groupDecisions(sample(0), inputs, page("outcome=unused"))).toHaveLength(1);
+    expect(groupDecisions(sample(2), inputs, page("outcome=used"))).toHaveLength(1);
+  });
   it("pins share links to the selected reports and opens the linked scenario with its full criterion", () => {
     const table = (q: string) => html(<ScenarioTable models={models} inputs={inputs} params={page(q)} />);
     const view = table("grade=strict&topic=nipple");

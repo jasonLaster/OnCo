@@ -747,7 +747,7 @@ export function AgentScores({ selected, baseline, taskGrade, params = new URLSea
         {!!selected.cases && <a href="#eval-cases"><ArrowDown size={15} />View scenarios</a>}
         <p className="ev-caption">Synthetic exercises test calculations, decisions, evidence limits and study IDs.{" "}
           {strict || !dual ? "Only a standalone structured answer counts." : "One structured answer may include surrounding explanation."}{" "}
-          Explanations need human review.</p>
+          Tool use is optional. Explanations need human review.</p>
       </div>}
       {hasBoth && <p className="ev-caption">A pass requires correct figures, caveats, trap checks and citations. {prefix
         ? "Only citations listed for the task count. The category results below use corpus citations on the same answers."

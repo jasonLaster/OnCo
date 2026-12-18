@@ -39,7 +39,7 @@ function sourceLink(id: string) {
 export function ScenarioPrompt({ input, misses }: { input: EvalInput; misses?: Set<string> }) {
   return <div className="ev-prompt">
     <p><strong>Synthetic exercise. </strong>{input.title}</p>
-    {!!input.records?.length && <div className="ev-sources">Related studies
+    {!!input.records?.length && <div className="ev-sources">Study context
       {input.records.map(id => <a key={id} href={sourceLink(id)} target="_blank" rel="noreferrer">{id}</a>)}
     </div>}
     <details className="ev-fields">
@@ -76,6 +76,11 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
     if (search && ![q.id, q.title, q.topic, q.input?.title, ...(q.input?.records ?? []), ...(q.input?.rubric ?? []).flat(), ...q.byModel.flat().map(r => r?.detail)]
       .some(s => s?.toLowerCase().includes(search))) return false;
     if (outcome === "issues") return q.byModel.flat().some(r => r?.state === "miss");
+    if (outcome === "used" || outcome === "unused") {
+      const calls = q.byModel.flat().filter(Boolean).map(row => row?.metrics.find(m => m.name === "Tool calls")?.value);
+      return outcome === "used" ? calls.some(n => n !== undefined && n > 0) :
+        calls.length > 0 && calls.every(n => n === 0);
+    }
     const [selected, other] = q.byModel;
     if (outcome === "changed" && selected && other) return selected.some((r, i) =>
       r && other[i] && r.state !== other[i]?.state);
@@ -106,17 +111,24 @@ export function ScenarioTable({ models, inputs, params }: {
     return () => cancelAnimationFrame(frame);
   }, [linked]);
   if (!models[0]) return null;
-  const { strict } = scenarioGrade(models[0].run, params);
+  const { topic, strict } = scenarioGrade(models[0].run, params);
   const names = models.map(m => modelName(m.run));
   return <section className="ev-panel ev-scenarios" data-paired={models.length === 2} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
-      <h2 aria-live="polite">Scenarios <span>{questions.length}</span></h2>
+      <h2 aria-live="polite">{topic || "Scenarios"} <span>{questions.length}</span></h2>
       <div className="ev-toolbar">
         <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ case: s })} placeholder="Search scenarios" />
-        <select aria-label="Filter scenario outcomes" value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}
+        <select aria-label="Filter scenarios" value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}
           onChange={e => setParams({ outcome: e.target.value })}>
-          <option value="">All outcomes</option><option value="issues">Any miss</option>
-          {models.length === 2 && <option value="changed">Models differ</option>}
+          <option value="">All scenarios</option>
+          <optgroup label="Outcomes">
+            <option value="issues">Any miss</option>
+            {models.length === 2 && <option value="changed">Models differ</option>}
+          </optgroup>
+          <optgroup label="Tool use">
+            <option value="used">Any tool calls</option>
+            <option value="unused">No tool calls</option>
+          </optgroup>
         </select>
       </div>
     </div>
@@ -124,7 +136,7 @@ export function ScenarioTable({ models, inputs, params }: {
     {questions.map(q => (
       <details className="ev-scenario" key={q.id} open={linked === q.id || undefined}>
         <summary className="ev-scenario-line">
-          <span><span className="ev-scenario-topic">{q.topic}</span><strong>{q.title}</strong></span>
+          <span>{!topic && <span className="ev-scenario-topic">{q.topic}</span>}<strong>{q.title}</strong></span>
           {q.byModel.map((rows, col) => <strong key={names[col]}>{count(rows)}</strong>)}
           <ChevronDown size={16} />
         </summary>

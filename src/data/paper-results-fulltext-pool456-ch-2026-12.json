@@ -1,0 +1,1594 @@
+{
+  "40009600": [
+    {
+      "id": "40009600-ch-middle",
+      "kind": "reported-percentage",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia",
+      "endpoint": "Clonal haematopoiesis with clone size 2.0% to 5.0%",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Supplementary Table S5, pone.0318300.s005.pdf, PDF page 1",
+        "text": "S5 Table: Clinical characteristics of 383 community-dwelling adult males."
+      },
+      "assessment": "Sequencing of the study blood sample",
+      "groups": [
+        {
+          "group": "Men tested",
+          "percent": 31,
+          "numerator": 120,
+          "denominator": 383
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "location": "Supplementary Table S5, pone.0318300.s005.pdf, PDF page 1, CH Clone Size",
+        "text": "2.0-5.0%  120  31%"
+      },
+      "sourceConflict": {
+        "location": "Supplementary Table S5, pone.0318300.s005.pdf, PDF page 1",
+        "text": "CH Clone Size <2.0%  384  100%",
+        "note": "The adjacent smaller-clone category exceeds the entire cohort of 383 men. Its prevalence is withheld. The categories cannot be added to count unique men."
+      }
+    },
+    {
+      "id": "40009600-ch-large",
+      "kind": "reported-percentage",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia",
+      "endpoint": "Clonal haematopoiesis with clone size above 5.0%",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Supplementary Table S5, pone.0318300.s005.pdf, PDF page 1",
+        "text": "S5 Table: Clinical characteristics of 383 community-dwelling adult males."
+      },
+      "assessment": "Sequencing of the study blood sample",
+      "groups": [
+        {
+          "group": "Men tested",
+          "percent": 9,
+          "numerator": 36,
+          "denominator": 383
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "location": "Supplementary Table S5, pone.0318300.s005.pdf, PDF page 1, CH Clone Size",
+        "text": ">5.0%  36  9%"
+      }
+    },
+    {
+      "id": "40009600-variants-chip",
+      "kind": "continuous-summary",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia",
+      "endpoint": "Blood variants per person at a variant allele fraction at least 0.02",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "measure": "Somatic variant count",
+      "measureUnit": "variants per person",
+      "timepoint": "Study blood collection",
+      "context": {
+        "text": "We used 3,000–4,000 × target depth to determine how many somatic variants could be detected in the blood of 383 community-dwelling males (S5 Table).",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      },
+      "groups": [
+        {
+          "group": "Men tested",
+          "n": 383,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.4,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 7
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "A mean 1.4 variants (range 0–7) were found per subject at ≥ 0.02 VAF, which increased with subject age (Fig 1E).",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      }
+    },
+    {
+      "id": "40009600-variants-subchip",
+      "kind": "continuous-summary",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia",
+      "endpoint": "Blood variants per person at a variant allele fraction 0.01 to 0.02",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "measure": "Somatic variant count",
+      "measureUnit": "variants per person",
+      "timepoint": "Study blood collection",
+      "context": {
+        "text": "We used 3,000–4,000 × target depth to determine how many somatic variants could be detected in the blood of 383 community-dwelling males (S5 Table).",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      },
+      "groups": [
+        {
+          "group": "Men tested",
+          "n": 383,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.3,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 9
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "0.01–0.02 | 2,000 –3,000x | 1x | 1x | 200–400 | ≥3 | 100%/100% | 100%/100% | 100% | 1.3 (0–9) | 0.2 | 0.24",
+        "location": "Table 4, 0.01–0.02"
+      },
+      "contextHeader": {
+        "text": "VAF target | Optimal depth | Relative total cost | Relative total time | Optimal DNA quantity (ng)* | Optimal UAO level | Sensitivity and Specificity | Positive / negative predictive values | Accuracy | Variants in community dwellers (mean (range)) | CV of reference standards | CV of community dwellers",
+        "location": "Table 4"
+      }
+    },
+    {
+      "id": "40009600-variants-small",
+      "kind": "continuous-summary",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia",
+      "endpoint": "Blood variants per person at a variant allele fraction 0.004 to 0.01",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "measure": "Somatic variant count",
+      "measureUnit": "variants per person",
+      "timepoint": "Study blood collection",
+      "context": {
+        "text": "We used 3,000–4,000 × target depth to determine how many somatic variants could be detected in the blood of 383 community-dwelling males (S5 Table).",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      },
+      "groups": [
+        {
+          "group": "Men tested",
+          "n": 383,
+          "summary": {
+            "statistic": "mean",
+            "value": 154.2,
+            "spread": {
+              "type": "range",
+              "lower": 24,
+              "upper": 440
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "0.004–0.01 | 3,000 –4,000x | 1.1x | 1.1x | 400 | ≥3 | 100%/100% | 100%/100% | 100% | 154.2 (24–440) | 0.26 | 0.32",
+        "location": "Table 4, 0.004–0.01"
+      },
+      "contextHeader": {
+        "text": "VAF target | Optimal depth | Relative total cost | Relative total time | Optimal DNA quantity (ng)* | Optimal UAO level | Sensitivity and Specificity | Positive / negative predictive values | Accuracy | Variants in community dwellers (mean (range)) | CV of reference standards | CV of community dwellers",
+        "location": "Table 4"
+      }
+    },
+    {
+      "id": "40009600-variants-all",
+      "kind": "continuous-summary",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia",
+      "endpoint": "Blood variants per person at a variant allele fraction above 0.001",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "measure": "Somatic variant count",
+      "measureUnit": "variants per person",
+      "timepoint": "Study blood collection",
+      "context": {
+        "text": "We used 3,000–4,000 × target depth to determine how many somatic variants could be detected in the blood of 383 community-dwelling males (S5 Table).",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      },
+      "groups": [
+        {
+          "group": "Men tested",
+          "n": 383,
+          "summary": {
+            "statistic": "mean",
+            "value": 2190,
+            "spread": {
+              "type": "range",
+              "lower": 951,
+              "upper": 3954
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "At the lower threshold of > 0.001 VAF, a mean 2,190 (range 951–3954; Fig 1E) somatic variants were observed per individual, meaning 99.9% of detected variants were below the commonly used CHIP VAF threshold.",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      },
+      "sourceConflict": {
+        "text": "This resulted in 93,354 mutations with VAF ≥ 0.001 observed in the 125.4kb surveyed across the cohort.",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate",
+        "note": "The reported cohort count is smaller than the total implied by the per-person mean. The text does not reconcile the counting methods. The lower threshold is below the validated detection limit."
+      }
+    },
+    {
+      "id": "40009600-below-chip",
+      "kind": "reported-percentage",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia",
+      "endpoint": "Detected somatic variants below the conventional clonal haematopoiesis threshold",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Blood sequencing above a variant allele fraction of 0.001",
+      "groups": [
+        {
+          "group": "Detected variants",
+          "percent": 99.9
+        }
+      ],
+      "sourceConflict": {
+        "text": "Sequencing blood samples from 383 community-dwelling adults (mean depth 3758×) revealed 2,190 somatic variants/sample, > 99.9% were < 0.02 VAF.",
+        "location": "Abstract",
+        "note": "The abstract uses a greater-than bound where Results gives a rounded percentage. These are variants, not people."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "At the lower threshold of > 0.001 VAF, a mean 2,190 (range 951–3954; Fig 1E) somatic variants were observed per individual, meaning 99.9% of detected variants were below the commonly used CHIP VAF threshold.",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      }
+    },
+    {
+      "id": "40009600-orthogonal",
+      "kind": "reported-percentage",
+      "cohort": "p456-famas",
+      "population": "Florey Adelaide Male Aging Study, community-dwelling men in Australia, selected rare changes seen in multiple people",
+      "endpoint": "Rare blood variants confirmed by droplet digital PCR",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Selected variants",
+          "percent": 60,
+          "numerator": 3,
+          "denominator": 5
+        }
+      ],
+      "assessment": "Independent testing of selected variants at or below 0.005 variant allele fraction",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "To investigate, ddPCR was used as an independent, non-NGS-based method for verification to quantify five ≤ 0.005 VAF mutations that were found in more than 1 individual from the targeted sequencing of blood samples from community-dwelling adults (S6 Table, Fig 3G). Three (60%) were detected by ddPCR, with 2 undetectable across 3 independent technical replicates.",
+        "location": "Results, Precision"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Error-corrected ultradeep sequencing",
+      "referenceStandard": "Known reference DNA and variants reported by the accredited laboratory within its panel and detection limits",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards and clinical reference specimens",
+      "analysisUnit": "variants",
+      "threshold": "Variant allele fraction of at least 0.004, except 0.031 for ASXL1:c.1934dup",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 100
+        },
+        {
+          "measure": "specificity",
+          "percent": 100
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 100
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 100
+        },
+        {
+          "measure": "accuracy",
+          "percent": 100
+        }
+      ],
+      "context": {
+        "text": "Herein trueness was determined with an LLOD of ≥ 0.004 VAF for all variants (ASXL1:c.1934dup LLOD of 0.031 VAF). Reference standards HD829 and HD752 were used to determine the detection of true positives (TP, 23 variants), false positives (FP), false negatives (FN) and true negatives (TN, wild type sequences of 29 variants).",
+        "location": "Results, Trueness"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "Clinical samples from 16 reference laboratory samples were used to determine concordance of 36 variants reported as above clinical LLOD (S2–S4 Tables). Results showed a 100% concordance between 59 true positive variants from reference standards and samples. Sensitivity, specificity, positive predictive value, negative predictive value, and accuracy were all calculated to be 100% (Table 2), which exceeds clinically acceptable criteria [23,24].",
+        "location": "Results, Trueness"
+      }
+    },
+    {
+      "id": "40009600-agreement-reference",
+      "kind": "reported-percentage",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Concordance for positive reference variants",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Comparison within the reference detection limits",
+      "groups": [
+        {
+          "group": "Positive reference variants",
+          "percent": 100,
+          "numerator": 23,
+          "denominator": 23
+        }
+      ],
+      "contextHeader": {
+        "text": "Measures | Reference standards | Clinical samples | Total",
+        "location": "Table 2"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "Concordant variants | True Positive (TP) | 23/23 100% | 36/36 100% | 59/59 100%",
+        "location": "Table 2, Positive reference variants"
+      }
+    },
+    {
+      "id": "40009600-agreement-clinical",
+      "kind": "reported-percentage",
+      "cohort": "p456-clinical",
+      "population": "Tursky clinical reference samples with variants reported above the laboratory detection limit",
+      "endpoint": "Concordance for reported clinical variants",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Comparison within the reference detection limits",
+      "groups": [
+        {
+          "group": "Reported clinical variants",
+          "percent": 100,
+          "numerator": 36,
+          "denominator": 36
+        }
+      ],
+      "contextHeader": {
+        "text": "Measures | Reference standards | Clinical samples | Total",
+        "location": "Table 2"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "Concordant variants | True Positive (TP) | 23/23 100% | 36/36 100% | 59/59 100%",
+        "location": "Table 2, Reported clinical variants"
+      }
+    },
+    {
+      "id": "40009600-agreement-negative",
+      "kind": "reported-percentage",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Concordance for wild-type reference sequences",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Comparison within the reference detection limits",
+      "groups": [
+        {
+          "group": "Wild-type reference sequences",
+          "percent": 100,
+          "numerator": 29,
+          "denominator": 29
+        }
+      ],
+      "contextHeader": {
+        "text": "Measures | Reference standards | Clinical samples | Total",
+        "location": "Table 2"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "Concordance for absence of variants | True negative (TN) | 29/29 100% | 100% * | 29/29 100%",
+        "location": "Table 2, Wild-type reference sequences"
+      }
+    },
+    {
+      "id": "40009600-replicate-validated",
+      "kind": "reported-percentage",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Detection of reference variants at a variant allele fraction of at least 0.004 with a separate threshold for ASXL1:c.1934dup",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Across independent library preparations",
+      "groups": [
+        {
+          "group": "Reference variants",
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "The detection rate of all DNA reference standards was 100% across 8 independent library preparations with VAF ≥ 0.004 (and ASXL1:c.1934dup at VAF ≥ 0.031) but dropped to 56% at VAF 0.0031 (Fig 3F).",
+        "location": "Results, Precision"
+      }
+    },
+    {
+      "id": "40009600-replicate-lower",
+      "kind": "reported-percentage",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Detection of reference variants at a variant allele fraction of 0.0031",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Across independent library preparations",
+      "groups": [
+        {
+          "group": "Reference variants",
+          "percent": 56
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "The detection rate of all DNA reference standards was 100% across 8 independent library preparations with VAF ≥ 0.004 (and ASXL1:c.1934dup at VAF ≥ 0.031) but dropped to 56% at VAF 0.0031 (Fig 3F).",
+        "location": "Results, Precision"
+      }
+    },
+    {
+      "id": "40009600-depth-005-4000",
+      "kind": "comparison-test",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Mean detection rate at variant allele fractions up to 0.005",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        "4,000 reads",
+        "3,000 reads"
+      ],
+      "referenceGroup": "3,000 reads",
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal",
+        "test": "t-test"
+      },
+      "direction": "Higher detection at greater depth",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "The mean detection rate of mutations at ≤ 0.005 and ≤ 0.001 VAF was significantly higher at depth 4,000 × than 3,000 × (p = 0.009 and 0.017 respectively), however their detection rate at 5,000 × was not significantly better than 4,000 × (p = 0.122 and 0.072 respectively), as assessed by t-test.",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      }
+    },
+    {
+      "id": "40009600-depth-005-5000",
+      "kind": "comparison-test",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Mean detection rate at variant allele fractions up to 0.005",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        "5,000 reads",
+        "4,000 reads"
+      ],
+      "referenceGroup": "4,000 reads",
+      "hypothesisTest": {
+        "pValue": 0.122,
+        "relation": "equal",
+        "test": "t-test"
+      },
+      "direction": "No significant improvement at greater depth",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "The mean detection rate of mutations at ≤ 0.005 and ≤ 0.001 VAF was significantly higher at depth 4,000 × than 3,000 × (p = 0.009 and 0.017 respectively), however their detection rate at 5,000 × was not significantly better than 4,000 × (p = 0.122 and 0.072 respectively), as assessed by t-test.",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      }
+    },
+    {
+      "id": "40009600-depth-001-4000",
+      "kind": "comparison-test",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Mean detection rate at variant allele fractions up to 0.001",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        "4,000 reads",
+        "3,000 reads"
+      ],
+      "referenceGroup": "3,000 reads",
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal",
+        "test": "t-test"
+      },
+      "direction": "Higher detection at greater depth",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "The mean detection rate of mutations at ≤ 0.005 and ≤ 0.001 VAF was significantly higher at depth 4,000 × than 3,000 × (p = 0.009 and 0.017 respectively), however their detection rate at 5,000 × was not significantly better than 4,000 × (p = 0.122 and 0.072 respectively), as assessed by t-test.",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      }
+    },
+    {
+      "id": "40009600-depth-001-5000",
+      "kind": "comparison-test",
+      "cohort": "p456-standards",
+      "population": "Tursky laboratory validation using myeloid DNA reference standards",
+      "endpoint": "Mean detection rate at variant allele fractions up to 0.001",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        "5,000 reads",
+        "4,000 reads"
+      ],
+      "referenceGroup": "4,000 reads",
+      "hypothesisTest": {
+        "pValue": 0.072,
+        "relation": "equal",
+        "test": "t-test"
+      },
+      "direction": "No significant improvement at greater depth",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "The mean detection rate of mutations at ≤ 0.005 and ≤ 0.001 VAF was significantly higher at depth 4,000 × than 3,000 × (p = 0.009 and 0.017 respectively), however their detection rate at 5,000 × was not significantly better than 4,000 × (p = 0.122 and 0.072 respectively), as assessed by t-test.",
+        "location": "Results, Optimisation: sequencing depth versus variant detection rate"
+      }
+    },
+    {
+      "id": "40009600-aml-replicates",
+      "kind": "reported-percentage",
+      "cohort": "p456-aml",
+      "population": "Tursky, four people with acute myeloid leukaemia at diagnosis",
+      "endpoint": "Variants detected in both independently prepared libraries by variant allele fraction",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Duplicate sequencing at diagnosis",
+      "groups": [
+        {
+          "group": "At least 0.02",
+          "percent": 96
+        },
+        {
+          "group": "0.01 to 0.02",
+          "percent": 85
+        },
+        {
+          "group": "0.005 to 0.01",
+          "percent": 60
+        },
+        {
+          "group": "0.001 to 0.005",
+          "percent": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864513/",
+        "text": "Independent duplicate NGS libraries were prepared from 4 AML patients at diagnosis and sequenced to a mean depth of 3420 × . The mean detection rate of all variants across both duplicates was determined at various VAF (Fig 1H). At VAF ≥ 0.02 96% of variants were detected across both replicates. This decreased to 85% at 0.01-0.02 VAF, 60% at 0.005-0.01 VAF, and 18% for variants at 0.001-0.005 VAF.",
+        "location": "Results, Optimisation: unique alternate observation threshold vs rare variant detection"
+      }
+    }
+  ],
+  "31768066": [
+    {
+      "id": "31768066-detection",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "At least one tumour biopsy mutation detected independently in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "groups": [
+        {
+          "group": "Evaluable patients",
+          "percent": 84,
+          "numerator": 104,
+          "denominator": 124,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 76,
+            "upper": 90
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "context": {
+        "text": "Secondary objectives included assessing the ctDNA detection rate based on observing at least one MSK-IMPACT variant, characterizing the ctDNA detection rate as a function of the type of variant (SNV, indels) and the number of variants detected, and characterizing the proportion of patients with variants detected.",
+        "location": "Methods, Study design"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "De novo detection of at least one tumor-derived mutation, as defined by MSK-IMPACT sequencing of the tumor biopsy, was observed in 104 of the 124 evaluable patients (84%, 95% confidence interval [CI]: 76%−90%; Fig. 2a).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-detection-mbc",
+      "kind": "reported-percentage",
+      "cohort": "p456-mbc",
+      "population": "Razavi, metastatic breast cancer",
+      "endpoint": "At least one tumour biopsy mutation detected independently in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "context": {
+        "text": "Of 161 potentially eligible cancer patients (53 MBC, 53 NSCLC and 55 CRPC) enrolled between September 24, 2015-August 01, 2016, 124, 39 MBCs, 41 NSCLCs and 44 CRPCs were included in the concordance subset (evaluable for both tumor tissue and cfDNA analysis, Extended Data Fig. 1). The clinicopathologic features of the cohort were consistent with those of a contemporary prospectively collected cohort of consecutive cases of these malignancies (Supplementary Table 2). Of the 50 non-cancer control samples, three failed cfDNA sequencing resulting in 47 evaluable samples.",
+        "location": "Results, Study design and demographic information"
+      },
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "groups": [
+        {
+          "group": "Metastatic breast cancer",
+          "percent": 95,
+          "denominator": 39,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 83,
+            "upper": 99
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Metastatic breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p456-cancer"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "The detection rate in MBCs (95%, 95% CI: 83%−99%) was significantly higher than in NSCLCs (76%, 95% CI: 60%−80%; p=0.0258), and comparable to that of CRPCs (82%, 95% CI: 67%−92%).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-detection-nsclc",
+      "kind": "reported-percentage",
+      "cohort": "p456-nsclc",
+      "population": "Razavi, metastatic non-small cell lung cancer",
+      "endpoint": "At least one tumour biopsy mutation detected independently in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "context": {
+        "text": "Of 161 potentially eligible cancer patients (53 MBC, 53 NSCLC and 55 CRPC) enrolled between September 24, 2015-August 01, 2016, 124, 39 MBCs, 41 NSCLCs and 44 CRPCs were included in the concordance subset (evaluable for both tumor tissue and cfDNA analysis, Extended Data Fig. 1). The clinicopathologic features of the cohort were consistent with those of a contemporary prospectively collected cohort of consecutive cases of these malignancies (Supplementary Table 2). Of the 50 non-cancer control samples, three failed cfDNA sequencing resulting in 47 evaluable samples.",
+        "location": "Results, Study design and demographic information"
+      },
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "groups": [
+        {
+          "group": "Metastatic non-small cell lung cancer",
+          "percent": 76,
+          "denominator": 41,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 60,
+            "upper": 80
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Metastatic non-small cell lung cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p456-cancer"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "The detection rate in MBCs (95%, 95% CI: 83%−99%) was significantly higher than in NSCLCs (76%, 95% CI: 60%−80%; p=0.0258), and comparable to that of CRPCs (82%, 95% CI: 67%−92%).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-detection-crpc",
+      "kind": "reported-percentage",
+      "cohort": "p456-crpc",
+      "population": "Razavi, metastatic castration-resistant prostate cancer",
+      "endpoint": "At least one tumour biopsy mutation detected independently in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "context": {
+        "text": "Of 161 potentially eligible cancer patients (53 MBC, 53 NSCLC and 55 CRPC) enrolled between September 24, 2015-August 01, 2016, 124, 39 MBCs, 41 NSCLCs and 44 CRPCs were included in the concordance subset (evaluable for both tumor tissue and cfDNA analysis, Extended Data Fig. 1). The clinicopathologic features of the cohort were consistent with those of a contemporary prospectively collected cohort of consecutive cases of these malignancies (Supplementary Table 2). Of the 50 non-cancer control samples, three failed cfDNA sequencing resulting in 47 evaluable samples.",
+        "location": "Results, Study design and demographic information"
+      },
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "groups": [
+        {
+          "group": "Metastatic castration-resistant prostate cancer",
+          "percent": 82,
+          "denominator": 44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 67,
+            "upper": 92
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Metastatic castration-resistant prostate cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p456-cancer"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "The detection rate in MBCs (95%, 95% CI: 83%−99%) was significantly higher than in NSCLCs (76%, 95% CI: 60%−80%; p=0.0258), and comparable to that of CRPCs (82%, 95% CI: 67%−92%).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-detection-comparison",
+      "kind": "comparison-test",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast and non-small cell lung cancers",
+      "endpoint": "At least one tumour biopsy mutation detected independently in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "context": {
+        "text": "Of 161 potentially eligible cancer patients (53 MBC, 53 NSCLC and 55 CRPC) enrolled between September 24, 2015-August 01, 2016, 124, 39 MBCs, 41 NSCLCs and 44 CRPCs were included in the concordance subset (evaluable for both tumor tissue and cfDNA analysis, Extended Data Fig. 1). The clinicopathologic features of the cohort were consistent with those of a contemporary prospectively collected cohort of consecutive cases of these malignancies (Supplementary Table 2). Of the 50 non-cancer control samples, three failed cfDNA sequencing resulting in 47 evaluable samples.",
+        "location": "Results, Study design and demographic information"
+      },
+      "groups": [
+        "Metastatic breast cancer",
+        "Metastatic non-small cell lung cancer"
+      ],
+      "referenceGroup": "Metastatic non-small cell lung cancer",
+      "groupSizes": [
+        {
+          "group": "Metastatic breast cancer",
+          "n": 39
+        },
+        {
+          "group": "Metastatic non-small cell lung cancer",
+          "n": 41
+        }
+      ],
+      "direction": "Higher in breast cancer",
+      "hypothesisTest": {
+        "pValue": 0.0258,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "multiplicity": {
+        "adjusted": true,
+        "method": "Bonferroni as specified in Methods"
+      },
+      "sourceConflict": {
+        "text": "The difference in detection rate between the three cohorts was assessed using two-by-two Fisher’s exact tests, and the resulting p values were adjusted using the Bonferroni correction for multiple testing.",
+        "location": "Methods, Statistical analyses",
+        "note": "The rounded rates imply 37 of 39 and 31 of 41. The printed probability matches a two-sided unadjusted test. Applying the stated Bonferroni correction across the three pairs gives about 0.0775. Treat the significance as uncertain."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "The detection rate in MBCs (95%, 95% CI: 83%−99%) was significantly higher than in NSCLCs (76%, 95% CI: 60%−80%; p=0.0258), and comparable to that of CRPCs (82%, 95% CI: 67%−92%).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-biopsy-variants",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Biopsy mutations independently detected in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "analysis": "primary",
+      "sourceConflict": {
+        "text": "The high-intensity cfDNA sequencing approach allowed for robust de novo detection of somatic mutations with a sensitivity similar to that of ddPCR (Fig. 1f) and was comparable to previous high-depth targeted sequencing efforts49–51, allowing for the detection in cfDNA of 77.4% of the repertoire of somatic mutations reported in the matched tumor biopsy samples from patients with advanced cancers.",
+        "location": "Discussion",
+        "note": "The Discussion gives 77.4% without counts. Results gives 530 of 740 and 72% for de novo detection. The paper does not reconcile these estimates."
+      },
+      "groups": [
+        {
+          "group": "Biopsy mutations",
+          "percent": 72,
+          "numerator": 530,
+          "denominator": 740,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66,
+            "upper": 75
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "The large genomic footprint of the assay further allowed de novo cfDNA detection of 530 of 740 mutations detected by MSK-IMPACT in tumor biopsies (72%, 95% CI: 66%−75%; Fig. 2a), with similar percentages of tumor-derived mutations detected in MBCs (73%, 95% CI: 67%−79%), NSCLCs (71%, 95% CI: 65%−76%), and CRPCs (71%, 95% CI: 63%−78%).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-biopsy-variants-by-cancer",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Biopsy mutations independently detected in plasma by cancer type",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "groups": [
+        {
+          "group": "Metastatic breast cancer",
+          "percent": 73,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 67,
+            "upper": 79
+          }
+        },
+        {
+          "group": "Metastatic non-small cell lung cancer",
+          "percent": 71,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 65,
+            "upper": 76
+          }
+        },
+        {
+          "group": "Metastatic castration-resistant prostate cancer",
+          "percent": 71,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 63,
+            "upper": 78
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "The large genomic footprint of the assay further allowed de novo cfDNA detection of 530 of 740 mutations detected by MSK-IMPACT in tumor biopsies (72%, 95% CI: 66%−75%; Fig. 2a), with similar percentages of tumor-derived mutations detected in MBCs (73%, 95% CI: 67%−79%), NSCLCs (71%, 95% CI: 65%−76%), and CRPCs (71%, 95% CI: 63%−78%).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-plasma-ch",
+      "kind": "reported-percentage",
+      "cohort": "p456-all",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer and controls without cancer",
+      "endpoint": "Evidence of clonal haematopoiesis in plasma cell-free DNA",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "context": {
+        "text": "Of 161 potentially eligible cancer patients (53 MBC, 53 NSCLC and 55 CRPC) enrolled between September 24, 2015-August 01, 2016, 124, 39 MBCs, 41 NSCLCs and 44 CRPCs were included in the concordance subset (evaluable for both tumor tissue and cfDNA analysis, Extended Data Fig. 1). The clinicopathologic features of the cohort were consistent with those of a contemporary prospectively collected cohort of consecutive cases of these malignancies (Supplementary Table 2). Of the 50 non-cancer control samples, three failed cfDNA sequencing resulting in 47 evaluable samples.",
+        "location": "Results, Study design and demographic information"
+      },
+      "groups": [
+        {
+          "group": "Metastatic cancer",
+          "percent": 89.5,
+          "denominator": 124
+        },
+        {
+          "group": "Controls without cancer",
+          "percent": 83,
+          "denominator": 47
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Based on this interpretation, the cfDNA and WBC sequencing analysis as performed here suggests that 89.5% of cancer patients and 83% of non-cancer controls have evidence of CH in their cfDNA (Fig. 4b).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-control-matches",
+      "kind": "reported-percentage",
+      "cohort": "p456-controls",
+      "population": "Razavi, evaluable controls without cancer",
+      "endpoint": "Plasma mutations matching white blood cells and consistent with clonal haematopoiesis",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "groups": [
+        {
+          "group": "Plasma mutations",
+          "percent": 81.6,
+          "numerator": 297,
+          "denominator": 364
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "This analysis revealed that in non-cancer controls, the vast majority (81.6%, 297 of 364) of somatic mutations detected were also identified in WBCs, suggesting that these somatic genetic alterations were likely not technical artifacts but rather a result of CH (Fig. 4a).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-cancer-matches",
+      "kind": "reported-percentage",
+      "cohort": "p456-nonhyper",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer, non-hypermutated samples only",
+      "endpoint": "Plasma mutations matching white blood cells and consistent with clonal haematopoiesis",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "groups": [
+        {
+          "group": "Plasma mutations in non-hypermutated samples",
+          "percent": 53.2,
+          "numerator": 918,
+          "denominator": 1727
+        }
+      ],
+      "sourceConflict": {
+        "text": "The vast majority of cfDNA mutations (81.6% in controls and 53.2% in cancer patients) had features consistent with clonal hematopoiesis (CH).",
+        "location": "Abstract",
+        "note": "The abstract describes cancer patients generally. The full text restricts this fraction to mutations from non-hypermutated cancer samples."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Likewise, the majority (53.2%, 918/1727) of the mutations identified in cfDNA samples of non-hypermutated cancer patients were also WBC-matched (Fig. 4a).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-wbc-ch",
+      "kind": "reported-percentage",
+      "cohort": "p456-wbc",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer and controls without cancer, direct white blood cell analysis",
+      "endpoint": "At least one clonal haematopoiesis mutation in white blood cells",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Direct high-depth white blood cell sequencing",
+      "groups": [
+        {
+          "group": "Metastatic cancer",
+          "percent": 99.1,
+          "denominator": 114
+        },
+        {
+          "group": "Controls without cancer",
+          "percent": 93.6,
+          "denominator": 47
+        }
+      ],
+      "context": {
+        "text": "In all panels, the cohort consists of n=114 cancer patients and n=47 non-cancer controls.",
+        "location": "Figure 5 caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "At least one CH mutation was detected in 99.1% of the WBCs of the cancer patients analyzed, and in 93.6% of the non-cancer controls.",
+        "location": "Results, Characterization of WBC variants"
+      }
+    },
+    {
+      "id": "31768066-highest-wbc",
+      "kind": "reported-percentage",
+      "cohort": "p456-wbc-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer, direct white blood cell analysis",
+      "endpoint": "White blood cell mutation with the highest allele fraction in a canonical clonal haematopoiesis gene",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "assessment": "Direct high-depth white blood cell sequencing",
+      "groups": [
+        {
+          "group": "Cancer patients analysed",
+          "percent": 41.6
+        }
+      ],
+      "context": {
+        "text": "In all panels, the cohort consists of n=114 cancer patients and n=47 non-cancer controls.",
+        "location": "Figure 5 caption"
+      },
+      "sourceConflict": {
+        "text": "In all panels, the cohort consists of n=114 cancer patients and n=47 non-cancer controls.",
+        "location": "Figure 5 caption",
+        "note": "The percentage does not correspond to a whole number of people out of the stated panel size. The exact denominator for this percentage is unclear."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "In 41.6% of patients with metastatic cancer, the mutation found at the highest VAF affected one of the 15 canonical CH-related genes, with DNMT3A and TET2 being the genes whose mutations were most frequently detected at the highest VAFs in both non-cancer controls and metastatic cancer patients (Fig. 5c).",
+        "location": "Results, Characterization of WBC variants"
+      }
+    },
+    {
+      "id": "31768066-wbc-recovery",
+      "kind": "reported-percentage",
+      "cohort": "p456-wbc",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer and controls without cancer",
+      "endpoint": "Somatic variants with white blood cell support also detected in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "groups": [
+        {
+          "group": "Somatic variants supported in white blood cells",
+          "percent": 57.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Here, the cfDNA assay detected 57.3% of the somatic variants with supporting reads in WBCs which were also sequenced utilizing the same high-intensity assay (Fig. 5a; Methods).",
+        "location": "Results, Characterization of WBC variants"
+      }
+    },
+    {
+      "id": "31768066-ppm1d-status",
+      "kind": "comparison-test",
+      "cohort": "p456-wbc",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer and controls without cancer",
+      "endpoint": "White blood cell PPM1D mutations associated with clonal haematopoiesis",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Metastatic cancer",
+        "Controls without cancer"
+      ],
+      "referenceGroup": "Controls without cancer",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Age"
+        ]
+      },
+      "direction": "More frequent with metastatic cancer",
+      "hypothesisTest": {
+        "pValue": 0.0115,
+        "relation": "equal",
+        "test": "Permutation-based likelihood ratio test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Consistent with previous studies suggesting that therapeutic interventions may result in the acquisition of specific types of CH events20,48, our results indicated that somatic mutations affecting PPM1D were significantly more frequently detected in cancer patients than in controls (age-adjusted p=0.0115, Fig. 5c).",
+        "location": "Results, Characterization of WBC variants"
+      },
+      "context": {
+        "text": "In all panels, the cohort consists of n=114 cancer patients and n=47 non-cancer controls.",
+        "location": "Figure 5 caption"
+      },
+      "groupSizes": [
+        {
+          "group": "Metastatic cancer",
+          "n": 114
+        },
+        {
+          "group": "Controls without cancer",
+          "n": 47
+        }
+      ]
+    },
+    {
+      "id": "31768066-ppm1d-history",
+      "kind": "comparison-test",
+      "cohort": "p456-wbc-history",
+      "population": "Razavi, participants compared by prior exposure to chemotherapy or radiotherapy",
+      "endpoint": "White blood cell PPM1D mutations associated with clonal haematopoiesis",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "groups": [
+        "Previous chemotherapy or radiotherapy or both",
+        "Neither treatment"
+      ],
+      "referenceGroup": "Neither treatment",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Age",
+          "Smoking history"
+        ]
+      },
+      "direction": "More frequent with previous chemotherapy or radiotherapy or both",
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal",
+        "test": "Permutation-based likelihood ratio test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "In addition, mutations affecting PPM1D, in particular truncating variants preferentially affecting the C-terminal domain (Fig. 5d, Extended Data Fig. 8), were significantly more common in patients who received chemotherapy and/or radiation therapy than in those who had no prior history of such treatments (age- and smoking-adjusted p=0.0008, Fig. 5c).",
+        "location": "Results, Characterization of WBC variants"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer, 114 non-hypermutated cases and 47 controls without cancer",
+      "variables": [
+        "Age at collection",
+        "Number of white blood cell-matched plasma variants"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 3.86e-27,
+        "relation": "equal",
+        "test": "Wald test in zero-inflated Poisson regression accounting for smoking history and cancer status where applicable",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "text": "The cohort consists of n=114 non-hypermutated cancer patients and n=47 non-cancer controls.",
+        "location": "Figure 4 caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "As expected, the number of WBC-matched variants, but not the number of the biopsy-matched or biopsy-subthreshold variants, significantly correlated with age (smoking-adjusted p=3.86e-27; Fig. 4c).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer, 114 non-hypermutated cases and 47 controls without cancer",
+      "variables": [
+        "Age at collection",
+        "Number of plasma variants of unknown source"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.141,
+        "relation": "equal",
+        "test": "Wald test in zero-inflated Poisson regression accounting for smoking history and cancer status where applicable",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "text": "The cohort consists of n=114 non-hypermutated cancer patients and n=47 non-cancer controls.",
+        "location": "Figure 4 caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Consistent with the notion that at least a subset of VUSo arise from CH or other sources of somatic mosaicism not present in matched WBC samples, VUSo were weakly associated with age at sample collection (p=0.141; Fig. 4c), affected canonical CH genes in both cancer patients and controls (Extended Data Fig. 5c–e), with some having similar allele frequencies as WBC-matched variants (Fig. 4e, Extended Data Fig. 6c–d).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer and controls without cancer, analysis of clonal haematopoiesis in white blood cells",
+      "variables": [
+        "Age",
+        "Number of clonal haematopoiesis mutations in white blood cells"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 6.09e-64,
+        "relation": "equal",
+        "test": "Wald test in zero-inflated Poisson regression with cancer status as covariate",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "text": "In all panels, the cohort consists of n=114 cancer patients and n=47 non-cancer controls.",
+        "location": "Figure 5 caption"
+      },
+      "sourceConflict": {
+        "text": "The analysis included 47 controls and 124 cancer cases.",
+        "location": "Figure 5b caption",
+        "note": "The panel-specific count disagrees with the caption for all panels. The fitted sample size is uncertain."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "If a patient harbored a mutation affecting a canonical CH gene, there was a high likelihood of other CH mutations being detected in the same patient, and in those with CH events, the number of mutations was significantly correlated with age (p=6.09e-64, Fig. 5b).",
+        "location": "Results, Characterization of WBC variants"
+      }
+    },
+    {
+      "id": "31768066-fraction-by-cancer",
+      "kind": "comparison-test",
+      "cohort": "p456-fraction",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Circulating tumour DNA fraction by cancer type",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Metastatic breast cancer",
+        "Metastatic non-small cell lung cancer",
+        "Metastatic castration-resistant prostate cancer"
+      ],
+      "nAnalysed": 105,
+      "context": {
+        "text": "Distribution of tumor derived cfDNA fraction estimates (i.e. ctDNA fraction) in MBC, NSCLC, and CRPC patients (n=105 patients with evaluable ctDNA fraction, two-sided Kruskal-Wallis H-test p=0.0046).",
+        "location": "Figure 2f caption"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0046,
+        "relation": "equal",
+        "test": "Kruskal-Wallis H test",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Additionally, the ctDNA fraction (the fraction of tumor-derived cfDNA) in metastatic cancer patients varied significantly according to tumor type (p=0.0046; Fig. 2f).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "Razavi, metastatic breast cancer",
+      "variables": [
+        "Disease volume on computed tomography",
+        "Circulating tumour DNA fraction"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.000103,
+        "relation": "equal",
+        "test": "Jonckheere-Terpstra test for increasing tumour DNA fraction",
+        "sidedness": "one-sided"
+      },
+      "n": 34,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "We found a significant association between the estimated disease volume based on CT scans and the ctDNA fraction (Fig. 2g) in both MBC (n=34, p=1.03e-4) and NSCLC (n=29, p=0.042) patients.",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "Razavi, metastatic non-small cell lung cancer",
+      "variables": [
+        "Disease volume on computed tomography",
+        "Circulating tumour DNA fraction"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.042,
+        "relation": "equal",
+        "test": "Jonckheere-Terpstra test for increasing tumour DNA fraction",
+        "sidedness": "one-sided"
+      },
+      "n": 29,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "We found a significant association between the estimated disease volume based on CT scans and the ctDNA fraction (Fig. 2g) in both MBC (n=34, p=1.03e-4) and NSCLC (n=29, p=0.042) patients.",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "Razavi, metastatic castration-resistant prostate cancer",
+      "variables": [
+        "Automated bone scan index",
+        "Circulating tumour DNA fraction"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.023,
+        "relation": "equal",
+        "test": "Jonckheere-Terpstra test for increasing tumour DNA fraction",
+        "sidedness": "one-sided"
+      },
+      "n": 39,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "For CRPC patients, who had dominant bone metastases and undergone bone scans, an assessment of the association between the automated bone scan index (Methods) and the ctDNA fraction also revealed a significant association (n=39, p=0.023; Fig. 2g).",
+        "location": "Results, De novo detection of tumor-derived cfDNA mutations"
+      }
+    },
+    {
+      "id": "31768066-control-unknown",
+      "kind": "reported-percentage",
+      "cohort": "p456-controls",
+      "population": "Razavi, evaluable controls without cancer",
+      "endpoint": "At least one remaining plasma variant of unknown source",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "groups": [
+        {
+          "group": "Controls without cancer",
+          "percent": 68.1,
+          "denominator": 47
+        }
+      ],
+      "context": {
+        "text": "Of 161 potentially eligible cancer patients (53 MBC, 53 NSCLC and 55 CRPC) enrolled between September 24, 2015-August 01, 2016, 124, 39 MBCs, 41 NSCLCs and 44 CRPCs were included in the concordance subset (evaluable for both tumor tissue and cfDNA analysis, Extended Data Fig. 1). The clinicopathologic features of the cohort were consistent with those of a contemporary prospectively collected cohort of consecutive cases of these malignancies (Supplementary Table 2). Of the 50 non-cancer control samples, three failed cfDNA sequencing resulting in 47 evaluable samples.",
+        "location": "Results, Study design and demographic information"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "After removing variants with known source-of-origin (WBC-matched; biopsy-matched and biopsy-subthreshold in cancer patients), approximately 31.9% of non-cancer controls had no additional variants identified in cfDNA, with the remaining 68.1% harboring at least one VUSo (Fig. 4b).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-unknown-fraction",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Variants of unknown source among plasma mutations without a white blood cell match",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "measured-characteristic",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "groups": [
+        {
+          "group": "Hypermutated samples",
+          "percent": 82.1,
+          "numerator": 994,
+          "denominator": 1210
+        },
+        {
+          "group": "Non-hypermutated samples",
+          "percent": 35.4,
+          "numerator": 286,
+          "denominator": 809
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 9.3e-103,
+        "relation": "equal",
+        "test": "Comparison of proportions"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "In fact, VUSo accounted for 82.1% (994/1210) of the total non-WBC-matched somatic cfDNA mutations in hypermutated samples as compared with 35.4% (286/809) in non-hypermutated tumors (p=9.3e-103).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-subthreshold",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Tumour-matched plasma variants below the reporting threshold in the biopsy",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "groups": [
+        {
+          "group": "Hypermutated samples",
+          "percent": 41.2,
+          "numerator": 89,
+          "denominator": 216
+        },
+        {
+          "group": "Non-hypermutated samples",
+          "percent": 15.3,
+          "numerator": 80,
+          "denominator": 523
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 1.7e-13,
+        "relation": "equal",
+        "test": "Comparison of proportions"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Consistently, the overall proportion of tumor-matched mutations (biopsy-matched and biopsy-subthreshold) was significantly lower in the 10 hypermutated patients (17.2% [216/1210] non-WBC-matched mutations) than in the 114 non-hypermutated patients (30.3% [523/1727]; p=1.2e-16), whereas a higher proportion of tumor-derived variants were subclonal biopsy-subthreshold variants in hypermutated cases (41.2% [89/216] vs. 15.3% [80/523] respectively; p=1.7e-13).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-unknown-hypermutated",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Plasma variants of unknown source contributed by hypermutated samples",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "groups": [
+        {
+          "group": "Variants of unknown source",
+          "percent": 77.7,
+          "numerator": 994,
+          "denominator": 1280
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "In cancer patients, 77.7% (994/1280) of the VUSo were detected in the 10 hypermutated cancer samples.",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-highest-unknown",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Variant of unknown source at the highest plasma variant allele fraction",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "High-intensity sequencing of plasma and matched white blood cells",
+      "groups": [
+        {
+          "group": "Metastatic breast cancer",
+          "percent": 17.6
+        },
+        {
+          "group": "Metastatic non-small cell lung cancer",
+          "percent": 23.1
+        },
+        {
+          "group": "Metastatic castration-resistant prostate cancer",
+          "percent": 19.5
+        }
+      ],
+      "missingData": "These percentages do not match the full cancer group sizes. The authors do not specify the denominators for this analysis.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Additionally, VUSo rarely constituted the mutation at the highest VAF in cancer patients (17.6%, 23.1% and 19.5% of MBCs, NSCLCs and CRPCs, respectively).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-tumour-match-fraction",
+      "kind": "reported-percentage",
+      "cohort": "p456-cancer",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer",
+      "endpoint": "Tumour matches among plasma mutations, including those below the biopsy reporting threshold",
+      "endpointType": "biomarker",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "groups": [
+        {
+          "group": "Plasma mutations",
+          "percent": 24.4
+        }
+      ],
+      "sourceConflict": {
+        "text": "Despite the specificity of the assay for somatic mutation detection, tumor-matched alterations (biopsy-matched and biopsy-subthreshold) accounted for only 24.4% (739/2983 mutations) of all somatic mutations detected in the cfDNA of cancer patients (Fig. 4a).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants",
+        "note": "The printed fraction of 739 out of 2983 is about 24.8%, which differs from the reported 24.4%. The percentage is retained as printed without treating the counts as consistent."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Despite the specificity of the assay for somatic mutation detection, tumor-matched alterations (biopsy-matched and biopsy-subthreshold) accounted for only 24.4% (739/2983 mutations) of all somatic mutations detected in the cfDNA of cancer patients (Fig. 4a).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-control-density",
+      "kind": "continuous-summary",
+      "cohort": "p456-controls",
+      "population": "Razavi, evaluable controls without cancer",
+      "endpoint": "Somatic mutation density in plasma cell-free DNA",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "measure": "Somatic mutation density",
+      "measureUnit": "mutations per megabase",
+      "timepoint": "Control blood collection",
+      "context": {
+        "text": "Of 161 potentially eligible cancer patients (53 MBC, 53 NSCLC and 55 CRPC) enrolled between September 24, 2015-August 01, 2016, 124, 39 MBCs, 41 NSCLCs and 44 CRPCs were included in the concordance subset (evaluable for both tumor tissue and cfDNA analysis, Extended Data Fig. 1). The clinicopathologic features of the cohort were consistent with those of a contemporary prospectively collected cohort of consecutive cases of these malignancies (Supplementary Table 2). Of the 50 non-cancer control samples, three failed cfDNA sequencing resulting in 47 evaluable samples.",
+        "location": "Results, Study design and demographic information"
+      },
+      "groups": [
+        {
+          "group": "Controls without cancer",
+          "n": 47,
+          "summary": {
+            "statistic": "median",
+            "value": 7.27,
+            "spread": {
+              "type": "range",
+              "lower": 0.91,
+              "upper": 20.91
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Notably, a median of 7.27 (range 0.91–20.91) mutations per Mb were detected in the cfDNA samples of non-cancer controls (Fig. 4a).",
+        "location": "Results, Characterization of the biological sources of cfDNA variants"
+      }
+    },
+    {
+      "id": "31768066-tmb-agreement",
+      "kind": "observed-proportion",
+      "cohort": "p456-high-tmb",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer, high mutational burden in tissue",
+      "endpoint": "High mutation burden in plasma among high-burden biopsies",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "High mutational burden on biopsy",
+          "numerator": 4,
+          "denominator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Analysis of TMB by MSK-IMPACT sequencing of tumor biopsies revealed six samples with a high TMB (based on the predefined >13.8 mutations/Mb cut-off33), including two MBCs, three NSCLCs and one CRPC. Four of these cases were also classified as having high TMB by cfDNA (>22.7 mutations/Mb; Methods).",
+        "location": "Results, Tumor mutation burden and mutational signatures"
+      }
+    },
+    {
+      "id": "31768066-amplifications",
+      "kind": "observed-proportion",
+      "cohort": "p456-amplifications",
+      "population": "Razavi, metastatic breast, non-small cell lung or castration-resistant prostate cancer, actionable gene amplifications on biopsy",
+      "endpoint": "Actionable biopsy amplifications detected independently in plasma",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "assessment": "Plasma sequencing with a tumour biopsy within six weeks and no intervening therapy change",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "Actionable amplifications",
+          "numerator": 3,
+          "denominator": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
+        "text": "Despite this limitation, in five patients with actionable CNVs (n=4 ERBB2 amplified MBCs and n=1 MET amplified NSCL), three of the ERBB2 amplifications could be detected de novo.",
+        "location": "Results, Gene copy number variation detection"
+      }
+    }
+  ]
+}

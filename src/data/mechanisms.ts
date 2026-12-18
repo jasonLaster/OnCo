@@ -1028,7 +1028,7 @@ const pathways: PathwayInput[] = [
   }),
   p({
     id: "clonal-haematopoiesis",
-    keyPapers: ["paper-munzur-clonal-haematopoiesis-2025", "paper-mitchell-chemotherapy-normal-blood-2025"],
+    keyPapers: ["paper-tursky-ultradeep-clonal-haematopoiesis-2025", "paper-munzur-clonal-haematopoiesis-2025", "paper-mitchell-chemotherapy-normal-blood-2025"],
     related: [
   "ageing-tissue-field-theory",
   "ctdna-imaging-discordance"

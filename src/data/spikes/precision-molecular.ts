@@ -14,7 +14,8 @@ import type { EntityInput, PaperInput } from "@/lib/schema";
  *
  * Every identifier was resolved by DOI on Europe PMC on 20 October 2026 and every figure below was read from the
  * abstract returned there; nothing was taken from memory. Where an abstract did not give a number, the record does
- * not give one. Records the corpus already held (DYNAMIC, DYNAMIC-III, IMvigor011, NILE, NCI-MATCH, the c-TRAK TN
+ * not give one. The Razavi record was updated from the full text in December 2026.
+ * Records the corpus already held (DYNAMIC, DYNAMIC-III, IMvigor011, NILE, NCI-MATCH, the c-TRAK TN
  * papers, the clonal haematopoiesis prostate study, the NHS-Galleri and PATHFINDER papers) are linked, not restated.
  *
  * UK spelling in OnCo's own words; titles keep their journals' spelling.
@@ -131,22 +132,33 @@ const papers: PaperInput[] = [
     links: [{ label: "Cohen et al., JAMA Oncol 2019", url: doiUrl("10.1001/jamaoncol.2018.4942") }, { label: "PubMed", url: pubmed("30452494") }],
     technologies: ["msi-mmr-testing"], terms: ["msi"], cancers: ["msi-high-colorectal"], journals: ["jama-oncology"], sections: ["diagnostics"],
   }),
-  p({
+  { ...p({
     id: "paper-razavi-cfdna-variant-sources-clonal-haematopoiesis-nat-med-2019",
     name: "High-intensity sequencing reveals the sources of plasma circulating cell-free DNA variants",
-    tldr: "Sequencing blood plasma and white blood cells side by side showed that most mutations found in plasma came from ageing blood-forming cells, not from the cancer.",
-    summary: "A prospective study of 124 patients with metastatic cancer and contemporaneous tumour biopsies, and 47 controls without cancer, sequenced plasma cell-free DNA and matched white blood cell DNA across 508 genes and 2 megabases at more than 60,000-fold raw depth. The assay allowed de novo detection of tumour mutations and inference of tumour mutational burden, microsatellite instability and mutational signatures from plasma.\n\nThe vast majority of cell-free DNA mutations, 81.6 per cent in controls and 53.2 per cent in patients with cancer, had features consistent with clonal haematopoiesis. The authors concluded that clonal haematopoiesis is pervasive and that matched plasma and white blood cell sequencing is important for accurate interpretation.",
+    tldr: "Many genetic changes found in blood plasma also appeared in white blood cells. These matches suggest that blood cell clones can contribute to the signal in a liquid biopsy.",
+    summary: "Razavi and colleagues compared DNA in plasma with DNA from white blood cells in 124 people with metastatic cancer and 47 people without cancer. The researchers also compared the plasma results with tumour biopsies taken within six weeks of blood collection, with no change in treatment between samples.\n\nAmong people with cancer, 104 of 124 had at least one tumour mutation that the plasma test also found. The researchers separately looked for evidence of clonal haematopoiesis, where blood cells carrying the same genetic change multiply. They found evidence of it in plasma from 89.5% of people with cancer and 83% of controls.",
     journal: "Nature Medicine", year: 2019, doi: "10.1038/s41591-019-0652-7", pmid: "31768066", authors: "Razavi P, Li BT, Brown DN, et al.",
-    paperType: "translational", participants: 171,
-    findings: [
-      "53.2 per cent of cell-free DNA mutations in patients with cancer and 81.6 per cent in controls had features of clonal haematopoiesis.",
-      "Matched white blood cell sequencing separated blood-cell mutations from tumour mutations.",
+    paperType: "translational", studyRole: "primary-report", participants: 171,
+    cohorts: [
+      { name: "Evaluable metastatic cancers", role: "study-cohort", n: 124, subgroups: [
+        { label: "Breast cancer", n: 39 }, { label: "Non-small cell lung cancer", n: 41 },
+        { label: "Castration-resistant prostate cancer", n: 44 },
+      ] },
+      { name: "Evaluable controls without cancer", role: "comparison", n: 47 },
     ],
-    whatItMeans: "A plasma test that does not also sequence the person's white blood cells can report a blood-cell mutation as a cancer mutation, and the commonest such genes include some that decide treatment.",
-    caveats: ["Research assay at more than 60,000-fold raw depth across 2 megabases.", "The share was 81.6 per cent in people without cancer and 53.2 per cent in people with metastatic cancer, so it depends on how much tumour DNA is present."],
-    links: [{ label: "Razavi et al., Nat Med 2019", url: doiUrl("10.1038/s41591-019-0652-7") }, { label: "PubMed", url: pubmed("31768066") }],
+    findings: [
+      "In cancer samples without an unusually high number of mutations, 918 of 1,727 plasma mutations (53.2%) matched white blood cells. In controls, 297 of 364 (81.6%) matched.",
+      "The number of plasma variants that matched white blood cells was associated with age.",
+    ],
+    whatItMeans: "Comparing plasma with white blood cells helps identify changes that may come from blood cells. Without that comparison, a plasma test could mistake a blood cell mutation for a tumour mutation.",
+    caveats: [
+      "The abstract gives a percentage for cancer overall. The full text limits the 53.2% figure to mutations in samples without hypermutation. It counts mutations, and one person can have several.",
+      "The research test read DNA at very high depth. Some variants had too little evidence to establish their origin.",
+      "The detection rates come from uncontrolled observations. The study did not test whether using the results to guide treatment improved outcomes.",
+    ],
+    links: [{ label: "Razavi et al., Nat Med 2019", url: doiUrl("10.1038/s41591-019-0652-7") }, { label: "PubMed", url: pubmed("31768066") }, { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/" }],
     technologies: ["liquid-biopsy"], pathways: ["clonal-haematopoiesis"], terms: ["cfdna", "ctdna"], journals: ["nature-medicine"], sections: ["diagnostics"],
-  }),
+  }), asOf: "2026-12-18" },
   p({
     id: "paper-bettegowda-ctdna-early-late-stage-stm-2014",
     name: "Detection of circulating tumor DNA in early- and late-stage human malignancies",

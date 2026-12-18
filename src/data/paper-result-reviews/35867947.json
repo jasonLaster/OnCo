@@ -1,0 +1,41 @@
+{
+  "pmid": "35867947",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Prior androgen receptor-targeted therapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Prior HER2-targeted therapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    }
+  },
+  "endpoints": {
+    "Protocol-confirmed objective response": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary end point was the best overall response rate per RECIST v1.1 within eight cycles. Confirmed responses in ≥ 5 of 41 patients would be considered promising."
+    },
+    "Stable disease as best response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Twenty-four patients (52.2%) had stable disease; 15 (32.6%) had progression of disease as best response"
+    },
+    "Progression as best response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Twenty-four patients (52.2%) had stable disease; 15 (32.6%) had progression of disease as best response"
+    },
+    "Tumour regression in target lesions": {
+      "decision": "none"
+    },
+    "Partial response or stable disease lasting at least 6 months": {
+      "decision": "none"
+    }
+  }
+}

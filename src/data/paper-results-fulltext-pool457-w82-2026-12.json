@@ -1,0 +1,414 @@
+{
+ "40045118": [
+  {
+   "id": "p457-npc-irecist",
+   "kind": "stated-comparison",
+   "cohort": "p457-chang-npc",
+   "endpoint": "Response category by iRECIST, listed patient by patient",
+   "endpointType": "clinical",
+   "population": "Recurrent or metastatic nasopharyngeal carcinoma that had progressed on chemotherapy and anti-PD-1 therapy, treated under compassionate use at one hospital in Taiwan",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Asparaginase then pembrolizumab",
+     "n": 6
+    },
+    {
+     "group": "Anti-PD-1 without asparaginase",
+     "n": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12116382/",
+    "location": "Table 1, Image evaluation by iRECIST",
+    "text": "Image evaluation by iRECIST | Immune-stable disease | Immune partial response | Immune complete response | Immune partial response | Immune partial response | Immune partial response | Unconfirmed progression | Unconfirmed progression"
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": " | Combination therapy | Anti-PD-1 alone"
+   },
+   "context": {
+    "location": "Extended Data Fig. 1 legend, panel A",
+    "text": "Allocation was based on the patients’ preferences, with six patients opting for combination therapy involving L-asparaginase and anti-PD-1, and two patients opting for anti-PD-1 monotherapy."
+   },
+   "sourceConflict": {
+    "location": "Methods, Human participants",
+    "text": "Eight patients were randomized to receive either combination therapy or anti-PD-1 monotherapy.",
+    "note": "The Methods call the eight patients randomised. The Extended Data Fig. 1 legend says each patient chose their treatment, the Main text calls the combination a compassionate therapy, and the Randomization paragraph describes random assignment for mouse experiments only. The groups are read here as chosen by the patients, not randomised."
+   },
+   "direction": "Immune complete or partial response in all but one patient given asparaginase then pembrolizumab, whose disease was immune-stable; unconfirmed progression in both patients given anti-PD-1 therapy without asparaginase",
+   "numbersIn": "Table 1, one column for each patient"
+  },
+  {
+   "id": "p457-npc-response-stated",
+   "kind": "stated-comparison",
+   "endpoint": "Complete and partial response rates",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "cohort": "p457-chang-npc",
+   "population": "Recurrent or metastatic nasopharyngeal carcinoma that had progressed on chemotherapy and anti-PD-1 therapy, treated under compassionate use at one hospital in Taiwan",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Asparaginase then pembrolizumab",
+     "n": 6
+    },
+    {
+     "group": "Anti-PD-1 without asparaginase",
+     "n": 2
+    }
+   ],
+   "direction": "Higher complete and partial response rates with asparaginase then pembrolizumab; every patient given anti-PD-1 therapy without asparaginase progressed",
+   "numbersIn": "Fig. 1j",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12116382/",
+    "location": "Main",
+    "text": "The combination therapy group demonstrated higher complete and partial response rates compared with the PD-1-only group, where all patients experienced disease progression."
+   },
+   "context": {
+    "location": "Extended Data Fig. 1 legend, panel A",
+    "text": "Allocation was based on the patients’ preferences, with six patients opting for combination therapy involving L-asparaginase and anti-PD-1, and two patients opting for anti-PD-1 monotherapy."
+   }
+  },
+  {
+   "id": "p457-npc-imaging",
+   "kind": "stated-comparison",
+   "cohort": "p457-chang-npc",
+   "endpoint": "Change on imaging after treatment, listed patient by patient",
+   "endpointType": "surrogate",
+   "population": "Recurrent or metastatic nasopharyngeal carcinoma that had progressed on chemotherapy and anti-PD-1 therapy, treated under compassionate use at one hospital in Taiwan",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Asparaginase then pembrolizumab",
+     "n": 6
+    },
+    {
+     "group": "Anti-PD-1 without asparaginase",
+     "n": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12116382/",
+    "location": "Table 1, Image evaluation after combination therapy",
+    "text": "Image evaluation after combination therapy | Decrease SUVmax | Decrease SUVmax | Decrease SUVmax | Decrease SUVmax | Decreased tumour length in CT | Decreased tumour length in CT | Increased SUVmax | Increased SUVmax"
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": " | Combination therapy | Anti-PD-1 alone"
+   },
+   "context": {
+    "location": "Extended Data Fig. 1 legend, panel A",
+    "text": "Allocation was based on the patients’ preferences, with six patients opting for combination therapy involving L-asparaginase and anti-PD-1, and two patients opting for anti-PD-1 monotherapy."
+   },
+   "direction": "Lower SUVmax on PET or shorter tumour length on CT in every patient given asparaginase then pembrolizumab; higher SUVmax in both patients given anti-PD-1 therapy without asparaginase",
+   "numbersIn": "Table 1, one column for each patient"
+  },
+  {
+   "id": "p457-npc-pfs-stated",
+   "kind": "stated-comparison",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "cohort": "p457-chang-npc",
+   "population": "Recurrent or metastatic nasopharyngeal carcinoma that had progressed on chemotherapy and anti-PD-1 therapy, treated under compassionate use at one hospital in Taiwan",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Asparaginase then pembrolizumab",
+     "n": 6
+    },
+    {
+     "group": "Anti-PD-1 without asparaginase",
+     "n": 2
+    }
+   ],
+   "direction": "Longer progression-free survival with asparaginase then pembrolizumab",
+   "numbersIn": "Fig. 1i",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12116382/",
+    "location": "Main",
+    "text": "Kaplan–Meier analysis for progression-free survival (PFS) and the objective response rate (ORR) indicated robust improvement in the combination therapy group (Fig. 1i,j)."
+   },
+   "context": {
+    "location": "Extended Data Fig. 1 legend, panel A",
+    "text": "Allocation was based on the patients’ preferences, with six patients opting for combination therapy involving L-asparaginase and anti-PD-1, and two patients opting for anti-PD-1 monotherapy."
+   }
+  },
+  {
+   "id": "p457-npc-deaths",
+   "kind": "event-count",
+   "cohort": "p457-chang-npc-combination",
+   "endpoint": "Recorded deaths",
+   "endpointType": "clinical",
+   "population": "Recurrent or metastatic nasopharyngeal carcinoma that had progressed on chemotherapy and anti-PD-1 therapy, treated under compassionate use at one hospital in Taiwan, patients who chose asparaginase then pembrolizumab",
+   "analysisUnit": "patients",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Asparaginase then pembrolizumab",
+     "events": 1
+    }
+   ],
+   "missingData": "The Mortality row is blank for the other five patients who had the combination and for both patients who had anti-PD-1 therapy without asparaginase. The article does not give the date follow-up ended, so a blank cell is not a confirmed survival.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12116382/",
+    "location": "Table 1, Mortality",
+    "text": "Mortality | 202312 died |  |  |  |  |  |  | "
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": " | Combination therapy | Anti-PD-1 alone"
+   },
+   "context": {
+    "location": "Table 1 footnote a",
+    "text": "aFollow-up assessments started from the initiation of combination therapy or the first immune-checkpoint inhibitor therapy for patients receiving monotherapy alone. Follow-up continued until patient mortality."
+   }
+  },
+  {
+   "id": "p457-npc-ebv-stated",
+   "kind": "stated-comparison",
+   "endpoint": "Plasma Epstein–Barr virus DNA copy number after treatment",
+   "endpointType": "biomarker",
+   "analysis": "secondary",
+   "cohort": "p457-chang-npc",
+   "population": "Recurrent or metastatic nasopharyngeal carcinoma that had progressed on chemotherapy and anti-PD-1 therapy, treated under compassionate use at one hospital in Taiwan",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Asparaginase then pembrolizumab",
+     "n": 6
+    },
+    {
+     "group": "Anti-PD-1 without asparaginase",
+     "n": 2
+    }
+   ],
+   "direction": "Decline after asparaginase then pembrolizumab, and none after anti-PD-1 therapy without asparaginase",
+   "numbersIn": "Fig. 1h",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12116382/",
+    "location": "Main",
+    "text": "Most notably, the Epstein–Barr virus (EBV) DNA copy number, which is correlated with NPC burden12, showed a robust decline after the combination treatment but not after PD-1 treatment alone (Fig. 1h), indicating that the combination therapy effectively altered T cell activation and suppressed tumour progression."
+   },
+   "context": {
+    "location": "Fig. 1 legend, panel h",
+    "text": "h, Plasma EBV relative DNA copy number distribution in patients with metastatic NPC conduct combination therapy (n = 6) and PD-1 therapy (n = 2)."
+   }
+  }
+ ],
+ "33294862": [
+  {
+   "id": "p457-nt001-pfs9",
+   "kind": "observed-proportion",
+   "cohort": "p457-poran-nt001-melanoma",
+   "endpoint": "Progression-free at 9 months (PFS-9)",
+   "endpointType": "clinical",
+   "population": "Unresectable or metastatic melanoma without previous PD-1 or PD-L1 inhibitor treatment, given nivolumab with the personalised neoantigen vaccine NEO-PV-01 in the NT-001 trial and with a blood sample available",
+   "analysisUnit": "patients",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "assessment": "Progression-free survival 9 months after starting nivolumab; response assessed by the investigator with RECIST version 1.1",
+   "groups": [
+    {
+     "group": "Nivolumab plus NEO-PV-01",
+     "numerator": 14,
+     "denominator": 21
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7691446/",
+    "location": "Results, Patients with Longer PFS Exhibit Increased Peripheral TCR Clonality prior to and throughout Treatment",
+    "text": "Of the 21 patients analyzed in this study, 14 had PFS-9, and seven did not7 (Table S1)."
+   },
+   "context": {
+    "location": "Results, Patients with Longer PFS Exhibit Increased Peripheral TCR Clonality prior to and throughout Treatment",
+    "text": "We analyzed a total of 57 samples from 21 melanoma patients in the trial for whom we had samples available from at least one time point. Patients were classified into two groups: those who achieved progression-free survival (PFS) 9 months post-initiation of nivolumab therapy and those who did not (PFS-9 and no PFS-9, respectively)."
+   }
+  },
+  {
+   "id": "p457-nt001-pc1-pfs-hr",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "p457-poran-pca-tcrb",
+   "endpoint": "Progression-free survival by baseline blood immune score (first principal component, TCR-β features)",
+   "endpointType": "clinical",
+   "population": "Unresectable or metastatic melanoma without previous PD-1 or PD-L1 inhibitor treatment, given nivolumab with the personalised neoantigen vaccine NEO-PV-01 in the NT-001 trial and with a blood sample available, with baseline measurements for the principal-component analysis",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "validation": "apparent",
+   "timeOrigin": "start-of-treatment",
+   "group": "First principal component above 0",
+   "referenceGroup": "First principal component below 0",
+   "estimate": 0.079,
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Univariate Cox proportional hazards regression"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0031,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "biomarker": "Baseline peripheral blood TCR-β repertoire features and T and B cell frequencies, combined by principal-component analysis",
+   "biomarkerRole": {
+    "supports": "single-regimen-association",
+    "describedAs": "predictive",
+    "limitStated": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7691446/",
+    "location": "Results, Combined Baseline Peripheral TCR-α/β Repertoire Features and Immunophenotyping Predict PFS",
+    "text": "When categorizing patients as having either a positive or a negative PC1 value, we saw a significant difference between the median PFS of the two groups (6.93 months for PC1 <0 while at 21.6 months the median has not yet been reached for PC1 >0, hazard ratio = 0.079, p = 0.0031)"
+   },
+   "context": {
+    "location": "Supplement, Document S2 (mmc3.pdf), Figure 4C numbers at risk, PDF page 7",
+    "text": "8 4 3 2 1 … 10 10 9 6 1"
+   }
+  },
+  {
+   "id": "p457-nt001-pc1-pfs-median",
+   "kind": "median-time-to-event",
+   "cohort": "p457-poran-pca-tcrb",
+   "endpoint": "Progression-free survival by baseline blood immune score (first principal component, TCR-β features)",
+   "endpointType": "clinical",
+   "population": "Unresectable or metastatic melanoma without previous PD-1 or PD-L1 inhibitor treatment, given nivolumab with the personalised neoantigen vaccine NEO-PV-01 in the NT-001 trial and with a blood sample available, with baseline measurements for the principal-component analysis",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "validation": "apparent",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "First principal component above 0",
+     "n": 10,
+     "median": "not-reached"
+    },
+    {
+     "group": "First principal component below 0",
+     "n": 8,
+     "median": 6.93
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0031,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7691446/",
+    "location": "Results, Combined Baseline Peripheral TCR-α/β Repertoire Features and Immunophenotyping Predict PFS",
+    "text": "When categorizing patients as having either a positive or a negative PC1 value, we saw a significant difference between the median PFS of the two groups (6.93 months for PC1 <0 while at 21.6 months the median has not yet been reached for PC1 >0, hazard ratio = 0.079, p = 0.0031)"
+   },
+   "context": {
+    "location": "Supplement, Document S2 (mmc3.pdf), Figure 4C numbers at risk, PDF page 7",
+    "text": "8 4 3 2 1 … 10 10 9 6 1"
+   }
+  },
+  {
+   "id": "p457-nt001-tcra-pc1-pfs-hr",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "cohort": "p457-poran-pca-tcra",
+   "endpoint": "Progression-free survival by baseline blood immune score (first principal component, TCR-α features)",
+   "endpointType": "clinical",
+   "population": "Unresectable or metastatic melanoma without previous PD-1 or PD-L1 inhibitor treatment, given nivolumab with the personalised neoantigen vaccine NEO-PV-01 in the NT-001 trial and with a blood sample available, with baseline measurements for the principal-component analysis",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "validation": "apparent",
+   "timeOrigin": "start-of-treatment",
+   "group": "First principal component above 0",
+   "referenceGroup": "First principal component below 0",
+   "estimate": 0.093,
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox",
+    "name": "Univariate Cox proportional hazards regression"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0068,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "biomarker": "Baseline peripheral blood TCR-α repertoire features and T and B cell frequencies, combined by principal-component analysis",
+   "biomarkerRole": {
+    "supports": "single-regimen-association",
+    "describedAs": "predictive",
+    "limitStated": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7691446/",
+    "location": "Supplement, Document S1 (mmc1.pdf), Figure S5E legend, PDF page 6",
+    "text": "Median PFS was 6.93 months for PC1<0 while at 20.3 months the median has not yet been reached for PC1>0, hazard ratio=0.093, p=0.0068."
+   },
+   "context": {
+    "location": "Supplement, Document S1 (mmc1.pdf), Figure S5E numbers at risk, PDF page 6",
+    "text": "<0 8 4 3 2 1 … >0 9 9 8 5 0"
+   }
+  },
+  {
+   "id": "p457-nt001-tcra-pc1-pfs-median",
+   "kind": "median-time-to-event",
+   "cohort": "p457-poran-pca-tcra",
+   "endpoint": "Progression-free survival by baseline blood immune score (first principal component, TCR-α features)",
+   "endpointType": "clinical",
+   "population": "Unresectable or metastatic melanoma without previous PD-1 or PD-L1 inhibitor treatment, given nivolumab with the personalised neoantigen vaccine NEO-PV-01 in the NT-001 trial and with a blood sample available, with baseline measurements for the principal-component analysis",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "validation": "apparent",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "First principal component above 0",
+     "n": 9,
+     "median": "not-reached"
+    },
+    {
+     "group": "First principal component below 0",
+     "n": 8,
+     "median": 6.93
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0068,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7691446/",
+    "location": "Supplement, Document S1 (mmc1.pdf), Figure S5E legend, PDF page 6",
+    "text": "Median PFS was 6.93 months for PC1<0 while at 20.3 months the median has not yet been reached for PC1>0, hazard ratio=0.093, p=0.0068."
+   },
+   "context": {
+    "location": "Supplement, Document S1 (mmc1.pdf), Figure S5E numbers at risk, PDF page 6",
+    "text": "<0 8 4 3 2 1 … >0 9 9 8 5 0"
+   }
+  }
+ ]
+}

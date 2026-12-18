@@ -307,6 +307,7 @@ export const educationRound2: TermInput[] = [
 }),
   t({
     id: "tcr-repertoire-clonality",
+    keyPapers: ["paper-poran-tcr-repertoire-blood-phenotypes-neoantigen-vaccine-melanoma-cell-rep-med-2020"],
     name: "T-cell receptor repertoire diversity and clonality",
     category: "Immunology",
     tldr: "Repertoire measures describe how many receptor identities are sampled and how unevenly they are represented. A dominant sequence does not tell us what its cells recognize.",

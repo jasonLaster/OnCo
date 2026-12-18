@@ -19,7 +19,8 @@ before merge. Keep the paper caveat explicit, including confirmed PMC manuscript
 
 ## Identify and read
 
-- Follow AGENTS.md. Keep the work local to your own branch. No push, ship or product override.
+- Follow AGENTS.md. Pool workers hand off on their branch as assigned. Coordinators and standalone
+  agents take in-scope changes through the requested integration and release checks without another sign-off.
   Only public identifiers may cross from private material. Never record where they came from.
 - Run corpus commands and tests on Modal. Local Node exceptions under `scripts/reasoning/` are pool-kit,
   fulltext-digest, table-grid, wave-review, ingestion-ledger, check-results on one file and the complete

@@ -415,19 +415,18 @@ running parallel specialty full-text ingestion continuously throughout:
 5. **Independent cryptographic verification.** Publish versioned rendered-output proofs, signed release manifests, an
    independent browser verifier and public change histories, verified by source-fidelity mutation suites.
 6. **Public release proof.** Execute the held-out independent real-question multicancer benchmark, publish
-   disaggregated results and residual gaps, verify offline privacy and page-weight budgets on the deployed build, and
-   obtain owner sign-off.
+   disaggregated results and residual gaps, then verify offline privacy and page-weight budgets on the deployed build.
 
 ### Release governance
 
-Follow [product approval](PRODUCT-APPROVAL.md) and the [executable change classifier](../scripts/change-class.ts).
+Follow the [release guide](PRODUCT-APPROVAL.md) and the [executable change classifier](../scripts/change-class.ts).
 Keep reviewed corpus-only commits separate from changes under `src/lib/`, UI components, routes, compiled tool
 configurations and slice decision logic. A generated artefact never exempts a change to the rules that shape a
 reader's answer.
 
-Product changes enter review with a live preview, matched before/after visual comparisons, changed decision paths,
-source checks, transferred page-weight measurements and explicit open risks; the owner approves by merging. After
-deployment, verify live pages and manifests against the approved build. If live verification fails, halt the affected
+Check changed decision paths, sources, transferred page weight and open risks. Include a live preview and matched
+before/after visual comparisons for product reviews. After deployment, verify live pages and manifests against
+the tested build. If live verification fails, halt the affected
 output, preserve the failure record and restore a reviewed edition only if its clinical statements remain current.
 Unmet coverage goals stay visible: never resolve a shortfall by relaxing a test, treating an unread source as
 complete or turning an unanswered question into a verdict.

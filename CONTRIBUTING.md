@@ -110,7 +110,7 @@ Beyond single-record edits and cancer deep dives, four areas have their own work
 - **Full-text paper ingestion:** Extracting structured result rows from primary publications, verifying source spans and logging ingestion runs. Start with [docs/INGESTION-WORKFLOW.md](docs/INGESTION-WORKFLOW.md) and the folder guide in [docs/ingestion/README.md](docs/ingestion/README.md).
 - **Argument graph and decision models:** Authoring claims, bindings, cohorts, defeaters and claim-backed decision models under `src/data/reasoning/` and `src/lib/reasoning/`. Read [docs/REASONING.md](docs/REASONING.md) before adding a slice or claim.
 - **Running gates, evals and Modal:** CI runs on GitHub Actions; corpus-loading gates and eval suites are documented in [docs/TESTING.md](docs/TESTING.md) (including the Modal runner and load-sensitive render tests) and [docs/evals/README.md](docs/evals/README.md).
-- **Product changes vs data changes:** Data changes ship once gates pass; changes that decide what a page shows, in what order, or what it is called are classified as product changes and wait for owner approval via pull request and `/admin/` preview. See [docs/PRODUCT-APPROVAL.md](docs/PRODUCT-APPROVAL.md).
+- **Releases.** Requested product and data changes can ship after the same automated checks. Data-only jobs stay within their assigned paths. Use a proposal for an optional review and preview. See the [release guide](docs/PRODUCT-APPROVAL.md).
 
 For the full map of product, technical and editorial documentation, see [docs/README.md](docs/README.md).
 

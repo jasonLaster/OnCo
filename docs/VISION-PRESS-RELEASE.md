@@ -161,8 +161,8 @@ the evidence to the primary report and see which supplements and protocols were 
 ### What happens when the evidence changes before the product is ready?
 
 Keep source corrections separate from changes to routing, ranking, labels and presentation. Flag the disputed
-conclusion, preserve the history and show the owner the changed paths in a preview. The
-[owner approves product changes by merging](PRODUCT-APPROVAL.md). A coverage target grants no release authority.
+conclusion, preserve the history and test the changed paths. Apply the [release checks](PRODUCT-APPROVAL.md)
+before publishing. A coverage target grants no release authority.
 
 ### What do we cut if the page grows too large?
 

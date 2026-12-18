@@ -211,7 +211,7 @@ function.
 
 `inputStanding()` gives a composed input the verdict `conditional` when everything holds, or `contested` while an
 assumption it uses is contested. Pages do not show composed inputs yet. Wiring one into a decision model is a product
-change and waits for the owner (`docs/PRODUCT-APPROVAL.md`).
+change. Check the affected decisions and follow the [release guide](PRODUCT-APPROVAL.md).
 
 ## The worked example
 

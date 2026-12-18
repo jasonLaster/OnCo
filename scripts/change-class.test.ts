@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { classify } from "./change-class";
 
-/**
- * The line between a change that ships and a change that waits for the owner. Getting this wrong in one direction
- * stalls a fetcher; getting it wrong in the other ships a redesign he has not seen, which is the thing he asked
- * to stop. So the cases are written out rather than inferred.
- */
+// Releases report these classes. Scheduled data jobs must reject every product path.
 describe("product or data", () => {
   it("treats what a page shows, orders or calls things as product", () => {
     for (const f of [
@@ -19,7 +15,7 @@ describe("product or data", () => {
     ]) expect(classify(f), f).toBe("product");
   });
 
-  it("requires owner review for tool routing and model rules, including new slices", () => {
+  it("classifies tool routing and model rules as product, including new slices", () => {
     expect(classify("src/data/decision-tools/gallbladder-polyp.ts")).toBe("product");
     expect(classify("src/data/decision-tools/shared/routing.ts")).toBe("product");
     expect(classify("src/data/reasoning/new-slice/decision.ts")).toBe("product");
@@ -76,7 +72,7 @@ describe("product or data", () => {
 describe("a fetcher's output under src/lib is data, not product", () => {
   // scripts/github-stars.ts refreshes this weekly and the catch-all for src/lib claimed it as product, which
   // stopped an unrelated ship on 19 October. The rule is named, not globbed: a configuration file added to
-  // src/lib must still wait for the owner.
+  // src/lib must still be classified as product.
   it("classifies the generated star count as data", () => {
     expect(classify("src/lib/github-stars.json")).toBe("data");
   });

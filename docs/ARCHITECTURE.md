@@ -67,8 +67,8 @@ under `public/api/v1/`. Other steps build the reasoning, lineage and [Ask](ASK.m
 [vercel.json](../vercel.json) sets caching and cross-origin headers for the [static API](ACCESS.md).
 
 [The release script](../scripts/ship.sh) runs checks, pushes the commit, requests a remote build
-and verifies the live release. [The classifier](../scripts/change-class.ts) separates data changes
-from product changes that [require owner approval](PRODUCT-APPROVAL.md).
+and verifies the live release. [The classifier](../scripts/change-class.ts) reports product and
+data changes for [releases](PRODUCT-APPROVAL.md) and rejects product changes in data-only jobs.
 The [edition command](../packages/convex-mirror/src/edition-cutover.ts) and
 [Explorer sync](../packages/convex-mirror/src/explorer-sync.ts) run separately from the release.
 Publishing an edition in Convex does not change the pin in Git.

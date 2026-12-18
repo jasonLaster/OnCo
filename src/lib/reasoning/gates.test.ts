@@ -1082,6 +1082,33 @@ describe("statement completeness, sample-size and design ratchets", () => {
     expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(0);
   });
 
+  // Screen for the named event in either verbatim span. An assignment quote can name
+  // randomization while the endpoint definition is elsewhere in the pinned abstract.
+  // The adjective "randomized" in a trial description alone is insufficient.
+  const clockWords = {
+    randomization: /\b(?:randomi[sz]ation|random(?:ly)? (?:assign(?:ed|ment)|allocat(?:ed|ion)))\b/i,
+    registration: /\b(?:registration|registered|enroll?ment|enrolled)\b/i,
+    surgery: /\b(?:surgery|operation|resection|postoperative)\b/i,
+    "start-of-neoadjuvant-therapy": /\bneo-?adjuvant\b/i,
+    "end-of-neoadjuvant-therapy": /\bneo-?adjuvant\b/i,
+    "start-of-adjuvant-therapy": /\badjuvant\b/i,
+    diagnosis: /\b(?:diagnosis|diagnosed)\b/i,
+    "sample-collection": /\b(?:collection|sampling|blood draw|biopsy)\b/i,
+    "start-of-treatment": /\b(?:initiation|start(?:ed)?|first (?:dose|cycle|infusion|administration))\b/i,
+    "post-treatment": /\b(?:post[- ]?treatment|end of treatment|completion|last dose)\b/i,
+    "first-response": /\b(?:first|initial|documented|confirmed) (?:\w+ ){0,3}response\b/i,
+    "index-ultrasound": /\bultrasound\b/i,
+    birth: /\bbirth\b/i,
+    sequencing: /\bsequencing\b/i,
+  };
+
+  it("distinguishes clock events from a trial design or a follow-up duration", () => {
+    expect(clockWords.randomization.test("Time from randomisation to progression")).toBe(true);
+    expect(clockWords.randomization.test("A randomized trial with 12 months of follow-up")).toBe(false);
+    expect(clockWords["start-of-treatment"].test("PFS from rucaparib initiation")).toBe(true);
+    expect(clockWords.diagnosis.test("Median survival was 15 months from surgery")).toBe(false);
+  });
+
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {
     // Full-text pools also quote abstracts. Only a pinned abstract assignment can move a PMID
     // out of the original population, regardless of batch name or caveat wording. Any full-text
@@ -1098,18 +1125,28 @@ describe("statement completeness, sample-size and design ratchets", () => {
     }
 
     const full = { total: 0, withN: 0, withClock: 0 };
-    const abstract = { total: 0, withN: 0, withClock: 0 };
+    const abstract = { withN: 0, withClock: 0 };
+    const unquotedClocks: string[] = [];
     let withBoth = 0;
     let withEvents = 0;
-    for (const { pmid, result: r } of g.results.values()) {
+    for (const [id, { pmid, result: r }] of g.results) {
+      const isAbstract = abstractOnly.has(pmid);
+      const origin = "timeOrigin" in r ? r.timeOrigin : undefined;
+      const hasClock = typeof origin === "string" && origin !== "not-stated";
+      if (isAbstract && hasClock) {
+        const words = clockWords[origin];
+        const context = "context" in r ? r.context?.text : undefined;
+        if (!words.test(r.source.text) && !words.test(context ?? "")) {
+          unquotedClocks.push(`${pmid} ${id}: ${origin}`);
+        }
+      }
       const isTte = r.kind === "median-time-to-event" || r.kind === "landmark-rate" || r.kind === "restricted-mean-time"
         || (r.kind === "relative-effect" && r.measure === "hazard-ratio");
       if (!isTte) continue;
-      const group = abstractOnly.has(pmid) ? abstract : full;
-      group.total++;
+      const group = isAbstract ? abstract : full;
+      if (!isAbstract) full.total++;
       const hasN = ("nAnalysed" in r && typeof r.nAnalysed === "number")
         || ("groups" in r && Array.isArray(r.groups) && r.groups.some(gr => ("n" in gr && typeof gr.n === "number") || ("denominator" in gr && typeof gr.denominator === "number")));
-      const hasClock = "timeOrigin" in r && typeof r.timeOrigin === "string" && r.timeOrigin !== "not-stated";
       const hasEvents = "nEvents" in r && typeof r.nEvents === "number";
       if (hasN) group.withN++;
       if (hasClock) group.withClock++;
@@ -1122,16 +1159,16 @@ describe("statement completeness, sample-size and design ratchets", () => {
     expect(withBoth).toBeGreaterThanOrEqual(1128);
     expect(withEvents).toBeGreaterThanOrEqual(361);
 
-    // Abstract-only clocks are bounded by what the abstract states. Growing that coverage
-    // must not dilute the full-text shares. Ratchet both shares independently in each group.
-    for (const [label, counts, nFloor, clockFloor] of [
-      ["full-text", full, 1665 / 10730, 8015 / 10730],
-      ["abstract-only", abstract, 95 / 142, 3 / 142], // fork/main 11d5d57da, 18 Dec 2026
-    ] as const) {
-      const { total, withN, withClock } = counts;
-      expect(withN / total, `${label} n: ${withN}/${total}`).toBeGreaterThanOrEqual(nFloor);
-      expect(withClock / total, `${label} timeOrigin: ${withClock}/${total}`).toBeGreaterThanOrEqual(clockFloor);
-    }
+    expect(full.withN / full.total, `full-text n: ${full.withN}/${full.total}`).toBeGreaterThanOrEqual(1665 / 10730);
+    expect(full.withClock / full.total, `full-text timeOrigin: ${full.withClock}/${full.total}`).toBeGreaterThanOrEqual(8015 / 10730);
+
+    // Abstract-only completeness is bounded by what each abstract prints. Ratchet counts
+    // only (7f9681276, 207 TTE rows), raising them as pools land. abstract-source.ts
+    // --check-batch verifies quotes against the pinned text. The post-wave audit checks
+    // individual rows for a stated n or clock that extraction missed.
+    expect(abstract.withN, "abstract-only n").toBeGreaterThanOrEqual(139);
+    expect(abstract.withClock, "abstract-only timeOrigin").toBeGreaterThanOrEqual(13);
+    expect(unquotedClocks, "abstract-only timeOrigin missing from source and context").toEqual([]);
   });
 
   it("forbids open uncontrolled or no-control defeaters on randomized-comparison or randomized-subgroup claims", () => {

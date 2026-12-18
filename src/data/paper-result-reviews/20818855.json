@@ -1,0 +1,42 @@
+{
+  "pmid": "20818855",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "20 Gy": {
+      "decision": "not-an-arm"
+    },
+    "30 Gy": {
+      "decision": "not-an-arm"
+    },
+    "Four cycles of ABVD": {
+      "decision": "not-an-arm"
+    },
+    "Four cycles of ABVD and 30 Gy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "group 1",
+      "evidence": "We randomly assigned 1370 patients with newly diagnosed early-stage Hodgkin's lymphoma with a favorable prognosis to one of four treatment groups: four cycles of doxorubicin, bleomycin, vinblastine, and dacarbazine (ABVD) followed by 30 Gy of radiation therapy (group 1), four cycles of ABVD followed by 20 Gy of radiation therapy (group 2), two cycles of ABVD followed by 30 Gy of radiation therapy (group 3), or two cycles of ABVD followed by 20 Gy of radiation therapy (group 4)."
+    },
+    "Two cycles of ABVD": {
+      "decision": "not-an-arm"
+    },
+    "Two cycles of ABVD and 20 Gy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "group 4",
+      "evidence": "We randomly assigned 1370 patients with newly diagnosed early-stage Hodgkin's lymphoma with a favorable prognosis to one of four treatment groups: four cycles of doxorubicin, bleomycin, vinblastine, and dacarbazine (ABVD) followed by 30 Gy of radiation therapy (group 1), four cycles of ABVD followed by 20 Gy of radiation therapy (group 2), two cycles of ABVD followed by 30 Gy of radiation therapy (group 3), or two cycles of ABVD followed by 20 Gy of radiation therapy (group 4)."
+    }
+  },
+  "endpoints": {
+    "Freedom from treatment failure": {
+      "decision": "canonical",
+      "canonical": "ffs",
+      "evidence": "The two chemotherapy regimens did not differ significantly with respect to freedom from treatment failure (P=0.39) or overall survival (P=0.61). At 5 years, the rates of freedom from treatment failure were 93.0% (95% confidence interval [CI], 90.5 to 94.8) with the four-cycle ABVD regimen and 91.1% (95% CI, 88.3 to 93.2) with the two-cycle regimen."
+    },
+    "Acute toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In patients with early-stage Hodgkin's lymphoma and a favorable prognosis, treatment with two cycles of ABVD followed by 20 Gy of involved-field radiation therapy is as effective as, and less toxic than, four cycles of ABVD followed by 30 Gy of involved-field radiation therapy."
+    }
+  }
+}

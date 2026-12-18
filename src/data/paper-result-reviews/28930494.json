@@ -1,0 +1,41 @@
+{
+  "pmid": "28930494",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Momelotinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "momelotinib",
+      "evidence": "Patients (N = 432) with high risk or intermediate-2 risk or symptomatic intermediate-1 risk myelofibrosis were randomly assigned to receive 24 weeks of treatment with momelotinib 200 mg once daily or ruxolitinib 20 mg twice a day (or per label), after which all patients could receive open-label momelotinib."
+    },
+    "Ruxolitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ruxolitinib",
+      "evidence": "Patients (N = 432) with high risk or intermediate-2 risk or symptomatic intermediate-1 risk myelofibrosis were randomly assigned to receive 24 weeks of treatment with momelotinib 200 mg once daily or ruxolitinib 20 mg twice a day (or per label), after which all patients could receive open-label momelotinib."
+    }
+  },
+  "endpoints": {
+    "Spleen volume reduction of at least 35% at week 24": {
+      "decision": "none"
+    },
+    "Red cell transfusion independence at week 24": {
+      "decision": "none"
+    },
+    "Grade 3 or 4 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥ 3 hematologic abnormalities in either group were thrombocytopenia and anemia."
+    },
+    "Grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥ 3 hematologic abnormalities in either group were thrombocytopenia and anemia."
+    },
+    "Treatment-emergent peripheral neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Treatment-emergent peripheral neuropathy occurred in 10% of patients who received momelotinib (all grade ≤ 2) and 5% of patients who received ruxolitinib (all grade ≤ 3)."
+    }
+  }
+}

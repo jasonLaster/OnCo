@@ -63,7 +63,7 @@ function cite(key: keyof typeof trials, suffix: string, endpoint: Endpoint, stat
   extra.bindings.push({ result, endpoint, ...design });
   extra.claims.push({
     id, statement, situation: population, intervention, comparator, outcome: { endpoint, timeOrigin: r.timeOrigin },
-    kind: safety ? "safety" : modification ? "translation" : "effect",
+    kind: safety ? "safety" : "effect",
     evidence: [{
       result, direction: "supports", applicability,
       inference: safety ? "rate-description" : modification || r.subgroup ? "randomized-subgroup" : "randomized-comparison",

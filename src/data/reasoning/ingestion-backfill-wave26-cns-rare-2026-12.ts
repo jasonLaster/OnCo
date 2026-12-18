@@ -44,7 +44,7 @@ function report(slice: SliceAddition, prefix: string, population: Situation, con
     slice.bindings.push({ ...contrast, result, population, endpoint });
     slice.claims.push({
       id: result, statement, situation: population, intervention, comparator, regimen, assay, outcome: { endpoint },
-      kind: safety ? "safety" : reading.interprets ? "translation" : inference.startsWith("randomized") ? "effect" : "rate",
+      kind: safety ? "safety" : reading.interprets && reading.assumptions ? "translation" : inference.startsWith("randomized") ? "effect" : "rate",
       premises: reading.interprets ? [reading.interprets] : [],
       ...(reading.assumptions ? { assumptions: reading.assumptions } : {}),
       evidence: [{ result, direction: "supports", inference, applicability: reading.applicability }],
@@ -147,7 +147,7 @@ const trabLps = report(sarcoma, "sts-trab-", laterLipo, trabArms);
 // The decision already cites the randomised survival result. Interpret the
 // histology and censoring analyses against it, keeping their own bindings.
 const byHistology = { ...stratum, interprets: "sts-trab-os" };
-const weighted: Reading = { ...comparison, interprets: "sts-trab-os", applicability: { analysis: "The interval includes both benefit and harm. Post hoc sensitivity analysis of subsequent treatment." } };
+const weighted: Reading = { ...comparison, interprets: "sts-trab-os", applicability: { imprecise, analysis: "Post hoc sensitivity analysis of subsequent treatment." } };
 trab("median", os, "Median survival from randomisation was 13.7 months with trabectedin and 13.1 with dacarbazine. The final analysis showed no clear survival advantage.");
 trab("ipcw", os, "After weighting for censoring at later therapy, the estimated hazard ratio for death was 0.68 with trabectedin versus dacarbazine. As in the primary analysis, the interval included no difference.", weighted);
 trabLms("lms-os", os, "In leiomyosarcoma, median survival was 14.1 months with trabectedin and 13.6 with dacarbazine. The subgroup also showed no clear survival advantage.", {

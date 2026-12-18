@@ -135,10 +135,13 @@ describe("argument graph: typed transferability assumptions", () => {
     expect(claims.flatMap(c => g.doubts(c).filter(d => d.key.endsWith("/absolute-transported")).map(d => d.key))).toEqual([]);
   });
 
-  it("does not add a translation stated only as an untyped sentence (ratchet: 45 on 17 December 2026)", () => {
+  it("does not add a translation stated only as an untyped sentence (ratchet: 2 on 17 December 2026)", () => {
     // Claims that are translations, or held by an assumption, without typed assumptions. Type one and lower this.
+    // The two left rest on a difference the graph does not record (docs/TRANSFERABILITY-ASSUMPTIONS.md, "What is
+    // still untyped"). A claim that reads a subgroup, an interaction test or a sensitivity analysis from its own
+    // lines carries nothing to another setting: it is an effect claim, not a translation.
     const legacy = claims.filter(c => (c.kind === "translation" || c.assumption !== undefined) && !c.assumptions?.length);
-    expect(legacy.length).toBeLessThanOrEqual(45);
+    expect(legacy.length).toBeLessThanOrEqual(2);
   });
 });
 

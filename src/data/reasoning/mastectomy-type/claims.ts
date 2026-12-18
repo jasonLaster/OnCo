@@ -123,19 +123,38 @@ export const claims: ClaimInput[] = [
   {
     id: "mst-prevention-indirect", kind: "translation", situation: { ...brca },
     statement: "Preventive nipple preservation in BRCA carriers says little directly about a carrier who has a cancer to remove, because the series counted new cancers rather than recurrence.",
-    evidence: [{ result: "mst-prevention", direction: "supports", inference: "cross-trial" }],
-    assumption: "Carrying preventive results over to treatment assumes that removing a known cancer adds no risk at the preserved nipple, which this series did not test.",
+    evidence: [{ result: "mst-prevention", direction: "supports", inference: "cross-trial", applicability: { endpoint: "The series counted new breast cancers after preventive surgery, not recurrence after a cancer was removed." } }],
+    premises: ["mst-prevention"],
+    outcome: { endpoint: "local-recurrence" },
+    assumptions: [{
+      id: "new-cancers-stand-for-recurrence", kind: "endpoint-equivalence",
+      statement: "Carrying preventive results over to treatment assumes that removing a known cancer adds no risk at the preserved nipple, which this series did not test.",
+      from: ["mst-prevention"],
+      bridges: ["endpoint"], carries: "direction-only", failsTo: "source-does-not-apply",
+    }],
   },
   {
     id: "mst-selection", kind: "translation", situation: breast,
     statement: "The survival associations favouring conservation in modern registries cannot establish that changing the operation prolongs life.",
     premises: ["mst-sweden", "mst-dutch", "mst-tnbc", "mst-young"],
-    assumption: "An estimate of the effect of surgery would require comparable disease burden, fitness and access to treatment across groups.",
+    outcome: { endpoint: "overall-survival" },
+    assumptions: [{
+      id: "recurrence-read-beside-survival", kind: "endpoint-equivalence",
+      statement: "The comparison of local or regional recurrence in triple-negative disease is read beside the survival associations as bearing on survival. An estimate of the effect of surgery would require comparable disease burden, fitness and access to treatment across groups.",
+      from: ["mst-tnbc"],
+      bridges: ["endpoint"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
   },
   {
     id: "mst-cpm-balance", kind: "translation", situation: breast,
     statement: "The studies do not establish that removing the opposite breast to prevent a new cancer reduces breast cancer deaths. The survival associations in BRCA carriers warrant a separate discussion.",
     premises: ["mst-opposite", "mst-mortality", "mst-california", "mst-young-risk", "mst-carrier-cpm", "mst-brca-guideline"],
-    assumption: "The risk of a second cancer and the risk from the first cancer vary independently enough that incidence cannot stand in for mortality.",
+    outcome: { endpoint: "breast-cancer-mortality" },
+    assumptions: [{
+      id: "incidence-read-against-mortality", kind: "endpoint-equivalence",
+      statement: "Counts of new cancers in the opposite breast and the survival associations are read against breast cancer deaths. The risk of a second cancer and the risk from the first cancer vary independently enough that incidence cannot stand in for mortality.",
+      from: ["mst-opposite", "mst-california", "mst-young-risk", "mst-carrier-cpm"],
+      bridges: ["endpoint"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
   },
 ];

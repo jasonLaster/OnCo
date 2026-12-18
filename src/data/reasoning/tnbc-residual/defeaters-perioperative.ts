@@ -119,7 +119,7 @@ export const perioperativeDefeaters: Defeater[] = [
   },
   {
     id: "melanoma-irae-transport",
-    target: { claim: "chronic-irae-melanoma" },
+    target: { claim: "chronic-irae-melanoma", assumption: "melanoma-rate-stands-for-tnbc" },
     kind: "undercutting",
     statement: "Melanoma on anti-PD-1 alone; chronic events need survival and 12 weeks off treatment.",
     basis: { result: "melanoma-adjuvant-anti-pd1-chronic-irae" },

@@ -38,7 +38,7 @@ export const defeaters: Defeater[] = [
     basis: pubmed("26242363", "Earlier review, methods", "Studies lacking comparison arms were only included in the systematic review to evaluate mean OS, DFS, LR, and nipple-areolar recurrence (NAR)."),
   },
   {
-    id: "mst-no-distance-guarantee", target: { claim: "mst-close" }, kind: "undercutting", status: "residual",
+    id: "mst-no-distance-guarantee", target: { claim: "mst-close", assumption: "selection-comparable-to-matched-cohort" }, kind: "undercutting", status: "residual",
     statement: "The matched comparison does not extend to a suspicious nipple or an involved or unassessed retroareolar margin. A nonsignificant difference cannot establish equal risks.",
     basis: pubmed("33423119", "Matched cohort, conclusion", "A preoperative TND ≤ 1 cm on imaging should not be contraindicated to NSM as long as there is no involvement of NAC clinically or on imaging and if retroareolar margins are confirmed to be negative for tumor cells."),
   },

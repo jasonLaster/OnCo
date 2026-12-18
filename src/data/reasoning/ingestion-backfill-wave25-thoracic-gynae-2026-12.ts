@@ -227,15 +227,15 @@ const exploratory = {
 };
 const strata: (Line & { result: string })[] = [
   { result: "ft25-impower-os-below", direction: "supports", inference: "randomized-subgroup", applicability: exploratory },
-  { result: "ft25-impower-os-positive", direction: "supports", inference: "randomized-subgroup", applicability: exploratory },
-  { result: "ft25-impower-os-high", direction: "supports", inference: "randomized-subgroup", applicability: exploratory,
+  { result: "ft25-impower-os-positive", direction: "supports", inference: "randomized-subgroup", applicability: { ...exploratory, imprecise } },
+  { result: "ft25-impower-os-high", direction: "supports", inference: "randomized-subgroup", applicability: { ...exploratory, imprecise },
     overlapNote: "The 5% group lies within the 1% group and provides no independent confirmation." },
 ];
 for (const { result } of strata) {
   sclc.bindings.push({ result, population: tested, endpoint: os, ...smallCell.impower, comparatorKind: "placebo", assay });
 }
 sclc.claims.push({
-  id: "ft25-impower-selection", kind: "translation", situation: tested, ...smallCell.impower, assay,
+  id: "ft25-impower-selection", kind: "effect", situation: tested, ...smallCell.impower, assay,
   outcome: { endpoint: os, timeOrigin: "randomization" }, evidence: strata,
   statement: "IMpower133 did not establish a PD-L1 threshold for selecting who benefits from atezolizumab. The hazard ratio for death was 0.51 below 1% on both measures and 0.87 at or above 1% on either measure. The latter interval included no difference, as did the interval at the 5% cutoff.",
 });

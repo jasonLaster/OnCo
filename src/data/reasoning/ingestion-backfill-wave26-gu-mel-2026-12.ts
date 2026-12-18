@@ -220,11 +220,12 @@ hpv("time-to-recurrence", effect, ["deescalate-recurrence", "deescalate-recurren
   "With radiotherapy, estimated recurrence was 12.9% with cetuximab versus 3.8% with cisplatin at one year and 16.1% versus 6.0% at two years (hazard ratio 3.4).",
   "Head and neck cancer death as the first event counted as recurrence. Persistent disease and new primary cancers were excluded.");
 // These are sensitivity analyses of the existing survival claim, not independent trials.
-const sensitivity = { kind: "translation" as const, premises: ["hn-escalate-os"] };
+const sensitivity = { kind: "effect" as const, premises: ["hn-escalate-os"] };
 hpv(os, { ...sensitivity, inference: "randomized-comparison" }, ["deescalate-os-adjusted"],
   "Adjustment for prognostic factors preserved the direction of the survival result. The hazard ratio for death with cetuximab versus cisplatin was 5.9 (95% CI 2.0 to 17.8).",
   "The trial was designed around severe toxicity. Few deaths made the size of the survival difference uncertain.");
-hpv(os, { ...sensitivity, inference: "randomized-subgroup" }, [["deescalate-os-early", postHoc], ["deescalate-os-iii", postHoc]],
+hpv(os, { ...sensitivity, inference: "randomized-subgroup" }, [["deescalate-os-early", { ...postHoc, imprecise: "The confidence interval includes no difference between the groups, despite the reported log-rank P value." }],
+    ["deescalate-os-iii", postHoc]],
   "After restaging, the hazard ratio for death with cetuximab versus cisplatin was 4.3 in stage I or II and 4.8 in stage III.",
   "These post-hoc estimates have wide intervals. The early-stage interval includes no difference despite the reported log-rank P value. Neither test compares stages.");
 const toxicityNote = "Table 3 counted each patient once per category across acute and late events. The categories overlap.";

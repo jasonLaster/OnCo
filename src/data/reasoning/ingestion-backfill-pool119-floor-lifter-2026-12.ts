@@ -64,7 +64,7 @@ function paper(paperResults: Results, slice: string, pmid: string, pmcid: string
     extra.bindings.push({ result, population, endpoint, ...arms, comparatorKind: "active" });
     extra.claims.push({
       id, statement, situation: population, outcome: { endpoint, timeOrigin: row.timeOrigin }, ...arms,
-      kind: observational ? "prognosis" : modifier ? "translation" : row.endpointType === "safety" ? "safety" : descriptive ? "rate" : "effect",
+      kind: observational ? "prognosis" : row.endpointType === "safety" ? "safety" : descriptive ? "rate" : "effect",
       evidence: [{ result, direction: "supports", applicability,
         inference: observational ? "prognostic-association" : descriptive ? "rate-description"
           : modifier || row.subgroup ? "randomized-subgroup" : "randomized-comparison" }],

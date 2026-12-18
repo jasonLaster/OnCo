@@ -41,7 +41,13 @@ export const claims: ClaimInput[] = [
     id: id("local-choice"), kind: "translation", situation: s.local,
     premises: ["act-local", "act-relapse", "rtog-os", "act-ii-cr", "act-ii-maintenance", "act-ii-blood"].map(id),
     statement: "For people having definitive radiotherapy who can tolerate chemotherapy, the evidence favours adding mitomycin and fluorouracil without routine maintenance.",
-    assumption: "ACT II tested a direct drug substitution. The US trial also delayed radiotherapy in the cisplatin group. The trials do not address whether local excision alone would suffice.",
+    regimen: "mitomycin-fluorouracil-chemoradiotherapy-without-maintenance",
+    assumptions: [{
+      id: "separate-comparisons-read-as-one-regimen-choice", kind: "exposure-equivalence",
+      statement: "The separate trial comparisons are read together as one choice of mitomycin and fluorouracil with radiotherapy and no maintenance. ACT II tested a direct drug substitution. The US trial also delayed radiotherapy in the cisplatin group. The trials do not address whether local excision alone would suffice.",
+      from: ["act-local", "act-relapse", "rtog-os", "act-ii-cr", "act-ii-maintenance", "act-ii-blood"].map(id),
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
   },
   {
     id: id("first-choice"), kind: "translation", situation: s.combination,

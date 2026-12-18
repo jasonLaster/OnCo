@@ -56,7 +56,14 @@ export const claims: ClaimInput[] = [
     id: "btc-indirect-choice", kind: "translation", situation: first,
     statement: "Both checkpoint inhibitors improved survival against their own chemotherapy controls. The separate trials cannot establish which combination works better.",
     premises: ["btc-topaz-os", "btc-keynote-os", "btc-no-head-to-head"],
-    assumption: "Applying both results assumes a patient could have entered either trial. Chemotherapy duration and follow-up differed.",
+    regimen: "durvalumab-versus-pembrolizumab-with-gemcitabine-and-cisplatin",
+    assumptions: [{
+      id: "either-trial-applies-to-the-same-patient", kind: "baseline-exchangeability",
+      statement: "Each trial's survival result against its own chemotherapy control is read for one choice between durvalumab and pembrolizumab. Applying both results assumes a patient could have entered either trial. Chemotherapy duration and follow-up differed.",
+      from: ["btc-topaz-os", "btc-keynote-os"],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+      untestedPer: "btc-no-head-to-head",
+    }],
   },
   {
     id: "btc-abc06-os", kind: "effect", situation: second, ...arms.abc06, outcome: os,

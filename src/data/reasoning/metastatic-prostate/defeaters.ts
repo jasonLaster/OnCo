@@ -57,12 +57,12 @@ export const defeaters: Defeater[] = [
       text: "The primary analysis involved 1306 patients (651 in the darolutamide group and 655 in the placebo group); 86.1% of the patients had disease that was metastatic at the time of the initial diagnosis." } },
   },
   {
-    id: "mprost-triplet-control", target: { claim: "mprost-triplet-bridge" }, kind: "undercutting", status: "open",
+    id: "mprost-triplet-control", target: { claim: "mprost-triplet-bridge", assumption: "docetaxel-still-helps-on-modern-hormone-therapy" }, kind: "undercutting", status: "open",
     statement: "Both triplet trials gave docetaxel to every patient and randomised the hormone-pathway drug. Whether docetaxel adds anything to hormone therapy plus a hormone-pathway drug is the open question, and the recruiting trials that test it have not reported.",
     basis: { claim: "mprost-no-triplet-vs-arpi-doublet" },
   },
   {
-    id: "mprost-card-early-progression", target: { claim: "mprost-cross-resistance" }, kind: "undercutting", status: "open",
+    id: "mprost-card-early-progression", target: { claim: "mprost-cross-resistance", assumption: "switch-shortfall-generalises-across-the-class" }, kind: "undercutting", status: "open",
     statement: "CARD selected men whose disease progressed within a year on the first hormone-pathway drug, after docetaxel. Whether a switch does as poorly after a long first response is not tested.",
     basis: { quote: { label: "de Wit et al., NEJM 2019, abstract", checkedOn, url: "https://doi.org/10.1056/nejmoa1911206",
       text: "The efficacy and safety of cabazitaxel, as compared with an androgen-signaling-targeted inhibitor (abiraterone or enzalutamide), in patients with metastatic castration-resistant prostate cancer who were previously treated with docetaxel and had progression within 12 months while receiving the alternative inhibitor (abiraterone or enzalutamide) are unclear." } },

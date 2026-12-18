@@ -183,7 +183,7 @@ function study(slice: SliceAddition, situation: Situation, reading: Reading,
     });
     slice.claims.push({
       id, situation, statement, intervention, comparator, outcome: { endpoint },
-      kind: safety ? "safety" : reading === "random" ? "effect" : reading === "strata" ? "translation"
+      kind: safety ? "safety" : reading === "random" || reading === "strata" ? "effect"
         : reading === "association" ? "prognosis" : "rate",
       evidence: [{ result, direction: "supports", inference, applicability }],
     });
@@ -488,7 +488,7 @@ solitary("p104-lunar-solitary", "progression-free-survival", "adjusted",
 tcr("p104-lunar-tcr", "progression-free-survival", "tcr",
   "Higher productive rearrangement counts after radiation were associated with lower progression risk when arms were pooled.", ["subgroup", "analysis"]);
 strata("p104-lunar-tcr-interaction", "progression-free-survival", "tcr",
-  "The study found no significant interaction between treatment and post-radiation rearrangement counts.", ["subgroup", "analysis"]);
+  "The study found no significant interaction between treatment and post-radiation rearrangement counts.", ["subgroup", "analysis", "post-randomization"]);
 riskLu("p104-lunar-risk-lu", "progression-free-survival", "risk",
   "The biomarker model estimated a progression-free survival time ratio of 1.8 with the combination.", ["subgroup", "analysis"]);
 riskControl("p104-lunar-risk-sbrt", "progression-free-survival", "risk",

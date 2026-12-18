@@ -47,6 +47,12 @@ export const claims: ClaimInput[] = [
     id: "gbm-mgmt", kind: "translation", situation: INITIAL,
     premises: ["gbm-hegi-prognosis", "gbm-hegi-interaction", "gbm-perry-interaction", "gbm-single"],
     statement: "MGMT status can guide single-treatment discussions in older adults, but these interaction tests cannot establish that adding temozolomide has no benefit in unmethylated disease.",
-    assumption: "Historical histological cohorts inform discussion in IDH-wildtype glioblastoma. The magnitude of any treatment effect can differ with molecular selection, radiation schedule and fitness.",
+    regimen: "single-treatment-choice-guided-by-mgmt-status",
+    assumptions: [{
+      id: "mgmt-findings-carry-to-single-treatment-choice", kind: "effect-homogeneity",
+      statement: "The MGMT findings and the guideline options are carried into one discussion of single treatment guided by MGMT status. Historical histological cohorts inform discussion in IDH-wildtype glioblastoma. The magnitude of any treatment effect can differ with molecular selection, radiation schedule and fitness.",
+      from: ["gbm-hegi-prognosis", "gbm-hegi-interaction", "gbm-perry-interaction", "gbm-single"],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "source-does-not-apply",
+    }],
   },
 ];

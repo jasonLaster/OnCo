@@ -32,6 +32,9 @@ before merge. Keep the paper caveat explicit, including confirmed PMC manuscript
   cohorts, tests, analysis and timing. Coverage excludes unmerged work.
 - When upgrading an existing paper to full text, update its abstract-only caveat in `src/data/` in place.
   Run `eval-corpus-consistency.ts --check` and confirm `stale: 0`.
+- When you rewrite a record's `tldr` or withdraw a result statement, grep the trial or drug name across
+  `src/data` and correct every surface that repeats it: idea records, `src/data/simple/`, all eight
+  `src/data/i18n/*.ts` lines and `trial-outcomes.ts`. No check detects a stale translation (pool 466, BWEL).
 - Read only via the digest with `--pmid ID --pmcid PMC…`. Without a selector it prints the outline. Narrow with
   `--grep`, `--section`, `--table` or `--region`. Use `--help` for options. Save cohort `--inventory` once to a
   temporary file. Select rows by ID, showing shared headings and notes once. Keep logs and large JSON on disk.

@@ -409,7 +409,7 @@ export const lymphomaIndolentPapers: PaperInput[] = [
       "Median progression-free survival was 28.0 months against 10.4 months (hazard ratio 0.50, 95 per cent confidence interval 0.33 to 0.75).",
     ],
     whatItMeans: "Evidence that the B-cell receptor pathway is worth attacking in follicular lymphoma when a Bruton tyrosine kinase inhibitor is paired with a type II CD20 antibody, after single-agent inhibitors had disappointed in this disease.",
-    caveats: [
+    studyRole: "primary-report", caveats: ["Abstract only. The full text was not available to us. The abstract does not give a registration number, response counts by arm or an overall survival estimate.",
       "A randomised phase 2, not a phase 3: the result establishes activity rather than a position in a treatment sequence. The United States label lists the combination under accelerated approval, with continued approval contingent on a confirmatory trial.",
       "Obinutuzumab monotherapy is not a standard comparator in this setting, which inflates the apparent difference.",
       "Median follow-up of 20.2 months, with no overall survival result. At the final analysis, with a median follow-up of 34.6 months, median progression-free survival was 22.1 against 10.3 months, shorter in the combination arm than the 28.0 months first reported, and the overall survival comparison did not reach statistical significance (hazard ratio 0.66, 95 per cent confidence interval 0.43 to 1.04).",

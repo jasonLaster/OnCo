@@ -1,0 +1,3678 @@
+{
+  "38581198": [
+    {
+      "id": "38581198-prostate-rr",
+      "cohort": "p477-cap",
+      "kind": "relative-effect",
+      "endpoint": "Prostate cancer mortality",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "At a median 15-year follow-up, 1199 men in the intervention group (0.69% [95% CI, 0.65%-0.73%]) and 1451 men in the control group (0.78% [95% CI, 0.73%-0.82%]) died of prostate cancer (rate ratio [RR], 0.92 [95% CI, 0.85-0.99]; P = .03)."
+      },
+      "measure": "rate-ratio",
+      "group": "a screening invitation",
+      "referenceGroup": "usual care",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "lower": 0.85,
+        "upper": 0.99,
+        "levelPercent": 95
+      },
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "38581198-prostate-risk",
+      "cohort": "p477-cap",
+      "kind": "reported-percentage",
+      "endpoint": "Reported mortality from prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "At a median 15-year follow-up, 1199 men in the intervention group (0.69% [95% CI, 0.65%-0.73%]) and 1451 men in the control group (0.78% [95% CI, 0.73%-0.82%]) died of prostate cancer (rate ratio [RR], 0.92 [95% CI, 0.85-0.99]; P = .03)."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "percent": 0.69,
+          "confidenceInterval": {
+            "lower": 0.65,
+            "upper": 0.73,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "usual care",
+          "percent": 0.78,
+          "confidenceInterval": {
+            "lower": 0.73,
+            "upper": 0.82,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "At median follow-up of 15 years",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "38581198-prostate-deaths",
+      "cohort": "p477-cap",
+      "kind": "event-count",
+      "endpoint": "Deaths from prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "At a median 15-year follow-up, 1199 men in the intervention group (0.69% [95% CI, 0.65%-0.73%]) and 1451 men in the control group (0.78% [95% CI, 0.73%-0.82%]) died of prostate cancer (rate ratio [RR], 0.92 [95% CI, 0.85-0.99]; P = .03)."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "events": 1199
+        },
+        {
+          "group": "usual care",
+          "events": 1451
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "38581198-all-rr",
+      "cohort": "p477-cap",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "There were 45 084 all-cause deaths in the intervention group (23.2% [95% CI, 23.0%-23.4%]) and 50 336 deaths in the control group (23.3% [95% CI, 23.1%-23.5%]) (RR, 0.97 [95% CI, 0.94-1.01]; P = .11)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "At a median 15-year follow-up, 1199 men in the intervention group (0.69% [95% CI, 0.65%-0.73%]) and 1451 men in the control group (0.78% [95% CI, 0.73%-0.82%]) died of prostate cancer (rate ratio [RR], 0.92 [95% CI, 0.85-0.99]; P = .03)."
+      },
+      "measure": "rate-ratio",
+      "group": "a screening invitation",
+      "referenceGroup": "usual care",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "lower": 0.94,
+        "upper": 1.01,
+        "levelPercent": 95
+      },
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "38581198-all-risk",
+      "cohort": "p477-cap",
+      "kind": "reported-percentage",
+      "endpoint": "Reported mortality from all causes",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "There were 45 084 all-cause deaths in the intervention group (23.2% [95% CI, 23.0%-23.4%]) and 50 336 deaths in the control group (23.3% [95% CI, 23.1%-23.5%]) (RR, 0.97 [95% CI, 0.94-1.01]; P = .11)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "At a median 15-year follow-up, 1199 men in the intervention group (0.69% [95% CI, 0.65%-0.73%]) and 1451 men in the control group (0.78% [95% CI, 0.73%-0.82%]) died of prostate cancer (rate ratio [RR], 0.92 [95% CI, 0.85-0.99]; P = .03)."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "percent": 23.2,
+          "confidenceInterval": {
+            "lower": 23,
+            "upper": 23.4,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "usual care",
+          "percent": 23.3,
+          "confidenceInterval": {
+            "lower": 23.1,
+            "upper": 23.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "At median follow-up of 15 years",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "38581198-all-deaths",
+      "cohort": "p477-cap",
+      "kind": "event-count",
+      "endpoint": "Deaths from all causes",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "There were 45 084 all-cause deaths in the intervention group (23.2% [95% CI, 23.0%-23.4%]) and 50 336 deaths in the control group (23.3% [95% CI, 23.1%-23.5%]) (RR, 0.97 [95% CI, 0.94-1.01]; P = .11)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "At a median 15-year follow-up, 1199 men in the intervention group (0.69% [95% CI, 0.65%-0.73%]) and 1451 men in the control group (0.78% [95% CI, 0.73%-0.82%]) died of prostate cancer (rate ratio [RR], 0.92 [95% CI, 0.85-0.99]; P = .03)."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "events": 45084
+        },
+        {
+          "group": "usual care",
+          "events": 50336
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "38581198-diagnosis",
+      "cohort": "p477-cap",
+      "kind": "reported-percentage",
+      "endpoint": "Cumulative risk of prostate cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Overall, 12 013 and 12 958 men with a prostate cancer diagnosis were in the intervention and control groups, respectively (15-year cumulative risk, 7.08% [95% CI, 6.95%-7.21%] and 6.94% [95% CI, 6.82%-7.06%], respectively)."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "percent": 7.08,
+          "numerator": 12013,
+          "confidenceInterval": {
+            "lower": 6.95,
+            "upper": 7.21,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "usual care",
+          "percent": 6.94,
+          "numerator": 12958,
+          "confidenceInterval": {
+            "lower": 6.82,
+            "upper": 7.06,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "15-year cumulative risk"
+    },
+    {
+      "id": "38581198-low",
+      "cohort": "p477-cap",
+      "kind": "reported-percentage",
+      "endpoint": "Detection of low-grade (Gleason score at most 6) prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Compared with the control, the PSA screening intervention increased detection of low-grade (Gleason score [GS] ≤6: 2.2% vs 1.6%; P < .001) and localized (T1/T2: 3.6% vs 3.1%; P < .001) disease but not intermediate (GS of 7), high-grade (GS ≥8), locally advanced (T3), or distally advanced (T4/N1/M1) tumors."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The 4 remaining prespecified secondary outcomes at 15-year follow-up were prostate cancer-specific mortality, all-cause mortality, and prostate cancer stage and Gleason grade at diagnosis."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "percent": 2.2
+        },
+        {
+          "group": "usual care",
+          "percent": 1.6
+        }
+      ],
+      "assessment": "Diagnosis at 15-year follow-up",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "38581198-local",
+      "cohort": "p477-cap",
+      "kind": "reported-percentage",
+      "endpoint": "Detection of localised (T1 or T2) prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Compared with the control, the PSA screening intervention increased detection of low-grade (Gleason score [GS] ≤6: 2.2% vs 1.6%; P < .001) and localized (T1/T2: 3.6% vs 3.1%; P < .001) disease but not intermediate (GS of 7), high-grade (GS ≥8), locally advanced (T3), or distally advanced (T4/N1/M1) tumors."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The 4 remaining prespecified secondary outcomes at 15-year follow-up were prostate cancer-specific mortality, all-cause mortality, and prostate cancer stage and Gleason grade at diagnosis."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "percent": 3.6
+        },
+        {
+          "group": "usual care",
+          "percent": 3.1
+        }
+      ],
+      "assessment": "Diagnosis at 15-year follow-up",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "38581198-middle",
+      "cohort": "p477-cap",
+      "kind": "stated-comparison",
+      "endpoint": "Detection of intermediate grade (Gleason score 7) prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Compared with the control, the PSA screening intervention increased detection of low-grade (Gleason score [GS] ≤6: 2.2% vs 1.6%; P < .001) and localized (T1/T2: 3.6% vs 3.1%; P < .001) disease but not intermediate (GS of 7), high-grade (GS ≥8), locally advanced (T3), or distally advanced (T4/N1/M1) tumors."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation"
+        },
+        {
+          "group": "usual care"
+        }
+      ],
+      "direction": "The authors report no increase in detection with invitation.",
+      "analysis": "secondary"
+    },
+    {
+      "id": "38581198-high",
+      "cohort": "p477-cap",
+      "kind": "stated-comparison",
+      "endpoint": "Detection of high grade (Gleason score at least 8) prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Compared with the control, the PSA screening intervention increased detection of low-grade (Gleason score [GS] ≤6: 2.2% vs 1.6%; P < .001) and localized (T1/T2: 3.6% vs 3.1%; P < .001) disease but not intermediate (GS of 7), high-grade (GS ≥8), locally advanced (T3), or distally advanced (T4/N1/M1) tumors."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation"
+        },
+        {
+          "group": "usual care"
+        }
+      ],
+      "direction": "The authors report no increase in detection with invitation.",
+      "analysis": "secondary"
+    },
+    {
+      "id": "38581198-advanced",
+      "cohort": "p477-cap",
+      "kind": "stated-comparison",
+      "endpoint": "Detection of locally advanced (T3) prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Compared with the control, the PSA screening intervention increased detection of low-grade (Gleason score [GS] ≤6: 2.2% vs 1.6%; P < .001) and localized (T1/T2: 3.6% vs 3.1%; P < .001) disease but not intermediate (GS of 7), high-grade (GS ≥8), locally advanced (T3), or distally advanced (T4/N1/M1) tumors."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation"
+        },
+        {
+          "group": "usual care"
+        }
+      ],
+      "direction": "The authors report no increase in detection with invitation.",
+      "analysis": "secondary"
+    },
+    {
+      "id": "38581198-distant",
+      "cohort": "p477-cap",
+      "kind": "stated-comparison",
+      "endpoint": "Detection of distally advanced (T4/N1/M1) prostate cancer",
+      "endpointType": "clinical",
+      "population": "CAP, men aged 50 to 69 in England and Wales, randomised by primary care practice",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Compared with the control, the PSA screening intervention increased detection of low-grade (Gleason score [GS] ≤6: 2.2% vs 1.6%; P < .001) and localized (T1/T2: 3.6% vs 3.1%; P < .001) disease but not intermediate (GS of 7), high-grade (GS ≥8), locally advanced (T3), or distally advanced (T4/N1/M1) tumors."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation"
+        },
+        {
+          "group": "usual care"
+        }
+      ],
+      "direction": "The authors report no increase in detection with invitation.",
+      "analysis": "secondary"
+    },
+    {
+      "id": "38581198-harm",
+      "cohort": "p477-cap-deaths",
+      "kind": "reported-percentage",
+      "endpoint": "Prostate cancer deaths related to biopsy or treatment",
+      "endpointType": "safety",
+      "population": "CAP, men whose deaths were attributed to prostate cancer",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38581198/",
+        "text": "Eight of the prostate cancer deaths in the intervention group (0.7%) and 7 deaths in the control group (0.5%) were related to a diagnostic biopsy or prostate cancer treatment."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "At a median 15-year follow-up, 1199 men in the intervention group (0.69% [95% CI, 0.65%-0.73%]) and 1451 men in the control group (0.78% [95% CI, 0.73%-0.82%]) died of prostate cancer (rate ratio [RR], 0.92 [95% CI, 0.85-0.99]; P = .03)."
+      },
+      "groups": [
+        {
+          "group": "a screening invitation",
+          "percent": 0.7,
+          "numerator": 8,
+          "denominator": 1199
+        },
+        {
+          "group": "usual care",
+          "percent": 0.5,
+          "numerator": 7,
+          "denominator": 1451
+        }
+      ],
+      "assessment": "During study follow-up"
+    }
+  ],
+  "38402886": [
+    {
+      "id": "38402886-pfs",
+      "cohort": "p477-first",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "FIRSTMAPPP, adults with progressive metastatic phaeochromocytoma or paraganglioma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38402886/",
+        "text": "The primary endpoint was met, with a 12-month progression-free survival in 14 of 39 patients (36% [90% CI 23-50]) in the sunitinib group. In the placebo group, the 12-month progression-free survival in seven of 39 patients was 19% (90% CI 11-31), validating the hypotheses of our study design."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Primary endpoint was the rate of progression-free survival at 12 months according to real-time central review (Response Evaluation Criteria in Solid Tumours version 1.1)."
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "estimand": "event-free",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "sunitinib",
+          "n": 39,
+          "percent": 36,
+          "confidenceInterval": {
+            "lower": 23,
+            "upper": 50,
+            "levelPercent": 90
+          }
+        },
+        {
+          "group": "placebo",
+          "n": 39,
+          "percent": 19,
+          "confidenceInterval": {
+            "lower": 11,
+            "upper": 31,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "reader": "central"
+    },
+    {
+      "id": "38402886-weakness",
+      "cohort": "p477-first",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 asthenia",
+      "endpointType": "safety",
+      "population": "FIRSTMAPPP, adults with progressive metastatic phaeochromocytoma or paraganglioma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38402886/",
+        "text": "The most frequent grade 3 or 4 adverse events were asthenia (seven [18%] of 39 and one [3%] of 39), hypertension (five [13%] and four [10%]), and back or bone pain (one [3%] and three [8%]) in the sunitinib and placebo groups, respectively."
+      },
+      "groups": [
+        {
+          "group": "sunitinib",
+          "percent": 18,
+          "numerator": 7,
+          "denominator": 39
+        },
+        {
+          "group": "placebo",
+          "percent": 3,
+          "numerator": 1,
+          "denominator": 39
+        }
+      ],
+      "assessment": "Grade 3 or 4 asthenia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "38402886-bp",
+      "cohort": "p477-first",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 hypertension",
+      "endpointType": "safety",
+      "population": "FIRSTMAPPP, adults with progressive metastatic phaeochromocytoma or paraganglioma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38402886/",
+        "text": "The most frequent grade 3 or 4 adverse events were asthenia (seven [18%] of 39 and one [3%] of 39), hypertension (five [13%] and four [10%]), and back or bone pain (one [3%] and three [8%]) in the sunitinib and placebo groups, respectively."
+      },
+      "groups": [
+        {
+          "group": "sunitinib",
+          "percent": 13,
+          "numerator": 5,
+          "denominator": 39
+        },
+        {
+          "group": "placebo",
+          "percent": 10,
+          "numerator": 4,
+          "denominator": 39
+        }
+      ],
+      "assessment": "Grade 3 or 4 hypertension during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "38402886-pain",
+      "cohort": "p477-first",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 back or bone pain",
+      "endpointType": "safety",
+      "population": "FIRSTMAPPP, adults with progressive metastatic phaeochromocytoma or paraganglioma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38402886/",
+        "text": "The most frequent grade 3 or 4 adverse events were asthenia (seven [18%] of 39 and one [3%] of 39), hypertension (five [13%] and four [10%]), and back or bone pain (one [3%] and three [8%]) in the sunitinib and placebo groups, respectively."
+      },
+      "groups": [
+        {
+          "group": "sunitinib",
+          "percent": 3,
+          "numerator": 1,
+          "denominator": 39
+        },
+        {
+          "group": "placebo",
+          "percent": 8,
+          "numerator": 3,
+          "denominator": 39
+        }
+      ],
+      "assessment": "Grade 3 or 4 back or bone pain during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "38402886-deaths",
+      "cohort": "p477-first",
+      "kind": "event-count",
+      "endpoint": "Deaths reported during the trial",
+      "endpointType": "clinical",
+      "population": "FIRSTMAPPP, adults with progressive metastatic phaeochromocytoma or paraganglioma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38402886/",
+        "text": "Three deaths occurred in the sunitinib group: these deaths were due to respiratory insufficiency, amyotrophic lateral sclerosis, and rectal bleeding. Only the latter event was considered drug related. Two deaths occurred in the placebo group due to aspiration pneumonia and septic shock."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "From Dec 1, 2011, to Jan 31, 2019, a total of 78 patients with progressive metastatic phaeochromocytomas and paragangliomas were enrolled (39 patients per group)."
+      },
+      "groups": [
+        {
+          "group": "sunitinib",
+          "events": 3
+        },
+        {
+          "group": "placebo",
+          "events": 2
+        }
+      ]
+    }
+  ],
+  "38101437": [
+    {
+      "id": "38101437-orr",
+      "cohort": "p477-wu-response",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion, evaluable for efficacy",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "Among 97 patients evaluable for efficacy analysis, 59 (61%) patients achieved tumour response, with a confirmed ORR of 61% (95% CI 50-71). All tumour responses were partial responses."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The primary endpoint was objective response rate (ORR), as assessed by the independent review committee. The ORR was defined as the percentage of patients who achieved complete or partial response, confirmed by two separate assessments with at least 4-week time interval, until disease progression or initiation of any new anti-cancer therapy."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 61,
+          "numerator": 59,
+          "denominator": 97,
+          "confidenceInterval": {
+            "lower": 50,
+            "upper": 71,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Independent review of complete or partial responses confirmed at least four weeks apart",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "reader": "central"
+    },
+    {
+      "id": "38101437-deaths",
+      "cohort": "p477-wu",
+      "kind": "event-count",
+      "endpoint": "Deaths during follow-up",
+      "endpointType": "clinical",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "In total, 19 death events occurred over a median follow-up period of 7·6 months (IQR 6·1-9·4)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "events": 19
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 7.6,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 6.1,
+          "upper": 9.4
+        }
+      }
+    },
+    {
+      "id": "38101437-severe-cpk",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or worse treatment-related raised creatine phosphokinase",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common grade 3 or worse treatment-related adverse events were blood creatine phosphokinase increased (18 [17%] of 104), diarrhoea (eight [8%]), and anaemia (six [6%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 17,
+          "numerator": 18,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Grade 3 or worse treatment-related raised creatine phosphokinase during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38101437-severe-diarrhoea",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or worse treatment-related diarrhoea",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common grade 3 or worse treatment-related adverse events were blood creatine phosphokinase increased (18 [17%] of 104), diarrhoea (eight [8%]), and anaemia (six [6%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 8,
+          "numerator": 8,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Grade 3 or worse treatment-related diarrhoea during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38101437-severe-anaemia",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or worse treatment-related anaemia",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common grade 3 or worse treatment-related adverse events were blood creatine phosphokinase increased (18 [17%] of 104), diarrhoea (eight [8%]), and anaemia (six [6%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 6,
+          "numerator": 6,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Grade 3 or worse treatment-related anaemia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38101437-serious-ild",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related interstitial lung disease",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common serious treatment-related adverse events were interstitial lung disease (five [5%] of 104), anaemia (three [3%]), vomiting (two [2%]), nausea (two [2%]) and pneumonia (two [2%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 5,
+          "numerator": 5,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Serious treatment-related interstitial lung disease during safety follow-up",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38101437-serious-anaemia",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related anaemia",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common serious treatment-related adverse events were interstitial lung disease (five [5%] of 104), anaemia (three [3%]), vomiting (two [2%]), nausea (two [2%]) and pneumonia (two [2%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 3,
+          "numerator": 3,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Serious treatment-related anaemia during safety follow-up",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38101437-serious-vomiting",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related vomiting",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common serious treatment-related adverse events were interstitial lung disease (five [5%] of 104), anaemia (three [3%]), vomiting (two [2%]), nausea (two [2%]) and pneumonia (two [2%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 2,
+          "numerator": 2,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Serious treatment-related vomiting during safety follow-up",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38101437-serious-nausea",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related nausea",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common serious treatment-related adverse events were interstitial lung disease (five [5%] of 104), anaemia (three [3%]), vomiting (two [2%]), nausea (two [2%]) and pneumonia (two [2%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 2,
+          "numerator": 2,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Serious treatment-related nausea during safety follow-up",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38101437-serious-pneumonia",
+      "cohort": "p477-wu",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related pneumonia",
+      "endpointType": "safety",
+      "population": "WU-KONG6, platinum-pretreated locally advanced or metastatic non-small cell lung cancer with an EGFR exon 20 insertion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38101437/",
+        "text": "The most common serious treatment-related adverse events were interstitial lung disease (five [5%] of 104), anaemia (three [3%]), vomiting (two [2%]), nausea (two [2%]) and pneumonia (two [2%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "We enrolled adult patients with pathologically or cytologically confirmed locally advanced or metastatic NSCLC whose tumour tissue carried an EGFR exon20ins mutation."
+      },
+      "groups": [
+        {
+          "group": "sunvozertinib",
+          "percent": 2,
+          "numerator": 2,
+          "denominator": 104
+        }
+      ],
+      "assessment": "Serious treatment-related pneumonia during safety follow-up",
+      "analysisSet": "safety"
+    }
+  ],
+  "38065203": [
+    {
+      "id": "38065203-cr",
+      "cohort": "p477-stim",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "STIMULUS-MDS1, untreated intermediate, high or very high risk myelodysplastic syndromes",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "Complete response (cutoff date of March 10, 2021) was achieved in 14 (22%; 95% CI 12·3-33·5) of 65 patients in the sabatolimab group vs 11 (18%; 9·2-29·5) of 62 patients in the placebo group (p=0·77)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The two primary endpoints were complete response rate and progression-free survival, assessed in the full analysis set, which included all randomly assigned patients."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 22,
+          "numerator": 14,
+          "denominator": 65,
+          "confidenceInterval": {
+            "lower": 12.3,
+            "upper": 33.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 18,
+          "numerator": 11,
+          "denominator": 62,
+          "confidenceInterval": {
+            "lower": 9.2,
+            "upper": 29.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "March 2021 analysis in all randomised patients",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.77,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "38065203-pfs",
+      "cohort": "p477-stim",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "STIMULUS-MDS1, untreated intermediate, high or very high risk myelodysplastic syndromes",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "At the cutoff date of the final analysis (March 1, 2022), median follow-up for progression-free survival was 17·8 months (IQR 16·6-19·4) in the sabatolimab group and 19·2 months (17·7-22·3) in the placebo group, and the median progression-free survival was 11·1 months (95% CI 7·6-17·6) in the sabatolimab group vs 8·5 months (6·9-11·3) in the placebo group (hazard ratio 0·75 [95% CI 0·48-1·17]; p=0·1022)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62)."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "n": 65,
+          "median": 11.1,
+          "confidenceInterval": {
+            "lower": 7.6,
+            "upper": 17.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "n": 62,
+          "median": 8.5,
+          "confidenceInterval": {
+            "lower": 6.9,
+            "upper": 11.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      }
+    },
+    {
+      "id": "38065203-pfs-hr",
+      "cohort": "p477-stim",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "STIMULUS-MDS1, untreated intermediate, high or very high risk myelodysplastic syndromes",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "At the cutoff date of the final analysis (March 1, 2022), median follow-up for progression-free survival was 17·8 months (IQR 16·6-19·4) in the sabatolimab group and 19·2 months (17·7-22·3) in the placebo group, and the median progression-free survival was 11·1 months (95% CI 7·6-17·6) in the sabatolimab group vs 8·5 months (6·9-11·3) in the placebo group (hazard ratio 0·75 [95% CI 0·48-1·17]; p=0·1022)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62)."
+      },
+      "group": "sabatolimab plus a hypomethylating agent",
+      "referenceGroup": "placebo plus a hypomethylating agent",
+      "measure": "hazard-ratio",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "lower": 0.48,
+        "upper": 1.17,
+        "levelPercent": 95
+      },
+      "nAnalysed": 127,
+      "timeOrigin": "not-stated",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "hypothesisTest": {
+        "pValue": 0.1022,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "38065203-follow-up",
+      "cohort": "p477-stim",
+      "kind": "continuous-summary",
+      "endpoint": "Follow-up for progression-free survival",
+      "endpointType": "clinical",
+      "population": "STIMULUS-MDS1, untreated intermediate, high or very high risk myelodysplastic syndromes",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "At the cutoff date of the final analysis (March 1, 2022), median follow-up for progression-free survival was 17·8 months (IQR 16·6-19·4) in the sabatolimab group and 19·2 months (17·7-22·3) in the placebo group, and the median progression-free survival was 11·1 months (95% CI 7·6-17·6) in the sabatolimab group vs 8·5 months (6·9-11·3) in the placebo group (hazard ratio 0·75 [95% CI 0·48-1·17]; p=0·1022)."
+      },
+      "measure": "Follow-up for progression-free survival",
+      "measureUnit": "months",
+      "timepoint": "Final analysis",
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "summary": {
+            "statistic": "median",
+            "value": 17.8
+          }
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "summary": {
+            "statistic": "median",
+            "value": 19.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "38065203-neut",
+      "cohort": "p477-stim-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade neutropenia",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 56,
+          "numerator": 35,
+          "denominator": 62
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 68,
+          "numerator": 43,
+          "denominator": 63
+        }
+      ],
+      "assessment": "Any-grade neutropenia during safety follow-up",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62).",
+        "location": "Abstract",
+        "note": "The abstract reports 65 and 62 randomised versus 62 and 63 in the safety comparison. The cause of the discrepancy is unclear."
+      }
+    },
+    {
+      "id": "38065203-platelets",
+      "cohort": "p477-stim-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade thrombocytopenia",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 48,
+          "numerator": 30,
+          "denominator": 62
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 51,
+          "numerator": 32,
+          "denominator": 63
+        }
+      ],
+      "assessment": "Any-grade thrombocytopenia during safety follow-up",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62).",
+        "location": "Abstract",
+        "note": "The abstract reports 65 and 62 randomised versus 62 and 63 in the safety comparison. The cause of the discrepancy is unclear."
+      }
+    },
+    {
+      "id": "38065203-constipation",
+      "cohort": "p477-stim-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade constipation",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 47,
+          "numerator": 29,
+          "denominator": 62
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 38,
+          "numerator": 24,
+          "denominator": 63
+        }
+      ],
+      "assessment": "Any-grade constipation during safety follow-up",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62).",
+        "location": "Abstract",
+        "note": "The abstract reports 65 and 62 randomised versus 62 and 63 in the safety comparison. The cause of the discrepancy is unclear."
+      }
+    },
+    {
+      "id": "38065203-diarrhoea",
+      "cohort": "p477-stim-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade diarrhoea",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 44,
+          "numerator": 27,
+          "denominator": 62
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 22,
+          "numerator": 14,
+          "denominator": 63
+        }
+      ],
+      "assessment": "Any-grade diarrhoea during safety follow-up",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62).",
+        "location": "Abstract",
+        "note": "The abstract reports 65 and 62 randomised versus 62 and 63 in the safety comparison. The cause of the discrepancy is unclear."
+      }
+    },
+    {
+      "id": "38065203-anaemia",
+      "cohort": "p477-stim-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade anaemia",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 35,
+          "numerator": 22,
+          "denominator": 62
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 54,
+          "numerator": 34,
+          "denominator": 63
+        }
+      ],
+      "assessment": "Any-grade anaemia during safety follow-up",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62).",
+        "location": "Abstract",
+        "note": "The abstract reports 65 and 62 randomised versus 62 and 63 in the safety comparison. The cause of the discrepancy is unclear."
+      }
+    },
+    {
+      "id": "38065203-febrile",
+      "cohort": "p477-stim-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade febrile neutropenia",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 35,
+          "numerator": 22,
+          "denominator": 62
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 24,
+          "numerator": 15,
+          "denominator": 63
+        }
+      ],
+      "assessment": "Any-grade febrile neutropenia during safety follow-up",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62).",
+        "location": "Abstract",
+        "note": "The abstract reports 65 and 62 randomised versus 62 and 63 in the safety comparison. The cause of the discrepancy is unclear."
+      }
+    },
+    {
+      "id": "38065203-leukopenia",
+      "cohort": "p477-stim-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade leucopenia",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "percent": 24,
+          "numerator": 15,
+          "denominator": 62
+        },
+        {
+          "group": "placebo plus a hypomethylating agent",
+          "percent": 32,
+          "numerator": 20,
+          "denominator": 63
+        }
+      ],
+      "assessment": "Any-grade leucopenia during safety follow-up",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "text": "Between July 29, 2019, and Aug 10, 2020, 127 patients were randomly assigned to sabatolimab plus a hypomethylating agent group (sabatolimab group; n=65) or placebo plus a hypomethylating agent (placebo group; n=62).",
+        "location": "Abstract",
+        "note": "The abstract reports 65 and 62 randomised versus 62 and 63 in the safety comparison. The cause of the discrepancy is unclear."
+      }
+    },
+    {
+      "id": "38065203-immune",
+      "cohort": "p477-stim-treated",
+      "kind": "event-count",
+      "endpoint": "Serious immune-mediated event possibly related to treatment",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "One patient developed a serious potential treatment-related immune-mediated adverse event in the sabatolimab group."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "events": 1
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38065203-death",
+      "cohort": "p477-stim-treated",
+      "kind": "event-count",
+      "endpoint": "Treatment-related death from pneumonitis",
+      "endpointType": "safety",
+      "population": "STIMULUS-MDS1, patients who received study treatment, grouped as reported for safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38065203/",
+        "text": "There was one treatment-related death in the sabatolimab group due to pneumonitis."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The most common adverse events of any grade were neutropenia (35 [56%] of 62 patients in the sabatolimab group vs 43 [68%] of 63 patients in the placebo group), thrombocytopenia (30 [48%] vs 32 [51%]), constipation (29 [47%] vs 24 [38%]), diarrhoea (27 [44%] vs 14 [22%]), anaemia (22 [35%] vs 34 [54%]), febrile neutropenia (22 [35%] vs 15 [24%]), and leukopenia (15 [24%] vs 20 [32%])."
+      },
+      "groups": [
+        {
+          "group": "sabatolimab plus a hypomethylating agent",
+          "events": 1
+        }
+      ],
+      "analysisSet": "safety"
+    }
+  ],
+  "38048786": [
+    {
+      "id": "38048786-transfusion",
+      "cohort": "p477-imerge",
+      "kind": "reported-percentage",
+      "endpoint": "At least eight consecutive weeks without red cell transfusion",
+      "endpointType": "clinical",
+      "population": "IMerge, transfusion-dependent lower-risk myelodysplastic syndromes after relapse, lack of response or ineligibility for erythropoiesis-stimulating agents",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38048786/",
+        "text": "In the imetelstat group, 47 (40% [95% CI 30·9-49·3]) patients had an RBC-TI of at least 8 weeks versus nine (15% [7·1-26·6]) in the placebo group (rate difference 25% [9·9 to 36·9]; p=0·0008)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The primary endpoint was 8-week RBC-TI, defined as the proportion of patients without RBC transfusions for at least 8 consecutive weeks starting on the day of randomisation until subsequent anti-cancer therapy, if any. Primary efficacy analyses were performed in the intention-to-treat population, and safety analyses were conducted in patients who received at least one dose of trial medication or placebo. This trial is registered with ClinicalTrials.gov (NCT02598661; substudy active and recruiting). Between Sept 11, 2019, and Oct 13, 2021, 178 patients were enrolled and randomly assigned (118 to imetelstat and 60 to placebo)."
+      },
+      "groups": [
+        {
+          "group": "imetelstat",
+          "percent": 40,
+          "numerator": 47,
+          "denominator": 118,
+          "confidenceInterval": {
+            "lower": 30.9,
+            "upper": 49.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "placebo",
+          "percent": 15,
+          "numerator": 9,
+          "denominator": 60,
+          "confidenceInterval": {
+            "lower": 7.1,
+            "upper": 26.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "At least eight consecutive weeks from randomisation until subsequent anticancer treatment, if any",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "difference": {
+        "percentagePoints": 25,
+        "confidenceInterval": {
+          "lower": 9.9,
+          "upper": 36.9,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "38048786-stop",
+      "cohort": "p477-imerge",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation for any reason",
+      "endpointType": "clinical",
+      "population": "IMerge, transfusion-dependent lower-risk myelodysplastic syndromes after relapse, lack of response or ineligibility for erythropoiesis-stimulating agents",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38048786/",
+        "text": "91 (77%) of 118 patients had discontinued treatment by data cutoff in the imetelstat group versus 45 (75%) in the placebo group; a further one patient in the placebo group did not receive treatment."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between Sept 11, 2019, and Oct 13, 2021, 178 patients were enrolled and randomly assigned (118 to imetelstat and 60 to placebo)."
+      },
+      "groups": [
+        {
+          "group": "imetelstat",
+          "percent": 77,
+          "numerator": 91,
+          "denominator": 118
+        },
+        {
+          "group": "placebo",
+          "percent": 75,
+          "numerator": 45,
+          "denominator": 60
+        }
+      ],
+      "assessment": "At data cutoff, by randomised group"
+    },
+    {
+      "id": "38048786-follow-up",
+      "cohort": "p477-imerge",
+      "kind": "continuous-summary",
+      "endpoint": "Follow-up duration",
+      "endpointType": "clinical",
+      "population": "IMerge, transfusion-dependent lower-risk myelodysplastic syndromes after relapse, lack of response or ineligibility for erythropoiesis-stimulating agents",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38048786/",
+        "text": "Median follow-up was 19·5 months (IQR 12·0-23·4) in the imetelstat group and 17·5 months (12·1-22·7) in the placebo group."
+      },
+      "measure": "Follow-up duration",
+      "measureUnit": "months",
+      "timepoint": "At data cutoff",
+      "groups": [
+        {
+          "group": "imetelstat",
+          "summary": {
+            "statistic": "median",
+            "value": 19.5
+          }
+        },
+        {
+          "group": "placebo",
+          "summary": {
+            "statistic": "median",
+            "value": 17.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "38048786-teae",
+      "cohort": "p477-imerge-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "IMerge participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38048786/",
+        "text": "Overall, 107 (91%) of 118 patients receiving imetelstat and 28 (47%) of 59 patients receiving placebo had grade 3-4 treatment-emergent adverse events."
+      },
+      "groups": [
+        {
+          "group": "imetelstat",
+          "percent": 91,
+          "numerator": 107,
+          "denominator": 118
+        },
+        {
+          "group": "placebo",
+          "percent": 47,
+          "numerator": 28,
+          "denominator": 59
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-emergent adverse events during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38048786-neut",
+      "cohort": "p477-imerge-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-emergent neutropenia",
+      "endpointType": "safety",
+      "population": "IMerge participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38048786/",
+        "text": "The most common treatment-emergent grade 3-4 adverse events in patients taking imetelstat were neutropenia (80 [68%] patients who received imetelstat vs two [3%] who received placebo) and thrombocytopenia (73 [62%] vs five [8%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Overall, 107 (91%) of 118 patients receiving imetelstat and 28 (47%) of 59 patients receiving placebo had grade 3-4 treatment-emergent adverse events."
+      },
+      "groups": [
+        {
+          "group": "imetelstat",
+          "percent": 68,
+          "numerator": 80,
+          "denominator": 118
+        },
+        {
+          "group": "placebo",
+          "percent": 3,
+          "numerator": 2,
+          "denominator": 59
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-emergent neutropenia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38048786-platelet",
+      "cohort": "p477-imerge-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-emergent thrombocytopenia",
+      "endpointType": "safety",
+      "population": "IMerge participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38048786/",
+        "text": "The most common treatment-emergent grade 3-4 adverse events in patients taking imetelstat were neutropenia (80 [68%] patients who received imetelstat vs two [3%] who received placebo) and thrombocytopenia (73 [62%] vs five [8%])."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Overall, 107 (91%) of 118 patients receiving imetelstat and 28 (47%) of 59 patients receiving placebo had grade 3-4 treatment-emergent adverse events."
+      },
+      "groups": [
+        {
+          "group": "imetelstat",
+          "percent": 62,
+          "numerator": 73,
+          "denominator": 118
+        },
+        {
+          "group": "placebo",
+          "percent": 8,
+          "numerator": 5,
+          "denominator": 59
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-emergent thrombocytopenia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "38048786-related-deaths",
+      "cohort": "p477-imerge-treated",
+      "kind": "stated-comparison",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "IMerge participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38048786/",
+        "text": "No treatment-related deaths were reported."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Overall, 107 (91%) of 118 patients receiving imetelstat and 28 (47%) of 59 patients receiving placebo had grade 3-4 treatment-emergent adverse events."
+      },
+      "groups": [
+        {
+          "group": "imetelstat",
+          "n": 118
+        },
+        {
+          "group": "placebo",
+          "n": 59
+        }
+      ],
+      "direction": "No treatment-related deaths were reported.",
+      "analysisSet": "safety"
+    }
+  ],
+  "38051328": [
+    {
+      "id": "38051328-os",
+      "cohort": "p477-orient",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ORIENT-16, all randomised patients with unresectable locally advanced or metastatic gastric or gastro-oesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38051328/",
+        "text": "Among all randomized patients, sintilimab improved overall survival compared with placebo (median, 15.2 vs 12.3 months; stratified hazard ratio [HR], 0.77 [95% CI, 0.63-0.94]; P = .009)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The primary end point was overall survival time from randomization. Of the 650 patients (mean age, 59 years; 483 [74.3%] men), 327 were randomized to sintilimab plus chemotherapy and 323 to placebo plus chemotherapy. Among the randomized patients, 397 (61.1%) had tumors with a PD-L1 CPS of 5 or more; 563 (86.6%) discontinued study treatment and 388 (59.7%) died; 1 patient (<0.1%) was lost to follow-up."
+      },
+      "groups": [
+        {
+          "group": "sintilimab plus chemotherapy",
+          "n": 327,
+          "median": 15.2
+        },
+        {
+          "group": "placebo plus chemotherapy",
+          "n": 323,
+          "median": 12.3
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 650,
+      "nEvents": 388
+    },
+    {
+      "id": "38051328-os-hr",
+      "cohort": "p477-orient",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ORIENT-16, all randomised patients with unresectable locally advanced or metastatic gastric or gastro-oesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38051328/",
+        "text": "Among all randomized patients, sintilimab improved overall survival compared with placebo (median, 15.2 vs 12.3 months; stratified hazard ratio [HR], 0.77 [95% CI, 0.63-0.94]; P = .009)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The primary end point was overall survival time from randomization. Of the 650 patients (mean age, 59 years; 483 [74.3%] men), 327 were randomized to sintilimab plus chemotherapy and 323 to placebo plus chemotherapy. Among the randomized patients, 397 (61.1%) had tumors with a PD-L1 CPS of 5 or more; 563 (86.6%) discontinued study treatment and 388 (59.7%) died; 1 patient (<0.1%) was lost to follow-up."
+      },
+      "group": "sintilimab plus chemotherapy",
+      "referenceGroup": "placebo plus chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.63,
+        "upper": 0.94,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 650,
+      "nEvents": 388,
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "38051328-cps-os",
+      "cohort": "p477-orient-cps",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ORIENT-16 subgroup with PD-L1 combined positive score of at least 5",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38051328/",
+        "text": "Among patients with a CPS of 5 or more, sintilimab improved overall survival compared with placebo (median, 18.4 vs 12.9 months; HR, 0.66 [95% CI, 0.50-0.86]; P = .002)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The primary end point was overall survival time from randomization. Of the 650 patients (mean age, 59 years; 483 [74.3%] men), 327 were randomized to sintilimab plus chemotherapy and 323 to placebo plus chemotherapy. Among the randomized patients, 397 (61.1%) had tumors with a PD-L1 CPS of 5 or more; 563 (86.6%) discontinued study treatment and 388 (59.7%) died; 1 patient (<0.1%) was lost to follow-up."
+      },
+      "groups": [
+        {
+          "group": "sintilimab plus chemotherapy",
+          "median": 18.4
+        },
+        {
+          "group": "placebo plus chemotherapy",
+          "median": 12.9
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "nAnalysed": 397,
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least 5",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-orient"
+      }
+    },
+    {
+      "id": "38051328-cps-os-hr",
+      "cohort": "p477-orient-cps",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ORIENT-16 subgroup with PD-L1 combined positive score of at least 5",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38051328/",
+        "text": "Among patients with a CPS of 5 or more, sintilimab improved overall survival compared with placebo (median, 18.4 vs 12.9 months; HR, 0.66 [95% CI, 0.50-0.86]; P = .002)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The primary end point was overall survival time from randomization. Of the 650 patients (mean age, 59 years; 483 [74.3%] men), 327 were randomized to sintilimab plus chemotherapy and 323 to placebo plus chemotherapy. Among the randomized patients, 397 (61.1%) had tumors with a PD-L1 CPS of 5 or more; 563 (86.6%) discontinued study treatment and 388 (59.7%) died; 1 patient (<0.1%) was lost to follow-up."
+      },
+      "group": "sintilimab plus chemotherapy",
+      "referenceGroup": "placebo plus chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 397,
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least 5",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-orient"
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "38051328-platelets",
+      "cohort": "p477-orient-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related low platelet counts",
+      "endpointType": "safety",
+      "population": "ORIENT-16 safety report, denominators unspecified",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38051328/",
+        "text": "The most common grade 3 or higher treatment-related adverse events were decreased platelet count (sintilimab, 24.7% vs placebo, 21.3%), decreased neutrophil count (sintilimab, 20.1% vs placebo, 18.8%), and anemia (sintilimab, 12.5% vs placebo, 8.8%)."
+      },
+      "groups": [
+        {
+          "group": "sintilimab plus chemotherapy",
+          "percent": 24.7
+        },
+        {
+          "group": "placebo plus chemotherapy",
+          "percent": 21.3
+        }
+      ],
+      "assessment": "Grade 3 or higher treatment-related low platelet counts during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "38051328-neut",
+      "cohort": "p477-orient-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related low neutrophil counts",
+      "endpointType": "safety",
+      "population": "ORIENT-16 safety report, denominators unspecified",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38051328/",
+        "text": "The most common grade 3 or higher treatment-related adverse events were decreased platelet count (sintilimab, 24.7% vs placebo, 21.3%), decreased neutrophil count (sintilimab, 20.1% vs placebo, 18.8%), and anemia (sintilimab, 12.5% vs placebo, 8.8%)."
+      },
+      "groups": [
+        {
+          "group": "sintilimab plus chemotherapy",
+          "percent": 20.1
+        },
+        {
+          "group": "placebo plus chemotherapy",
+          "percent": 18.8
+        }
+      ],
+      "assessment": "Grade 3 or higher treatment-related low neutrophil counts during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "38051328-anaemia",
+      "cohort": "p477-orient-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related anaemia",
+      "endpointType": "safety",
+      "population": "ORIENT-16 safety report, denominators unspecified",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38051328/",
+        "text": "The most common grade 3 or higher treatment-related adverse events were decreased platelet count (sintilimab, 24.7% vs placebo, 21.3%), decreased neutrophil count (sintilimab, 20.1% vs placebo, 18.8%), and anemia (sintilimab, 12.5% vs placebo, 8.8%)."
+      },
+      "groups": [
+        {
+          "group": "sintilimab plus chemotherapy",
+          "percent": 12.5
+        },
+        {
+          "group": "placebo plus chemotherapy",
+          "percent": 8.8
+        }
+      ],
+      "assessment": "Grade 3 or higher treatment-related anaemia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ],
+  "37714168": [
+    {
+      "id": "37714168-os",
+      "cohort": "p477-propel",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "PROpel, first-line metastatic castration-resistant prostate cancer irrespective of homologous recombination repair mutation status",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+        "text": "Median overall survival was 42·1 months (95% CI 38·4-not reached) with olaparib plus abiraterone and 34·7 months (31·0-39·3) with placebo plus abiraterone (hazard ratio 0·81, 95% CI 0·67-1·00; p=0·054)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between Oct 31, 2018 and March 11, 2020, 1103 patients were screened, of whom 399 were randomly assigned to olaparib plus abiraterone and 397 to placebo plus abiraterone. Median follow-up for overall survival in patients with censored data was 36·6 months (IQR 34·1-40·3) for olaparib plus abiraterone and 36·5 months (33·8-40·3) for placebo plus abiraterone."
+      },
+      "groups": [
+        {
+          "group": "olaparib plus abiraterone",
+          "n": 399,
+          "median": 42.1,
+          "confidenceInterval": {
+            "lower": 38.4,
+            "upper": "not-reached",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "placebo plus abiraterone",
+          "n": 397,
+          "median": 34.7,
+          "confidenceInterval": {
+            "lower": 31,
+            "upper": 39.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true
+      }
+    },
+    {
+      "id": "37714168-os-hr",
+      "cohort": "p477-propel",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "PROpel, first-line metastatic castration-resistant prostate cancer irrespective of homologous recombination repair mutation status",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+        "text": "Between Oct 31, 2018 and March 11, 2020, 1103 patients were screened, of whom 399 were randomly assigned to olaparib plus abiraterone and 397 to placebo plus abiraterone. Median follow-up for overall survival in patients with censored data was 36·6 months (IQR 34·1-40·3) for olaparib plus abiraterone and 36·5 months (33·8-40·3) for placebo plus abiraterone. Median overall survival was 42·1 months (95% CI 38·4-not reached) with olaparib plus abiraterone and 34·7 months (31·0-39·3) with placebo plus abiraterone (hazard ratio 0·81, 95% CI 0·67-1·00; p=0·054)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Radiographic progression-free survival was the primary endpoint and overall survival was a key secondary endpoint with alpha-control (alpha-threshold at prespecified final analysis: 0·0377 [two-sided]), evaluated in the intention-to-treat population."
+      },
+      "group": "olaparib plus abiraterone",
+      "referenceGroup": "placebo plus abiraterone",
+      "measure": "hazard-ratio",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "lower": 0.67,
+        "upper": 1,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true
+      },
+      "hypothesisTest": {
+        "pValue": 0.054,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.0377,
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "37714168-follow-up",
+      "cohort": "p477-propel",
+      "kind": "continuous-summary",
+      "endpoint": "Follow-up for overall survival among patients with censored data",
+      "endpointType": "clinical",
+      "population": "PROpel, first-line metastatic castration-resistant prostate cancer irrespective of homologous recombination repair mutation status",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+        "text": "Median follow-up for overall survival in patients with censored data was 36·6 months (IQR 34·1-40·3) for olaparib plus abiraterone and 36·5 months (33·8-40·3) for placebo plus abiraterone."
+      },
+      "measure": "Follow-up for overall survival among patients with censored data",
+      "measureUnit": "months",
+      "timepoint": "Final analysis",
+      "groups": [
+        {
+          "group": "olaparib plus abiraterone",
+          "summary": {
+            "statistic": "median",
+            "value": 36.6
+          }
+        },
+        {
+          "group": "placebo plus abiraterone",
+          "summary": {
+            "statistic": "median",
+            "value": 36.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "37714168-anaemia",
+      "cohort": "p477-propel-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 anaemia",
+      "endpointType": "safety",
+      "population": "PROpel participants given at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+        "text": "The most common grade 3-4 adverse event was anaemia reported in 64 (16%) of 398 patients in the olaparib plus abiraterone and 13 (3%) of 396 patients in the placebo plus abiraterone group."
+      },
+      "groups": [
+        {
+          "group": "olaparib plus abiraterone",
+          "percent": 16,
+          "numerator": 64,
+          "denominator": 398
+        },
+        {
+          "group": "placebo plus abiraterone",
+          "percent": 3,
+          "numerator": 13,
+          "denominator": 396
+        }
+      ],
+      "assessment": "Grade 3 or 4 anaemia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37714168-serious",
+      "cohort": "p477-propel-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "PROpel participants given at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+        "text": "Serious adverse events were reported in 161 (40%) in the olaparib plus abiraterone group and 126 (32%) in the placebo plus abiraterone group."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The most common grade 3-4 adverse event was anaemia reported in 64 (16%) of 398 patients in the olaparib plus abiraterone and 13 (3%) of 396 patients in the placebo plus abiraterone group."
+      },
+      "groups": [
+        {
+          "group": "olaparib plus abiraterone",
+          "percent": 40,
+          "numerator": 161,
+          "denominator": 398
+        },
+        {
+          "group": "placebo plus abiraterone",
+          "percent": 32,
+          "numerator": 126,
+          "denominator": 396
+        }
+      ],
+      "assessment": "Serious adverse events during safety follow-up",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37714168-death",
+      "cohort": "p477-propel-safety",
+      "kind": "event-count",
+      "endpoint": "Treatment-related death from interstitial lung disease",
+      "endpointType": "safety",
+      "population": "PROpel participants given at least one dose",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+        "text": "One death in the placebo plus abiraterone group, from interstitial lung disease, was considered treatment related."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The most common grade 3-4 adverse event was anaemia reported in 64 (16%) of 398 patients in the olaparib plus abiraterone and 13 (3%) of 396 patients in the placebo plus abiraterone group."
+      },
+      "groups": [
+        {
+          "group": "placebo plus abiraterone",
+          "events": 1
+        }
+      ],
+      "analysisSet": "safety"
+    }
+  ],
+  "37591293": [
+    {
+      "id": "37591293-os",
+      "cohort": "p477-empower-high",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, verified tumour PD-L1 expression of at least 50%",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "At 35 months' follow-up, among those with a verified PD-L1 expression of at least 50% median overall survival in the cemiplimab group was 26·1 months (95% CI 22·1-31·8; 149 [52%] of 284 died) versus 13·3 months (10·5-16·2; 188 [67%] of 281 died) in the chemotherapy group (hazard ratio [HR] 0·57, 95% CI 0·46-0·71; p<0·0001), median progression-free survival was 8·1 months (95% CI 6·2-8·8; 214 events occurred) in the cemiplimab group versus 5·3 months (4·3-6·1; 236 events occurred) in the chemotherapy group (HR 0·51, 95% CI 0·42-0·62; p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "284 (50%) patients assigned to cemiplimab and 281 (50%) assigned to chemotherapy had verified PD-L1 expression of at least 50%."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "n": 284,
+          "median": 26.1,
+          "confidenceInterval": {
+            "lower": 22.1,
+            "upper": 31.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "chemotherapy",
+          "n": 281,
+          "median": 13.3,
+          "confidenceInterval": {
+            "lower": 10.5,
+            "upper": 16.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Verified PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-empower"
+      },
+      "maturity": {
+        "note": "At 35 months of follow-up"
+      }
+    },
+    {
+      "id": "37591293-os-hr",
+      "cohort": "p477-empower-high",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, verified tumour PD-L1 expression of at least 50%",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "At 35 months' follow-up, among those with a verified PD-L1 expression of at least 50% median overall survival in the cemiplimab group was 26·1 months (95% CI 22·1-31·8; 149 [52%] of 284 died) versus 13·3 months (10·5-16·2; 188 [67%] of 281 died) in the chemotherapy group (hazard ratio [HR] 0·57, 95% CI 0·46-0·71; p<0·0001), median progression-free survival was 8·1 months (95% CI 6·2-8·8; 214 events occurred) in the cemiplimab group versus 5·3 months (4·3-6·1; 236 events occurred) in the chemotherapy group (HR 0·51, 95% CI 0·42-0·62; p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "284 (50%) patients assigned to cemiplimab and 281 (50%) assigned to chemotherapy had verified PD-L1 expression of at least 50%."
+      },
+      "group": "cemiplimab",
+      "referenceGroup": "chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "lower": 0.46,
+        "upper": 0.71,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Verified PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-empower"
+      },
+      "maturity": {
+        "note": "At 35 months of follow-up"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "37591293-os-events",
+      "cohort": "p477-empower-high",
+      "kind": "event-count",
+      "endpoint": "Deaths",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, verified tumour PD-L1 expression of at least 50%",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "At 35 months' follow-up, among those with a verified PD-L1 expression of at least 50% median overall survival in the cemiplimab group was 26·1 months (95% CI 22·1-31·8; 149 [52%] of 284 died) versus 13·3 months (10·5-16·2; 188 [67%] of 281 died) in the chemotherapy group (hazard ratio [HR] 0·57, 95% CI 0·46-0·71; p<0·0001), median progression-free survival was 8·1 months (95% CI 6·2-8·8; 214 events occurred) in the cemiplimab group versus 5·3 months (4·3-6·1; 236 events occurred) in the chemotherapy group (HR 0·51, 95% CI 0·42-0·62; p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "284 (50%) patients assigned to cemiplimab and 281 (50%) assigned to chemotherapy had verified PD-L1 expression of at least 50%."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "events": 149
+        },
+        {
+          "group": "chemotherapy",
+          "events": 188
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Verified PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-empower"
+      },
+      "maturity": {
+        "note": "At 35 months of follow-up"
+      }
+    },
+    {
+      "id": "37591293-pfs",
+      "cohort": "p477-empower-high",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, verified tumour PD-L1 expression of at least 50%",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "At 35 months' follow-up, among those with a verified PD-L1 expression of at least 50% median overall survival in the cemiplimab group was 26·1 months (95% CI 22·1-31·8; 149 [52%] of 284 died) versus 13·3 months (10·5-16·2; 188 [67%] of 281 died) in the chemotherapy group (hazard ratio [HR] 0·57, 95% CI 0·46-0·71; p<0·0001), median progression-free survival was 8·1 months (95% CI 6·2-8·8; 214 events occurred) in the cemiplimab group versus 5·3 months (4·3-6·1; 236 events occurred) in the chemotherapy group (HR 0·51, 95% CI 0·42-0·62; p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "284 (50%) patients assigned to cemiplimab and 281 (50%) assigned to chemotherapy had verified PD-L1 expression of at least 50%."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "n": 284,
+          "median": 8.1,
+          "confidenceInterval": {
+            "lower": 6.2,
+            "upper": 8.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "chemotherapy",
+          "n": 281,
+          "median": 5.3,
+          "confidenceInterval": {
+            "lower": 4.3,
+            "upper": 6.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Verified PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-empower"
+      },
+      "maturity": {
+        "note": "At 35 months of follow-up"
+      }
+    },
+    {
+      "id": "37591293-pfs-hr",
+      "cohort": "p477-empower-high",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, verified tumour PD-L1 expression of at least 50%",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "At 35 months' follow-up, among those with a verified PD-L1 expression of at least 50% median overall survival in the cemiplimab group was 26·1 months (95% CI 22·1-31·8; 149 [52%] of 284 died) versus 13·3 months (10·5-16·2; 188 [67%] of 281 died) in the chemotherapy group (hazard ratio [HR] 0·57, 95% CI 0·46-0·71; p<0·0001), median progression-free survival was 8·1 months (95% CI 6·2-8·8; 214 events occurred) in the cemiplimab group versus 5·3 months (4·3-6·1; 236 events occurred) in the chemotherapy group (HR 0·51, 95% CI 0·42-0·62; p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "284 (50%) patients assigned to cemiplimab and 281 (50%) assigned to chemotherapy had verified PD-L1 expression of at least 50%."
+      },
+      "group": "cemiplimab",
+      "referenceGroup": "chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 0.62,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Verified PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-empower"
+      },
+      "maturity": {
+        "note": "At 35 months of follow-up"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "37591293-pfs-events",
+      "cohort": "p477-empower-high",
+      "kind": "event-count",
+      "endpoint": "Progression-free survival events",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, verified tumour PD-L1 expression of at least 50%",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "At 35 months' follow-up, among those with a verified PD-L1 expression of at least 50% median overall survival in the cemiplimab group was 26·1 months (95% CI 22·1-31·8; 149 [52%] of 284 died) versus 13·3 months (10·5-16·2; 188 [67%] of 281 died) in the chemotherapy group (hazard ratio [HR] 0·57, 95% CI 0·46-0·71; p<0·0001), median progression-free survival was 8·1 months (95% CI 6·2-8·8; 214 events occurred) in the cemiplimab group versus 5·3 months (4·3-6·1; 236 events occurred) in the chemotherapy group (HR 0·51, 95% CI 0·42-0·62; p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "284 (50%) patients assigned to cemiplimab and 281 (50%) assigned to chemotherapy had verified PD-L1 expression of at least 50%."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "events": 214
+        },
+        {
+          "group": "chemotherapy",
+          "events": 236
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Verified PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "containedIn": "p477-empower"
+      },
+      "maturity": {
+        "note": "At 35 months of follow-up"
+      }
+    },
+    {
+      "id": "37591293-anaemia",
+      "cohort": "p477-empower-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-emergent anaemia",
+      "endpointType": "safety",
+      "population": "EMPOWER-Lung 1, participants given at least one dose of assigned treatment",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "The most common grade 3-4 treatment-emergent adverse events were anaemia (15 [4%] of 356 patients in the cemiplimab group vs 60 [17%] of 343 in the control group), neutropenia (three [1%] vs 35 [10%]), and pneumonia (18 [5%] vs 13 [4%])."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "percent": 4,
+          "numerator": 15,
+          "denominator": 356
+        },
+        {
+          "group": "chemotherapy",
+          "percent": 17,
+          "numerator": 60,
+          "denominator": 343
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-emergent anaemia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37591293-neut",
+      "cohort": "p477-empower-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-emergent neutropenia",
+      "endpointType": "safety",
+      "population": "EMPOWER-Lung 1, participants given at least one dose of assigned treatment",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "The most common grade 3-4 treatment-emergent adverse events were anaemia (15 [4%] of 356 patients in the cemiplimab group vs 60 [17%] of 343 in the control group), neutropenia (three [1%] vs 35 [10%]), and pneumonia (18 [5%] vs 13 [4%])."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "percent": 1,
+          "numerator": 3,
+          "denominator": 356
+        },
+        {
+          "group": "chemotherapy",
+          "percent": 10,
+          "numerator": 35,
+          "denominator": 343
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-emergent neutropenia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37591293-pneumonia",
+      "cohort": "p477-empower-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-emergent pneumonia",
+      "endpointType": "safety",
+      "population": "EMPOWER-Lung 1, participants given at least one dose of assigned treatment",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "The most common grade 3-4 treatment-emergent adverse events were anaemia (15 [4%] of 356 patients in the cemiplimab group vs 60 [17%] of 343 in the control group), neutropenia (three [1%] vs 35 [10%]), and pneumonia (18 [5%] vs 13 [4%])."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "percent": 5,
+          "numerator": 18,
+          "denominator": 356
+        },
+        {
+          "group": "chemotherapy",
+          "percent": 4,
+          "numerator": 13,
+          "denominator": 343
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-emergent pneumonia during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37591293-deaths",
+      "cohort": "p477-empower-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "EMPOWER-Lung 1, participants given at least one dose of assigned treatment",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "Treatment-related deaths occurred in ten (3%) of 356 patients treated with cemiplimab (due to autoimmune myocarditis, cardiac failure, cardio-respiratory arrest, cardiopulmonary failure, septic shock, tumour hyperprogression, nephritis, respiratory failure, [n=1 each] and general disorders or unknown [n=2]) and in seven (2%) of 343 patients treated with chemotherapy (due to pneumonia and pulmonary embolism [n=2 each], and cardiac arrest, lung abscess, and myocardial infarction [n=1 each])."
+      },
+      "groups": [
+        {
+          "group": "cemiplimab",
+          "percent": 3,
+          "numerator": 10,
+          "denominator": 356
+        },
+        {
+          "group": "chemotherapy",
+          "percent": 2,
+          "numerator": 7,
+          "denominator": 343
+        }
+      ],
+      "assessment": "Treatment-related deaths during safety follow-up",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37591293-second-pfs",
+      "cohort": "p477-empower-second",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, selected patients continuing cemiplimab with added chemotherapy after progression",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "Continued cemiplimab plus chemotherapy as second-line therapy (n=64) resulted in a median progression-free survival of 6·6 months (6·1-9·3) and overall survival of 15·1 months (11·3-18·7)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Patients with disease progression on cemiplimab could continue cemiplimab with the addition of up to four cycles of chemotherapy. We assessed response in these patients by BICR against a new baseline, defined as the last scan before chemotherapy initiation."
+      },
+      "groups": [
+        {
+          "group": "continued cemiplimab plus chemotherapy",
+          "n": 64,
+          "median": 6.6,
+          "confidenceInterval": {
+            "lower": 6.1,
+            "upper": 9.3
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory"
+    },
+    {
+      "id": "37591293-second-os",
+      "cohort": "p477-empower-second",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EMPOWER-Lung 1, selected patients continuing cemiplimab with added chemotherapy after progression",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591293/",
+        "text": "Continued cemiplimab plus chemotherapy as second-line therapy (n=64) resulted in a median progression-free survival of 6·6 months (6·1-9·3) and overall survival of 15·1 months (11·3-18·7)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Patients with disease progression on cemiplimab could continue cemiplimab with the addition of up to four cycles of chemotherapy. We assessed response in these patients by BICR against a new baseline, defined as the last scan before chemotherapy initiation."
+      },
+      "groups": [
+        {
+          "group": "continued cemiplimab plus chemotherapy",
+          "n": 64,
+          "median": 15.1,
+          "confidenceInterval": {
+            "lower": 11.3,
+            "upper": 18.7
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory"
+    }
+  ],
+  "37541274": [
+    {
+      "id": "37541274-ratio",
+      "cohort": "p477-masai-analysis",
+      "kind": "relative-effect",
+      "endpoint": "Screen-detected cancer rate",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "Cancer detection rates were 6·1 (95% CI 5·4-6·9) per 1000 screened participants in the intervention group, above the lowest acceptable limit for safety, and 5·1 (4·4-5·8) per 1000 in the control group-a ratio of 1·2 (95% CI 1·0-1·5; p=0·052)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "AI-supported screening among 39 996 participants resulted in 244 screen-detected cancers, 861 recalls, and a total of 46 345 screen readings. Standard screening among 40 024 participants resulted in 203 screen-detected cancers, 817 recalls, and a total of 83 231 screen readings."
+      },
+      "measure": "rate-ratio",
+      "estimate": 1.2,
+      "confidenceInterval": {
+        "lower": 1,
+        "upper": 1.5,
+        "levelPercent": 95
+      },
+      "group": "AI-supported reading",
+      "referenceGroup": "standard double reading",
+      "hypothesisTest": {
+        "pValue": 0.052,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-detected",
+      "cohort": "p477-masai-analysis",
+      "kind": "observed-proportion",
+      "endpoint": "Screen-detected breast cancers",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "AI-supported screening among 39 996 participants resulted in 244 screen-detected cancers, 861 recalls, and a total of 46 345 screen readings. Standard screening among 40 024 participants resulted in 203 screen-detected cancers, 817 recalls, and a total of 83 231 screen readings."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Cancer detection rates were 6·1 (95% CI 5·4-6·9) per 1000 screened participants in the intervention group, above the lowest acceptable limit for safety, and 5·1 (4·4-5·8) per 1000 in the control group-a ratio of 1·2 (95% CI 1·0-1·5; p=0·052)."
+      },
+      "assessment": "At screening",
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "numerator": 244,
+          "denominator": 39996
+        },
+        {
+          "group": "standard double reading",
+          "numerator": 203,
+          "denominator": 40024
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-rate",
+      "cohort": "p477-masai-analysis",
+      "kind": "continuous-summary",
+      "endpoint": "Cancer detection per 1000 screened",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "Cancer detection rates were 6·1 (95% CI 5·4-6·9) per 1000 screened participants in the intervention group, above the lowest acceptable limit for safety, and 5·1 (4·4-5·8) per 1000 in the control group-a ratio of 1·2 (95% CI 1·0-1·5; p=0·052)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The lowest acceptable limit for safety in the intervention group was a cancer detection rate of more than 3 per 1000 participants screened."
+      },
+      "measure": "Cancer detection rate",
+      "measureUnit": "per 1000 screened",
+      "timepoint": "Screening examination",
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "summary": {
+            "statistic": "observed",
+            "value": 6.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 5.4,
+              "upper": 6.9
+            }
+          }
+        },
+        {
+          "group": "standard double reading",
+          "summary": {
+            "statistic": "observed",
+            "value": 5.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.4,
+              "upper": 5.8
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-recall",
+      "cohort": "p477-masai-analysis",
+      "kind": "reported-percentage",
+      "endpoint": "Recall rate",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "Recall rates were 2·2% (95% CI 2·0-2·3) in the intervention group and 2·0% (1·9-2·2) in the control group."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "AI-supported screening among 39 996 participants resulted in 244 screen-detected cancers, 861 recalls, and a total of 46 345 screen readings. Standard screening among 40 024 participants resulted in 203 screen-detected cancers, 817 recalls, and a total of 83 231 screen readings."
+      },
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "percent": 2.2,
+          "numerator": 861,
+          "denominator": 39996,
+          "confidenceInterval": {
+            "lower": 2,
+            "upper": 2.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "standard double reading",
+          "percent": 2,
+          "numerator": 817,
+          "denominator": 40024,
+          "confidenceInterval": {
+            "lower": 1.9,
+            "upper": 2.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "At screening",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-false-positive",
+      "cohort": "p477-masai-analysis",
+      "kind": "reported-percentage",
+      "endpoint": "False positive rate",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "The false positive rate was 1·5% (95% CI 1·4-1·7) in both groups."
+      },
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "percent": 1.5,
+          "confidenceInterval": {
+            "lower": 1.4,
+            "upper": 1.7,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "standard double reading",
+          "percent": 1.5,
+          "confidenceInterval": {
+            "lower": 1.4,
+            "upper": 1.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "At screening",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-ppv",
+      "cohort": "p477-masai-analysis",
+      "kind": "reported-percentage",
+      "endpoint": "Positive predictive value of recall",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "The PPV of recall was 28·3% (95% CI 25·3-31·5) in the intervention group and 24·8% (21·9-28·0) in the control group."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "AI-supported screening among 39 996 participants resulted in 244 screen-detected cancers, 861 recalls, and a total of 46 345 screen readings. Standard screening among 40 024 participants resulted in 203 screen-detected cancers, 817 recalls, and a total of 83 231 screen readings."
+      },
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "percent": 28.3,
+          "numerator": 244,
+          "denominator": 861,
+          "confidenceInterval": {
+            "lower": 25.3,
+            "upper": 31.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "standard double reading",
+          "percent": 24.8,
+          "numerator": 203,
+          "denominator": 817,
+          "confidenceInterval": {
+            "lower": 21.9,
+            "upper": 28,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Among recalls",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-readings",
+      "cohort": "p477-masai-analysis",
+      "kind": "continuous-summary",
+      "endpoint": "Screen readings",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "AI-supported screening among 39 996 participants resulted in 244 screen-detected cancers, 861 recalls, and a total of 46 345 screen readings. Standard screening among 40 024 participants resulted in 203 screen-detected cancers, 817 recalls, and a total of 83 231 screen readings."
+      },
+      "measure": "Screen readings",
+      "measureUnit": "readings",
+      "timepoint": "Screening examination",
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "summary": {
+            "statistic": "observed",
+            "value": 46345
+          }
+        },
+        {
+          "group": "standard double reading",
+          "summary": {
+            "statistic": "observed",
+            "value": 83231
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-workload",
+      "cohort": "p477-masai-analysis",
+      "kind": "relative-change",
+      "endpoint": "Reduction in screen-reading workload",
+      "endpointType": "clinical",
+      "population": "MASAI, modified intention-to-treat screening population after exclusions",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "The screen-reading workload was reduced by 44·3% using AI."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "AI-supported screening among 39 996 participants resulted in 244 screen-detected cancers, 861 recalls, and a total of 46 345 screen readings. Standard screening among 40 024 participants resulted in 203 screen-detected cancers, 817 recalls, and a total of 83 231 screen readings."
+      },
+      "measure": "Screen-reading workload",
+      "scale": "percent-change",
+      "direction": "decrease",
+      "value": 44.3,
+      "group": "AI-supported reading",
+      "comparator": "standard double reading",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-invasive",
+      "cohort": "p477-masai-cancers",
+      "kind": "reported-percentage",
+      "endpoint": "Proportion of screen-detected cancers that were invasive",
+      "endpointType": "clinical",
+      "population": "MASAI, cancers detected at screening",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "In the intervention group, 184 (75%) of 244 cancers detected were invasive and 60 (25%) were in situ; in the control group, 165 (81%) of 203 cancers were invasive and 38 (19%) were in situ."
+      },
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "percent": 75,
+          "numerator": 184,
+          "denominator": 244
+        },
+        {
+          "group": "standard double reading",
+          "percent": 81,
+          "numerator": 165,
+          "denominator": 203
+        }
+      ],
+      "assessment": "Among screen-detected cancers",
+      "analysisUnit": "tumours",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "37541274-in-situ",
+      "cohort": "p477-masai-cancers",
+      "kind": "reported-percentage",
+      "endpoint": "Proportion of screen-detected cancers that were in situ",
+      "endpointType": "clinical",
+      "population": "MASAI, cancers detected at screening",
+      "groupBasis": "assigned-strategy",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+        "text": "In the intervention group, 184 (75%) of 244 cancers detected were invasive and 60 (25%) were in situ; in the control group, 165 (81%) of 203 cancers were invasive and 38 (19%) were in situ."
+      },
+      "groups": [
+        {
+          "group": "AI-supported reading",
+          "percent": 25,
+          "numerator": 60,
+          "denominator": 244
+        },
+        {
+          "group": "standard double reading",
+          "percent": 19,
+          "numerator": 38,
+          "denominator": 203
+        }
+      ],
+      "assessment": "Among screen-detected cancers",
+      "analysisUnit": "tumours",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat"
+    }
+  ],
+  "37526549": [
+    {
+      "id": "37526549-pres",
+      "cohort": "p477-pbtc",
+      "kind": "event-count",
+      "endpoint": "Posterior reversible encephalopathy syndrome",
+      "endpointType": "safety",
+      "population": "PBTC-047, children with progressive diffuse intrinsic pontine glioma",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37526549/",
+        "text": "Posterior reversible encephalopathy syndrome was reported in 1 patient."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "For stratum 1, 19 subjects enrolled with 17/19 evaluable for dose-finding."
+      },
+      "groups": [
+        {
+          "group": "panobinostat for progressive disease",
+          "events": 1
+        }
+      ]
+    },
+    {
+      "id": "37526549-mtd-1",
+      "cohort": "p477-pbtc",
+      "kind": "continuous-summary",
+      "endpoint": "Dose-limiting toxicities and maximum tolerated dose",
+      "endpointType": "safety",
+      "population": "PBTC-047, children with progressive diffuse intrinsic pontine glioma",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37526549/",
+        "text": "For stratum 1, 19 subjects enrolled with 17/19 evaluable for dose-finding. The MTD was 10 mg/m2/dose. Dose-limiting toxicities included thrombocytopenia and neutropenia."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The MTD of panobinostat is 10 mg/m2/dose administered 3 times per week for 3 weeks on/1 week off in children with progressive DIPG/DMG and 22 mg/m2/dose administered 3 times per week for 1 week on/1 week off when administered in a similar population preprogression."
+      },
+      "groups": [
+        {
+          "group": "panobinostat for progressive disease",
+          "n": 17,
+          "summary": {
+            "statistic": "observed",
+            "value": 10
+          }
+        }
+      ],
+      "measure": "Maximum tolerated dose of panobinostat",
+      "measureUnit": "mg/m2/dose",
+      "timepoint": "Dose finding",
+      "endpointDefinition": "Dose-limiting toxicities included thrombocytopenia and neutropenia.",
+      "analysisSet": "evaluable"
+    },
+    {
+      "id": "37526549-mtd-2",
+      "cohort": "p477-pbtc-stable",
+      "kind": "continuous-summary",
+      "endpoint": "Dose-limiting toxicities and maximum tolerated dose",
+      "endpointType": "safety",
+      "population": "PBTC-047, children with nonprogressive diffuse intrinsic pontine glioma or diffuse midline glioma",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37526549/",
+        "text": "For stratum 2, 34 eligible subjects enrolled with 29/34 evaluable for dose finding. The MTD on this schedule was 22 mg/m2/dose. DLTs included thrombocytopenia, neutropenia, neutropenia with grade 4 thrombocytopenia, prolonged intolerable nausea, and increased ALT."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The MTD of panobinostat is 10 mg/m2/dose administered 3 times per week for 3 weeks on/1 week off in children with progressive DIPG/DMG and 22 mg/m2/dose administered 3 times per week for 1 week on/1 week off when administered in a similar population preprogression."
+      },
+      "groups": [
+        {
+          "group": "panobinostat three days per week every other week",
+          "n": 29,
+          "summary": {
+            "statistic": "observed",
+            "value": 22
+          }
+        }
+      ],
+      "measure": "Maximum tolerated dose of panobinostat",
+      "measureUnit": "mg/m2/dose",
+      "timepoint": "Dose finding",
+      "endpointDefinition": "Dose-limiting toxicities included thrombocytopenia, neutropenia, neutropenia with grade 4 thrombocytopenia, prolonged intolerable nausea and raised alanine aminotransferase.",
+      "analysisSet": "evaluable"
+    }
+  ],
+  "37506346": [
+    {
+      "id": "37506346-orr",
+      "cohort": "p477-rose",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "ROSEWOOD, relapsed or refractory follicular lymphoma after at least two lines including an anti-CD20 antibody and an alkylating agent",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37506346/",
+        "text": "The study met its primary end point: ORR by ICR was 69% (ZO) versus 46% (O; P = .001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 217 patients were randomized (ZO, 145; O, 72). Median study follow-up was 20.2 months."
+      },
+      "groups": [
+        {
+          "group": "zanubrutinib plus obinutuzumab",
+          "percent": 69
+        },
+        {
+          "group": "obinutuzumab alone",
+          "percent": 46
+        }
+      ],
+      "assessment": "Independent central review",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "reader": "central",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "37506346-cr",
+      "cohort": "p477-rose",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "ROSEWOOD, relapsed or refractory follicular lymphoma after at least two lines including an anti-CD20 antibody and an alkylating agent",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37506346/",
+        "text": "Complete response rate was 39% (ZO) versus 19% (O); 18-month DOR rate was 69% (ZO) versus 42% (O)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 217 patients were randomized (ZO, 145; O, 72). Median study follow-up was 20.2 months."
+      },
+      "groups": [
+        {
+          "group": "zanubrutinib plus obinutuzumab",
+          "percent": 39
+        },
+        {
+          "group": "obinutuzumab alone",
+          "percent": 19
+        }
+      ],
+      "assessment": "At study follow-up",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "37506346-pfs",
+      "cohort": "p477-rose",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "ROSEWOOD, relapsed or refractory follicular lymphoma after at least two lines including an anti-CD20 antibody and an alkylating agent",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37506346/",
+        "text": "Median PFS was 28.0 months (ZO) versus 10.4 months (O; hazard ratio, 0.50 [95% CI, 0.33 to 0.75]; P < .001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 217 patients were randomized (ZO, 145; O, 72). Median study follow-up was 20.2 months."
+      },
+      "groups": [
+        {
+          "group": "zanubrutinib plus obinutuzumab",
+          "median": 28
+        },
+        {
+          "group": "obinutuzumab alone",
+          "median": 10.4
+        }
+      ],
+      "unit": "months",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "37506346-pfs-hr",
+      "cohort": "p477-rose",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "ROSEWOOD, relapsed or refractory follicular lymphoma after at least two lines including an anti-CD20 antibody and an alkylating agent",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37506346/",
+        "text": "Median PFS was 28.0 months (ZO) versus 10.4 months (O; hazard ratio, 0.50 [95% CI, 0.33 to 0.75]; P < .001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 217 patients were randomized (ZO, 145; O, 72). Median study follow-up was 20.2 months."
+      },
+      "group": "zanubrutinib plus obinutuzumab",
+      "referenceGroup": "obinutuzumab alone",
+      "measure": "hazard-ratio",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "lower": 0.33,
+        "upper": 0.75,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "37506346-dor",
+      "cohort": "p477-rose-responders",
+      "kind": "landmark-rate",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "population": "ROSEWOOD responders, numbers per group not given",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37506346/",
+        "text": "Complete response rate was 39% (ZO) versus 19% (O); 18-month DOR rate was 69% (ZO) versus 42% (O)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Median study follow-up was 20.2 months."
+      },
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "zanubrutinib plus obinutuzumab",
+          "percent": 69
+        },
+        {
+          "group": "obinutuzumab alone",
+          "percent": 42
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "37506346-af",
+      "cohort": "p477-rose-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Atrial fibrillation",
+      "endpointType": "safety",
+      "population": "ROSEWOOD combination arm safety report, denominator not given",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37506346/",
+        "text": "The most common adverse events with ZO were thrombocytopenia, neutropenia, diarrhea, and fatigue; incidences of atrial fibrillation and major hemorrhage were 3% and 1%, respectively."
+      },
+      "groups": [
+        {
+          "group": "zanubrutinib plus obinutuzumab",
+          "percent": 3
+        }
+      ],
+      "assessment": "Atrial fibrillation during safety follow-up",
+      "analysis": "secondary"
+    },
+    {
+      "id": "37506346-bleeding",
+      "cohort": "p477-rose-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Major haemorrhage",
+      "endpointType": "safety",
+      "population": "ROSEWOOD combination arm safety report, denominator not given",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37506346/",
+        "text": "The most common adverse events with ZO were thrombocytopenia, neutropenia, diarrhea, and fatigue; incidences of atrial fibrillation and major hemorrhage were 3% and 1%, respectively."
+      },
+      "groups": [
+        {
+          "group": "zanubrutinib plus obinutuzumab",
+          "percent": 1
+        }
+      ],
+      "assessment": "Major haemorrhage during safety follow-up",
+      "analysis": "secondary"
+    }
+  ],
+  "37499670": [
+    {
+      "id": "37499670-pfs",
+      "cohort": "p477-cares",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "CARES-310, untreated unresectable or metastatic hepatocellular carcinoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "At the primary analysis for progression-free survival (May 10, 2021), median follow-up was 7·8 months (IQR 4·1-10·6). Median progression-free survival was significantly improved with camrelizumab-rivoceranib versus sorafenib (5·6 months [95% CI 5·5-6·3] vs 3·7 months [2·8-3·7]; hazard ratio [HR] 0·52 [95% CI 0·41-0·65]; one-sided p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between June 28, 2019, and March 24, 2021, 543 patients were randomly assigned to the camrelizumab-rivoceranib (n=272) or sorafenib (n=271) group."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "n": 272,
+          "median": 5.6,
+          "confidenceInterval": {
+            "lower": 5.5,
+            "upper": 6.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "sorafenib",
+          "n": 271,
+          "median": 3.7,
+          "confidenceInterval": {
+            "lower": 2.8,
+            "upper": 3.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 543,
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.8,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 4.1,
+          "upper": 10.6
+        }
+      },
+      "reader": "central"
+    },
+    {
+      "id": "37499670-pfs-hr",
+      "cohort": "p477-cares",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "CARES-310, untreated unresectable or metastatic hepatocellular carcinoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "At the primary analysis for progression-free survival (May 10, 2021), median follow-up was 7·8 months (IQR 4·1-10·6). Median progression-free survival was significantly improved with camrelizumab-rivoceranib versus sorafenib (5·6 months [95% CI 5·5-6·3] vs 3·7 months [2·8-3·7]; hazard ratio [HR] 0·52 [95% CI 0·41-0·65]; one-sided p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between June 28, 2019, and March 24, 2021, 543 patients were randomly assigned to the camrelizumab-rivoceranib (n=272) or sorafenib (n=271) group."
+      },
+      "group": "camrelizumab plus rivoceranib",
+      "referenceGroup": "sorafenib",
+      "measure": "hazard-ratio",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 0.65,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 543,
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.8,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 4.1,
+          "upper": 10.6
+        }
+      },
+      "reader": "central",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided"
+      }
+    },
+    {
+      "id": "37499670-os",
+      "cohort": "p477-cares",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CARES-310, untreated unresectable or metastatic hepatocellular carcinoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "At the interim analysis for overall survival (Feb 8, 2022), median follow-up was 14·5 months (IQR 9·1-18·7). Median overall survival was significantly extended with camrelizumab-rivoceranib versus sorafenib (22·1 months [95% CI 19·1-27·2] vs 15·2 months [13·0-18·5]; HR 0·62 [95% CI 0·49-0·80]; one-sided p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between June 28, 2019, and March 24, 2021, 543 patients were randomly assigned to the camrelizumab-rivoceranib (n=272) or sorafenib (n=271) group."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "n": 272,
+          "median": 22.1,
+          "confidenceInterval": {
+            "lower": 19.1,
+            "upper": 27.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "sorafenib",
+          "n": 271,
+          "median": 15.2,
+          "confidenceInterval": {
+            "lower": 13,
+            "upper": 18.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 543,
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "followUp": {
+        "statistic": "median",
+        "value": 14.5,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.1,
+          "upper": 18.7
+        }
+      },
+      "maturity": {
+        "final": false
+      }
+    },
+    {
+      "id": "37499670-os-hr",
+      "cohort": "p477-cares",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CARES-310, untreated unresectable or metastatic hepatocellular carcinoma",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "At the interim analysis for overall survival (Feb 8, 2022), median follow-up was 14·5 months (IQR 9·1-18·7). Median overall survival was significantly extended with camrelizumab-rivoceranib versus sorafenib (22·1 months [95% CI 19·1-27·2] vs 15·2 months [13·0-18·5]; HR 0·62 [95% CI 0·49-0·80]; one-sided p<0·0001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between June 28, 2019, and March 24, 2021, 543 patients were randomly assigned to the camrelizumab-rivoceranib (n=272) or sorafenib (n=271) group."
+      },
+      "group": "camrelizumab plus rivoceranib",
+      "referenceGroup": "sorafenib",
+      "measure": "hazard-ratio",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "lower": 0.49,
+        "upper": 0.8,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 543,
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "followUp": {
+        "statistic": "median",
+        "value": 14.5,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.1,
+          "upper": 18.7
+        }
+      },
+      "maturity": {
+        "final": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided"
+      }
+    },
+    {
+      "id": "37499670-bp",
+      "cohort": "p477-cares-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related hypertension",
+      "endpointType": "safety",
+      "population": "CARES-310, participants receiving at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "The most common grade 3 or 4 treatment-related adverse events were hypertension (102 [38%] of 272 patients in the camrelizumab-rivoceranib group vs 40 [15%] of 269 patients in the sorafenib group), palmar-plantar erythrodysaesthesia syndrome (33 [12%] vs 41 [15%]), increased aspartate aminotransferase (45 [17%] vs 14 [5%]), and increased alanine aminotransferase (35 [13%] vs eight [3%])."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "percent": 38,
+          "numerator": 102,
+          "denominator": 272
+        },
+        {
+          "group": "sorafenib",
+          "percent": 15,
+          "numerator": 40,
+          "denominator": 269
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-related hypertension during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37499670-hand-foot",
+      "cohort": "p477-cares-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related hand-foot syndrome",
+      "endpointType": "safety",
+      "population": "CARES-310, participants receiving at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "The most common grade 3 or 4 treatment-related adverse events were hypertension (102 [38%] of 272 patients in the camrelizumab-rivoceranib group vs 40 [15%] of 269 patients in the sorafenib group), palmar-plantar erythrodysaesthesia syndrome (33 [12%] vs 41 [15%]), increased aspartate aminotransferase (45 [17%] vs 14 [5%]), and increased alanine aminotransferase (35 [13%] vs eight [3%])."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "percent": 12,
+          "numerator": 33,
+          "denominator": 272
+        },
+        {
+          "group": "sorafenib",
+          "percent": 15,
+          "numerator": 41,
+          "denominator": 269
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-related hand-foot syndrome during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37499670-ast",
+      "cohort": "p477-cares-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related raised aspartate aminotransferase",
+      "endpointType": "safety",
+      "population": "CARES-310, participants receiving at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "The most common grade 3 or 4 treatment-related adverse events were hypertension (102 [38%] of 272 patients in the camrelizumab-rivoceranib group vs 40 [15%] of 269 patients in the sorafenib group), palmar-plantar erythrodysaesthesia syndrome (33 [12%] vs 41 [15%]), increased aspartate aminotransferase (45 [17%] vs 14 [5%]), and increased alanine aminotransferase (35 [13%] vs eight [3%])."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "percent": 17,
+          "numerator": 45,
+          "denominator": 272
+        },
+        {
+          "group": "sorafenib",
+          "percent": 5,
+          "numerator": 14,
+          "denominator": 269
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-related raised aspartate aminotransferase during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37499670-alt",
+      "cohort": "p477-cares-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related raised alanine aminotransferase",
+      "endpointType": "safety",
+      "population": "CARES-310, participants receiving at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "The most common grade 3 or 4 treatment-related adverse events were hypertension (102 [38%] of 272 patients in the camrelizumab-rivoceranib group vs 40 [15%] of 269 patients in the sorafenib group), palmar-plantar erythrodysaesthesia syndrome (33 [12%] vs 41 [15%]), increased aspartate aminotransferase (45 [17%] vs 14 [5%]), and increased alanine aminotransferase (35 [13%] vs eight [3%])."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "percent": 13,
+          "numerator": 35,
+          "denominator": 272
+        },
+        {
+          "group": "sorafenib",
+          "percent": 3,
+          "numerator": 8,
+          "denominator": 269
+        }
+      ],
+      "assessment": "Grade 3 or 4 treatment-related raised alanine aminotransferase during safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37499670-serious",
+      "cohort": "p477-cares-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CARES-310, participants receiving at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "Treatment-related serious adverse events were reported in 66 (24%) patients in the camrelizumab-rivoceranib group and 16 (6%) in the sorafenib group."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The most common grade 3 or 4 treatment-related adverse events were hypertension (102 [38%] of 272 patients in the camrelizumab-rivoceranib group vs 40 [15%] of 269 patients in the sorafenib group), palmar-plantar erythrodysaesthesia syndrome (33 [12%] vs 41 [15%]), increased aspartate aminotransferase (45 [17%] vs 14 [5%]), and increased alanine aminotransferase (35 [13%] vs eight [3%])."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "percent": 24,
+          "numerator": 66,
+          "denominator": 272
+        },
+        {
+          "group": "sorafenib",
+          "percent": 6,
+          "numerator": 16,
+          "denominator": 269
+        }
+      ],
+      "assessment": "Serious treatment-related adverse events during safety follow-up",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "37499670-deaths",
+      "cohort": "p477-cares-safety",
+      "kind": "event-count",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "CARES-310, participants receiving at least one dose",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+        "text": "Treatment-related death occurred in two patients: one patient in the camrelizumab-rivoceranib group (ie, multiple organ dysfunction syndrome) and one patient in the sorafenib group (ie, respiratory failure and circulatory collapse)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The most common grade 3 or 4 treatment-related adverse events were hypertension (102 [38%] of 272 patients in the camrelizumab-rivoceranib group vs 40 [15%] of 269 patients in the sorafenib group), palmar-plantar erythrodysaesthesia syndrome (33 [12%] vs 41 [15%]), increased aspartate aminotransferase (45 [17%] vs 14 [5%]), and increased alanine aminotransferase (35 [13%] vs eight [3%])."
+      },
+      "groups": [
+        {
+          "group": "camrelizumab plus rivoceranib",
+          "events": 1
+        },
+        {
+          "group": "sorafenib",
+          "events": 1
+        }
+      ],
+      "analysisSet": "safety"
+    }
+  ]
+}

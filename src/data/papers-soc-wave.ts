@@ -537,7 +537,7 @@ export const papersSocWave: PaperInput[] = [
     authors: "Baudin E, Goichot B, Berruti A, et al.", paperType: "rct", participants: 78, changedPractice: true,
     findings: ["Progression-free survival at 12 months 36 percent (90% CI 23 to 50) with sunitinib versus 19 percent (11 to 31) with placebo.", "Grade 3 or 4 asthenia 18 versus 3 percent; hypertension 13 versus 10 percent; one drug-related death."],
     whatItMeans: "Sunitinib has the highest level of evidence of any drug for progressive metastatic phaeochromocytoma and paraganglioma, alongside the later approval of belzutifan.",
-    caveats: ["Small phase 2 with a single-arm-style primary endpoint; the placebo arm validated the design rather than providing a formal superiority test."],
+    studyRole: "primary-report", registrations: [{ registry: "ClinicalTrials.gov", id: "NCT01371201", url: "https://clinicaltrials.gov/study/NCT01371201", relation: "primary-study", statedIn: "abstract" }], caveats: ["Abstract only. The full text was not available to us. The abstract reports progression-free survival at one year without a time origin. Patients on placebo could switch treatment.", "Small phase 2 with a single-arm-style primary endpoint; the placebo arm validated the design rather than providing a formal superiority test."],
     links: [{ label: "Lancet 2024", url: "https://doi.org/10.1016/S0140-6736(23)02554-0" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/38402886/" }],
     cancers: ["metastatic-ppgl", "pheochromocytoma-paraganglioma"], drugs: ["sunitinib"], trials: ["firstmappp"], journals: ["lancet"] }),
 

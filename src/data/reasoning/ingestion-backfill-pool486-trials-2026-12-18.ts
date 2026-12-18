@@ -63,9 +63,12 @@ const readings: Reading[] = [
   ["ax-local-median", "ax", pfs, "main", `${ax}, investigators estimated median progression-free survival at 17.2 months (95% CI 13.6 to 24.7) with axitinib and 13.1 months (95% CI 10.9 to 18.6) with placebo, both with octreotide.`],
   ["ax-central-median", "ax", pfs, "central", `${ax}, central reviewers estimated median progression-free survival at 16.6 months (95% CI 13.5 to 24.2) with axitinib and 9.9 months (95% CI 8.2 to 13.9) with placebo, both with octreotide.`],
   ["ax-local-orr", "ax", "objective-response", "response", `${ax}, investigators saw responses in 22 of 126 patients on axitinib and 6 of 130 on placebo, both with octreotide.`],
-  ["ax-central-orr", "ax", "objective-response", "scans", `${ax}, central reviewers saw responses in 15 of 117 patients on axitinib and 4 of 126 on placebo, both with octreotide.`],
+  ["ax-central-orr", "ax", "objective-response", "scans", `${ax}, among patients with available scans, central reviewers saw responses in 15 of 117 patients on axitinib and 4 of 126 on placebo, both with octreotide.`],
   ["ax-local-complete", "ax", "complete-response", "response", `${ax}, investigators saw complete responses in 2 of 126 patients on axitinib and 1 of 130 on placebo, both with octreotide.`],
-  ["ax-central-complete", "ax", "complete-response", "central", `${ax}, central reviewers saw complete responses in 2 of 117 patients on axitinib and 0 of 126 on placebo, both with octreotide.`],
+  ["ax-central-complete", "ax", "complete-response", "central", `${ax}, among patients with available scans, central reviewers saw complete responses in 2 of 117 patients on axitinib and 0 of 126 on placebo, both with octreotide.`],
+  ["ax-any", "ax", "adverse-event", "safety", `${ax}, 96.8% of patients who started axitinib and 95.4% who started placebo had an adverse event. Both groups received octreotide.`],
+  ["ax-serious", "ax", "adverse-event", "safety", `${ax}, 48 patients (38.4%) on axitinib and 30 (23.1%) on placebo had a serious adverse event. Both groups received octreotide.`],
+  ["ax-fatal", "ax", "adverse-event", "safety", `${ax}, investigators judged that treatment might have contributed to one death (0.8%) on axitinib and two (1.5%) on placebo. Both groups received octreotide.`],
   ["ax-stop-all", "ax", "treatment-discontinuation", "stop", `${ax}, 109 of 126 patients assigned axitinib and 110 of 130 assigned placebo alongside octreotide had stopped treatment by the cutoff.`],
   ["ax-stop-related", "ax", "treatment-discontinuation", "stop", `${ax}, treatment-related side effects led 18.3% of the 126 patients assigned axitinib and 3.1% of the 130 assigned placebo to stop treatment. Both arms received octreotide.`],
   ["ax-stop-unrelated", "ax", "treatment-discontinuation", "stop", `${ax}, adverse events judged unrelated to treatment led 6.4% of the 126 patients assigned axitinib and 2.3% of the 130 assigned placebo to stop treatment. Both arms received octreotide.`],
@@ -119,7 +122,10 @@ for (const row of batch["41742206"]) {
 export const pool486 = definePool({
   pool: 486, prefix: "p486-", results: batch, additions, designs, limits, readings,
   rules: {
-    inference: (r, c) => r.groupBasis === "received-treatment" ? "observational-comparison" : DEFAULT_RULES.inference(r, c),
-    kind: (r, c) => r.groupBasis === "received-treatment" ? "prognosis" : DEFAULT_RULES.kind(r, c),
+    // Central response rates exclude patients without scans. Central PFS uses the full trial cohort.
+    inference: (r, c) => r.cohort === "p486-ax-scans" ? "rate-description"
+      : r.groupBasis === "received-treatment" ? "observational-comparison" : DEFAULT_RULES.inference(r, c),
+    kind: (r, c) => r.cohort === "p486-ax-scans" ? "rate"
+      : r.groupBasis === "received-treatment" ? "prognosis" : DEFAULT_RULES.kind(r, c),
   },
 });

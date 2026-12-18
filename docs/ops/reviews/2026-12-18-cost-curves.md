@@ -391,7 +391,7 @@ the build id; that is the proposal in the feedback item. No new threads were lau
 | --- | ---: | ---: | --- |
 | Hosted Convex calls that succeed (overview, entity search, claim search, AI parse) | 0 of 13 | 5 of 5 | up: restored |
 | AI search fallbacks on the TNBC pembrolizumab question | 10 of 10 hard errors | 0 of 2, parsed by the model with 4 filters | restored |
-| `onco.jlast.io` shell and `/build-id.txt` | 200, `2b21bf950` | 200, `2b21bf950`, 5 data commits behind `main` | flat |
+| `onco.jlast.io` shell and `/build-id.txt` | 200, `2b21bf950` | 200, `2b21bf950`, 7 commits behind `main`, none in the Explorer package | flat |
 | `--check` regressions | 4 | the same 4, same values | flat |
 | Full-suite runs | 0 | 0 | at target |
 | Open ops feedback | 2 open, 3 in progress | 2 open, 4 in progress | outage item moved to in progress |

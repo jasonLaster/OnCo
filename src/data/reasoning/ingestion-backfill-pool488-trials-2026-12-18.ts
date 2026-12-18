@@ -97,7 +97,7 @@ const limits = {
 export const pool488 = definePool({
   pool: 488, results: batch, additions, designs, limits,
   rules: {
-    kind: (row, { design }) => design.comparatorKind === "none" ? "rate" : row.endpointType === "safety" ? "safety" : "effect",
+    kind: (row, { design }) => design.comparatorKind === "none" ? "rate" : row.endpointType === "safety" ? "safety" : row.subgroup ? "rate" : "effect",
     inference: (row, { design }) => design.comparatorKind === "none" ? "single-arm" : row.endpointType === "safety" ? "rate-description" : row.subgroup ? "randomized-subgroup" : "randomized-comparison",
     applicability: (row) => {
       const notes: Record<string, string> = {};

@@ -179,6 +179,10 @@ const limits = {
 export const pool487 = definePool({
   pool: 487, results: batch, additions, designs, limits,
   rules: {
+    // The combined survival claims above include whole-trial evidence. An individual
+    // stratum or interaction test only describes the reported comparison.
+    kind: row => row.endpointType === "safety" ? "safety"
+      : row.subgroup || row.kind === "interaction-test" || row.kind === "effect-modification-claim" ? "rate" : "effect",
     applicability(row, context) {
       const notes = DEFAULT_RULES.applicability(row, context);
       if (row.subgroup?.formedAt === "after-randomization") notes["post-randomization"] = context.limit;

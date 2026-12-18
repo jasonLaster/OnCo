@@ -57,7 +57,10 @@ const designs = {
 const limits = {
   aml: "Recruitment stopped early and some patients switched treatment. The weighted analysis accounted for the later maintenance study. The trial enrolled older adults fit for intensive treatment.",
   adjusted: "These secondary models adjusted for other risk factors. Their intervals cross no effect and the paper does not give the fitted sample sizes.",
+  age: "The Results give P = .05 for this subgroup. Figure 3A gives P = .01 for weighted Cox regression. The paper does not explain the difference.",
+  origin: "The Results give P = .05 for this subgroup. Figure 3B gives P = .003 for weighted Cox regression. The paper does not explain the difference.",
   subgroup: "These subgroup estimates are less precise. A difference in statistical significance between groups does not establish a difference in treatment effect.",
+  induction: "The protocol counted deaths from the first dose. Ten participants never started induction and the paper gives no separate denominator for this outcome.",
   safety: "The safety analysis covers patients assessed in that treatment phase. Only some patients reached consolidation.",
   remission: "Only patients who responded entered this analysis. The groups may differ after induction, and the paper does not give the exact analysis count.",
   mrd: "Remission samples were optional. Residual disease was measured after treatment and other differences could explain some of the association.",
@@ -73,7 +76,9 @@ const pr = "In PROSPER, among people taking enzalutamide for non-metastatic cast
 export const pool489 = definePool({
   pool: 489, prefix: "p489-", results: batch, additions, designs, limits,
   rules: {
-    kind: (r, c) => c.design.comparatorKind === "observation" ? "prognosis" : r.endpointType === "safety" ? "safety" : "effect",
+    kind: (r, c) => c.design.comparatorKind === "observation" ? "prognosis"
+      : r.endpointType === "safety" ? "safety"
+      : r.subgroup || r.timeOrigin === "first-response" ? "rate" : "effect",
     inference: (r, c) => c.design.comparatorKind === "observation" ? "prognostic-association" : r.endpointType === "safety" ? "rate-description" : r.timeOrigin === "first-response" ? "observational-comparison" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
   },
   readings: [
@@ -84,11 +89,11 @@ export const pool489 = definePool({
     ["aml-os-5", "aml", "overall-survival", "aml", `${a} had estimated five-year survival of 11.9% versus 16.1% among 727 participants.`],
     ["aml-os-adjusted", "aml", "overall-survival", "adjusted", `${a} had an adjusted hazard ratio for death of 1.11 (95% CI 0.92 to 1.35).`],
     ["aml-os-hct", "aml", "overall-survival", "adjusted", `${a} had a hazard ratio for death of 1.077 (95% CI 0.901 to 1.288) after adjustment including transplantation.`],
-    ["aml-os-denovo", "denovo", "overall-survival", "subgroup", `${a} had a hazard ratio for death of 1.27 (95% CI 1.0 to 1.6) in the de novo subgroup.`],
-    ["aml-os-age", "aml", "overall-survival", "subgroup", `${a} had a hazard ratio for death of 1.27 (95% CI 1.0 to 1.63) in the subgroup aged 60 to 69.`],
+    ["aml-os-denovo", "denovo", "overall-survival", "origin", `${a} had a hazard ratio for death of 1.27 (95% CI 1.0 to 1.6) in the de novo subgroup.`],
+    ["aml-os-age", "aml", "overall-survival", "age", `${a} had a hazard ratio for death of 1.27 (95% CI 1.0 to 1.63) in the subgroup aged 60 to 69.`],
     ["aml-os-int", "aml", "overall-survival", "subgroup", `${a} had a hazard ratio for death of 1.4 (95% CI 1.1 to 1.8) in the intermediate cytogenetic risk group.`],
     ["aml-cr", "aml", "complete-response", "aml", `${a} had complete remission in 165 of 364 versus 162 of 363 cases.`],
-    ["aml-im", "aml", "early-death", "aml", `${a} had the same 30-day induction mortality of 8.5% in both groups among 727 participants.`],
+    ["aml-im", "aml", "early-death", "induction", `${a} had the same reported mortality of 8.5% within 30 days of the first dose in both groups.`],
     ["aml-ae-ind", "aml", "adverse-event", "safety", "In E2906 for newly diagnosed acute myeloid leukaemia, grade 4 to 5 non-haematological toxicity during induction affected 18% of 360 receiving clofarabine versus 27% of 356 receiving daunorubicin and cytarabine."],
     ["aml-ae-con", "consolidation", "adverse-event", "safety", "In E2906 for acute myeloid leukaemia in remission, grade 4 to 5 non-haematological toxicity during consolidation affected 7% of 148 receiving clofarabine versus 21% of 170 receiving high-dose cytarabine."],
     ["aml-dfs-adjusted", "aml", "disease-free-survival", "remission", `${a} had an adjusted hazard ratio for relapse or death after response of 1.178 (95% CI 0.876 to 1.583).`],

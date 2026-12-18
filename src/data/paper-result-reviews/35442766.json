@@ -1,0 +1,35 @@
+{
+  "pmid": "35442766",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Investigator-chosen chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chemotherapy",
+      "evidence": "Patients and methods In this open-label phase III clinical study, patients with advanced or metastatic ESCC, whose tumor progressed after first-line systemic treatment, were randomly assigned (1:1) to receive intravenous tislelizumab, an anti-programmed cell death protein 1 antibody, 200 mg every 3 weeks or chemotherapy (investigator's choice of paclitaxel, docetaxel, or irinotecan)."
+    },
+    "Tislelizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "tislelizumab",
+      "evidence": "Patients and methods In this open-label phase III clinical study, patients with advanced or metastatic ESCC, whose tumor progressed after first-line systemic treatment, were randomly assigned (1:1) to receive intravenous tislelizumab, an anti-programmed cell death protein 1 antibody, 200 mg every 3 weeks or chemotherapy (investigator's choice of paclitaxel, docetaxel, or irinotecan)."
+    }
+  },
+  "endpoints": {
+    "Subsequent anti-PD-1 or anti-PD-L1 therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "In total, 11 patients (4.3%) versus 55 patients (21.5%) in the tislelizumab and chemotherapy arms, respectively, had received anti–PD-1 or anti–PD-L1 therapy after discontinuation of study treatment"
+    },
+    "Treatment-related anaemia, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TRAEs with tislelizumab were increased aspartate aminotransferase (11.4%), anemia (11.0%), and hypothyroidism (10.2%). The most common TRAEs with chemotherapy were decreased white blood cell count (40.8%), decreased neutrophil count (39.2%), and anemia (34.6%)."
+    },
+    "Deaths attributed to treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Deaths attributed to TRAEs were reported for 5 (2.0%) patients in the tislelizumab arm versus 7 (2.9%) patients in the chemotherapy arm."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "pmid": "28379796",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "RVD with upfront transplant": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "transplant group",
+      "evidence": "We randomly assigned 700 patients to the RVD group (eight cycles; 350 patients) or to the transplant group (three cycles of RVD, followed by high-dose melphalan plus stem cell transplantation, followed by two additional cycles of RVD; 350 patients)."
+    },
+    "RVD without upfront transplant": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "RVD group",
+      "evidence": "We randomly assigned 700 patients to the RVD group (eight cycles; 350 patients) or to the transplant group (three cycles of RVD, followed by high-dose melphalan plus stem cell transplantation, followed by two additional cycles of RVD; 350 patients)."
+    },
+    "MRD negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "MRD positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    }
+  },
+  "endpoints": {
+    "Blood and lymphatic system disorders of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood and lymphatic system disorders"
+    },
+    "Neutropenia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "Febrile neutropenia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutopenia"
+    },
+    "Thrombocytopenia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Gastrointestinal disorders of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Gastrointestinal disorders"
+    },
+    "Infections of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infections"
+    },
+    "Sepsis of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Sepsis"
+    },
+    "Peripheral neuropathy of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Peripheral neuropathy"
+    },
+    "Transplant-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the transplant group, 39 patients (11%) discontinued treatment because of adverse events, and four transplant-related deaths occurred."
+    }
+  }
+}

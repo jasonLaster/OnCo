@@ -1,0 +1,68 @@
+{
+  "pmid": "23069814",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Compounded mechlorethamine ointment": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "compounded ointment",
+      "evidence": "DESIGN Randomized, controlled, observer-blinded, multicenter trial comparing mechlorethamine, 0.02%, gel with mechlorethamine, 0.02%, compounded ointment."
+    },
+    "Mechlorethamine gel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "gel",
+      "evidence": "DESIGN Randomized, controlled, observer-blinded, multicenter trial comparing mechlorethamine, 0.02%, gel with mechlorethamine, 0.02%, compounded ointment."
+    }
+  },
+  "endpoints": {
+    "Confirmed response of index skin lesions by CAILS": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The overall RR (CR and PR) of the 0.02% MCH gel was 59% compared to 48% for the compounded 0.02% MCH ointment, as measured by the primary efficacy endpoint (CAILS) within the ITT population."
+    },
+    "Time to first confirmed CAILS response": {
+      "decision": "none"
+    },
+    "Whole-skin response by mSWAT": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "CAILS and mSWAT scores were calculated at baseline (day 1) and each study visit the response was determined using standard oncology criteria for complete response (CR: 100% improvement with score = 0), partial response (PR: ≥50% to <100% reduction from baseline score) and stable disease (SD: <50% reduction from baseline score)."
+    },
+    "Skin irritation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin irritation"
+    },
+    "Pruritus": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritus"
+    },
+    "Erythema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Erythema"
+    },
+    "Contact dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dermatitis contact"
+    },
+    "Skin hyperpigmentation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin hyperpigmentation"
+    },
+    "Folliculitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Folliculitis"
+    },
+    "Withdrawal for treatment-limiting skin adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "However, there was no difference between the two treatment arms with respect to the number of patients withdrawn from the trial due to protocol defined treatment limiting skin AE: 26/128 (20.3%) on MCH gel vs. 22/127 (17.3%) on MCH ointment, p=0.631."
+    }
+  }
+}

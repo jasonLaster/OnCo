@@ -1,0 +1,80 @@
+{
+  "pmid": "42425121",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Pirtobrutinib plus venetoclax and rituximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pirtobrutinib plus VR",
+      "evidence": "Enrolled patients were randomly assigned (1:1) using an interactive web-based randomisation system, stratified by del(17p) status and previous exposure to covalent BTK inhibitors, and assigned to receive either pirtobrutinib plus VR (PVR) or VR."
+    },
+    "Venetoclax and rituximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "VR",
+      "evidence": "Enrolled patients were randomly assigned (1:1) using an interactive web-based randomisation system, stratified by del(17p) status and previous exposure to covalent BTK inhibitors, and assigned to receive either pirtobrutinib plus VR (PVR) or VR."
+    },
+    "Venetoclax plus rituximab": {
+      "decision": "same-as",
+      "sameAs": "Venetoclax and rituximab",
+      "evidence": "Enrolled patients were randomly assigned (1:1) using an interactive web-based randomisation system, stratified by del(17p) status and previous exposure to covalent BTK inhibitors, and assigned to receive either pirtobrutinib plus VR (PVR) or VR."
+    }
+  },
+  "endpoints": {
+    "Tumour lysis syndrome of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "the rate of tumour lysis syndrome of grade 3 or higher was lower in the PVR group (1%; three of 316) than in the VR group (4%; 12 of 311)."
+    },
+    "Atrial fibrillation or flutter of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rates of atrial fibrillation or flutter of any grade were low (11 [3%] of 316 patients in the PVR group vs eight [3%] of 311 patients in the VR group)."
+    },
+    "Time to next treatment for CLL or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "TTNT favoured PVR (HR, 0.498 [95% CI, 0.352 to 0.704; P < 0.0001], Figure 3D) with the median TTNT not reached for either arm."
+    },
+    "Undetectable residual disease at a sensitivity of one in ten thousand": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "In the intention-to-treat population, EOT uMRD4 rates were 32% (101/321) with PVR and 22% (71/318) with VR. The high proportion of patients without evaluable samples at EOT (405/639, 63%) limits the interpretation of these rates."
+    },
+    "Stopping the regimen because of a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinuation of treatment regimen due to TEAE deemed related to any of the study drugs by the investigator was reported in 5%, n=17/316 of patients who received PVR and 5%, n=16/311 of patients who received VR (Supplemental Table 8)."
+    },
+    "Fatal treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 5 treatment-related TEAEs occurred in 1/316 patient on PVR (septic shock) and 4/311 patients on VR (sepsis, septic shock, COVID-19 pneumonia, general physical health deterioration; n=1 each)."
+    },
+    "Grade 3 or higher infections": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infections were reported in 79%, n=249/316 of patients in the PVR arm and 72%, n=224/311 in VR arm (grade ≥3, 34%, n=107/316 vs 23%, n=72/311)."
+    },
+    "Grade 3 or higher pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 was the most frequently occurring infection in patients and was mostly low grade (any grade: 31%, n=98/316 vs 26%, n=80/311; grade ≥3: 5%, n=17/316 vs 4%, n=12/311 for PVR vs VR), while pneumonia was the most frequent grade 3 or higher infection in both arms (any grade: 18%, n=56/316 vs 15%, n=46/311; grade ≥3: 11%, n=35/316 vs 7%, n=23/311 for PVR vs VR; Supplemental Table 6)."
+    },
+    "Grade 3 or higher neutropenia events including related terms": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia events occurred in 61%, n=194/316 and 54%, n=168/311 (grade ≥3, 50%, n=159/316 vs 44%, n=136/311) of patients, including febrile neutropenia in 3%, n=8/316 and 4%, n=11/311 (grade ≥3, 2%, n=7/316 vs 4%, n=11/311) in the PVR and VR arms, respectively."
+    },
+    "Grade 3 or higher febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia events occurred in 61%, n=194/316 and 54%, n=168/311 (grade ≥3, 50%, n=159/316 vs 44%, n=136/311) of patients, including febrile neutropenia in 3%, n=8/316 and 4%, n=11/311 (grade ≥3, 2%, n=7/316 vs 4%, n=11/311) in the PVR and VR arms, respectively."
+    },
+    "Grade 3 or higher haemorrhage": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemorrhage was reported in 14%, n=45/316 vs 11%, n=33/311 (grade ≥3, 3%, n=9/316 vs 3%, n=8/311) of patients for PVR vs VR, respectively."
+    }
+  }
+}

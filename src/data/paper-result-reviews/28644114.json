@@ -1,0 +1,40 @@
+{
+  "pmid": "28644114",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Midostaurin plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "midostaurin",
+      "evidence": "Patients were randomly assigned to receive standard chemotherapy (induction therapy with daunorubicin and cytarabine and consolidation therapy with high-dose cytarabine) plus either midostaurin or placebo; those who were in remission after consolidation therapy entered a maintenance phase in which they received either midostaurin or placebo."
+    },
+    "Placebo plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Patients were randomly assigned to receive standard chemotherapy (induction therapy with daunorubicin and cytarabine and consolidation therapy with high-dose cytarabine) plus either midostaurin or placebo; those who were in remission after consolidation therapy entered a maintenance phase in which they received either midostaurin or placebo."
+    }
+  },
+  "endpoints": {
+    "Severe adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The rate of severe adverse events was similar in the two groups."
+    },
+    "Protocol-specified complete remission": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "The rate of complete remission was 58.9% (95% CI, 53.6 to 64.0) in the midostaurin group and 53.5% (95% CI, 48.2 to 58.8) in the placebo group (P = 0.15 by Fisher's exact test) (Table 3)."
+    },
+    "Grade 3 or higher anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The rate of grade 3, 4, or 5 anemia was higher in the midostaurin group than in the placebo group (92.7% vs. 87.8%, P = 0.03), as was the rate of grade 3, 4, or 5 rash (14.1% vs. 7.6%, P = 0.008)."
+    },
+    "Grade 3 or higher rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The rate of grade 3, 4, or 5 anemia was higher in the midostaurin group than in the placebo group (92.7% vs. 87.8%, P = 0.03), as was the rate of grade 3, 4, or 5 rash (14.1% vs. 7.6%, P = 0.008)."
+    }
+  }
+}

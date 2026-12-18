@@ -1,0 +1,45 @@
+{
+  "pmid": "37404773",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Obinutuzumab-based immunochemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "obinutuzumab",
+      "evidence": "Overall, 1202 patients with FL were randomized 1:1 to obinutuzumab- or rituximab-based immunochemotherapy followed by maintenance with the same antibody for up to 2 years."
+    },
+    "Obinutuzumab with chemotherapy": {
+      "decision": "same-as",
+      "sameAs": "Obinutuzumab-based immunochemotherapy",
+      "evidence": "Overall, 1202 patients with FL were randomized 1:1 to obinutuzumab- or rituximab-based immunochemotherapy followed by maintenance with the same antibody for up to 2 years."
+    },
+    "Rituximab-based immunochemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "rituximab",
+      "evidence": "Overall, 1202 patients with FL were randomized 1:1 to obinutuzumab- or rituximab-based immunochemotherapy followed by maintenance with the same antibody for up to 2 years."
+    },
+    "Rituximab with chemotherapy": {
+      "decision": "same-as",
+      "sameAs": "Rituximab-based immunochemotherapy",
+      "evidence": "Overall, 1202 patients with FL were randomized 1:1 to obinutuzumab- or rituximab-based immunochemotherapy followed by maintenance with the same antibody for up to 2 years."
+    }
+  },
+  "endpoints": {
+    "Time to next antilymphoma treatment": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "At 7 years, 74.1% of patients in the obinutuzumab arm and 65.4% in the rituximab arm were alive and had not yet started their next antilymphoma treatment (HR, 0.71 [95% CI, 0.58-0.87]; P = 0.001). At the data cutoff, 369 patients had started their next antilymphoma treatment (160 in the obinutuzumab arm and 209 in the rituximab arm; Table 1; Figure 2C)."
+    },
+    "Grade 3–5 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3–5 AEs were neutropenia (obinutuzumab versus rituximab arm, 46.7% versus 40.4%), leukopenia (8.9% versus 9.7%), and febrile neutropenia (7.6% versus 4.7%; Suppl. Table S4)."
+    },
+    "Grade 3–5 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3–5 AEs were neutropenia (obinutuzumab versus rituximab arm, 46.7% versus 40.4%), leukopenia (8.9% versus 9.7%), and febrile neutropenia (7.6% versus 4.7%; Suppl. Table S4)."
+    }
+  }
+}

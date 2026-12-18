@@ -1,0 +1,112 @@
+{
+  "pmid": "35947804",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Lenalidomide with rituximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "R2",
+      "evidence": "Patients were randomly assigned 1:1 to receive R2 or R-chemo (investigator's choice of rituximab + cyclophosphamide, doxorubicin, vincristine, and prednisone, rituximab + bendamustine, or rituximab + cyclophosphamide, vincristine, and prednisone), followed by maintenance rituximab."
+    },
+    "R-CHOP": {
+      "decision": "not-an-arm"
+    },
+    "R-CVP": {
+      "decision": "not-an-arm"
+    },
+    "Rituximab plus bendamustine": {
+      "decision": "not-an-arm"
+    },
+    "Rituximab with chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "R-chemo",
+      "evidence": "Patients were randomly assigned 1:1 to receive R2 or R-chemo (investigator's choice of rituximab + cyclophosphamide, doxorubicin, vincristine, and prednisone, rituximab + bendamustine, or rituximab + cyclophosphamide, vincristine, and prednisone), followed by maintenance rituximab."
+    }
+  },
+  "endpoints": {
+    "Confirmed or unconfirmed complete response": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "The results for the coprimary end points (CR/CRu and PFS on the basis of IRC) were similar to those of the first analysis. Overall response rate (ORR) in the R2 and R-chemo groups was 61% and 65% with CR/CRu rates of 48% and 53% (P = .10), respectively (Table 2)."
+    },
+    "Premature treatment discontinuation": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Five hundred seven (99%) R2 and 503 (97%) R-chemo patients received ≥ 1 dose of study drug, and 350 (69%) and 357 (71%) patients have completed the full 120 weeks of treatment, respectively (Fig 1). Premature treatment discontinuations occurred in 157 R2 (31%) and 146 (29%) R-chemo patients, most commonly for progressive disease (R2 = 64 and R-chemo = 71) and toxicity (R2 = 44 and R-chemo = 16)."
+    },
+    "Treatment discontinuation for progressive disease": {
+      "decision": "none"
+    },
+    "Progression or relapse within 24 months": {
+      "decision": "none"
+    },
+    "Additional treatment after relapse": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "Additional treatment was provided to 206 patients after relapse (R2 = 107 and R-chemo = 99; Data Supplement). ORR in those patients was 61% and 59% in the R2 and R-chemo groups, respectively, with respective CR/CRu rates of 37% and 45% (Data Supplement). Survival after progression did not differ significantly between groups (Data Supplement)."
+    },
+    "Confirmed or unconfirmed complete response to subsequent treatment": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "ORR in those patients was 61% and 59% in the R2 and R-chemo groups, respectively, with respective CR/CRu rates of 37% and 45% (Data Supplement)."
+    },
+    "Histological transformation": {
+      "decision": "none"
+    },
+    "Cumulative incidence of histological transformation": {
+      "decision": "none"
+    },
+    "Second primary malignancies": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Patients with second primary malignancies increased from 38 (7%) in 2017 to 57 (11%) in 2020 in the R2 group and 48 (10%) to 67 (13%) in the R-chemo group (P = .34, Data Supplement)."
+    },
+    "Deaths": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+    },
+    "Deaths during treatment": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+    },
+    "Deaths from lymphoma": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+    },
+    "Deaths from cardiac disorders": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+    },
+    "Time to next lymphoma treatment": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "Similarly, event-free survival and time to next antilymphoma treatment did not differ significantly between the groups (Data Supplement)."
+    },
+    "Survival after progression": {
+      "decision": "none"
+    },
+    "Annual transformation rate": {
+      "decision": "none"
+    },
+    "New grade 5 treatment-emergent events from chronic obstructive pulmonary disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fifteen patients (v 12 patients in 2017) reported ≥ 1 grade 5 treatment emergent adverse event: nine (v six reported in 2017) in the R2 group and six patients (no change) in the R-chemo group. New grade 5 treatment emergent adverse events included chronic obstructive pulmonary disease (n = 1) and adenocarcinoma of the colon (n = 2)."
+    },
+    "New grade 5 treatment-emergent events from colon adenocarcinoma": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fifteen patients (v 12 patients in 2017) reported ≥ 1 grade 5 treatment emergent adverse event: nine (v six reported in 2017) in the R2 group and six patients (no change) in the R-chemo group. New grade 5 treatment emergent adverse events included chronic obstructive pulmonary disease (n = 1) and adenocarcinoma of the colon (n = 2)."
+    },
+    "Deaths from other causes": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+    }
+  }
+}

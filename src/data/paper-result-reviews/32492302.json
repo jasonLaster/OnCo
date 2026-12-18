@@ -1,0 +1,38 @@
+{
+  "pmid": "32492302",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "LMB chemotherapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "LMB chemotherapy",
+      "evidence": "We conducted an open-label, international, randomized, phase 3 trial involving patients younger than 18 years of age with high-risk, mature B-cell non-Hodgkin's lymphoma (stage III with an elevated lactate dehydrogenase level or stage IV) or acute leukemia to compare the addition of six doses of rituximab to standard lymphomes malins B (LMB) chemotherapy with standard LMB chemotherapy alone."
+    },
+    "Rituximab plus LMB chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "rituximab",
+      "evidence": "We conducted an open-label, international, randomized, phase 3 trial involving patients younger than 18 years of age with high-risk, mature B-cell non-Hodgkin's lymphoma (stage III with an elevated lactate dehydrogenase level or stage IV) or acute leukemia to compare the addition of six doses of rituximab to standard lymphomes malins B (LMB) chemotherapy with standard LMB chemotherapy alone."
+    }
+  },
+  "endpoints": {
+    "First event in the event-free survival analysis": {
+      "decision": "none"
+    },
+    "Febrile neutropenia of grade 4 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "Stomatitis of grade 4 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Stomatitis"
+    },
+    "Infection of grade 4 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection"
+    }
+  }
+}

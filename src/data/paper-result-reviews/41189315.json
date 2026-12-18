@@ -1,0 +1,38 @@
+{
+  "pmid": "41189315",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "R-MPV-A": {
+      "decision": "same-as",
+      "sameAs": "R-MPV-A alone",
+      "evidence": "Patients were randomized to receive R-MPV-A alone (Chemo arm) or combined with LD-WBRT (ChemoRT arm), given at 2,340 cGy (180cGy X13)."
+    },
+    "R-MPV-A alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Chemo arm",
+      "evidence": "Patients were randomized to receive R-MPV-A alone (Chemo arm) or combined with LD-WBRT (ChemoRT arm), given at 2,340 cGy (180cGy X13)."
+    },
+    "R-MPV-A with low-dose radiation": {
+      "decision": "same-as",
+      "sameAs": "R-MPV-A with low-dose whole-brain radiotherapy",
+      "evidence": "Patients were randomized to receive R-MPV-A alone (Chemo arm) or combined with LD-WBRT (ChemoRT arm), given at 2,340 cGy (180cGy X13)."
+    },
+    "R-MPV-A with low-dose whole-brain radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ChemoRT arm",
+      "evidence": "Patients were randomized to receive R-MPV-A alone (Chemo arm) or combined with LD-WBRT (ChemoRT arm), given at 2,340 cGy (180cGy X13)."
+    }
+  },
+  "endpoints": {
+    "Change in delayed verbal recall over time": {
+      "decision": "none"
+    },
+    "Clinical neurotoxicity with severe neurological symptoms": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "For this purpose, neurotoxicity was defined as clinical development of severe neurologic symptoms (cognitive deterioration, gait ataxia and psychomotor slowness), as compared to baseline post-treatment evaluation. Based on this assessment, the estimated cumulative incidence of neurotoxiticy at 3 years was 11.9% (95% CI: 4.3–23.8%) in the ChemoRT and 9.2% (95% CI: 2.9–20.1%) in the Chemo arm, with no statistically significant differences (HR=1.45, 95% CI: 0.47–4.51; Gray’s test: p=0.53)."
+    }
+  }
+}

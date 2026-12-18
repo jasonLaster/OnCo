@@ -1,0 +1,65 @@
+{
+  "pmid": "33382529",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Higher dose": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "high dose",
+      "evidence": "Patients were randomized to receive either 100 × 106 (low dose, n = 27) or 150 × 106 (high dose, n = 32) CAR+ T-cells as a single infusion following lymphodepleting chemotherapy (fludarabine 25 mg/m2 and cyclophosphamide 250 mg/m2 daily × 3), and then, monitored for efficacy and safety outcomes and pharmacokinetics."
+    },
+    "Lower dose": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "low dose",
+      "evidence": "Patients were randomized to receive either 100 × 106 (low dose, n = 27) or 150 × 106 (high dose, n = 32) CAR+ T-cells as a single infusion following lymphodepleting chemotherapy (fludarabine 25 mg/m2 and cyclophosphamide 250 mg/m2 daily × 3), and then, monitored for efficacy and safety outcomes and pharmacokinetics."
+    }
+  },
+  "endpoints": {
+    "Cytokine release syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cytokine release syndrome"
+    },
+    "Grade 3 cytokine release syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cytokine release syndrome"
+    },
+    "Grade 4 cytokine release syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cytokine release syndrome"
+    },
+    "Neurotoxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neurotoxicity"
+    },
+    "Grade 3 neurotoxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neurotoxicity"
+    },
+    "Infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection"
+    },
+    "Grade 3 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia, n (%)"
+    },
+    "Cytokine release syndrome by dose": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "CRS, n (%)"
+    },
+    "Neurotoxicity by dose": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neurotoxicity, n (%)"
+    }
+  }
+}

@@ -1,0 +1,1238 @@
+{
+  "pmid": "40311141",
+  "reviewedBy": "gpt-6.3-astra",
+  "endpoints": {
+    "Severe infections": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade ≥3 infections occurred in 41.1% of patients with acalabrutinib versus 34.0% with placebo"
+    },
+    "High-grade adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 3 or greater adverse events were reported in 88.9% and 88.2% in the acalabrutinib and placebo arms, respectively."
+    },
+    "Induction completion": {
+      "decision": "none"
+    },
+    "Rituximab maintenance completion": {
+      "decision": "none"
+    },
+    "Study drug discontinuation": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Overall, 202 patients (67.6%) discontinued acalabrutinib and 219 patients (73.2%) discontinued placebo, with the most common reasons being adverse events (43.1% and 31.4%, respectively) and PD (12.4% and 28.8%, respectively; Fig 1)."
+    },
+    "Discontinuation for progression": {
+      "decision": "none"
+    },
+    "Progression or death": {
+      "decision": "none"
+    },
+    "Deaths from progression": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Because of disease progression"
+    },
+    "Deaths from adverse events within 30 days after the last dose": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "≤30 days after last dose because of adverse events"
+    },
+    "Deaths from adverse events more than 30 days after the last dose": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": ">30 days after last dose because of adverse events"
+    },
+    "Deaths from other causes": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Other includes fatal adverse events occurring >30 days after last study drug dose AND not considered treatment-related."
+    },
+    "Deaths with unknown cause": {
+      "decision": "none"
+    },
+    "Deaths from adverse events including crossover": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The cause of death was disease progression in 30 (10%) versus 43 (14.4%) and adverse events in 46 (15.4%) and 41 (13.7%) in the acalabrutinib and placebo arms, respectively (Table 2); 11 of the 43 deaths in the placebo arm because of disease progression occurred within the first 6 months of the study."
+    },
+    "Deaths from COVID-19 including crossover": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "This trial was conducted during the COVID-19 pandemic; in total, 33 patients from the acalabrutinib arm and 26 patients from the placebo arm died as a consequence of COVID-19 disease."
+    },
+    "Subsequent BTK inhibitor among patients receiving further therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "≥1 Bruton tyrosine kinase inhibitor as subsequent treatmenta"
+    },
+    "Subsequent BTK inhibitor": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Of the 137 PFS events in the placebo arm, 99 were PD per the independent review committee. Of these 99 progressors, 75 (75.8%) received at least one subsequent anticancer therapy, and among these 75, 68 (90.7%) received BTKis."
+    },
+    "Patients who crossed over to acalabrutinib": {
+      "decision": "none"
+    },
+    "Patients who switched to a BTK inhibitor outside the study": {
+      "decision": "none"
+    },
+    "Grade 3 or higher infections adjusted for exposure": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade ≥3 infections occurred in 41.1% of patients with acalabrutinib versus 34.0% with placebo; however, differences were attenuated when adjusted for treatment exposure (17.4 v 16.0 per 100 patient-years)."
+    },
+    "Fatal COVID-19 within 30 days of the last dose": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adverse events with a fatal outcome within 30 days after the last dose were reported in 36 (12.1%) patients in the acalabrutinib arm and 30 (10.1%) patients in the placebo arm (Appendix Table A8). Among these fatal events, COVID-19 disease accounted for 24 (8.1%) patients in the acalabrutinib arm and 16 (5.4%) patients in the placebo arm."
+    },
+    "Fatal COVID-19 more than 30 days after the last dose": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In addition, fatal adverse events occurring beyond 30 days after the last dose were reported in 10 (3.4%) patients in the acalabrutinib arm and eight (2.7%) patients in the placebo arm, with fatal COVID-19 events documented in four patients in each arm."
+    },
+    "Progressions among progression-free survival events": {
+      "decision": "none"
+    },
+    "Deaths from progression within six months among deaths from progression": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "The cause of death was disease progression in 30 (10%) versus 43 (14.4%) and adverse events in 46 (15.4%) and 41 (13.7%) in the acalabrutinib and placebo arms, respectively (Table 2); 11 of the 43 deaths in the placebo arm because of disease progression occurred within the first 6 months of the study."
+    },
+    "Second-line BTK inhibitor use among deceased patients": {
+      "decision": "none"
+    },
+    "Subsequent treatment with a BTK inhibitor": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "All subsequent treatment regimensb"
+    },
+    "Subsequent treatment with chemotherapy-based treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "All subsequent treatment regimensb"
+    },
+    "Subsequent treatment with targeted or immune therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "All subsequent treatment regimensb"
+    },
+    "Subsequent treatment with other therapies": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "All subsequent treatment regimensb"
+    },
+    "Subsequent acalabrutinib among patients receiving further treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "≥1 Bruton tyrosine kinase inhibitor as subsequent treatmenta"
+    },
+    "Subsequent ibrutinib among patients receiving further treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "≥1 Bruton tyrosine kinase inhibitor as subsequent treatmenta"
+    },
+    "Subsequent nemtabrutinib among patients receiving further treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "≥1 Bruton tyrosine kinase inhibitor as subsequent treatmenta"
+    },
+    "Subsequent pirtobrutinib among patients receiving further treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "≥1 Bruton tyrosine kinase inhibitor as subsequent treatmenta"
+    },
+    "Subsequent zanubrutinib among patients receiving further treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "≥1 Bruton tyrosine kinase inhibitor as subsequent treatmenta"
+    },
+    "Grade 1 ventricular arrhythmia among ventricular tachyarrhythmias": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Consists of ventricular arrhythmia (n = 2, grade 1), ventricular extrasystoles (n = 2, grade 1; n = 2, grade 2), and ventricular tachycardia (n = 1, grade 1)."
+    },
+    "Grade 1 ventricular extrasystoles among ventricular tachyarrhythmias": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Consists of ventricular arrhythmia (n = 2, grade 1), ventricular extrasystoles (n = 2, grade 1; n = 2, grade 2), and ventricular tachycardia (n = 1, grade 1)."
+    },
+    "Grade 2 ventricular extrasystoles among ventricular tachyarrhythmias": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Consists of ventricular arrhythmia (n = 2, grade 1), ventricular extrasystoles (n = 2, grade 1; n = 2, grade 2), and ventricular tachycardia (n = 1, grade 1)."
+    },
+    "Grade 1 ventricular tachycardia among ventricular tachyarrhythmias": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Consists of ventricular arrhythmia (n = 2, grade 1), ventricular extrasystoles (n = 2, grade 1; n = 2, grade 2), and ventricular tachycardia (n = 1, grade 1)."
+    },
+    "Grade 2 ventricular arrhythmia among ventricular tachyarrhythmias": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Consists of ventricular arrhythmia (n = 1, grade 1; n = 1, grade 2), ventricular extrasystoles (n = 3, grade 1; n = 1, grade 2), and ventricular tachycardia (n = 1, grade 2)."
+    },
+    "Grade 2 ventricular tachycardia among ventricular tachyarrhythmias": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Consists of ventricular arrhythmia (n = 1, grade 1; n = 1, grade 2), ventricular extrasystoles (n = 3, grade 1; n = 1, grade 2), and ventricular tachycardia (n = 1, grade 2)."
+    },
+    "any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any treatment-emergent adverse event"
+    },
+    "COVID-19-related events, any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19–Related Adverse Events"
+    },
+    "COVID-19-related events, grade 3 or higher adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19–Related Adverse Events"
+    },
+    "COVID-19-related events, grade 5 adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19–Related Adverse Events"
+    },
+    "COVID-19-related events, serious adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19–Related Adverse Events"
+    },
+    "COVID-19-related events, grade 3 or higher serious adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19–Related Adverse Events"
+    },
+    "discontinuation of acalabrutinib or placebo for adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "COVID-19-related events, discontinuation of acalabrutinib or placebo for adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Grade 3 or greater COVID-19–related adverse events, including those leading to treatment discontinuation and death, were more frequent in the acalabrutinib arm."
+    },
+    "nausea (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea"
+    },
+    "nausea (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea"
+    },
+    "neutropenia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "neutropenia (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "diarrhea (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea"
+    },
+    "diarrhea (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea"
+    },
+    "COVID-19 disease (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 disease"
+    },
+    "COVID-19 disease (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 disease"
+    },
+    "headache (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Headache"
+    },
+    "headache (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Headache"
+    },
+    "fatigue (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "fatigue (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "pyrexia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pyrexia"
+    },
+    "pyrexia (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pyrexia"
+    },
+    "cough (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough"
+    },
+    "cough (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough"
+    },
+    "vomiting (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting"
+    },
+    "vomiting (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting"
+    },
+    "constipation (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "constipation (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "anemia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "anemia (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "rash (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash"
+    },
+    "rash (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash"
+    },
+    "infusion-related reaction (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infusion-related reaction"
+    },
+    "infusion-related reaction (grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infusion-related reaction"
+    },
+    "blood and lymphatic system disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood and lymphatic system disorders"
+    },
+    "blood and lymphatic system disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood and lymphatic system disorders"
+    },
+    "neutropenia (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "anemia (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "thrombocytopenia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "thrombocytopenia (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "cardiac disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac disorders"
+    },
+    "cardiac disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac disorders"
+    },
+    "ear and labyrinth disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Ear and labyrinth disorders"
+    },
+    "ear and labyrinth disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Ear and labyrinth disorders"
+    },
+    "endocrine disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Endocrine disorders"
+    },
+    "endocrine disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Endocrine disorders"
+    },
+    "eye disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Eye disorders"
+    },
+    "eye disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Eye disorders"
+    },
+    "GI disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "GI disorders"
+    },
+    "GI disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "GI disorders"
+    },
+    "nausea (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea"
+    },
+    "diarrhea (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea"
+    },
+    "vomiting (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting"
+    },
+    "constipation (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "general disorders and administration site conditions (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "General disorders and administration site conditions"
+    },
+    "general disorders and administration site conditions (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "General disorders and administration site conditions"
+    },
+    "fatigue (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "pyrexia (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pyrexia"
+    },
+    "edema peripheral (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Edema peripheral"
+    },
+    "edema peripheral (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Edema peripheral"
+    },
+    "hepatobiliary disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hepatobiliary disorders"
+    },
+    "hepatobiliary disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hepatobiliary disorders"
+    },
+    "immune system disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Immune system disorders"
+    },
+    "immune system disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Immune system disorders"
+    },
+    "infections and infestations (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infections and infestations"
+    },
+    "infections and infestations (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infections and infestations"
+    },
+    "upper respiratory tract infection (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Upper respiratory tract infection"
+    },
+    "upper respiratory tract infection (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Upper respiratory tract infection"
+    },
+    "pneumonia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonia"
+    },
+    "pneumonia (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonia"
+    },
+    "COVID-19 disease (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 disease"
+    },
+    "COVID-19 pneumonia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 pneumonia"
+    },
+    "COVID-19 pneumonia (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 pneumonia"
+    },
+    "injury, poisoning, and procedural complications (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Injury, poisoning, and procedural complications"
+    },
+    "injury, poisoning, and procedural complications (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Injury, poisoning, and procedural complications"
+    },
+    "infusion-related reaction (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infusion-related reaction"
+    },
+    "investigations (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Investigations"
+    },
+    "investigations (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Investigations"
+    },
+    "neutrophil count decreased (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutrophil count decreased"
+    },
+    "neutrophil count decreased (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutrophil count decreased"
+    },
+    "WBC count decreased (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "WBC count decreased"
+    },
+    "WBC count decreased (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "WBC count decreased"
+    },
+    "lymphocyte count decreased (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphocyte count decreased"
+    },
+    "lymphocyte count decreased (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphocyte count decreased"
+    },
+    "metabolism and nutrition disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Metabolism and nutrition disorders"
+    },
+    "metabolism and nutrition disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Metabolism and nutrition disorders"
+    },
+    "decreased appetite (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite"
+    },
+    "decreased appetite (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite"
+    },
+    "musculoskeletal and connective tissue disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Musculoskeletal and connective tissue disorders"
+    },
+    "musculoskeletal and connective tissue disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Musculoskeletal and connective tissue disorders"
+    },
+    "arthralgia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Arthralgia"
+    },
+    "arthralgia (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Arthralgia"
+    },
+    "neoplasms benign, malignant, and unspecified (including cysts and polyps) (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neoplasms benign, malignant, and unspecified (including cysts and polyps)"
+    },
+    "neoplasms benign, malignant, and unspecified (including cysts and polyps) (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neoplasms benign, malignant, and unspecified (including cysts and polyps)"
+    },
+    "nervous system disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nervous system disorders"
+    },
+    "nervous system disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nervous system disorders"
+    },
+    "headache (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Headache"
+    },
+    "dizziness (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dizziness"
+    },
+    "dizziness (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dizziness"
+    },
+    "product issues (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Product issues"
+    },
+    "product issues (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Product issues"
+    },
+    "psychiatric disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Psychiatric disorders"
+    },
+    "psychiatric disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Psychiatric disorders"
+    },
+    "renal and urinary disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Renal and urinary disorders"
+    },
+    "renal and urinary disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Renal and urinary disorders"
+    },
+    "reproductive system and breast disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Reproductive system and breast disorders"
+    },
+    "reproductive system and breast disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Reproductive system and breast disorders"
+    },
+    "respiratory, thoracic, and mediastinal disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Respiratory, thoracic, and mediastinal disorders"
+    },
+    "respiratory, thoracic, and mediastinal disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Respiratory, thoracic, and mediastinal disorders"
+    },
+    "cough (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough"
+    },
+    "dyspnea (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dyspnea"
+    },
+    "dyspnea (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dyspnea"
+    },
+    "skin and subcutaneous tissue disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin and subcutaneous tissue disorders"
+    },
+    "skin and subcutaneous tissue disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin and subcutaneous tissue disorders"
+    },
+    "rash (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash"
+    },
+    "maculopapular rash (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Maculopapular rash"
+    },
+    "maculopapular rash (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Maculopapular rash"
+    },
+    "pruritus (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritus"
+    },
+    "pruritus (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritus"
+    },
+    "vascular disorders (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vascular disorders"
+    },
+    "vascular disorders (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vascular disorders"
+    },
+    "hypertension (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension"
+    },
+    "hypertension (grade 3 or 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension"
+    },
+    "cardiac events (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac events"
+    },
+    "cardiac events (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac events"
+    },
+    "atrial fibrillation/flutter (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Atrial fibrillation/flutter"
+    },
+    "atrial fibrillation/flutter (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Atrial fibrillation/flutter"
+    },
+    "ventricular tachyarrhythmias (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Ventricular tachyarrhythmias"
+    },
+    "ventricular tachyarrhythmias (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Ventricular tachyarrhythmias"
+    },
+    "neutropenia (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "neutropenia (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "bleeding (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bleeding"
+    },
+    "bleeding (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bleeding"
+    },
+    "major bleeding (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Major bleeding"
+    },
+    "major bleeding (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Major bleeding"
+    },
+    "hypertension (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension"
+    },
+    "hypertension (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension"
+    },
+    "infections (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infections"
+    },
+    "interstitial lung disease/pneumonitis (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Interstitial lung disease/pneumonitis"
+    },
+    "interstitial lung disease/pneumonitis (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Interstitial lung disease/pneumonitis"
+    },
+    "second primary malignancies (excluding nonmelanoma skin) (any grade) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Second primary malignancies (excluding nonmelanoma skin)"
+    },
+    "second primary malignancies (excluding nonmelanoma skin) (grade 3 or higher) as an event of clinical interest": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Second primary malignancies (excluding nonmelanoma skin)"
+    },
+    "COVID-19 disease (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "COVID-19 disease (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "COVID-19 pneumonia (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "COVID-19 pneumonia (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "neutropenia (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "neutropenia (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "pneumonia (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "pneumonia (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "hepatitis B reactivation (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "hepatitis B reactivation (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "pyrexia (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "pyrexia (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "pneumonitis (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "pneumonitis (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "atrial fibrillation (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "atrial fibrillation (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "anemia (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "anemia (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "cellulitis (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "cellulitis (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "cytomegalovirus infection (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "cytomegalovirus infection (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "ALT increased (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "ALT increased (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "colorectal adenocarcinoma (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "colorectal adenocarcinoma (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "headache (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "headache (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "sepsis (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "sepsis (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "myocardial infarction (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "myocardial infarction (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "thrombocytopenia (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "thrombocytopenia (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "fatigue (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "fatigue (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "Hepatitis B DNA increased (any grade) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "Hepatitis B DNA increased (grade 3 or higher) leading to discontinuation of acalabrutinib or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse Events Leading to Discontinuation of Acalabrutinib/Placebo in >1 Patient"
+    },
+    "fatal events attributed to COVID-19 pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 pneumonia"
+    },
+    "fatal events attributed to COVID-19 disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19 disease"
+    },
+    "fatal events attributed to pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonia"
+    },
+    "fatal events attributed to Clostridium difficile colitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Clostridium difficile colitis"
+    },
+    "fatal events attributed to dyspnea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dyspnea"
+    },
+    "fatal events attributed to intestinal adenocarcinoma": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Intestinal adenocarcinoma"
+    },
+    "fatal events attributed to neuroendocrine carcinoma": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neuroendocrine carcinoma"
+    },
+    "fatal events attributed to cytomegalovirus pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cytomegalovirus pneumonia"
+    },
+    "fatal events attributed to pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis"
+    },
+    "fatal events attributed to postacute COVID-19 syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Postacute COVID-19 syndrome"
+    },
+    "fatal events attributed to sepsis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Sepsis"
+    },
+    "fatal events attributed to tumor lysis syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Tumor lysis syndrome"
+    },
+    "fatal events attributed to urosepsis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urosepsis"
+    },
+    "fatal events attributed to aortic aneurysm rupture": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Aortic aneurysm rupture"
+    },
+    "fatal events attributed to cardiac arrest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac arrest"
+    },
+    "fatal events attributed to cardiopulmonary failure": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiopulmonary failure"
+    },
+    "fatal events attributed to gunshot wound": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Gunshot wound"
+    },
+    "fatal events attributed to malignant melanoma": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Malignant melanoma"
+    },
+    "fatal events attributed to myocardial infarction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Myocardial infarction"
+    },
+    "fatal events attributed to pulmonary embolism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pulmonary embolism"
+    },
+    "fatal events attributed to respiratory failure": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Respiratory failure"
+    },
+    "fatal events attributed to road traffic accident": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Road traffic accident"
+    },
+    "fatal events attributed to transitional cell carcinoma": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Transitional cell carcinoma"
+    },
+    "fatal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adverse Events With Fatal Outcome"
+    },
+    "fatal events attributed to cachexia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cachexia"
+    },
+    "fatal events attributed to cholangiocarcinoma": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cholangiocarcinoma"
+    },
+    "fatal events attributed to meningitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Meningitis"
+    },
+    "fatal events attributed to septic shock": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Septic shock"
+    },
+    "fatal events attributed to febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "fatal events attributed to interstitial lung disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Interstitial lung disease"
+    },
+    "fatal events attributed to multiple organ dysfunction syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Multiple organ dysfunction syndrome"
+    }
+  }
+}

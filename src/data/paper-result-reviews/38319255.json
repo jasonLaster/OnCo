@@ -1,0 +1,33 @@
+{
+  "pmid": "38319255",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Chlorambucil plus obinutuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chlorambucil-obinutuzumab",
+      "evidence": "METHODS: We randomly assigned (1:1) patients 65 years of age or older or those 18 to 64 years of age who also had a Cumulative Illness Rating Scale (CIRS) score greater than 6 (CIRS scores range from 0 to 56, with higher scores indicating more impaired function of organ systems) or creatinine clearance of less than 70 ml/min, to ibrutinib-venetoclax (3 cycles ibrutinib lead-in, then 12 cycles ibrutinib-venetoclax) or chlorambucil-obinutuzumab (6 cycles)."
+    },
+    "Ibrutinib plus venetoclax": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ibrutinib-venetoclax",
+      "evidence": "METHODS: We randomly assigned (1:1) patients 65 years of age or older or those 18 to 64 years of age who also had a Cumulative Illness Rating Scale (CIRS) score greater than 6 (CIRS scores range from 0 to 56, with higher scores indicating more impaired function of organ systems) or creatinine clearance of less than 70 ml/min, to ibrutinib-venetoclax (3 cycles ibrutinib lead-in, then 12 cycles ibrutinib-venetoclax) or chlorambucil-obinutuzumab (6 cycles)."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or greater neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adverse events grade 3 or greater occurred for 80 (75.5%) and 73 (69.5%) patients receiving ibrutinib-venetoclax and chlorambucil-obinutuzumab, respectively, with neutropenia being most common in both arms (37 [34.9%] and 52 [49.5%])."
+    },
+    "All-cause death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "There were 11 (10.4%) and 12 (11.4%) all-cause deaths in the ibrutinib-venetoclax and chlorambucil-obinutuzumab arms, respectively."
+    },
+    "Need for subsequent therapy": {
+      "decision": "none"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "pmid": "41370738",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Pomalidomide plus dexamethasone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pomalidomide-dexamethasone",
+      "evidence": "Patients were randomly assigned (1:1) to venetoclax-dexamethasone or pomalidomide-dexamethasone until progression or intolerable toxicity."
+    },
+    "Venetoclax plus dexamethasone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "venetoclax-dexamethasone",
+      "evidence": "Patients were randomly assigned (1:1) to venetoclax-dexamethasone or pomalidomide-dexamethasone until progression or intolerable toxicity."
+    }
+  },
+  "endpoints": {
+    "Treatment-emergent deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Sixteen deaths (12%) in the venetoclax-dexamethasone arm and eight (6%) in the pomalidomide-dexamethasone arm were treatment-emergent (ie, occurred within 30 days of last study drug dose; Data Supplement, Table S12)."
+    },
+    "Drug discontinuation because of treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TEAEs led to venetoclax or pomalidomide discontinuation in 15% and 16% of patients, respectively; the most common (venetoclax-dexamethasone v pomalidomide-dexamethasone) were serious infection (5% v 1%), second primary malignancy (3% v 2%), and thrombocytopenia (2% v 2%). TEAEs led to dose reductions in 22% and 28% of patients in the venetoclax-dexamethasone and pomalidomide-dexamethasone arms, respectively (Data Supplement, Table S11)."
+    }
+  }
+}

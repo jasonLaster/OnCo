@@ -1,0 +1,419 @@
+{
+  "pmid": "30501868",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Confirmed single-hit": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Confirmed double-hit including triple-hit": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Low or low-intermediate risk (IPI 0 to 2)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "High-intermediate or high risk (IPI 3 to 5)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Younger than 60 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "At least 60 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "High-grade B-cell lymphoma, double-hit or not otherwise specified": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Diffuse large B-cell lymphoma": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Negative, Deauville 1 to 3": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Positive, Deauville 4 to 5": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Confirmed single-hit cases tested for both rearrangements": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Confirmed double-hit group, BCL6 test coverage incomplete": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    }
+  },
+  "endpoints": {
+    "Potential follow-up": {
+      "decision": "none"
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "No response": {
+      "decision": "none"
+    },
+    "Response unevaluable because of infectious death before staging": {
+      "decision": "none"
+    },
+    "Death from progressive disease": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "The 3 patients with leptomenigeal disease at diagnosis died, one from progressive disease and 2 from treatment-related infections."
+    },
+    "Death from treatment-related infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The 3 patients with leptomenigeal disease at diagnosis died, one from progressive disease and 2 from treatment-related infections."
+    },
+    "Autologous transplant": {
+      "decision": "none"
+    },
+    "Allogeneic transplant": {
+      "decision": "none"
+    },
+    "Consolidation radiation in complete remission": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Four patients in CR and one patient in PR, but without documentation of active disease, underwent an autologous (4) or allogeneic (1) bone marrow transplant following therapy Two patients who were in CR received consolidation radiation following DA-EPOCH-R."
+    },
+    "Age at study entry": {
+      "decision": "none"
+    },
+    "Male sex": {
+      "decision": "none"
+    },
+    "Male sex by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Stage III or IV at diagnosis": {
+      "decision": "none"
+    },
+    "Stage III or IV at diagnosis by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Elevated lactate dehydrogenase": {
+      "decision": "none"
+    },
+    "Elevated lactate dehydrogenase by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "ECOG performance status 2 to 4 by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "At least two extranodal sites": {
+      "decision": "none"
+    },
+    "At least two extranodal sites by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Bone marrow involvement": {
+      "decision": "none"
+    },
+    "Bone marrow involvement by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Positive cerebrospinal fluid test": {
+      "decision": "none"
+    },
+    "Positive cerebrospinal fluid test by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "International Prognostic Index 0 to 1": {
+      "decision": "none"
+    },
+    "International Prognostic Index 0 to 1 by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "International Prognostic Index 2": {
+      "decision": "none"
+    },
+    "International Prognostic Index 2 by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "International Prognostic Index 3": {
+      "decision": "none"
+    },
+    "International Prognostic Index 3 by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "International Prognostic Index 4 to 5": {
+      "decision": "none"
+    },
+    "International Prognostic Index 4 to 5 by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "HIV positive": {
+      "decision": "none"
+    },
+    "HIV positive by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Double-hit high-grade B-cell lymphoma": {
+      "decision": "none"
+    },
+    "Double-hit high-grade B-cell lymphoma by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "High-grade B-cell lymphoma, not otherwise specified": {
+      "decision": "none"
+    },
+    "High-grade B-cell lymphoma, not otherwise specified by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Diffuse large B-cell lymphoma": {
+      "decision": "none"
+    },
+    "Diffuse large B-cell lymphoma by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Plasmablastic lymphoma": {
+      "decision": "none"
+    },
+    "Plasmablastic lymphoma by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "MYC rearrangement": {
+      "decision": "none"
+    },
+    "MYC rearrangement by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "BCL2 rearrangement": {
+      "decision": "none"
+    },
+    "BCL2 rearrangement by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "BCL6 rearrangement": {
+      "decision": "none"
+    },
+    "BCL6 rearrangement by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Trend across all International Prognostic Index categories at baseline by confirmed rearrangement status": {
+      "decision": "none"
+    },
+    "Confirmed single-hit lymphoma in the relevant testing set": {
+      "decision": "none"
+    },
+    "Confirmed double-hit lymphoma in the relevant testing set": {
+      "decision": "none"
+    },
+    "BCL2 testing unavailable because of insufficient tissue": {
+      "decision": "none"
+    },
+    "BCL6 testing unavailable because of insufficient tissue": {
+      "decision": "none"
+    },
+    "Triple-hit cases within confirmed double-hit disease": {
+      "decision": "none"
+    },
+    "Dose level administered per cycle": {
+      "decision": "none"
+    },
+    "Maximum dose level 1": {
+      "decision": "none"
+    },
+    "Maximum dose level 2": {
+      "decision": "none"
+    },
+    "Maximum dose level 3": {
+      "decision": "none"
+    },
+    "Maximum dose level 4": {
+      "decision": "none"
+    },
+    "Maximum dose level 5": {
+      "decision": "none"
+    },
+    "Maximum dose level 6": {
+      "decision": "none"
+    },
+    "Received all six cycles": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Forty-five patients received all 6 cycles of treatment, and 3 patients received five cycles of treatment due to concerns over tolerance. Six patients did not complete treatment due to on treatement death in 3 and progressive disease in three patients."
+    },
+    "Received five cycles because of tolerance concerns": {
+      "decision": "none"
+    },
+    "Did not complete treatment because of death or progression": {
+      "decision": "none"
+    },
+    "Stopped treatment because of death": {
+      "decision": "none"
+    },
+    "Stopped treatment because of progression": {
+      "decision": "none"
+    },
+    "Grade 3 neutropenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "Grade 4 neutropenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 4 neutropenia and thrombocytopenia occurred on 160 (53%) and 40 (13%) cycles, respectively and fever and neutropenia occurred on 56 (19%) cycles."
+    },
+    "Grade 5 neutropenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "Grade 3 thrombocytopenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Grade 4 thrombocytopenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Grade 5 thrombocytopenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Fever and neutropenia of any grade per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 4 neutropenia and thrombocytopenia occurred on 160 (53%) and 40 (13%) cycles, respectively and fever and neutropenia occurred on 56 (19%) cycles."
+    },
+    "Grade 2 fever and neutropenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever and Neutropenia"
+    },
+    "Grade 3 fever and neutropenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever and Neutropenia"
+    },
+    "Grade 4 fever and neutropenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever and Neutropenia"
+    },
+    "Grade 5 fever and neutropenia per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever and Neutropenia"
+    },
+    "Grade 2 other infection per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection (% cycles)"
+    },
+    "Grade 3 other infection per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection (% cycles)"
+    },
+    "Grade 4 other infection per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection (% cycles)"
+    },
+    "Grade 5 other infection per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection (% cycles)"
+    },
+    "Grade 2 mucositis per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Mucositis"
+    },
+    "Grade 3 mucositis per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Mucositis"
+    },
+    "Grade 4 mucositis per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Mucositis"
+    },
+    "Grade 5 mucositis per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Mucositis"
+    },
+    "Grade 2 constipation per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Grade 3 constipation per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Grade 4 constipation per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Grade 5 constipation per treatment cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Grade 2 sensory neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 3 sensory neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 4 sensory neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 5 sensory neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 2 motor neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 3 motor neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 4 motor neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 5 motor neurotoxicity per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 and 3 motor neurotoxicity occurred in 3 and 4 patients, respectively, and grade 2 and 3 sensory neurotoxicity occurred in 11 and 4 patients."
+    },
+    "Grade 5 treatment-related death from sepsis or organ failure per patient": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Sepsis/organ failure"
+    }
+  }
+}

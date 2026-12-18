@@ -1,0 +1,25 @@
+{
+  "pmid": "41363773",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Bendamustine plus rituximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "BendaR",
+      "evidence": "BRUIN CLL-313 is a randomized, open-label, global phase III study comparing the efficacy and safety of pirtobrutinib, a highly selective, noncovalent Bruton tyrosine kinase inhibitor (BTKi), against bendamustine plus rituximab (BendaR), a common frontline chemoimmunotherapy, in treatment-naïve patients with chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL)."
+    },
+    "Pirtobrutinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pirtobrutinib",
+      "evidence": "BRUIN CLL-313 is a randomized, open-label, global phase III study comparing the efficacy and safety of pirtobrutinib, a highly selective, noncovalent Bruton tyrosine kinase inhibitor (BTKi), against bendamustine plus rituximab (BendaR), a common frontline chemoimmunotherapy, in treatment-naïve patients with chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL)."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥3 TEAE in both arms was neutropenia (pirtobrutinib 7.1% v BendaR 34.8%)."
+    }
+  }
+}

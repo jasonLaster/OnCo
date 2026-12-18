@@ -1,0 +1,45 @@
+{
+  "pmid": "36322844",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Brentuximab vedotin plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "brentuximab vedotin group",
+      "evidence": "Patients were assigned to receive five 21-day cycles of brentuximab vedotin with doxorubicin, vincristine, etoposide, prednisone, and cyclophosphamide (brentuximab vedotin group) or the standard pediatric regimen of doxorubicin, bleomycin, vincristine, etoposide, prednisone, and cyclophosphamide (standard-care group)."
+    },
+    "Standard chemotherapy with bleomycin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "standard-care group",
+      "evidence": "Patients were assigned to receive five 21-day cycles of brentuximab vedotin with doxorubicin, vincristine, etoposide, prednisone, and cyclophosphamide (brentuximab vedotin group) or the standard pediatric regimen of doxorubicin, bleomycin, vincristine, etoposide, prednisone, and cyclophosphamide (standard-care group)."
+    }
+  },
+  "endpoints": {
+    "Complete metabolic response": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "Among 577 patients who could be evaluated in a prespecified analysis to examine interim response, the percentage of patients with slow-responding lesions according to the interim PET assessment was similar in the brentuximab vedotin group and the standard-care group (18.8% and 19.3%, respectively) (Table S2B). The percentage of patients with a complete metabolic response at the completion of chemotherapy was likewise similar in the brentuximab vedotin group and the standard-care group (89.7% and 86.7%, respectively)."
+    },
+    "Febrile neutropenia of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "Sepsis of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Sepsis"
+    },
+    "Mucositis or oral adverse event of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Mucositis or oral adverse event"
+    },
+    "Peripheral neuropathy of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Any peripheral neuropathy†"
+    }
+  }
+}

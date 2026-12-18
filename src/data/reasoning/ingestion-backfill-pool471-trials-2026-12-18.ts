@@ -24,7 +24,12 @@ const kan = "In KANNON, with andamertinib for previously treated advanced non-sm
 
 export const pool471 = definePool({
   pool: 471,
-  results,
+  results: {
+    ...results,
+    // RATIONALE-315 uses the same cohort for the interim report in pool 474.
+    "41344593": results["41344593"].map(row => row.id === "41344593-event-free-survival-hr"
+      ? { ...row, supersedes: "39581197-efs-hr" } : row),
+  },
   additions: {
     "glioblastoma-mgmt": {
       cohorts: [

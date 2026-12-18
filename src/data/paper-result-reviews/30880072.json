@@ -1,0 +1,66 @@
+{
+  "pmid": "30880072",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Carrier": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Germline BRCA"
+    },
+    "Non-carrier": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Germline BRCA"
+    },
+    "Somatic homologous recombination repair mutations": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Somatic HRR mutations"
+    },
+    "PIK3CA pathway mutations only": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA pathway mutations"
+    },
+    "Neither pathway altered": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "HRR and PIK3CA pathway mutations"
+    }
+  },
+  "endpoints": {
+    "Maximum tolerated dose and recommended phase 2 dose": {
+      "decision": "none"
+    },
+    "First-cycle dose-limiting toxicities at levels with untreated enrollees": {
+      "decision": "canonical",
+      "canonical": "dlt",
+      "evidence": "We designed this clinical trial as a 3+3 dose escalation study, with dose escalation if 0/3 or 1/6 participants experienced a dose limiting toxicity (DLT) during the first cycle of therapy (first 28 days) which has he conventional probability of dose escalation of 0.49 if the true rate of DLT is 30% in this disease setting."
+    },
+    "Treatment discontinuation due to drug-related toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Three patients discontinued therapy for drug-related toxicity, two for hyperglycemia (G3 and G4 respectively) and one for nausea/vomiting (G2)."
+    },
+    "Treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were no treatment-related deaths; furthermore, no deaths while on protocol treatment were observed."
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Stable disease lasting at least six months": {
+      "decision": "none"
+    },
+    "Partial response by tumour pathway alterations": {
+      "decision": "none"
+    },
+    "Consistency of partial responses across tumour profiles": {
+      "decision": "none"
+    },
+    "Stable disease": {
+      "decision": "none"
+    }
+  }
+}

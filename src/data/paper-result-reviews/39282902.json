@@ -17,10 +17,14 @@
   },
   "endpoints": {
     "Subsequent treatment": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "A summary of subsequent treatments after a disease-free survival event found that 94/146 patients (64.4%) in the pembrolizumab arm and 110/159 patients (69.2%) in the observation arm reported subsequent treatments."
     },
     "Subsequent checkpoint inhibitor": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Of note, 22 patients in the pembrolizumab arm (15.1%) reported subsequent treatment with a checkpoint inhibitor compared with 83 patients (52.2%) in the observation arm (suppl Table 1)."
     }
   }
 }

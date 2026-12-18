@@ -1,3 +1,4 @@
+import { CLAIM_INDEX_FILE, packClaims, type ClaimIndex } from "./claim-index";
 import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
@@ -32,7 +33,8 @@ import { cutViewFor, trialsOfResult } from "./trial-outcomes";
  *   decisions/<id>.json     one decision model, compared at its own situation: options with graded arguments, the
  *                           downgrade ledger of each, head-to-head and incomparable pairs, conflicts, prerequisites,
  *                           open uncertainties with their registered trials, and the model's open questions
- *   claims.json             every claim, compact: tier, downgrades, open defeaters, cited PMIDs, trials, premises
+ *   claims.json             every claim as a named v1 object: tier, downgrades, open defeaters, cited PMIDs, trials, premises
+ *   claim-index-v1.json    the same claims as tuples for the workbench and WebMCP
  *   audits.json             the corpus audits: cite closure, coverage gaps, trial freshness, supersession, patterns
  *   timeline.json           what changed over time: every chain of data cuts, earliest to latest, with the claims still
  *                           citing an earlier cut; and every dated regulatory event, with the changes in fixed windows
@@ -40,7 +42,7 @@ import { cutViewFor, trialsOfResult } from "./trial-outcomes";
  *
  * index.json and claims.json carry `proof`: the SHA-256 of the whole argument graph they were built from and the Merkle
  * root over every claim's proof bundle (src/lib/reasoning/proof.ts). Each claim's own root is in the proof manifest
- * (scripts/build-proof-api.ts), not on its row: claims.json is fetched whole and held to about half a kilobyte a claim.
+ * (scripts/build-proof-api.ts), not on its row: the tuple index is fetched whole and held to about half a kilobyte a claim.
  *
  * Nothing here estimates a benefit or recommends an option. A decision is evaluated at its own stated situation, so an
  * option whose eligibility turns on something that situation leaves open (a biomarker, a stage) is `undetermined`, not
@@ -290,7 +292,7 @@ export type ApiTimeline = {
   disclaimer: string;
 };
 
-export type ReasoningApi = { index: ApiIndex; claims: ApiClaims; audits: ApiAudits; decisions: ApiDecision[]; timeline: ApiTimeline };
+export type ReasoningApi = { index: ApiIndex; claims: ClaimIndex; fullClaims: ApiClaims; audits: ApiAudits; decisions: ApiDecision[]; timeline: ApiTimeline };
 
 export const trialUrl = (nct: string) => `https://clinicaltrials.gov/study/${nct}`;
 export const pubmedUrl = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
@@ -634,9 +636,13 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
     disclaimer: REASONING_DISCLAIMER,
   };
 
+  const fullClaims: ApiClaims = { version: REASONING_API_VERSION, count: claimRows.length, ...(proof ? { proof } : {}), claims: claimRows, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER };
+  // Edited-graph probes read the named rows and need no second copy of the graph.
+  let packed: ClaimIndex | undefined;
   const api: ReasoningApi = {
     index,
-    claims: { version: REASONING_API_VERSION, count: claimRows.length, ...(proof ? { proof } : {}), claims: claimRows, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER },
+    fullClaims,
+    get claims() { return packed ??= packClaims(fullClaims); },
     audits: options.audits === false ? EMPTY_AUDITS() : exportAudits(g),
     decisions,
     timeline: (options.timeline ?? options.audits !== false) ? exportTimeline(g) : EMPTY_TIMELINE(),
@@ -655,9 +661,10 @@ function exportProof(g: ArgumentGraph, isCorpus: boolean): ApiProof {
 export function reasoningApiFiles(api: ReasoningApi = buildReasoningApi()): { path: string; data: unknown }[] {
   return [
     { path: "index.json", data: api.index },
-    { path: "claims.json", data: api.claims },
+    { path: "claims.json", data: api.fullClaims },
     { path: "audits.json", data: api.audits },
     { path: "timeline.json", data: api.timeline },
+    { path: CLAIM_INDEX_FILE, data: api.claims },
     ...api.decisions.map(d => ({ path: `decisions/${d.id}.json`, data: d })),
   ];
 }

@@ -126,7 +126,7 @@ describe("every surface prints the kernel's projection", () => {
   const api = buildReasoningApi(g, { eval: { version: "test", compositePct: 0, assertionPct: 0, checks: 0, passed: 0, axes: [] }, openQuestions: false, audits: false });
 
   it("claims.json rows carry the projection's tier, downgrades, open defeaters (with premises) and superseded cuts", () => {
-    for (const row of api.claims.claims) {
+    for (const row of api.fullClaims.claims) {
       const p = projectClaim(g, row.id);
       expect(row.tier).toBe(p.tier);
       expect(row.downgrades).toEqual(p.downgrades);
@@ -163,7 +163,7 @@ describe("every surface prints the kernel's projection", () => {
       ...cancers.flatMap(c => cancerReasoningView(c)!.weakestClaims),
     ];
     expect(views.length).toBeGreaterThan(0);
-    const rows = new Map(api.claims.claims.map(r => [r.id, r]));
+    const rows = new Map(api.fullClaims.claims.map(r => [r.id, r]));
     for (const v of views) {
       const p = projectClaim(g, v.id);
       expect(v).toEqual({

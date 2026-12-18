@@ -1,3 +1,4 @@
+import { CLAIM_INDEX_FILE, unpackClaims, type ClaimIndex } from "./reasoning/claim-index";
 import { z } from "zod";
 import { KINDS } from "./kinds";
 import { EXPORT_LICENCE } from "./csv";
@@ -36,13 +37,14 @@ const REASONING = "/api/v1/reasoning";
 /** A loader for the reasoning files that fetches each once. A failed fetch is not kept, so the next call tries again; a missing file is null. */
 function reasoningLoader() {
   const loaded = new Map<string, Promise<unknown>>();
-  return function reasoningFile<T>(path: string): Promise<T | null> {
+  return function reasoningFile<T, Wire = T>(path: string, decode?: (wire: Wire) => T): Promise<T | null> {
     let p = loaded.get(path);
     if (!p) {
       p = fetch(`${REASONING}/${path}`).then(async (response) => {
         if (response.status === 404) return null;
         if (!response.ok) throw new Error("Reasoning data unavailable");
-        return response.json();
+        const wire = await response.json();
+        return decode ? decode(wire) : wire;
       });
       loaded.set(path, p);
       p.catch(() => loaded.delete(path));
@@ -170,7 +172,7 @@ export function createWebMCPTools(): WebMCPTool[] {
       return { models, cancers: [...new Set(index.decisions.map((d) => d.cancer))].sort(), note: reasoningNote, url: page() };
     }),
     tool("onco_grade_claim", "Look up OnCo's structured evidence claims by exact claim ID, keywords, cancer, certainty tier or open-defeater status. Each claim returns its deterministic GRADE tier (high, moderate, low, very-low, or untested for absence and quoted claims), the itemized downgrade ledger, open defeaters, premises, primary PubMed IDs and ongoing NCT trials, and, where it rests on an earlier data cut, the newer cut that replaces it. Not personalised medical advice.", claimInput, async (input) => {
-      const file = await reasoningFile<ApiClaims>("claims.json");
+      const file = await reasoningFile<ApiClaims, ClaimIndex>(CLAIM_INDEX_FILE, unpackClaims);
       if (!file) throw new Error("Claims unavailable");
       return claimReply(file, input);
     }),

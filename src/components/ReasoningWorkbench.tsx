@@ -1,5 +1,6 @@
 "use client";
 
+import { CLAIM_INDEX_FILE, unpackClaims, type ClaimIndex } from "@/lib/reasoning/claim-index";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import type { LineageRequest } from "./LineageDrawer";
@@ -64,7 +65,7 @@ function TraceButton({ onClick, label = "Where this comes from" }: { onClick: ()
 const trialUrl = (nct: string) => `https://clinicaltrials.gov/study/${nct}`;
 const pubmedUrl = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
 
-function useJson<T>() {
+function useJson<T, Wire = T>(decode?: (wire: Wire) => T) {
   const cache = useRef(new Map<string, T>());
   const [state, setState] = useState<{ path?: string; data?: T; loading: boolean; error?: string }>({ loading: false });
   const load = async (path: string) => {
@@ -74,7 +75,8 @@ function useJson<T>() {
     try {
       const r = await fetch(`${BASE}/${path}`);
       if (!r.ok) throw new Error(String(r.status));
-      const data = (await r.json()) as T;
+      const wire = await r.json();
+      const data: T = decode ? decode(wire) : wire;
       cache.current.set(path, data);
       setState((s) => (s.path === path ? { path, data, loading: false } : s));
     } catch {
@@ -437,12 +439,12 @@ function ClaimRow({ c, trace }: { c: ApiClaim; trace: Trace }) {
 type ClaimPreset = { q?: string; cancer?: string };
 
 function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) {
-  const [state, load] = useJson<ApiClaims>();
+  const [state, load] = useJson<ApiClaims, ClaimIndex>(unpackClaims);
   const [q, setQ] = useState(preset?.q ?? "");
   const [cancer, setCancer] = useState(preset?.cancer ?? "");
   // A link that set filters wants the results, not a button: load once on arrival.
   useEffect(() => {
-    if (preset && !state.data && !state.loading) void load("claims.json");
+    if (preset && !state.data && !state.loading) void load(CLAIM_INDEX_FILE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [tier, setTier] = useState("");
@@ -466,7 +468,7 @@ function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) 
   if (!claims) {
     return (
       <div className="mt-3">
-        <button type="button" className="ctl" onClick={() => load("claims.json")} disabled={state.loading}>{state.loading ? "Loading claims…" : "Load the claims"}</button>
+        <button type="button" className="ctl" onClick={() => load(CLAIM_INDEX_FILE)} disabled={state.loading}>{state.loading ? "Loading claims…" : "Load the claims"}</button>
         {state.error && <p className="text-sm text-muted mt-2" role="status">{state.error}</p>}
       </div>
     );

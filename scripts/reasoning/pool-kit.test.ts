@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { definePool, type PoolDesign, type SliceAdditions } from "../../src/data/reasoning/ingestion-pool";
 import { namedSlices, type SliceAdditions as PublicAdditions } from "../../src/data/reasoning";
@@ -7,7 +7,7 @@ import { EvidenceLineSchema } from "../../src/lib/reasoning/argument";
 import { DefeaterSchema, ENDPOINTS, GAP_KEYS } from "../../src/lib/reasoning/argument-schema";
 import { SituationSchema, type Situation } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
-import { describeKind, describeSlice, exampleRows, kit, sliceGuide } from "./pool-kit";
+import { describeKind, describeSlice, exampleRows, kit, probePool, sliceGuide } from "./pool-kit";
 
 it("accepts const tuples in the pool kit without weakening the situation schema", () => {
   const population = { cancer: "nsclc", clinicalStage: ["IV"] } as const satisfies Situation;
@@ -53,7 +53,7 @@ it("prints the same usage for --help and -h", () => {
     ["--import", "tsx", "scripts/reasoning/pool-kit.ts", flag], { encoding: "utf8" });
   const usage = help("--help");
   expect(help("-h")).toBe(usage);
-  for (const option of ["Usage:", "--kind", "--field", "--slice", "--slices", "--match"]) expect(usage).toContain(option);
+  for (const option of ["Usage:", "--probe", "--kind", "--field", "--slice", "--slices", "--match"]) expect(usage).toContain(option);
 });
 
 it("lists exactly the registered slice IDs in sorted order", () => {
@@ -184,4 +184,51 @@ it("prints live enums, the lineage rule and both table shapes within eight examp
     expect(row.source.location).toMatch(/^table\s*\d/i);
     expect(row.source.text).toContain("|");
   }
+});
+
+const survival = {
+  id: "duration", cohort: "study", kind: "median-time-to-event", groupBasis: "single-group",
+  population: "Participants", endpoint: "Survival", endpointType: "clinical", timeOrigin: "not-stated",
+  unit: "months", groups: [{ group: "All", median: 6 }],
+  source: { section: "full-text", text: "Median survival was 6 months." },
+  context: { text: "Twelve participants entered the study." },
+};
+const population = { cancer: "nsclc" };
+const reading = (statement: string, result = "duration") => definePool({
+  pool: 999, results: { "123": [survival, { ...survival, id: "other", source: { ...survival.source, text: "6 months for 37 patients." } }] },
+  additions: { "metastatic-nsclc": { claims: [], bindings: [], cohorts: [], defeaters: [] } },
+  readings: [[result, { slice: "metastatic-nsclc", population }, "overall-survival", "Only one group.", statement]],
+});
+
+it("grounds numbers only in cited evidence, including context, and leaves TTE gaps advisory", () => {
+  const ok = probePool(reading("Median survival was 6 months among 12 participants."));
+  expect(ok).toMatchObject({ total: 2, timed: 2, bindings: 1, claims: 1, problems: [] });
+  expect(ok.warnings[0]).toContain("123[0] duration: TTE missing structured n, timeOrigin, nEvents");
+  expect(probePool(reading("Median survival was 6 months among 37 participants.")).problems)
+    .toEqual(["duration-claim: ungrounded statement number 37"]);
+  expect(probePool(reading("Survival.", "absent")).problems).toEqual(["Missing Pool 999 result absent"]);
+});
+
+it("flags missing and duplicate bindings without requiring a claim for every paper result", () => {
+  const pool = definePool({
+    pool: 999, results: { "123": [survival] }, readings: [],
+    additions: { "metastatic-nsclc": {
+      cohorts: [], defeaters: [],
+      bindings: Array(2).fill({ result: "unknown", population, endpoint: "overall-survival" }),
+      claims: [{ id: "summary", kind: "rate", situation: population, statement: "Median survival was 6 months.",
+        evidence: [{ result: "duration", inference: "rate-description", direction: "supports" }] }],
+    } },
+  });
+  expect(probePool(pool).problems).toEqual(expect.arrayContaining([
+    "unknown: duplicate binding", "unknown: binding has no pool result", "summary <- duration: missing binding",
+  ]));
+});
+
+it("probes one pool by number without requiring registration and rejects invalid selectors", () => {
+  const probe = (id: string) => spawnSync(process.execPath,
+    ["--import", "tsx", "scripts/reasoning/pool-kit.ts", "--probe", id], { encoding: "utf8" });
+  const run = probe("441");
+  expect(run.status).toBe(0);
+  expect(run.stdout).toMatch(/Pool 441 only: \d+ results, \d+ TTE, [1-9]\d* bindings, [1-9]\d* claims, 0 problems/);
+  expect(probe("../441").status).not.toBe(0);
 });

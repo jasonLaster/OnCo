@@ -1884,6 +1884,38 @@
    "adjustment": "adjusted",
    "context": {
     "text": "Landmark and inverse probability weighted per-protocol analyses were performed to assess the impact of drug persistence and exposure on iDFS."
+   },
+   "model": {
+    "type": "cox",
+    "name": "Inverse probability treatment weighted per-protocol Cox model",
+    "covariates": [
+     "race",
+     "ethnicity",
+     "region",
+     "N-stage",
+     "T-stage",
+     "histologic grade",
+     "progesterone receptor",
+     "prior chemotherapy",
+     "ECOG performance status at baseline"
+    ]
+   },
+   "comparisonContext": {
+    "adjustment": {
+     "status": "weighted",
+     "method": "Stabilized inverse probability of treatment weighting via propensity score",
+     "covariates": [
+      "race",
+      "ethnicity",
+      "region",
+      "N-stage",
+      "T-stage",
+      "histologic grade",
+      "progesterone receptor",
+      "prior chemotherapy",
+      "ECOG performance status at baseline"
+     ]
+    }
    }
   }
  ],

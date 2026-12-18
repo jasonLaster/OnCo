@@ -1238,7 +1238,7 @@
    "measure": "hazard-ratio",
    "id": "accent-oxaliplatin-dfs-hr-age70-2013",
    "cohort": "accent-oxaliplatin-trials-age70",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "Patients aged 70 or older with stage II or III colon cancer in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil",
@@ -1260,6 +1260,16 @@
    "source": {
     "section": "abstract",
     "text": "In three studies comparing oxaliplatin-based chemotherapy with IV FU, statistically significant interactions were not observed between treatment arm and age (P interaction = .09 for DFS, .05 for OS, and .36 for TTR), although the stratified point estimates suggested limited benefit from the addition of oxaliplatin in elderly patients (DFS hazard ratio [HR], 0.94; 95% CI, 0.78 to 1.13; OS HR, 1.04; 95% CI, 0.85 to 1.27)."
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "sex",
+     "disease stage"
+    ],
+    "stratifiedBy": [
+     "original trial"
+    ]
    }
   },
   {
@@ -1267,7 +1277,7 @@
    "measure": "hazard-ratio",
    "id": "accent-oxaliplatin-os-hr-age70-2013",
    "cohort": "accent-oxaliplatin-trials-age70",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "context": {
     "location": "Abstract, Patients and methods",
     "text": "We analyzed 11,953 patients age < 70 and 2,575 age ≥ 70 years from seven adjuvant therapy trials comparing IV FU with oral fluoropyrimidines (capecitabine, uracil, or tegafur) or combinations of fluoropyrimidines with oxaliplatin or irinotecan in stage II/III colon cancer."
@@ -1293,6 +1303,16 @@
    "source": {
     "section": "abstract",
     "text": "In three studies comparing oxaliplatin-based chemotherapy with IV FU, statistically significant interactions were not observed between treatment arm and age (P interaction = .09 for DFS, .05 for OS, and .36 for TTR), although the stratified point estimates suggested limited benefit from the addition of oxaliplatin in elderly patients (DFS hazard ratio [HR], 0.94; 95% CI, 0.78 to 1.13; OS HR, 1.04; 95% CI, 0.85 to 1.27)."
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "sex",
+     "disease stage"
+    ],
+    "stratifiedBy": [
+     "original trial"
+    ]
    }
   },
   {
@@ -1656,7 +1676,21 @@
    "source": {
     "section": "abstract",
     "text": "Oxaliplatin significantly improved OS of MSI patients from the two RCTs testing FP with or without oxaliplatin (n = 185; adjusted hazard ratio [aHR] = 0.52, 95% CI, 0.28 to 0.93)."
-   }
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "age",
+     "sex",
+     "performance score",
+     "T stage",
+     "N stage"
+    ],
+    "stratifiedBy": [
+     "study"
+    ]
+   },
+   "nAnalysed": 185
   },
   {
    "kind": "relative-effect",

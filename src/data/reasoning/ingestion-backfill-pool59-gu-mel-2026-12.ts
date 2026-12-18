@@ -67,7 +67,7 @@ function report(slice: SliceAddition, situation: Situation, intervention: Interv
       : situation.imdcRisk ? "randomized-subgroup" : "randomized-comparison";
     const applicability: Record<string, string> = {};
     if (situation.imdcRisk || limit === boneLimit || limit === vteLimit || limit === embolismLimit) applicability.analysis = limit;
-    if (limit === responseOnly || limit === vteLimit || slice === urothelial || (single && slice === kidney)) applicability.subgroup = limit;
+    if (id !== "p59-pro-vte-support" && (limit === responseOnly || limit === vteLimit || slice === urothelial || (single && slice === kidney))) applicability.subgroup = limit;
     slice.bindings.push({ result: id, population: situation, endpoint, intervention, comparator, comparatorKind: single ? "none" : "active" });
     slice.claims.push({
       id, statement, situation, intervention, comparator, outcome: { endpoint },

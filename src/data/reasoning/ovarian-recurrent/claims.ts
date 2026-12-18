@@ -215,13 +215,25 @@ export const claims: ClaimInput[] = [
     id: "ovrec-surgery-conflict", kind: "translation", situation: sensitive,
     statement: "Randomised trials of secondary cytoreductive surgery disagree on survival. One found longer survival, one did not, and a third found longer time without progression while its interim survival analysis did not show a difference. The trials do not settle which people with platinum-sensitive relapse benefit.",
     premises: ["ovrec-desktop3-os", "ovrec-gog213-surgery-os", "ovrec-soc1-pfs", "ovrec-soc1-os"],
-    assumption: "The trials selected patients differently: a positive AGO score, the surgeon's judgement of resectability, and a prediction score combined with PET-CT imaging.",
+    outcome: { endpoint: "overall-survival" },
+    assumptions: [{
+      id: "progression-result-read-beside-survival", kind: "endpoint-equivalence",
+      statement: "One trial's longer time without progression is read beside the survival results as part of one question about survival. The trials selected patients differently: a positive AGO score, the surgeon's judgement of resectability, and a prediction score combined with PET-CT imaging.",
+      from: ["ovrec-soc1-pfs"],
+      bridges: ["endpoint"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
   },
   {
     id: "ovrec-parp-progression-vs-survival", kind: "translation", situation: sensitive,
     statement: "Maintenance PARP inhibitors lengthened progression-free survival by large margins, while survival gains were smaller or were not shown. The survival value of maintenance is less certain than its progression-free benefit.",
     premises: ["ovrec-solo2-pfs", "ovrec-solo2-os", "ovrec-nova-os-nongbrca"],
-    assumption: "Later PARP inhibitor use in the control group and the cohorts' different BRCA status limit what the survival results can show.",
+    outcome: { endpoint: "overall-survival" },
+    assumptions: [{
+      id: "progression-gain-read-against-survival", kind: "endpoint-equivalence",
+      statement: "The progression-free survival gain is read against overall survival. Later PARP inhibitor use in the control group and the cohorts' different BRCA status limit what the survival results can show.",
+      from: ["ovrec-solo2-pfs"],
+      bridges: ["endpoint"], carries: "direction-only", failsTo: "smaller-effect",
+    }],
   },
   ...absenceClaims,
 ];

@@ -120,7 +120,7 @@ portec("p26-portec-os-interaction", "overall-survival",
 portec("p26-portec-p53-os-5y", "overall-survival",
   "In PORTEC-3 patients with p53-abnormal tumours, five-year overall survival was 64.9% with chemoradiotherapy and 41.8% with radiotherapy alone.", subgroupLimit, "subgroup");
 portec("p26-portec-p53-os-hr", "overall-survival",
-  "For p53-abnormal tumours in PORTEC-3, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 0.55 (95% CI 0.3 to 1).", subgroupLimit, "imprecise");
+  "For p53-abnormal tumours in PORTEC-3, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 0.55 (95% CI 0.3 to 1).", subgroupLimit, "subgroup");
 portec("p26-portec-pole-os-5y", "overall-survival",
   "In PORTEC-3 patients with POLE-mutated tumours, five-year overall survival was 100% with chemoradiotherapy and 96.6% with radiotherapy alone.", rareRelapse, "subgroup");
 portec("p26-portec-mmrd-os-5y", "overall-survival",

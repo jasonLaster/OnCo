@@ -24,7 +24,7 @@ const safety = (id: string, arm: Arm, statement: string, evidence = [line(id, ar
   claim(id, "safety", arm, ae, statement, evidence);
 
 const interim = { immature: "This was an interim analysis. Longer follow-up may move the estimate." };
-const unsettled = { immature: "The planned number of events had not occurred at this analysis.", imprecise: "The interval includes no difference." };
+const unsettled = { imprecise: "The interval includes no difference." };
 const absolute = "Absolute rates for the same patients and end point.";
 
 export const claims: ClaimInput[] = [

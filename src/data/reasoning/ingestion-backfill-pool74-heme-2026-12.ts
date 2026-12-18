@@ -219,23 +219,23 @@ cpx("p74-a-second-consolidation", "treatment-received", "describe",
 cpx("p74-a-length", "treatment-received", "describe",
   "The median treatment phase lasted 62 days with CPX-351 and 41 days with 7+3.", limits.induction);
 cpx("p74-a-fn", "adverse-event", "describe",
-  "Grade 3 to 5 febrile neutropenia occurred in 68% with CPX-351 and 70.9% with 7+3.", limits.exposure, ["confounded"]);
+  "Grade 3 to 5 febrile neutropenia occurred in 68% with CPX-351 and 70.9% with 7+3.", limits.exposure);
 cpx("p74-a-pneumonia", "adverse-event", "describe",
-  "Grade 3 to 5 pneumonia occurred in 19.6% with CPX-351 and 14.6% with 7+3.", limits.exposure, ["confounded"]);
+  "Grade 3 to 5 pneumonia occurred in 19.6% with CPX-351 and 14.6% with 7+3.", limits.exposure);
 cpx("p74-a-hypoxia", "adverse-event", "describe",
-  "Grade 3 to 5 hypoxia occurred in 13.1% with CPX-351 and 15.2% with 7+3.", limits.exposure, ["confounded"]);
+  "Grade 3 to 5 hypoxia occurred in 13.1% with CPX-351 and 15.2% with 7+3.", limits.exposure);
 cpx("p74-a-infection", "adverse-event", "describe",
-  "Any-grade infection-related events occurred in 92.8% with CPX-351 and 92.7% with 7+3.", limits.exposure, ["confounded"]);
+  "Any-grade infection-related events occurred in 92.8% with CPX-351 and 92.7% with 7+3.", limits.exposure);
 cpx("p74-a-infection-severe", "adverse-event", "describe",
-  "Grade 3 to 5 infection-related events occurred in 83.7% with CPX-351 and 86.1% with 7+3.", limits.exposure, ["confounded"]);
+  "Grade 3 to 5 infection-related events occurred in 83.7% with CPX-351 and 86.1% with 7+3.", limits.exposure);
 cpx("p74-a-infection-fatal", "adverse-event", "describe",
-  "Grade 5 infection-related events occurred in 7.2% with CPX-351 and 2.6% with 7+3.", limits.exposure, ["confounded"]);
+  "Grade 5 infection-related events occurred in 7.2% with CPX-351 and 2.6% with 7+3.", limits.exposure);
 cpx("p74-a-bleeding", "adverse-event", "describe",
-  "Any-grade bleeding occurred in 74.5% with CPX-351 and 59.6% with 7+3.", limits.exposure, ["confounded"]);
+  "Any-grade bleeding occurred in 74.5% with CPX-351 and 59.6% with 7+3.", limits.exposure);
 cpx("p74-a-bleeding-severe", "adverse-event", "describe",
-  "Grade 3 to 5 bleeding occurred in 11.8% with CPX-351 and 8.6% with 7+3.", limits.exposure, ["confounded"]);
+  "Grade 3 to 5 bleeding occurred in 11.8% with CPX-351 and 8.6% with 7+3.", limits.exposure);
 cpx("p74-a-bleeding-fatal", "adverse-event", "describe",
-  "Grade 5 bleeding occurred in 2.6% with CPX-351 and 2.6% with 7+3.", limits.exposure, ["confounded"]);
+  "Grade 5 bleeding occurred in 2.6% with CPX-351 and 2.6% with 7+3.", limits.exposure);
 cpxPooled("p74-a-stop", "treatment-discontinuation", "single",
   "Five patients across the two induction groups stopped treatment because of adverse events.", limits.exposure);
 liposomal("p74-a-stop-failure", "treatment-discontinuation", "single",
@@ -247,13 +247,13 @@ liposomal("p74-a-stop-renal", "treatment-discontinuation", "single",
 standard("p74-a-stop-ejection", "treatment-discontinuation", "single",
   "Two patients stopped 7+3 because of decreased ejection fraction.", limits.exposure);
 cpx("p74-a-ae-rate", "adverse-event", "describe",
-  "Median adverse event rates were 75.68 per patient-year with CPX-351 and 87.22 with 7+3.", limits.exposure, ["confounded"]);
+  "Median adverse event rates were 75.68 per patient-year with CPX-351 and 87.22 with 7+3.", limits.exposure);
 cpx("p74-a-neutrophil", "adverse-event", "describe",
-  "Among patients in remission after initial induction, median time to neutrophil recovery was 35 days with CPX-351 and 29 days with 7+3.", limits.remission, ["subgroup", "confounded"]);
+  "Among patients in remission after initial induction, median time to neutrophil recovery was 35 days with CPX-351 and 29 days with 7+3.", limits.remission, ["subgroup"]);
 cpx("p74-a-platelet", "adverse-event", "describe",
-  "Among patients in remission after initial induction, median time to platelet recovery was 36.5 days with CPX-351 and 29 days with 7+3.", limits.remission, ["subgroup", "confounded"]);
+  "Among patients in remission after initial induction, median time to platelet recovery was 36.5 days with CPX-351 and 29 days with 7+3.", limits.remission, ["subgroup"]);
 cpx("p74-a-safety-deaths", "overall-survival", "describe",
-  "The safety report recorded 106 deaths with CPX-351 and 128 with 7+3.", limits.deathCount, ["confounded"]);
+  "The safety report recorded 106 deaths with CPX-351 and 128 with 7+3.", limits.deathCount);
 
 // PMID 36548927
 epcore("p74-e-stop-all", "treatment-discontinuation", "single",
@@ -445,7 +445,7 @@ br("p74-s-crossover", "treatment-received", "single",
 sequoia("p74-s-deaths", "overall-survival", "describe",
   "SEQUOIA recorded 34 deaths in each arm.", limits.os);
 sequoia("p74-s-fatal", "adverse-event", "describe",
-  "Adverse events accounted for 23 deaths with zanubrutinib and 25 with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "Adverse events accounted for 23 deaths with zanubrutinib and 25 with bendamustine and rituximab.", limits.special);
 zan("p74-s-tested", "clinical-progression", "single",
   "In SEQUOIA, 9 of 30 patients with progression on zanubrutinib had samples for BTK testing.", limits.sequencing);
 zan("p74-s-btk-resistant", "clinical-progression", "single",
@@ -459,167 +459,167 @@ zan("p74-s-exposure-single", "treatment-received", "single",
 zan("p74-s-exposure-double", "treatment-received", "single",
   "The patient with C481S plus L528W at progression had received zanubrutinib for 60 months.", limits.sequencing);
 sequoia("p74-s-teae-any", "adverse-event", "describe",
-  "SEQUOIA reported treatment-emergent adverse events in 95.4% with zanubrutinib and 94.3% with bendamustine and rituximab.", limits.emergent, ["confounded"]);
+  "SEQUOIA reported treatment-emergent adverse events in 95.4% with zanubrutinib and 94.3% with bendamustine and rituximab.", limits.emergent);
 sequoia("p74-s-teae-severe", "adverse-event", "describe",
-  "SEQUOIA reported grade 3 or higher treatment-emergent adverse events in 67.9% with zanubrutinib and 74.4% with bendamustine and rituximab.", limits.emergent, ["confounded"]);
+  "SEQUOIA reported grade 3 or higher treatment-emergent adverse events in 67.9% with zanubrutinib and 74.4% with bendamustine and rituximab.", limits.emergent);
 sequoia("p74-s-interest-infection", "adverse-event", "describe",
-  "SEQUOIA recorded any-grade infection in 79.6% with zanubrutinib and 65.6% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded any-grade infection in 79.6% with zanubrutinib and 65.6% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-infection-severe", "adverse-event", "describe",
-  "SEQUOIA recorded grade 3 or higher infection in 30% with zanubrutinib and 22.5% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded grade 3 or higher infection in 30% with zanubrutinib and 22.5% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-bleeding", "adverse-event", "describe",
-  "SEQUOIA recorded any-grade bleeding in 52.1% with zanubrutinib and 13.2% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded any-grade bleeding in 52.1% with zanubrutinib and 13.2% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-bleeding-severe", "adverse-event", "describe",
-  "SEQUOIA recorded grade 3 or higher bleeding in 7.5% with zanubrutinib and 1.8% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded grade 3 or higher bleeding in 7.5% with zanubrutinib and 1.8% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-hypertension", "adverse-event", "describe",
-  "SEQUOIA recorded any-grade hypertension in 22.9% with zanubrutinib and 13.7% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded any-grade hypertension in 22.9% with zanubrutinib and 13.7% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-neutropenia", "adverse-event", "describe",
-  "SEQUOIA recorded any-grade neutropenia in 17.1% with zanubrutinib and 56.8% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded any-grade neutropenia in 17.1% with zanubrutinib and 56.8% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-neutropenia-severe", "adverse-event", "describe",
-  "SEQUOIA recorded grade 3 or higher neutropenia in 12.5% with zanubrutinib and 51.1% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded grade 3 or higher neutropenia in 12.5% with zanubrutinib and 51.1% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-anaemia", "adverse-event", "describe",
-  "SEQUOIA recorded any-grade anaemia in 9.6% with zanubrutinib and 21.1% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded any-grade anaemia in 9.6% with zanubrutinib and 21.1% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-anaemia-severe", "adverse-event", "describe",
-  "SEQUOIA recorded grade 3 or higher anaemia in 0.8% with zanubrutinib and 2.6% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded grade 3 or higher anaemia in 0.8% with zanubrutinib and 2.6% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-thrombocytopenia", "adverse-event", "describe",
-  "SEQUOIA recorded any-grade thrombocytopenia in 7.1% with zanubrutinib and 18.5% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded any-grade thrombocytopenia in 7.1% with zanubrutinib and 18.5% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-thrombocytopenia-severe", "adverse-event", "describe",
-  "SEQUOIA recorded grade 3 or higher thrombocytopenia in 2.5% with zanubrutinib and 8.4% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded grade 3 or higher thrombocytopenia in 2.5% with zanubrutinib and 8.4% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-af", "adverse-event", "describe",
-  "SEQUOIA recorded any-grade atrial fibrillation or flutter in 7.1% with zanubrutinib and 3.5% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded any-grade atrial fibrillation or flutter in 7.1% with zanubrutinib and 3.5% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-second", "second-primary", "describe",
-  "SEQUOIA recorded second primary malignancy in 23.8% with zanubrutinib and 15% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded second primary malignancy in 23.8% with zanubrutinib and 15% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-interest-skin", "second-primary", "describe",
-  "SEQUOIA recorded skin cancer in 12.9% with zanubrutinib and 8.8% with bendamustine and rituximab.", limits.special, ["confounded"]);
+  "SEQUOIA recorded skin cancer in 12.9% with zanubrutinib and 8.8% with bendamustine and rituximab.", limits.special);
 sequoia("p74-s-preferred-any", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade adverse events in 229 of 240 patients with zanubrutinib and 221 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade adverse events in 229 of 240 patients with zanubrutinib and 221 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-any-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher adverse events in 163 of 240 patients with zanubrutinib and 189 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher adverse events in 163 of 240 patients with zanubrutinib and 189 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-serious", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade serious adverse events in 137 of 240 patients with zanubrutinib and 129 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade serious adverse events in 137 of 240 patients with zanubrutinib and 129 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-serious-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher serious adverse events in 119 of 240 patients with zanubrutinib and 116 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher serious adverse events in 119 of 240 patients with zanubrutinib and 116 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-covid-19", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade COVID-19 in 93 of 240 patients with zanubrutinib and 28 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade COVID-19 in 93 of 240 patients with zanubrutinib and 28 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-covid-19-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher COVID-19 in 22 of 240 patients with zanubrutinib and 4 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher COVID-19 in 22 of 240 patients with zanubrutinib and 4 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-contusion", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade contusion in 53 of 240 patients with zanubrutinib and 9 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade contusion in 53 of 240 patients with zanubrutinib and 9 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-contusion-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher contusion in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher contusion in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-diarrhea", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade diarrhoea in 50 of 240 patients with zanubrutinib and 32 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade diarrhoea in 50 of 240 patients with zanubrutinib and 32 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-diarrhea-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher diarrhoea in 5 of 240 patients with zanubrutinib and 4 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher diarrhoea in 5 of 240 patients with zanubrutinib and 4 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-upper-respiratory-tract-infection", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade upper respiratory tract infection in 49 of 240 patients with zanubrutinib and 31 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade upper respiratory tract infection in 49 of 240 patients with zanubrutinib and 31 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-upper-respiratory-tract-infection-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher upper respiratory tract infection in 2 of 240 patients with zanubrutinib and 2 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher upper respiratory tract infection in 2 of 240 patients with zanubrutinib and 2 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-hypertension", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade hypertension in 47 of 240 patients with zanubrutinib and 28 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade hypertension in 47 of 240 patients with zanubrutinib and 28 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-hypertension-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher hypertension in 29 of 240 patients with zanubrutinib and 14 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher hypertension in 29 of 240 patients with zanubrutinib and 14 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-arthralgia", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade arthralgia in 46 of 240 patients with zanubrutinib and 25 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade arthralgia in 46 of 240 patients with zanubrutinib and 25 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-arthralgia-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher arthralgia in 2 of 240 patients with zanubrutinib and 1 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher arthralgia in 2 of 240 patients with zanubrutinib and 1 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-fatigue", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade fatigue in 44 of 240 patients with zanubrutinib and 40 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade fatigue in 44 of 240 patients with zanubrutinib and 40 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-fatigue-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher fatigue in 4 of 240 patients with zanubrutinib and 2 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher fatigue in 4 of 240 patients with zanubrutinib and 2 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-cough", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade cough in 39 of 240 patients with zanubrutinib and 24 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade cough in 39 of 240 patients with zanubrutinib and 24 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-cough-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher cough in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher cough in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-rash", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade rash in 34 of 240 patients with zanubrutinib and 46 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade rash in 34 of 240 patients with zanubrutinib and 46 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-rash-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher rash in 0 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher rash in 0 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-nausea", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade nausea in 33 of 240 patients with zanubrutinib and 74 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade nausea in 33 of 240 patients with zanubrutinib and 74 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-nausea-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher nausea in 0 of 240 patients with zanubrutinib and 3 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher nausea in 0 of 240 patients with zanubrutinib and 3 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-constipation", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade constipation in 33 of 240 patients with zanubrutinib and 44 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade constipation in 33 of 240 patients with zanubrutinib and 44 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-constipation-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher constipation in 1 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher constipation in 1 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pneumonia", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade pneumonia in 33 of 240 patients with zanubrutinib and 25 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade pneumonia in 33 of 240 patients with zanubrutinib and 25 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pneumonia-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher pneumonia in 15 of 240 patients with zanubrutinib and 12 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher pneumonia in 15 of 240 patients with zanubrutinib and 12 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-neutropenia", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade neutropenia in 32 of 240 patients with zanubrutinib and 104 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade neutropenia in 32 of 240 patients with zanubrutinib and 104 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-neutropenia-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher neutropenia in 24 of 240 patients with zanubrutinib and 94 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher neutropenia in 24 of 240 patients with zanubrutinib and 94 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-vomiting", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade vomiting in 30 of 240 patients with zanubrutinib and 34 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade vomiting in 30 of 240 patients with zanubrutinib and 34 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-vomiting-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher vomiting in 0 of 240 patients with zanubrutinib and 3 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher vomiting in 0 of 240 patients with zanubrutinib and 3 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-urinary-tract-infection", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade urinary tract infection in 30 of 240 patients with zanubrutinib and 23 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade urinary tract infection in 30 of 240 patients with zanubrutinib and 23 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-urinary-tract-infection-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher urinary tract infection in 4 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher urinary tract infection in 4 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-headache", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade headache in 29 of 240 patients with zanubrutinib and 24 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade headache in 29 of 240 patients with zanubrutinib and 24 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-headache-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher headache in 2 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher headache in 2 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-back-pain", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade back pain in 28 of 240 patients with zanubrutinib and 19 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade back pain in 28 of 240 patients with zanubrutinib and 19 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-back-pain-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher back pain in 0 of 240 patients with zanubrutinib and 2 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher back pain in 0 of 240 patients with zanubrutinib and 2 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pyrexia", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade pyrexia in 27 of 240 patients with zanubrutinib and 62 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade pyrexia in 27 of 240 patients with zanubrutinib and 62 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pyrexia-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher pyrexia in 0 of 240 patients with zanubrutinib and 8 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher pyrexia in 0 of 240 patients with zanubrutinib and 8 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-edema-peripheral", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade peripheral oedema in 26 of 240 patients with zanubrutinib and 20 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade peripheral oedema in 26 of 240 patients with zanubrutinib and 20 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-edema-peripheral-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher peripheral oedema in 2 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher peripheral oedema in 2 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-dizziness", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade dizziness in 26 of 240 patients with zanubrutinib and 12 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade dizziness in 26 of 240 patients with zanubrutinib and 12 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-dizziness-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher dizziness in 1 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher dizziness in 1 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pain-in-extremity", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade pain in extremity in 26 of 240 patients with zanubrutinib and 15 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade pain in extremity in 26 of 240 patients with zanubrutinib and 15 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pain-in-extremity-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher pain in extremity in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher pain in extremity in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pruritus", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade pruritus in 24 of 240 patients with zanubrutinib and 17 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade pruritus in 24 of 240 patients with zanubrutinib and 17 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-pruritus-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher pruritus in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher pruritus in 0 of 240 patients with zanubrutinib and 0 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-anemia", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade anaemia in 22 of 240 patients with zanubrutinib and 47 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade anaemia in 22 of 240 patients with zanubrutinib and 47 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-anemia-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher anaemia in 2 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher anaemia in 2 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-thrombocytopenia", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade thrombocytopenia in 14 of 240 patients with zanubrutinib and 32 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade thrombocytopenia in 14 of 240 patients with zanubrutinib and 32 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-thrombocytopenia-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher thrombocytopenia in 4 of 240 patients with zanubrutinib and 17 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher thrombocytopenia in 4 of 240 patients with zanubrutinib and 17 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-neutrophil-count-decreased", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade decreased neutrophil count in 8 of 240 patients with zanubrutinib and 28 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade decreased neutrophil count in 8 of 240 patients with zanubrutinib and 28 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-neutrophil-count-decreased-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher decreased neutrophil count in 5 of 240 patients with zanubrutinib and 24 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher decreased neutrophil count in 5 of 240 patients with zanubrutinib and 24 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-hypotension", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade hypotension in 7 of 240 patients with zanubrutinib and 23 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade hypotension in 7 of 240 patients with zanubrutinib and 23 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-hypotension-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher hypotension in 2 of 240 patients with zanubrutinib and 5 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher hypotension in 2 of 240 patients with zanubrutinib and 5 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-infusion-related-reaction", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded any-grade infusion-related reaction in 1 of 240 patients with zanubrutinib and 43 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded any-grade infusion-related reaction in 1 of 240 patients with zanubrutinib and 43 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-preferred-infusion-related-reaction-severe", "adverse-event", "describe",
-  "During and after treatment, SEQUOIA recorded grade 3 or higher infusion-related reaction in 0 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window, ["confounded"]);
+  "During and after treatment, SEQUOIA recorded grade 3 or higher infusion-related reaction in 0 of 240 patients with zanubrutinib and 6 of 227 with bendamustine and rituximab.", limits.window);
 sequoia("p74-s-adjusted-atrial", "adverse-event", "describe",
-  "For atrial fibrillation and flutter, SEQUOIA reported 0.13 patients per 100 person-months with zanubrutinib and 0.09 with bendamustine and rituximab.", limits.rates, ["confounded"]);
+  "For atrial fibrillation and flutter, SEQUOIA reported 0.13 patients per 100 person-months with zanubrutinib and 0.09 with bendamustine and rituximab.", limits.rates);
 sequoia("p74-s-adjusted-bleeding", "adverse-event", "describe",
-  "For hemorrhage, SEQUOIA reported 1.66 patients per 100 person-months with zanubrutinib and 0.35 with bendamustine and rituximab.", limits.rates, ["confounded"]);
+  "For hemorrhage, SEQUOIA reported 1.66 patients per 100 person-months with zanubrutinib and 0.35 with bendamustine and rituximab.", limits.rates);
 sequoia("p74-s-adjusted-major", "adverse-event", "describe",
-  "For major hemorrhage, SEQUOIA reported 0.18 patients per 100 person-months with zanubrutinib and 0.05 with bendamustine and rituximab.", limits.rates, ["confounded"]);
+  "For major hemorrhage, SEQUOIA reported 0.18 patients per 100 person-months with zanubrutinib and 0.05 with bendamustine and rituximab.", limits.rates);
 sequoia("p74-s-adjusted-hypertension", "adverse-event", "describe",
-  "For hypertension, SEQUOIA reported 0.50 patients per 100 person-months with zanubrutinib and 0.38 with bendamustine and rituximab.", limits.rates, ["confounded"]);
+  "For hypertension, SEQUOIA reported 0.50 patients per 100 person-months with zanubrutinib and 0.38 with bendamustine and rituximab.", limits.rates);
 sequoia("p74-s-adjusted-second", "second-primary", "describe",
-  "For secondary primary malignancy, SEQUOIA reported 0.50 patients per 100 person-months with zanubrutinib and 0.41 with bendamustine and rituximab.", limits.rates, ["confounded"]);
+  "For secondary primary malignancy, SEQUOIA reported 0.50 patients per 100 person-months with zanubrutinib and 0.41 with bendamustine and rituximab.", limits.rates);
 sequoia("p74-s-adjusted-skin", "second-primary", "describe",
-  "For skin cancer, SEQUOIA reported 0.26 patients per 100 person-months with zanubrutinib and 0.23 with bendamustine and rituximab.", limits.rates, ["confounded"]);
+  "For skin cancer, SEQUOIA reported 0.26 patients per 100 person-months with zanubrutinib and 0.23 with bendamustine and rituximab.", limits.rates);
 sequoia("p74-s-risk-arm", "adverse-event", "describe",
-  "In the SEQUOIA severe infection model, the odds ratio for Zanubrutinib versus Bendamustine plus rituximab was 1.203.", limits.model, ["confounded"]);
+  "In the SEQUOIA severe infection model, the odds ratio for Zanubrutinib versus Bendamustine plus rituximab was 1.203.", limits.model);
 risk("p74-s-risk-age", "adverse-event", "marker",
   "In the SEQUOIA severe infection model, the odds ratio for Age ≥65 versus Age <65 was 2.057.", limits.model);
 risk("p74-s-risk-anc", "adverse-event", "marker",
@@ -669,6 +669,6 @@ polarix("p74-p-risk-lymphoma", "disease-specific-survival", "describe",
 polarix("p74-p-risk-other", "overall-survival", "describe",
   "In the expanded POLARIX population, the estimated probability of non-lymphoma death at the reported analysis was 8.6% with Pola-R-CHP and 8.9% with R-CHOP.", limits.causes);
 polarix("p74-p-cancers", "second-primary", "describe",
-  "POLARIX reported 5 secondary malignancies with Pola-R-CHP and 12 with R-CHOP.", limits.late, ["confounded"]);
+  "POLARIX reported 5 secondary malignancies with Pola-R-CHP and 12 with R-CHOP.", limits.late);
 polarix("p74-p-late", "adverse-event", "describe",
-  "POLARIX reported less than 5% difference between arms in haematological toxicities and infections.", limits.late, ["confounded"]);
+  "POLARIX reported less than 5% difference between arms in haematological toxicities and infections.", limits.late);

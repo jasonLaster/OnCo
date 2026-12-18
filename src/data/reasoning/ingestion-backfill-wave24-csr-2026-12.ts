@@ -43,13 +43,13 @@ const gbm: SliceAddition = {
 };
 const substitution = report(gbm, "gbm-cm498-", U, { ...replace, assay: mgmtAssays["cm498-os"] });
 substitution("resection", "overall-survival",
-  "The authors described similar survival findings after complete and partial tumour removal. They did not report an interaction P value for extent of surgery.", "randomized-subgroup");
+  "In CheckMate 498 for newly diagnosed unmethylated-MGMT glioblastoma, overall survival comparing nivolumab plus radiotherapy with temozolomide plus radiotherapy was described as consistent across complete and partial resection subgroups, with no printed subgroup estimates or interaction P value in the text.", "randomized-subgroup");
 substitution("severe", "adverse-event",
   "With radiotherapy, the safety table reports grade 3 or 4 treatment-related side effects in 21.9% on nivolumab and 25.1% on temozolomide.");
 substitution("stop", "treatment-discontinuation",
   "Treatment-related side effects led 24 of 278 patients on nivolumab and 16 of 275 on temozolomide to stop treatment.");
 substitution("fatal", "adverse-event",
-  "The investigators attributed three deaths to treatment with nivolumab and radiotherapy and no deaths to treatment with temozolomide and radiotherapy.");
+  "In CheckMate 498 (278 treated on nivolumab plus radiotherapy and 275 on temozolomide plus radiotherapy), 3 treatment-related deaths occurred in the nivolumab arm and none in the temozolomide arm.");
 limit(gbm, "gbm-cm498-severe", "These grades leave out deaths attributed to treatment.", "gbm-cm498-fatal");
 
 gbm.defeaters.push({

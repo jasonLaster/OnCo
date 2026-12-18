@@ -152,6 +152,6 @@ for (const { arm, situation, endpoint, id, statement, subgroup, notes, earlier }
 // proficient repair stratum is cited against it, so the claim shows where survival benefit was not established.
 claims.find(c => c.id === "gyn-ruby-os")!.evidence!.push({
   result: "gyn-ruby-p-os", direction: "disputes", inference: "randomized-subgroup",
-  applicability: { ...nominal, ...imprecise },
+  applicability: nominal,
   overlapNote: "A subgroup of the same randomised participants. Its interval includes no difference.",
 });

@@ -114,7 +114,7 @@ const ae = "adverse-event", stop = "treatment-discontinuation", care = "treatmen
 const os = "overall-survival", pfs = "progression-free-survival", specific = "disease-specific-survival";
 const orr = "objective-response", cr = "complete-response", progress = "clinical-progression";
 const cardiac = "cardiac-event", time = "time-to-treatment", qol = "quality-of-life";
-type Note = "unresolved" | "analysis" | "subgroup" | "imprecise" | "immature" | "confounded" | "describe" | "intervention-only" | "comparator-only"
+type Note = "prespecified" | "unresolved" | "analysis" | "subgroup" | "imprecise" | "immature" | "confounded" | "describe" | "intervention-only" | "comparator-only"
   | "randomization" | "not-stated" | "start-of-treatment";
 type Treatment = Pick<ResultBindingInput, "intervention" | "comparator" | "comparatorKind" | "regimen">;
 
@@ -143,7 +143,6 @@ function report(slice: SliceAddition, situation: Situation, design: Treatment) {
       if (note === "randomization" || note === "not-stated" || note === "start-of-treatment") timeOrigin = note;
       if (note === "analysis" || note === "subgroup" || note === "immature") applicability[note] = limit;
       if (note === "imprecise") applicability.imprecise = "The interval includes no difference between groups.";
-      if (note === "confounded") applicability.confounded = "The safety analysis describes observed events. Exposure and follow-up can differ between groups.";
     }
     slice.bindings.push({ result: id, population: situation, endpoint, ...treatment, comparatorKind: single ? "none" : comparatorKind });
     slice.claims.push({
@@ -151,12 +150,13 @@ function report(slice: SliceAddition, situation: Situation, design: Treatment) {
       kind: safety ? "safety" : single || descriptive ? "rate" : "effect",
       evidence: [{ result: id, direction: "supports", applicability,
         inference: notes.includes("confounded") ? "rate-description" : single ? "single-arm" : descriptive ? "rate-description"
-          : notes.includes("subgroup") ? "randomized-subgroup" : "randomized-comparison" }],
+          : notes.includes("subgroup") || notes.includes("prespecified") ? "randomized-subgroup" : "randomized-comparison" }],
     });
     slice.defeaters.push({
       id: id + (single ? "-no-control" : "-limit"), kind: "undercutting",
       target: { claim: id }, basis: { result: id }, status: single ? "open" : "residual",
-      statement: (unresolved ? "A reliable control comparison is unavailable. " : oneArm ? "This estimate describes one arm without a control estimate for comparison. " : single ? "OPAL-A had no concurrent control group. " : "") + limit,
+      statement: (unresolved ? "A reliable control comparison is unavailable. " : oneArm ? "This estimate describes one arm without a control estimate for comparison. " : single ? "OPAL-A had no concurrent control group. " : "") + limit
+        + (notes.includes("confounded") ? " Exposure and follow-up can differ between groups." : ""),
     });
   };
 }
@@ -373,11 +373,11 @@ ninja("p89-ninja-qol-fact", qol, "In NINJA, mean FACT-O total score values were 
 ninja("p89-ninja-qol-eq", qol, "In NINJA, mean EQ-5D index values were similar between groups at most visits through about week 100.", nQol);
 ninja("p89-ninja-qol-vas", qol, "In NINJA, mean EQ-5D visual analogue scale values were similar between groups at most visits through about week 100.", nQol);
 recurrent.cohorts.push({ id: "p89-ninja-pdl", description: "NINJA participants with PD-L1 tumour proportion score of at least 1%", containedIn: "ninja-cohort" });
-ninja("p89-ninja-pdl-os", os, "In NINJA participants with PD-L1 tumour proportion score of at least 1%, the hazard ratio for death with nivolumab versus chemotherapy was 1.09 (95% CI 0.73 to 1.64).", nSub, "not-stated", "analysis", "subgroup", "imprecise");
+ninja("p89-ninja-pdl-os", os, "In NINJA participants with PD-L1 tumour proportion score of at least 1%, the hazard ratio for death with nivolumab versus chemotherapy was 1.09 (95% CI 0.73 to 1.64).", nSub, "not-stated", "analysis", "prespecified", "imprecise");
 recurrent.cohorts.push({ id: "p89-ninja-clear", description: "NINJA participants with clear cell histology", containedIn: "ninja-cohort" });
-ninja("p89-ninja-clear-os", os, "In NINJA participants with clear cell histology, the hazard ratio for death with nivolumab versus chemotherapy was 0.78 (95% CI 0.46 to 1.32).", nSub, "not-stated", "analysis", "subgroup", "imprecise");
+ninja("p89-ninja-clear-os", os, "In NINJA participants with clear cell histology, the hazard ratio for death with nivolumab versus chemotherapy was 0.78 (95% CI 0.46 to 1.32).", nSub, "not-stated", "analysis", "prespecified", "imprecise");
 recurrent.cohorts.push({ id: "p89-ninja-prior", description: "NINJA participants with one prior chemotherapy regimen after platinum resistance", containedIn: "ninja-cohort" });
-ninja("p89-ninja-prior-os", os, "In NINJA participants with one prior chemotherapy regimen after platinum resistance, the hazard ratio for death with nivolumab versus chemotherapy was 0.74 (95% CI 0.48 to 1.14).", nSub, "not-stated", "analysis", "subgroup", "imprecise");
+ninja("p89-ninja-prior-os", os, "In NINJA participants with one prior chemotherapy regimen after platinum resistance, the hazard ratio for death with nivolumab versus chemotherapy was 0.74 (95% CI 0.48 to 1.14).", nSub, "not-stated", "analysis", "prespecified", "imprecise");
 ninja("p89-ninja-trae", ae, "In NINJA, 61.5% receiving nivolumab and 98.1% receiving chemotherapy had a treatment-related adverse event.", nSafety);
 ninja("p89-ninja-severe", ae, "In NINJA, grade 3 or 4 treatment-related events occurred in 10.9% with nivolumab and 65.2% with chemotherapy.", nSafety, "confounded");
 ninja("p89-ninja-anaemia", ae, "In NINJA, grade 3 or 4 treatment-related anaemia occurred in 2.6% with nivolumab and 14.2% with chemotherapy.", nSafety, "confounded");
@@ -410,14 +410,14 @@ prime("p89-prime-os-landmark", os, "Estimated overall survival at 24 months in P
 prime("p89-prime-events", pfs, "At the PRIME cutoff, 209 patients had progressed or died, including 123 assigned niraparib and 86 assigned placebo.", pPfs, "randomization");
 prime("p89-prime-assessment", pfs, "PRIME reported comparable progression-free survival findings from investigator and independent central assessments.", pPfs, "randomization");
 maintenance.cohorts.push({ id: "p89-prime-hrd", description: "PRIME participants with homologous recombination deficiency", containedIn: "prime-cohort", n: 257 });
-prime("p89-prime-hrd-median", pfs, "In PRIME participants with homologous recombination deficiency, median progression-free survival was not reached with niraparib versus 11.0 months with placebo.", pStrata, "randomization", "subgroup");
-prime("p89-prime-hrd-hr", pfs, "In PRIME participants with homologous recombination deficiency, the hazard ratio for progression or death with niraparib versus placebo was 0.48 (95% CI 0.34 to 0.68).", pStrata, "randomization", "subgroup");
+prime("p89-prime-hrd-median", pfs, "In PRIME participants with homologous recombination deficiency, median progression-free survival was not reached with niraparib versus 11.0 months with placebo.", pStrata, "randomization", "prespecified");
+prime("p89-prime-hrd-hr", pfs, "In PRIME participants with homologous recombination deficiency, the hazard ratio for progression or death with niraparib versus placebo was 0.48 (95% CI 0.34 to 0.68).", pStrata, "randomization", "prespecified");
 maintenance.cohorts.push({ id: "p89-prime-brca", description: "PRIME participants with a germline BRCA variant", containedIn: "prime-cohort", n: 125 });
-prime("p89-prime-brca-median", pfs, "In PRIME participants with a germline BRCA variant, median progression-free survival was not reached with niraparib versus 10.8 months with placebo.", pStrata, "randomization", "analysis", "subgroup");
-prime("p89-prime-brca-hr", pfs, "In PRIME participants with a germline BRCA variant, the hazard ratio for progression or death with niraparib versus placebo was 0.4 (95% CI 0.23 to 0.68).", pStrata, "randomization", "analysis", "subgroup");
+prime("p89-prime-brca-median", pfs, "In PRIME participants with a germline BRCA variant, median progression-free survival was not reached with niraparib versus 10.8 months with placebo.", pStrata, "randomization", "analysis", "prespecified");
+prime("p89-prime-brca-hr", pfs, "In PRIME participants with a germline BRCA variant, the hazard ratio for progression or death with niraparib versus placebo was 0.4 (95% CI 0.23 to 0.68).", pStrata, "randomization", "analysis", "prespecified");
 maintenance.cohorts.push({ id: "p89-prime-nonbrca", description: "PRIME participants with no germline BRCA variant", containedIn: "prime-cohort", n: 259 });
-prime("p89-prime-nonbrca-median", pfs, "In PRIME participants with no germline BRCA variant, median progression-free survival was 19.3 months with niraparib versus 8.3 months with placebo.", pStrata, "randomization", "analysis", "subgroup");
-prime("p89-prime-nonbrca-hr", pfs, "In PRIME participants with no germline BRCA variant, the hazard ratio for progression or death with niraparib versus placebo was 0.48 (95% CI 0.34 to 0.67).", pStrata, "randomization", "analysis", "subgroup");
+prime("p89-prime-nonbrca-median", pfs, "In PRIME participants with no germline BRCA variant, median progression-free survival was 19.3 months with niraparib versus 8.3 months with placebo.", pStrata, "randomization", "analysis", "prespecified");
+prime("p89-prime-nonbrca-hr", pfs, "In PRIME participants with no germline BRCA variant, the hazard ratio for progression or death with niraparib versus placebo was 0.48 (95% CI 0.34 to 0.67).", pStrata, "randomization", "analysis", "prespecified");
 maintenance.cohorts.push({ id: "p89-prime-hrp", description: "PRIME participants with homologous recombination proficiency", containedIn: "prime-cohort", n: 85 });
 prime("p89-prime-hrp-median", pfs, "In PRIME participants with homologous recombination proficiency, median progression-free survival was 16.6 months with niraparib versus 5.5 months with placebo.", pPost, "randomization", "analysis", "subgroup");
 prime("p89-prime-hrp-hr", pfs, "In PRIME participants with homologous recombination proficiency, the hazard ratio for progression or death with niraparib versus placebo was 0.41 (95% CI 0.22 to 0.75).", pPost, "randomization", "analysis", "subgroup");
@@ -425,8 +425,8 @@ maintenance.cohorts.push({ id: "p89-prime-indeterminate", description: "PRIME pa
 prime("p89-prime-indeterminate-median", pfs, "In PRIME participants with indeterminate homologous recombination status, median progression-free survival was 13.8 months with niraparib versus 5.4 months with placebo.", pPost, "randomization", "analysis", "subgroup");
 prime("p89-prime-indeterminate-hr", pfs, "In PRIME participants with indeterminate homologous recombination status, the hazard ratio for progression or death with niraparib versus placebo was 0.36 (95% CI 0.15 to 0.86).", pPost, "randomization", "analysis", "subgroup");
 maintenance.cohorts.push({ id: "p89-prime-optimal", description: "PRIME participants with optimal debulking", containedIn: "prime-cohort", n: 298 });
-prime("p89-prime-optimal-median", pfs, "In PRIME participants with optimal debulking, median progression-free survival was 24.8 months with niraparib versus 8.3 months with placebo.", pStrata, "randomization", "analysis", "subgroup");
-prime("p89-prime-optimal-hr", pfs, "In PRIME participants with optimal debulking, the hazard ratio for progression or death with niraparib versus placebo was 0.44 (95% CI 0.32 to 0.61).", pStrata, "randomization", "analysis", "subgroup");
+prime("p89-prime-optimal-median", pfs, "In PRIME participants with optimal debulking, median progression-free survival was 24.8 months with niraparib versus 8.3 months with placebo.", pStrata, "randomization", "analysis", "prespecified");
+prime("p89-prime-optimal-hr", pfs, "In PRIME participants with optimal debulking, the hazard ratio for progression or death with niraparib versus placebo was 0.44 (95% CI 0.32 to 0.61).", pStrata, "randomization", "analysis", "prespecified");
 maintenance.cohorts.push({ id: "p89-prime-suboptimal", description: "PRIME participants with suboptimal debulking", containedIn: "prime-cohort", n: 50 });
 prime("p89-prime-suboptimal-median", pfs, "In PRIME participants with suboptimal debulking, median progression-free survival was 16.5 months with niraparib versus 8.3 months with placebo.", pPost, "randomization", "analysis", "subgroup");
 prime("p89-prime-suboptimal-hr", pfs, "In PRIME participants with suboptimal debulking, the hazard ratio for progression or death with niraparib versus placebo was 0.27 (95% CI 0.1 to 0.72).", pPost, "randomization", "analysis", "subgroup");

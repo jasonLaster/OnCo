@@ -294,7 +294,8 @@
    },
    "context": {
     "text": "The initial protocol established the main DFS analysis to be performed after 255 events; however, the number of DFS events was much lower than expected and the steering committee of the study—with the advice of the independent data monitoring committee—therefore decided to perform the analysis after a median follow-up of more than 7 years after a total of 225 events"
-   }
+   },
+   "nAnalysed": 876
   },
   {
    "kind": "relative-effect",
@@ -900,7 +901,8 @@
    },
    "context": {
     "text": "Of the 876 women enrolled in the GEICAM/CIBOMA trial, 658 (75%) were evaluable for analysis (337 with capecitabine and 321 without). Of these cases, 553 (84%) were profiled as PAM50 basal-like whereas 105 (16%) were PAM50 non-basal."
-   }
+   },
+   "nAnalysed": 105
   },
   {
    "kind": "relative-effect",
@@ -2242,7 +2244,22 @@
     "comparatorKind": "concurrent-nonrandomized",
     "adjustment": {
      "status": "weighted",
-     "method": "Propensity-score inverse probability of treatment weighting on 13 clinical factors"
+     "method": "Propensity-score inverse probability of treatment weighting on 13 clinical factors",
+     "covariates": [
+      "site",
+      "age at diagnosis",
+      "race",
+      "clinical stage",
+      "histology type",
+      "germline status",
+      "residual cancer burden (RCB) class",
+      "hormone receptor status at diagnosis",
+      "HER2 at diagnosis",
+      "hormone receptor status at surgery",
+      "HER2 at surgery",
+      "nodal disease at surgery",
+      "neoadjuvant anthracycline/taxane receipt"
+     ]
     },
     "unmeasuredConfounders": [
      "comorbidities",
@@ -2255,6 +2272,25 @@
    },
    "context": {
     "text": "At a median follow-up of 3.5 years, receipt of capecitabine was associated with significantly improved recurrence-free survival [RFS; propensity-adjusted hazard ratio (HR) 0.70, 95% confidence interval (CI) 0.54-0.91, P = 0.008"
+   },
+   "model": {
+    "type": "cox",
+    "name": "IPTW propensity-weighted Cox proportional hazards model",
+    "covariates": [
+     "site",
+     "age at diagnosis",
+     "race",
+     "clinical stage",
+     "histology type",
+     "germline status",
+     "residual cancer burden (RCB) class",
+     "hormone receptor status at diagnosis",
+     "HER2 at diagnosis",
+     "hormone receptor status at surgery",
+     "HER2 at surgery",
+     "nodal disease at surgery",
+     "neoadjuvant anthracycline/taxane receipt"
+    ]
    }
   },
   {
@@ -2433,7 +2469,8 @@
    },
    "context": {
     "text": "Median follow-up estimated by the reverse Kaplan–Meier method was 58.31 months (95% CI 53.25–64.13) for the overall cohort and 64.09 months (95% CI 56.18–68.53) for the non-pCR subgroup. Among non-pCR patients, median follow-up was 41.59 months (95% CI 35.61–51.28) in those receiving capecitabine and 71.68 months (95% CI 67.51–83.77) in those not receiving capecitabine."
-   }
+   },
+   "nAnalysed": 111
   },
   {
    "kind": "relative-effect",
@@ -6282,7 +6319,8 @@
    "endpointDefinition": "Progression-free survival determined by blinded independent central review among patients without brain metastases",
    "context": {
     "text": "A total of 468 patients without brain metastases were randomly assigned to receive sacituzumab govitecan (235 patients) or chemotherapy (233 patients)."
-   }
+   },
+   "nAnalysed": 468
   },
   {
    "id": "ascent-pfs-median-brain-metastasis-negative",
@@ -6459,7 +6497,8 @@
     "relation": "less-than"
    },
    "adjustment": "adjusted",
-   "endpointDefinition": "Progression-free survival assessed by blinded independent central review"
+   "endpointDefinition": "Progression-free survival assessed by blinded independent central review",
+   "nAnalysed": 558
   },
   {
    "id": "ascent-03-pfs-median-itt",
@@ -6584,7 +6623,8 @@
    "endpointDefinition": "Progression-free survival assessed by blinded independent central review",
    "context": {
     "text": "A total of 443 patients were randomly assigned to receive sacituzumab govitecan plus pembrolizumab (221 patients) or chemotherapy plus pembrolizumab (222 patients)."
-   }
+   },
+   "nAnalysed": 443
   },
   {
    "id": "ascent-04-pfs-median-itt",

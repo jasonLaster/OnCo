@@ -119,7 +119,7 @@ mutation("efs", "event-free-survival",
 
 const venetoclax = report(waldenstrom, { ...wm.venetoclax, population: { ...relapsed, wmMyd88: ["l265p"] } }, "wm-venetoclax-");
 venetoclax("os", "overall-survival",
-  "All 32 evaluable patients were alive at the cutoff. The estimated overall survival at 30 months was 100%.",
+  "In the single-arm venetoclax study by Castillo and colleagues (32 evaluable patients with previously treated MYD88 L265P Waldenström macroglobulinaemia, median follow-up 33 months), all 32 patients were alive at cutoff for an estimated 30-month overall survival of 100% (95% CI 89 to 100).",
   "This uncontrolled study combined people with and without prior BTK inhibition. It cannot establish a survival benefit. The report does not specify the time origin.");
 venetoclax("pfs", "progression-free-survival",
   "Median progression-free survival with venetoclax was 30 months after a median follow-up of 33 months.",

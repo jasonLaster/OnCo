@@ -219,7 +219,7 @@ const crossover = "Many people in the placebo group later received a similar imm
 add(lung, NON_SQUAMOUS, pembro, "kn189-pfs", ["kn189-pfs-hr-5y", "kn189-pfs-5y"],
   "At five years in KEYNOTE-189, adding pembrolizumab to chemotherapy still delayed progression or death in non-squamous lung cancer.",
   "A five-year analysis with no share of the trial's error rate assigned to it.",
-  { endpoint: pfs, notes: { analysis: exploratory } });
+  { endpoint: pfs, by: { "kn189-pfs-hr-5y": { analysis: exploratory } } });
 add(lung, NON_SQUAMOUS, pembro, "kn189-orr", ["kn189-orr-5y"],
   "In KEYNOTE-189, many more tumours responded when pembrolizumab was added to chemotherapy.",
   "Response is a measure of shrinkage, not of longer life.", { endpoint: orr });

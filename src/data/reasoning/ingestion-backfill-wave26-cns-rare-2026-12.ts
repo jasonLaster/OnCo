@@ -44,7 +44,7 @@ function report(slice: SliceAddition, prefix: string, population: Situation, con
     slice.bindings.push({ ...contrast, result, population, endpoint });
     slice.claims.push({
       id: result, statement, situation: population, intervention, comparator, regimen, assay, outcome: { endpoint },
-      kind: safety ? "safety" : reading.interprets ? "translation" : inference.startsWith("randomized") ? "effect" : "rate",
+      kind: safety ? "safety" : reading.interprets && reading.assumptions ? "translation" : inference.startsWith("randomized") ? "effect" : "rate",
       premises: reading.interprets ? [reading.interprets] : [],
       ...(reading.assumptions ? { assumptions: reading.assumptions } : {}),
       evidence: [{ result, direction: "supports", inference, applicability: reading.applicability }],
@@ -231,7 +231,7 @@ const loop = report(stromal, "gist-intrigue-dna-", gist.loop, assay);
 const exploratory = { ...comparison, applicability: { analysis: "The authors describe all P values in this exploratory analysis as nominal." } };
 const dnaSafety = { applicability: { ...exploratory.applicability, subgroup: "The analysis was planned, but the particular mutation groups emerged from the data." } };
 const dnaGroup = { ...stratum, ...dnaSafety };
-const uncertainDna = { ...dnaGroup, applicability: { ...dnaGroup.applicability, imprecise } };
+const uncertainDna = { ...dnaGroup, applicability: { ...dnaGroup.applicability, analysis: dnaGroup.applicability.analysis + " " + imprecise } };
 dna("interaction", os, "In the exploratory blood analysis, the survival comparison between ripretinib and sunitinib varied by KIT mutation pattern. The nominal interaction P value of 0.0179 does not establish an overall survival advantage.", { ...exploratory, interprets: "gist-intrigue-os" });
 both("both", pfs, "With resistance mutations in both the binding pocket and activation loop, the hazard ratio for progression or death with ripretinib versus sunitinib was 1.07. The interval included no difference despite the interaction signal.", {
   ...uncertainDna,
@@ -293,7 +293,7 @@ limit(stromal, "gist-intrigue-dna-loop-os", "The signal in the activation loop g
 const intrigue = report(stromal, "gist-intrigue-final-", gist.second, drugs);
 const exon = report(stromal, "gist-intrigue-final-", gist.eleven(gist.second), drugs);
 const third = report(stromal, "gist-intrigue-final-", gist.second, { ...drugs, regimen: "Earlier randomised assignment among patients who started third-line treatment" });
-const exonNote = { ...stratum, interprets: "gist-intrigue-os", applicability: { imprecise } };
+const exonNote = { ...stratum, interprets: "gist-intrigue-os" };
 const selected = { applicability: { analysis: "Exploratory analysis starting at the first dose of subsequent treatment." } };
 exon("eleven", os, "In the KIT exon 11 population, the final hazard ratio for death with ripretinib versus sunitinib was 0.98. As in the full trial, the interval included no difference.", {
   ...exonNote,

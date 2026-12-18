@@ -86,7 +86,7 @@ export const pool146 = definePool({
       if (intervalSpansOne(r)) notes.imprecise = limit;
       return notes;
     },
-    kind: r => r.endpointType === "safety" ? "safety" : descriptive(r) ? "rate" : r.kind === "effect-modification-claim" ? "translation" : "effect",
+    kind: r => r.endpointType === "safety" ? "safety" : descriptive(r) ? "rate" : "effect",
     inference: r => r.groupBasis === "received-treatment" ? "observational-comparison" : descriptive(r) ? "rate-description"
       : r.subgroup || r.kind === "effect-modification-claim" || r.kind === "interaction-test" ? "randomized-subgroup" : "randomized-comparison",
   },

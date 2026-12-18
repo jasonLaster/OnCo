@@ -14,7 +14,7 @@ import type { SliceAddition } from "./ingestion-backfill-2026-12";
 // PMC6751592  024045e23ae5e4f2a059f747d946bd90309e25d05d9c5e8497063c19d3443df6
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
-type Reading = { assay?: string; applicability?: Line["applicability"]; inference?: Line["inference"] };
+type Reading = { limit?: string; assay?: string; applicability?: Line["applicability"]; inference?: Line["inference"] };
 const os = "overall-survival";
 const pfs = "progression-free-survival";
 const orr = "objective-response";
@@ -44,7 +44,7 @@ function singleArm(
     });
     target.defeaters.push({
       id: result + "-no-control", kind: "undercutting", status: "open", target: { claim: result }, basis: { result },
-      statement: "The study had no control group. It cannot establish how often this outcome would occur with another treatment.",
+      statement: "The study had no control group. It cannot establish how often this outcome would occur with another treatment." + (reading.limit ? " " + reading.limit : ""),
     });
     if (endpoint === orr || endpoint === cr || endpoint === pfs) {
       target.defeaters.push({
@@ -137,7 +137,7 @@ ck("fatal", ae, "Adverse events led to 3 deaths among 78 patients. Investigators
 
 const ktr = singleArm(skin, "ktr", transplant, arms.kidney.intervention,
   "Cemiplimab with an mTOR inhibitor and pulsed prednisone for advanced cutaneous squamous cell carcinoma in kidney transplant recipients");
-const shortFollowUp = { applicability: { analysis: "Follow-up was short and the estimates have wide confidence intervals." } };
+const shortFollowUp = { limit: "Follow-up was short and the estimates have wide confidence intervals." };
 const tmb: Reading = {
   assay: "Pretreatment targeted sequencing with FoundationOneCDx or Caris Molecular Intelligence",
   inference: "prognostic-association",
@@ -178,7 +178,7 @@ const cortisol = { applicability: { subgroup: "The small cortisol-producing subg
 const til: Reading = {
   assay: "Morphological assessment of tumour-infiltrating lymphocytes in haematoxylin and eosin stained sections",
   inference: "prognostic-association",
-  applicability: { analysis: "This association test on a single regimen cannot show an interaction between lymphocyte score and treatment." },
+  limit: "This association test on a single regimen cannot show an interaction between lymphocyte score and treatment.",
 };
 acc("benefit", orr, "Among 14 evaluable patients, 57% had a response or stable disease lasting at least 4 months on pembrolizumab.");
 acc("stable", orr, "Among 14 evaluable patients with adrenocortical carcinoma, 7 had stable disease as their best response.");

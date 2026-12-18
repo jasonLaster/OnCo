@@ -18,9 +18,7 @@ export const mhspcClaims: ClaimInput[] = [
   {
     id: "mprost-stopcap-arpi-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), ...stopcap,
     statement: "In STOPCAP, adding an androgen receptor pathway inhibitor to standard care improved overall survival (pooled hazard ratio 0.66). This estimate combines trials of different drugs and cannot rank them.",
-    evidence: [assigned("stopcap-arpi-os", {
-      analysis: "Individual participant data were available for only part of the eligible population. The pooled analysis includes trials also reported separately.",
-    })],
+    evidence: [assigned("stopcap-arpi-os")],
   },
   {
     id: "mprost-chaarted-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), intervention: ["docetaxel"],

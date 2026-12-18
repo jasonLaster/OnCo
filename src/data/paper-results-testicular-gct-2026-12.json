@@ -16,11 +16,13 @@
    "groups": [
     {
      "group": "Single-dose carboplatin",
-     "percent": 94.7
+     "percent": 94.7,
+     "n": 573
     },
     {
      "group": "Radiotherapy",
-     "percent": 96.0
+     "percent": 96,
+     "n": 904
     }
    ],
    "source": {
@@ -288,7 +290,8 @@
    },
    "context": {
     "text": "Surgery in early metastatic seminoma is a prospective phase II single-arm, multi-institutional trial of RPLND as first-line treatment for testicular seminoma with clinically low-volume retroperitoneal lymphadenopathy."
-   }
+   },
+   "nEvents": 12
   },
   {
    "id": "tgct-sems-short-complications",
@@ -411,7 +414,7 @@
     }
    ],
    "difference": {
-    "percentagePoints": -1.0,
+    "percentagePoints": -1,
     "confidenceInterval": {
      "levelPercent": 80,
      "lower": -3.8,
@@ -425,7 +428,8 @@
    },
    "context": {
     "text": "From March 1995 until April 1998, 812 patients were randomly assigned to receive three or four cycles: of these, 681 were also randomly assigned to the 5-day or the 3-day schedule."
-   }
+   },
+   "nAnalysed": 812
   }
  ],
  "17351252": [

@@ -183,7 +183,7 @@ function study(slice: SliceAddition, situation: Situation, reading: Reading,
     });
     slice.claims.push({
       id, situation, statement, intervention, comparator, outcome: { endpoint },
-      kind: safety ? "safety" : reading === "random" ? "effect" : reading === "strata" ? "translation"
+      kind: safety ? "safety" : reading === "random" || reading === "strata" ? "effect"
         : reading === "association" ? "prognosis" : "rate",
       evidence: [{ result, direction: "supports", inference, applicability }],
     });

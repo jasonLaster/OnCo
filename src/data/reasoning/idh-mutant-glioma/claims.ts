@@ -53,7 +53,7 @@ export const claims: ClaimInput[] = [
     "In grade 2 IDH-mutant astrocytoma, radiotherapy delayed progression longer than temozolomide alone in an exploratory molecular analysis of the EORTC low-grade glioma trial.",
     [line("e22033-pfs-noncodel-hr", "randomized-subgroup", posthoc)]),
   claim("effect", "e22033-pfs-oligodendroglioma", s.grade2Now("oligodendroglioma"), "e22033", "progression-free-survival",
-    "The EORTC low-grade glioma trial found no significant difference in progression-free survival between temozolomide alone and radiotherapy alone, overall or in the codeleted group. That does not show the two are equivalent.",
+    "In EORTC 22033 (Baumert and colleagues, 477 randomised patients, 48 months median follow-up), temozolomide alone did not significantly differ in progression-free survival from radiotherapy alone across high-risk grade 2 glioma: median 39 months (95% CI 35 to 44) versus 46 months (95% CI 40 to 56), unadjusted hazard ratio 1.16 (95% CI 0.9 to 1.5, P = 0.22). That does not show equivalence.",
     [line("e22033-pfs-hr", "randomized-comparison", { ...pooled, imprecise: "The interval includes no difference, which is what the claim says." })]),
 
   claim("effect", "catnon-adjuvant-os", s.grade3("idh-mutant-astrocytoma"), "catnonAdjuvant", "overall-survival",
@@ -71,9 +71,9 @@ export const claims: ClaimInput[] = [
 
   claim("effect", "pcv-codeleted-os", s.grade3("oligodendroglioma"), "pcvAnaplastic", "overall-survival",
     "In codeleted grade 3 oligodendroglioma, adding PCV to radiotherapy was followed by longer survival: median 13.2 against 7.3 years in RTOG 9402 and 14.2 against 9.3 years in EORTC 26951.",
-    [line("r9402-codel-os-final", "randomized-subgroup", posthoc), line("r9402-codel-os-median", "randomized-subgroup", posthoc, same),
-      line("e26951-codel-os-final", "randomized-subgroup", { ...posthoc, imprecise: "The EORTC 26951 interval on its own includes no difference." }),
-      line("e26951-codel-os-median", "randomized-subgroup", posthoc, same)]),
+    [line("r9402-codel-os-final", "randomized-subgroup", { subgroup: posthoc.subgroup }), line("r9402-codel-os-median", "randomized-subgroup", { subgroup: posthoc.subgroup }, same),
+      line("e26951-codel-os-final", "randomized-subgroup", { subgroup: posthoc.subgroup, imprecise: "The EORTC 26951 interval on its own includes no difference." }),
+      line("e26951-codel-os-median", "randomized-subgroup", { subgroup: posthoc.subgroup }, same)]),
   claim("effect", "codel-tmz-alone-pfs", s.grade3("oligodendroglioma"), "codel", "progression-free-survival",
     "In codeleted grade 3 oligodendroglioma, temozolomide alone gave shorter progression-free survival than treatment that included radiotherapy.",
     [line("codel-tmz-pfs-hr", "randomized-comparison")]),

@@ -241,7 +241,6 @@ for (const [result, route, endpoint, limitation, statement] of readings) {
   const applicability: Record<string, string> = {};
   if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
   if (r.analysis === "post-hoc" || r.analysis === "exploratory") applicability.analysis = limit;
-  if (r.groupBasis === "received-treatment") applicability.confounded = limit;
   if (randomized && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
     applicability.imprecise = limit;
   }

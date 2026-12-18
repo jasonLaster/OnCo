@@ -240,9 +240,9 @@ export function appendPool88(name: string, slice: SliceAddition) {
       const association = reason === "rna" || reason === "response";
       const rate = r.kind === "observed-proportion" || r.kind === "reported-percentage" || r.kind === "landmark-rate";
       const applicability: Record<string, string> = {};
-      if (r.groupBasis === "received-treatment" || association) applicability.confounded = limit;
-      if (r.subgroup) applicability.subgroup = limit;
-      if (reason === "response") applicability["post-randomization"] = limit;
+      // Keep the within-arm biopsy selection warning on each CNP association (reasoner.test.ts).
+      if (reason === "rna") applicability.confounded = limit;
+      if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
       if (r.analysis === "exploratory") applicability.analysis = limit;
       if (r.maturity?.final === false) applicability.immature = limit;
       if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
@@ -255,7 +255,7 @@ export function appendPool88(name: string, slice: SliceAddition) {
         evidence: [{
           result, direction: "supports", applicability,
           // Response groups within the CNP arm are prognostic strata. Retain the
-          // prognosis claim and its confounding note, and grade it as single-arm evidence.
+          // prognosis claim and its limitation, and grade it as single-arm evidence.
           inference: single ? "single-arm" : association ? "prognostic-association" : safety || rate ? "rate-description"
             : r.subgroup || r.kind === "interaction-test" ? "randomized-subgroup" : "randomized-comparison",
         }],

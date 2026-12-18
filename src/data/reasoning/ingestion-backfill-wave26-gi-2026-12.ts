@@ -38,7 +38,7 @@ function claim(data: SliceAddition, { population, endpoint, kind, inference, arm
       result, direction: "supports", inference: own ?? inference, applicability: notes ?? {},
       ...(i > 0 && { overlapNote: sameTrial }),
     })).concat(nullStrata.map((result): Line => ({
-      result, direction: "disputes", inference: "randomized-subgroup", applicability: exploratory,
+      result, direction: "disputes", inference: "randomized-subgroup", applicability: { analysis: exploratory.analysis },
       overlapNote: "These participants are part of the overall trial. Their interval includes no difference and does not establish a different treatment effect.",
     }))),
   });

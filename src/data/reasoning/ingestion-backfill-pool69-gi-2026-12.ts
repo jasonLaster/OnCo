@@ -1,3 +1,5 @@
+import { prespecifiedResults } from "./subgroup-metadata";
+import batch from "../paper-results-fulltext-pool69-gi-2026-12.json";
 import type { ClaimInput, Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
@@ -5,6 +7,8 @@ import { arms as gastricArms } from "./gastric-gej-treatment/bindings";
 import { cpsOne, cpsTen, negative } from "./gastric-gej-treatment/situations";
 import { arms as oesophagealArms } from "./oesophageal-treatment/bindings";
 import { tap } from "./oesophageal-treatment/situations";
+
+const prespecified = prespecifiedResults(batch);
 
 // Europe PMC fullTextXML, SHA-256 of the downloaded JATS before text extraction.
 // PMC3551633 007255cd50aa0341894f4b4fc6acbc7d6ba5288d97072aeb2e17ae55e5ff0a41
@@ -84,12 +88,8 @@ function study(slice: SliceAddition, situation: Situation, arms: Contrast, desig
       : design === "trial" ? "randomized-comparison" : "randomized-subgroup";
     const applicability: Record<string, string> = {};
     if (design === "post-hoc") applicability.analysis = "The TAP subgroup analysis was retrospective and descriptive.";
-    if (design === "post-hoc" || design === "subgroup" || limit === "hipSub" || limit === "hipFatal" || limit === "response" || design === "surgery") {
+    if (!prespecified.has(result) && (design === "post-hoc" || design === "subgroup" || limit === "hipSub" || limit === "hipFatal" || limit === "response" || (design === "surgery" && result !== "p69-gb-extent"))) {
       applicability.subgroup = limit === "response" ? limits.response : design === "post-hoc" ? limits.ratEff : limits[limit];
-    }
-    if (design === "surgery") {
-      applicability.confounded = limits.gbSurgery;
-      applicability.imprecise = "Both intervals for the comparison of operations include one.";
     }
     slice.bindings.push({ result, endpoint, population: situation, ...arms });
     slice.claims.push({
@@ -99,7 +99,7 @@ function study(slice: SliceAddition, situation: Situation, arms: Contrast, desig
     });
     slice.defeaters.push({
       id: result + "-limit", kind: "undercutting", status: "residual", target: { claim: id },
-      basis: { result }, statement: limits[limit],
+      basis: { result }, statement: limits[limit] + (design === "surgery" ? " Both intervals for the comparison of operations include one." : ""),
     });
   };
 }

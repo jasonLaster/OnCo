@@ -47,10 +47,9 @@ const NO_INTERACTION = "The subgroup estimates are exploratory and the report gi
 const athenaUncertainStratum = {
   result: "athena-mono-pfs-hr-brca-wt-loh-high", direction: "disputes", inference: "randomized-subgroup",
   applicability: {
-    analysis: "Exploratory subgroup of BRCA wild-type tumours with high loss of heterozygosity outside the testing hierarchy.", subgroup: NO_INTERACTION,
-    imprecise: "The interval includes no effect and also substantial benefit.",
+    analysis: "Exploratory subgroup of BRCA wild-type tumours with high loss of heterozygosity outside the testing hierarchy." + " " + NO_INTERACTION,
   },
-  overlapNote: "These patients contributed to both the overall and homologous recombination deficient populations.",
+  overlapNote: "The interval includes no effect and also substantial benefit. These patients contributed to both the overall and homologous recombination deficient populations.",
 } as const;
 
 const ovarianMaintenance: SliceAddition = {
@@ -106,24 +105,24 @@ const ovarianMaintenance: SliceAddition = {
       id: "ovarian-athena-mono-pfs-brca-mutant", kind: "effect", situation: withMutation(response), intervention: RUC, outcome: { endpoint: "progression-free-survival" },
       statement: "In ATHENA-MONO patients with a BRCA-mutated tumour, rucaparib was associated with a hazard ratio for progression or death of 0.40 (95% CI 0.21 to 0.75) in an exploratory subgroup.",
       evidence: [
-        { result: "athena-mono-pfs-hr-brca-mutant", direction: "supports", inference: "randomized-subgroup", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order.", subgroup: NO_INTERACTION } },
-        { result: "athena-mono-pfs-median-brca-mutant", direction: "supports", inference: "rate-description", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order.", subgroup: NO_INTERACTION }, overlapNote: "The medians behind the same hazard ratio, read from the figure inset." },
+        { result: "athena-mono-pfs-hr-brca-mutant", direction: "supports", inference: "randomized-subgroup", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order." + " " + NO_INTERACTION } },
+        { result: "athena-mono-pfs-median-brca-mutant", direction: "supports", inference: "rate-description", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order." + " " + NO_INTERACTION }, overlapNote: "The medians behind the same hazard ratio, read from the figure inset." },
       ],
     },
     {
       id: "ovarian-athena-mono-pfs-brca-wt-loh-high", kind: "effect", situation: wildType(response), intervention: RUC, outcome: { endpoint: "progression-free-survival" },
       statement: "In ATHENA-MONO patients with a BRCA wild-type tumour and high loss of heterozygosity, the hazard ratio for progression or death with rucaparib was 0.58 (95% CI 0.33 to 1.01), an interval that includes no difference.",
       evidence: [
-        { result: "athena-mono-pfs-hr-brca-wt-loh-high", direction: "supports", inference: "randomized-subgroup", applicability: { imprecise: "The interval from 0.33 to 1.01 includes no effect.", analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order.", subgroup: NO_INTERACTION } },
-        { result: "athena-mono-pfs-median-brca-wt-loh-high", direction: "supports", inference: "rate-description", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order.", subgroup: NO_INTERACTION }, overlapNote: "The medians behind the same hazard ratio, read from the figure inset." },
+        { result: "athena-mono-pfs-hr-brca-wt-loh-high", direction: "supports", inference: "randomized-subgroup", applicability: { imprecise: "The interval from 0.33 to 1.01 includes no effect.", analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order." + " " + NO_INTERACTION } },
+        { result: "athena-mono-pfs-median-brca-wt-loh-high", direction: "supports", inference: "rate-description", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order." + " " + NO_INTERACTION }, overlapNote: "The medians behind the same hazard ratio, read from the figure inset." },
       ],
     },
     {
       id: "ovarian-athena-mono-pfs-hrd-negative", kind: "effect", situation: withoutHrd(response), intervention: RUC, outcome: { endpoint: "progression-free-survival" },
       statement: "In ATHENA-MONO patients whose tumours were not homologous recombination deficient (BRCA wild-type with low loss of heterozygosity), rucaparib was associated with a hazard ratio for progression or death of 0.65 (95% CI 0.45 to 0.95), a smaller benefit than in the HRD population.",
       evidence: [
-        { result: "athena-mono-pfs-hr-hrd-negative", direction: "supports", inference: "randomized-subgroup", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order.", subgroup: NO_INTERACTION } },
-        { result: "athena-mono-pfs-median-hrd-negative", direction: "supports", inference: "rate-description", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order.", subgroup: NO_INTERACTION }, overlapNote: "The medians behind the same hazard ratio, read from the figure inset." },
+        { result: "athena-mono-pfs-hr-hrd-negative", direction: "supports", inference: "randomized-subgroup", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order." + " " + NO_INTERACTION } },
+        { result: "athena-mono-pfs-median-hrd-negative", direction: "supports", inference: "rate-description", applicability: { analysis: "The subgroup analysis was exploratory and not part of the prespecified testing order." + " " + NO_INTERACTION }, overlapNote: "The medians behind the same hazard ratio, read from the figure inset." },
       ],
     },
     {
@@ -135,7 +134,7 @@ const ovarianMaintenance: SliceAddition = {
       id: "ovarian-athena-mono-response", kind: "rate", situation: response, intervention: RUC, outcome: { endpoint: "objective-response" },
       statement: "Among ATHENA-MONO patients with measurable disease at baseline, a confirmed objective response was seen in 20 of 41 given rucaparib (48.8%) and 1 of 11 given placebo (9.1%); the report did not test this comparison because overall survival was not significant.",
       evidence: [
-        { result: "athena-mono-orr-itt", direction: "supports", inference: "rate-description", applicability: { subgroup: "Only the 52 patients with RECIST-measurable disease at baseline, about 10% of the trial; the placebo group had 11." } },
+        { result: "athena-mono-orr-itt", direction: "supports", inference: "rate-description" },
       ],
     },
     {
@@ -153,24 +152,24 @@ const ovarianMaintenance: SliceAddition = {
       id: "ovarian-duo-o-pfs-hrd", kind: "effect", situation: DUO_HRD, intervention: DO, comparator: DUO_CONTROL, regimen: DUO_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DUO-O patients without a tumour BRCA mutation whose tumour was homologous recombination deficiency-positive, adding durvalumab and olaparib maintenance to chemotherapy with bevacizumab delayed progression or death (hazard ratio 0.49, 95% CI 0.34 to 0.69; median 37.3 versus 23.0 months) at the interim analysis that served as the primary analysis.",
       evidence: [
-        { result: "duo-o-pfs-hr-hrd", direction: "supports", inference: "randomized-subgroup", applicability: { analysis: "A prespecified interim analysis that qualified as the primary analysis; investigator-assessed.", immature: "An interim analysis; the authors expect further insight with additional follow-up." } },
-        { result: "duo-o-pfs-median-hrd", direction: "supports", inference: "rate-description", applicability: { analysis: "A prespecified interim analysis that qualified as the primary analysis; investigator-assessed.", immature: "An interim analysis; the authors expect further insight with additional follow-up." }, overlapNote: "The medians behind the same hazard ratio." },
+        { result: "duo-o-pfs-hr-hrd", direction: "supports", inference: "randomized-subgroup", applicability: { immature: "An interim analysis; the authors expect further insight with additional follow-up. Investigators assessed progression in this prespecified analysis." } },
+        { result: "duo-o-pfs-median-hrd", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio." },
       ],
     },
     {
       id: "ovarian-duo-o-pfs-itt", kind: "effect", situation: DUO_POP, intervention: DO, comparator: DUO_CONTROL, regimen: DUO_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In all DUO-O patients without a tumour BRCA mutation, adding durvalumab to chemotherapy with bevacizumab and then giving durvalumab, bevacizumab and olaparib as maintenance delayed progression or death (hazard ratio 0.63, 95% CI 0.52 to 0.76; median 24.2 versus 19.3 months).",
       evidence: [
-        { result: "duo-o-pfs-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { analysis: "A prespecified interim analysis that qualified as the primary analysis; investigator-assessed.", immature: "An interim analysis; the authors expect further insight with additional follow-up." } },
-        { result: "duo-o-pfs-median-itt", direction: "supports", inference: "rate-description", applicability: { analysis: "A prespecified interim analysis that qualified as the primary analysis; investigator-assessed.", immature: "An interim analysis; the authors expect further insight with additional follow-up." }, overlapNote: "The medians behind the same hazard ratio." },
+        { result: "duo-o-pfs-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { immature: "An interim analysis; the authors expect further insight with additional follow-up. Investigators assessed progression in this prespecified analysis." } },
+        { result: "duo-o-pfs-median-itt", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio." },
       ],
     },
     {
       id: "ovarian-duo-o-durvalumab-pfs", kind: "effect", situation: DUO_POP, intervention: DUR, comparator: DUO_CONTROL, regimen: DUR_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DUO-O, adding durvalumab without olaparib to chemotherapy with bevacizumab did not clearly delay progression (hazard ratio 0.87, 95% CI 0.73 to 1.04, P = 0.13; median 20.6 versus 19.3 months).",
       evidence: [
-        { result: "duo-o-pfs-hr-durvalumab-itt", direction: "supports", inference: "randomized-comparison", applicability: { imprecise: "The interval from 0.73 to 1.04 includes no effect.", analysis: "The same interim analysis as the combination comparison; investigator-assessed.", immature: "An interim analysis." } },
-        { result: "duo-o-pfs-median-durvalumab-itt", direction: "supports", inference: "rate-description", applicability: { analysis: "The same interim analysis as the combination comparison; investigator-assessed.", immature: "An interim analysis." }, overlapNote: "The medians behind the same hazard ratio." },
+        { result: "duo-o-pfs-hr-durvalumab-itt", direction: "supports", inference: "randomized-comparison", applicability: { imprecise: "The interval from 0.73 to 1.04 includes no effect." } },
+        { result: "duo-o-pfs-median-durvalumab-itt", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio." },
       ],
     },
     {
@@ -180,6 +179,9 @@ const ovarianMaintenance: SliceAddition = {
     },
   ],
   defeaters: [
+  { id: "ovarian-athena-mono-response-context-athena-mono-orr-itt", kind: "undercutting", status: "residual",
+    target: { claim: "ovarian-athena-mono-response", result: "athena-mono-orr-itt" }, basis: { result: "athena-mono-orr-itt" },
+    statement: "Only the 52 patients with RECIST-measurable disease at baseline, about 10% of the trial; the placebo group had 11." },
     {
       id: "ovarian-athena-mono-subgroup-small-placebo", kind: "undercutting", status: "residual",
       target: { claim: "ovarian-athena-mono-pfs-hrd-negative" }, basis: { result: "athena-mono-pfs-hr-hrd-negative" },
@@ -254,8 +256,8 @@ const melanomaIo: SliceAddition = {
       id: "melanoma-kn716-safety-earlier-cuts", kind: "safety", situation: KN716_POP, intervention: PEMBRO, outcome: { endpoint: "adverse-event" },
       statement: "At the earlier KEYNOTE-716 cuts, grade 3 to 4 treatment-related adverse events occurred in 78 of 483 patients given pembrolizumab (16%) and 21 of 486 given placebo (4%), and treatment-related serious adverse events in 49 (10%) against 11 (2%).",
       evidence: [
-        { result: "kn716-grade3-4-trae-ia1", direction: "supports", inference: "randomized-comparison", applicability: { immature: "The first interim analysis, with the shortest follow-up of the three reports.", superseded: "The first interim analysis; the final report gives the longer follow-up." } },
-        { result: "kn716-grade3plus-serious-ia3", direction: "supports", inference: "randomized-comparison", applicability: { superseded: "The third interim analysis; the final report gives the longer follow-up." }, overlapNote: "The same patients at a later cut, a different safety measure." },
+        { result: "kn716-grade3-4-trae-ia1", direction: "supports", inference: "randomized-comparison", applicability: { immature: "The first interim analysis, with the shortest follow-up of the three reports." } },
+        { result: "kn716-grade3plus-serious-ia3", direction: "supports", inference: "randomized-comparison", overlapNote: "The same patients at the third interim analysis, with a different safety measure. The final report gives longer follow-up." },
       ],
     },
   ],
@@ -286,11 +288,11 @@ const RGEMOX = ["rituximab", "gemcitabine", "oxaliplatin"];
 const POLA = ["polatuzumab-vedotin", ...RGEMOX];
 const POLA_REGIMEN = "polatuzumab-vedotin-added-to-rituximab-gemcitabine-oxaliplatin";
 const polargo = (endpoint: B["endpoint"]) => bind(INELIGIBLE_RELAPSED, endpoint, POLA, RGEMOX, "active", { regimen: POLA_REGIMEN });
-const POLARGO_POP = { subgroup: "POLARGO took patients with diffuse large B-cell lymphoma not otherwise specified or transformed from indolent lymphoma who had at least one prior line, were not eligible for transplant or CAR T-cell therapy at recruitment and had no prior polatuzumab vedotin; the corpus line dimension cannot separate these." };
+const POLARGO_POP = "POLARGO enrolled people with diffuse large B-cell lymphoma, either unspecified or transformed from indolent lymphoma, after at least one prior line. They were ineligible for transplant or CAR T-cell therapy at recruitment and had no prior polatuzumab vedotin.";
 const MINI = ["rituximab", "cyclophosphamide", "doxorubicin", "vincristine", "prednisone"];
 const MINI_REGIMEN = "reduced-dose-chop-with-full-dose-rituximab";
 const mini = (endpoint: B["endpoint"]) => bind(FIRST_LINE, endpoint, MINI, [], "none", { regimen: MINI_REGIMEN });
-const MINI_POP = { subgroup: "R-miniCHOP enrolled only patients over 80 years old; the situation vocabulary has no age dimension for lymphoma, so the age limit is carried by this note and the claim's wording." };
+const MINI_POP = "R-miniCHOP enrolled only patients over 80 years old.";
 
 const dlbclTreatment: SliceAddition = {
   cohorts: [
@@ -315,63 +317,69 @@ const dlbclTreatment: SliceAddition = {
       id: "dlbcl-polargo-os", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "overall-survival" },
       statement: "In POLARGO, adding polatuzumab vedotin to rituximab, gemcitabine and oxaliplatin improved overall survival in transplant-ineligible relapsed or refractory large B-cell lymphoma: median 19.5 versus 12.5 months, hazard ratio 0.60 (95% CI 0.43 to 0.83).",
       evidence: [
-        { result: "polargo-os-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
-        { result: "polargo-os-median-itt", direction: "supports", inference: "rate-description", applicability: { ...POLARGO_POP }, overlapNote: "The medians behind the same hazard ratio, with the upper limit of the first not estimable." },
+        { result: "polargo-os-hr-itt", direction: "supports", inference: "randomized-comparison" },
+        { result: "polargo-os-median-itt", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio, with the upper limit of the first not estimable." },
       ],
     },
     {
       id: "dlbcl-polargo-pfs", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In POLARGO, investigator-assessed progression-free survival was longer with polatuzumab vedotin (median 7.4 versus 2.7 months; hazard ratio 0.37, 95% CI 0.27 to 0.51).",
       evidence: [
-        { result: "polargo-pfs-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
-        { result: "polargo-pfs-median-itt", direction: "supports", inference: "rate-description", applicability: { ...POLARGO_POP }, overlapNote: "The medians behind the same hazard ratio." },
+        { result: "polargo-pfs-hr-itt", direction: "supports", inference: "randomized-comparison" },
+        { result: "polargo-pfs-median-itt", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio." },
       ],
     },
     {
       id: "dlbcl-polargo-response", kind: "effect", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "complete-response" },
       statement: "In POLARGO, a complete response at the end of treatment by independent review was recorded in 52 of 129 patients given polatuzumab vedotin and 24 of 126 given R-GemOx alone, and an overall response in 68 against 31.",
       evidence: [
-        { result: "polargo-cr-rate-eot", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
-        { result: "polargo-orr-eot", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP, endpoint: "Overall response, not the complete response the claim leads with." }, overlapNote: "The same patients, the broader response measure." },
+        { result: "polargo-cr-rate-eot", direction: "supports", inference: "randomized-comparison" },
+        { result: "polargo-orr-eot", direction: "supports", inference: "randomized-comparison", applicability: { endpoint: "Overall response, not the complete response the claim leads with." }, overlapNote: "The same patients, the broader response measure." },
       ],
     },
     {
       id: "dlbcl-polargo-safety", kind: "safety", situation: INELIGIBLE_RELAPSED, intervention: POLA, comparator: RGEMOX, regimen: POLA_REGIMEN, outcome: { endpoint: "adverse-event" },
       statement: "In POLARGO, grade 3 or 4 adverse events occurred in 73 of 128 patients given polatuzumab vedotin and 73 of 125 given R-GemOx, peripheral neuropathy of any grade in 73 against 36, grade 5 adverse events in 15 against 5, and a study drug was stopped for toxicity in 30 against 10.",
       evidence: [
-        { result: "polargo-ae-grade3-4-any", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP } },
-        { result: "polargo-ae-peripheral-neuropathy", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP }, overlapNote: "The same safety population, one named event." },
-        { result: "polargo-grade5-aes", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP }, overlapNote: "The same safety population, fatal events." },
-        { result: "polargo-ae-discontinuation", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP, endpoint: "Discontinuation of at least one study drug because of adverse events." }, overlapNote: "The same safety population, a different consequence." },
-        { result: "polargo-ae-grade3-4-thrombocytopenia", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP }, overlapNote: "The same safety population, one named event." },
-        { result: "polargo-ae-grade3-4-neutropenia", direction: "supports", inference: "randomized-comparison", applicability: { ...POLARGO_POP }, overlapNote: "The same safety population, one named event." },
+        { result: "polargo-ae-grade3-4-any", direction: "supports", inference: "randomized-comparison" },
+        { result: "polargo-ae-peripheral-neuropathy", direction: "supports", inference: "randomized-comparison", overlapNote: "The same safety population, one named event." },
+        { result: "polargo-grade5-aes", direction: "supports", inference: "randomized-comparison", overlapNote: "The same safety population, fatal events." },
+        { result: "polargo-ae-discontinuation", direction: "supports", inference: "randomized-comparison", applicability: { endpoint: "Discontinuation of at least one study drug because of adverse events." }, overlapNote: "The same safety population, a different consequence." },
+        { result: "polargo-ae-grade3-4-thrombocytopenia", direction: "supports", inference: "randomized-comparison", overlapNote: "The same safety population, one named event." },
+        { result: "polargo-ae-grade3-4-neutropenia", direction: "supports", inference: "randomized-comparison", overlapNote: "The same safety population, one named event." },
       ],
     },
     {
       id: "dlbcl-r-minichop-survival", kind: "rate", situation: FIRST_LINE, intervention: MINI, regimen: MINI_REGIMEN, outcome: { endpoint: "overall-survival" },
       statement: "In patients older than eighty with diffuse large B-cell lymphoma, six cycles of R-miniCHOP (rituximab with reduced-dose CHOP) gave a median overall survival of 29 months and 2-year overall survival of 59%, with median progression-free survival of 21 months, in a single-arm phase 2 trial.",
       evidence: [
-        { result: "r-minichop-os-median", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP } },
-        { result: "r-minichop-os-2y", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP }, overlapNote: "The 2-year survival rate in the same patients." },
-        { result: "r-minichop-pfs-median", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP, endpoint: "Progression-free survival, not the overall survival the claim leads with." }, overlapNote: "Progression-free survival in the same patients." },
+        { result: "r-minichop-os-median", direction: "supports", inference: "single-arm" },
+        { result: "r-minichop-os-2y", direction: "supports", inference: "single-arm", overlapNote: "The 2-year survival rate in the same patients." },
+        { result: "r-minichop-pfs-median", direction: "supports", inference: "single-arm", applicability: { endpoint: "Progression-free survival, not the overall survival the claim leads with." }, overlapNote: "Progression-free survival in the same patients." },
       ],
     },
     {
       id: "dlbcl-r-minichop-safety", kind: "safety", situation: FIRST_LINE, intervention: MINI, regimen: MINI_REGIMEN, outcome: { endpoint: "adverse-event" },
       statement: "In the same trial, 12 deaths were attributed to treatment toxicity, grade 3 or higher neutropenia occurred in 59 patients and febrile neutropenia in 11.",
       evidence: [
-        { result: "r-minichop-deaths-toxicity", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP } },
-        { result: "r-minichop-grade3-neutropenia", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP }, overlapNote: "The same patients, a different harm." },
-        { result: "r-minichop-febrile-neutropenia", direction: "supports", inference: "single-arm", applicability: { ...MINI_POP }, overlapNote: "The same patients, a different harm." },
+        { result: "r-minichop-deaths-toxicity", direction: "supports", inference: "single-arm" },
+        { result: "r-minichop-grade3-neutropenia", direction: "supports", inference: "single-arm", overlapNote: "The same patients, a different harm." },
+        { result: "r-minichop-febrile-neutropenia", direction: "supports", inference: "single-arm", overlapNote: "The same patients, a different harm." },
       ],
     },
     {
       id: "dlbcl-r-minichop-albumin", kind: "prognosis", situation: FIRST_LINE, outcome: { endpoint: "overall-survival" },
       statement: "Among patients older than eighty given R-miniCHOP, a serum albumin of 35 g/L or less was the only baseline factor associated with shorter overall survival in the multivariate analysis (hazard ratio 3.2, 95% CI 1.4 to 7.1).",
-      evidence: [{ result: "r-minichop-os-albumin-hr", direction: "supports", inference: "prognostic-association", applicability: { analysis: "A multivariate analysis of baseline factors within a single-arm trial, not a randomized comparison.", ...MINI_POP, subgroup: "Patients with a serum albumin of 35 g/L or less: a measured characteristic, not randomized." } }],
+      evidence: [{ result: "r-minichop-os-albumin-hr", direction: "supports", inference: "prognostic-association", applicability: { analysis: "A multivariate analysis of baseline factors within a single-arm trial, not a randomized comparison.", subgroup: "Patients with a serum albumin of 35 g/L or less: a measured characteristic, not randomized." } }],
     },
   ],
   defeaters: [
+    { id: "dlbcl-r-minichop-survival-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-r-minichop-survival" }, basis: { result: "r-minichop-os-median" }, statement: MINI_POP },
+    { id: "dlbcl-r-minichop-safety-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-r-minichop-safety" }, basis: { result: "r-minichop-deaths-toxicity" }, statement: MINI_POP },
+    { id: "dlbcl-polargo-os-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-polargo-os" }, basis: { result: "polargo-os-hr-itt" }, statement: POLARGO_POP },
+    { id: "dlbcl-polargo-pfs-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-polargo-pfs" }, basis: { result: "polargo-pfs-hr-itt" }, statement: POLARGO_POP },
+    { id: "dlbcl-polargo-response-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-polargo-response" }, basis: { result: "polargo-cr-rate-eot" }, statement: POLARGO_POP },
+    { id: "dlbcl-polargo-safety-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-polargo-safety" }, basis: { result: "polargo-ae-grade3-4-any" }, statement: POLARGO_POP },
     {
       id: "dlbcl-polargo-fatal-infections", kind: "undermining", status: "residual",
       target: { claim: "dlbcl-polargo-os" }, basis: { result: "polargo-grade5-aes" },
@@ -411,8 +419,8 @@ const D7_REGIMEN = "belantamab-versus-daratumumab-added-to-bortezomib-and-dexame
 const D8_REGIMEN = "belantamab-versus-bortezomib-added-to-pomalidomide-and-dexamethasone";
 const d7 = (endpoint: B["endpoint"]) => bind(relapse, endpoint, BVD, DVD, "active", { regimen: D7_REGIMEN });
 const d8 = (endpoint: B["endpoint"]) => bind(relapse, endpoint, BPD, PVD, "active", { regimen: D8_REGIMEN });
-const D7_NOTE = { subgroup: "DREAMM-7 took patients whose myeloma progressed after at least one line of therapy; the corpus line-count values do not include an at-least-one band, so the dimension is left open on the result." };
-const D8_NOTE = { subgroup: "DREAMM-8 took lenalidomide-exposed patients after at least one line of therapy; the corpus has a lenalidomide-refractory dimension but not an exposed one, so it is left open on the result." };
+const D7_NOTE = "DREAMM-7 enrolled patients whose myeloma progressed after at least one line of therapy.";
+const D8_NOTE = "DREAMM-8 enrolled patients who had received lenalidomide and at least one line of treatment.";
 const OPEN_LABEL = "Open-label trial; response assessment details are not in the abstract.";
 
 const myelomaTreatment: SliceAddition = {
@@ -436,53 +444,59 @@ const myelomaTreatment: SliceAddition = {
       id: "mm-dreamm-7-pfs", kind: "effect", situation: relapse, intervention: BVD, comparator: DVD, regimen: D7_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DREAMM-7, belantamab mafodotin with bortezomib and dexamethasone delayed progression or death compared with daratumumab with the same two drugs after at least one prior line (median 36.6 versus 13.4 months; hazard ratio 0.41, 95% CI 0.31 to 0.53).",
       evidence: [
-        { result: "dreamm-7-pfs-hr", direction: "supports", inference: "randomized-comparison", applicability: { ...D7_NOTE } },
-        { result: "dreamm-7-pfs-median", direction: "supports", inference: "rate-description", applicability: { ...D7_NOTE }, overlapNote: "The medians behind the same hazard ratio." },
+        { result: "dreamm-7-pfs-hr", direction: "supports", inference: "randomized-comparison" },
+        { result: "dreamm-7-pfs-median", direction: "supports", inference: "rate-description", overlapNote: "The medians behind the same hazard ratio." },
       ],
     },
     {
       id: "mm-dreamm-7-os-response", kind: "effect", situation: relapse, intervention: BVD, comparator: DVD, regimen: D7_REGIMEN, outcome: { endpoint: "overall-survival" },
       statement: "In DREAMM-7, overall survival at 18 months was 84% with belantamab mafodotin and 73% with daratumumab, and a complete response or better with no measurable residual disease occurred in 25% against 10%; the abstract gives no interval or test for either.",
       evidence: [
-        { result: "dreamm-7-os-18m", direction: "supports", inference: "rate-description", applicability: { ...D7_NOTE, immature: "A key secondary endpoint reported as an 18-month rate in the abstract, without an interval or a test." } },
-        { result: "dreamm-7-mrd-negative-cr", direction: "supports", inference: "randomized-comparison", applicability: { ...D7_NOTE, endpoint: "A complete response or better with MRD-negative status, not overall survival." }, overlapNote: "A key secondary endpoint in the same patients." },
+        { result: "dreamm-7-os-18m", direction: "supports", inference: "rate-description", applicability: { immature: "A key secondary endpoint reported as an 18-month rate in the abstract, without an interval or a test." } },
+        { result: "dreamm-7-mrd-negative-cr", direction: "supports", inference: "randomized-comparison", applicability: { endpoint: "A complete response or better with MRD-negative status, not overall survival." }, overlapNote: "A key secondary endpoint in the same patients." },
       ],
     },
     {
       id: "mm-dreamm-7-safety", kind: "safety", situation: relapse, intervention: BVD, comparator: DVD, regimen: D7_REGIMEN, outcome: { endpoint: "adverse-event" },
       statement: "In DREAMM-7, grade 3 or higher adverse events occurred in 95% of patients given belantamab mafodotin and 78% given daratumumab, and ocular events in 79% against 29%.",
       evidence: [
-        { result: "dreamm-7-grade3plus-aes", direction: "supports", inference: "randomized-comparison", applicability: { ...D7_NOTE } },
-        { result: "dreamm-7-ocular-events", direction: "supports", inference: "randomized-comparison", applicability: { ...D7_NOTE }, overlapNote: "The same patients, the event the drug is known for." },
+        { result: "dreamm-7-grade3plus-aes", direction: "supports", inference: "randomized-comparison" },
+        { result: "dreamm-7-ocular-events", direction: "supports", inference: "randomized-comparison", overlapNote: "The same patients, the event the drug is known for." },
       ],
     },
     {
       id: "mm-dreamm-8-pfs", kind: "effect", situation: relapse, intervention: BPD, comparator: PVD, regimen: D8_REGIMEN, outcome: { endpoint: "progression-free-survival" },
       statement: "In DREAMM-8, belantamab mafodotin with pomalidomide and dexamethasone delayed progression or death compared with pomalidomide, bortezomib and dexamethasone in lenalidomide-exposed patients (12-month progression-free survival 71% against 51%; hazard ratio 0.52, 95% CI 0.37 to 0.73).",
       evidence: [
-        { result: "dreamm-8-pfs-hr", direction: "supports", inference: "randomized-comparison", applicability: { immature: "Progression-free survival was a primary analysis, while overall survival data were immature; a later cut could change the picture.", ...D8_NOTE } },
-        { result: "dreamm-8-pfs-12m", direction: "supports", inference: "rate-description", applicability: { immature: "Progression-free survival was a primary analysis, while overall survival data were immature; a later cut could change the picture.", ...D8_NOTE }, overlapNote: "The 12-month rates behind the same hazard ratio." },
+        { result: "dreamm-8-pfs-hr", direction: "supports", inference: "randomized-comparison", applicability: { immature: "Progression-free survival was a primary analysis, while overall survival data were immature; a later cut could change the picture." } },
+        { result: "dreamm-8-pfs-12m", direction: "supports", inference: "rate-description", applicability: { immature: "Progression-free survival was a primary analysis, while overall survival data were immature; a later cut could change the picture." }, overlapNote: "The 12-month rates behind the same hazard ratio." },
       ],
     },
     {
       id: "mm-dreamm-8-response", kind: "effect", situation: relapse, intervention: BPD, comparator: PVD, regimen: D8_REGIMEN, outcome: { endpoint: "complete-response-or-better" },
       statement: "In DREAMM-8, a complete response or better followed belantamab mafodotin in 40% of patients and the comparator in 16%, while a response of partial response or better was 77% against 72%.",
       evidence: [
-        { result: "dreamm-8-response-cr-or-better", direction: "supports", inference: "randomized-comparison", applicability: { ...D8_NOTE } },
-        { result: "dreamm-8-response-pr-or-better", direction: "supports", inference: "randomized-comparison", applicability: { ...D8_NOTE, endpoint: "Partial response or better, the broader response measure." }, overlapNote: "The same patients, the broader response measure." },
+        { result: "dreamm-8-response-cr-or-better", direction: "supports", inference: "randomized-comparison" },
+        { result: "dreamm-8-response-pr-or-better", direction: "supports", inference: "randomized-comparison", applicability: { endpoint: "Partial response or better, the broader response measure." }, overlapNote: "The same patients, the broader response measure." },
       ],
     },
     {
       id: "mm-dreamm-8-safety", kind: "safety", situation: relapse, intervention: BPD, comparator: PVD, regimen: D8_REGIMEN, outcome: { endpoint: "adverse-event" },
       statement: "In DREAMM-8, grade 3 or higher adverse events occurred in 94% of patients given belantamab mafodotin and 76% given the comparator, ocular events in 89% against 30%, and ocular events led to discontinuation in 9% of the belantamab group.",
       evidence: [
-        { result: "dreamm-8-grade3plus-aes", direction: "supports", inference: "randomized-comparison", applicability: { ...D8_NOTE } },
-        { result: "dreamm-8-ocular-events", direction: "supports", inference: "randomized-comparison", applicability: { ...D8_NOTE }, overlapNote: "The same patients, the event the drug is known for." },
-        { result: "dreamm-8-ocular-discontinuation", direction: "supports", inference: "randomized-comparison", applicability: { ...D8_NOTE, endpoint: "Discontinuation because of ocular events, not the occurrence of them." }, overlapNote: "The same patients, a different consequence." },
+        { result: "dreamm-8-grade3plus-aes", direction: "supports", inference: "randomized-comparison" },
+        { result: "dreamm-8-ocular-events", direction: "supports", inference: "randomized-comparison", overlapNote: "The same patients, the event the drug is known for." },
+        { result: "dreamm-8-ocular-discontinuation", direction: "supports", inference: "randomized-comparison", applicability: { endpoint: "Discontinuation because of ocular events, not the occurrence of them." }, overlapNote: "The same patients, a different consequence." },
       ],
     },
   ],
   defeaters: [
+    { id: "mm-dreamm-8-pfs-population", kind: "undercutting", status: "residual", target: { claim: "mm-dreamm-8-pfs" }, basis: { result: "dreamm-8-pfs-hr" }, statement: D8_NOTE },
+    { id: "mm-dreamm-8-response-population", kind: "undercutting", status: "residual", target: { claim: "mm-dreamm-8-response" }, basis: { result: "dreamm-8-response-cr-or-better" }, statement: D8_NOTE },
+    { id: "mm-dreamm-8-safety-population", kind: "undercutting", status: "residual", target: { claim: "mm-dreamm-8-safety" }, basis: { result: "dreamm-8-grade3plus-aes" }, statement: D8_NOTE },
+    { id: "mm-dreamm-7-pfs-population", kind: "undercutting", status: "residual", target: { claim: "mm-dreamm-7-pfs" }, basis: { result: "dreamm-7-pfs-hr" }, statement: D7_NOTE },
+    { id: "mm-dreamm-7-os-response-population", kind: "undercutting", status: "residual", target: { claim: "mm-dreamm-7-os-response" }, basis: { result: "dreamm-7-os-18m" }, statement: D7_NOTE },
+    { id: "mm-dreamm-7-safety-population", kind: "undercutting", status: "residual", target: { claim: "mm-dreamm-7-safety" }, basis: { result: "dreamm-7-grade3plus-aes" }, statement: D7_NOTE },
     {
       id: "mm-dreamm-7-survival-immature", kind: "undercutting", status: "residual",
       target: { claim: "mm-dreamm-7-pfs" }, basis: { result: "dreamm-7-os-18m" },

@@ -86,7 +86,7 @@ lumiere("tcl-lumiere-region", "objective-response",
 
 const echelon = report(lymphoma, tcell.echelon);
 echelon("tcl-echelon-os-histology", "overall-survival",
-  "The authors described survival results across lymphoma subtypes as generally consistent with the overall comparison.",
+  "In the exploratory 5-year ECHELON-2 update, median overall survival was not reached in either arm and subtype estimates were generally consistent with the overall comparison: 5-year overall survival with brentuximab vedotin plus CHP versus CHOP was 75.8% (95% CI 68.2% to 81.9%) versus 68.7% (95% CI 60.5% to 75.6%) in ALCL, 67.8% (95% CI 46.8% to 81.9%) versus 62.5% (95% CI 37.7% to 79.7%) in AITL, and 46.2% (95% CI 26.1% to 64.2%) versus 35.9% (95% CI 21.0% to 51.1%) in PTCL-NOS.",
   "The subtype estimates do not show whether the survival effect differs by subtype. The report gives no interaction test.",
   { analysis: "The longer follow-up was exploratory." }, true);
 echelon("tcl-echelon-pn", "adverse-event",
@@ -114,7 +114,7 @@ aspen("wm-aspen-cxcr4", "objective-response",
 
 const innovate = report(waldenstrom, { ...wm.innovate, population: symptomatic });
 innovate("wm-innovate-os", "overall-survival",
-  "The final iNNOVATE analysis found no clear survival difference when ibrutinib was added to rituximab.",
+  "In the final iNNOVATE analysis at 50 months median follow-up, median overall survival was not reached with ibrutinib plus rituximab or placebo plus rituximab (hazard ratio 0.81, 95% CI 0.33 to 1.99, P = 0.643), with 54-month overall survival of 86% (95% CI 74 to 93) versus 84% (95% CI 71 to 92) and 9 versus 10 deaths.",
   "People assigned to placebo could later receive ibrutinib, complicating the survival comparison.", imprecise);
 innovate("wm-innovate-genotype", "progression-free-survival",
   "The authors reported longer disease control with ibrutinib plus rituximab across the genetic groups studied.",

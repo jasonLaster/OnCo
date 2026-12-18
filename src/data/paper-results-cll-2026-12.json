@@ -1258,7 +1258,8 @@
    "groups": [
     {
      "group": "Zanubrutinib",
-     "percent": 70.7
+     "percent": 70.7,
+     "n": 127
     }
    ],
    "analysis": "exploratory",
@@ -1274,7 +1275,8 @@
    "context": {
     "location": "Abstract",
     "text": "Patients with chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL) who harbor del(17p) and/or tumor protein p53 (TP53) mutations represent a high-risk population with a historically poor prognosis."
-   }
+   },
+   "nAnalysed": 127
   },
   {
    "id": "cll-sequoia-tp53-os-60m-2026",
@@ -1292,7 +1294,8 @@
    "groups": [
     {
      "group": "Zanubrutinib",
-     "percent": 82.3
+     "percent": 82.3,
+     "n": 127
     }
    ],
    "analysis": "exploratory",
@@ -1308,7 +1311,8 @@
    "context": {
     "location": "Abstract",
     "text": "Patients with chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL) who harbor del(17p) and/or tumor protein p53 (TP53) mutations represent a high-risk population with a historically poor prognosis."
-   }
+   },
+   "nAnalysed": 127
   },
   {
    "id": "cll-sequoia-tp53-response-2026",
@@ -1356,11 +1360,13 @@
    "groups": [
     {
      "group": "Zanubrutinib",
-     "percent": 59.2
+     "percent": 59.2,
+     "n": 75
     },
     {
      "group": "Ibrutinib",
-     "percent": 38.5
+     "percent": 38.5,
+     "n": 75
     }
    ],
    "subgroup": {
@@ -1371,7 +1377,7 @@
    "analysis": "exploratory",
    "followUp": {
     "statistic": "median",
-    "value": 39.0,
+    "value": 39,
     "unit": "months"
    },
    "source": {
@@ -1850,7 +1856,8 @@
    "source": {
     "section": "abstract",
     "text": "A total of 523 patients were randomly assigned to the ibrutinib-venetoclax group or the FCR group. At a median of 43.7 months, disease progression or death had occurred in 12 patients in the ibrutinib-venetoclax group and 75 patients in the FCR group (hazard ratio, 0.13; 95% confidence interval [CI], 0.07 to 0.24; P<0.001). Death occurred in 9 patients in the ibrutinib-venetoclax group and 25 patients in the FCR group (hazard ratio, 0.31; 95% CI, 0.15 to 0.67)."
-   }
+   },
+   "nAnalysed": 523
   },
   {
    "id": "cll-flair-os-hr-2024",
@@ -1879,7 +1886,8 @@
    "source": {
     "section": "abstract",
     "text": "A total of 523 patients were randomly assigned to the ibrutinib-venetoclax group or the FCR group. At a median of 43.7 months, disease progression or death had occurred in 12 patients in the ibrutinib-venetoclax group and 75 patients in the FCR group (hazard ratio, 0.13; 95% confidence interval [CI], 0.07 to 0.24; P<0.001). Death occurred in 9 patients in the ibrutinib-venetoclax group and 25 patients in the FCR group (hazard ratio, 0.31; 95% CI, 0.15 to 0.67)."
-   }
+   },
+   "nAnalysed": 523
   },
   {
    "id": "cll-flair-stopped-umrd-3y-2024",
@@ -2840,7 +2848,8 @@
    "source": {
     "section": "abstract",
     "text": "At a median follow-up of 29.6 months, zanubrutinib was found to be superior to ibrutinib with respect to progression-free survival among 652 patients (hazard ratio for disease progression or death, 0.65; 95% confidence interval, [CI], 0.49 to 0.86; P = 0.002)"
-   }
+   },
+   "nAnalysed": 652
   },
   {
    "id": "cll-alpine-pfs-24m-2023",
@@ -3322,11 +3331,13 @@
    "groups": [
     {
      "group": "Venetoclax plus rituximab",
-     "percent": 84.9
+     "percent": 84.9,
+     "n": 194
     },
     {
      "group": "Bendamustine plus rituximab",
-     "percent": 36.3
+     "percent": 36.3,
+     "n": 195
     }
    ],
    "analysis": "primary",

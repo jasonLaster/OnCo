@@ -7116,7 +7116,10 @@
    "id": "solo1-os-2023",
    "cohort": "solo1-itt",
    "timeOrigin": "randomization",
-   "maturity": {"final": false, "note": "Prespecified descriptive analysis after seven years."},
+   "maturity": {
+    "final": false,
+    "note": "Prespecified descriptive analysis after seven years."
+   },
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -7166,7 +7169,8 @@
      }
     ],
     "attributionLimit": "Survival was not adjusted for later PARP inhibitor treatment, which 44.3% of the placebo group received."
-   }
+   },
+   "nAnalysed": 391
   },
   {
    "id": "solo1-os-rate-7y",

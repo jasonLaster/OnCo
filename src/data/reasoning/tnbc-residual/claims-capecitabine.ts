@@ -142,8 +142,7 @@ export const capecitabineClaims: ClaimInput[] = [
       { result: "trod-0624-dermatitis-grade-3", direction: "supports", inference: "rate-description",
         applicability: { neoadjuvantImmunotherapy: "The cohort excluded patients on concurrent pembrolizumab; the result does not record neoadjuvant pembrolizumab.", clinicalStage: "Not restricted in the result." } },
       { result: "kim-krog-dfs-4y-concurrent-vs-sequential-rt-capecitabine", direction: "supports", inference: "observational-comparison",
-        applicability: { neoadjuvantImmunotherapy: "Not stated.", clinicalStage: "Not restricted in the result.",
-          confounded: "Retrospective non-randomized timing assignment; unmeasured baseline confounding cannot be excluded." } },
+        applicability: { neoadjuvantImmunotherapy: "Not stated.", clinicalStage: "Not restricted in the result." } },
     ],
   },
   {
@@ -183,11 +182,9 @@ export const capecitabineClaims: ClaimInput[] = [
       { result: "ma-henan-os-hr-capecitabine-adjusted", direction: "supports", inference: "observational-comparison",
         applicability: { neoadjuvantImmunotherapy: "None received pembrolizumab." } },
       { result: "tavares-2026-os-hr-capecitabine", direction: "supports", inference: "observational-comparison",
-        applicability: { neoadjuvantImmunotherapy: "No pembrolizumab; every patient had carboplatin.", clinicalStage: "Not restricted in the result.",
-          imprecise: "Wide interval (95% CI 0.33 to 1.46; P = 0.34) spanning no effect; neither benefit nor harm is excluded." } },
+        applicability: { neoadjuvantImmunotherapy: "No pembrolizumab; every patient had carboplatin.", clinicalStage: "Not restricted in the result." } },
       { result: "graciano-colombia-os-hr-capecitabine-psm", direction: "supports", inference: "observational-comparison",
-        applicability: { neoadjuvantImmunotherapy: "Not stated.", clinicalStage: "Not restricted in the result.",
-          imprecise: "Wide interval (95% CI 0.51 to 1.23; P = 0.302) spanning no effect; neither benefit nor harm is excluded." } },
+        applicability: { neoadjuvantImmunotherapy: "Not stated.", clinicalStage: "Not restricted in the result." } },
     ],
   },
 ];

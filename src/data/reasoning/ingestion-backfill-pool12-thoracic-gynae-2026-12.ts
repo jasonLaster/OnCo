@@ -36,9 +36,11 @@ function add(study: Study, endpoint: Endpoint, keys: string[], statement: string
   const evidence: Line[] = keys.map((key, index) => {
     const result = prefix + key;
     slice.bindings.push({ result, population, endpoint, ...arms });
+    const applicability = { ...study.notes, ...notes };
+    if (index) delete applicability.imprecise;
     return {
       result, direction: "supports", inference,
-      applicability: { ...study.notes, ...notes },
+      applicability,
       ...(index ? { overlapNote: "Another measure from the same study participants." } : {}),
     };
   });

@@ -108,7 +108,6 @@ function report(slice: SliceAddition, population: Situation, arms: Arms) {
     const effect = mode === "effect" || mode === "subgroup";
     const safety = ["adverse-event", "cardiac-event", "second-primary", "treatment-discontinuation"].includes(endpoint);
     const applicability: Record<string, string> = {};
-    if (mode === "treated") applicability.confounded = note;
     if (subgroup) applicability.subgroup = note;
     if (mode === "subgroup" || (limit === "covid" && endpoint === "overall-survival")) applicability.imprecise = note;
     if (slice === cll && id.startsWith("p84-al-")) applicability.analysis = limits.al;

@@ -41,12 +41,15 @@ export const defeaters: Defeater[] = [
       text: "Eligible patients had breast cancer that was clinical stage T1 to T3 (tumor size, T1, ≤2 cm; T2, >2 cm but ≤5 cm; T3, >5 cm), N1, and M0 (indicating spread to movable, ipsilateral level I and II axillary lymph nodes but no distant metastasis) and operable at diagnosis, with pathological confirmation of the involvement of axillary nodes by either fine-needle aspiration or core-needle biopsy." } },
   },
   {
-    id: "axrt-limit-cells", target: { claim: "axrt-b51-application" }, kind: "undercutting", status: "residual",
+    id: "axrt-limit-cells", target: { claim: "axrt-b51-application", assumption: "average-effect-holds-across-operation-and-subtype" }, kind: "undercutting", status: "residual",
     statement: "People with isolated tumour cells could enter B-51. Their outcomes cannot be separated from the pooled estimate.",
     basis: { quote: { label: "B-51, limitations", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12269788/", checkedOn: "2026-12-11",
       text: "Patients with negative axillary nodes after surgery were eligible for the trial even if they had isolated tumor cells remaining (ypN0i+ status). However, we did not collect this information upon trial enrollment, so we do not know the proportion of patients with ypN0i+ status or the specific outcomes in these patients." } },
   },
-  limit("subtype-transfer", "b51-application", "b51-tnbc", "The pooled result cannot establish a triple-negative-specific effect. The smaller exploratory subgroup has wide confidence limits."),
+  {
+    ...limit("subtype-transfer", "b51-application", "b51-tnbc", "The pooled result cannot establish a triple-negative-specific effect. The smaller exploratory subgroup has wide confidence limits."),
+    target: { claim: "axrt-b51-application", assumption: "average-effect-holds-across-operation-and-subtype" },
+  },
   limit("subtype", "b51-tnbc", "b51", "The smaller triple-negative stratum is part of B-51. Its exploratory result may reflect chance and cannot direct treatment by subtype alone."),
   limit("fields", "supremo", "supremo-local", "The randomised question was chest-wall irradiation at intermediate risk. Fewer chest-wall events can matter even without a demonstrated survival difference. SUPREMO does not isolate regional nodal benefit."),
   limit("laterality", "dbcg", "dbcg", "Treatment depended on tumour side. Adjusted associations remain vulnerable to confounding.", "undermining"),

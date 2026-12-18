@@ -335,8 +335,8 @@ for (const [result, route, endpoint, limitation, reading] of readings) {
   if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
   if (r.analysis === "post-hoc" || r.analysis === "exploratory") applicability.analysis = limit;
   if (r.maturity?.final === false) applicability.immature = limit;
-  if (r.subgroup?.formedAt === "after-randomization") applicability["post-randomization"] = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
+  if (randomized && r.subgroup?.formedAt === "after-randomization") applicability["post-randomization"] = limit;
+  if (randomized && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
     applicability.imprecise = limit;
   }
 

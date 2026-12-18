@@ -35,7 +35,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "bcc-sins-harms", kind: "safety", situation: SINS, intervention: ["imiquimod"],
-    statement: "People assigned imiquimod reported more itching and weeping and more withdrew because of adverse events than with excision.",
+    statement: "In SINS for low-risk superficial or nodular BCC, itching occurred in 211 versus 129 participants, weeping in 160 versus 81, and withdrawal for adverse events in 12 (5%) versus 4 (2%) with imiquimod versus excision.",
     evidence: [line("sins-itching"), line("sins-weeping", "A person could report both symptoms."),
       line("sins-withdrawal", "Withdrawals in the same trial may include people reporting those symptoms.")],
   },
@@ -49,15 +49,15 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "bcc-imi-pdt", kind: "effect", situation: SUPERFICIAL, outcome: failure, intervention: ["imiquimod"], comparator: ["methyl-aminolevulinate"],
-    statement: "Imiquimod lowered treatment failure compared with MAL-PDT at five years.", evidence: [line("dutch-imi-pdt")],
+    statement: "In the Dutch three-arm trial reported by Jansen and colleagues for superficial BCC, imiquimod reduced 5-year treatment failure compared with MAL-PDT (hazard ratio 0.48, 95% CI 0.32 to 0.71, P < 0.001).", evidence: [line("dutch-imi-pdt")],
   },
   {
     id: "bcc-imi-fu", kind: "effect", situation: SUPERFICIAL, outcome: failure, intervention: ["imiquimod"], comparator: ["fluorouracil"],
-    statement: "Imiquimod lowered treatment failure compared with fluorouracil at five years.", evidence: [line("dutch-imi-fu")],
+    statement: "In the Dutch three-arm trial reported by Jansen and colleagues for superficial BCC, imiquimod reduced 5-year treatment failure compared with fluorouracil (hazard ratio 0.65, 95% CI 0.43 to 0.98, P = 0.04).", evidence: [line("dutch-imi-fu")],
   },
   {
     id: "bcc-fu-pdt", kind: "effect", situation: SUPERFICIAL, outcome: failure, intervention: ["fluorouracil"], comparator: ["methyl-aminolevulinate"],
-    statement: "The five-year comparison did not establish that fluorouracil prevented more failures than MAL-PDT.",
+    statement: "In the Dutch three-arm trial reported by Jansen and colleagues for superficial BCC, 5-year treatment failure did not differ significantly between fluorouracil and MAL-PDT (hazard ratio 0.74, 95% CI 0.53 to 1.05, P = 0.09).",
     evidence: [line("dutch-fu-pdt", undefined, { imprecise: "The hazard ratio interval of 0.53 to 1.05 includes no difference." })],
   },
   {
@@ -70,7 +70,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "bcc-mohs-recurrent", kind: "effect", situation: RECURRENT, outcome: facial,
-    statement: "For recurrent facial BCC, Mohs reduced ten-year recurrence compared with excision (3.9% versus 13.5%).",
+    statement: "In the Maastricht trial reported by van Loo and colleagues (204 recurrent facial BCCs), Mohs surgery reduced 10-year recurrence compared with surgical excision (3.9% versus 13.5%, P = 0.023; 5-year rates 2.4% versus 12.1%, P = 0.015).",
     evidence: [line("mohs-recurrent-10y"), early("mohs-recurrent-5y", "The extension estimates cumulative recurrence over ten years.")],
   },
   {
@@ -90,7 +90,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "bcc-pdt-appearance", kind: "effect", situation: SINS, intervention: ["methyl-aminolevulinate"], outcome: appearance,
-    statement: "Patients and observers more often rated appearance good or excellent after MAL-PDT than excision at one year.",
+    statement: "In the Cochrane review by Thomson and colleagues (2 studies, 309 participants with low-risk nodular or superficial BCC), 1-year good or excellent cosmetic outcomes were more common after MAL-PDT than excision by participant rating (97.3% versus 82.5%; risk ratio 1.18, 95% CI 1.09 to 1.27) and observer rating (87.1% versus 46.6%; risk ratio 1.87, 95% CI 1.54 to 2.26).",
     evidence: [line("cosmetic-pdt-participant"), line("cosmetic-pdt-observer", ratings)],
   },
   {

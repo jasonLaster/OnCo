@@ -17,7 +17,7 @@ type Arm = NonNullable<ResultBindingInput["intervention"]>;
 const readings = {
   comparison: ["effect", "randomized-comparison"],
   subgroup: ["effect", "randomized-subgroup"],
-  modifier: ["translation", "randomized-subgroup"],
+  modifier: ["effect", "randomized-subgroup"],
   observed: ["effect", "observational-comparison"],
   association: ["prognosis", "prognostic-association"],
   description: ["rate", "rate-description"],

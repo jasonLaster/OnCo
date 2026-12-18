@@ -16,7 +16,6 @@ const line = (id: string, applicability: Record<string, string> = {}, overlapNot
 const imprecise = { imprecise: "The confidence interval includes no difference." };
 const exploratory = { analysis: "The paper labels this an exploratory analysis." };
 const sameCurves = "This estimate comes from the same participants and survival curves.";
-const older = { subgroup: "The estimate is for participants older than sixty-five years only." };
 const interim = { immature: "This is the protocol-specified interim efficacy analysis of progression-free survival." };
 
 const estimabl: Context = ["noAblation", estimabl2];
@@ -71,7 +70,7 @@ export const claims: ClaimInput[] = [
   claim("select-pfs", "effect", select, pfs,
     "In progressive radioiodine-refractory differentiated thyroid cancer, lenvatinib lengthened progression-free survival against placebo, with a median of 18.3 against 3.6 months.",
     [line("select-pfs-hr"), line("select-pfs-median", {}, sameCurves),
-      line("select-older-pfs", older, "A prespecified age subgroup of the same trial.", "randomized-subgroup")]),
+      line("select-older-pfs", {}, "A prespecified subgroup of the same trial, limited to people older than sixty-five.", "randomized-subgroup")]),
   claim("select-orr", "effect", select, orr,
     "Responses occurred in 64.8% with lenvatinib and 1.5% with placebo.", [line("select-orr")]),
   claim("select-os", "effect", select, os,
@@ -79,11 +78,11 @@ export const claims: ClaimInput[] = [
     [line("select-os-hr", imprecise, undefined, "randomized-comparison")]),
   claim("select-older-os", "effect", select, os,
     "In the prespecified subgroup of SELECT participants older than sixty-five years, overall survival was longer with lenvatinib than with placebo, with a hazard ratio of 0.53.",
-    [line("select-older-os", older, undefined, "randomized-subgroup")]),
+    [line("select-older-os", {}, undefined, "randomized-subgroup")]),
   safety("select-discontinuation", select,
     "Adverse effects led 14.2% of lenvatinib participants and 2.3% of placebo participants to stop the study drug.", ["select-discontinuation"], stop, "randomized-comparison"),
   safety("select-drug-deaths", select,
-    "Six of the twenty deaths during treatment in the lenvatinib group were judged drug-related.", ["select-drug-deaths"], ae, "single-arm"),
+    "In SELECT for radioiodine-refractory differentiated thyroid cancer, 6 of 20 deaths during treatment in the lenvatinib group were judged drug-related.", ["select-drug-deaths"], ae, "single-arm"),
   safety("select-hypertension", select,
     "Grade three or four hypertension occurred in 44% with lenvatinib and 4% with placebo.", ["select-hypertension"], ae, "randomized-comparison"),
   safety("select-proteinuria", select,
@@ -125,15 +124,15 @@ export const claims: ClaimInput[] = [
     "For progressive RET-mutant medullary thyroid cancer not previously treated with a kinase inhibitor, selpercatinib lengthened progression-free survival against cabozantinib or vandetanib, with a hazard ratio of 0.28.",
     [line("l531-pfs-hr", interim), line("l531-pfs-median", interim, sameCurves), line("l531-pfs-12m", interim, sameCurves)]),
   claim("l531-tffs", "effect", l531, efs,
-    "Selpercatinib also lengthened treatment failure-free survival, which counts progression, stopping for treatment-related harm, or death.",
+    "In LIBRETTO-531 for progressive RET-mutant medullary thyroid cancer, selpercatinib prolonged treatment failure-free survival over cabozantinib or vandetanib (median not reached versus 13.9 months; hazard ratio 0.25, 95% CI 0.15 to 0.42, P < 0.001).",
     [line("l531-tffs-hr")]),
   claim("l531-orr", "effect", l531, orr,
     "Overall response was 69.4% with selpercatinib and 38.8% with cabozantinib or vandetanib.", [line("l531-orr")]),
   claim("l531-os", "effect", l531, os,
-    "At the final overall survival analysis, the hazard ratio was 0.34 in favour of selpercatinib.",
+    "In the final overall survival analysis of LIBRETTO-531 for progressive RET-mutant medullary thyroid cancer, selpercatinib improved survival over cabozantinib or vandetanib (hazard ratio 0.34, 95% CI 0.19 to 0.59).",
     [line("l531-os-hr")]),
   safety("l531-dose-reduction", l531,
-    "Adverse events led to a dose reduction in 38.9% with selpercatinib and 77.3% with cabozantinib or vandetanib.", ["l531-dose-reduction"], ae, "randomized-comparison"),
+    "In LIBRETTO-531, adverse events led to dose reduction in 38.9% with selpercatinib versus 77.3% with cabozantinib or vandetanib.", ["l531-dose-reduction"], ae, "randomized-comparison"),
   safety("l531-discontinuation", l531,
     "Adverse events led 4.7% on selpercatinib and 26.8% on cabozantinib or vandetanib to stop treatment.", ["l531-discontinuation"], stop, "randomized-comparison"),
   claim("l531-tolerability", "effect", l531, qol,
@@ -150,9 +149,9 @@ export const claims: ClaimInput[] = [
     "In the previously treated LIBRETTO-001 group, median progression-free survival was 41.4 months. There was no control group.",
     [line("l001-pfs-pretreated", {}, undefined, "single-arm")]),
   safety("l001-hypertension", l001All,
-    "Grade three or higher hypertension occurred in 21.6% of medullary thyroid cancer participants given selpercatinib.", ["l001-hypertension"], ae, "single-arm"),
+    "In LIBRETTO-001 for RET-mutant medullary thyroid cancer, grade 3 or higher hypertension occurred in 21.6% of patients given selpercatinib.", ["l001-hypertension"], ae, "single-arm"),
   safety("l001-qt", l001All,
-    "Grade three or higher prolongation of the QT interval on the heart tracing occurred in 4.3%.", ["l001-qt"], ae, "single-arm"),
+    "In LIBRETTO-001 for RET-mutant medullary thyroid cancer, grade 3 or higher QT interval prolongation occurred in 4.3% of patients given selpercatinib.", ["l001-qt"], ae, "single-arm"),
 
   claim("exam-pfs", "effect", exam, pfs,
     "In progressive metastatic medullary thyroid cancer, cabozantinib lengthened progression-free survival against placebo, with a median of 11.2 against 4.0 months.",
@@ -174,7 +173,7 @@ export const claims: ClaimInput[] = [
     "In locally advanced or metastatic medullary thyroid cancer, vandetanib lengthened progression-free survival against placebo, with a hazard ratio of 0.46.",
     [line("zeta-pfs-hr")]),
   claim("zeta-os", "effect", zeta, os,
-    "Overall survival in ZETA was immature at the primary report and showed no clear difference.",
+    "In ZETA for unresectable locally advanced or metastatic medullary thyroid cancer, overall survival was immature at data cutoff and showed no clear difference between vandetanib and placebo (hazard ratio 0.89, 95% CI 0.48 to 1.65).",
     [line("zeta-os-hr", { ...imprecise, immature: "The paper calls overall survival immature at this data cut." })]),
   safety("zeta-diarrhea", zeta, "Diarrhea occurred in 56% with vandetanib and 26% with placebo.", ["zeta-diarrhea"], ae, "randomized-comparison"),
   safety("zeta-qtc", zeta,

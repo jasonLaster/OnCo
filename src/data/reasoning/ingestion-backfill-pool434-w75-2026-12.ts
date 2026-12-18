@@ -54,13 +54,9 @@ const rules: PoolRules = {
   inference: (_, { design }) => design.slice === "breast-survivorship" ? "rate-description" : "single-arm",
   applicability(row, { design, limit }) {
     const notes: Record<string, string> = {};
-    if (design.slice === "breast-survivorship") {
-      notes.analysis = "The researchers simulated two scenarios in the same population. The survival estimates are projections.";
-    } else {
-      notes.imprecise = "The trial was small and designed to select doses.";
+    if (design.slice !== "breast-survivorship") {
       if (row.subgroup) notes.subgroup = limit;
       if (row.analysis === "exploratory") notes.analysis = limit;
-      if (row.id === "30880072-os") notes.immature = limit;
     }
     return notes;
   },
@@ -74,7 +70,7 @@ const rules: PoolRules = {
     get note() {
       return modelled
         ? "These are modelled counterfactual scenarios, not observed outcomes: no group was treated and followed alongside another, so the comparison cannot show what the treatments did to real survivors. "
-        : "Everyone received the combination, so the study cannot isolate the effect of either drug. ";
+        : "The trial was small and designed to select doses. Everyone received the combination, so the study cannot isolate the effect of either drug. ";
     },
   },
 };

@@ -2,7 +2,7 @@ import type { Defeater } from "@/lib/reasoning/argument";
 
 export const defeaters: Defeater[] = [
   {
-    id: "bcc-failure-is-not-retreatment", target: { claim: "bcc-retreatment" }, kind: "undercutting", status: "open",
+    id: "bcc-failure-is-not-retreatment", target: { claim: "bcc-retreatment", assumption: "clinical-failure-stands-for-further-treatment" }, kind: "undercutting", status: "open",
     statement: "The card and the SINS trial summary turn failure into a need for another treatment. The reported endpoint counts initial failures and recurrences without measuring that need.",
     basis: { result: "bcc-sins-success-5y" },
   },
@@ -17,12 +17,12 @@ export const defeaters: Defeater[] = [
     basis: { result: "bcc-sins-rr-5y" },
   },
   {
-    id: "bcc-schedule-omission", target: { claim: "bcc-cream-schedule" }, kind: "undercutting", status: "open",
+    id: "bcc-schedule-omission", target: { claim: "bcc-cream-schedule", assumption: "sins-course-applies-to-superficial-creams" }, kind: "undercutting", status: "open",
     statement: "The superficial card omits the two weekly days off imiquimod in the Dutch study. The time card also generalises the SINS course to creams despite the shorter fluorouracil course.",
     basis: { result: "bcc-dutch-1y" },
   },
   {
-    id: "bcc-ranking-uncertain", target: { claim: "bcc-dutch-ranking" }, kind: "undercutting", status: "open",
+    id: "bcc-ranking-uncertain", target: { claim: "bcc-dutch-ranking", assumption: "ordered-estimates-read-as-ranking" }, kind: "undercutting", status: "open",
     statement: "The superficial card calls the order clear. The point estimates are ordered, but the comparison of fluorouracil with light treatment includes no difference.",
     basis: { result: "bcc-dutch-fu-pdt" },
   },

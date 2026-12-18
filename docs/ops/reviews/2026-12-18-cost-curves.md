@@ -261,3 +261,28 @@ were the slow-test thread's own 1,500-second baselines at HEAD and five were a f
 passed on retry. The two feedback items for claim-search fallbacks and the hosted ops store were still marked in
 progress after their fixes went live; both are now done. Slow test files remain the biggest open opportunity
 (4.0 job hours a week), and their thread is still running. No new threads were launched.
+
+## Delta, 18 December 04:40 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no new full day; the runner's own estimate for the local day reached $10.37 | flat, at the cap |
+| Runs since the last review | 27 in 24 minutes, 12 failed jobs | 94 jobs in 29 minutes, 3 failed (2,700 job seconds were the slow-test thread's A/B runs) | failure share down, 44% to 3% |
+| Full-suite runs | 0 | 0 | at target |
+| `--check` regressions | 4 | the same 4 | sixth run; the trailing window still holds 15 to 17 Dec |
+| Uncached tokens per verified result, Wave 80 | 1,911 (3-day) | Codex 987 and 1,841 (Pools 450, 448), Claude Fable 5,520 (Pool 449) | the provider gap holds |
+| Ledger events on `fork/main` | 1,082 | 1,084; Pool 449 has assign, run and merge | complete for merged pools |
+| Commits on one line only | 8 and 0 | 2 on `main` only, 0 on the branch only | sent to the coordinator |
+| `onco.cc/build-id.txt` | 404 | 404 | waits on the owner |
+
+**The runner fix shows in the first window after it.** 3 of 94 jobs failed, against 12 of 27 before `656e4ac90`.
+The `--check` line for failed-job share will clear once 15 to 17 December leave its three-day window.
+
+**The $10 daily Modal cap now holds ingestion.** The runner refused Pool 451's gate batch at an estimated $10.37 for
+the local day. Its 504 results wait on `fork/t3/ingest-wave80-pool451` at `11e89a248`, and the Ingestion Queue
+Manager resumes at 08:10 UTC. The cap did what it was set to do; it is noted because the slow-test thread's A/B runs
+spent about 2.7 job hours in the same day, and measurement runs compete with ingestion for one budget.
+
+**Biggest open opportunity:** pool routing by provider. Claude Fable read 5,520 uncached tokens per verified result
+in Pool 449, against 987 to 1,841 for Codex, and used 5 Modal runs against 2. The Ingestion Queue Manager owns the
+verdict after Pool 451. No new threads were launched.

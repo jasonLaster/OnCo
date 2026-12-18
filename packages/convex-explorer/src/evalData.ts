@@ -161,6 +161,14 @@ export function filterCases(rows: EvalCase[], q: string, filter: string) {
   );
 }
 
+// Allow at least 28px per clickable bar plus its 4px gap. Measure the plot, not
+// the device, since the history sidebar can also make a desktop plot narrower.
+export function chartWindow(runs: Run[], active: Run, width: number) {
+  const capacity = Math.max(2, Math.min(24, Math.floor(width / 32)));
+  const start = Math.max(0, runs.findIndex(r => r.key === active.key) - capacity + 1);
+  return runs.slice(start, start + capacity);
+}
+
 // Each bar is one recorded measurement. Use the full 0–100% scale for rates. Counts
 // start at zero, with their own local maximum. An absent score is a gap, never zero.
 export function sample(run: Run) {

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePaginatedQuery, useQuery } from "convex/react";
 import {
   ArrowLeft, ArrowLeftRight, ArrowUpRight, Bot, CheckCircle2, ChevronDown, ChevronRight,
@@ -9,7 +9,7 @@ import { buildUrl, navigate, setParams } from "./router";
 import { Empty, SearchBox, Skeleton } from "./ui";
 import {
   attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, number, sample, source, status, trend, value,
-  filterInputs, historyFilter, sources, type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
+  chartWindow, filterInputs, historyFilter, sources, type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
 } from "./evalData";
 import "./evals.css";
 
@@ -319,8 +319,9 @@ function CaseList({ detail, params, baseline }: { detail: Detail; params: URLSea
   const q = params.get("case") ?? "", filter = params.get("outcome") ?? "";
   const { results, loadMore, status } = usePaginatedQuery(evals.cases, pages > 1 ? { key: run.key } : "skip", { initialNumItems: 2 });
   const all = [...first, ...results.flat()];
-  const older = usePaginatedQuery(evals.cases, baseline && baseline.pages > 1 ? { key: baseline.run.key } : "skip", { initialNumItems: 2 });
-  const previous = baseline ? [...baseline.rows, ...older.results.flat()] : [];
+  const { results: olderRows, status: olderStatus, loadMore: loadOlder } = usePaginatedQuery(
+    evals.cases, baseline && baseline.pages > 1 ? { key: baseline.run.key } : "skip", { initialNumItems: 2 });
+  const previous = baseline ? [...baseline.rows, ...olderRows.flat()] : [];
   const comparing = !!baseline && !!baseline.run.cases;
   const { previousByCase, changed } = compareCases(all, previous);
   const differences = filter === "changed" && comparing;
@@ -331,8 +332,8 @@ function CaseList({ detail, params, baseline }: { detail: Detail; params: URLSea
   const pageSize = 40;
   const loaded = all.length >= run.cases && (!baseline || previous.length >= baseline.run.cases);
   useEffect(() => {
-    if (older.status === "CanLoadMore") older.loadMore(6);
-  }, [older.status, older.loadMore]);
+    if (olderStatus === "CanLoadMore") loadOlder(6);
+  }, [olderStatus, loadOlder]);
   const requested = Math.min(pages, Math.max(1, Math.floor(Number(params.get("p"))) || 1));
   const total = Math.max(1, Math.ceil(matches.length / pageSize));
   const page = Math.min(total, requested);
@@ -378,9 +379,17 @@ function CaseList({ detail, params, baseline }: { detail: Detail; params: URLSea
 
 function Timeline({ suite, runs, active, baseline }: { suite: Suite; runs: Run[]; active: Run; baseline?: Run }) {
   const [index, setIndex] = useState(0);
+  const [width, setWidth] = useState(0);
+  const observePlot = useCallback((plot: HTMLDivElement | null) => {
+    if (!plot) return;
+    setWidth(plot.clientWidth);
+    const observer = new ResizeObserver(() => setWidth(plot.clientWidth));
+    observer.observe(plot);
+    return () => observer.disconnect();
+  }, []);
   const metric = active.metrics[index];
   if (!metric || sample(active) || runs.length < 2) return null;
-  const recent = runs.slice(0, 24);
+  const recent = chartWindow(runs, active, width);
   const bars = trend(recent, metric, active);
   const focus = bars.find(b => b.run.key === active.key);
   const rate = ["fraction", "percent"].includes(metric.unit);
@@ -388,14 +397,14 @@ function Timeline({ suite, runs, active, baseline }: { suite: Suite; runs: Run[]
   return (
     <div className="ev-chart">
       <div className="ev-chart-title">
-        <h2>{countText(recent.length, "recent record")}</h2>
+        <h2>{countText(recent.length, recent[0] === runs[0] ? "recent record" : "record")}</h2>
         <select value={index} aria-label="Metric to chart" onChange={e => setIndex(+e.target.value)}>
           {active.metrics.map((m, i) => <option value={i} key={i}>{m.name}</option>)}
         </select>
       </div>
       <div className="ev-chart-inner">
         <div><span>{rate ? "100%" : value(metric, peak || 1)}</span><span>0</span></div>
-        <div className="ev-bars" aria-label={suite.name + " · " + metric.name}>
+        <div ref={observePlot} className="ev-bars" aria-label={suite.name + " · " + metric.name}>
           {bars.map(({ run, height, metric: m }) => {
             const label = [date(run.at), run.variant, m ? value(m) : sample(run) ? "Sample only" : "No score", status(run).text].filter(Boolean).join(" · ");
             return <a key={run.key} aria-label={label} title={label} aria-current={run.key === active.key ? "true" : undefined}

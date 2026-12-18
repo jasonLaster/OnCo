@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { AgentScores, CheckRow, Directory, HistoryFilters, InputList, Measurements, MiniTrend, Provenance } from "./Evals";
 import {
   attention, compareCases, date, delta, evals, filterCases, fraction, gateMiss, source, status, trend, value,
-  filterInputs, historyFilter, type EvalCase, type Metric, type Run, type Suite,
+  chartWindow, filterInputs, historyFilter, type EvalCase, type Metric, type Run, type Suite,
 } from "./evalData";
 
 const probes = (n: number, total = 10): Metric => ({ name: "Probes", value: n, total, unit: "fraction" });
@@ -19,6 +19,16 @@ const suite = (patch: Partial<Suite> = {}): Suite => ({
 });
 
 describe("evaluation queries and labels", () => {
+  it("keeps chart links large enough and a selected older record visible after resizing", () => {
+    const rows = Array.from({ length: 40 }, (_, i) => run({ key: String(i) }));
+    for (const width of [212, 314, 560, 810]) {
+      const bars = chartWindow(rows, rows[30]!, width);
+      expect(bars).toContain(rows[30]);
+      expect((width - 4 * (bars.length - 1)) / bars.length).toBeGreaterThanOrEqual(28);
+    }
+    expect(chartWindow(rows, rows[0]!, 1000)).toEqual(rows.slice(0, 24));
+    expect(chartWindow(rows, rows[0]!, 320)).toEqual(rows.slice(0, 10));
+  });
   it("bounds the history query, preserves source and date and ignores invalid URL fields", () => {
     const filters = historyFilter(new URLSearchParams("suite=demo&source=github&through=2026-09-30"), true);
     expect(filters).toEqual({ suite: "demo", source: "github", through: "2026-09-30" });

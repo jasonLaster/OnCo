@@ -1,8 +1,9 @@
 import type { PaperResult } from "@/lib/paper-result";
 import type { ArgumentData, ArgumentGraph, Assumption, AssumptionRef, Claim, Composition, CompositionInput, Defeater, ModelInput } from "./argument";
-import { CompositionSchema } from "./argument-schema";
+import { compositionParts, CompositionSchema, ENDPOINT_FAMILY, OPERATOR_OBLIGATIONS, type CompositionIssueCode } from "./argument-schema";
 import type { DecisionModel } from "./decision";
-import { interventionDrugs, interventionKey, type InterventionItem } from "./intervention";
+import { drugClassesOf, interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
+import { logStandardError, Z95 } from "./interval-math";
 import { extractStatementNumbers } from "./number-parser";
 import { compareOptions, covariateConcepts, gradeClaim, resultCovariateOverlaps, type GradeTier, type OptionComparison } from "./reasoner";
 import { situationBranches, situationGaps, type Dimension, type DimensionGap, type Situation } from "./situation";
@@ -22,7 +23,8 @@ import { situationBranches, situationGaps, type Dimension, type DimensionGap, ty
  *   impactOfAssumption    the claims, inputs, cards and options that would move if it failed
  *   whatIfFails           a decision model compared before and after one assumption is removed
  *   composeEstimate       a landmark rate and carried hazard ratios composed into one figure for an estimand, with
- *                         its value under each assumption's failure and each ratio's interval
+ *                         its value under each assumption's failure and each ratio's interval, and a typed
+ *                         `evaluation`: estimated, scenarios only, unknown, or refused with the reasons
  *
  * The grading of a typed claim is in reasoner.ts (`premiseRoute`). docs/TRANSFERABILITY-ASSUMPTIONS.md is the
  * reference.
@@ -30,6 +32,9 @@ import { situationBranches, situationGaps, type Dimension, type DimensionGap, ty
 
 /** Dimensions of difference that are not situation dimensions. */
 export const NON_SITUATION_BRIDGES = ["endpoint", "timeOrigin", "intervention", "comparator", "regimen"] as const;
+
+/** What an operator itself assumes (`OPERATOR_OBLIGATIONS`): a bridge key that names no difference between claims. */
+const OBLIGATION_KEYS: ReadonlySet<string> = new Set(OPERATOR_OBLIGATIONS);
 
 /** One way a claim departs from a premise it carries from. */
 export type TransferGap = {
@@ -181,6 +186,9 @@ export function absoluteTransported(g: ArgumentGraph, claim: Claim): { assumptio
 export function assumptionAudit(g: ArgumentGraph, claimId?: string): AssumptionIssue[] {
   const out: AssumptionIssue[] = [];
   const claims = claimId ? [g.claims.get(claimId)].filter((c): c is Claim => Boolean(c)) : [...g.claims.values()];
+  let named: Set<string> | undefined;
+  /** Every assumption some composed input names, found once and only when an obligation is met. */
+  const obligated = () => (named ??= new Set(g.inputs.flatMap(i => (i.composition ? compositionParts(i.composition).flatMap(p => p.via.map(refKey)) : []))));
   for (const c of claims) {
     const typed = c.assumptions ?? [];
     if (!typed.length) continue;
@@ -209,9 +217,14 @@ export function assumptionAudit(g: ArgumentGraph, claimId?: string): AssumptionI
         out.push({ code: "unbridged-gap", claim: c.id, premise: p, key: gap.key, detail: `${c.id} departs from premise ${p} on ${gap.key} (${gap.detail}) and no assumption from ${p} bridges it` });
       }
     }
-    // Staleness: each bridge names a live difference, of the premise claims or of their supporting results.
+    // Staleness: each bridge names a live difference, of the premise claims or of their supporting results. An operator
+    // obligation is no difference between claims: it is live exactly when a composition names the assumption.
     for (const a of typed) {
       for (const b of a.bridges) {
+        if (OBLIGATION_KEYS.has(b)) {
+          if (!obligated().has(refKey({ claim: c.id, assumption: a.id }))) out.push({ code: "stale-bridge", claim: c.id, assumption: a.id, key: b, detail: `${a.id} names the operator obligation ${b}, and no composition names ${a.id}` });
+          continue;
+        }
         const live = a.from.some(p => premiseTransferGaps(g, c, p).some(x => x.key === b) || premiseResultGapKeys(g, c, p).has(b));
         if (!live) out.push({ code: "stale-bridge", claim: c.id, assumption: a.id, key: b, detail: `${a.id} bridges ${b}, on which ${c.id} does not depart from ${a.from.join(", ")}` });
       }
@@ -267,10 +280,11 @@ function withDependents(g: ArgumentGraph, ids: Iterable<string>): string[] {
 
 /** The claims a composition reads, with every claim holding one of its assumptions. */
 function compositionClaims(c: Composition): string[] {
-  return [...new Set([c.baseline.claim, ...c.modifiers.map(m => m.claim), ...c.baseline.via.map(r => r.claim), ...c.modifiers.flatMap(m => m.via.map(r => r.claim))])];
+  const parts = compositionParts(c);
+  return [...new Set([...parts.map(p => p.claim), ...parts.flatMap(p => p.via.map(r => r.claim))])];
 }
 const compositionRefs = (c: Composition): AssumptionRef[] => {
-  const all = [...c.baseline.via, ...c.modifiers.flatMap(m => m.via)];
+  const all = compositionParts(c).flatMap(p => p.via);
   return all.filter((r, i) => all.findIndex(x => sameRef(x, r)) === i);
 };
 
@@ -329,7 +343,11 @@ export type WhatIfFails = {
   failsTo: Assumption["failsTo"];
   claims: { claim: string; before: GradeTier; after: GradeTier; changed: boolean }[];
   options: { option: string; before: OptionState; after: OptionState; changed: boolean }[];
-  inputs: { input: string; before: string; after: string; composed?: { before?: number; after?: number; range?: [number, number] }; changed: boolean }[];
+  /**
+   * `composed`: a composed input's figure before and after. `after` when the failure fixes one, `range` when it bounds
+   * one, `scenarios` when it leaves named cases and no bound (two effects that may not multiply).
+   */
+  inputs: { input: string; before: string; after: string; composed?: { before?: number; after?: number; range?: [number, number]; scenarios?: { value?: number; range?: [number, number]; note: string }[] }; changed: boolean }[];
   ranking: { before: string[]; after: string[] };
 };
 
@@ -339,7 +357,8 @@ const sameState = (a: OptionState, b: OptionState) => JSON.stringify(a) === JSON
 /**
  * A decision model compared for one patient as the graph stands and as it would stand if one typed assumption were
  * false (`withoutAssumption`): every claim, option and input it bears on, before and after. A composed input takes the
- * value the assumption's `failsTo` gives it.
+ * value the assumption's `failsTo` gives it, read once across every operand that names the assumption. An assumption
+ * that two effects multiply leaves named scenarios when it fails: each effect alone, and both.
  */
 export function whatIfFails(g: ArgumentGraph, model: DecisionModel, patient: Situation, ref: AssumptionRef): WhatIfFails {
   const a = assumptionOf(g, ref);
@@ -363,7 +382,9 @@ export function whatIfFails(g: ArgumentGraph, model: DecisionModel, patient: Sit
       const was = composeEstimate(g, i.composition), now = composeEstimate(g, i.composition, { failed: [ref] });
       const touched = compositionRefs(parseComposition(i.composition)).some(r => sameRef(r, ref));
       const verdict = touched ? "assumption-failed" : after.inputStanding(i).verdict;
-      return { input: id, before, after: verdict, composed: { before: was.central, after: now.central, ...(now.centralRange ? { range: now.centralRange } : {}) }, changed: verdict !== before || was.central !== now.central };
+      const ev = now.evaluation;
+      const scenarios = ev.status === "scenarios-only" && !now.centralRange ? ev.scenarios.map(x => ({ ...(x.value !== undefined ? { value: x.value } : {}), ...(x.range ? { range: x.range } : {}), note: x.note })) : undefined;
+      return { input: id, before, after: verdict, composed: { before: was.central, after: now.central, ...(now.centralRange ? { range: now.centralRange } : {}), ...(scenarios ? { scenarios } : {}) }, changed: verdict !== before || was.central !== now.central };
     }
     const now = after.inputStanding(i).verdict;
     return { input: id, before, after: now, changed: before !== now };
@@ -375,10 +396,37 @@ export function whatIfFails(g: ArgumentGraph, model: DecisionModel, patient: Sit
 // COMPOSITION
 // ---------------------------------------------------------------------------------------------------------------------
 
-export type CompositionIssueCode =
-  | "missing-claim" | "missing-result" | "missing-binding" | "not-cited" | "baseline-not-landmark" | "baseline-group-missing" | "landmark-mismatch"
-  | "modifier-not-hazard-ratio" | "unknown-assumption" | "unbridged-gap" | "covariate-double-count" | "stratum-double-count" | "treatment-already-given";
-export type CompositionIssue = { code: CompositionIssueCode; component: string; key?: string; detail: string };
+/**
+ * refuse: no figure is given. cap: a figure is given over a gap the composition has not answered. note: something a
+ * reader of the figure should be told, which changes nothing.
+ */
+export type CompositionIssueSeverity = "refuse" | "cap" | "note";
+export type CompositionIssue = {
+  code: CompositionIssueCode;
+  severity: CompositionIssueSeverity;
+  component: string;
+  key?: string;
+  detail: string;
+  /** What the engine read, and what the rule needed, where one value says it. */
+  observed?: string;
+  expected?: string;
+};
+
+/**
+ * Findings come back in one fixed order whatever order the checks ran in: structure (does everything named exist and
+ * is it the right kind of thing), identity (does each assumption belong to the operand it is on), estimand, independence,
+ * hazard shape, interval.
+ */
+const ISSUE_ORDER: Record<CompositionIssueCode, number> = {
+  "missing-claim": 0, "missing-result": 0, "missing-binding": 0, "not-cited": 0, "unknown-assumption": 0, "baseline-not-landmark": 0,
+  "baseline-group-missing": 0, "modifier-not-hazard-ratio": 0,
+  "assumption-source-mismatch": 1, "assumption-scale-mismatch": 1,
+  "landmark-mismatch": 2, "surrogate-to-survival": 2, "unbridged-gap": 2,
+  "covariate-double-count": 3, "stratum-double-count": 3, "treatment-already-given": 3, "interaction-unidentified": 3, "mechanism-overlap": 3,
+  "shared-participants": 3,
+  "non-proportional-hazards": 4, "time-specific-ratio": 4, "hazard-shape-unstated": 4,
+  "ci-level-missing": 5, "ci-log-asymmetry": 5, "invalid-log-estimate": 5,
+};
 
 export type CompositionScenario = {
   kind: "fails-to" | "ci-lower" | "ci-upper";
@@ -393,8 +441,55 @@ export type CompositionScenario = {
   note: string;
 };
 
+/**
+ * One case of an evaluation. Unlike `CompositionScenario`, an assumption is read once across every operand that names
+ * it, and an interval says whose it is: one ratio's own, the ratios' together, or the baseline's.
+ */
+export type EvaluationScenario = {
+  kind: "assumption-fails" | "independence-fails" | "ratio-interval" | "joint-ratio-interval" | "baseline-interval";
+  /** Which end of an interval. */
+  end?: "lower" | "upper";
+  /** The components the scenario changes. */
+  components: string[];
+  assumption?: AssumptionRef;
+  failsTo?: Assumption["failsTo"];
+  /** The level of the interval the scenario reads, percent; absent when its publication states none. */
+  levelPercent?: number;
+  value?: number;
+  range?: [number, number];
+  note: string;
+};
+
+/** The ratios' product with the sampling interval of all of them together, on the log scale. */
+export type JointRatio = { product: number; logSE: number; levelPercent: 95; lower: number; upper: number; components: string[] };
+
+/**
+ * WHAT A COMPOSITION COMES TO, as one of four typed outcomes. estimated: a figure, with every case that moves it.
+ * scenarios-only: named cases and no single figure (an assumption has failed in a way that fixes none). unknown: a
+ * failed assumption leaves nothing to compute from. refused: a rule is broken, and the findings say which.
+ *
+ * `caps` and `notes` are findings that did not stop the figure. A sampling interval here says how far chance could move
+ * the figure if every assumption holds; it says nothing about whether they hold.
+ */
+export type CompositionEvaluation =
+  | {
+    status: "estimated";
+    estimate: { kind: "landmark-probability"; percent: number };
+    /** Given for two or more ratios whose standard errors can each be rebuilt and that share no participants. */
+    ratio?: JointRatio;
+    scenarios: EvaluationScenario[];
+    /** The least and greatest figure across the estimate and every scenario. */
+    range: { min: number; max: number };
+    caps: CompositionIssue[];
+    notes: CompositionIssue[];
+  }
+  | { status: "scenarios-only"; scenarios: EvaluationScenario[]; caps: CompositionIssue[]; notes: CompositionIssue[] }
+  | { status: "unknown"; reason: string; caps: CompositionIssue[]; notes: CompositionIssue[] }
+  | { status: "refused"; issues: CompositionIssue[]; caps: CompositionIssue[]; notes: CompositionIssue[] };
+
 export type ComposedEstimate = {
   valid: boolean;
+  /** The findings that refuse the composition, in the fixed order. Empty when it composes. */
   errors: CompositionIssue[];
   /** The baseline landmark rate, percent. */
   baseline?: number;
@@ -408,6 +503,8 @@ export type ComposedEstimate = {
   range?: { min: number; max: number };
   assumptions: { ref: AssumptionRef; kind?: Assumption["kind"]; failsTo?: Assumption["failsTo"]; status: AssumptionStatus | "unknown"; component: string }[];
   contested: AssumptionRef[];
+  /** The typed outcome, with the cases the fields above do not hold: joint and baseline intervals, and findings that did not refuse. */
+  evaluation: CompositionEvaluation;
 };
 
 /** A composition as the schema reads it, with its defaults; accepts the parsed form unchanged. */
@@ -455,36 +552,61 @@ export function componentGaps(g: ArgumentGraph, estimand: Composition["estimand"
 
 const pct = (s0: number, hr: number) => 100 * Math.pow(s0 / 100, hr);
 
+/** Kinds that meet an operator's own obligation and carry no figure across a difference between people. */
+const OBLIGATION_KINDS: ReadonlySet<Assumption["kind"]> = new Set(["modifier-independence", "hazard-shape"]);
+
 /**
  * Compose an estimate (`CompositionSchema`) and check it. The baseline must be a landmark rate at the estimand's
  * landmark, of a named group, cited by its claim; each modifier a hazard ratio cited by its claim. Every departure of
- * each component from the estimand must be bridged by one of its `via` assumptions. Three double counts are refused:
- * two models one of which already adjusts for the other's factor (unless a `modifier-independence` assumption says
- * why not), a prognostic factor on a dimension the baseline's population is already confined to, and a treatment the
- * baseline group was already given.
+ * each component from the estimand must be bridged by one of its `via` assumptions, and an assumption bridges only for
+ * an operand it carries from, on the scale that operand is on (`assumption-source-mismatch`, `assumption-scale-mismatch`).
+ *
+ * Refused outright, whatever is assumed: a ratio its publication reports as non-proportional or prints for one time or
+ * period (`non-proportional-hazards`, `time-specific-ratio`), since one exponent cannot stand for an effect that
+ * changed; a survival estimand built from a recurrence or progression figure (`surrogate-to-survival`); two treatments'
+ * ratios multiplied with no assumption that they may be (`interaction-unidentified`); and two ratios for one drug or one
+ * class (`mechanism-overlap`). Three double counts are refused as before: two models one of which already adjusts for
+ * the other's factor (unless a `modifier-independence` assumption says why not), a prognostic factor on a dimension the
+ * baseline's population is already confined to, and a treatment the baseline group was already given.
  *
  * The result is a set of figures, never one probability: the central value under proportional hazards, the value under
  * each assumption's failure (no effect: that ratio becomes 1; a smaller effect: between the two; a source that does not
  * apply, or an unknown direction: no figure), and the value at each end of each ratio's interval. `failed` composes as
- * if those assumptions were false, which is what `whatIfFails` reports.
+ * if those assumptions were false, which is what `whatIfFails` reports; each is read once across every operand naming
+ * it. When the failed assumption is that two effects multiply, no bound follows (the effects could also work against
+ * each other), so the outcome is named scenarios: each effect alone, and both.
+ *
+ * `evaluation` is the typed outcome. It adds what the older fields leave out: the ratios' joint interval on the log
+ * scale, the baseline's own interval where its publication prints one, and findings that did not refuse.
  */
 export function composeEstimate(g: ArgumentGraph, source: ModelInput | Composition | CompositionInput, options: { failed?: AssumptionRef[] } = {}): ComposedEstimate {
   const raw = "composition" in source ? source.composition : (source as Composition);
   if (!raw) throw new Error("composeEstimate: the input has no composition");
   const c = parseComposition(raw);
-  const errors: CompositionIssue[] = [];
-  const err = (code: CompositionIssueCode, component: string, detail: string, key?: string) => errors.push({ code, component, detail, ...(key ? { key } : {}) });
+  const issues: CompositionIssue[] = [];
+  const add = (severity: CompositionIssueSeverity, code: CompositionIssueCode, component: string, detail: string, more: { key?: string; observed?: string; expected?: string } = {}) =>
+    issues.push({ code, severity, component, detail, ...(more.key ? { key: more.key } : {}), ...(more.observed !== undefined ? { observed: more.observed } : {}), ...(more.expected !== undefined ? { expected: more.expected } : {}) });
+  const err = (code: CompositionIssueCode, component: string, detail: string, key?: string) => add("refuse", code, component, detail, key ? { key } : {});
   const cites = (claimId: string, resultId: string) => g.claims.get(claimId)?.evidence.some(l => l.result === resultId) ?? false;
   const assumptions: ComposedEstimate["assumptions"] = [];
   const failed = options.failed ?? [];
 
-  const resolveVia = (component: string, via: AssumptionRef[]) => {
+  /**
+   * The assumptions an operand may use. One that does not carry from the operand's claim (nor is held by it) bridges
+   * nothing for this operand, and one on the wrong scale cannot carry its number: a rate needs `absolute-risk`, a ratio
+   * `relative-effect`. Either is refused and left out of what follows.
+   */
+  const resolveVia = (component: string, claimId: string, scale: "absolute-risk" | "relative-effect", via: AssumptionRef[]) => {
     const found: { ref: AssumptionRef; a: Assumption }[] = [];
     for (const ref of via) {
       const a = assumptionOf(g, ref);
       assumptions.push({ ref, ...(a ? { kind: a.kind, failsTo: a.failsTo } : {}), status: a ? assumptionStatus(g, ref) : "unknown", component });
-      if (!a) err("unknown-assumption", component, `${refKey(ref)} does not exist`);
-      else found.push({ ref, a });
+      if (!a) { err("unknown-assumption", component, `${refKey(ref)} does not exist`); continue; }
+      const elsewhere = !a.from.includes(claimId) && ref.claim !== claimId;
+      const offScale = !OBLIGATION_KINDS.has(a.kind) && a.carries !== scale;
+      if (elsewhere) add("refuse", "assumption-source-mismatch", component, `${refKey(ref)} carries from ${a.from.join(", ")}, not from ${claimId}: it bridges nothing for ${component}`, { observed: a.from.join(", "), expected: claimId });
+      if (offScale) add("refuse", "assumption-scale-mismatch", component, `${refKey(ref)} carries ${a.carries}, and ${component} is ${scale === "absolute-risk" ? "a rate, which only an absolute-risk assumption carries" : "a ratio, which only a relative-effect assumption carries"}`, { observed: a.carries, expected: scale });
+      if (!elsewhere && !offScale) found.push({ ref, a });
     }
     return found;
   };
@@ -494,12 +616,22 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
       if (!bridged.has(gap.key)) err("unbridged-gap", component, `${component} departs from the estimand on ${gap.key} (${gap.detail}) and none of its assumptions bridges it`, gap.key);
     }
   };
+  /** A survival estimand cannot be reached from a figure that counts recurrence or progression, by any assumption. */
+  const survivalEstimand = ENDPOINT_FAMILY[c.estimand.endpoint] === "death";
+  const surrogate = (component: string, resultId: string) => {
+    const b = g.bindings.get(resultId);
+    if (survivalEstimand && b && ENDPOINT_FAMILY[b.endpoint] === "event") {
+      add("refuse", "surrogate-to-survival", component, `the estimand is ${c.estimand.endpoint} and ${resultId} measures ${b.endpoint}: a figure for recurrence or progression is not one for survival, and no assumption here may carry it there`, { key: "endpoint", observed: b.endpoint, expected: c.estimand.endpoint });
+    }
+  };
 
   // Baseline.
+  type Interval = { levelPercent?: number; lower: number; upper: number };
   const baseClaim = g.claims.get(c.baseline.claim);
-  const baseResult = g.results.get(c.baseline.result)?.result as (PaperResult & { kind?: string; landmark?: { value: number; unit?: string } | string; groups?: { group?: string; percent?: number }[] }) | undefined;
-  const baseVia = resolveVia("baseline", c.baseline.via);
+  const baseResult = g.results.get(c.baseline.result)?.result as (PaperResult & { kind?: string; landmark?: { value: number; unit?: string } | string; groups?: { group?: string; percent?: number; confidenceInterval?: Interval }[] }) | undefined;
+  const baseVia = resolveVia("baseline", c.baseline.claim, "absolute-risk", c.baseline.via);
   let s0: number | undefined;
+  let s0Interval: Interval | undefined;
   if (!baseClaim) err("missing-claim", "baseline", `claim ${c.baseline.claim} does not exist`);
   if (!baseResult) err("missing-result", "baseline", `result ${c.baseline.result} does not exist`);
   else {
@@ -510,19 +642,23 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
       if (!lm || !sameLandmark(c.estimand.landmark, lm)) err("landmark-mismatch", "baseline", `${c.baseline.result} is read at ${lm ? `${lm.value} ${lm.unit}` : "no stated time"}, the estimand at ${c.estimand.landmark.value} ${c.estimand.landmark.unit}`);
       const grp = baseResult.groups?.find(x => x.group === c.baseline.group);
       if (typeof grp?.percent !== "number") err("baseline-group-missing", "baseline", `${c.baseline.result} has no rate for the group "${c.baseline.group}"`);
-      else s0 = grp.percent;
+      else { s0 = grp.percent; s0Interval = grp.confidenceInterval; }
     }
     if (baseClaim) closure("baseline", c.baseline.claim, c.baseline.result, baseVia);
+    surrogate("baseline", c.baseline.result);
   }
   if (!g.bindings.has(c.baseline.result) && baseResult) err("missing-binding", "baseline", `${c.baseline.result} has no binding`);
 
   // Modifiers.
   const hazardRatios: ComposedEstimate["hazardRatios"] = [];
   const modVia = new Map<string, { ref: AssumptionRef; a: Assumption }[]>();
+  /** Each ratio's standard error on the log scale, where its interval allows one. */
+  const logSE = new Map<string, number>();
+  const levels = new Map<string, number>();
   for (const m of c.modifiers) {
-    const via = resolveVia(m.result, m.via);
+    const via = resolveVia(m.result, m.claim, "relative-effect", m.via);
     modVia.set(m.result, via);
-    const r = g.results.get(m.result)?.result as { kind?: string; measure?: string; estimate?: number; confidenceInterval?: { lower: number; upper: number } } | undefined;
+    const r = g.results.get(m.result)?.result as { kind?: string; measure?: string; estimate?: number; confidenceInterval?: Interval; hazards?: string; effectTime?: unknown } | undefined;
     if (!g.claims.has(m.claim)) { err("missing-claim", m.result, `claim ${m.claim} does not exist`); continue; }
     if (!r) { err("missing-result", m.result, `result ${m.result} does not exist`); continue; }
     if (!cites(m.claim, m.result)) err("not-cited", m.result, `${m.claim} does not cite ${m.result}`);
@@ -530,6 +666,24 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
     if (!g.bindings.has(m.result)) err("missing-binding", m.result, `${m.result} has no binding`);
     hazardRatios.push({ claim: m.claim, result: m.result, role: m.role, estimate: r.estimate, ...(r.confidenceInterval ? { lower: r.confidenceInterval.lower, upper: r.confidenceInterval.upper } : {}) });
     closure(m.result, m.claim, m.result, via);
+    surrogate(m.result, m.result);
+    // Hazard shape. One ratio as an exponent assumes the hazards kept one proportion across follow-up.
+    if (r.hazards === "non-proportional") {
+      add("refuse", "non-proportional-hazards", m.result, `${m.result} is a hazard ratio its publication reports as non-proportional: it averages an effect that changed over follow-up and cannot be used as one exponent, whatever else the claim cites`, { key: "hazardShape", observed: "non-proportional", expected: "proportional" });
+    } else if (r.hazards !== "proportional" && !via.some(v => v.a.kind === "hazard-shape")) {
+      add("cap", "hazard-shape-unstated", m.result, `${m.result} does not say its hazards were proportional, and no hazard-shape assumption says the ratio may be used across follow-up`, { key: "hazardShape", ...(r.hazards ? { observed: r.hazards } : {}) });
+    }
+    if (r.effectTime !== undefined) {
+      add("refuse", "time-specific-ratio", m.result, `${m.result} is printed for one time or one period of follow-up (${JSON.stringify(r.effectTime)}), not for the follow-up the landmark spans`, { key: "hazardShape" });
+    }
+    // Interval. The standard error is rebuilt at the level the publication states, never an assumed 95%.
+    if (!r.confidenceInterval) add("note", "ci-level-missing", m.result, `${m.result} prints no two-sided confidence interval, so its sampling error is not in any scenario`);
+    else {
+      if (r.confidenceInterval.levelPercent !== undefined) levels.set(m.result, r.confidenceInterval.levelPercent);
+      const se = logStandardError({ estimate: r.estimate, ...r.confidenceInterval });
+      if (se.ok) logSE.set(m.result, se.widened);
+      else add("note", se.issue, m.result, `${m.result}: ${se.detail}; no standard error is rebuilt from it`);
+    }
   }
 
   // Double counts.
@@ -561,15 +715,45 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
       if (already.length) err("treatment-already-given", m.result, `the baseline group "${c.baseline.group}" already received ${already.join(", ")}, the treatment ${m.result} measures`);
     }
   }
+  // Two treatments. Their ratios multiply only if an assumption on each says they may, and never for one drug or class.
+  const treatments = c.modifiers.filter(m => m.role === "treatment-effect" && hazardRatios.some(h => h.result === m.result));
+  if (treatments.length > 1) {
+    for (const m of treatments) {
+      if (!independence(m.result)) add("refuse", "interaction-unidentified", m.result, `${m.result} is multiplied with another treatment's ratio and names no modifier-independence assumption: no result here measures the two treatments together`, { key: "independence" });
+    }
+    const addedItems = (resultId: string): InterventionItem[] => {
+      const b = g.bindings.get(resultId);
+      if (!b) return [];
+      const control = new Set(b.comparator.map(interventionKey));
+      return b.intervention.filter(x => !control.has(interventionKey(x)));
+    };
+    const classes = (xs: InterventionItem[]) => new Set(xs.flatMap(x => [payloadClassOf(x), ...interventionDrugs([x]).flatMap(drugClassesOf)]).filter((k): k is string => Boolean(k)));
+    for (let i = 0; i < treatments.length; i++) for (let j = i + 1; j < treatments.length; j++) {
+      const x = addedItems(treatments[i].result), y = addedItems(treatments[j].result);
+      const same = interventionDrugs(x).filter(d => interventionDrugs(y).includes(d));
+      const shared = [...classes(x)].filter(k => classes(y).has(k));
+      if (!same.length && !shared.length) continue;
+      add("refuse", "mechanism-overlap", treatments[j].result, `${treatments[i].result} and ${treatments[j].result} both measure ${same.length ? same.join(", ") : `a drug of the class ${shared.join(", ")}`}: their ratios are not two separate effects, and no assumption makes them so`, { key: "intervention", observed: same.length ? same.join(", ") : shared.join(", ") });
+    }
+  }
+  // People counted in two operands. Legitimate for a figure; not two independent samples for an interval.
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    if (!g.sameProvenance(ids[i], ids[j])) continue;
+    add("note", "shared-participants", componentOf(ids[j]), `${ids[i]} and ${ids[j]} come from the same people or the same report: their sampling errors are not independent`);
+  }
 
+  issues.sort((a, b) => ISSUE_ORDER[a.code] - ISSUE_ORDER[b.code]);
+  const errors = issues.filter(i => i.severity === "refuse");
+  const caps = issues.filter(i => i.severity === "cap"), notes = issues.filter(i => i.severity === "note");
   const valid = errors.length === 0;
   const allRefs = [...baseVia.map(v => ({ ...v, component: "baseline" })), ...c.modifiers.flatMap(m => (modVia.get(m.result) ?? []).map(v => ({ ...v, component: m.result })))];
   const contested = allRefs.filter(v => assumptionStatus(g, v.ref) === "contested").map(v => v.ref).filter((r, i, xs) => xs.findIndex(x => sameRef(x, r)) === i);
-  const out: ComposedEstimate = { valid, errors, ...(s0 !== undefined ? { baseline: s0 } : {}), hazardRatios, scenarios: [], assumptions, contested };
+  const out: ComposedEstimate = { valid, errors, ...(s0 !== undefined ? { baseline: s0 } : {}), hazardRatios, scenarios: [], assumptions, contested, evaluation: { status: "refused", issues: errors, caps, notes } };
   if (!valid || s0 === undefined) return out;
 
   const product = (hrs: Map<string, number>) => hazardRatios.reduce((p, h) => p * (hrs.get(h.result) ?? h.estimate), 1);
-  const at = (overrides: [string, number][] = []) => pct(s0!, product(new Map(overrides)));
+  const at = (overrides: [string, number][] = [], base: number = s0!) => pct(base, product(new Map(overrides)));
+  const off = (components: readonly string[]) => components.map(x => [x, 1] as [string, number]);
   /** What a failed assumption does to the figure: fix it, bound it, or leave it unknown. */
   const failure = (component: string, a: Assumption): { value?: number; range?: [number, number]; note: string } => {
     const central = at();
@@ -583,24 +767,65 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
       case "unknown-direction": return { note: `${component} could be larger or smaller in the estimand's people; no figure follows from it` };
     }
   };
-  // The central figure under the assumptions `failed` names.
-  const failedHere = allRefs.filter(v => failed.some(f => sameRef(f, v.ref)));
-  if (!failedHere.length) out.central = at();
-  else {
-    const overrides: [string, number][] = [];
-    let unknown = false, bounded = false;
-    for (const v of failedHere) {
-      if (v.component === "baseline" || v.a.failsTo === "source-does-not-apply" || v.a.failsTo === "unknown-direction") unknown = true;
-      else if (v.a.failsTo === "no-effect") overrides.push([v.component, 1]);
-      else bounded = true;
-    }
-    if (!unknown) {
-      if (bounded) {
-        const lo = at(overrides), hi = at([...overrides, ...failedHere.filter(v => v.a.failsTo === "smaller-effect").map(v => [v.component, 1] as [string, number])]);
-        out.centralRange = [Math.min(lo, hi), Math.max(lo, hi)];
-      } else out.central = at(overrides);
-    }
+
+  // Each assumption once, with every operand that names it.
+  type Held = { ref: AssumptionRef; a: Assumption; components: string[] };
+  const held: Held[] = [];
+  for (const v of allRefs) {
+    const h = held.find(x => sameRef(x.ref, v.ref));
+    if (!h) held.push({ ref: v.ref, a: v.a, components: [v.component] });
+    else if (!h.components.includes(v.component)) h.components.push(v.component);
   }
+  type Effect = { kind: "unknown"; note: string } | { kind: "null" | "smaller" | "independence"; components: string[] };
+  const effectOf = (h: Held): Effect => {
+    const ratios = h.components.filter(x => x !== "baseline");
+    if (h.a.kind === "modifier-independence") {
+      return ratios.length ? { kind: "independence", components: ratios } : { kind: "unknown", note: `the baseline and a ratio could not be multiplied; no figure follows from it` };
+    }
+    if (h.components.includes("baseline")) return { kind: "unknown", note: `the baseline ${c.baseline.result} would not stand for the estimand's people; no figure follows from it` };
+    switch (h.a.failsTo) {
+      case "no-effect": return { kind: "null", components: ratios };
+      case "smaller-effect": return { kind: "smaller", components: ratios };
+      case "source-does-not-apply": return { kind: "unknown", note: `${ratios.join(" and ")} would not apply to the estimand's people; no figure follows from it` };
+      case "unknown-direction": return { kind: "unknown", note: `${ratios.join(" and ")} could be larger or smaller in the estimand's people; no figure follows from it` };
+    }
+  };
+  /**
+   * The named cases when "these effects multiply" is false: each effect alone, and all of them in full. Never a bound:
+   * the effects could also work against each other, so the product is neither a ceiling nor a floor.
+   */
+  const independenceCases = (members: readonly string[], overrides: [string, number][], smaller: readonly string[]): EvaluationScenario[] => {
+    const figure = (o: [string, number][]) => {
+      const v = at([...overrides, ...o]);
+      if (!smaller.length) return { value: v };
+      const w = at([...overrides, ...o, ...off(smaller)]);
+      return { range: [Math.min(v, w), Math.max(v, w)] as [number, number] };
+    };
+    const alone = members.length > 1
+      ? members.map(m => ({ kind: "independence-fails" as const, components: [m], ...figure(off(members.filter(x => x !== m))), note: `${m} alone: ${members.filter(x => x !== m).join(" and ")} adding nothing to it` }))
+      : members.map(m => ({ kind: "independence-fails" as const, components: [m], ...figure(off([m])), note: `without ${m}: it adds nothing to what the other operands already count` }));
+    return [...alone, { kind: "independence-fails" as const, components: [...members], ...figure([]), note: `${members.join(" and ")} in full, as if the effects did multiply` }];
+  };
+
+  // The central figure under the assumptions `failed` names.
+  const failedHeld = held.filter(h => failed.some(f => sameRef(f, h.ref)));
+  const effects = failedHeld.map(h => ({ h, e: effectOf(h) }));
+  const unknown = effects.flatMap(x => (x.e.kind === "unknown" ? [x.e.note] : []));
+  const componentsOf = (kind: "null" | "smaller" | "independence") => [...new Set(effects.flatMap(x => (x.e.kind === kind ? x.e.components : [])))];
+  const overrides = off(componentsOf("null"));
+  const smaller = componentsOf("smaller"), apart = componentsOf("independence");
+  let failedCases: EvaluationScenario[] | undefined;
+  if (!failedHeld.length) out.central = at();
+  else if (unknown.length) { /* no figure */ }
+  else if (apart.length) {
+    const ref = effects.find(x => x.e.kind === "independence")!.h;
+    failedCases = independenceCases(apart, overrides, smaller).map(s => ({ ...s, assumption: ref.ref, failsTo: ref.a.failsTo }));
+  } else if (smaller.length) {
+    const lo = at(overrides), hi = at([...overrides, ...off(smaller)]);
+    out.centralRange = [Math.min(lo, hi), Math.max(lo, hi)];
+    failedCases = [{ kind: "assumption-fails", components: smaller, range: out.centralRange, note: `${smaller.join(" and ")} smaller than measured: between no effect and the measured ratio` }];
+  } else out.central = at(overrides);
+
   const seen = new Set<string>();
   for (const v of allRefs) {
     const k = `${v.component}|${refKey(v.ref)}`;
@@ -614,6 +839,52 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
   }
   const figures = [...(out.central !== undefined ? [out.central] : []), ...(out.centralRange ?? []), ...out.scenarios.flatMap(s => [...(s.value !== undefined ? [s.value] : []), ...(s.range ?? [])])];
   if (figures.length) out.range = { min: Math.min(...figures), max: Math.max(...figures) };
+
+  // The typed outcome.
+  if (unknown.length) out.evaluation = { status: "unknown", reason: unknown.join("; "), caps, notes };
+  else if (failedCases) out.evaluation = { status: "scenarios-only", scenarios: failedCases, caps, notes };
+  else {
+    const central = out.central!;
+    const scenarios: EvaluationScenario[] = [];
+    for (const h of failedHeld.length ? [] : held) {
+      const e = effectOf(h);
+      const base = { assumption: h.ref, failsTo: h.a.failsTo };
+      if (e.kind === "unknown") scenarios.push({ kind: "assumption-fails", components: h.components, ...base, note: e.note });
+      else if (e.kind === "null") scenarios.push({ kind: "assumption-fails", components: e.components, ...base, value: at(off(e.components)), note: `${e.components.join(" and ")} as no effect (hazard ratio 1)` });
+      else if (e.kind === "smaller") {
+        const v = at(off(e.components));
+        scenarios.push({ kind: "assumption-fails", components: e.components, ...base, range: [Math.min(v, central), Math.max(v, central)], note: `${e.components.join(" and ")} smaller than measured: between no effect and the measured ratio` });
+      } else scenarios.push(...independenceCases(e.components, [], []).slice(0, -1).map(s => ({ ...s, ...base })));
+    }
+    let ratio: JointRatio | undefined;
+    if (!failedHeld.length) {
+      for (const h of hazardRatios) {
+        const level = levels.get(h.result);
+        const of = level !== undefined ? `its own ${level}% interval` : "its own interval, whose level its publication does not state";
+        if (h.lower !== undefined) scenarios.push({ kind: "ratio-interval", end: "lower", components: [h.result], ...(level !== undefined ? { levelPercent: level } : {}), value: at([[h.result, h.lower]]), note: `${h.result} at the lower end of ${of} (${h.lower}): the sampling error of this one ratio, every other operand as measured` });
+        if (h.upper !== undefined) scenarios.push({ kind: "ratio-interval", end: "upper", components: [h.result], ...(level !== undefined ? { levelPercent: level } : {}), value: at([[h.result, h.upper]]), note: `${h.result} at the upper end of ${of} (${h.upper}): the sampling error of this one ratio, every other operand as measured` });
+      }
+      // Two or more ratios move together: one interval for their product, each standard error at its own stated level.
+      const together = hazardRatios.some((h, i) => hazardRatios.some((o, j) => j > i && g.sameProvenance(h.result, o.result)));
+      if (hazardRatios.length > 1 && !together && hazardRatios.every(h => logSE.has(h.result))) {
+        const se = Math.sqrt(hazardRatios.reduce((sum, h) => sum + Math.pow(logSE.get(h.result)!, 2), 0));
+        const all = hazardRatios.reduce((p, h) => p * h.estimate, 1);
+        ratio = { product: all, logSE: se, levelPercent: 95, lower: all * Math.exp(-Z95 * se), upper: all * Math.exp(Z95 * se), components: hazardRatios.map(h => h.result) };
+        const names = `the ${hazardRatios.length} ratios together`;
+        scenarios.push({ kind: "joint-ratio-interval", end: "lower", components: ratio.components, levelPercent: 95, value: pct(s0, ratio.lower), note: `${names} at the lower end of their joint 95% interval on the log scale (product ${ratio.lower.toFixed(3)}); the baseline's own sampling error is not in it` });
+        scenarios.push({ kind: "joint-ratio-interval", end: "upper", components: ratio.components, levelPercent: 95, value: pct(s0, ratio.upper), note: `${names} at the upper end of their joint 95% interval on the log scale (product ${ratio.upper.toFixed(3)}); the baseline's own sampling error is not in it` });
+      }
+      if (s0Interval) {
+        const level = s0Interval.levelPercent;
+        const of = level !== undefined ? `its own ${level}% interval` : "its own interval, whose level its publication does not state";
+        for (const end of ["lower", "upper"] as const) {
+          scenarios.push({ kind: "baseline-interval", end, components: ["baseline"], ...(level !== undefined ? { levelPercent: level } : {}), value: at([], s0Interval[end]), note: `the baseline ${c.baseline.result} at the ${end} end of ${of} (${s0Interval[end]}%), every ratio as measured` });
+        }
+      }
+    }
+    const all = [central, ...scenarios.flatMap(s => [...(s.value !== undefined ? [s.value] : []), ...(s.range ?? [])])];
+    out.evaluation = { status: "estimated", estimate: { kind: "landmark-probability", percent: central }, ...(ratio ? { ratio } : {}), scenarios, range: { min: Math.min(...all), max: Math.max(...all) }, caps, notes };
+  }
   return out;
 }
 

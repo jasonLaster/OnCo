@@ -1,0 +1,192 @@
+# Product evaluations in Convex
+
+Open **Evals** in [Explorer](../../packages/convex-explorer/README.md). The dashboard reads Convex
+directly, independently of a catalogue edition or a static site build. It works with just the eval tables.
+
+| To inspect | Explorer path |
+| --- | --- |
+| Suites by family, latest results and checks needing attention | `/evals` |
+| Runs, old reports, studies, failures and interruptions | `/evals?view=history` |
+| Published Ask results through a UTC date | `/evals?view=history&suite=benchmark-ask&source=public&through=2026-09-10` |
+| Indirect comparison back-test | `/evals?view=history&suite=indirect-backtest` |
+| Vitest file outcomes, including failures before a measurement | `/evals?view=tests` |
+| Historical GitHub Actions test outcomes | `/evals?view=tests&source=github` |
+| A safety evaluation with challenges and controls | `/evals/v18` |
+| A particular run and a comparison | `/evals/v18?run=<key>&compare=<other-key>` |
+| Registered questions, expected answers or rubric where public | `/evals/benchmark-ask?view=inputs` |
+
+The [evaluation registry](README.md) explains the underlying checks and the floors they enforce.
+The [catalogue](../../scripts/evals/catalog.ts) maps each suite to its executable, data, grading code
+and tests. A product measurement and the outcome of a test file are separate observations. A test may
+succeed because it correctly detects an expected gap. An interrupted job may have no score at all.
+
+## Running evaluations
+
+Use the normal checkout and dependencies. For corpus work use the [Modal runner](../TESTING.md#running-checks-on-modal)
+through the wrapper from the repository root. It forwards runner flags, retrieves `.eval-runs` and sends
+receipts from the host. It leaves the runner's budget, test limits and job exit status in place.
+
+```sh
+npm run evals:modal -- --cmd 'clinical=npx tsx scripts/reasoning/eval-clinical-ask.ts --check'
+```
+
+The instrumented CLI entry points also work directly. Invoking a command creates a new ID, even for a
+repeat of the same measurement. Importing a scoring library does not start a run. Set `ONCO_EVAL_SAMPLE=1`
+for a hand-picked subset that the command cannot recognise automatically. A long-running Vitest process
+can report individual measurements and a separate result for each registered test file.
+
+Ordinary local runs write a start receipt, then replace it atomically with the outcome. Online writers
+also send the start to Convex. A failed gate keeps its measurements and nonzero exit. A run without a
+report stays unscored. A killed job can leave a start receipt. Sync skips a live process and records the
+abandoned attempt as interrupted once the process is gone. Remote jobs report when their receipts return.
+
+If delivery fails or a command calls `process.exit` before the network flush, the receipt remains in
+`~/.onco-convex/eval-queue`. Replaying the same receipt is safe. Only an acknowledged local batch leaves
+the queue. Pulled Modal files stay in their trace. Use the first command to send only pending local
+receipts or the second to also recover completed Modal jobs, including jobs run without the wrapper.
+
+```sh
+npm run evals:sync -- --queue-only
+npm run evals:sync
+npm run evals:sync -- --trace /path/to/one/completed/trace
+```
+
+## Connecting a writer and a reader
+
+1. Use a deployment with the [eval schema](../../packages/convex-mirror/convex/evalSchema.js),
+   [functions](../../packages/convex-mirror/convex/evals.js) and [HTTP action](../../packages/convex-mirror/convex/http.js).
+   Choose the deployment explicitly before configuring it. No production deployment is required.
+2. Set `ONCO_EVAL_TOKEN` to a strong random secret of at least 32 characters on that deployment.
+   The writer needs the same token and the HTTP origin ending in `.convex.site`. For local Convex the
+   standard HTTP origin is `http://127.0.0.1:3211`. Store the pair as JSON fields `site` and `token`
+   in a private file at `~/.onco-convex/product-evals.json` with mode `0600`, or supply both
+   `ONCO_EVAL_SITE` and `ONCO_EVAL_TOKEN` in the writer environment. Keep the token out of the
+   checkout, Vite, command lines, logs and Modal jobs. It permits both writes and archive recovery.
+3. From the authoring checkout run `npm run evals:sync -- --register`. This explicitly updates the
+   registered input versions. A normal sync adds missing suites and leaves existing registrations
+   alone. A later run from an older worktree can have its own input hash without moving the pointer.
+4. For Explorer set `VITE_EVAL_CONVEX_URL` to the **public client** origin ending in `.convex.cloud`
+   (local port `3210`) before starting or building the app. It defaults to `VITE_CONVEX_URL`.
+   Run `npm run dev` in `packages/convex-explorer` and open `http://127.0.0.1:4173/evals`.
+   The browser has no writer credential.
+
+`ONCO_EVAL_HOME` changes the private directory. `ONCO_EVAL_CONFIG` selects a specific config file.
+`ONCO_MODAL_HOME` changes the trace root and `ONCO_MODAL_RUNNER` selects the installed runner script.
+
+### GitHub Actions
+
+The CI, accessibility, links and fact-check workflows collect receipts even after a failing check.
+Configure repository variable `ONCO_EVAL_SITE` and secret `ONCO_EVAL_TOKEN` for direct delivery from
+trusted main-branch jobs. The checked-in workflows withhold the writer from pull requests. When delivery
+is unavailable the [receipt action](../../.github/actions/eval-receipts/action.yml) exports only the
+public result fields to `eval-results-*` artifacts, retained for 30 days. Raw reports and source
+archives stay out of these artifacts. Review the origin and contents of a downloaded artifact before
+importing it. Never execute downloaded code or run an untrusted branch with writer credentials.
+
+```sh
+npm run evals:sync -- --receipts /path/to/extracted-reviewed-receipts --dry-run
+npm run evals:sync -- --receipts /path/to/extracted-reviewed-receipts
+```
+
+## Reconstructing history
+
+Start with a checkout containing the original Git history and a host with the saved traces. These
+commands do not run a model or repeat any evaluation.
+
+```sh
+npm run evals:backfill -- --dry-run
+npm run evals:backfill
+npm run evals:sync -- --github owner/repository
+npm run evals:sync -- --ci-history owner/repository --since 2026-09-18 --ci-cache /path/to/private-cache --dry-run
+npm run evals:verify -- --deep
+```
+
+Use `--since` with an ISO date to limit historical jobs and reports. The GitHub importer needs `gh`
+with read access to Actions. It verifies artifact ID, commit, byte length, SHA-256 digest and report
+shape before reading historical `a11y-report` ZIPs. An optional `--zip-cache` directory can supply
+already downloaded `<artifact-id>.zip` files. Modern reports bearing a native receipt ID are skipped
+to avoid counting one command twice.
+
+`--ci-history` reads completed main-branch pushes for the CI workflow. It requests each available
+attempt and parses the consolidated job log in memory. It keeps the timestamps and counts of recognised
+test files and printed freshness measurements. A build can report freshness without enforcing the
+limit. Only a printed check invocation gets a gate result. GitHub timestamps are when output was
+logged. A workflow using native capture instead supplies its own receipts.
+
+Use a private, existing directory outside the checkout for optional `--ci-cache`. A dry run can populate
+it with derived results. Review the totals and repeat without `--dry-run` to import. The cache stores
+neither the log ZIPs nor the original console text. Expired attempts are counted separately. Pick
+`--since` to fit the available retention window and API budget.
+
+| Evidence | What it can establish |
+| --- | --- |
+| Native receipt | Time, mode, registered input files as read for this run, product measurements and any explicitly checked gate. |
+| Modal job | Pulled receipts first, then identifiable structured results or printed measurements. A multi-command job's exit and duration cannot be assigned to an individual score. |
+| GitHub Actions | Workflow, commit and logged time or a verified artifact. A workflow revision contains files at its recorded head. A merged checkout may have differed. |
+| Git report or operations snapshot | A measurement recorded at publication. Repeated copies of the same report do not establish new executions. |
+| Dated study or ratchet | Only the reported numbers, with the baseline or study identified. A ceiling is an upper bound. |
+| Vitest file outcome | File, counts, status and available timing. Assertion text, stack traces, logs and shell commands are omitted. |
+
+Prior work can identify the right artifact to inspect. A conversation alone is insufficient evidence for
+a new score. Missing or expired files, truncated logs, changed worktrees, lost model responses and old
+reports with no case details cannot be reconstructed from a passing test. Some studies have only a
+published aggregate. The pre-harness safety replay remains labelled separately.
+
+**Inputs** means the version attached to the invocation when available. **Recovered Git sources** are
+the allowlisted files found at a clean job's commit. **At publication** means the commit publishing
+the report. It may postdate the actual measurement. Missing files stay missing. None of these snapshots
+reconstructs a transient graph, remote HTTP response, untracked overlay or external model state.
+
+## Verifying, restoring and correcting
+
+`npm run evals:verify` traverses run and test history, checks counts, reads the registered versions
+and public input projections, samples stored reports and reads each latest result through its last page.
+`--deep` additionally verifies every run against its stored case pages and every referenced compressed
+artifact against its digest, including recovered source snapshots.
+
+Use a new path outside the checkout under an existing parent. Restores check the digest and never execute
+archived code. Materialisation checks the suite and allowlisted paths, refuses overwrites and preserves
+the original source directory structure. Treat exports as private.
+
+```sh
+npm run evals:sync -- --materialize benchmark-ask --out /tmp/current-ask-inputs
+npm run evals:sync -- --materialize benchmark-ask --run <record-key> --out /tmp/archived-ask-inputs
+npm run evals:sync -- --restore <artifact-sha256> --out /tmp/archived-report.json
+npm run bench:score -- --from-run <record-key>
+```
+
+The last command grades retained answers with the **current** open rubric and records a new linked
+measurement. It refuses old search reports that retained only record IDs. A regrade does not alter
+the original score or publish a leaderboard entry.
+
+To take a demonstrably invalid measurement out of the score views, use
+`npm run evals:sync -- --exclude <record-key> --reason '<public explanation>'`. The reason is visible.
+The original receipt remains available for verification. Do not exclude a result because it failed.
+
+## Data ownership and visibility
+
+Convex stores the registered suite versions, run records, test outcomes, scores, cases, input
+projections and available raw artifacts. Git still authors the evaluators and their fixtures and
+supplies the [static build](../convex/CUTOVER.md). Existing leaderboard JSON and build-time imports
+remain usable offline. The Explorer does not need those files to display the archive.
+
+- `evalSuites` stores the current version and bounded recent summaries. `evalRuns` and `evalCases`
+  hold history and ordered result pages. A completed run is immutable. An identical retry is a no-op
+  and conflicting payloads fail. `evalTestRuns` stores separate test-file observations.
+- `evalInputs` provides reviewed, question-level projections for suites with public inputs.
+  `evalSourceRevisions` holds job and workflow revisions. `evalPublishedSources` holds the separately
+  identified publication snapshots.
+- `evalArtifacts` and `evalChunks` store content-addressed compressed files and reports. Only the
+  authenticated endpoint can read their bytes. The digest covers the exact encoded payload.
+- Public queries are `evals:catalog`, `history`, `checks`, `detail`, `cases` and `inputs`. Use only
+  public OnCo material. Never include patient data, secrets or private project content. Sealed
+  evaluations expose aggregate scores only. Custom input overrides omit source bodies and case details.
+
+Older indirect comparison reports use the publication commit time because the original Markdown
+has no execution date. A within-trial match tests the arithmetic. Across-trial matches are counted
+separately. Interval coverage alone does not establish that two trials are comparable.
+
+To add a suite, register the entry and its source files, attach the structured report at the point
+where the command has computed it, add its score projection and test the actual report shape. Opt in
+to question-level display only after checking the fields. Keep fixture-only invocations out of product
+history. Register the new catalogue and verify a real run from start to detail before relying on it.

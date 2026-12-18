@@ -8,6 +8,7 @@
  *
  * Exit code is 0 either way; this is a report, not a gate.
  */
+import { recordEval } from "./evals/capture";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { KIND_META } from "../src/lib/schema";
@@ -85,6 +86,7 @@ for (const f of files) {
 }
 
 const causes = Object.keys(findings).sort();
+recordEval({ scanned, pages: files.length, all: ALL, minimum: MIN, findings });
 console.log(`audit-empty-pages: scanned ${scanned} of ${files.length} pages (${ALL ? "all" : "hand-built only; --all for entity pages"}), ${causes.length} cause${causes.length === 1 ? "" : "s"}\n`);
 for (const c of causes) {
   console.log(`## ${c} (${findings[c].length})`);

@@ -2,6 +2,7 @@
  * v10 strict checks the declared baseline, including stale declarations.
  * A declared open gap still scores zero in both modes.
  */
+import { recordEval } from "../evals/capture";
 import { loadEvalV10Inputs, runEvalV10 } from "../../src/lib/reasoning/eval-v10-clinical-rigor";
 
 async function main() {
@@ -11,6 +12,8 @@ async function main() {
   const loadMs = Math.round(start - loading);
   const report = await runEvalV10(g);
   const ms = Math.round(performance.now() - start);
+  const failedGate = report.unexpectedFailures || (process.argv.includes("--strict") && report.staleGaps);
+  recordEval({ ...report, runtimeMs: ms }, !failedGate);
   if (process.argv.includes("--json")) {
     console.log(JSON.stringify(report, null, 2));
     console.error(`Eval v10: ${ms} ms after graph and HTTP input load (${loadMs} ms)`);
@@ -37,7 +40,7 @@ async function main() {
     }
     console.log(`${report.passed}/${report.total} probes (${report.compositePct.toFixed(1)}%), ${report.knownGaps} known gaps, ${report.unexpectedFailures} unexpected failures, ${report.staleGaps} stale gaps, ${ms} ms after graph and HTTP input load (${loadMs} ms)`);
   }
-  if (report.unexpectedFailures || (process.argv.includes("--strict") && report.staleGaps)) process.exitCode = 1;
+  if (failedGate) process.exitCode = 1;
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

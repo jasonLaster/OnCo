@@ -21,6 +21,7 @@
  * Needs Google Chrome: CHROME=/path/to/chrome, else the macOS app path, else `google-chrome` (on GitHub's Ubuntu
  * runners). No Playwright; axe-core is a devDependency.
  */
+import { recordEval, runKey } from "./evals/capture";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { createServer, type Server } from "node:http";
@@ -157,7 +158,7 @@ async function main() {
   const runs = plan();
   console.log(`a11y: ${runs.length} page and theme runs at ${base}`);
   const cdp = await openChrome();
-  const report: Array<{ url: string; theme: Theme; violations: Violation[]; counts: Record<string, number>; background?: string }> = [];
+  const report: Array<{ url: string; theme: Theme; violations: Violation[]; counts: Record<string, number>; background?: string; failing: number }> = [];
   let failing = 0;
   let scriptId: string | undefined;
   let current: string | undefined;
@@ -183,6 +184,7 @@ async function main() {
       const paintFault = theme === "dark" && (!paint.dark || paint.attr !== null) ? `dark device, nothing saved: painted ${paint.bg} with data-theme=${paint.attr}` : theme === "light" && paint.dark ? `light device, nothing saved: painted ${paint.bg}` : "";
       if (!(await cdp.evaluate<boolean>("typeof window.axe === 'object'"))) await cdp.evaluate<unknown>(`${axeSource};0`);
       const results = await cdp.evaluate<AxeResults>(`axe.run(document, { runOnly: { type: "tag", values: ${JSON.stringify(A11Y_TAGS)} }, resultTypes: ["violations"] }).then((r) => ({ violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, description: v.description, nodes: v.nodes.map((n) => ({ html: n.html.slice(0, 300), target: n.target, failureSummary: n.failureSummary })) })) }))`);
+      const prior = failing;
       const counts: Record<string, number> = {};
       const gate: string[] = [];
       for (const v of results.violations) {
@@ -193,13 +195,13 @@ async function main() {
         if (open.length) { failing += open.length; gate.push(`      ${imp}: ${v.id} (${open.length}) ${v.help} -> ${open[0].target.join(" ")}`); }
       }
       if (paintFault) { failing += 1; counts.paint = 1; gate.push(`      paint: ${paintFault}`); }
-      report.push({ url: path, theme, background: paint.bg, violations: results.violations.map((v) => ({ ...v, nodes: v.nodes.slice(0, 40), allowed: v.nodes.filter((n) => allowed(path, v.id, n.html)).length })), counts });
+      report.push({ url: path, theme, background: paint.bg, violations: results.violations.map((v) => ({ ...v, nodes: v.nodes.slice(0, 40), allowed: v.nodes.filter((n) => allowed(path, v.id, n.html)).length })), counts, failing: failing - prior });
       const summary = Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(", ") || "clean";
       console.log(`  ${theme.padEnd(9)} ${summary.padEnd(36)} ${path}`);
       for (const line of gate) console.log(line);
     } catch (err) {
       console.log(`  ${theme.padEnd(9)} error ${path}: ${err instanceof Error ? err.message : String(err)}`);
-      report.push({ url: path, theme, violations: [], counts: { error: 1 } });
+      report.push({ url: path, theme, violations: [], counts: { error: 1 }, failing: 1 });
       failing += 1;
     }
   }
@@ -207,9 +209,11 @@ async function main() {
   server?.close();
   const byRule = new Map<string, number>();
   for (const r of report) for (const v of r.violations) { const k = `${v.impact ?? "unknown"} ${v.id} (${r.theme})`; byRule.set(k, (byRule.get(k) ?? 0) + v.nodes.length); }
-  writeFileSync(REPORT, JSON.stringify({ ran: new Date().toISOString(), base, runs: report.length, failing, byRule: Object.fromEntries([...byRule.entries()].sort((a, b) => b[1] - a[1])), report }, null, 2));
+  const result = { ran: new Date().toISOString(), runs: report.length, failing, byRule: Object.fromEntries([...byRule.entries()].sort((a, b) => b[1] - a[1])), report };
+  recordEval(result, !failing);
+  writeFileSync(REPORT, JSON.stringify({ ...result, base, evalKey: runKey }, null, 2));
   console.log(`a11y: ${failing} serious or critical issue${failing === 1 ? "" : "s"} (or page errors) across ${report.length} runs; report in ${REPORT}`);
-  if (failing > 0 && !WARN_ONLY) process.exit(1);
+  if (failing > 0 && !WARN_ONLY) process.exitCode = 1;
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });

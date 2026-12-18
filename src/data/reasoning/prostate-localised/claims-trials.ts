@@ -77,7 +77,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "prostate-short-adt-spread", kind: "effect", situation: INTERMEDIATE, outcome: outcome("distant-metastasis"),
-    statement: "In intermediate-risk disease, adding 6 months of androgen deprivation to dose-escalated radiation reduced distant metastases (hazard ratio 0.25).",
+    statement: "In RTOG 0815 for intermediate-risk localised prostate cancer, adding 6 months of androgen deprivation to dose-escalated radiation reduced distant metastases (hazard ratio 0.25, P < 0.001).",
     evidence: [assigned("rtog0815-dm", rtog)],
   },
   {
@@ -92,7 +92,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "prostate-long-adt", kind: "effect", situation: HIGH, outcome: outcome("overall-survival"),
-    statement: "In locally advanced disease, stopping androgen suppression at six months led to worse survival than continuing to three years (five-year mortality 19.0% versus 15.2%).",
+    statement: "In EORTC 22961 for locally advanced prostate cancer, stopping androgen suppression at six months led to worse survival than continuing to three years (5-year overall mortality 19.0% versus 15.2%; hazard ratio 1.42, P = 0.65 for non-inferiority).",
     evidence: [assigned("eortc22961-os", { prostateCpg: "EORTC enrolled locally advanced disease without a Cambridge split and randomised only after radiation and the initial six months of suppression." })],
   },
   {

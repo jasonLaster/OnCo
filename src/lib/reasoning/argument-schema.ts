@@ -370,7 +370,7 @@ export const ConsumerSchema = z.strictObject({ tool: id, card: id, claims: z.arr
  * proportional hazards: S = S0 ^ (HR1 x HR2 x ...). `composeEstimate` checks it and returns the central value with
  * the value under each assumption's failure and each ratio's interval: a set of scenarios, not one probability.
  */
-export const CompositionSchema = z.strictObject({
+export const ProportionalHazardsCompositionSchema = z.strictObject({
   estimand: z.strictObject({
     situation: SituationSchema,
     endpoint: z.enum(ENDPOINTS),
@@ -392,8 +392,67 @@ export const CompositionSchema = z.strictObject({
   })).default([]),
   operator: z.literal("proportional-hazards"),
 });
+
+/**
+ * A composition is one of a closed set of operators, told apart by `operator`. Proportional hazards is the only member
+ * today; it parses to the object it always did. Anything that needs a composition's operands reads them through
+ * `compositionParts`, so a second operator is taught to one function.
+ */
+export const CompositionSchema = z.discriminatedUnion("operator", [ProportionalHazardsCompositionSchema]);
 export type Composition = z.infer<typeof CompositionSchema>;
 export type CompositionInput = z.input<typeof CompositionSchema>;
+
+/** One operand of a composition: what it is called in findings, its part in the operator, and where it comes from. */
+export type CompositionPart = {
+  /** `baseline`, or the result id of a modifier: the name `CompositionIssue.component` and every scenario use. */
+  component: string;
+  role: "baseline" | "treatment-effect" | "prognostic-factor";
+  claim: string;
+  result: string;
+  via: AssumptionRef[];
+  /** The group of the result that is read, for a baseline. */
+  group?: string;
+};
+
+/**
+ * THE ONE ACCESSOR of a composition's shape: its operands in order, each with its claim, its result and the typed
+ * assumptions that carry it. Lineage, impact, the counterfactuals and the engine all read a composition through this,
+ * so none of them walks `baseline` and `modifiers` by hand. Accepts the stored or the parsed form.
+ */
+export function compositionParts(c: Composition | CompositionInput): CompositionPart[] {
+  switch (c.operator) {
+    case "proportional-hazards":
+      return [
+        { component: "baseline", role: "baseline", claim: c.baseline.claim, result: c.baseline.result, via: c.baseline.via ?? [], group: c.baseline.group },
+        ...(c.modifiers ?? []).map(m => ({ component: m.result, role: m.role, claim: m.claim, result: m.result, via: m.via ?? [] })),
+      ];
+  }
+}
+
+/**
+ * Every finding `composeEstimate` can return. The first thirteen are the checks the engine has always made; the rest
+ * are named in docs/TRANSFERABILITY-ASSUMPTIONS.md. A code is added here when the engine can reach it, not before.
+ */
+export const COMPOSITION_ISSUE_CODES = [
+  "missing-claim", "missing-result", "missing-binding", "not-cited", "baseline-not-landmark", "baseline-group-missing", "landmark-mismatch",
+  "modifier-not-hazard-ratio", "unknown-assumption", "unbridged-gap", "covariate-double-count", "stratum-double-count", "treatment-already-given",
+  // Refusals.
+  "assumption-source-mismatch", "assumption-scale-mismatch", "surrogate-to-survival", "interaction-unidentified", "mechanism-overlap",
+  "non-proportional-hazards", "time-specific-ratio",
+  // A gap the estimate is computed over, and notes that change nothing but are said.
+  "hazard-shape-unstated", "ci-level-missing", "ci-log-asymmetry", "invalid-log-estimate", "shared-participants",
+] as const;
+export type CompositionIssueCode = (typeof COMPOSITION_ISSUE_CODES)[number];
+
+/**
+ * What an OPERATOR itself has to assume, beside the population, endpoint and clock differences its operands bridge:
+ * that one hazard ratio holds across follow-up, that two trials may be compared through a shared control, that the
+ * control is the same thing in both, that two effects may be multiplied. An assumption meets one by naming it in
+ * `bridges`. No premise differs from its claim on such a key, so the bridge is live exactly when a composition names
+ * the assumption (`assumptionAudit`).
+ */
+export const OPERATOR_OBLIGATIONS = ["hazardShape", "transitivity", "anchorEquivalence", "independence"] as const;
+export type OperatorObligation = (typeof OPERATOR_OBLIGATIONS)[number];
 
 /**
  * A MODEL INPUT: one number a decision card shows or a planning model needs, and what it rests on. `claim`: a claim

@@ -3,6 +3,7 @@
  * npx tsx scripts/reasoning/cohort-evaluation.ts --bounds reference.json submission.json
  * npx tsx scripts/reasoning/cohort-evaluation.ts reader-a.json reader-b.json [adjudication.json submission.json]
  */
+import { recordEval } from "../evals/capture";
 import { readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -199,6 +200,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (process.argv[2] === "--preflight") {
     if (process.argv.length !== 4) throw Error("--preflight requires a single array of reports");
     const flags = preflightReports(JSON.parse(readFileSync(process.argv[3], "utf8")));
+    recordEval(flags);
     console.log(JSON.stringify(flags, null, 2));
     process.exitCode = flags.length ? 1 : 0;
   } else {
@@ -209,6 +211,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const [a,b,review,submission] = files.map(file => JSON.parse(readFileSync(file, "utf8")));
     if (bounds && files.length !== 2) throw Error("--bounds requires reference.json and submission.json");
     const report = bounds ? pilotBounds(a, b) : evaluate(a, b, review, submission);
+    recordEval(report);
     console.log(JSON.stringify(report, null, 2));
     if (submission && "accepted" in report && !report.accepted) process.exitCode = 1;
   }

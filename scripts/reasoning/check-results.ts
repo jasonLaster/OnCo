@@ -6,8 +6,9 @@
  *   npx tsx scripts/reasoning/check-results.ts <file.json> [...]   files shaped { "<pmid>": PaperResult[] }
  *   npx tsx scripts/reasoning/check-results.ts                     all result batches in src/data
  */
+import { recordEval } from "../evals/capture";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PaperResultSchema } from "../../src/lib/paper-result";
 import { resultProblems } from "./result-problems";
@@ -18,6 +19,14 @@ const ids = new Map<string, string>();
 const files = process.argv.slice(2);
 const auditAll = !files.length;
 const tteWarnings: string[] = [];
+// Multiple findings can affect a single result. Keep only typed locations and reason
+// categories in the archive. File arguments and arbitrary validation text stay local.
+const issues: { file: string; pmid?: string; index?: number; reason: string }[] = [];
+function finding(file: string, pmid: string, reason: string, index?: number) {
+  issues.push({ file: auditAll ? basename(file) : "Batch " + (files.indexOf(file) + 1),
+    pmid: /^\d+$/.test(pmid) ? pmid : undefined, index, reason });
+  problems++;
+}
 if (auditAll) {
   const dir = fileURLToPath(new URL("../../src/data/", import.meta.url));
   for (const name of readdirSync(dir).sort()) {
@@ -27,12 +36,12 @@ if (auditAll) {
 for (const file of files) {
   const batch = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown[]>;
   for (const [pmid, results] of Object.entries(batch)) {
-    if (!/^\d+$/.test(pmid)) { console.log(`${file} ${pmid}: key is not a PubMed id`); problems++; }
+    if (!/^\d+$/.test(pmid)) { console.log(`${file} ${pmid}: key is not a PubMed id`); finding(file, pmid, "Invalid PMID"); }
     results.forEach((raw, i) => {
       const where = `${file} ${pmid}[${i}]`;
       const parsed = PaperResultSchema.safeParse(raw);
       if (!parsed.success) {
-        problems++;
+        finding(file, pmid, "Schema", i);
         console.log(`${where}: schema`, parsed.error.issues.map(x => `${x.path.join(".")}: ${x.message}`).join("; "));
         return;
       }
@@ -49,16 +58,18 @@ for (const file of files) {
         if (gaps.length) tteWarnings.push(`  ${where}${r.id ? " " + r.id : ""}: ${gaps.join(", ")}`);
       }
       for (const problem of resultProblems(r)) {
-        problems++;
+        finding(file, pmid, problem.startsWith("numbers not in source text") ? "Sourcing" :
+          problem.startsWith("hazard ratio") ? "Missing effect time" : problem, i);
         console.log(`${where}: ${problem}`);
       }
       if ("endpoint" in r && r.id) {
-        if (ids.has(r.id)) { problems++; console.log(`${where}: id ${r.id} also used at ${ids.get(r.id)}`); }
+        if (ids.has(r.id)) { finding(file, pmid, "Duplicate ID", i); console.log(`${where}: id ${r.id} also used at ${ids.get(r.id)}`); }
         else ids.set(r.id, where);
       }
     });
   }
 }
+recordEval({ problems, checked, files: files.length, auditAll, issues, warnings: tteWarnings.length }, checked > 0 && !problems);
 if (!checked && !problems) throw new Error("No publication results to check");
 if (auditAll) console.log(`Raw JSON audit: ${files.length} files, ${checked} schema-valid results`);
 if (tteWarnings.length) {

@@ -1,0 +1,37 @@
+name: Store evaluation receipts
+description: Flush trusted runs and retain the public projection of any unsent receipts.
+inputs:
+  site:
+    description: Optional Convex HTTP site for trusted pushes.
+    required: false
+  token:
+    description: Optional scoped eval writer credential for trusted pushes.
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Send queued receipts to Convex
+      if: inputs.token != '' && inputs.site != ''
+      continue-on-error: true
+      shell: bash
+      env:
+        ONCO_EVAL_SITE: ${{ inputs.site }}
+        ONCO_EVAL_TOKEN: ${{ inputs.token }}
+      run: |
+        if test -d "$HOME/.onco-convex/eval-queue"; then
+          node --import tsx scripts/evals/sync.ts --queue-only
+        fi
+    - name: Export public results for offline import
+      if: always()
+      shell: bash
+      run: |
+        if test -d "$HOME/.onco-convex/eval-queue"; then
+          node --import tsx scripts/evals/sync.ts --ci-export "$RUNNER_TEMP/onco-eval-results"
+        fi
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      if: always()
+      with:
+        name: eval-results-${{ github.job }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/onco-eval-results/*.json
+        if-no-files-found: ignore
+        retention-days: 30

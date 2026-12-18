@@ -22,8 +22,9 @@ export {
   absoluteTransported, allAssumptions, assumptionAudit, assumptionOf, assumptionsUnder, assumptionStatus, componentGaps, composeEstimate,
   compositionStanding, CONCEPT_DIMENSIONS, defeatersOnAssumption, impactOfAssumption, legacyTranslationClaims, NON_SITUATION_BRIDGES,
   parseComposition, premiseTransferGaps, refKey, whatIfFails, withoutAssumption,
-  type AssumptionImpact, type AssumptionIssue, type AssumptionIssueCode, type AssumptionStatus, type ComposedEstimate, type CompositionIssue,
-  type CompositionIssueCode, type CompositionScenario, type HeldAssumption, type TransferGap, type WhatIfFails,
+  type AssumptionImpact, type AssumptionIssue, type AssumptionIssueCode, type AssumptionStatus, type ComposedEstimate, type CompositionEvaluation,
+  type CompositionIssue, type CompositionIssueSeverity, type CompositionScenario, type EvaluationScenario, type HeldAssumption, type JointRatio,
+  type TransferGap, type WhatIfFails,
 } from "./transferability";
 export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 

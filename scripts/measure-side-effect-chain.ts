@@ -23,6 +23,7 @@
  *   npx tsx scripts/measure-side-effect-chain.ts --gaps     and every side effect that reaches no protocol
  *   npx tsx scripts/measure-side-effect-chain.ts --json     everything, as JSON
  */
+import { recordEval } from "./evals/capture";
 import { graph } from "../src/lib/graph";
 import { buildSideEffectIndex, rowProtocols, SYMPTOM_GROUPS, SYMPTOM_PROTOCOLS, symptomGroup } from "../src/lib/side-effects";
 import { GENERAL_RED_FLAGS, redFlagSets, redFlagsFor } from "../src/data/red-flags";
@@ -123,9 +124,10 @@ export function measureSideEffectChain(): SideEffectChain {
   };
 }
 
-if (require.main === module) {
+function main() {
   const m = measureSideEffectChain();
-  if (process.argv.includes("--json")) { console.log(JSON.stringify(m, null, 2)); process.exit(0); }
+  recordEval(m);
+  if (process.argv.includes("--json")) { console.log(JSON.stringify(m, null, 2)); return; }
   const pct = (a: number, b: number) => `${((100 * a) / b).toFixed(1)}%`;
   const line = (label: string, a: number, b: number) => console.log(`| ${label} | ${a} | ${b} | ${pct(a, b)} |`);
   console.log("| Measure | Exists | Should exist | Share |\n|---|---:|---:|---:|");
@@ -145,3 +147,4 @@ if (require.main === module) {
     for (const x of m.gaps) console.log(`${x.products}\t${x.group}\t${x.event}\t(${x.examples.join(", ")})`);
   }
 }
+if (require.main === module) main();

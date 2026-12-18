@@ -4,6 +4,7 @@
  * Compare the reviewed result registry with the independently assembled reader graph.
  * A skipped comparison is never a pass. Use --jats-dir DIR to replay body reviews against local XML.
  */
+import { recordEval } from "../evals/capture";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -1117,6 +1118,7 @@ async function main() {
   const { graph } = await import("@/lib/graph");
   const g = graph();
   const report = evaluateConsistency(g.kind("trial"), g.kind("paper"), paperResults);
+  recordEval(report);
   if (values.json) console.log(JSON.stringify(report, null, 2));
   else {
     console.log("Corpus cross-surface consistency", report.counts);

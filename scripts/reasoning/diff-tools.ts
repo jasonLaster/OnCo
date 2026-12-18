@@ -10,6 +10,7 @@
  *
  * A mismatch is a disagreement, not a verdict: whether the tool or the model is wrong is read from the cited source.
  */
+import { recordEval } from "../evals/capture";
 import { argumentGraph } from "../../src/data/reasoning";
 import { MISMATCH_KINDS, TOOL_ADAPTERS, diffAllDecisionTools, diffDecisionTool, type AllToolsReport, type ToolDiffReport, type ToolMismatch } from "../../src/lib/reasoning/tool-differential";
 
@@ -25,6 +26,7 @@ const all: AllToolsReport = only
   })()
   : diffAllDecisionTools(graph);
 
+recordEval(all, flag("--check") ? !all.mismatches : undefined);
 if (flag("--json")) {
   console.log(JSON.stringify(all, null, 2));
 } else {
@@ -56,4 +58,4 @@ if (flag("--json")) {
     for (const m of r.mismatches) console.log(line(m));
   }
 }
-if (flag("--check") && all.mismatches > 0) process.exit(1);
+if (flag("--check") && all.mismatches > 0) process.exitCode = 1;

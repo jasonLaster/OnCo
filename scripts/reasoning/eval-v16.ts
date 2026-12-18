@@ -1,4 +1,5 @@
 /** npx tsx scripts/reasoning/eval-v16.ts [--strict] [--json] [--verbose] */
+import { recordEval } from "../evals/capture";
 import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { runEvalV16, failsEvalV16 } from "@/lib/reasoning/eval-v16-clinical-safety";
@@ -14,6 +15,8 @@ async function main() {
   const runtimeMs = Math.round(performance.now() - start);
   const graphLoadMs = Math.round(start - loading);
 
+  const failedGate = failsEvalV16(report, flag("--strict"));
+  recordEval({ ...report, runtimeMs, graphLoadMs, timingsMs }, !failedGate);
   if (flag("--json")) {
     console.log(JSON.stringify({ ...report, runtimeMs, graphLoadMs, timingsMs }, null, 2));
   } else {
@@ -37,7 +40,7 @@ async function main() {
     if (flag("--verbose")) console.log("Timings (ms): " + JSON.stringify(timingsMs));
   }
 
-  if (failsEvalV16(report, flag("--strict"))) process.exitCode = 1;
+  if (failedGate) process.exitCode = 1;
 }
 
 void main().catch(error => {

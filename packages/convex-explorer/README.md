@@ -26,6 +26,11 @@ A standalone, read-only React + Vite client for the public Convex explorer queri
 
 ## Navigating
 
+Open **Evals** at [`/evals`](http://127.0.0.1:4173/evals) to inspect suites, run history, input versions,
+case comparisons and test outcomes. This view can read a separate deployment via `VITE_EVAL_CONVEX_URL`
+(public client origin, defaulting to `VITE_CONVEX_URL`). It does not require a catalogue sync. See the
+[evaluation archive guide](../../docs/evals/ARCHIVE.md) for setup and data visibility.
+
 Press `/` to focus the search box or jump to Catalog. The hash URL preserves the view, catalogue filters,
 slice tab, evidence search and revision inspector. Paper selection and filters within an entity stay in
 the current view. Click **Revision History** to inspect the current head and up to 25 revisions.

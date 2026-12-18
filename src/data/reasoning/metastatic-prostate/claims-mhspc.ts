@@ -92,7 +92,7 @@ export const mhspcClaims: ClaimInput[] = [
   },
   {
     id: "mprost-peace1-harms", kind: "safety", situation: DE_NOVO, outcome: { endpoint: "adverse-event" }, ...peace,
-    statement: "With ADT and docetaxel, grade 3 or worse adverse events occurred in 63% given abiraterone and 52% not given it; hypertension showed the largest difference (22% versus 13%).",
+    statement: "In PEACE-1 with ADT and docetaxel, grade 3 or worse adverse events occurred in 63% (217 of 347) given abiraterone and 52% (181 of 350) not given it; hypertension showed the largest difference (22% versus 13%).",
     evidence: [assigned("peace1-grade3-ae-docetaxel")],
   },
   {

@@ -8,6 +8,7 @@
  * Languages are discovered from src/data/i18n/<code>.ts, each exporting `tldr_<code>: Record<string, string>`.
  * Translations are machine-assisted and marked unreviewed until an expert or native-speaker review clears them.
  */
+import { recordEval } from "./evals/capture";
 import { readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
@@ -50,6 +51,7 @@ async function main() {
   const total = g.entities.length;
   const totals = Object.fromEntries(langs.map((l) => [l, g.entities.filter((e) => e.id in tables[l]).length]));
   const orphans = Object.fromEntries(langs.map((l) => [l, Object.keys(tables[l]).filter((id) => !g.get(id))]));
+  recordEval({ languages: langs, total, totals, kinds: rows, orphans });
 
   const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : "-");
   const w = 14;

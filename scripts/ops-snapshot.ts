@@ -3,6 +3,7 @@
  * Only the fields selected below may cross the public boundary. In particular,
  * waveReview also returns branch-derived feedback and the evals return answers.
  */
+import { startMeasurement } from "./evals/capture";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -92,9 +93,9 @@ function askRow(suite: string, measure: string, report: ClinicalReport | null): 
 
 export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: AskReport | null,
   consistency: ConsistencyReport | null = null, clinical: ClinicalReport | null = null,
-  safety: ClinicalReport | null = null, holdout: ClinicalReport | null = null): Learning["evalScoreboard"] {
+  safety: ClinicalReport | null = null, holdout: ClinicalReport | null = null,
+  efficiency = check(poolMetrics(events))): Learning["evalScoreboard"] {
   const gapCount = rankedGaps(read("docs/evals/EVAL-COVERAGE-MAP.md"));
-  const efficiency = check(poolMetrics(events));
   const wave = efficiency.wave && waveName(efficiency.wave);
   const compared = wave && efficiency.findings.length;
   const t = gold?.totals, a = ask?.summary, c = consistency?.counts;
@@ -147,11 +148,14 @@ export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: 
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const events = readLedger();
+  const record = startMeasurement("efficiency", "Ops snapshot");
+  const efficiency = check(poolMetrics(events));
+  void record({ check: efficiency });
   const data: Learning = {
     ...poolHistory(events, readTraces()),
     evalScoreboard: scoreboard(events, score<GoldReport>("extraction-gold"), score<AskReport>("observational-ask"),
       score<ConsistencyReport>("corpus-consistency"), score<ClinicalReport>("clinical-ask"), score<ClinicalReport>("safety-ask"),
-      score<ClinicalReport>("ask-holdout")),
+      score<ClinicalReport>("ask-holdout"), efficiency),
   };
   console.log(JSON.stringify(data));
 }

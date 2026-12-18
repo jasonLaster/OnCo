@@ -15,6 +15,7 @@
  *
  * Run: npm run audit
  */
+import { recordEval } from "./evals/capture";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
@@ -420,6 +421,7 @@ export function auditCounts(findings: Array<{ check: string }>): Record<string, 
 
 if (process.argv[1]?.endsWith("audit.ts")) {
   const audit = runAudit();
+  recordEval(audit);
   if (process.argv.includes("--write-floor")) {
     const path = join(process.cwd(), "src", "data", "audit-floor.json");
     const floor = JSON.parse(readFileSync(path, "utf8")) as { checks: Record<string, number>; note: string };

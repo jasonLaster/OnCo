@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { beforeAll, describe, expect, it } from "vitest";
 import { paperResults } from "@/data/paper-results";
 import { argumentGraph } from "@/data/reasoning";
@@ -24,9 +25,11 @@ beforeAll(async () => {
   const g = argumentGraph();
   graph();
   audits = loadEvalV12Audits();
+  const recordResult = testMeasurement("v12");
   const start = performance.now();
   report = await runEvalV12(g, { audits });
   elapsed = performance.now() - start;
+  recordResult(report);
 }, SLOW_MS);
 
 describe("Eval v12 end-state architecture and full-text rigor", () => {

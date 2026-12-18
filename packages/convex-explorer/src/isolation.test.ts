@@ -81,9 +81,11 @@ describe("Convex isolation", () => {
             } else expect(fn, name).not.toMatch(
               /(?:^|\.)(?:fetch|query|action|mutation|useMutation|useAction|glob|readFileSync)$/,
             );
-            if (fn === "useQuery") {
+            if (fn === "useQuery" || fn === "usePaginatedQuery") {
               const ref = node.arguments[0]?.getText(file);
-              if (name === "Ingest.tsx") {
+              if (name === "Evals.tsx") {
+                expect(fn === "useQuery" ? ["evals.catalog", "evals.detail", "evals.inputs"] : ["evals.history", "evals.cases", "evals.checks"]).toContain(ref);
+              } else if (name === "Ingest.tsx") {
                 expect(["ingest.summary", "ingest.list"]).toContain(ref);
               } else {
                 expect(ref).toMatch(/^api\.\w+$/);

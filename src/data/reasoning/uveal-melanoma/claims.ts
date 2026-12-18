@@ -51,12 +51,12 @@ export const claims: ClaimInput[] = [
     statement: "For a medium-sized choroidal melanoma suited to either treatment, a radiation plaque keeps the eye without a demonstrated survival cost, though vision is often lost.",
     assumption: "COMS compared one kind of plaque with removal of the eye in medium-sized tumours. It did not test small or large tumours or proton beam treatment.",
   },
-  claim("202-os", "Tebentafusp lengthened survival compared with investigator's choice. The hazard ratio was 0.51 at the first analysis, 0.68 after at least 36 months and 0.67 after at least five years, when median survival was 21.6 and 16.9 months and 16% and 8% were alive at five years.",
+  claim("202-os", "In the Piperno-Neumann et al. and Nathan et al. trial, tebentafusp prolonged overall survival compared with investigator's choice: the hazard ratio was 0.51 (95% CI 0.37 to 0.71, P < 0.001; 1-year survival 73% versus 59%) at the primary analysis, 0.68 (95% CI 0.54 to 0.87) after at least 36 months, and 0.67 (95% CI 0.54 to 0.85) after at least 5 years, when median survival was 21.6 versus 16.9 months and 5-year survival was 16% versus 8%.",
     { result: "202-os-hr-5y", more: [
       { key: "202-os-median-5y" }, { key: "202-os-5y" }, { key: "202-os-hr-3y", note: earlierCut },
       { key: "202-os-hr-primary", note: earlierCut }, { key: "202-os-1y" },
     ] }),
-  claim("202-pfs", "The hazard ratio for progression or death with tebentafusp was 0.73; at six months, 31% and 19% were alive without progression.",
+  claim("202-pfs", "In the Nathan et al. trial, tebentafusp prolonged progression-free survival compared with investigator's choice (hazard ratio 0.73, 95% CI 0.58 to 0.94, P = 0.01; 6-month progression-free survival 31% versus 19%).",
     { result: "202-pfs-hr", more: [{ key: "202-pfs-6m" }] }),
   {
     ...claim("202-safety", "With tebentafusp, treatment-related rash occurred in 83%, fever in 76% and low blood pressure in 38% of people. At the three-year analysis, 2% stopped because of side effects with tebentafusp compared with 5% in the control group.",

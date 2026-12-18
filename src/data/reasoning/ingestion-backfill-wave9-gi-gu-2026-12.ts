@@ -83,10 +83,10 @@ const laura = readout("nsclc-resected", "laura", { ...unresectable, driverAltera
 laura(pfs, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy in LAURA, median progression-free survival was 39.1 months with osimertinib and 5.6 months with placebo.",
   ["pfs-hr", "pfs-median", "pfs-12m"]);
 const lauraImmature = "Few of the planned deaths had occurred at the interim analysis. The confidence interval was wide, and the abstract could not establish a survival benefit.";
-laura(os, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy, the interim LAURA analysis did not establish that osimertinib extended overall survival.", ["os-hr", "os-36m"], {
+laura(os, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy, the interim LAURA analysis (20% maturity) did not establish an overall survival benefit with osimertinib versus placebo (36-month overall survival 84% versus 74%; hazard ratio 0.81, 95% CI 0.42 to 1.56, P = 0.53).", ["os-hr", "os-36m"], {
   applicability: { immature: lauraImmature, imprecise: lauraImmature }, limit: lauraImmature,
 });
-laura(ae, "After chemoradiotherapy without progression in unresectable stage III EGFR-mutated disease, severe adverse events and radiation pneumonitis were more frequent with osimertinib than with placebo in LAURA.",
+laura(ae, "In LAURA after chemoradiotherapy for unresectable stage III EGFR-mutated disease, grade 3 or higher adverse events (35% versus 12%) and radiation pneumonitis (48% versus 38%) were more frequent with osimertinib than with placebo.",
   ["grade3", "pneumonitis"], safety);
 
 const chemo = { kind: "strategy", id: "platinum-doublet-chemotherapy" } as const;

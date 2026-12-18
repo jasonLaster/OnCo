@@ -22,6 +22,7 @@
  * and fetches Lighthouse through npx; keep runs few, the live site is behind an edge that rate-limits sweeps.
  */
 import { execFileSync } from "node:child_process";
+import { recordEval } from "./evals/capture";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -53,9 +54,9 @@ function once(url: string): Metrics {
 
 const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 
-function measure(path: string): Metrics {
+function measure(path: string) {
   const all = Array.from({ length: runs }, () => once(`${base}${path}`));
-  return { fcp: median(all.map((m) => m.fcp)), lcp: median(all.map((m) => m.lcp)), tbt: median(all.map((m) => m.tbt)), si: median(all.map((m) => m.si)), bytes: median(all.map((m) => m.bytes)) };
+  return { samples: all, median: { fcp: median(all.map((m) => m.fcp)), lcp: median(all.map((m) => m.lcp)), tbt: median(all.map((m) => m.tbt)), si: median(all.map((m) => m.si)), bytes: median(all.map((m) => m.bytes)) } };
 }
 
 const budget: Budget = JSON.parse(readFileSync(BUDGET, "utf8"));
@@ -66,11 +67,13 @@ const kb = (n: number) => `${Math.round(n / 1024)} KB`;
 console.log(`${base}, mobile, devtools throttling, median of ${runs}`);
 console.log("page | FCP | LCP | TBT | speed index | bytes");
 let over = 0;
+const measurements = [];
 for (const p of pages) {
-  const m = measure(p);
+  const { samples, median: m } = measure(p);
   const c = budget.pages[p];
   const breaches = c ? (["fcp", "lcp", "tbt", "si", "bytes"] as const).filter((k) => m[k] > c[k]) : [];
   if (breaches.length) over++;
+  measurements.push({ path: p, ...m, samples, ceiling: c, breaches });
   console.log(`${p} | ${ms(m.fcp)} | ${ms(m.lcp)} | ${Math.round(m.tbt)} ms | ${ms(m.si)} | ${kb(m.bytes)}${breaches.length ? `  OVER on ${breaches.join(", ")}` : ""}`);
   if (flag("--record")) {
     const next = Object.fromEntries((["fcp", "lcp", "tbt", "si", "bytes"] as const).map((k) => [k, Math.round(Math.min(c?.[k] ?? Infinity, m[k] * HEADROOM))])) as Metrics;
@@ -78,4 +81,5 @@ for (const p of pages) {
   }
 }
 if (flag("--record")) { budget.measured = new Date().toISOString().slice(0, 10); writeFileSync(BUDGET, JSON.stringify(budget, null, 2) + "\n"); console.log(`recorded ${BUDGET}`); }
-if (flag("--check") && over) { console.error(`${over} page(s) slower than their ceiling in ${BUDGET}`); process.exit(1); }
+recordEval({ pages: measurements, runs, over }, flag("--check") ? !over : undefined);
+if (flag("--check") && over) { console.error(`${over} page(s) slower than their ceiling in ${BUDGET}`); process.exitCode = 1; }

@@ -5,6 +5,7 @@
  * Gold is pinned independently of Ask. A result row may have several arms, endpoints
  * in the same quotation, or a different value in its abstract.
  */
+import { recordEval } from "../evals/capture";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -209,6 +210,7 @@ async function main() {
   }
   const summary = summarizeProbes(scores);
   const belowFloor = (Object.keys(floors) as (keyof Floors)[]).filter(key => summary[key] < floors[key]);
+  recordEval({ summary, floors, belowFloor, scores, selfCheck });
   if (values.json) console.log(JSON.stringify({ summary, floors, belowFloor, scores, selfCheck }, null, 2));
   else {
     for (const s of scores) {

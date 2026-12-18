@@ -1,0 +1,281 @@
+// node --test packages/convex-mirror/test/evals.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { getFunctionName } from "convex/server";
+import router from "../convex/http.js";
+import { sha256 } from "../convex/lib/canonical.js";
+import * as api from "../convex/evals.js";
+
+// Exercise the actual function handlers over the subset of the indexed database they use.
+// The deployment verification additionally checks real Convex validators, cursors and hashes.
+function memory() {
+  const tables = new Map();
+  function table(name) {
+    if (!tables.has(name)) tables.set(name, new Map());
+    return tables.get(name);
+  }
+  const db = {
+    async insert(name, doc) {
+      const id = name + ":" + table(name).size;
+      table(name).set(id, { ...doc, _id: id });
+      return id;
+    },
+    async replace(id, doc) { table(id.split(":")[0]).set(id, { ...doc, _id: id }); },
+    async patch(id, fields) {
+      const name = id.split(":")[0];
+      await db.replace(id, { ...table(name).get(id), ...fields });
+    },
+    query(name) {
+      let data = [...table(name).values()];
+      const query = {
+        withIndex(_name, select) { select?.(query); return query; },
+        eq(key, value) { data = data.filter(x => x[key] === value); return query; },
+        gt(key, value) { data = data.filter(x => x[key] > value); return query; },
+        lte(key, value) { data = data.filter(x => x[key] <= value); return query; },
+        order(direction) {
+          data.sort((a, b) => (a.at ?? "").localeCompare(b.at ?? "") * (direction === "desc" ? -1 : 1));
+          return query;
+        },
+        async unique() { assert.ok(data.length < 2); return data[0] ?? null; },
+        async take(n) { return data.slice(0, n); },
+        async paginate({ cursor, numItems }) {
+          const at = Number(cursor ?? 0), end = at + numItems;
+          return { page: data.slice(at, end), isDone: end >= data.length, continueCursor: String(end) };
+        },
+      };
+      return query;
+    },
+  };
+  return (name, args = {}) => api[name]._handler({ db }, args);
+}
+
+const key = "1".repeat(64), at = "2026-10-03T02:03:04.000Z";
+const file = "src/lib/reasoning/eval-v18.test.ts";
+const metric = { unit: "fraction", name: "Probes", value: 1, total: 2 };
+const start = { key, at, suite: "v18", source: "command", status: "running", metrics: [], cases: 0, misses: 0 };
+const run = { ...start, status: "complete", metrics: [metric], gate: false };
+const paginationOpts = { numItems: 30, cursor: null };
+const put = async (call, body) => {
+  const hash = await sha256(body);
+  await call("put", { blobs: [{ hash, body }] });
+  return hash;
+};
+async function setup() {
+  const call = memory();
+  const version = await put(call, "authored questions");
+  const item = { id: "v18", name: "Safety", family: "Safety", files: ["scripts/eval-v18.ts", file], entry: "scripts/eval-v18.ts",
+    restricted: false, version, description: "Test" };
+  assert.equal(await call("register", { items: [item] }), 1);
+  assert.equal(await call("register", { items: [item] }), 0);
+  return { call, item };
+}
+const record = (call, run, rows = []) => call("record", { entries: [{ run, rows }] });
+
+test("the writer requires its own credential and only dispatches explicit operations", async () => {
+  const [handler] = router.lookup("/evals", "POST");
+  const previous = process.env.ONCO_EVAL_TOKEN;
+  const token = randomUUID();
+  const request = async (op, value) => handler._handler({
+    runQuery: ref => getFunctionName(ref), runMutation: ref => getFunctionName(ref),
+  }, new Request("https://example.org/evals", {
+    method: "POST", headers: { authorization: "Bearer " + value }, body: JSON.stringify({ op, args: {} }),
+  }));
+  try {
+    delete process.env.ONCO_EVAL_TOKEN;
+    assert.equal((await request("record", token)).status, 401);
+    process.env.ONCO_EVAL_TOKEN = token;
+    assert.equal((await request("read", randomUUID())).status, 401);
+    for (const op of ["promote", "catalog", "constructor", "mirror", "runMutation"]) {
+      assert.equal((await request(op, token)).status, 400);
+    }
+    for (const op of ["read", "put", "record", "register", "testRuns", "exclude", "sources", "fingerprints", "verifyBlobs"]) {
+      assert.equal(await (await request(op, token)).json(), "evals:" + op);
+      assert.equal(api[op].isInternal, true);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.ONCO_EVAL_TOKEN;
+    else process.env.ONCO_EVAL_TOKEN = previous;
+  }
+});
+
+test("chunks private artifacts by digest and rejects dangling references", async () => {
+  const { call } = await setup();
+  const body = "q".repeat(400004);
+  const hash = await put(call, body);
+  assert.equal(await call("put", { blobs: [{ hash, body }] }), 0);
+  assert.equal((await call("read", { hash, page: 0 })).pages, 2);
+  assert.equal((await call("read", { hash, page: 1 })).body, "qqqq");
+  assert.equal(await call("read", { hash, page: 2 }), null);
+  await assert.rejects(call("put", { blobs: [{ hash: key, body }] }), /checksum/);
+  await assert.rejects(record(call, { ...run, report: key }), /Missing eval archive/);
+  assert.equal((await call("catalog"))[0].count, 0);
+});
+
+test("start, completion, retry and late starts all describe one immutable run", async () => {
+  const { call, item } = await setup();
+  assert.deepEqual(await record(call, start), { inserted: 1, finished: 0, unchanged: 0 });
+  assert.deepEqual(await record(call, run), { inserted: 0, finished: 1, unchanged: 0 });
+  assert.equal((await record(call, run)).unchanged, 1);
+  assert.equal((await record(call, start)).unchanged, 1);
+  await assert.rejects(record(call, { ...run, gate: true }), /overwrite/);
+  await assert.rejects(record(call, { ...run, at: "2026-01-01" }), /identity/);
+  const version = await put(call, "updated questions");
+  await call("register", { items: [{ ...item, version }] });
+  const [suite] = await call("catalog");
+  assert.equal(suite.count, 1);
+  assert.equal(suite.version, version);
+  assert.equal(suite.recent[0].gate, false);
+  assert.equal(suite.recent[0].status, "complete");
+  assert.deepEqual((await call("history", { paginationOpts })).page, [run]);
+  assert.deepEqual((await call("fingerprints", { keys: [key], verify: true })).checksums,
+    (await call("fingerprints", { keys: [key] })).checksums);
+  assert.equal(await call("verifyBlobs", { hashes: [item.version, version] }), 2);
+  await assert.rejects(call("verifyBlobs", { hashes: [key] }), /Missing/);
+});
+
+test("detail has the first 40 rows, and paging and comparisons never leak annotated cases", async () => {
+  const { call } = await setup();
+  const rows = Array.from({ length: 83 }, (_, i) => ({ id: String(i), state: "pass", metrics: [] }));
+  const final = { ...run, cases: rows.length };
+  await record(call, final, rows);
+  const first = await call("detail", { key, page: 0 });
+  assert.equal(first.pages, 3);
+  assert.deepEqual(first.rows, rows.slice(0, 40));
+  const rest = await call("cases", { key, paginationOpts });
+  assert.deepEqual(rest.page.flat(), rows.slice(40));
+  assert.equal(await call("detail", { key, page: -1 }), null);
+  assert.equal(await call("exclude", { key, reason: "Incorrect rubric" }), true);
+  assert.equal(await call("exclude", { key, reason: "Incorrect rubric" }), false);
+  await assert.rejects(call("exclude", { key, reason: "Rewrite" }), /already/);
+  assert.equal((await record(call, final, rows)).unchanged, 1);
+  assert.deepEqual((await call("cases", { key, paginationOpts })).page, []);
+  const hidden = await call("detail", { key, page: 1 });
+  assert.equal(hidden.pages, 0);
+  assert.equal(hidden.run.exclusion.reason, "Incorrect rubric");
+  assert.equal(hidden.run.gate, undefined);
+  assert.deepEqual(hidden.run.metrics, []);
+  assert.deepEqual((await call("catalog"))[0].recent[0].metrics, []);
+  assert.deepEqual((await call("history", { paginationOpts })).page[0].metrics, []);
+});
+
+test("blocks sealed rows, unsafe labels, malformed measures and unscored running rows", async () => {
+  const { call, item } = await setup();
+  await assert.rejects(call("register", { items: [{ ...item, id: "ask-holdout" }] }), /Invalid/);
+  const validate = api.validateRun;
+  for (const suite of ["ask-holdout", "cohort-evaluation"]) {
+    assert.throws(() => validate({ ...run, suite }, []), /Sealed/);
+    assert.throws(() => validate({ ...run, suite, metrics: [], cases: 1 }, [{ id: "hidden", state: "pass", metrics: [] }]), /Sealed/);
+    validate({ ...run, suite, metrics: [{ ...metric, name: "Questions" }] }, []);
+  }
+  for (const item of [{ ...metric, value: NaN }, { ...metric, total: 0 }, { ...metric, name: "/tmp/private" }]) {
+    assert.throws(() => validate({ ...run, metrics: [item] }, []), /Invalid/);
+  }
+  assert.throws(() => validate({ ...run, reference: "x@example.org" }, []), /Invalid/);
+  assert.throws(() => validate({ ...start, metrics: [metric] }, []), /Invalid/);
+  assert.throws(() => validate({ ...run, cases: 1 }, [{ id: "x", state: "miss", metrics: [] }]), /Invalid/);
+});
+
+test("deduplicates file observations without changing the suite score or product count", async () => {
+  const { call } = await setup();
+  const check = { key, at, suite: "v18", file, status: "failed", source: "modal", total: 3, failed: 0, skipped: 3 };
+  assert.equal(await call("testRuns", { checks: [check, check] }), 1);
+  assert.equal(await call("testRuns", { checks: [check] }), 0);
+  await assert.rejects(call("testRuns", { checks: [{ ...check, status: "passed" }] }), /conflict/);
+  await assert.rejects(call("testRuns", { checks: [{ ...check, key: "a".repeat(64), file: "src/other.test.ts" }] }), /Invalid/);
+  const [suite] = await call("catalog");
+  assert.equal(suite.count, 0);
+  assert.equal(suite.testCount, 1);
+  assert.deepEqual(suite.recent, []);
+  assert.deepEqual((await call("checks", { paginationOpts, suite: "v18" })).page, [check]);
+});
+
+test("seeks to the end of a UTC date and filters both histories by source and suite", async () => {
+  const { call } = await setup();
+  for (const [i, date] of ["2026-10-02", "2026-10-03T23:59:59.999Z", "2026-10-04T00:00:00.000Z"].entries()) {
+    await record(call, { ...run, key: String(i).repeat(64), at: date, source: "github" });
+  }
+  await record(call, { ...run, key: "a".repeat(64) });
+  const filter = { paginationOpts, through: "2026-10-03", source: "github" };
+  const entries = (await call("history", filter)).page;
+  assert.deepEqual(entries.map(r => r.at), ["2026-10-03T23:59:59.999Z", "2026-10-02"]);
+  assert.deepEqual((await call("history", { ...filter, suite: "v18" })).page, entries);
+  assert.deepEqual((await call("history", { ...filter, suite: "v17" })).page, []);
+  await assert.rejects(call("history", { ...filter, through: "2026-02-31" }), /cutoff/);
+  const check = { key, at, suite: "v18", file, status: "passed", total: 7, skipped: 0, failed: 0,
+    commit: "b".repeat(40), source: "github", workflow: "owner/repo · 101/1 · gates" };
+  await assert.rejects(call("testRuns", { checks: [{ ...check, workflow: "invalid" }] }), /Invalid/);
+  assert.equal(await call("testRuns", { checks: [check] }), 1);
+  assert.deepEqual((await call("checks", { ...filter, suite: "v18" })).page, [check]);
+  assert.deepEqual((await call("checks", { ...filter, through: "2026-10-02" })).page, []);
+});
+
+test("a recovered source applies to a clean Modal job or workflow commit, independently of the receipt", async () => {
+  const { call, item } = await setup();
+  const commit = "1234567";
+  const entry = { suite: item.id, commit, version: item.version, files: item.files };
+  assert.equal(await call("sources", { items: [entry] }), 1);
+  assert.equal(await call("sources", { items: [entry] }), 0);
+  await assert.rejects(call("sources", { items: [{ ...entry, version: key }] }), /conflict/);
+  await assert.rejects(call("sources", { items: [{ ...entry, commit: "bad-id" }] }), /Unknown/);
+  await record(call, { ...run, source: "modal", dirty: false, commit });
+  const detail = await call("detail", { key, page: 0 });
+  assert.equal(detail.revision.version, item.version);
+  assert.deepEqual((await call("fingerprints", { keys: [key], verify: true })).revisions, [item.version]);
+  assert.equal(detail.run.inputs, undefined);
+  const action = "a".repeat(64);
+  await record(call, { ...run, source: "github", key: action, commit });
+  assert.equal((await call("detail", { key: action, page: 0 })).revision.version, item.version);
+  for (const [i, fields] of [{ dirty: true }, { dirty: false, inputs: item.version }, { source: "command", dirty: false }, {}].entries()) {
+    const id = String(i + 2).repeat(64);
+    await record(call, { ...run, source: "modal", key: id, commit, ...fields });
+    assert.equal((await call("detail", { key: id, page: 0 })).revision, undefined);
+  }
+});
+
+test("public input views follow registered versions and reject sealed or unreviewed data", async () => {
+  const { call, item } = await setup();
+  const preview = [{ id: "probe", group: "Track A", title: "Probe name", records: ["record"] }];
+  const publish = (fields = {}) => call("register", { items: [{ ...item, preview, ...fields }] });
+  const fetch = (suite, version = item.version) => call("inputs", { suite, version });
+  assert.equal(await publish(), 1);
+  assert.equal(await publish(), 0);
+  assert.deepEqual(await fetch(item.id), preview);
+  const [suite] = await call("catalog");
+  assert.equal(suite.inputCount, 1);
+  assert.equal(suite.preview, undefined);
+  await assert.rejects(publish({ preview: [{ ...preview[0], title: "different" }] }), /version conflict/);
+  for (const id of ["ask-holdout", "cohort-evaluation", "other"]) {
+    await assert.rejects(publish({ id, restricted: id !== "other" }), /Invalid public/);
+    assert.equal(await fetch(id), null);
+  }
+  await assert.rejects(publish({ preview: [{ ...preview[0], rubric: [["/Users/private"]] }] }), /Invalid public/);
+  const next = await put(call, "new inputs");
+  await publish({ version: next, preview: [] });
+  assert.equal((await call("catalog"))[0].inputCount, 0);
+  assert.equal(await fetch(item.id, next), null);
+  assert.deepEqual(await fetch(item.id), preview);
+});
+
+test("a publication snapshot must be keyed to an actual published report", async () => {
+  const { call, item } = await setup();
+  const version = await put(call, "files in publication");
+  const recordId = "b".repeat(64);
+  const entry = { suite: item.id, commit: "a2c489c", version, files: [item.entry], key: recordId };
+  await call("register", { items: [{ ...item, files: [item.entry, file] }] });
+  const action = { suite: item.id, version, files: [item.entry], commit: "918bef2" };
+  for (const files of [[file], [file, item.entry], [item.entry, item.entry], [item.entry, "other.ts"]]) {
+    await assert.rejects(call("sources", { items: [{ ...action, files }] }), /Unknown eval source files/);
+  }
+  assert.equal(await call("sources", { items: [action] }), 1);
+  await assert.rejects(call("sources", { items: [entry] }), /Unknown published/);
+  await record(call, { ...run, key: recordId, source: "public" });
+  await record(call, run);
+  await assert.rejects(call("sources", { items: [{ ...entry, key }] }), /Unknown published/);
+  assert.equal(await call("sources", { items: [entry] }), 1);
+  assert.equal(await call("sources", { items: [entry] }), 0);
+  const detail = await call("detail", { key: recordId, page: 0 });
+  assert.deepEqual(detail.revision, { version, files: [item.entry], commit: entry.commit });
+  assert.equal(detail.run.commit, undefined);
+  assert.equal((await call("detail", { key, page: 0 })).revision, undefined);
+});

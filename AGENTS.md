@@ -70,6 +70,8 @@ learn the hard way and cannot be a test. Everything else is enforced or written 
   directories with a worker per core, about 3 GB a worker, and the 36 GB Mac panicked four times in six hours,
   coming straight back up into the same runs. Locally, name up to six test files. The whole suite, a directory,
   `typecheck`, `validate` and long `tsx` scripts go through the `onco-modal-runner` skill.
+  For eval commands and their integration tests, use `npm run evals:modal -- --cmd 'name=…'` from your
+  worktree. It runs the same Modal runner and retrieves the receipts for Convex. See `docs/evals/ARCHIVE.md`.
   `scripts/vitest-local-guard.ts` refuses a broad Vitest run on macOS. Set `ONCO_LOCAL_OK=1` only when nothing
   else is running.
 - **A full-suite failure under load is usually the machine.** Five whole-page render files (`nested-anchors`,

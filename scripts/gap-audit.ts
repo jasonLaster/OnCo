@@ -29,6 +29,7 @@
  *
  * Nothing here edits data. Findings are ranked by how many reader-facing pages each gap touches.
  */
+import { recordEval } from "./evals/capture";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -1036,6 +1037,7 @@ function mulberry(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2
 async function main() {
   const args = process.argv.slice(2);
   const findings = await collect();
+  recordEval({ findings, precision: MEASURED_PRECISION });
   const sampleAt = args.indexOf("--sample");
   if (sampleAt >= 0) {
     const n = Number(args[sampleAt + 1] ?? 20);

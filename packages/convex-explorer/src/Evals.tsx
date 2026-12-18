@@ -1,0 +1,725 @@
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { usePaginatedQuery, useQuery } from "convex/react";
+import {
+  ArrowLeft, ArrowLeftRight, ArrowUpRight, Bot, CheckCircle2, ChevronDown, ChevronRight,
+  CircleAlert, CircleDashed, Clock3, Database, FileCode2, History, Layers3, ListFilter,
+  ListChecks, LockKeyhole, MessageCircleQuestion, Network, Search, ShieldCheck, TriangleAlert, X, type LucideIcon,
+} from "lucide-react";
+import { buildUrl, navigate, setParams } from "./router";
+import { Empty, SearchBox, Skeleton } from "./ui";
+import {
+  attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, number, sample, source, status, trend, value,
+  chartWindow, filterInputs, historyFilter, sources, type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
+} from "./evalData";
+import "./evals.css";
+
+type Params = Record<string, string | undefined>;
+const url = (id = "", params: Params = {}) => buildUrl("evals", id, params);
+const shortLabel = (run: Run) => {
+  const label = run.at.includes("T") ? run.at.slice(5, 10) + " · " + run.at.slice(11, 19) + " UTC"
+    : run.source === "study" && run.variant ? run.variant.split(" · ")[0] : run.at;
+  return label + " · " + run.key.slice(0, 5);
+};
+const runUrl = (run: Run, compare?: string) => url(run.suite, { run: run.key, compare });
+const icons: Record<string, LucideIcon> = {
+  Ask: MessageCircleQuestion, Agents: Bot, Evidence: Database, Reasoning: Network,
+  Safety: ShieldCheck, Search, Operations: ListFilter, Coverage: Layers3,
+};
+const badges: Record<string, LucideIcon> = {
+  excluded: CircleDashed, error: CircleAlert, pass: CheckCircle2, fail: TriangleAlert, live: Clock3, empty: CircleDashed,
+};
+function Badge({ run }: { run?: Run }) {
+  const s = status(run), Icon = badges[s.kind];
+  return <span className={"ev-badge is-" + s.kind}>{Icon && <Icon size={14} />}{s.text}</span>;
+}
+function Result({ m }: { m?: Metric }) {
+  return m ? <span className="ev-result"><strong>{value(m)}</strong><span>{m.name}</span></span> : <span className="meta">No score</span>;
+}
+function countText(n: number, singular: string, plural = singular + "s") {
+  return number(n) + " " + (n === 1 ? singular : plural);
+}
+function SourceMark({ run }: { run: Run }) {
+  return <span className="ev-origin">{source(run)}{run.variant && " · " + run.variant}</span>;
+}
+export function MiniTrend({ suite }: { suite: Suite }) {
+  const primary = suite.recent[0]?.metrics[0];
+  if (suite.recent[0] && sample(suite.recent[0])) return <span className="ev-sample">Sample only</span>;
+  if (!primary || suite.recent.length < 2) return <span className="meta">—</span>;
+  const values = trend(suite.recent, primary);
+  const label = values.map(v => v.metric ? value(v.metric) : "unscored").join(", ");
+  return (
+    <span className="ev-spark" role="img" aria-label={primary.name + " from oldest to newest, " + label}>
+      {values.map(({ run, height, metric }) => (
+        <span key={run.key} title={date(run.at) + " · " + (metric ? value(metric) : "No score")}>
+          {height !== undefined && <i className={attention(run) ? "is-fail" : ""} style={{ height: height * 100 + "%" }} />}
+        </span>
+      ))}
+    </span>
+  );
+}
+function SuiteRow({ suite, href }: { suite: Suite; href: string }) {
+  const run = suite.recent[0];
+  return (
+    <a className="ev-suite-row" href={href}>
+      <span className="ev-name">
+        <strong>{suite.name}{suite.restricted && <LockKeyhole aria-label="Aggregate only" size={13} />}</strong>
+        <small>{suite.family} · {countText(suite.count, "record")}</small>
+      </span>
+      <Result m={run?.metrics[0]} />
+      <span className="ev-spark-slot"><MiniTrend suite={suite} /></span>
+      <span><Badge run={run} /></span>
+      <span className="ev-when">{run && <><time dateTime={run.at}>{date(run.at, false)}</time><SourceMark run={run} /></>}</span>
+      <ChevronRight className="ev-chevron" size={17} />
+    </a>
+  );
+}
+export function Directory({ catalog, params }: { catalog: Suite[]; params: URLSearchParams }) {
+  const filter = params.get("family") ?? "", q = params.get("q") ?? "", sort = params.get("order") ?? "recent";
+  const flag = params.get("status") ?? "";
+  const byFamily = new Map<string, number>();
+  for (const s of catalog) byFamily.set(s.family, 1 + (byFamily.get(s.family) ?? 0));
+  const choices = ["", ...Array.from(byFamily.keys()).sort()];
+  const urgent = catalog.filter(s => attention(s.recent[0])).length;
+  const matches = catalog.filter(s => {
+    if (filter && s.family !== filter) return false;
+    if (flag === "attention" ? !attention(s.recent[0]) : (flag && status(s.recent[0]).kind !== flag)) return false;
+    return [s.id, s.name, s.description, s.family, s.entry].some(t => t.toLowerCase().includes(q.trim().toLowerCase()));
+  }).sort((a, b) => {
+    const name = a.name.localeCompare(b.name, "en", { numeric: true });
+    if (sort === "name") return name;
+    if (sort === "volume") return b.count - a.count || name;
+    return (b.recent[0]?.at ?? "").localeCompare(a.recent[0]?.at ?? "") || name;
+  });
+  const reset = () => setParams({ family: undefined, status: undefined, q: undefined, order: undefined });
+  return (
+    <div className="ev-directory">
+      <aside className="ev-families">
+        <h2>Families</h2>
+        <div className="ev-filters">
+          {choices.map(name => {
+            const Icon = icons[name] ?? Layers3;
+            return <button key={name} aria-pressed={filter === name} onClick={() => setParams({ family: name })}>
+              <Icon size={17} />{name || "All suites"}<span>{name ? byFamily.get(name) : catalog.length}</span>
+            </button>;
+          })}
+        </div>
+        <button className="ev-attention" aria-pressed={flag === "attention"}
+          onClick={() => setParams({ status: flag === "attention" ? undefined : "attention", family: undefined })}>
+          <TriangleAlert size={16} />Needs attention<span>{urgent}</span>
+        </button>
+        <p>Based on the latest recorded gate, nonzero exit or interruption in each suite.</p>
+      </aside>
+      <section className="ev-results" aria-label="Evaluation suites">
+        <div className="ev-toolbar">
+          <SearchBox value={q} onChange={q => setParams({ q })} placeholder="Find an evaluation" />
+          <select aria-label="Filter status" value={flag} onChange={e => setParams({ status: e.target.value })}>
+            <option value="">All statuses</option><option value="attention">Needs attention</option>
+            <option value="pass">Gate passed</option><option value="fail">Failed checks</option>
+            <option value="measured">Measured</option><option value="error">Errors or interruptions</option>
+            <option value="live">Running</option><option value="excluded">Excluded</option><option value="empty">No scores</option>
+          </select>
+          <select aria-label="Sort suites" value={sort} onChange={e => setParams({ order: e.target.value })}>
+            <option value="recent">Latest first</option><option value="name">Name A–Z</option><option value="volume">Most records</option>
+          </select>
+        </div>
+        {matches.length === 0 ? <Empty><h2>No matching suites</h2><button onClick={reset}>Clear filters</button></Empty> : (
+          <div className="ev-panel ev-suites">
+            <div className="ev-suite-row ev-columns">
+              <span aria-live="polite">{countText(matches.length, "suite")}</span><span>Latest result</span>
+              <span className="ev-spark-slot" title="Oldest on the left. Missing bars have no comparable score.">Last 12</span>
+              <span>Status</span><span>Recorded</span>
+            </div>
+            {matches.map(s => <SuiteRow key={s.id} suite={s} href={url(s.id, Object.fromEntries(params))} />)}
+          </div>
+        )}
+        <p className="ev-caption">Bars show each suite’s latest measurements, oldest first. Rates use a 0–100% scale. Counts start at zero. Blank bars mark missing scores or samples with a different scope.</p>
+      </section>
+    </div>
+  );
+}
+
+function More({ state, onClick }: { state: string; onClick: () => void }) {
+  if (state === "Exhausted") return null;
+  return (
+    <button className="ev-more" disabled={state !== "CanLoadMore"} onClick={onClick}>
+      {state === "CanLoadMore" ? "Load older records" : "Loading…"} <ChevronDown size={15} />
+    </button>
+  );
+}
+export function HistoryFilters({ catalog, filters, tests = false }: {
+  catalog: Suite[]; filters: ReturnType<typeof historyFilter>; tests?: boolean;
+}) {
+  return (
+    <div className="ev-toolbar ev-history-filters">
+      <select aria-label={tests ? "Filter test history by suite" : "Filter run history by suite"}
+        value={filters.suite ?? ""} onChange={e => setParams({ suite: e.target.value })}>
+        <option value="">All evaluations</option>
+        {catalog.filter(s => !tests || s.testCount).sort((a, b) => a.name.localeCompare(b.name)).map(s =>
+          <option value={s.id} key={s.id}>{s.name}</option>)}
+      </select>
+      <select aria-label="Filter by source" value={filters.source ?? ""} onChange={e => setParams({ source: e.target.value })}>
+        <option value="">All sources</option>
+        {Object.entries(sources).filter(([k]) => !tests || ["command", "modal", "github"].includes(k)).map(([id, name]) =>
+          <option value={id} key={id}>{name}</option>)}
+      </select>
+      <label>Through <input type="date" aria-label="Through date (UTC)" value={filters.through ?? ""}
+        onChange={e => setParams({ through: e.target.value })} /></label>
+      {Object.values(filters).some(Boolean) &&
+        <button onClick={() => setParams({ suite: undefined, source: undefined, through: undefined })}><X size={14} />Clear filters</button>}
+    </div>
+  );
+}
+
+function RunHistory({ catalog, params }: { catalog: Suite[]; params: URLSearchParams }) {
+  const filters = historyFilter(params);
+  const { results, status, loadMore } = usePaginatedQuery(evals.history, filters, { initialNumItems: 30 });
+  const byId = new Map(catalog.map(s => [s.id, s]));
+  return (
+    <section className="ev-archive">
+      <HistoryFilters catalog={catalog} filters={filters} />
+      <p className="ev-caption">Snapshots and study summaries can describe the same work as a recorded run.</p>
+      {status === "LoadingFirstPage" ? <Skeleton /> : !results.length ? <Empty>No records match these filters.</Empty> : (
+        <div className="ev-panel">
+          <div className="ev-log-row ev-columns"><span>Recorded</span><span>Evaluation</span><span>Result</span><span>Status</span><span>Revision</span></div>
+          {results.map(r => (
+            <a key={r.key} className="ev-log-row" href={url(r.suite, { run: r.key, view: "history", ...filters })}>
+              <span className="ev-name"><time dateTime={r.at}>{date(r.at)}</time><SourceMark run={r} /></span>
+              <span className="ev-name"><strong>{byId.get(r.suite)?.name ?? r.suite}</strong><small>{r.mode ?? "—"}</small></span>
+              <Result m={r.metrics[0]} />
+              <span><Badge run={r} /></span>
+              <code title={r.commit}>{r.commit?.slice(0, 9) ?? "—"}{r.dirty && " +"}</code><ChevronRight className="ev-chevron" size={17} />
+            </a>
+          ))}
+          <More state={status} onClick={() => loadMore(30)} />
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Note({ children }: { children: ReactNode }) {
+  return <div className="ev-note"><CircleAlert size={16} /><span>{children}</span></div>;
+}
+function Gate({ m }: { m: Metric }) {
+  if (m.target === undefined) return <span className="ev-muted">—</span>;
+  return (
+    <span className={gateMiss(m) ? "ev-under" : ""}>
+      {m.lower ? "≤ " : "≥ "}{value(m, m.target)}
+    </span>
+  );
+}
+function Rate({ m }: { m: Metric }) {
+  const amount = fraction(m);
+  return <span className="ev-rate"><strong>{value(m)}</strong>{amount !== undefined &&
+    <span className="ev-line" aria-hidden="true"><i style={{ width: Math.max(0, Math.min(amount, 1)) * 100 + "%" }} /></span>}
+  </span>;
+}
+
+export function Measurements({ run, baseline }: { run: Run; baseline?: Run }) {
+  if (run.exclusion) return <Note><strong>Excluded from comparisons. </strong>{run.exclusion.reason}</Note>;
+  if (!run.metrics.length) return <Note>{run.status === "running" ? "This run is in progress." : "No measurements survived this run. Its status and exit code are recorded separately."}</Note>;
+  const hasTarget = run.metrics.some(m => m.target !== undefined);
+  const extra = baseline?.metrics.filter(old => !run.metrics.some(m => m.name === old.name && m.unit === old.unit)) ?? [];
+  return (
+    <>
+      {baseline && (
+        <div className="ev-comparing">
+          <span>Comparing with <a href={runUrl(baseline)}>{baseline.variant || date(baseline.at)}</a></span>
+          <a href={runUrl(baseline, run.key)}><ArrowLeftRight size={14} />Swap</a>
+          <a href={runUrl(run)} aria-label="Clear comparison"><X size={16} /></a>
+        </div>
+      )}
+      {baseline && (run.variant !== baseline.variant || run.mode !== baseline.mode || run.inputs !== baseline.inputs || !run.inputs) &&
+        <Note>{run.inputs && baseline.inputs && run.inputs !== baseline.inputs ? "The archived inputs differ. " :
+          !run.inputs || !baseline.inputs ? "One or both input versions are unknown. " : ""}
+          {(run.variant !== baseline.variant || run.mode !== baseline.mode) && "These runs have different labels or settings. "}
+          Check the scope before interpreting changes.</Note>}
+      <div className={"ev-grid" + (baseline ? " with-comparison" : "") + (hasTarget ? " with-target" : "")}>
+        <div className="ev-metric ev-columns">
+          <span>Metric</span><span>Selected</span>{hasTarget && <span>Target</span>}
+          {baseline && <><span>Baseline</span><span>Change</span></>}
+        </div>
+        {[...run.metrics, ...extra].map((m, i) => {
+          const previous = baseline?.metrics.find(p => p.name === m.name && p.unit === m.unit);
+          const current = i < run.metrics.length;
+          const change = current && baseline && !sample(run) && !sample(baseline) ? delta(m, previous) : undefined;
+          return (
+            <div className={"ev-metric" + (current && gateMiss(m) ? " ev-missed" : "")} key={i}>
+              <span>{m.name}</span>
+              {current ? <Rate m={m} /> : <span>—</span>}
+              {hasTarget && <span data-label="Target">{current ? <Gate m={m} /> : "—"}</span>}
+              {baseline && <><span data-label="Baseline">{previous ? value(previous) : "—"}</span>
+                <span data-label="Change" className={change === "No change" ? "ev-muted" : ""}>{change ?? "—"}</span></>}
+            </div>
+          );
+        })}
+      </div>
+      {baseline && <p className="ev-caption ev-inset">Changes in rates are in percentage points (pp). Missing metrics and samples have no change value.</p>}
+    </>
+  );
+}
+
+export function Provenance({ suite, run, revision }: { suite: Suite; run?: Run; revision?: Detail["revision"] }) {
+  const missing = revision ? suite.files.filter(file => !revision.files.includes(file)) : [];
+  return (
+    <details className="ev-provenance">
+      <summary><FileCode2 size={16} />Inputs and provenance<ChevronDown size={15} /></summary>
+      <dl>
+        {run && <>
+          <dt>Record ID</dt><dd><code>{run.key}</code></dd>
+          <dt>Source</dt><dd>{source(run)}{run.reference && <> · <code>{run.reference}</code></>}</dd>
+          <dt>Revision</dt><dd>{run.commit ? <><code>{run.commit}</code>{run.dirty === true ? " · Uncommitted changes" :
+            run.dirty === false ? " · Clean tree" : " · Working tree unknown"}</> : "Unknown"}</dd>
+          <dt>Run inputs</dt><dd>{run.inputs ? <code>{run.inputs}</code> : revision ? "Not captured" : "Version unavailable"}</dd>
+          {revision && <><dt>{run.source === "public" ? "At publication" : run.source === "github" ? "Workflow revision" : "Recovered inputs"}</dt><dd><code>{revision.version}</code>
+            {run.source === "public" ?
+              <p>Files present when the report was published at <code>{revision.commit}</code>. The evaluation may have run earlier.</p> :
+              run.source === "github" ? <p>Files at the recorded GitHub commit. A merged checkout or changes during the workflow could differ.</p> :
+              <p>Recovered from the clean Git revision. Local overrides and live data could have differed.</p>}
+            {revision.files.map(f => <div key={f}><code>{f}</code></div>)}
+            {missing.length > 0 && <><p>Current suite files absent from this snapshot</p>
+              {missing.map(f => <div key={f}><code>{f}</code></div>)}</>}</dd></>}
+          <dt>Report</dt><dd>{run.report ? <><code>{run.report}</code>{suite.restricted && " · Aggregate only"}</> : "No separate report"}</dd>
+          {run.exit !== undefined && <><dt>Exit code</dt><dd>{run.exit}</dd></>}
+        </>}
+        <dt>Current inputs</dt><dd><code>{suite.version}</code></dd>
+        <dt>Suite files</dt><dd>{suite.files.map(f => <div key={f}><code>{f}</code></div>)}</dd>
+      </dl>
+      <p className="ev-caption">Archived inputs and reports use SHA-256 identifiers. Only the eval writer can retrieve those files.</p>
+    </details>
+  );
+}
+
+function CaseRow({ item, previous, comparing }: { item: EvalCase; previous?: EvalCase; comparing: boolean }) {
+  return (
+    <div className="ev-case">
+      <div className="ev-case-state">
+        <span className={"ev-case-flag case-" + item.state}>{cases[item.state]}</span>
+        {comparing && (!previous ? <span className="meta">No match</span> : previous.state !== item.state &&
+          <span className="meta">Was {cases[previous.state].toLowerCase()}</span>)}
+      </div>
+      <div>
+        <p className="ev-case-id">{item.group && <span>{item.group} · </span>}<code>{item.id}</code></p>
+        {item.title && <p className="ev-case-title">{item.title}</p>}
+        {item.detail && <p className="ev-case-detail">{item.detail}</p>}
+        {!!item.metrics.length && <div className="ev-case-metrics">
+          {item.metrics.map((m, i) => {
+            const change = delta(m, previous?.metrics.find(p => p.name === m.name && p.unit === m.unit));
+            return <span key={i}>{m.name} <strong>{value(m)}</strong>
+              {m.target !== undefined && <> · <Gate m={m} /></>}
+              {change && change !== "No change" && <> ({change})</>}</span>;
+          })}
+        </div>}
+      </div>
+    </div>
+  );
+}
+function CaseList({ detail, params, baseline }: { detail: Detail; params: URLSearchParams; baseline?: Detail }) {
+  const { run, pages, rows: first } = detail;
+  const q = params.get("case") ?? "", filter = params.get("outcome") ?? "";
+  const { results, loadMore, status } = usePaginatedQuery(evals.cases, pages > 1 ? { key: run.key } : "skip", { initialNumItems: 2 });
+  const all = [...first, ...results.flat()];
+  const { results: olderRows, status: olderStatus, loadMore: loadOlder } = usePaginatedQuery(
+    evals.cases, baseline && baseline.pages > 1 ? { key: baseline.run.key } : "skip", { initialNumItems: 2 });
+  const previous = baseline ? [...baseline.rows, ...olderRows.flat()] : [];
+  const comparing = !!baseline && !!baseline.run.cases;
+  const { previousByCase, changed } = compareCases(all, previous);
+  const differences = filter === "changed" && comparing;
+  const matches = filterCases(all, q, filter === "changed" ? "" : filter).filter(item => {
+    const old = previousByCase.get(item);
+    return !differences || old && old.state !== item.state;
+  });
+  const pageSize = 40;
+  const loaded = all.length >= run.cases && (!baseline || previous.length >= baseline.run.cases);
+  useEffect(() => {
+    if (olderStatus === "CanLoadMore") loadOlder(6);
+  }, [olderStatus, loadOlder]);
+  const requested = Math.min(pages, Math.max(1, Math.floor(Number(params.get("p"))) || 1));
+  const total = Math.max(1, Math.ceil(matches.length / pageSize));
+  const page = Math.min(total, requested);
+  const start = (page - 1) * pageSize;
+  const last = Math.min(start + pageSize, matches.length);
+  useEffect(() => {
+    if (status === "CanLoadMore" && (comparing || q || filter || (requested + 1) * pageSize >= all.length)) loadMore(6);
+  }, [status, loadMore, q, filter, requested, all.length, comparing]);
+  const next = (page: number) => {
+    setParams({ p: String(page) });
+    document.getElementById("eval-cases")?.scrollIntoView({ block: "start" });
+  };
+  return (
+    <section className="ev-panel ev-cases" id="eval-cases">
+      <div className="ev-case-head">
+        <h2>Case results <span>{number(run.cases)}</span></h2>
+        <div className="ev-toolbar">
+          <SearchBox value={q} onChange={s => setParams({ case: s, p: undefined })} placeholder="Search cases" />
+          <select aria-label="Filter case outcomes" value={filter === "changed" && !comparing ? "" : filter} onChange={e => setParams({ outcome: e.target.value, p: undefined })}>
+            <option value="">All outcomes</option><option value="issues">Issues only</option>
+            {comparing && <option value="changed">Changed outcomes</option>}
+            {Object.entries(cases).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </div>
+      </div>
+      {comparing && <div className="ev-case-summary" aria-live="polite">
+        {loaded ? <><strong>{countText(changed, "outcome")} changed</strong> across {countText(previousByCase.size, "matched case")}.
+          {" "}Only unique IDs in the same group are compared.</> : "Matching cases…"}
+      </div>}
+      {run.reference?.startsWith("Trace ") && <p className="ev-caption ev-inset">Only cases printed in the original log are available. Some checks printed failures alone.</p>}
+      <div aria-live="polite" className="ev-pages">
+        <span>{matches.length ? number(start + 1) + "–" + number(last) + " of " + number(!q && !filter ? run.cases : matches.length) :
+          loaded ? "No matching cases" : "Searching…"}{!loaded && !!(q || filter) && " · Searching more cases…"}</span>
+        <span>
+          <button className="subtle" disabled={page <= 1} onClick={() => next(page - 1)}>Previous</button>
+          <button className="subtle" disabled={page >= total} onClick={() => next(page + 1)}>Next</button>
+        </span>
+      </div>
+      {matches.slice(start, last).map((item, i) => <CaseRow item={item} previous={previousByCase.get(item)} comparing={comparing && loaded} key={start + i} />)}
+    </section>
+  );
+}
+
+function Timeline({ suite, runs, active, baseline }: { suite: Suite; runs: Run[]; active: Run; baseline?: Run }) {
+  const [index, setIndex] = useState(0);
+  const [width, setWidth] = useState(0);
+  const observePlot = useCallback((plot: HTMLDivElement | null) => {
+    if (!plot) return;
+    setWidth(plot.clientWidth);
+    const observer = new ResizeObserver(() => setWidth(plot.clientWidth));
+    observer.observe(plot);
+    return () => observer.disconnect();
+  }, []);
+  const metric = active.metrics[index];
+  if (!metric || sample(active) || runs.length < 2) return null;
+  const recent = chartWindow(runs, active, width);
+  const bars = trend(recent, metric, active);
+  const focus = bars.find(b => b.run.key === active.key);
+  const rate = ["fraction", "percent"].includes(metric.unit);
+  const peak = Math.max(0, ...bars.map(b => b.y ?? 0));
+  return (
+    <div className="ev-chart">
+      <div className="ev-chart-title">
+        <h2>{countText(recent.length, recent[0] === runs[0] ? "recent record" : "record")}</h2>
+        <select value={index} aria-label="Metric to chart" onChange={e => setIndex(+e.target.value)}>
+          {active.metrics.map((m, i) => <option value={i} key={i}>{m.name}</option>)}
+        </select>
+      </div>
+      <div className="ev-chart-inner">
+        <div><span>{rate ? "100%" : value(metric, peak || 1)}</span><span>0</span></div>
+        <div ref={observePlot} className="ev-bars" aria-label={suite.name + " · " + metric.name}>
+          {bars.map(({ run, height, metric: m }) => {
+            const label = [date(run.at), run.variant, m ? value(m) : sample(run) ? "Sample only" : "No score", status(run).text].filter(Boolean).join(" · ");
+            return <a key={run.key} aria-label={label} title={label} aria-current={run.key === active.key ? "true" : undefined}
+              className={run.key === baseline?.key ? "is-baseline" : attention(run) ? "is-fail" : ""}
+              href={runUrl(run, run.key === baseline?.key ? active.key : baseline?.key)}>
+              {height !== undefined && <i style={{ height: 100 * height + "%" }} />}
+            </a>;
+          })}
+        </div>
+      </div>
+      <div className="ev-axis">
+        <span>{date(bars[0]!.run.at, false)}</span>
+        <span>{!focus ? "Selection outside this range" : metric.name + " · " + value(metric)}</span>
+        <span>{date(bars[bars.length - 1]!.run.at, false)}</span>
+      </div>
+    </div>
+  );
+}
+function RunPanel({ suite, detail, baseline, problem, params, runs }: {
+  suite: Suite; detail: Detail; baseline?: Detail; problem?: string; params: URLSearchParams; runs: Run[];
+}) {
+  const run = detail.run;
+  const duration = run.durationMs != null ? value({ name: "Duration", value: run.durationMs, unit: "ms" }) : null;
+  const options = !run.metrics.length ? [] : runs.filter(r => r.key !== run.key && !r.exclusion && r.metrics.length);
+  if (baseline && !options.some(r => r.key === baseline.run.key)) options.unshift(baseline.run);
+  return (
+    <div className="ev-detail-main">
+      <section className="ev-panel">
+        <div className="ev-run-head">
+          <div className="ev-run-title"><Badge run={run} /><time dateTime={run.at}>{date(run.at)}</time></div>
+          <div className="ev-run-meta">
+            <SourceMark run={run} />
+            {run.mode && <span>{run.mode}</span>}
+            {duration && <span>{duration}</span>}
+            {run.commit && <code title={run.commit}>{run.commit.slice(0, 9)}{run.dirty && " + changes"}</code>}
+          </div>
+          {!!options.length && (
+            <label className="ev-compare">
+              <ArrowLeftRight size={15} />Compare with
+              <select aria-label="Compare with another record" value={baseline?.run.key ?? ""}
+                onChange={e => navigate(runUrl(run, e.target.value))}>
+                <option value="">Choose a baseline</option>
+                {options.map(r => <option key={r.key} value={r.key}>{shortLabel(r)}</option>)}
+              </select>
+            </label>
+          )}
+        </div>
+        {problem && <Note>{problem}</Note>}
+        {(sample(run) || (baseline && sample(baseline.run))) &&
+          <Note>Selected inputs only. This score describes a sample. The full evaluation can have a different result.</Note>}
+        {run.reference?.match(/^Regraded [a-f0-9]{64}$/) && <OriginalRun id={run.reference.slice(9)} />}
+        {suite.restricted && <div className="ev-sealed"><LockKeyhole size={15} />Only aggregate measurements are available for this suite.</div>}
+        {suite.id === "cohort-evaluation" && run.metrics[0]?.name === "Recall ceiling" &&
+          <Note>The ceiling is the best possible recall given the number of rows submitted. The reviewed matches describe reconciliation only. No final precision or recall was issued.</Note>}
+        {suite.id === "agent-ablation" && run.source === "study" &&
+          <Note>The first four scores use corpus-verified citations. The task allowlist uses the original grading rules on the same answers.</Note>}
+        {suite.id === "agent-ablation" && run.source === "study" ?
+          <AgentScores selected={run} baseline={baseline?.run} /> :
+          <Timeline key={run.key} suite={suite} runs={runs} active={run} baseline={baseline?.run} />}
+        <Measurements run={run} baseline={baseline?.run} />
+        <Provenance suite={suite} run={run} revision={detail.revision} />
+      </section>
+      {!suite.restricted && (detail.pages > 0
+        ? <CaseList detail={detail} params={params} baseline={baseline} key={run.key} />
+        : <p className="ev-caption">No individual cases were recorded for this run.</p>)}
+    </div>
+  );
+}
+
+function SuiteDetail({ suite, params }: { suite: Suite; params: URLSearchParams }) {
+  const browsing = params.get("view") === "inputs";
+  const view = browsing ? params.get("from") || undefined : params.get("view") || undefined;
+  const toggle = url(suite.id, { ...Object.fromEntries(params), view: browsing ? view : "inputs",
+    from: browsing ? undefined : view, input: undefined, group: undefined, ip: undefined });
+  const key = params.get("run") || suite.recent[0]?.key;
+  const compare = params.get("compare");
+  const history = usePaginatedQuery(evals.history, browsing ? "skip" : { suite: suite.id }, { initialNumItems: 24 });
+  const runs = history.results.length ? history.results : suite.recent;
+  const detail = useQuery(evals.detail, !browsing && key ? { key, page: 0 } : "skip");
+  const older = useQuery(evals.detail, !browsing && compare && compare !== key ? { key: compare, page: 0 } : "skip");
+  const baseline = older?.run.suite === suite.id && !older.run.exclusion && older.run.metrics.length &&
+    detail?.run.metrics.length && !detail.run.exclusion ? older : undefined;
+  const problem = compare && compare === key ? "Select a different baseline." : compare && older !== undefined && !baseline ? "This baseline is unavailable for this suite." : undefined;
+  const back = Object.fromEntries(["q", "order", "family", "status", "view", "suite", "source", "through"].map(k => [k, params.get(k) ?? undefined]));
+  useEffect(() => { window.scrollTo(0, 0); }, [key, browsing]);
+  return (
+    <>
+      <div className="ev-crumb">
+        <a href={url("", { ...back, view })}><ArrowLeft size={15} />{view === "history" ? "Run history" : view === "tests" ? "Test history" : "All evaluations"}</a>
+        <ChevronRight size={14} />{suite.family}
+      </div>
+      <div className="ev-title">
+        <div><h1>{suite.name}</h1><p>{suite.description}</p></div>
+        <div className="ev-links">
+          <a className="ev-all" href={toggle}>{browsing ? <><ArrowLeft size={16} />Back to results</> :
+            <><Layers3 size={16} />{suite.inputCount ? countText(suite.inputCount, "input") : "Inputs"}<ArrowUpRight size={14} /></>}</a>
+          <a className="ev-all" href={url("", { view: "history", suite: suite.id })}><History size={16} />{countText(suite.count, "record")}<ArrowUpRight size={14} /></a>
+          {suite.testCount > 0 && <a className="ev-all" href={url("", { view: "tests", suite: suite.id })}><ListChecks size={16} />{countText(suite.testCount, "test run")}<ArrowUpRight size={14} /></a>}
+        </div>
+      </div>
+      {browsing ? <InputBrowser suite={suite} params={params} /> : !key ? (
+        <div className="ev-panel"><Empty><h2>No runs recorded yet</h2><p>The next captured run will appear here.</p></Empty><Provenance suite={suite} /></div>
+      ) : (
+        <div className="ev-detail">
+          {detail === undefined ? <Skeleton /> : !detail || detail.run.suite !== suite.id ?
+            <Empty><h2>Record unavailable</h2><p>This record doesn’t belong to this suite or could not be found.</p><a href={url(suite.id)}>Show latest</a></Empty>
+            : <RunPanel suite={suite} detail={detail} baseline={baseline} problem={problem} params={params} runs={runs} />}
+          <aside className="ev-panel ev-history">
+            <div className="ev-history-head"><h2>Run history</h2><a href={url(suite.id)}>Latest</a></div>
+            <div className="ev-history-scroller">
+              {runs.map(r => (
+                <div className="ev-history-item" key={r.key} data-selected={r.key === key} data-baseline={r.key === baseline?.run.key}>
+                  <a href={runUrl(r, !r.metrics.length ? undefined : r.key === compare ? key : compare || undefined)} aria-current={r.key === key ? "true" : undefined}>
+                    <time dateTime={r.at}>{date(r.at)}</time>
+                    <span><strong>{r.metrics[0] ? value(r.metrics[0]) : "—"}</strong> <Badge run={r} /></span>
+                    <SourceMark run={r} />
+                  </a>
+                  {r.key !== key && !!r.metrics.length && !!detail?.run.metrics.length && <button title={r.key === compare ? "Clear comparison" : "Use as baseline"}
+                    aria-label={(r.key === compare ? "Remove baseline " : "Compare with ") + date(r.at) + " " + (r.variant ?? r.key.slice(0, 6))}
+                    aria-pressed={r.key === compare} onClick={() => setParams({ compare: r.key === compare ? undefined : r.key, run: key })}>
+                    <ArrowLeftRight size={15} />
+                  </button>}
+                </div>
+              ))}
+              <More state={history.status} onClick={() => history.loadMore(30)} />
+            </div>
+          </aside>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
+  const catalog = useQuery(evals.catalog, {});
+  if (!catalog) return <Skeleton />;
+  if (!catalog.length) return <Empty><h2>No evaluations yet</h2><p>Register the suites with <code>npm run evals:sync</code> to begin.</p></Empty>;
+  const suite = catalog.find(s => s.id === id);
+  const history = params.get("view") === "history", tests = params.get("view") === "tests";
+  const count = catalog.reduce((n, s) => n + s.count, 0);
+  return <div className="ev">
+    {id ? (suite ? <SuiteDetail suite={suite} params={params} /> :
+      <Empty><h2>Unknown evaluation</h2><a href={url()}>All evaluations</a></Empty>) : (
+      <>
+        <div className="ev-title">
+          <div><h1>Product evaluations</h1>
+            <p>{countText(catalog.length, "suite")} · {countText(count, "record")} from runs, snapshots and studies</p>
+          </div>
+          <div className="ev-tabs">
+            <a aria-current={!history && !tests ? "page" : undefined} href={url()}><Layers3 size={16} />Suites</a>
+            <a aria-current={history ? "page" : undefined} href={url("", { view: "history" })}><History size={16} />Run history</a>
+            <a aria-current={tests ? "page" : undefined} href={url("", { view: "tests" })}><ListChecks size={16} />Tests</a>
+          </div>
+        </div>
+        {tests ? <TestHistory catalog={catalog} params={params} /> : history ? <RunHistory catalog={catalog} params={params} /> : <Directory catalog={catalog} params={params} />}
+      </>
+    )}
+  </div>;
+}
+
+const armLabels = { bare: "No tools", "paper-rag": "Papers", entities: "Entities", "full-graph": "Full graph" };
+export function AgentScores({ selected, baseline }: { selected: Run; baseline?: Run }) {
+  const runs = baseline?.source === "study" ? [selected, baseline] : [selected];
+  return (
+    <div className="ev-agent">
+      <h2>Tasks passed by tool set</h2>
+      <div className="ev-agent-key">{runs.map(r => <span key={r.key}>{r.variant?.split(" · ")[0] || date(r.at)}</span>)}</div>
+      {Object.entries(armLabels).map(([arm, label]) => (
+        <div className="ev-arm" key={arm}>
+          <span>{label}</span>
+          <div>
+            {runs.map(r => {
+              const m = r.metrics.find(v => v.name === arm);
+              if (!m) return null;
+              return <div key={r.key} aria-label={r.variant + " · " + value(m)}>
+                <span><i style={{ width: 100 * (fraction(m) ?? 0) + "%" }} /></span>
+                <strong>{value(m)}</strong>
+              </div>;
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function OriginalRun({ id }: { id: string }) {
+  const original = useQuery(evals.detail, { key: id, page: 0 });
+  if (!original) return null;
+  return <div className="ev-sealed"><History size={16} />Regraded from
+    <a href={runUrl(original.run)}>the {date(original.run.at, false)} report</a>
+  </div>;
+}
+
+export function CheckRow({ check, suite, filters }: {
+  check: FileCheck; suite?: Suite; filters?: ReturnType<typeof historyFilter>;
+}) {
+  const failed = check.status === "failed";
+  const label = failed ? "Failed" : check.status === "passed" ? "Passed" : "Skipped";
+  const Icon = failed ? TriangleAlert : check.status === "passed" ? CheckCircle2 : CircleDashed;
+  const counts = [check.failed && number(check.failed) + " failed", check.skipped && number(check.skipped) + " skipped"].filter(Boolean);
+  const duration = check.durationMs === undefined ? "" : value({ name: "Duration", unit: "ms", value: check.durationMs });
+  return (
+    <a className="ev-log-row ev-test-row" href={url(check.suite, { view: "tests", ...filters })}>
+      <span className="ev-name">
+        <time dateTime={check.at}>{date(check.at)}</time>
+        <small>{[sources[check.source], check.jobTime && "Job start", duration].filter(Boolean).join(" · ")}</small>
+      </span>
+      <span className="ev-name"><strong>{suite?.name ?? check.suite}</strong><small title={check.file}>{check.file.split("/").pop()}</small></span>
+      <span className="ev-result">
+        <strong>{countText(check.total, "test")}</strong>
+        <span>{counts.length ? counts.join(" · ") : failed ? "File error" : ""}</span>
+      </span>
+      <span><span className={"ev-badge is-" + (failed ? "fail" : check.status === "passed" ? "pass" : "empty")}><Icon size={14} />{label}</span></span>
+      <code title={check.commit}>{check.commit?.slice(0, 9) ?? "—"}{check.dirty && " +"}
+        {check.workflow && <small title={check.workflow}>#{check.workflow.split(" · ")[1]}</small>}</code><ChevronRight className="ev-chevron" size={17} />
+    </a>
+  );
+}
+
+function TestHistory({ catalog, params }: { catalog: Suite[]; params: URLSearchParams }) {
+  const filters = historyFilter(params, true);
+  const id = filters.suite;
+  const { results, status, loadMore } = usePaginatedQuery(evals.checks, filters, { initialNumItems: 30 });
+  const byId = new Map(catalog.map(s => [s.id, s]));
+  const total = catalog.reduce((n, s) => n + (!id || s.id === id ? s.testCount : 0), 0);
+  return (
+    <section className="ev-archive" aria-label="Test history">
+      <HistoryFilters catalog={catalog} filters={filters} tests />
+      <p className="ev-caption">{!filters.through && !filters.source && countText(total, "test file run") + ". "}Each row records a Vitest outcome. Product scores appear in run history.</p>
+      {status === "LoadingFirstPage" ? <Skeleton /> : !results.length ? <Empty>No tests match these filters.</Empty> : (
+        <div className="ev-panel">
+          <div className="ev-log-row ev-columns"><span>Recorded</span><span>Evaluation and file</span><span>Tests</span><span>File status</span><span>Revision</span></div>
+          {results.map(check => <CheckRow key={check.key} check={check} suite={byId.get(check.suite)} filters={filters} />)}
+          <More state={status} onClick={() => loadMore(30)} />
+        </div>
+      )}
+      <p className="ev-caption">A file can fail during setup even if no assertion failed. Job start marks the enclosing command’s time. GitHub rows show when the result was logged and the workflow run and attempt. A plus sign marks uncommitted changes.</p>
+    </section>
+  );
+}
+
+function InputBrowser({ suite, params }: { suite: Suite; params: URLSearchParams }) {
+  const items = useQuery(evals.inputs, suite.inputCount && !suite.restricted ? { suite: suite.id, version: suite.version } : "skip");
+  return (
+    <div className="ev-detail-main">
+      <section className="ev-panel ev-inputs">
+        {suite.restricted ? <div className="ev-sealed"><LockKeyhole size={18} /><div>
+          <h2>Sealed inputs</h2><p>Only aggregate results are available for this suite.</p></div></div> :
+          !suite.inputCount || items === null ? <div className="ev-run-head"><h2>Source files</h2>
+            <p className="ev-caption">This evaluation uses code or live data. The archived files identify the checks and how they run.</p>
+            {suite.files.map(file => <p key={file}><code>{file}</code></p>)}</div> :
+            items === undefined ? <Skeleton /> : <InputList rows={items} params={params} version={suite.version} />}
+      </section>
+      <div className="ev-panel"><Provenance suite={suite} /></div>
+    </div>
+  );
+}
+
+export function InputList({ rows, params, version }: { rows: EvalInput[]; params: URLSearchParams; version: string }) {
+  const q = params.get("input") ?? "", group = params.get("group") ?? "";
+  const groups = [...new Set(rows.map(r => r.group))];
+  const matches = filterInputs(rows, group, q);
+  const pageSize = 25, total = Math.max(1, Math.ceil(matches.length / pageSize));
+  const page = Math.min(total, Math.max(1, Math.floor(Number(params.get("ip"))) || 1));
+  const start = (page - 1) * pageSize;
+  const next = (n: number) => {
+    setParams({ ip: String(n) });
+    document.getElementById("eval-inputs")?.scrollIntoView({ block: "start" });
+  };
+  return (
+    <div id="eval-inputs">
+      <div className="ev-case-head">
+        <div>
+          <h2>Current inputs <span>{number(rows.length)}</span></h2>
+          <p className="ev-caption">Registered version <code title={version}>{version.slice(0, 12)}</code>. Earlier runs may use different inputs.</p>
+        </div>
+        <div className="ev-toolbar">
+          <SearchBox value={q} onChange={input => setParams({ input, ip: undefined })} placeholder="Search inputs" />
+          {groups.length > 1 && <select aria-label="Filter input groups" value={group} onChange={e => setParams({ group: e.target.value, ip: undefined })}>
+            <option value="">All groups</option>
+            {groups.map(g => <option value={g} key={g}>{g}</option>)}
+          </select>}
+        </div>
+      </div>
+      <div className="ev-pages" aria-live="polite">
+        <span>{matches.length ? number(start + 1) + "–" + number(Math.min(start + pageSize, matches.length)) + " of " + number(matches.length) : "No matching inputs"}</span>
+        <span>{matches.length ? <>
+          <button className="subtle" disabled={page <= 1} onClick={() => next(page - 1)}>Previous</button>
+          <button className="subtle" disabled={page >= total} onClick={() => next(page + 1)}>Next</button>
+        </> : <button className="subtle" onClick={() => setParams({ input: undefined, group: undefined, ip: undefined })}>Clear filters</button>}</span>
+      </div>
+      {matches.slice(start, start + pageSize).map(row => {
+        const key = JSON.stringify([version, row.group, row.id, row.title]);
+        const records = row.records ?? [], rubric = row.rubric ?? [];
+        const heading = <>
+          <span className="ev-input-context"><code>{row.id}</code><span>{row.group}</span>{row.topic && <span>{row.topic}</span>}</span>
+          {row.id !== row.title && <span className="ev-input-title">{row.title}</span>}
+        </>;
+        if (!records.length && !rubric.length) return <div key={key} className="ev-input-row ev-inset">{heading}</div>;
+        return (
+          <details className="ev-input-row" key={key}>
+            <summary className="ev-inset"><span>{heading}</span>
+              <span className="ev-input-expand">{rubric.length ? countText(rubric.length, "rubric point") : countText(records.length, "record")}<ChevronDown size={16} /></span>
+            </summary>
+            <div className="ev-input-meta ev-inset">
+              {records.length > 0 && <div><h3>Record identifiers</h3>
+                <div className="ev-chips">{records.map((id, i) => <code key={i}>{id}</code>)}</div></div>}
+              {rubric.length > 0 && <div><h3>Scoring rubric</h3>
+                <p>Any one phrase on a line satisfies that point.</p>
+                <ol>{rubric.map((phrases, i) => <li key={i}>{phrases.join(" · ")}</li>)}</ol></div>}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  );
+}

@@ -17,6 +17,7 @@
  * what a browser translator and a screen reader see. Built pages are the English server render, so this checks the
  * markup (is the summary marked lang="en", are names marked untranslatable), not the client-side language swap.
  */
+import { recordEval } from "./evals/capture";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
@@ -150,6 +151,7 @@ async function main() {
   const html = opt("--html");
   if (html) {
     const r = htmlWords(readFileSync(html, "utf8"));
+    recordEval({ html: r });
     console.log(`${html}: ${r.total} visible words`);
     for (const [lang, n] of Object.entries(r.byLang).sort((a, b) => b[1] - a[1])) console.log(`  lang=${pad(lang, 6)} ${String(n).padStart(7)} ${pct(n / r.total)}`);
     console.log(`  translate="no" ${String(r.noTranslate).padStart(7)} ${pct(r.noTranslate / r.total)}  (names, symbols, ids)`);
@@ -167,6 +169,7 @@ async function main() {
   const idx = summaryTranslationIndex(all);
   const summaries = Object.fromEntries(Object.entries(idx).map(([l, v]) => [l, v.valid]));
   const rows = measure(all, tables, kinds, summaries);
+  recordEval({ rows, records: all.length, languages: Object.keys(tables) });
   console.log(`Share of a record page's words in the chosen language, by kind (${all.length} records; ${kinds.map((k) => KIND_META[k].plural).join(", ")})\n`);
   printGraphTable(rows, Object.keys(tables));
   printSummaryCounts(all, codes);

@@ -1,0 +1,136 @@
+/** Entry points opt in. Importing a scorer as a library never starts a run.
+ * Persist before sending. Capture must never change a command's stdout or exit status. */
+import { mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { byEntry, byId, type Suite } from "./catalog";
+import { bundle, definition, empty, inSandbox, newKey, revision, root, type Bundle, type Run } from "./model";
+import { project, obj, safe } from "./score";
+import { connection, queue, rpc, save } from "./store";
+
+export function writeReceipt(dir: string, receipt: Bundle) {
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const file = join(dir, receipt.run.key + ".json");
+  const temp = file + "." + process.pid + ".tmp";
+  writeFileSync(temp, JSON.stringify({ pid: process.pid, ...receipt }), { mode: 0o600 });
+  renameSync(temp, file);
+  return file;
+}
+
+function settings(suite: Suite) {
+  const args = process.argv.slice(2);
+  const arg = (key: string) => args.includes(key) ? args[args.indexOf(key) + 1] : args.find(a => a.startsWith(key + "="))?.slice(key.length + 1);
+  const mode = ["strict", "check", "strict-all-fields", "bounds", "preflight", "verify-gold", "no-supplement"]
+    .filter(k => args.includes("--" + k)).join(", ");
+  const filter = process.env.ONCO_EVAL_SAMPLE === "1" || arg("--case") || arg("--only") || arg("--tool") || (suite.id === "mobile-audit" && process.env.ONLY) ||
+    (suite.id.startsWith("perf-") && args.some(x => x.startsWith("/"))) || args.includes("--themes") ||
+    args.includes("--pages") || args.includes("--trials-only") || args.includes("--drugs-only") || args.includes("--recheck-broken") ||
+    (["institution-coverage", "universe-coverage"].includes(suite.id) && args.some(x => !x.startsWith("--"))) ||
+    ["--langs", "--kinds", "--top", "--html"].some(flag => args.includes(flag));
+  const paper = arg("--paper");
+  const variant = paper && /^\d+$/.test(paper) ? "PMID " + paper : arg("--slice") ? safe(arg("--slice")) :
+    suite.id === "check-results" && args.length ? "Selected batches" :
+    args.includes("--coverage") ? "Coverage" : args.includes("--candidates") ? "Candidates" :
+    args.includes("--scores-json") ? "Paper scores" : arg("--top-backfill") ? "Top papers" : filter ? "Selected checks" : arg("--limit") ? "Limited sample" :
+    arg("--pmid") ? "Selected papers" : suite.id === "agent-ablation" ? safe(arg("--model") ?? "haiku") : undefined;
+  const custom = !!(arg("--probes") || arg("--gold") || arg("--jats-dir") || arg("--ledger") || arg("--thresholds"));
+  return { mode: mode || undefined, variant: custom ? "Custom inputs" : variant };
+}
+
+function writer() {
+  try {
+    const config = connection();
+    if (config) return rpc(config, 6000);
+  } catch { console.error("Invalid eval writer configuration. Keeping the receipt locally."); }
+}
+
+function begin(suite: Suite, options: { mode?: string; variant?: string }) {
+  const modal = inSandbox();
+  const dir = modal ? join(root, ".eval-runs") : queue;
+  const at = new Date().toISOString();
+  const base: Omit<Run, "status" | "cases" | "misses" | "metrics"> = {
+    key: newKey(), suite: suite.id, source: modal ? "modal" : "command", at,
+    ...(!modal && revision()), ...options,
+  };
+  const custom = options.variant === "Custom inputs";
+  const input = custom ? undefined : definition(suite).blob;
+  const start = bundle({ ...base, status: "running" }, empty(), undefined, input);
+  const path = writeReceipt(dir, start);
+  let report: unknown, gate: boolean | undefined;
+  const send = !modal && writer();
+  const pending = send ? save(send, [start]).catch(() => null) : null;
+  let finished = false;
+
+  const record = (data: unknown, passed?: boolean) => {
+    report = data;
+    gate = passed;
+    if (suite.id === "ask-retrieval-diag" && obj(data).excluded) base.variant = "Index exclusion";
+    if (suite.id === "reasoning") base.variant = safe(obj(data).version);
+    if (suite.id === "efficiency" && !custom) base.variant = safe(obj(obj(data).check).wave);
+    if (suite.id === "benchmark-score") {
+      base.variant = safe(obj(obj(data).summary).system);
+      const replay = safe(obj(data).replayOf);
+      if (replay && /^[a-f0-9]{64}$/.test(replay)) base.reference = "Regraded " + replay;
+    }
+  };
+
+  // exit handlers can only write synchronously. An interrupted upload is retried from the
+  // same file and key. A complete report remains a measurement even when the gate failed.
+  function finish(exit?: number) {
+    if (finished) return;
+    const score = report === undefined ? empty() : project(suite.id, report);
+    if (gate !== undefined) score.gate = gate;
+    if (custom) score.cases = [];
+    const result = bundle({ ...base, status: report === undefined ? "error" : "complete",
+      exit, durationMs: Date.now() - Date.parse(at) }, score, suite.restricted || custom ? score : report, input);
+    writeReceipt(dir, result);
+    finished = true;
+    return result;
+  }
+  async function flush(exit?: number) {
+    try {
+      const result = finish(exit);
+      if (send && result) {
+        await pending;
+        await save(send, [result]);
+        rmSync(path, { force: true });
+      }
+    } catch { console.error("Eval upload pending. Retry with npm run evals:sync."); }
+  }
+  return { record, finish, flush, key: base.key };
+}
+
+function start(suite: Suite, options: { mode?: string; variant?: string }) {
+  try { return begin(suite, options); }
+  catch { console.error("Could not start the eval receipt. Check the input files and eval directory."); }
+}
+
+// Used by integration measurements that run inside a longer process. Its exit code belongs
+// to the enclosing command. Only explicit evaluator gates are meaningful here.
+export function startMeasurement(id: string, mode: string, variant?: string) {
+  const suite = byId.get(id);
+  const recorder = suite && start(suite, { mode, variant });
+  return async (report?: unknown, passed?: boolean) => {
+    recorder?.record(report, passed);
+    await recorder?.flush();
+  };
+}
+
+function command() {
+  const path = process.argv[1];
+  const suite = path && byEntry.get(relative(root, resolve(path)));
+  if (!suite || (suite.id === "link-sense-audit" && process.argv.includes("--write-floor")) || (suite.id === "trace-lineage" && !process.argv.includes("--audit"))) return;
+  // check-results.test.ts deliberately launches the CLI on malformed synthetic fixtures.
+  // The file reporter records those assertions, not the scores of the injected errors.
+  if (suite.id === "check-results" && process.env.VITEST) return;
+  if (suite.id === "i18n-coverage" && process.argv.includes("--missing")) return;
+  const run = start(suite, settings(suite));
+  if (!run) return;
+  process.once("beforeExit", code => void run.flush(code));
+  process.once("exit", code => {
+    try { run.finish(code); } catch { console.error("Could not finish the eval receipt."); }
+  });
+  return run;
+}
+const capture = command();
+export const runKey = capture?.key;
+export function recordEval(data: unknown, passed?: boolean) { capture?.record(data, passed); }

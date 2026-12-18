@@ -1,10 +1,15 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { beforeAll, describe, expect, it } from "vitest";
 import { decisionModels, namedSlices } from "@/data/reasoning";
 import { safetyRegimens } from "./patient-safety";
 import { assertsSurvival, runEvalV9, type V9Report } from "./eval-v9-clinical-frontier";
 
 let report: V9Report;
-beforeAll(() => { report = runEvalV9(); }, 300_000);
+beforeAll(() => {
+  const recordResult = testMeasurement("v9");
+  report = runEvalV9();
+  recordResult(report);
+}, 300_000);
 
 function observations(id: string) {
   const p = report.probes.find(p => p.id === "v9-" + id);

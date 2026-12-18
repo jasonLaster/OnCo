@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { ArgumentGraph, ClaimSchema } from "./argument";
@@ -153,7 +154,9 @@ describe("Eval v6", () => {
   });
 
   it("fails nothing but the gaps it declares in the corpus", () => {
+    const recordResult = testMeasurement("v6");
     const report = runEvalV6(g);
+    recordResult(report);
     const unexpected = report.checks.filter(c => !c.pass && !c.knownGap && !c.soft);
     expect(unexpected.map(c => `T${c.trajectory} [${c.axis}] ${c.name}: ${c.detail}`)).toEqual([]);
     // A known gap is headroom: it is counted, never scored as a pass.

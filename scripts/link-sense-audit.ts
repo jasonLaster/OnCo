@@ -36,6 +36,7 @@
  *   npx tsx scripts/link-sense-audit.ts --counts        print the counts per class and confidence only
  *   npx tsx scripts/link-sense-audit.ts --fetch-ctgov   cache ClinicalTrials.gov records for the flagged trials first
  */
+import { recordEval } from "./evals/capture";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph, type Graph } from "../src/lib/graph";
@@ -812,6 +813,7 @@ async function main() {
   if (process.argv.includes("--fetch-ctgov")) await fetchCtgov(audit(graph(), { fragments: false, ctgovDir: null }));
   const findings = audit();
   const tally = counts(findings);
+  recordEval({ counts: tally, findings });
   if (process.argv.includes("--counts")) {
     for (const [k, v] of Object.entries(tally).sort()) console.log(`${k.padEnd(36)} high ${String(v.high).padStart(5)}  medium ${String(v.medium).padStart(5)}  low ${String(v.low).padStart(5)}`);
     return;

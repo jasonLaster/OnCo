@@ -21,6 +21,7 @@
  * lowers a ceiling, and raising one means editing the file by hand and saying why in the commit. Measuring
  * without a ceiling was the whole problem; the markup budgets inside vitest have been green throughout.
  */
+import { recordEval } from "./evals/capture";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const CEILINGS = "src/data/page-weight.json";
@@ -102,6 +103,11 @@ async function main() {
 
   const ceilings = JSON.parse(readFileSync(CEILINGS, "utf8")) as Ceilings;
   const m = await basisCounts(base);
+  recordEval({ check: args.includes("--check"), rows: rows.map(r => {
+    const c = ceilings.pages[r.path];
+    const allowed = c ? allowance(c, countFor(c.basis, m)) : undefined;
+    return { ...r, allowed, pass: args.includes("--check") ? r.status === 200 && allowed !== undefined && r.total <= allowed : undefined };
+  }) });
   if (args.includes("--record")) {
     const today = new Date().toISOString().slice(0, 10);
     let lowered = 0;
@@ -130,9 +136,9 @@ async function main() {
         over.push(`${r.path}: ${(r.total / KB).toFixed(0)} KB against ${(allowed / KB).toFixed(0)} KB${per}`);
       }
     }
-    if (over.length) { console.error("\nPAGE-WEIGHT-OVER\n" + over.map((o) => "  " + o).join("\n")); process.exit(1); }
+    if (over.length) { console.error("\nPAGE-WEIGHT-OVER\n" + over.map((o) => "  " + o).join("\n")); process.exitCode = 1; return; }
     console.log(`\nevery page is within its ceiling (${Object.keys(ceilings.pages).length} recorded).`);
   }
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => { console.error(e); process.exitCode = 1; });

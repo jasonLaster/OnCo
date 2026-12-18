@@ -12,6 +12,7 @@
  * Uses the same word search as the browser (search-client.ts askLexical) and the same concept index build, so the
  * figures agree with the floors in src/lib/ask.test.ts.
  */
+import { recordEval } from "./evals/capture";
 import MiniSearch from "minisearch";
 import { benchmark, scoreAnswer } from "../src/data/benchmark";
 import { askEval, askEvalNew, scoreAskEval } from "../src/data/ask-eval";
@@ -45,6 +46,7 @@ const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
 const tagOf = (id: string) => { const e = g.get(id); if (!e) return "?"; const t = e.tags.filter((x) => /ingest|wave|generated|catalogue/.test(x)); return `${e.kind}${t.length ? "[" + t.join(",") + "]" : ""} w=${weightOf.get(id) ?? 1}`; };
 
+const results: { id: string; group: string; question: string; recall: number; rubric: number; ids: string[] }[] = [];
 let score = 0, recall = 0, questions = 0, misses = 0;
 for (const q of benchmark) {
   const lexAll = askLexical(ms, q.question, 500).map((id) => ({ id, score: 0 }));
@@ -57,6 +59,7 @@ for (const q of benchmark) {
   const hit = q.entities.filter((id) => ids.includes(id));
   const r = q.entities.length ? hit.length / q.entities.length : 1;
   score += s; recall += r; questions++;
+  results.push({ id: q.id, group: "Extractive", question: q.question, recall: r, rubric: s, ids });
   if (stats) {
     console.log(`Q ${q.id} ${hit.length}/${q.entities.length} ${ids.join(",")} MISS ${q.entities.filter((id) => !ids.includes(id)).join(",")}`);
     for (const h of lexAll.slice(0, 12)) count(S.lexTopKind, tagOf(String(h.id)).split(" ")[0]);
@@ -93,9 +96,12 @@ console.log(`\nExtractive benchmark: recall ${r3(recall / questions)} rubric ${r
   let bScore = 0, bRecall = 0;
   for (const q of benchmark) {
     const a = await h.ask(q.question, "US");
-    bScore += scoreAnswer(q, answerText(a)).score;
+    const rubric = scoreAnswer(q, answerText(a)).score;
+    bScore += rubric;
     const ids = a.consulted.map((s) => s.id);
-    bRecall += q.entities.length ? q.entities.filter((id) => ids.includes(id)).length / q.entities.length : 1;
+    const found = q.entities.length ? q.entities.filter((id) => ids.includes(id)).length / q.entities.length : 1;
+    bRecall += found;
+    results.push({ id: q.id, group: "Pipeline", question: q.question, recall: found, rubric, ids });
   }
   console.log(`Pipeline benchmark: recall ${r3(bRecall / benchmark.length)} rubric ${r3(bScore / benchmark.length)}`);
   for (const [name, set] of [["natural", askEval], ["natural-2", askEvalNew]] as const) {
@@ -103,9 +109,11 @@ console.log(`\nExtractive benchmark: recall ${r3(recall / questions)} rubric ${r
     for (const q of set) {
       const a = await h.ask(q.question, "US");
       const sc = scoreAskEval(q, answerText(a), a.consulted.map((x) => x.id));
+      results.push({ id: q.id, group: name, question: q.question, recall: sc.retrievalRecall, rubric: sc.score, ids: a.consulted.map(x => x.id) });
       s += sc.score; r += sc.retrievalRecall;
       if (!quiet && sc.retrievalRecall < 1) console.log(`   ${name} ${q.id}: recall ${r3(sc.retrievalRecall)} rubric ${r3(sc.score)} consulted ${a.consulted.map((x) => x.id).join(",")}`);
     }
     console.log(`Pipeline ${name}: recall ${r3(r / set.length)} rubric ${r3(s / set.length)}`);
   }
+  recordEval({ results, excluded: EXCLUDE });
 })();

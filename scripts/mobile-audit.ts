@@ -13,6 +13,7 @@
  *
  * Needs Google Chrome at the usual macOS path (or CHROME=...). Exit code 1 when any check fails.
  */
+import { recordEval } from "./evals/capture";
 import { spawn } from "node:child_process";
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -96,6 +97,7 @@ async function main() {
   // ONLY=/,/body/ runs the checks of those routes alone (a dev server compiles each route on first request).
   const only = process.env.ONLY?.split(",").map((r) => r.trim()).filter(Boolean);
   const checks = only?.length ? CHECKS.filter((c) => only.includes(c.route)) : CHECKS;
+  const results = [];
   let failed = 0;
   for (const c of checks) {
     await s("Page.navigate", { url: `${BASE}${c.route}` });
@@ -138,12 +140,14 @@ async function main() {
       return { ok: inView(d) && narrow, why: "driven " + Math.round(r.top) + ".." + Math.round(r.bottom) + " of " + H + width };
     })()` });
     const out = (r.result?.result?.value ?? { ok: false, why: r.error?.message ?? "no result" }) as { ok: boolean; why: string };
+    results.push({ route: c.route, view: c.view, label: c.label, expect: c.expect, ...out });
     if (!out.ok) failed++;
     console.log(`${out.ok ? "PASS" : "FAIL"} ${c.route} ${c.view}${c.label ? ` (${c.label})` : ""}: ${out.why}`);
   }
   ws.close(); chrome.kill();
-  if (failed) { console.error(`${failed} of ${checks.length} mobile checks failed`); process.exit(1); }
+  recordEval({ results, failed }, checks.length > 0 && !failed);
+  if (failed) { console.error(`${failed} of ${checks.length} mobile checks failed`); process.exitCode = 1; return; }
   console.log(`${checks.length} mobile checks passed`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1]?.endsWith("/mobile-audit.ts")) main().catch((e) => { console.error(e); process.exitCode = 1; });

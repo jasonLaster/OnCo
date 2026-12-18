@@ -5,6 +5,7 @@ import { perioperativeBindings } from "./bindings-perioperative";
 import { perioperativeDefeaters } from "./defeaters-perioperative";
 import { claims } from "./claims";
 import { cohorts } from "./cohorts";
+import { composedInputs, compositionClaims } from "./compositions";
 import { decisions } from "./decision";
 import { defeaters } from "./defeaters";
 import { inputs } from "./inputs";
@@ -25,8 +26,8 @@ export const tnbcResidual: {
   inputs: ModelInputInput[];
   decisions: DecisionModelInput[];
 } = {
-  claims,
-  inputs,
+  claims: [...claims, ...compositionClaims],
+  inputs: [...inputs, ...composedInputs],
   decisions,
   defeaters: [...defeaters, ...perioperativeDefeaters],
   bindings: [...bindings, ...perioperativeBindings],

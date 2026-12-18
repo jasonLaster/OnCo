@@ -2,6 +2,7 @@
  * npx tsx scripts/reasoning/eval-vignettes.ts [--verbose | --json] [--strict]
  * Known gaps count as failures. --strict also exits nonzero for those gaps.
  */
+import { recordEval } from "../evals/capture";
 import { namedSlices } from "../../src/data/reasoning";
 import { runVignetteEval, vignetteCategories } from "../../src/lib/reasoning/eval-vignettes";
 
@@ -21,6 +22,8 @@ const categories = Object.keys(vignetteCategories).map(category => {
 });
 const summary = { slices: slices.length, models: models.size, cases: score(results), assertions: score(checks), parity: score(parity) };
 const fraction = (s: ReturnType<typeof score>) => `${s.passed}/${s.total}`;
+const failedGate = failures.some(c => !c.gap) || (failures.length && process.argv.includes("--strict"));
+recordEval({ summary, categories, results }, !failedGate);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify({ summary, categories, results }, null, 2));
 } else {
@@ -45,4 +48,4 @@ if (process.argv.includes("--json")) {
     for (const [message, labels] of grouped) console.log(`  ${message}\n    ${labels.join(", ")}`);
   }
 }
-if (failures.some(c => !c.gap) || (failures.length && process.argv.includes("--strict"))) process.exitCode = 1;
+if (failedGate) process.exitCode = 1;

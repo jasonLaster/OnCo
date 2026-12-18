@@ -1,6 +1,7 @@
 import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionTool } from "@/lib/decision-tool-core";
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
+import { compositionParts } from "./argument-schema";
 import { resultEstimateNumbers, statementNumbers, type ArgumentGraph, type Claim, type Defeater, type EvidenceLine, type ModelInput } from "./argument";
 import type { DecisionModel, DecisionOption } from "./decision";
 import type { CompiledCardBinding } from "./decision-compiler";
@@ -590,9 +591,9 @@ class Tracer {
       if (s.verdict === "missing-claim") this.issue(n, "missing-claim", `input ${inputId} names claim ${input.claim}, which does not exist`);
       if (s.verdict === "unsourced-value") this.issue(n, "unsourced-value", `values ${s.unsourcedValues.join(", ")} are not carried by ${input.claim}`);
       n.children.push(this.claim(input.claim!, "input", depth + 1));
-      // A composed figure also rests on the baseline's and each modifier's claim.
+      // A composed figure also rests on the claim of each of its operands (`compositionParts`).
       if (input.composition) {
-        for (const c of [input.composition.baseline.claim, ...input.composition.modifiers.map(m => m.claim)]) {
+        for (const c of compositionParts(input.composition).map(p => p.claim)) {
           if (c !== input.claim) n.children.push(this.claim(c, "input", depth + 1));
         }
       }

@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../scripts/evals/test-report";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import MiniSearch from "minisearch";
@@ -518,36 +519,56 @@ describe("Ask OnCo end to end", () => {
     // Before (extractive only): benchmark rubric 0.69, recall 0.41; natural rubric 0.59, recall 0.59.
     // After (this pipeline): benchmark rubric 0.83, recall 1.00 (the benchmark questions are curated pairs; with pairs
     // switched off 0.70 and 0.57); natural rubric 1.00, recall 0.93. Floors sit below so regressions fail loudly.
+    const recordBenchmark = testMeasurement("benchmark-ask", "Open benchmark");
+    const openResults = [];
     let bScore = 0, bRecall = 0;
     for (const q of benchmark) {
       const a = await h.ask(q.question, "US");
-      bScore += scoreAnswer(q, answerText(a)).score;
+      const points = scoreAnswer(q, answerText(a));
+      bScore += points.score;
       const ids = a.consulted.map((s) => s.id);
-      bRecall += q.entities.length ? q.entities.filter((id) => ids.includes(id)).length / q.entities.length : 1;
+      const retrievalRecall = q.entities.length ? q.entities.filter((id) => ids.includes(id)).length / q.entities.length : 1;
+      bRecall += retrievalRecall;
+      openResults.push({ ...points, question: q.question, retrievalRecall, retrievedEntities: ids });
     }
-    expect(bScore / benchmark.length).toBeGreaterThanOrEqual(0.76);
-    expect(bRecall / benchmark.length).toBeGreaterThanOrEqual(0.9);
+    const benchmarkFloors = { rubric: 0.76, recall: 0.9 };
+    recordBenchmark({ summary: { meanScore: bScore / benchmark.length, meanRetrievalRecall: bRecall / benchmark.length },
+      floors: benchmarkFloors, results: openResults });
+    expect(bScore / benchmark.length).toBeGreaterThanOrEqual(benchmarkFloors.rubric);
+    expect(bRecall / benchmark.length).toBeGreaterThanOrEqual(benchmarkFloors.recall);
+    const recordNatural = testMeasurement("benchmark-ask", "Natural questions");
+    const naturalResults = [];
     let nScore = 0, nRecall = 0;
     for (const q of askEval) {
       const a = await h.ask(q.question, "US");
       const s = scoreAskEval(q, answerText(a), a.consulted.map((x) => x.id));
       nScore += s.score; nRecall += s.retrievalRecall;
+      naturalResults.push({ ...s, id: q.id, question: q.question, audience: q.audience });
     }
-    expect(nScore / askEval.length).toBeGreaterThanOrEqual(0.88);
-    expect(nRecall / askEval.length).toBeGreaterThanOrEqual(0.85);
+    const naturalFloors = { rubric: 0.88, recall: 0.85 };
+    recordNatural({ natural: { summary: { meanScore: nScore / askEval.length, meanRetrievalRecall: nRecall / askEval.length },
+      floors: naturalFloors, results: naturalResults } });
+    expect(nScore / askEval.length).toBeGreaterThanOrEqual(naturalFloors.rubric);
+    expect(nRecall / askEval.length).toBeGreaterThanOrEqual(naturalFloors.recall);
   });
 
   it("clears the floors on the second natural set (India and China, journals, KEGG, companies, investors, complementary, roadmaps; measured 2026-09-10)", { timeout: 120_000 }, async () => {
     // Before the September 2026 work: rubric 0.74, recall 0.92. After: rubric 1.00, recall 1.00. Floors sit below.
     const h = askHarness();
+    const recordSecond = testMeasurement("benchmark-ask", "Second natural set");
+    const secondResults = [];
     let score = 0, recall = 0;
     for (const q of askEvalNew) {
       const a = await h.ask(q.question, "US");
       const s = scoreAskEval(q, answerText(a), a.consulted.map((x) => x.id));
       score += s.score; recall += s.retrievalRecall;
+      secondResults.push({ ...s, id: q.id, question: q.question, audience: q.audience });
     }
-    expect(score / askEvalNew.length).toBeGreaterThanOrEqual(0.9);
-    expect(recall / askEvalNew.length).toBeGreaterThanOrEqual(0.9);
+    const secondFloors = { rubric: 0.9, recall: 0.9 };
+    recordSecond({ second: { meanScore: score / askEvalNew.length, meanRetrievalRecall: recall / askEvalNew.length,
+      floors: secondFloors, results: secondResults } });
+    expect(score / askEvalNew.length).toBeGreaterThanOrEqual(secondFloors.rubric);
+    expect(recall / askEvalNew.length).toBeGreaterThanOrEqual(secondFloors.recall);
   });
 
   /**
@@ -780,14 +801,20 @@ describe("Ask OnCo end to end", () => {
     ms.addAll(docs);
     const lookup = namedLookup(docs);
     const sem = buildSemanticIndex(semanticDocs());
+    const recordExtractive = testMeasurement("ask-recall");
+    const results = [];
     let score = 0, recall = 0;
     for (const q of benchmark) {
       const ids = retrieveIds(askLexical(ms, q.question, 12).map((id) => ({ id })), semanticSearch(sem, q.question, 12), 6, { question: q.question, lookup });
       const records = ids.map((id) => { const e = g.must(id); return recordFromEntity(e, routeFor(e)); });
-      score += scoreAnswer(q, answerText(composeAnswer(q.question, records))).score;
-      recall += q.entities.length ? q.entities.filter((id) => ids.includes(id)).length / q.entities.length : 1;
+      const rubric = scoreAnswer(q, answerText(composeAnswer(q.question, records))).score;
+      const found = q.entities.length ? q.entities.filter((id) => ids.includes(id)).length / q.entities.length : 1;
+      score += rubric;
+      recall += found;
+      results.push({ id: q.id, question: q.question, category: q.category, ids, recall: found, rubric });
     }
     const floor = EXTRACTIVE_FLOORS[EXTRACTIVE_FLOORS.length - 1];
+    recordExtractive({ recall: recall / benchmark.length, rubric: score / benchmark.length, results, floors: floor });
     // When this fails after a corpus change, run `npx tsx scripts/ask-retrieval-diag.ts` from scripts/ to see which
     // records outrank the expected ones and fix the ranking; then append the new measurement above. Do not lower the floor.
     expect(recall / benchmark.length).toBeGreaterThanOrEqual(floor.recall);

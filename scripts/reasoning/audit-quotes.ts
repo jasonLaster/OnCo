@@ -14,6 +14,7 @@
  * failures, unless `--strict` is given: they say where a quote is a weaker witness than its label, and the count is for a
  * person to read. `--list unlinkedToolQuotes` (or any diagnostic name) prints each entry.
  */
+import { recordEval } from "../evals/capture";
 import { argumentData } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
@@ -116,4 +117,6 @@ if (strict) {
 }
 console.log(`\n${hard.length ? `FAILED: ${hard.length} problem(s)` : "OK: registry and regulatory chain are consistent"}`);
 for (const p of hard.slice(0, 40)) console.log("  " + p);
-process.exit(hard.length ? 1 : 0);
+recordEval({ quotes: q, statements: registry.records.length, problems: hard.length, issues: hard, counts: c, asOf, current,
+  diagnostics: Object.fromEntries(Object.entries(d).map(([key, rows]) => [key, rows.length])), transitions: replay.transitions.length }, !hard.length);
+process.exitCode = hard.length ? 1 : 0;

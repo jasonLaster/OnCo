@@ -1,4 +1,5 @@
 /** npx tsx scripts/reasoning/eval-v11.ts [--strict] [--json] */
+import { recordEval } from "../evals/capture";
 import { argumentGraph } from "@/data/reasoning";
 import { runEvalV11 } from "@/lib/reasoning/eval-v11-source-fidelity";
 
@@ -9,6 +10,8 @@ const report = runEvalV11(g);
 const runtimeMs = Math.round(performance.now() - start);
 const graphLoadMs = Math.round(start - loading);
 
+const failedGate = report.unexpectedFailures || (process.argv.includes("--strict") && report.staleGaps);
+recordEval({ ...report, runtimeMs, graphLoadMs }, !failedGate);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify({ ...report, runtimeMs, graphLoadMs }, null, 2));
 } else {
@@ -29,4 +32,4 @@ if (process.argv.includes("--json")) {
     `${r.staleGaps} stale gaps, ${runtimeMs} ms after graph load (${graphLoadMs} ms)`);
 }
 
-if (report.unexpectedFailures || (process.argv.includes("--strict") && report.staleGaps)) process.exitCode = 1;
+if (failedGate) process.exitCode = 1;

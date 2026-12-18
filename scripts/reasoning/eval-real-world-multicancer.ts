@@ -1,4 +1,5 @@
 // npx tsx scripts/reasoning/eval-real-world-multicancer.ts [--case M1] [--verbose] [--strict] [--json]
+import { recordEval } from "../evals/capture";
 import { parseArgs } from "node:util";
 import { axes, coreAxes, crossAxes, runMulticancerEval } from "../../src/lib/reasoning/eval-real-world-multicancer";
 
@@ -9,6 +10,8 @@ export function main(args: string[], print: (...values: string[]) => void = cons
   const report = runMulticancerEval(values.case);
   const percent = (n: number | null) => n === null ? "—" : (n * 100).toFixed(2) + "%";
   const row = (label: string, ...values: string[]) => print(label.padEnd(32), ...values.map(x => x.padStart(9)));
+  const failedGate = report.leaks.length || (values.strict && report.passed !== report.total);
+  recordEval(report, !failedGate);
   if (values.json) {
     print(JSON.stringify(report, null, 2));
   } else {
@@ -28,7 +31,7 @@ export function main(args: string[], print: (...values: string[]) => void = cons
       }
     }
   }
-  return report.leaks.length || (values.strict && report.passed !== report.total) ? 1 : 0;
+  return failedGate ? 1 : 0;
 }
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

@@ -1,0 +1,40 @@
+{
+  "pmid": "29775599",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Pancreatic cancer with new-onset diabetes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "New-onset type 2 diabetes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Pancreatic cancer diagnosed within three years of first meeting blood glucose criteria for new-onset diabetes": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Results In the discovery cohort, the END-PAC model identified patients who developed PC within 3 years of diabetes onset (area under receiver operating characteristic curve 0.87); a score of at least 3 identified patients who developed PC with 80% sensitivity and specificity."
+    },
+    "Pancreatic cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Results In the discovery cohort, the END-PAC model identified patients who developed PC within 3 years of diabetes onset (area under receiver operating characteristic curve 0.87); a score of at least 3 identified patients who developed PC with 80% sensitivity and specificity."
+    },
+    "END-PAC score of zero or less": {
+      "decision": "none"
+    },
+    "Subsequent pancreatic cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Results In the discovery cohort, the END-PAC model identified patients who developed PC within 3 years of diabetes onset (area under receiver operating characteristic curve 0.87); a score of at least 3 identified patients who developed PC with 80% sensitivity and specificity."
+    },
+    "END-PAC score of at least three": {
+      "decision": "none"
+    },
+    "Steroid-induced diabetes among false positive scores": {
+      "decision": "none"
+    }
+  }
+}

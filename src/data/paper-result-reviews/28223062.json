@@ -1,0 +1,192 @@
+{
+  "pmid": "28223062",
+  "reviewedBy": "Codex",
+  "groups": {
+    "HIV-positive patients": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "TP53 mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "TP53 wild-type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "PIK3CA mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA"
+    },
+    "PIK3CA wild-type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA"
+    },
+    "Sex (coded category not stated in report)": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Sex (reference category not stated in report)": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Previous platinum chemotherapy for systemic disease": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "No previous platinum chemotherapy for systemic disease": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Previous radiotherapy treatment": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "No previous radiotherapy treatment": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Liver metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No liver metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Lung metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No lung metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Lymph node metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No lymph node metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Soft tissue metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No soft tissue metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Partial response in stage one of two-stage phase two design": {
+      "decision": "none"
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Partial response in HIV-positive patients": {
+      "decision": "none"
+    },
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Durable response among responders": {
+      "decision": "none"
+    },
+    "Ongoing response at data cutoff among responders": {
+      "decision": "none"
+    },
+    "Longest ongoing duration of response": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "As of the date of data cutoff, six (67%) of the nine patients who responded remained on study, with the longest ongoing duration of response of 10.4 months."
+    },
+    "Depth of response": {
+      "decision": "none"
+    },
+    "Disease progression on treatment by data cutoff": {
+      "decision": "none"
+    },
+    "Six-month progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Secondary endpoints were progression-free survival (time from start of treatment to progression or death, whichever occurred first), overall survival (time from start of treatment to death of any cause), and the development of grade 3 or 4 toxic effects."
+    },
+    "Death from disease progression": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease."
+    },
+    "Treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease."
+    },
+    "Grade three adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Five patients had grade 3 adverse events: anaemia (two patients), fatigue (one patient), rash (one patient), and hypothyroidism (one patient)."
+    },
+    "Treatment discontinuation due to drug-related toxic effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "No patients discontinued the study because of drug-related toxic effects."
+    },
+    "Grade three or four adverse events in HIV-positive patients": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "No grade 3 or 4 adverse events occurred in the HIV-positive patients."
+    },
+    "Treatment-related grade two pneumonitis requiring corticosteroids and treatment interruption": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "One patient developed treatment-related grade 2 pneumonitis requiring steroid therapy and a temporary treatment break."
+    },
+    "Treatment-related autoimmune hypothyroidism requiring corticosteroids": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Only one other patient required immunosuppressive drugs for treatment of nivolumab-related autoimmune hypothyroidism, which resolved after a short course of corticosteroids."
+    },
+    "Radiographic response by sex": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was response, defined as the percentage of patients achieving a partial or complete radiographic response."
+    },
+    "Radiographic response by previous platinum chemotherapy exposure": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was response, defined as the percentage of patients achieving a partial or complete radiographic response."
+    },
+    "Radiographic response by previous radiotherapy treatment": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was response, defined as the percentage of patients achieving a partial or complete radiographic response."
+    },
+    "Radiographic response by presence of liver metastases": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was response, defined as the percentage of patients achieving a partial or complete radiographic response."
+    },
+    "Radiographic response by presence of lung metastases": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was response, defined as the percentage of patients achieving a partial or complete radiographic response."
+    },
+    "Radiographic response by presence of lymph node metastases": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was response, defined as the percentage of patients achieving a partial or complete radiographic response."
+    },
+    "Radiographic response by presence of soft tissue metastases": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was response, defined as the percentage of patients achieving a partial or complete radiographic response."
+    }
+  }
+}

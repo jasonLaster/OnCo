@@ -1,0 +1,43 @@
+{
+  "pmid": "22661587",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Results In total, 243 patients were randomized to receive sunitinib and 118 to placebo, 103 of whom crossed over to open-label sunitinib."
+    },
+    "Sunitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "sunitinib",
+      "evidence": "Results In total, 243 patients were randomized to receive sunitinib and 118 to placebo, 103 of whom crossed over to open-label sunitinib."
+    }
+  },
+  "endpoints": {
+    "Time to tumour progression": {
+      "decision": "canonical",
+      "canonical": "ttp",
+      "evidence": "The median TTP among all patients in the final ITT population was 26.6 weeks (95% CI, 16.0–32.1) versus 6.4 weeks (95% CI: 4.4–10.0) in the sunitinib versus placebo arms, respectively (Table 3)."
+    },
+    "Grade 3 or 4 treatment-related fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequent treatment-related non-hematologic grade 3/4 AEs among these patients were fatigue (10%), hypertension (8%),"
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "During blinded treatment, four treatment-related deaths were reported in the sunitinib arm (2%; cardiac arrest, cerebral ischemia, left ventricular failure, and multi-organ failure) and two (2%; cardiac arrest, gastrointestinal hemorrhage) in the placebo arm."
+    },
+    "Time to tumour progression after crossover": {
+      "decision": "canonical",
+      "canonical": "ttp",
+      "evidence": "At final analysis, among the 99 placebo-treated patients who subsequently received open-label sunitinib treatment (Supplementary Fig. S2), median TTP was 10.4 weeks (95% CI, 4.3–22.0) on open-label sunitinib treatment."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "pmid": "31142500",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Borderline or positive KRAS ctDNA before incision": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS ctDNA"
+    },
+    "Negative KRAS ctDNA before incision": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS ctDNA"
+    },
+    "Detectable KRAS ctDNA shortly after surgery": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS ctDNA"
+    },
+    "Undetectable KRAS ctDNA shortly after surgery": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS ctDNA"
+    },
+    "KRAS ctDNA detected at least once during follow-up": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS ctDNA"
+    },
+    "KRAS ctDNA negative throughout follow-up": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS ctDNA"
+    }
+  },
+  "endpoints": {
+    "Detectable KRAS ctDNA including borderline results": {
+      "decision": "canonical",
+      "canonical": "ctdna-detection",
+      "evidence": "Prior to incision, 49% of patients (n = 29) had detectable ctDNA, consisting of either a borderline (n = 13; 22%) or a positive sample (n = 16; 27%)."
+    },
+    "Detectable KRAS ctDNA": {
+      "decision": "canonical",
+      "canonical": "ctdna-detection",
+      "evidence": "Prior to incision, 49% of patients (n = 29) had detectable ctDNA, consisting of either a borderline (n = 13; 22%) or a positive sample (n = 16; 27%)."
+    },
+    "Clinical recurrence by last follow-up": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Persistence of ctDNA in the immediate postoperative period was associated with a high rate of recurrence and poor median RFS (5 months). ctDNA detected during follow-up predicted clinical recurrence [sensitivity 90% (95% confidence interval (CI), 74%-98%), specificity 88% (95% CI, 62%-98%)] with a median lead time of 84 days (interquartile range, 25-146)."
+    },
+    "KRAS ctDNA detected before imaging showed recurrence": {
+      "decision": "none"
+    },
+    "Lead time of KRAS ctDNA relative to imaging": {
+      "decision": "none"
+    },
+    "Persistent or newly detectable KRAS ctDNA": {
+      "decision": "canonical",
+      "canonical": "ctdna-detection",
+      "evidence": "Persistence or emergence of ctDNA in the immediate postoperative period was detected in 11 patients (Fig. 2D)."
+    }
+  }
+}

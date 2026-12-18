@@ -155,7 +155,8 @@ function build<D extends string, L extends string>(spec: PoolSpec<D, L>, paperRe
     extra.defeaters.push({
       id: id + (uncontrolled ? "-no-control" : "-limit"), target: { claim: id }, basis: { result },
       kind: "undercutting", status: uncontrolled ? "open" : "residual",
-      statement: uncontrolled ? rules.uncontrolled!.note + limit : limit,
+      // A note written without a trailing space would otherwise run into the limit: "…improves outcomes.The analysis…".
+      statement: uncontrolled ? `${rules.uncontrolled!.note.trimEnd()} ${limit}` : limit,
     });
   }
   if (spec.complete) {

@@ -65,6 +65,35 @@ export const setStatus = mutation({
   },
 });
 
+// Reinstate an item exported from an earlier store, with its own dates and status history.
+// The store of record wins: an id it already holds is left untouched and null is returned.
+const iso = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/, sha = /^[a-f0-9]{7,40}$/;
+export const restore = mutation({
+  args: {
+    item: v.object({...fields.submission, ...fields.resolution, status: fields.status, createdAt: v.string(), updatedAt: v.string()}),
+    events: v.array(v.object({eventId: v.string(), at: v.string(), status: fields.status, ...fields.resolution})),
+  },
+  handler: async (ctx, {item, events}) => {
+    const {id, area, severity, source, status, createdAt, updatedAt, resolvedBy, ...text} = item;
+    if (!/^fb-[a-f0-9]{24}$/.test(id) || !text.title.trim() || !text.observation.trim() || !iso.test(createdAt) ||
+        !iso.test(updatedAt) || updatedAt < createdAt || events.length > 64 || (resolvedBy !== undefined && !sha.test(resolvedBy)) ||
+        events.some(e => !iso.test(e.at) || !(e.eventId === id || /^[a-f0-9]{32}$/.test(e.eventId)) ||
+          (e.resolvedBy !== undefined && !sha.test(e.resolvedBy)))) throw Error("Invalid feedback");
+    if (await lookup(ctx, id)) return null;
+    await ctx.db.insert("feedback", {
+      ...scrub(text), source: scrub(source), id, area, severity, status, createdAt, updatedAt, ...(resolvedBy ? {resolvedBy} : {}),
+    });
+    const seen = new Set();
+    for (const {eventId, at, status: state, resolvedBy: commit, ...changes} of events) {
+      if (seen.has(eventId)) continue;
+      seen.add(eventId);
+      await ctx.db.insert("feedbackEvents", {...scrub(changes), id, eventId, at, status: state, ...(commit ? {resolvedBy: commit} : {})});
+    }
+    await count(ctx, status, 1);
+    return id;
+  },
+});
+
 export const list = internalQuery({
   args: {status: v.optional(fields.status), paginationOpts: paginationOptsValidator},
   handler: async (ctx, {status, paginationOpts}) => {

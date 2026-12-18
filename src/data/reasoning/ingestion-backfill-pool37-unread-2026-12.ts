@@ -204,9 +204,8 @@ ibis("bc-death", "breast-cancer-mortality", "effect",
   ibisDeathLimit, ["imprecise"]);
 
 const lungOrrLimit = "The trial assigned two doses of the same drug and lacked power to compare them. Response cannot establish a survival benefit.";
-dose("orr", "objective-response", "rate",
-  "Central review confirmed objective responses in 49% at the lower dose and 56% at the higher dose.",
-  lungOrrLimit);
+// Pool 472 cites the DESTINY-Lung02 final analysis for response, nausea, drug-related grade 3 or worse events and lung toxicity.
+// Its rows supersede the primary-analysis rows retained in this batch.
 dose("cr", "complete-response", "rate",
   "Complete responses were uncommon at both doses of trastuzumab deruxtecan.",
   lungOrrLimit);
@@ -224,9 +223,6 @@ dose("os-year", "overall-survival", "rate",
   "At 12 months, estimated survival was 67% at the lower dose and 73% at the higher dose.",
   lungPfsLimit);
 const lungNauseaLimit = "These events arose during treatment regardless of attribution. Treatment duration differed between doses and the smaller group gives less precise estimates.";
-dose("nausea", "adverse-event", "safety",
-  "Nausea of any grade occurred in 67.3% at the lower dose and 82% at the higher dose.",
-  lungNauseaLimit);
 dose("neutropenia", "adverse-event", "safety",
   "Neutropenia of any grade occurred in 42.6% at the lower dose and 56% at the higher dose.",
   lungNauseaLimit);
@@ -243,9 +239,6 @@ dose("severe-anaemia", "adverse-event", "safety",
   "Anaemia of grade 3 or higher occurred in 10.9% at the lower dose and 16% at the higher dose.",
   lungNauseaLimit);
 const lungSevereLimit = "Investigators judged drug relatedness. Decisions about changing the dose also depend on severity, recovery and clinical judgement.";
-dose("severe", "adverse-event", "safety",
-  "Drug-related adverse events of grade 3 or higher affected 38.6% at the lower dose and 58% at the higher dose.",
-  lungSevereLimit);
 dose("stop", "treatment-discontinuation", "safety",
   "Discontinuation due to drug-related events occurred in 13.9% at the lower dose and 20% at the higher dose.",
   lungSevereLimit);
@@ -255,9 +248,6 @@ dose("reduce", "adverse-event", "safety",
 dose("interrupt", "adverse-event", "safety",
   "Treatment interruption due to drug-related events occurred in 26.7% at the lower dose and 48% at the higher dose.",
   lungSevereLimit);
-dose("ild", "adverse-event", "safety",
-  "Adjudicated drug-related interstitial lung disease affected 12.9% at the lower dose and 28% at the higher dose.",
-  "Both groups included a fatal case. These all-grade rates do not measure the risk of fatal disease separately.");
 const lungIldPriorLimit = "Prior checkpoint therapy was not randomly assigned. Small subgroups and possible confounding preclude attributing the difference to prior therapy.";
 dose("ild-prior", "adverse-event", "safety",
   "With prior checkpoint inhibition, lung toxicity affected 11 of 74 patients at the lower dose and 11 of 39 at the higher dose.",

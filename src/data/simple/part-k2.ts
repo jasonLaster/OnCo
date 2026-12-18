@@ -493,7 +493,7 @@ export const simpleK2: Record<string, string> = {
   "idea-chronotherapy-immunotherapy": "Researchers would run a randomised trial of giving immunotherapy in the morning, after several studies found morning infusions linked to better survival at no cost.",
   "idea-ecdna-targeting": "Researchers would develop drugs that break the free-floating DNA circles carrying cancer genes in aggressive tumours, or the cell's tolerance of them.",
   "idea-nl-exercise-dose-finding": "Researchers would run a trial comparing doses of exercise after colon cancer, as for a drug, telling health systems how much to fund.",
-  "idea-nl-glp1-adjuvant-hr-breast": "Companies would run a randomised trial of GLP-1 weight-loss drugs after hormone-positive breast cancer, testing whether larger weight loss cuts recurrence where coaching did not.",
+  "idea-nl-glp1-adjuvant-hr-breast": "Companies would run a randomised trial of GLP-1 weight-loss drugs after hormone-positive breast cancer, testing whether larger weight loss lowers the chance of the cancer coming back.",
   "idea-nl-ketogenic-gbm-definitive-trial": "Philanthropists would fund one adequately powered trial of the ketogenic diet in glioblastoma with dietitian support, either proving it or letting clinicians say clearly it does not work.",
   "idea-nl-diet-covariates-io-trials": "Regulators would require every pivotal immunotherapy trial to record patients' diet, fibre intake and antibiotic use, since gut bacteria appear to influence whether immunotherapy works.",
   "idea-nl-alcohol-minimum-pricing-cancer-endpoints": "Researchers would keep measuring cancer rates in Scotland and Wales for a decade after minimum alcohol pricing, since cancer takes longer to show than liver deaths.",

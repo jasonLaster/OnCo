@@ -777,6 +777,33 @@ export const CANONICAL_ENDPOINTS = [
   "recurrence", "local-recurrence", "distant-metastasis", "cancer-incidence",
   "all-cause-mortality", "cancer-mortality", "other-cause-mortality",
   "dlt", "adverse-events", "adverse-event-term", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction",
+  "fact-p-total", // FACT-P total score, excluding individual subscales.
+  "qlq-c30-global-health", // QLQ-C30 global health status or quality of life, excluding the summary score.
+  "qlq-c30-physical-functioning", // QLQ-C30 physical functioning, excluding other instruments.
+  "qlq-c30-emotional-functioning", // QLQ-C30 emotional functioning, excluding other instruments.
+  "qlq-c30-role-functioning", // QLQ-C30 role functioning, excluding other instruments.
+  "qlq-c30-social-functioning", // QLQ-C30 social functioning, excluding other instruments.
+  "qlq-c30-pain", // QLQ-C30 pain scale, excluding time to deterioration.
+  "qlq-c30-fatigue", // QLQ-C30 fatigue scale, excluding time to deterioration.
+  "epic-26-bowel", // EPIC-26 bowel domain, excluding isolated bowel symptoms.
+  "epic-26-sexual", // EPIC-26 sexual domain, excluding individual sexual symptoms.
+  "epic-26-hormonal", // EPIC-26 hormonal domain, excluding individual hormonal symptoms.
+  "epic-26-urinary-incontinence", // EPIC-26 urinary incontinence, excluding irritation or obstruction.
+  "epic-26-urinary-irritation-obstruction", // EPIC-26 urinary irritation or obstruction, excluding incontinence.
+  "ctdna-detection", // Presence of circulating tumour DNA, excluding its fraction and detection of relapse.
+  "ctdna-clearance", // Clearance of circulating tumour DNA, excluding a single negative result.
+  "mrd-negativity", // Undetectable minimal or measurable residual disease, excluding a fall in its level.
+  "tmb", // Tumour mutation burden, excluding associations with response and individual mutations.
+  "msi-high", // High microsatellite instability, excluding a composite with mismatch repair deficiency.
+  "treatment-duration", // Time on treatment, excluding time to treatment failure.
+  "treatment-completion", // Completion of treatment, excluding individual cycles or follow-up visits.
+  "treatment-discontinuation", // Stopping treatment without a specified cause, excluding stops attributed to toxicity.
+  "dose-reduction", // Dose reduction without a specified cause, excluding reductions attributed to toxicity.
+  "relative-dose-intensity", // Delivered dose intensity relative to plan, excluding absolute dose intensity.
+  "subsequent-anticancer-therapy", // Receipt of later anticancer treatment, excluding time to that treatment.
+  "subsequent-systemic-therapy", // Receipt of later systemic therapy, excluding local treatment.
+  "chemotherapy-receipt", // Receipt of chemotherapy, excluding a recommendation or offer.
+  "radiotherapy-receipt", // Receipt of radiotherapy, excluding a recommendation or offer.
 ] as const;
 
 /**

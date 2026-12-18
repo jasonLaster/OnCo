@@ -188,6 +188,55 @@ describe("paper result schema v2", () => {
     expect(parseEndpoint("Overall survival by trogocytosis level")).toEqual({ canonical: "os", scope: "by trogocytosis level" });
   });
 
+  it.each([
+    ["fact-p-total", "FACT-P total score change from baseline", "FACT-P physical well-being score"],
+    ["qlq-c30-global-health", "QLQ-C30 global health status/quality of life", "Global health status and quality of life"],
+    ["qlq-c30-physical-functioning", "EORTC QLQ-C30 physical functioning score", "QLQ-BR23 physical functioning score"],
+    ["qlq-c30-emotional-functioning", "EORTC QLQ-C30 emotional functioning score", "QLQ-BR23 emotional functioning score"],
+    ["qlq-c30-role-functioning", "EORTC QLQ-C30 role functioning score", "QLQ-BR23 role functioning score"],
+    ["qlq-c30-social-functioning", "EORTC QLQ-C30 social functioning score", "QLQ-BR23 social functioning score"],
+    ["qlq-c30-pain", "QLQ-C30 pain over 2 years", "Time to deterioration in QLQ-C30 pain"],
+    ["qlq-c30-fatigue", "QLQ-C30 fatigue over 2 years", "Time to deterioration in QLQ-C30 fatigue"],
+    ["epic-26-bowel", "EPIC-26 bowel change from baseline", "EPIC-26 bowel bleeding"],
+    ["epic-26-sexual", "EPIC-26 sexual function score", "EPIC-26 sexual activity"],
+    ["epic-26-hormonal", "EPIC-26 hormonal symptoms score", "EPIC-26 hormonal therapy"],
+    ["epic-26-urinary-incontinence", "EPIC-26 urinary incontinence median", "EPIC-26 urinary function"],
+    ["epic-26-urinary-irritation-obstruction", "EPIC-26 urinary irritation or obstruction mean", "EPIC-26 urinary symptoms"],
+    ["ctdna-detection", "ctDNA detected after surgery", "ctDNA detection of distant extracranial metastatic relapse"],
+    ["ctdna-clearance", "ctDNA clearance during adjuvant chemotherapy", "ctDNA negativity"],
+    ["mrd-negativity", "Undetectable minimal residual disease in bone marrow", "Reduction in measurable residual disease"],
+    ["tmb", "Tumour mutation burden by tissue site", "Tumour mutation burden and response to atezolizumab"],
+    ["msi-high", "High microsatellite instability by tissue site", "High microsatellite instability or mismatch repair deficiency"],
+    ["treatment-duration", "Duration of study treatment", "Duration of treatment interruption"],
+    ["treatment-completion", "Completion of study treatment", "Completion of treatment or observation"],
+    ["treatment-discontinuation", "Treatment discontinuation for any reason", "Treatment discontinuation for progression"],
+    ["dose-reduction", "Dose reduction", "Dose reduction for diarrhoea"],
+    ["relative-dose-intensity", "Relative dose intensity of panitumumab", "Dose intensity of panitumumab"],
+    ["subsequent-anticancer-therapy", "Receipt of subsequent anticancer therapy", "Eligibility for subsequent anticancer therapy"],
+    ["subsequent-systemic-therapy", "Subsequent systemic treatment", "Time to subsequent systemic therapy"],
+    ["chemotherapy-receipt", "Receipt of chemotherapy", "Recommendation for receipt of chemotherapy"],
+    ["radiotherapy-receipt", "Receipt of radiation therapy", "Referral for receipt of radiotherapy"],
+  ])("recognises %s only by its leading name", (id, label, nearMiss) => {
+    expect(canonicalEndpoint(label)).toBe(id);
+    expect(canonicalEndpoint(nearMiss)).toBeUndefined();
+    expect(canonicalEndpoint(`Time to change in ${label}`)).toBeUndefined();
+  });
+
+  it("preserves a review of none when the list gains a measure, without inferring a paper link", () => {
+    const endpoint = "ctDNA detected after surgery";
+    const result = PaperResultSchema.parse({
+      kind: "reported-percentage", endpoint, population: "Patients", groupBasis: "single-group",
+      assessment: "After surgery", groups: [{ group: "All patients", percent: 25 }],
+      source: { section: "abstract", text: "ctDNA was detected in 25%." },
+    });
+    const endpoints = [{ name: "Circulating tumour DNA detection" }];
+    const review = { pmid: "1", reviewedBy: "test", endpoints: { [endpoint]: { decision: "none" as const } } };
+    expect(Object.values(migratePaper([result], { endpoints, review }).endpoints)).toEqual([{ label: endpoint, idFrom: "review" }]);
+    expect(Object.values(migratePaper([result], { endpoints }).endpoints)).toEqual([{
+      label: endpoint, canonical: "ctdna-detection", scope: "after surgery", idFrom: "label", paperEndpoint: endpoints[0].name,
+    }]);
+  });
+
   it("links a group to an arm only by its exact name, and applies only decisions it can check", () => {
     const base = { population: "Patients", groupBasis: "assigned-treatment", source: { section: "abstract", text: "HR 0.7 (95% CI 0.5-0.9)" } };
     const hr = (group: string, referenceGroup: string) => PaperResultSchema.parse({

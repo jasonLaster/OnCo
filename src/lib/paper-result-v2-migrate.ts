@@ -260,12 +260,17 @@ class Registries {
     const endpoints: PaperResultsV2["endpoints"] = {};
     for (const [identity, e] of this.endpointEntries) {
       const key = this.endpointKeys.get(identity)!;
-      const parsed = parseEndpoint(e.label);
+      // A review may predate the addition of a named measure. Keep an explicit "none" until the reader
+      // revisits it, including for the paper endpoint link that would otherwise be inferred from the id.
+      const fromLabel = parseEndpoint(e.label);
+      const reviewedNone = fromLabel.canonical && MEASURE_IDS.has(fromLabel.canonical)
+        && context.review?.endpoints?.[e.label]?.decision === "none";
+      const parsed: ParsedEndpoint = reviewedNone ? {} : fromLabel;
       const byId = parsed.canonical ? paperByCanonical.get(parsed.canonical) : undefined;
       endpoints[key] = clean({
         label: e.label, definition: e.definition, type: e.type as PaperResultsV2["endpoints"][string]["type"],
         canonical: parsed.canonical, modifiers: parsed.modifiers, grade: parsed.grade, scope: parsed.scope,
-        idFrom: parsed.canonical ? "label" as const : undefined,
+        idFrom: parsed.canonical ? "label" as const : reviewedNone ? "review" as const : undefined,
         paperEndpoint: paperEndpoints.get(lower(e.label)) ?? (byId?.length === 1 ? byId[0] : undefined),
       });
       if (parsed.mixed) review.push({ issue: "endpoint-label-mixed", keys: [key] });
@@ -431,6 +436,47 @@ const ENDPOINT_NAMES: [Canonical, RegExp][] = [
   ["adverse-events", /^(adverse events?|aes?|toxicit(y|ies))\b/i],
 ];
 
+// A questionnaire needs its instrument and scale. An assay needs a readout, not just the analyte.
+const MEASURE_NAMES: [Canonical, RegExp][] = [
+  ["fact-p-total", /^fact-p total (prostate cancer quality of life )?score\b/i],
+  ["qlq-c30-global-health", /^(eortc )?qlq-c30 global (health status((\/| and )quality of life)?|quality of life)( score)?\b/i],
+  ["qlq-c30-physical-functioning", /^(eortc )?qlq-c30 physical (function(ing)?( score)?|score)\b/i],
+  ["qlq-c30-emotional-functioning", /^(eortc )?qlq-c30 emotional (function(ing)?( score)?|score)\b/i],
+  ["qlq-c30-role-functioning", /^(eortc )?qlq-c30 role (function(ing)?( score)?|score)\b/i],
+  ["qlq-c30-social-functioning", /^(eortc )?qlq-c30 social (function(ing)?( score)?|score)\b/i],
+  ["qlq-c30-pain", /^(eortc )?qlq-c30 pain( score)?\b/i],
+  ["qlq-c30-fatigue", /^(eortc )?qlq-c30 fatigue( score)?\b/i],
+  ["epic-26-bowel", /^epic-26 bowel( domain| function)?( score)?\b/i],
+  ["epic-26-sexual", /^epic-26 sexual( domain| function)?( score)?\b/i],
+  ["epic-26-hormonal", /^epic-26 hormonal( domain| symptoms)?( score)?\b/i],
+  ["epic-26-urinary-incontinence", /^epic-26 urinary incontinence( score)?\b/i],
+  ["epic-26-urinary-irritation-obstruction", /^epic-26 urinary (irritation or obstruction|irritative and obstructive symptoms|obstructive)( score)?\b/i],
+  ["ctdna-detection", /^((ctdna|circulating tumou?r dna) (detected|detection|positive|positivity)|detectable (ctdna|circulating tumou?r dna))\b/i],
+  ["ctdna-clearance", /^(ctdna|circulating tumou?r dna) (clearance|cleared)\b/i],
+  ["mrd-negativity", /^((mrd|(minimal|measurable) residual disease) negativity|undetectable (mrd|(minimal|measurable) residual disease))\b/i],
+  ["tmb", /^tumou?r mutation(al)? burden\b/i],
+  ["msi-high", /^high microsatellite instability\b/i],
+  ["treatment-duration", /^(treatment duration|duration of (study )?treatment( exposure)?)\b/i],
+  ["treatment-completion", /^(treatment completion|completion of (study |planned )?treatment)\b/i],
+  ["treatment-discontinuation", /^treatment discontinuation( for any reason)?$/i],
+  ["dose-reduction", /^dose reductions?( for any reason)?$/i],
+  ["relative-dose-intensity", /^relative dose intensity\b/i],
+  ["subsequent-anticancer-therapy", /^(receipt of )?(any )?subsequent anti-?cancer (therapy|treatment)\b/i],
+  ["subsequent-systemic-therapy", /^(receipt of )?(any )?subsequent systemic (anti-?cancer )?(therapy|treatment)\b/i],
+  ["chemotherapy-receipt", /^receipt of chemotherapy\b/i],
+  ["radiotherapy-receipt", /^receipt of (radiotherapy|radiation therapy)\b/i],
+];
+const MEASURE_IDS = new Set(MEASURE_NAMES.map(([id]) => id));
+
+// A longer noun phrase can name a different measure ("ctDNA detection of relapse"). Allow timing,
+// strata and summaries without treating another outcome as a qualifier.
+function measureQualifier(id: Canonical, rest: string): boolean {
+  if (!rest || /^[,:]|^ \(/.test(rest)) return true;
+  if (id === "relative-dose-intensity" && /^ of /i.test(rest)) return true;
+  if (id === "tmb" && /^ of at least /i.test(rest)) return true;
+  return /^ (at|by|in|among|after|before|during|over|with|without|for|above|below|exceeding|change|mean|median|reduction)\b/i.test(rest);
+}
+
 /** Words before the outcome that qualify it, each with what it means. Read off the front of the label one at a time. */
 const LEADING: [RegExp, (m: RegExpMatchArray, p: ParsedEndpoint) => void][] = [
   [/^\d+(\.\d+)?[- ](year|month|week|day)s?[- ]/i, () => {}],
@@ -483,7 +529,7 @@ export function parseEndpoint(label: string): ParsedEndpoint {
       if (m) { apply(m, p); rest = rest.slice(m[0].length); again = true; }
     }
   }
-  const hit = ENDPOINT_NAMES.find(([, re]) => re.test(rest));
+  const hit = ENDPOINT_NAMES.find(([, re]) => re.test(rest)) ?? MEASURE_NAMES.find(([, re]) => re.test(rest));
   if (!hit) return {};
   const [canonical, re] = hit;
   rest = rest.slice(rest.match(re)![0].length);
@@ -499,6 +545,7 @@ export function parseEndpoint(label: string): ParsedEndpoint {
   if (second && parseEndpoint(second[3]).canonical) return { mixed: true };
   // "Recurrence or incompletely resected disease" is a composite of the outcome and something else, so it is not the outcome.
   if (/^\s*,?\s*or\s/i.test(rest)) return {};
+  if (MEASURE_IDS.has(canonical) && !measureQualifier(canonical, rest)) return {};
   // Grades and attributions belong to adverse events; on any other outcome they mean the label was misread.
   if (!ADVERSE.has(canonical) && (p.grade || p.modifiers?.some(m => ["any-grade", "serious", "treatment-related", "treatment-emergent", "immune-mediated"].includes(m)))) return {};
   const scope = rest.replace(/^[\s,:;–-]+/, "").replace(/\s+$/, "");

@@ -1486,6 +1486,15 @@
    },
    "context": {
     "text": "Fulvestrant plus capivasertib group | Fulvestrant plus placebo group | Unadjusted HR (95% CI); two-sided p value | Adjusted HR (95% CI); two-sided p value"
+   },
+   "model": {
+    "type": "cox",
+    "selection": "prespecified",
+    "covariates": [
+     "pathway status as determined at randomisation",
+     "primary or secondary aromatase inhibitor resistance",
+     "measurable or non-measurable disease"
+    ]
    }
   },
   {

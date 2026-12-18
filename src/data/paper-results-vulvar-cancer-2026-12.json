@@ -391,7 +391,19 @@
         "lower": 0.43,
         "upper": 0.91
       },
-      "adjustment": "adjusted"
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "age",
+          "ECOG performance status",
+          "UICC stage",
+          "grade",
+          "invasion depth",
+          "number of positive nodes"
+        ]
+      },
+      "timeOrigin": "diagnosis"
     }
   ],
   "22079361": [

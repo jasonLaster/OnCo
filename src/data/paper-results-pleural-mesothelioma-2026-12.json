@@ -456,7 +456,8 @@
         "location": "US prescribing information, KEYNOTE-483 histology analysis",
         "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287"
       },
-      "timeOrigin": "not-stated"
+      "timeOrigin": "not-stated",
+      "nAnalysed": 345
     },
     {
       "id": "meso-kn-non",
@@ -487,7 +488,8 @@
         "location": "US prescribing information, KEYNOTE-483 histology analysis",
         "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287"
       },
-      "timeOrigin": "not-stated"
+      "timeOrigin": "not-stated",
+      "nAnalysed": 95
     },
     {
       "id": "meso-kn-ae",
@@ -1210,6 +1212,12 @@
         "statistic": "median",
         "unit": "months",
         "value": 37.2
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "epithelioid type"
+        ]
       }
     },
     {
@@ -1303,7 +1311,8 @@
         "pValue": 0.0014,
         "sidedness": "one-sided",
         "test": "Comparison with historical survival benchmark"
-      }
+      },
+      "nEvents": 33
     },
     {
       "id": "meso-pre-ae",

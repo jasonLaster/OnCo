@@ -41,14 +41,16 @@
       "groups": [
         {
           "group": "Surgery with selective chemotherapy",
-          "percent": 97
+          "percent": 97,
+          "n": 915
         }
       ],
       "source": {
         "section": "abstract",
         "url": "https://pubmed.ncbi.nlm.nih.gov/22529259/",
         "text": "For all 915 eligible patients, 5-year event-free survival (EFS) and OS were 89% ± 1% and 97% ± 1%, respectively."
-      }
+      },
+      "nAnalysed": 915
     }
   ],
   "31386611": [
@@ -134,7 +136,8 @@
         "section": "abstract",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31454045/",
         "text": "Three-year EFS from the time of randomization was 61.6% (95% CI, 54.3%-68.9%) in the tandem transplant group and 48.4% (95% CI, 41.0%-55.7%) in the single transplant group (1-sided log-rank P=.006)."
-      }
+      },
+      "nAnalysed": 355
     },
     {
       "id": "nbl-tandem-os",
@@ -182,7 +185,8 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6714031/",
         "location": "Results",
         "text": "For the 355 randomized patients, 3-year OS from the time of randomization was 71.6% (95% CI, 66.8%-76.3%). Three-year OS was not significantly different for patients in the tandem transplant group (74.1% [95% CI, 67.5%-80.7%]) compared with the single transplant group (69.1% [95% CI, 62.3% to 75.9%]) (P = .25; Figure 2B)."
-      }
+      },
+      "nAnalysed": 355
     }
   ],
   "20879881": [
@@ -280,8 +284,39 @@
         "comparatorKind": "external",
         "adjustment": {
           "status": "matched",
-          "method": "Propensity score matching"
+          "method": "Propensity score matching",
+          "covariates": [
+            "age at diagnosis",
+            "sex",
+            "race",
+            "MYCN status",
+            "stage at diagnosis",
+            "pre-ASCT response",
+            "single vs tandem ASCT",
+            "end of immunotherapy overall response",
+            "days from ASCT to immunotherapy",
+            "duration of immunotherapy",
+            "days from diagnosis to end of immunotherapy"
+          ]
         }
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Propensity score and exact matched Cox model",
+        "covariates": [
+          "age at diagnosis",
+          "sex",
+          "race",
+          "MYCN status",
+          "stage at diagnosis",
+          "pre-ASCT response",
+          "single vs tandem ASCT",
+          "end of immunotherapy overall response",
+          "days from ASCT to immunotherapy",
+          "duration of immunotherapy",
+          "days from diagnosis to end of immunotherapy"
+        ]
       }
     }
   ],

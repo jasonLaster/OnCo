@@ -999,7 +999,7 @@ describe("statement completeness, sample-size and design ratchets", () => {
   });
 
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {
-    // Lower-bound ratchets pinned at exact post-Track-3 counts and shares (never lower; raise as extractions deepen).
+    // Lower-bound ratchets pinned at exact post-Next-#4 counts and shares (never lower; raise as extractions deepen).
     let total = 0;
     let withN = 0;
     let withClock = 0;
@@ -1019,12 +1019,12 @@ describe("statement completeness, sample-size and design ratchets", () => {
       if (hasN && hasClock) withBoth++;
       if (hasEvents) withEvents++;
     }
-    expect(withN).toBeGreaterThanOrEqual(1372);
-    expect(withClock).toBeGreaterThanOrEqual(7881);
-    expect(withBoth).toBeGreaterThanOrEqual(906);
-    expect(withEvents).toBeGreaterThanOrEqual(283);
-    expect(withN / total).toBeGreaterThanOrEqual(1372 / 10621 - 1e-6);
-    expect(withClock / total).toBeGreaterThanOrEqual(7881 / 10621 - 1e-6);
+    expect(withN).toBeGreaterThanOrEqual(1665);
+    expect(withClock).toBeGreaterThanOrEqual(8015);
+    expect(withBoth).toBeGreaterThanOrEqual(1128);
+    expect(withEvents).toBeGreaterThanOrEqual(361);
+    expect(withN / total).toBeGreaterThanOrEqual(1665 / 10730 - 1e-6);
+    expect(withClock / total).toBeGreaterThanOrEqual(8015 / 10730 - 1e-6);
   });
 
   it("forbids open uncontrolled or no-control defeaters on randomized-comparison or randomized-subgroup claims", () => {

@@ -237,7 +237,17 @@
         "section": "abstract",
         "url": "https://pubmed.ncbi.nlm.nih.gov/30792530/",
         "text": "Univariate analysis identified five prognostic factors for reduced overall survival (age, FIGO stage, time since antecedent pregnancy, hCG level, mitotic index) of which stage IV disease (HR 6.18, 95% CI 1.61-23.81, p = 0.008) and interval ≥48 months since antecedent pregnancy (HR 14.57, 95% CI 4.17-50.96, p < 0.001) were most significant on multivariable analysis."
-      }
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "age",
+          "FIGO stage",
+          "hCG level",
+          "mitotic count"
+        ]
+      },
+      "timeOrigin": "diagnosis"
     }
   ],
   "32460997": [

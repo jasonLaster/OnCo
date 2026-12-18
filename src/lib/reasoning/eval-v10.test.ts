@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadEvalV10Inputs, runEvalV10, V10_TRACKS, type V10Report } from "./eval-v10-clinical-rigor";
 
@@ -6,9 +7,11 @@ let elapsed: number;
 
 beforeAll(async () => {
   const { g } = await loadEvalV10Inputs();
+  const recordResult = testMeasurement("v10");
   const start = performance.now();
   report = await runEvalV10(g);
   elapsed = performance.now() - start;
+  recordResult(report);
 }, 60_000);
 
 describe("Eval v10 clinical rigor frontier", () => {

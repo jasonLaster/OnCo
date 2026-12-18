@@ -5,6 +5,7 @@
  * including offline CI. With --verify-gold also match their passages, context
  * and table headings against the identified article, failing on missing XML.
  */
+import { recordEval } from "../evals/capture";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -230,6 +231,7 @@ async function main() {
   }
   const summary = summarizeProbes(scores);
   const belowFloor = (Object.keys(floors) as (keyof Floors)[]).filter(key => summary[key] < floors[key]);
+  recordEval({ summary, floors, belowFloor, scores, selfCheck });
   if (values.json) console.log(JSON.stringify({ summary, floors, belowFloor, scores, selfCheck }, null, 2));
   else {
     for (const s of scores) {

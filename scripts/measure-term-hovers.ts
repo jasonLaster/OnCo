@@ -18,6 +18,7 @@
  * `hovers` is every hover of any kind the fields carry: the cost of a cap in markup and payload, since each one is
  * a client component with the record's name, one-line summary and route.
  */
+import { recordEval } from "./evals/capture";
 import { graph } from "../src/lib/graph";
 import { REL_FIELDS } from "../src/lib/kinds";
 import type { Entity } from "../src/lib/schema";
@@ -68,5 +69,7 @@ function measure(cap: number) {
 
 if (require.main === module) {
   const caps = process.argv.slice(2).map(Number);
-  console.table((caps.length ? caps : [HOVER_CAP]).map(measure));
+  const rows = (caps.length ? caps : [HOVER_CAP]).map(measure);
+  recordEval({ rows });
+  console.table(rows);
 }

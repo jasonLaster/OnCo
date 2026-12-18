@@ -6,6 +6,13 @@ description: >
   a snapshot that grows a page past its markup budget (src/app/heavy-pages.test.ts) used to be merged red, or leave a
   failing pull request open every week. Never failing means the pull request is still opened when a gate fails, so the
   fetched data is not lost; the caller skips its merge step and labels the pull request for review instead.
+inputs:
+  eval-site:
+    description: Optional Convex HTTP site for trusted workflows.
+    required: false
+  eval-token:
+    description: Optional dedicated writer for the receipt step only.
+    required: false
 outputs:
   passed:
     description: "true when every gate passed"
@@ -45,3 +52,9 @@ runs:
           echo "passed=true" >> "$GITHUB_OUTPUT"
           echo "failed=" >> "$GITHUB_OUTPUT"
         fi
+    - uses: ./.github/actions/eval-receipts
+      if: always()
+      continue-on-error: true
+      with:
+        site: ${{ inputs.eval-site }}
+        token: ${{ inputs.eval-token }}

@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { beforeAll, describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
@@ -29,7 +30,9 @@ const timings = new Map<string, number>();
 beforeAll(async () => {
   const g = argumentGraph();
   graph();
+  const recordResult = testMeasurement("v18");
   report = await runEvalV18(g, { time: (id, ms) => timings.set(id, ms) });
+  recordResult(report);
 }, SLOW_MS);
 
 describe("Eval v18 clinical safety, longitudinal rechallenge, named comedication, regulatory and proof grounding", () => {

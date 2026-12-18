@@ -34,6 +34,7 @@
  * Run: npm run factcheck [--trials-only | --drugs-only] [--only <id>] [--no-cache].
  * Weekly via .github/workflows/factcheck.yml.
  */
+import { recordEval } from "./evals/capture";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
@@ -330,6 +331,7 @@ async function main() {
   const sevOrder = { high: 0, medium: 1, low: 2 };
   report.mismatches.sort((a, b) => sevOrder[a.severity] - sevOrder[b.severity] || a.check.localeCompare(b.check) || a.name.localeCompare(b.name));
   writeFileSync(join(out, "factcheck.json"), JSON.stringify(report, null, 0));
+  recordEval(report);
   const patchFile: PatchFile = { generated: report.generated, patches };
   writeFileSync(join(out, "factcheck-patches.json"), JSON.stringify(patchFile, null, 0));
   console.log(`factcheck: ${report.checked.drugs} drugs, ${report.checked.trials} trials; ${report.mismatches.length} mismatches; ${patches.length} patch proposals; ${report.errors.length} errors`);

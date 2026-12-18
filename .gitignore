@@ -68,3 +68,6 @@ next-env.d.ts
 
 # Verified local materializations, pinned by convex-edition.lock.json
 /.convex-edition/
+
+# Eval receipts leave the Modal sandbox via --pull and are never committed.
+/.eval-runs/

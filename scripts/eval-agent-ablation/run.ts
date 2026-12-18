@@ -1,4 +1,5 @@
 /** bun run scripts/eval-agent-ablation/run.ts --limit 1 --arms bare,full-graph --model haiku */
+import { recordEval } from "../evals/capture";
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -86,6 +87,9 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
+  // Keep sandbox paths out of Convex. The benchmark statements and graded responses are synthetic.
+  recordEval({ revision: revision.trim(), model, results: results.map(r => ({ ...r, audit: undefined })),
+    summary: summarizeRun(results), citationPolicy: "task-allowlist" });
   if (results.some(r => r.error)) process.exitCode = 1;
 }
 

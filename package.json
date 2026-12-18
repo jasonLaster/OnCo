@@ -23,6 +23,11 @@
     "precision-medicine"
   ],
   "scripts": {
+    "evals:modal": "bun run scripts/evals/modal.ts",
+    "evals:sync": "bun run scripts/evals/sync.ts",
+    "evals:backfill": "bun run scripts/evals/sync.ts --backfill",
+    "evals:verify": "bun run scripts/evals/sync.ts --verify",
+    "evals:claims": "bun run scripts/evals/claim-search.ts",
     "ops:feedback": "bun run packages/convex-mirror/src/ops.ts feedback",
     "ops:sync": "bun run packages/convex-mirror/src/ops.ts sync",
     "ops:snapshot": "bun run packages/convex-mirror/src/ops.ts snapshot --out public/ops-dashboard.json",
@@ -142,6 +147,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
+    "fflate": "0.8.2",
     "jsdom": "^27.4.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",

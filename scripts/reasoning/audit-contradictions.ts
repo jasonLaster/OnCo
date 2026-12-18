@@ -1,10 +1,12 @@
 /** Read-only review queue. Use --json for the typed witnesses and source ids. */
+import { recordEval } from "../evals/capture";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { graph } from "@/lib/graph";
 import { auditContradictions } from "@/lib/reasoning/contradictions";
 
 const audit = auditContradictions(argumentGraph(), decisionModels, REGULATORY_RECORDS, graph());
+recordEval(audit);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(audit, null, 2));
 } else {

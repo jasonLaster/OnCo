@@ -20,6 +20,10 @@ The [ledger coordinator](../../scripts/reasoning/ingestion-ledger.ts) still defa
 `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`). The ledger and operations telemetry
 are separate from the rows in the pinned edition.
 
+The [evaluation archive](../evals/ARCHIVE.md) has an independent lifecycle. Explorer reads the registered
+inputs, run history, test outcomes and scores from Convex. Rerunning a check does not publish a new
+content edition or rewrite the public leaderboard.
+
 ## Not yet
 
 | Step | What it waits for | Who can do it |

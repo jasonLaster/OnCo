@@ -820,19 +820,21 @@ dialog::backdrop {
 .signal-pill.decision:hover {
   text-decoration: underline;
 }
-/* Eight tabs and the two header buttons fit on one row between the two-row breakpoint and here once the icons go. */
-@media (max-width: 1340px) {
+/* Nine tabs and the two header buttons fit on one row between the two-row breakpoint and here once the icons go. */
+@media (max-width: 1450px) {
   nav a svg {
     display: none;
   }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1220px) {
   .bar {
     gap: 20px;
   }
   nav a {
     padding-inline: 9px;
   }
+}
+@media (max-width: 1120px) {
   .kinds {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -840,7 +842,7 @@ dialog::backdrop {
     padding: 0 10px;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 998px) {
   .bar {
     flex-wrap: wrap;
     padding-top: 12px;
@@ -856,6 +858,8 @@ dialog::backdrop {
     flex: 1;
     justify-content: center;
   }
+}
+@media (max-width: 900px) {
   .metrics {
     grid-template-columns: repeat(4, 1fr);
     row-gap: 22px;
@@ -879,6 +883,21 @@ dialog::backdrop {
   }
   .inspector h2 {
     width: 100%;
+  }
+}
+/* Keep all nine destinations readable, including the last one, without clipping
+   labels at either edge of a horizontally scrolled bar. */
+@media (max-width: 740px) {
+  nav {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0;
+  }
+  nav a {
+    flex: 1 0 20%;
+    height: 42px;
+    padding-inline: 2px;
+    font-size: 13px;
   }
 }
 @media (max-width: 580px) {

@@ -26,6 +26,7 @@
  * `@/data/reasoning`, and `sliceLineageBundle` its slices' claim ids. The script asserts that those are equal in
  * the edition, so the files compared are the files an edition would give.
  */
+import { recordEval } from "../evals/capture";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -469,5 +470,10 @@ async function payloads() {
   const blind = outcomes.filter(o => o.controlDiffers === false);
   console.log(`${outcomes.length - failed.length} of ${outcomes.length} surfaces identical between the edition and git's normal form; ${outcomes.filter(o => o.editionVsLive && identical(o.editionVsLive)).length} also identical to git as it stands; control differs on ${outcomes.filter(o => o.controlDiffers).length}`);
   if (blind.length) console.log("control does not differ on: " + blind.map(o => `${o.group}/${o.surface}`).join(", "));
+  // Keep the comparisons, without file names, error stacks or example payloads.
+  recordEval({ surfaces: outcomes.map(o => ({ group: o.group, surface: o.surface, items: o.items, bytes: o.bytes,
+    identical: o.identical, editionVsNormal: o.editionVsNormal, editionVsLive: o.editionVsLive,
+    controlVsEdition: o.controlVsEdition, controlDiffers: o.controlDiffers, editionSha256: o.editionSha256 })) },
+    !!outcomes.length && !failed.length);
   if (failed.length || !outcomes.length) process.exitCode = 1;
 })();

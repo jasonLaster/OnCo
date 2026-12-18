@@ -17,6 +17,7 @@
  * production build (a dev server compiles on request and ships unminified code, so its numbers only compare with
  * its own). Needs Google Chrome at the usual macOS path (or CHROME=...).
  */
+import { recordEval } from "./evals/capture";
 import { spawn } from "node:child_process";
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -66,6 +67,7 @@ async function main() {
   let failed = false;
   console.log(`${BASE} at 1.6 Mbps, cache off`);
   console.log("page | HTML KB | script KB | FCP ms | LCP ms | interactive ms");
+  const pages = [];
   for (const path of PAGES) {
     const t0 = Date.now();
     await s("Page.navigate", { url: `${BASE}${path}${path.includes("?") ? "&" : "?"}perf=${Date.now()}` });
@@ -80,10 +82,12 @@ async function main() {
     const c = CEILING[path];
     const over = check && c && ((ready ?? Infinity) > c.interactive || m.lcp > c.lcp);
     if (over) failed = true;
+    pages.push({ path, ...m, interactive: ready, ceiling: c, checked: check, over });
     console.log(`${path} | ${(m.html / 1024).toFixed(0)} | ${(m.script / 1024).toFixed(0)} | ${m.fcp ?? "?"} | ${m.lcp || "?"} | ${ready ?? "> 30000"}${over ? `  OVER (ceiling ${c.interactive} / ${c.lcp})` : ""}`);
   }
   ws.close(); chrome.kill();
-  if (failed) process.exit(1);
+  recordEval({ pages }, check ? !failed : undefined);
+  if (failed) process.exitCode = 1;
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

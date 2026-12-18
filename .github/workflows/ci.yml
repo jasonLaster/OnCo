@@ -38,6 +38,12 @@ jobs:
         run: npx tsx scripts/freshness.ts --check
         env:
           FRESHNESS_LIMIT: 25
+      - uses: ./.github/actions/eval-receipts
+        if: always()
+        continue-on-error: true
+        with:
+          site: ${{ vars.ONCO_EVAL_SITE }}
+          token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
 
   # A full export took 17m43s and tests took over 11 minutes: running both serially
   # exceeded the 30-minute job window. Keep the limits and run independent work in parallel.
@@ -52,6 +58,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: ./.github/actions/eval-receipts
+        if: always()
+        continue-on-error: true
+        with:
+          site: ${{ vars.ONCO_EVAL_SITE }}
+          token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
 
   # Preserve the existing required status, including when either dependency fails or is cancelled.
   check:

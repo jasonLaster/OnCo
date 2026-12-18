@@ -1,8 +1,12 @@
 /** npx tsx scripts/reasoning/eval-multicancer-specialty.ts [--strict] [--json] */
+import { recordEval } from "../evals/capture";
 import { axes, failureKey, runSpecialtyEval } from "../../src/lib/reasoning/eval-multicancer-specialty";
 
 const report = runSpecialtyEval();
 const pct = (p: number) => (100 * p).toFixed(1) + "%";
+const failedGate = report.overall.criticalSafetyMisses || report.overall.unexpectedFailures ||
+    (process.argv.includes("--strict") && !report.strictPass);
+recordEval(report, !failedGate);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
@@ -28,5 +32,4 @@ if (process.argv.includes("--json")) {
   }
   if (report.staleGaps.length) console.log("Stale or changed gap declarations", report.staleGaps);
 }
-if (report.overall.criticalSafetyMisses || report.overall.unexpectedFailures ||
-    (process.argv.includes("--strict") && !report.strictPass)) process.exitCode = 1;
+if (failedGate) process.exitCode = 1;

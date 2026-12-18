@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useConvexConnectionState, useQuery } from "convex/react";
 import {
   BookOpen,
+  ChartNoAxesCombined,
   CircleAlert,
   GitFork,
   Layers3,
@@ -29,9 +30,11 @@ import { Ask } from "./Ask";
 import { Slices } from "./Slices";
 import { Conflicts } from "./Evidence";
 import { Ingest } from "./Ingest";
+import { Evals } from "./Evals";
 import { Editions, RevisionDrawer } from "./Editions";
 
 const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
+const evalUrl = import.meta.env.VITE_EVAL_CONVEX_URL || url;
 const tabs = [
   ["", "Overview", LayoutGrid],
   ["catalog", "Catalog", BookOpen],
@@ -41,6 +44,7 @@ const tabs = [
   ["conflicts", "Conflicts", CircleAlert],
   ["ingest", "Ingest", Workflow],
   ["editions", "Editions", Layers3],
+  ["evals", "Evals", ChartNoAxesCombined],
 ] as const;
 
 function Header({ page }: { page: Page }) {
@@ -90,7 +94,9 @@ function focusSearch() {
   field?.select();
 }
 function DataView({ route }: { route: Route }) {
-  const data = useQuery(api.overview, {});
+  const isEval = route.page === "evals";
+  const activeUrl = isEval ? evalUrl : url;
+  const data = useQuery(api.overview, isEval ? "skip" : {});
   const { isWebSocketConnected: connected } = useConvexConnectionState();
   const [waiting, setWaiting] = useState(false);
   useEffect(() => {
@@ -116,11 +122,13 @@ function DataView({ route }: { route: Route }) {
       {waiting && !connected && (
         <div role="alert" className="warn line">
           <WifiOff size={18} />
-          Disconnected from Convex at {url}. Retrying automatically.{" "}
+          Disconnected from Convex at {activeUrl}. Retrying automatically.{" "}
           {data ? "Displayed data may be stale." : "Check the backend and VITE_CONVEX_URL."}
         </div>
       )}
-      {!data ? (
+      {isEval ? (
+        <Evals key={id} id={id} params={params} />
+      ) : !data ? (
         !waiting && <Skeleton />
       ) : (
         <>
@@ -157,7 +165,7 @@ function DataView({ route }: { route: Route }) {
   );
 }
 
-class QueryBoundary extends Component<{ children: ReactNode }> {
+class QueryBoundary extends Component<{ children: ReactNode; address: string }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -167,7 +175,7 @@ class QueryBoundary extends Component<{ children: ReactNode }> {
       return (
         <Empty>
           <h2>Couldn’t load this view</h2>
-          <p>Check that the explorer queries are available at {url}.</p>
+          <p>Check that the explorer queries are available at {this.props.address}.</p>
           <button onClick={() => location.reload()}>Retry</button>
         </Empty>
       );
@@ -175,7 +183,7 @@ class QueryBoundary extends Component<{ children: ReactNode }> {
   }
 }
 
-function App() {
+function App({ client, evalClient }: { client: ConvexReactClient; evalClient: ConvexReactClient }) {
   const route = useRoute();
   useEffect(() => {
     migrateLegacyHash();
@@ -217,9 +225,11 @@ function App() {
     <>
       <Header page={route.page} />
       <main className="shell">
-        <QueryBoundary key={route.page}>
-          <DataView route={route} />
-        </QueryBoundary>
+        <ConvexProvider client={route.page === "evals" ? evalClient : client}>
+          <QueryBoundary key={route.page} address={route.page === "evals" ? evalUrl : url}>
+            <DataView key={route.page === "evals" ? "evals" : "explorer"} route={route} />
+          </QueryBoundary>
+        </ConvexProvider>
       </main>
     </>
   );
@@ -227,11 +237,8 @@ function App() {
 const root = createRoot(document.getElementById("root")!);
 try {
   const client = new ConvexReactClient(url);
-  root.render(
-    <ConvexProvider client={client}>
-      <App />
-    </ConvexProvider>,
-  );
+  const evalClient = evalUrl === url ? client : new ConvexReactClient(evalUrl);
+  root.render(<App client={client} evalClient={evalClient} />);
 } catch {
   root.render(<Empty>Invalid Convex address. Check VITE_CONVEX_URL and restart Vite.</Empty>);
 }

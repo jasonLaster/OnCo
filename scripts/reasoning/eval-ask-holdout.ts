@@ -2,6 +2,7 @@
  * npx tsx scripts/reasoning/eval-ask-holdout.ts [--verify-gold] [--jats-dir DIR] [--check] [--verbose] [--json]
  * Frozen before observing Ask on 785b8b319. Keep this set out of development.
  */
+import { recordEval } from "../evals/capture";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -272,6 +273,7 @@ async function main() {
   const report = summarize(scores);
   const { floors, stratumFloors } = file;
   const belowFloor = regressions(report, file);
+  recordEval({ ...report, floors, stratumFloors, belowFloor, scores, selfCheck });
   if (values.json) console.log(JSON.stringify({ ...report, floors, stratumFloors, belowFloor, scores, selfCheck }, null, 2));
   else {
     for (const s of scores) {

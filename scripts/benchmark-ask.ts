@@ -16,6 +16,7 @@
  *   npx tsx scripts/benchmark-ask.ts            summary tables
  *   npx tsx scripts/benchmark-ask.ts --show     also print every "after" answer
  */
+import { recordEval } from "./evals/capture";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { benchmark, scoreAnswer, type Scored } from "../src/data/benchmark";
@@ -112,6 +113,10 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
       results: n2After,
     },
   };
+  recordEval({ summary, results: bAfter.map((r, i) => ({ ...r, question: benchmark[i].question })),
+    natural: { ...natural, results: nAfter.map((r, i) => ({ ...r, question: askEval[i].question })),
+      second: { ...natural.second, results: n2After.map((r, i) => ({ ...r, question: askEvalNew[i].question })) } },
+    bBefore, bNoPairs, nBefore, n2Before });
   writeFileSync(join(out, "ask-natural", `${date}.json`), JSON.stringify(natural, null, 1));
 
   console.log(`\nAsk OnCo evaluation, ${date}`);

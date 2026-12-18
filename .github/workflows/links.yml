@@ -34,6 +34,15 @@ jobs:
       # the next step labels it for review, so a red snapshot waits for a person instead of landing on main.
       - id: gates
         uses: ./.github/actions/gates
+        with:
+          eval-site: ${{ vars.ONCO_EVAL_SITE }}
+          eval-token: ${{ github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
+      - uses: ./.github/actions/eval-receipts
+        if: always() && steps.gates.outcome != 'success'
+        continue-on-error: true
+        with:
+          site: ${{ vars.ONCO_EVAL_SITE }}
+          token: ${{ github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
       - uses: peter-evans/create-pull-request@v7
         id: cpr
         with:

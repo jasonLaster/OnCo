@@ -6,10 +6,13 @@
  * it counts against the score, as headroom. A soft check (sentence length, schema words) scores and does not gate.
  * --strict exits nonzero on any failure that is neither a known gap nor soft.
  */
+import { recordEval } from "../evals/capture";
 import { runEvalV6 } from "../../src/lib/reasoning/eval-v6-trajectories";
 
 const report = runEvalV6();
 const failed = report.checks.filter(c => !c.pass);
+const failedGate = report.unexpectedFailures > 0;
+recordEval(report, process.argv.includes("--strict") ? !failedGate : undefined);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
@@ -29,4 +32,4 @@ if (process.argv.includes("--json")) {
   }
   if (verbose) for (const c of report.checks.filter(x => x.pass)) console.log(`  ok   T${c.trajectory} [${c.axis}] ${c.name}: ${c.detail}`);
 }
-if (process.argv.includes("--strict") && report.unexpectedFailures > 0) process.exitCode = 1;
+if (process.argv.includes("--strict") && failedGate) process.exitCode = 1;

@@ -4,6 +4,7 @@
  *
  *   npx tsx scripts/reasoning/check-freshness-ratchet.ts [--json] [--strict-all-fields]
  */
+import { recordEval } from "../evals/capture";
 import { realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -135,6 +136,7 @@ function isCliEntrypoint(metaUrl: string): boolean {
 
 if (isCliEntrypoint(import.meta.url)) {
   const report = runFreshnessRatchet(undefined, undefined, process.argv.includes("--strict-all-fields"));
+  recordEval(report);
   if (process.argv.includes("--json")) {
     console.log(JSON.stringify(report, null, 2));
   } else if (report.ok) {

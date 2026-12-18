@@ -13,6 +13,7 @@
  * The score and checklist are defined in src/lib/reasoning/ingestion-yield.ts; the workflow that raises it is
  * docs/INGESTION-WORKFLOW.md.
  */
+import { recordEval } from "../evals/capture";
 import { readFileSync } from "node:fs";
 import { compareYield, yieldChange } from "./yield-baseline";
 import { argumentData, argumentGraph } from "../../src/data/reasoning";
@@ -68,6 +69,7 @@ function summary(r: YieldReport): string {
 }
 
 if (flag("--scores-json")) {
+  recordEval({ scores: Object.fromEntries(report.papers.map(p => [p.pmid, p.score])) });
   console.log(JSON.stringify({ scores: Object.fromEntries(report.papers.map(p => [p.pmid, p.score])) }));
 } else if (flag("--coverage")) {
   const original = argumentGraph();
@@ -95,11 +97,14 @@ if (flag("--scores-json")) {
       coverage: publication ? coverage(publication) : null, links,
       claimsReviewed: grades.length, changedGrades: grades.filter(g => JSON.stringify(g.before) !== JSON.stringify(g.after)) };
   });
+  recordEval({ coverage: papers.map(p => ({ pmid: p.pmid, status: p.status, legacyScore: p.legacyScore,
+    claimsReviewed: p.claimsReviewed, changedGrades: p.changedGrades.length, coverage: p.coverage })) });
   console.log(JSON.stringify(papers, null, json ? undefined : 2));
 } else if (value("--paper")) {
   const pmid = value("--paper")!;
   const p = report.papers.find(x => x.pmid === pmid);
   const change = baseline ? compareYield(pmid, p?.score, JSON.parse(readFileSync(baseline, "utf8"))) : undefined;
+  recordEval(p ? { ...p, ...change } : { pmid, extracted: false, ...change });
   const suffix = change ? "\n" + yieldChange(change) : "";
   if (!p) {
     const miss = inputs.papers.find(x => x.pmid === pmid);
@@ -110,13 +115,19 @@ if (flag("--scores-json")) {
   const s = report.bySlice.find(x => x.slice === value("--slice"));
   const ps = report.papers.filter(p => p.slices.includes(value("--slice")!)).sort((a, b) => a.score - b.score);
   if (!s) { console.error(`unknown slice ${value("--slice")}; known: ${report.bySlice.map(x => x.slice).join(", ")}`); process.exit(2); }
+  recordEval({ ...s, papers: ps });
   console.log(json ? JSON.stringify({ ...s, papers: ps }, null, 1) : [`${value("--slice")}: ${s.score}/100 over ${s.papers} papers`, ...ps.map(row)].join("\n"));
 } else if (flag("--candidates")) {
   const candidates = ingestionCandidates(inputs, report);
+  recordEval({ candidates });
   console.log(json ? JSON.stringify(candidates) : candidates.map(p => p.pmid + "\t" + p.queue).join("\n"));
 } else if (value("--top-backfill")) {
   const top = topBackfill(report, Number(value("--top-backfill")) || 30);
+  recordEval({ top });
   console.log(json ? JSON.stringify(top, null, 1) : [`Top ${top.length} under-extracted high-impact papers (impact x missing yield):`, ...top.map((p, i) => `${String(i + 1).padStart(2)}. value ${String(p.backfillValue).padStart(5)} ${row(p)}\n      ${p.gaps.slice(0, 3).join(" | ")}`)].join("\n"));
 } else {
+  recordEval({ corpusScore: report.corpusScore, citedScore: report.citedScore, papers: report.papers.length,
+    results: report.papers.reduce((n, p) => n + p.resultsCount, 0), debt: report.debt, bySlice: report.bySlice,
+    itemCoverage: report.itemCoverage, unextractedTrialPapers: report.unextractedTrialPapers.length });
   console.log(json ? JSON.stringify({ corpusScore: report.corpusScore, citedScore: report.citedScore, papers: report.papers.length, debt: report.debt, bySlice: report.bySlice, itemCoverage: report.itemCoverage, unextractedTrialPapers: report.unextractedTrialPapers.length }, null, 1) : summary(report));
 }

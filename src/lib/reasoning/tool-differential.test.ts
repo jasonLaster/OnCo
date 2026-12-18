@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import { AUDITED_DECISION_TOOLS, type Answers, type DecisionTool, type ToolCard } from "@/lib/decision-tools";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
@@ -9,7 +10,9 @@ import {
 } from "./tool-differential";
 
 const g = argumentGraph();
+const recordDifferential = testMeasurement("diff-tools");
 const all = diffAllDecisionTools(g);
+recordDifferential(all, !all.mismatches && !all.vectorsWithMismatch);
 const report = (toolId: string): ToolDiffReport => all.tools.find(t => t.toolId === toolId)!;
 const tool = (id: string) => AUDITED_DECISION_TOOLS.find(t => t.id === id)!;
 

@@ -1,9 +1,14 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { beforeAll, describe, expect, it } from "vitest";
 import { agents } from "@/data/interactions";
 import { runEvalV8, type V8Report } from "./eval-v8-clinical-blindspots";
 
 let report: V8Report;
-beforeAll(() => { report = runEvalV8(); }, 300_000);
+beforeAll(() => {
+  const recordResult = testMeasurement("v8");
+  report = runEvalV8();
+  recordResult(report);
+}, 300_000);
 
 function observations(id: string) {
   const probe = report.probes.find(p => p.id === "v8-" + id);

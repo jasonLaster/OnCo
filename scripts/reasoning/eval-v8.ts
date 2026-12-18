@@ -1,9 +1,12 @@
 /** npx tsx scripts/reasoning/eval-v8.ts [--json] [--strict]
  * Strict mode requires every clinical probe to pass, including declared gaps.
  */
+import { recordEval } from "../evals/capture";
 import { runEvalV8 } from "../../src/lib/reasoning/eval-v8-clinical-blindspots";
 
 const report = runEvalV8();
+const failedGate = report.unexpectedFailures || (process.argv.includes("--strict") && report.passed !== report.total);
+recordEval(report, !failedGate);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
@@ -19,4 +22,4 @@ if (process.argv.includes("--json")) {
   }
   console.log(`${report.passed}/${report.total} probes (${report.compositePct.toFixed(1)}%), ${report.knownGaps} known gaps, ${report.unexpectedFailures} unexpected failures`);
 }
-if (report.unexpectedFailures || (process.argv.includes("--strict") && report.passed !== report.total)) process.exitCode = 1;
+if (failedGate) process.exitCode = 1;

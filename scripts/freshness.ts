@@ -14,6 +14,7 @@
  *
  * Run: npx tsx scripts/freshness.ts [--check]
  */
+import { recordEval } from "./evals/capture";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
@@ -73,6 +74,7 @@ export function runFreshness(now = new Date(), limit = Number(process.env.FRESHN
 if (process.argv[1]?.endsWith("freshness.ts")) {
   const check = process.argv.includes("--check");
   const f = runFreshness();
+  recordEval(f);
   const out = join(process.cwd(), "public");
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "freshness.json"), JSON.stringify(f, null, 0));
@@ -82,6 +84,6 @@ if (process.argv[1]?.endsWith("freshness.ts")) {
     console.error(`freshness: FAIL, ${f.criticalStale} critical stale records exceed the limit of ${f.limit}. Re-check the oldest records (asOf) or raise FRESHNESS_LIMIT deliberately.`);
     for (const s of f.stale.filter((s) => s.critical).slice(0, 20)) console.error(`  ${s.kind} ${s.id} asOf ${s.asOf} (${s.over} days over the ${s.sla} SLA)`);
     for (const c of f.calendarStale.slice(0, 10)) console.error(`  calendar ${c.date} ${c.title} (${c.days} days ago)`);
-    process.exit(1);
+    process.exitCode = 1;
   }
 }

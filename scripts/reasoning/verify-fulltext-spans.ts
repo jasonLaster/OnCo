@@ -9,6 +9,7 @@
  * Supplement checks need poppler's pdftotext; without it the run stops and names the missing tool. --no-supplement
  * skips the supplement step (the Modal image has no pdftotext), leaving every appendix span a lead.
  */
+import { recordEval, runKey } from "../evals/capture";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -414,11 +415,12 @@ async function main() {
   if (trace) {
     const dir = resolve(homedir(), ".onco-modal", "span-traces");
     mkdirSync(dir, { recursive: true, mode: 0o700 });
-    const payload = JSON.stringify({ strict: !!strict, supplements: !noSupplement, cloudFirst: !!cloudFirst, totals, checks });
+    const payload = JSON.stringify({ runKey, strict: !!strict, supplements: !noSupplement, cloudFirst: !!cloudFirst, totals, checks });
     const hash = createHash("sha256").update(JSON.stringify(checks)).digest("hex");
     writeFileSync(resolve(dir, Date.now() + "-" + hash + ".json"), payload + "\n", { mode: 0o600, flag: "wx" });
     console.error("Span receipt", hash);
   }
+  recordEval({ strict: !!strict, supplements: !noSupplement, cloudFirst: !!cloudFirst, totals, checks });
   if (json) console.log(JSON.stringify({ strict: !!strict, supplements: !noSupplement, totals, checks }, null, 2));
   else console.log(JSON.stringify(totals));
   if (strict && (!totals.spans || totals.matched !== totals.spans)) process.exitCode = 1;

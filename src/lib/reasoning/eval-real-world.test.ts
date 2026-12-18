@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
@@ -29,7 +30,9 @@ const baseline = [
   ["11", "11111111", "1111111", "111"], // Q15
 ];
 
+const recordResult = testMeasurement("real-world");
 const report = runRealWorldEval();
+recordResult(report);
 describe("Real-world clinical questions", () => {
   it("uses only in-scope, schema-checked breast cancer archetypes and explicit positive and negative controls", () => {
     expect(realWorldCases.map(c => c.id)).toEqual(Array.from({ length: 15 }, (_, i) => "Q" + (i + 1)));

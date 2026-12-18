@@ -51,4 +51,15 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   return Response.json(await ctx.runMutation(anyApi.mirror[op], args));
 })});
 router.route({path:"/evidence", method:"POST", handler:evidence});
+// Eval writers do not need the mirror credential (which can also promote evidence).
+router.route({ path: "/evals", method: "POST", handler: httpAction(async (ctx, request) => {
+  const token = process.env.ONCO_EVAL_TOKEN;
+  if (!token || token.length < 32 || await hash(request.headers.get("authorization") ?? "") !== await hash("Bearer " + token)) {
+    return new Response(null, { status: 401 });
+  }
+  const { op, args } = await request.json();
+  if (["read", "fingerprints", "verifyBlobs"].includes(op)) return Response.json(await ctx.runQuery(anyApi.evals[op], args));
+  if (!["put", "register", "record", "exclude", "testRuns", "sources"].includes(op)) return new Response(null, { status: 400 });
+  return Response.json(await ctx.runMutation(anyApi.evals[op], args));
+}) });
 export default router;

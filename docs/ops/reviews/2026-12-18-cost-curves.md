@@ -384,3 +384,25 @@ restore. It is also in the owner's list in case the deployment needs the owner's
 **Biggest open opportunity:** for now, restoring the hosted deployment, which is every reader's content. After that,
 failed-job dollars (28.8% of the week). The two-hourly live check should call `explorer:overview` as well as fetching
 the build id; that is the proposal in the feedback item. No new threads were launched.
+
+## Delta, 18 December 16:07 UTC
+
+| Curve | 12:40 run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Hosted Convex calls that succeed (overview, entity search, claim search, AI parse) | 0 of 13 | 5 of 5 | up: restored |
+| AI search fallbacks on the TNBC pembrolizumab question | 10 of 10 hard errors | 0 of 2, parsed by the model with 4 filters | restored |
+| `onco.jlast.io` shell and `/build-id.txt` | 200, `2b21bf950` | 200, `2b21bf950`, 5 data commits behind `main` | flat |
+| `--check` regressions | 4 | the same 4, same values | flat |
+| Full-suite runs | 0 | 0 | at target |
+| Open ops feedback | 2 open, 3 in progress | 2 open, 4 in progress | outage item moved to in progress |
+
+**The hosted deployment is serving again.** It was disabled at 11:34 UTC for exceeding the free plan's limits, as
+the coordinator found in the deployment's logs, and was last seen down at 15:07 UTC. The offline ops queue flushed
+once the store answered. Explorer claim search's read volume was the main contributor. The cut for it (`b009150e1`,
+about 22% fewer documents read) is on `main` but not yet deployed. The coordinator has been asked to deploy it and run
+the Explorer sync now, and to report the bytes read afterwards. The feedback item (`fb-5b80f777`) stays in progress
+until that deploy is verified.
+
+**Biggest open opportunity:** keeping the deployment under its plan's read limits, since another disable would again
+take away every reader's content. After that, failed-job dollars (44% of the trailing three days), which wait on the
+owner's choice about the reasoning evaluation. No new threads were launched.

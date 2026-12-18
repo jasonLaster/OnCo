@@ -428,6 +428,16 @@ npx tsx $L merge --pool <pool> --commit <integration sha> --dropped <pmid,...> -
 npx tsx $L report --wave <id>
 ```
 
+Brief pools only with the text `plan` prints, and record and merge every pool before the wave's integration suite
+runs. `scripts/reasoning/ingestion-ledger.test.ts` fails when a pool registered in
+`src/data/reasoning/ingestion-pools.ts` has no assign, run or merge event, and `report` names those pools. Waves 75 to
+77 (pools 433 to 441) were briefed by hand through `delegate_task` and merged without the ledger, and nothing failed.
+If a wave has already merged without its events, rebuild them through the same commands with `--reconstructed --at
+<original time>`. Take each time from a primary source: the delegation, the worker commit or the merge commit. Run
+`plan` once per pool with `--pmids` and `--base`, and use `disposition --reason failed --branch --worktree` for an
+attempt that produced no commit. These events carry `reconstructed` with the date they were rebuilt. They have no
+`sources` or `briefHash`, so they get no verified-result credit.
+
 The helper accepts `--known-json scripts/known.json` for previously recorded counts or failure IDs on that
 base, for example `{"lint":0,"lineage":["example-id"]}`. Supply only public findings. Omitted checks are unknown.
 The planner checks the snapshot’s base SHA before assigning papers and includes its path in each brief.
@@ -449,7 +459,12 @@ An assignment records the XML SHA-256 and counts of tables and listed supplement
 Use a single coordinator to assign unique pools and replace workers only when a slot opens.
 
 The pool brief is short on purpose because whatever a worker prints is re-sent
-on every later step. In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
+on every later step. Send the brief without the planner’s `===== POOL … =====` separator.
+The instructions come first so providers can cache the same prefix across pools. Only the final block
+varies by pool, wave, base commit, papers and baseline. `briefHash` identifies the template before substitution,
+so `report` keeps different versions separate.
+
+In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
 input tokens, 98.7 per cent of them cached, with peak context near the 258,000-token window, 455,000 input tokens per
 result, and 5.5 per cent of commands failing; six PMIDs went to more than one pool. Those are the numbers to beat.
 Compare each wave's `report` medians with the last wave on the same provider before changing the process again: `report`

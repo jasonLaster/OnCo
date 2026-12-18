@@ -1,0 +1,1453 @@
+{
+ "35849877": [
+  {
+   "id": "p449-wgs-onlabel-approved",
+   "cohort": "p449-wgs",
+   "kind": "reported-percentage",
+   "endpoint": "Tumours with a biomarker for an approved drug in the same cancer type (on-label)",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, by dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "Cutaneous melanoma",
+     "percent": 28.8,
+     "denominator": 97
+    },
+    {
+     "group": "Oesophageal adenocarcinoma",
+     "percent": 13.3,
+     "denominator": 45
+    },
+    {
+     "group": "High-grade serous ovarian cancer",
+     "percent": 11.8,
+     "denominator": 76
+    },
+    {
+     "group": "Breast cancer from TCGA",
+     "percent": 26.5,
+     "denominator": 98
+    },
+    {
+     "group": "Lung adenocarcinoma",
+     "percent": 22.2,
+     "denominator": 9
+    },
+    {
+     "group": "Familial breast cancer",
+     "percent": 13,
+     "denominator": 77
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "In the cutaneous melanoma, oesophageal, ovarian, breast, lung adenocarcinoma and familial breast cancer datasets, 28.8%, 13.3%, 11.8%, 26.5%, 22.2% and 13% of cases, respectively, contained biomarkers that indicate cancer-specific on-label prescriptions (Figure 2A)."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "endpointDefinition": "Somatic driver alterations that the Cancer Genome Interpreter or OncoKB link to sensitivity to a drug with FDA or NCCN approval in that cancer type."
+  },
+  {
+   "id": "p449-wgs-offlabel-approved-additional",
+   "cohort": "p449-wgs",
+   "kind": "reported-percentage",
+   "endpoint": "Additional tumours with a biomarker for a drug approved only in another cancer type (off-label)",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, by dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "Cutaneous melanoma",
+     "percent": 12,
+     "denominator": 97
+    },
+    {
+     "group": "Lung adenocarcinoma",
+     "percent": 11.1,
+     "denominator": 9
+    },
+    {
+     "group": "Oesophageal adenocarcinoma",
+     "percent": 8.9,
+     "denominator": 45
+    },
+    {
+     "group": "High-grade serous ovarian cancer",
+     "percent": 6.6,
+     "denominator": 76
+    },
+    {
+     "group": "Breast cancer from TCGA",
+     "percent": 6.1,
+     "denominator": 98
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "When off-label drugs were considered, an additional 12%, 11.1%, 8.9%, 6.6% and 6.1% of cutaneous melanoma, lung adenocarcinoma, oesophageal cancer, ovarian cancer and breast cancer cases, respectively, contained biomarkers for targeted therapies."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "endpointDefinition": "Share added to the on-label share when approved drugs from other cancer types are counted. The figure legend states that off-label allocations are additive to on-label ones."
+  },
+  {
+   "id": "p449-wgs-erbb2-amplification",
+   "cohort": "p449-wgs",
+   "kind": "reported-percentage",
+   "endpoint": "ERBB2 amplification",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, breast cancer datasets",
+   "analysisUnit": "tumours",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "Breast cancer from TCGA",
+     "percent": 26.5,
+     "denominator": 98
+    },
+    {
+     "group": "Familial breast cancer",
+     "percent": 13,
+     "denominator": 77
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "We found ERBB2 amplification in 26.5% of breast cancers and 13% of familial breast cancers"
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "biomarker": "ERBB2 amplification",
+   "sourceConflict": {
+    "location": "Patients and methods, The Cancer Genome Interpreter and repurposing analyses",
+    "text": "Somatic SNVs, indels and CNAs with CN ≥6 were considered as amplifications and those with CN <1 were considered homozygous deletions and were annotated using CGI.",
+    "note": "The Methods define amplification as a copy number of six or more. The Results describe the threshold as more than six copies with no correction for ploidy."
+   }
+  },
+  {
+   "id": "p449-wgs-mucosal-kit",
+   "cohort": "p449-wgs-mucosal",
+   "kind": "reported-percentage",
+   "endpoint": "KIT mutation predicting sensitivity to imatinib",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, mucosal melanoma dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "Mucosal melanoma",
+     "percent": 10.2,
+     "denominator": 49
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "Conversely, when factoring in putative approved off-label allocations, 16.3% of patients harboured a candidate target including 10.2% of mucosal melanoma cases containing KIT mutations, which confer sensitivity to imatinib (Figure 2A)."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "biomarker": "KIT mutation",
+   "endpointDefinition": "Off-label: the paper states that imatinib is approved only for gastrointestinal stromal tumours with oncogenic KIT mutations."
+  },
+  {
+   "id": "p449-wgs-mucosal-braf",
+   "cohort": "p449-wgs-mucosal",
+   "kind": "reported-percentage",
+   "endpoint": "BRAF mutation predicting sensitivity to BRAF inhibitors",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, mucosal melanoma dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "Mucosal melanoma",
+     "percent": 4.1,
+     "denominator": 49
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "In the mucosal melanoma dataset, 4.1% of patients had BRAF mutations, predicting sensitivity to BRAF inhibitors."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "biomarker": "BRAF mutation"
+  },
+  {
+   "id": "p449-wgs-pnet-tsc",
+   "cohort": "p449-wgs-pnet",
+   "kind": "reported-percentage",
+   "endpoint": "TSC1 or TSC2 mutation predicting sensitivity to everolimus",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, pancreatic neuroendocrine tumour dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "Pancreatic neuroendocrine tumour",
+     "percent": 3.3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "In the PNET dataset, 3.3% of cases harboured TSC1 or TSC2 mutations conferring sensitivity to the mammalian target of rapamycin (mTOR) inhibitor, everolimus, currently approved for renal angiomyolipomas and giant cell astrocytomas."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "biomarker": "TSC1 or TSC2 mutation",
+   "sourceConflict": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "pancreatic neuroendocrine tumour (PNET)21 (n = 93)",
+    "note": "The printed percentage does not correspond to a whole number of the 93 tumours in this dataset: 3 of 93 is 3.2%. The count is not printed, so no denominator is recorded."
+   }
+  },
+  {
+   "id": "p449-wgs-ovarian-trial-biomarker",
+   "cohort": "p449-wgs-ovarian",
+   "kind": "reported-percentage",
+   "endpoint": "Tumours with a biomarker for a drug in a clinical trial for the same cancer type",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, high-grade serous ovarian cancer dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "High-grade serous ovarian cancer",
+     "percent": 97,
+     "denominator": 76
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "Up to 97% of ovarian cancer patients harbour biomarkers for cancer-specific clinical trials, driven primarily by TP53 mutations."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "endpointDefinition": "Printed as “up to 97%”. Counts variant and drug pairs in early or late clinical trials, not approved treatments."
+  },
+  {
+   "id": "p449-wgs-pdac-kras-resistance",
+   "cohort": "p449-wgs-pdac",
+   "kind": "reported-percentage",
+   "endpoint": "KRAS mutation conferring resistance to anti-EGFR therapy",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, pancreatic ductal adenocarcinoma dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "assessment": "Somatic variants from whole-genome sequencing annotated with the Cancer Genome Interpreter",
+   "groups": [
+    {
+     "group": "Pancreatic ductal adenocarcinoma",
+     "percent": 89.5,
+     "denominator": 133
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "Resistance biomarkers primarily consisted of KRAS mutations, which confer resistance to anti-EGFR therapies, occurring in 89.5% of PDAC cases, and NRAS mutations in the melanoma datasets (Figure 2C, Supplementary Figure S2B, available at https://doi.org/10.1016/j.esmoop.2022.100540)."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   },
+   "biomarker": "KRAS mutation"
+  },
+  {
+   "id": "p449-wgs-oesophageal-ntrk1-fusion",
+   "cohort": "p449-wgs-oesophageal",
+   "kind": "event-count",
+   "endpoint": "NTRK1 fusion",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, oesophageal adenocarcinoma dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Oesophageal adenocarcinoma",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "In the oesophageal cancer dataset, one case was found to have an NTRK1 fusion, for which entrectinib and larotrectinib are now approved in a solid tumour-agnostic manner."
+   }
+  },
+  {
+   "id": "p449-wgs-oesophageal-fgfr2-fusion",
+   "cohort": "p449-wgs-oesophageal",
+   "kind": "event-count",
+   "endpoint": "FGFR2 fusion",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, oesophageal adenocarcinoma dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Oesophageal adenocarcinoma",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Off-label repurposing may offer benefits for patients in some tumour types",
+    "text": "One oesophageal cancer case harboured an FGFR2 fusion, predicting sensitivity to erdafitinib and pemigatinib, which are approved in cholangiocarcinoma and bladder cancers."
+   }
+  },
+  {
+   "id": "p449-wgs-wes-missed-variants",
+   "cohort": "p449-wgs",
+   "kind": "event-count",
+   "endpoint": "Actionable single-nucleotide or indel variants detected by whole-genome sequencing and not by in-silico whole-exome sequencing",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets",
+   "analysisUnit": "variants",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "In-silico whole-exome sequencing",
+     "events": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, The percentage of patients with an actionable variant identified by each platform",
+    "text": "In terms of actionable SNV and indel variants, WES identified all but three approved actionable markers detected by WGS. The three variants were of low pre-clinical evidence and consisted of a splice acceptor variant and two splice donor variants in MLL2 (Supplementary Table S4, available at https://doi.org/10.1016/j.esmoop.2022.100540)."
+   },
+   "endpointDefinition": "Whole-exome and panel results were simulated by filtering the whole-genome calls to each kit's target regions. The paper calls the three variants approved actionable markers in one sentence and of low pre-clinical evidence in the next."
+  },
+  {
+   "id": "p449-wgs-tmb-threshold-discordant",
+   "cohort": "p449-wgs",
+   "kind": "event-count",
+   "endpoint": "Tumour mutation burden above 10 mutations per megabase by whole-genome sequencing and below 10 by in-silico whole-exome sequencing and comprehensive panel",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, by dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    {
+     "group": "Oesophageal adenocarcinoma",
+     "events": 8
+    },
+    {
+     "group": "Cutaneous melanoma",
+     "events": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Prediction of TMB and MSI by WGS and in silico WES and panel sequencing",
+    "text": "Furthermore, when a threshold of 10 mutations/Mb was used, eight oesophageal cancer samples and nine cutaneous melanoma samples exhibited a TMB of >10 for WGS, while showing a TMB <10 for in silico WES and CGP (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2022.100540)."
+   },
+   "biomarker": "Tumour mutation burden"
+  },
+  {
+   "id": "p449-wgs-msi-wgs-high-wes-stable",
+   "cohort": "p449-wgs",
+   "kind": "event-count",
+   "endpoint": "Microsatellite instability-high by whole-genome sequencing and microsatellite-stable by in-silico whole-exome sequencing",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, familial breast cancer dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Familial breast cancer",
+     "events": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Prediction of TMB and MSI by WGS and in silico WES and panel sequencing",
+    "text": "MSI estimations were fairly concordant between WGS and WES (Supplementary Figure S3, available at https://doi.org/10.1016/j.esmoop.2022.100540), with the exception of two familial breast cancer cases, a PDAC case and a cutaneous melanoma that were classified as microsatellite-stable (MSS) by WES and MSI-high by WGS."
+   },
+   "biomarker": "Microsatellite instability",
+   "endpointDefinition": "The same sentence also names a pancreatic ductal adenocarcinoma case and a cutaneous melanoma with this discordance. It gives their counts in words without a numeral, so only the familial breast cancer count is recorded here."
+  },
+  {
+   "id": "p449-wgs-msi-wes-high-wgs-stable",
+   "cohort": "p449-wgs-oesophageal",
+   "kind": "event-count",
+   "endpoint": "Microsatellite instability-high by in-silico whole-exome sequencing and microsatellite-stable by whole-genome sequencing",
+   "endpointType": "biomarker",
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, oesophageal adenocarcinoma dataset",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Oesophageal adenocarcinoma",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Prediction of TMB and MSI by WGS and in silico WES and panel sequencing",
+    "text": "Conversely, there was only one oesophageal cancer case classified as MSI-H by WES and MSS by WGS."
+   },
+   "biomarker": "Microsatellite instability"
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Tumour mutation burden from whole-genome sequencing, all mutations",
+    "Tumour mutation burden from the in-silico comprehensive gene panel, all mutations"
+   ],
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, cutaneous melanoma dataset",
+   "analysisUnit": "tumours",
+   "coefficient": "not-stated",
+   "value": 0.98,
+   "direction": "positive",
+   "n": 97,
+   "biomarker": "Tumour mutation burden",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Prediction of TMB and MSI by WGS and in silico WES and panel sequencing",
+    "text": "We found that in tumour types with a high number of mutations, such as cutaneous melanoma, the correlation between WGS and the CGP was very strong (R = 0.98) (Figure 4C)."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   }
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Tumour mutation burden from whole-genome sequencing, all mutations",
+    "Tumour mutation burden from the in-silico comprehensive gene panel, all mutations"
+   ],
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, mesothelioma dataset",
+   "analysisUnit": "tumours",
+   "coefficient": "not-stated",
+   "value": 0.25,
+   "direction": "positive",
+   "n": 49,
+   "biomarker": "Tumour mutation burden",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Prediction of TMB and MSI by WGS and in silico WES and panel sequencing",
+    "text": "In particular, the mesothelioma (R = 0.25) and PDAC (R = 0.48) datasets showed poor agreeability between TMB estimated from WGS and CGP."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   }
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Tumour mutation burden from whole-genome sequencing, all mutations",
+    "Tumour mutation burden from the in-silico comprehensive gene panel, all mutations"
+   ],
+   "population": "Ramarao-Milne and colleagues, primary tumours with whole-genome sequencing in ten cancer datasets, pancreatic ductal adenocarcinoma dataset",
+   "analysisUnit": "tumours",
+   "coefficient": "not-stated",
+   "value": 0.48,
+   "direction": "positive",
+   "n": 133,
+   "biomarker": "Tumour mutation burden",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463385/",
+    "location": "Results, Prediction of TMB and MSI by WGS and in silico WES and panel sequencing",
+    "text": "In particular, the mesothelioma (R = 0.25) and PDAC (R = 0.48) datasets showed poor agreeability between TMB estimated from WGS and CGP."
+   },
+   "context": {
+    "location": "Patients and methods, Whole-genome datasets",
+    "text": "We compiled 10 WGS datasets with a total of 726 samples, comprising primary tumours from high-grade serous ovarian cancer14 (n = 76), familial breast cancer15 (n = 77), breast cancer from TCGA16 (n = 98), cutaneous melanoma17 (n = 97), mucosal melanoma18 (n = 49), pancreatic ductal adenocarcinoma (PDAC)19,20 (n = 133), pancreatic neuroendocrine tumour (PNET)21 (n = 93), oesophageal adenocarcinoma22 (n = 45), mesothelioma23 (n = 49) and lung adenocarcinoma (n = 9)"
+   }
+  }
+ ],
+ "39747503": [
+  {
+   "id": "p449-sp-conversion",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Conversion to multiport robotic or open surgery",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "During surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 0,
+     "denominator": 60,
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Conversion to alternative methods | 0 (0%)"
+   },
+   "contextHeader": {
+    "location": "Table 3",
+    "text": "Variables | N = 60"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Conversion to robotic multiport or open surgery was not required in any case."
+   }
+  },
+  {
+   "id": "p449-sp-intraoperative-ae",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Intraoperative adverse events",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "During surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 0,
+     "denominator": 60,
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Intraoperative adverse events | 0 (0%)"
+   },
+   "contextHeader": {
+    "location": "Table 3",
+    "text": "Variables | N = 60"
+   }
+  },
+  {
+   "id": "p449-sp-transfusion",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Intraoperative transfusion",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "During surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 0,
+     "denominator": 60,
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Intraoperative transfusion | 0 (0%)"
+   },
+   "contextHeader": {
+    "location": "Table 3",
+    "text": "Variables | N = 60"
+   }
+  },
+  {
+   "id": "p449-sp-icu",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Admission to intensive care after surgery",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "After surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 1,
+     "denominator": 60,
+     "percent": 1.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 4",
+    "text": "Number of patients admitted to ICU | 1 (1.7%)"
+   },
+   "contextHeader": {
+    "location": "Table 4",
+    "text": "Variables | N = 60"
+   },
+   "context": {
+    "location": "Results",
+    "text": "However, one patient (1.7%) experienced hypotension and was transferred to the intensive care unit (ICU) postoperatively due to a temporary drop in blood pressure from intraoperative bleeding."
+   }
+  },
+  {
+   "id": "p449-sp-reoperation-1m",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Unplanned procedure-related reoperation within 1 month",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "Within 1 month of surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 3,
+     "denominator": 60,
+     "percent": 5.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 4",
+    "text": "Unplanned procedure-related reoperations within 1-month postoperative a | 3 (5.0%)"
+   },
+   "contextHeader": {
+    "location": "Table 4",
+    "text": "Variables | N = 60"
+   },
+   "context": {
+    "location": "Table 4, footnote a",
+    "text": "aThree patients underwent reoperation for wound debridement (n = 1) and the management of bleeding (n = 2)."
+   }
+  },
+  {
+   "id": "p449-sp-readmission-1m",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Unplanned procedure-related readmission within 1 month",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "Within 1 month of surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 0,
+     "denominator": 60,
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 4",
+    "text": "Unplanned procedure-related readmissions within 1-month postoperative | 0 (0%)"
+   },
+   "contextHeader": {
+    "location": "Table 4",
+    "text": "Variables | N = 60"
+   }
+  },
+  {
+   "id": "p449-sp-nsm-duration",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Duration of nipple-sparing mastectomy by the breast surgeon",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Duration of surgery",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "All patients",
+     "summary": {
+      "statistic": "median",
+      "value": 154.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 130.5,
+       "upper": 206.0
+      }
+     },
+     "n": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Duration of surgery: NSM performed by breast surgeon, median (IQR, min) | 154.0 (130.5–206.0)"
+   },
+   "contextHeader": {
+    "location": "Table 3",
+    "text": "Variables | N = 60"
+   }
+  },
+  {
+   "id": "p449-sp-nsm-duration-unilateral",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Duration of unilateral nipple-sparing mastectomy by the breast surgeon",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Duration of surgery",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "Unilateral surgery",
+     "summary": {
+      "statistic": "median",
+      "value": 150.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 122.8,
+       "upper": 181.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Duration of unilateral surgery, median (IQR, min) | 150.5 (122.8–181.0)"
+   },
+   "subgroup": {
+    "definition": "Unilateral surgery",
+    "basis": "received-treatment",
+    "containedIn": "p449-sp-nsm"
+   }
+  },
+  {
+   "id": "p449-sp-nsm-duration-bilateral",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Duration of bilateral nipple-sparing mastectomy by the breast surgeon",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Duration of surgery",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "Bilateral surgery",
+     "summary": {
+      "statistic": "median",
+      "value": 209.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 198.0,
+       "upper": 238.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Duration of bilateral surgery, median (IQR, min) | 209.0 (198.0–238.0)"
+   },
+   "subgroup": {
+    "definition": "Bilateral surgery",
+    "basis": "received-treatment",
+    "containedIn": "p449-sp-nsm"
+   }
+  },
+  {
+   "id": "p449-sp-robot-time",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Time using the robotic system",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Robotic procedure time",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "All patients",
+     "summary": {
+      "statistic": "median",
+      "value": 30.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 20.0,
+       "upper": 40.0
+      }
+     },
+     "n": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Robotic procedure time, median (IQR, min) | 30.0 (20.0–40.0)"
+   },
+   "contextHeader": {
+    "location": "Table 3",
+    "text": "Variables | N = 60"
+   }
+  },
+  {
+   "id": "p449-sp-reconstruction-duration",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Duration of reconstruction by the plastic surgeon",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Duration of surgery",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "All patients",
+     "summary": {
+      "statistic": "median",
+      "value": 133.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 80.0,
+       "upper": 255.0
+      }
+     },
+     "n": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Duration of surgery: reconstruction performed by plastic surgeon, median (IQR, min) | 133.0 (80.0–255.0)"
+   },
+   "contextHeader": {
+    "location": "Table 3",
+    "text": "Variables | N = 60"
+   },
+   "context": {
+    "location": "Results",
+    "text": "The duration of plastic surgery included the placement of the implants and autologous reconstructive surgery."
+   }
+  },
+  {
+   "id": "p449-sp-reconstruction-duration-unilateral",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Duration of unilateral reconstruction by the plastic surgeon",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Duration of surgery",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "Unilateral surgery",
+     "summary": {
+      "statistic": "median",
+      "value": 113.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 77.0,
+       "upper": 231.0
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Duration of unilateral surgery, median (IQR, min) | 113.0 (77.0–231.0)"
+   },
+   "subgroup": {
+    "definition": "Unilateral surgery",
+    "basis": "received-treatment",
+    "containedIn": "p449-sp-nsm"
+   }
+  },
+  {
+   "id": "p449-sp-reconstruction-duration-bilateral",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Duration of bilateral reconstruction by the plastic surgeon",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Duration of surgery",
+   "measureUnit": "minutes",
+   "groups": [
+    {
+     "group": "Bilateral surgery",
+     "summary": {
+      "statistic": "median",
+      "value": 301.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 243.5,
+       "upper": 376.8
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Duration of bilateral surgery, median (IQR, min) | 301.5 (243.5–376.8)"
+   },
+   "subgroup": {
+    "definition": "Bilateral surgery",
+    "basis": "received-treatment",
+    "containedIn": "p449-sp-nsm"
+   }
+  },
+  {
+   "id": "p449-sp-blood-loss",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Estimated blood loss during mastectomy",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Estimated blood loss",
+   "measureUnit": "mL",
+   "groups": [
+    {
+     "group": "All patients",
+     "summary": {
+      "statistic": "median",
+      "value": 10,
+      "relation": "less-than"
+     },
+     "n": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 3",
+    "text": "Estimated blood loss, median (mL) a | < 10"
+   },
+   "contextHeader": {
+    "location": "Table 3",
+    "text": "Variables | N = 60"
+   },
+   "context": {
+    "location": "Table 3, footnote a",
+    "text": "aValue represents an estimate as measuring the insignificant amount of blood loss was challenging. Blood loss at the time of reconstruction surgery is not included. Only blood loss during nipple areola skin-sparing mastectomy surgery was measured."
+   }
+  },
+  {
+   "id": "p449-sp-drain-removal",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Days from surgery to removal of the first drain",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Days to drain removal",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "All patients",
+     "summary": {
+      "statistic": "median",
+      "value": 5.0,
+      "spread": {
+       "type": "iqr",
+       "lower": 4.0,
+       "upper": 6.0
+      }
+     },
+     "n": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 4",
+    "text": "Days to drain removal, median (IQR, postoperative day) | 5.0 (4.0–6.0)"
+   },
+   "contextHeader": {
+    "location": "Table 4",
+    "text": "Variables | N = 60"
+   },
+   "context": {
+    "location": "Results",
+    "text": "This duration refers to the interval until the removal of the first drainage tubes inserted after surgery."
+   }
+  },
+  {
+   "id": "p449-sp-hospital-stay",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Length of hospital stay after surgery",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "measure": "Postoperative hospital stay",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "All patients",
+     "summary": {
+      "statistic": "median",
+      "value": 5.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 3.0,
+       "upper": 9.0
+      }
+     },
+     "n": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 4",
+    "text": "Duration (days) of postoperative hospital stay, median (IQR, postoperative day) | 5.5 (3.0–9.0)"
+   },
+   "contextHeader": {
+    "location": "Table 4",
+    "text": "Variables | N = 60"
+   }
+  },
+  {
+   "id": "p449-sp-hospital-stay-by-reconstruction",
+   "cohort": "p449-sp-nsm",
+   "kind": "continuous-summary",
+   "endpoint": "Length of hospital stay by type of reconstruction",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "measured-characteristic",
+   "measure": "Postoperative hospital stay",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "Direct-to-implant reconstruction",
+     "summary": {
+      "statistic": "median",
+      "value": 5
+     }
+    },
+    {
+     "group": "Deep inferior epigastric perforator flap reconstruction",
+     "summary": {
+      "statistic": "median",
+      "value": 7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Results",
+    "text": "The median length of hospitalization for patients who underwent direct-to-implant (DTI) and deep inferior epigastric perforator surgeries was 5 d and 7 d, respectively."
+   }
+  },
+  {
+   "id": "p449-sp-ae-1m",
+   "cohort": "p449-sp-nsm",
+   "kind": "observed-proportion",
+   "endpoint": "Patients with a postoperative adverse event within 1 month",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "Within 1 month of surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 12,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Results",
+    "text": "Also, postoperative AEs were observed in 12 patients within 1 month of undergoing surgery."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Medical records of 60 women aged ≥ 19 years who had undergone SP robot-assisted unilateral or bilateral NSM with immediate reconstruction between October 2020 and August 2021 were retrospectively analyzed."
+   },
+   "sourceConflict": {
+    "location": "Discussion",
+    "text": "In addition, AE occurred in 18.2% of the 60 patients who underwent RNSM with the Da Vinci SP system. … Twenty-five AEs were observed within 1 month of surgery; however, all patients recovered without experiencing major complications.",
+    "note": "Twelve of 60 patients is 20.0%. The printed 18.2% equals 12 of the 66 procedures. The Discussion also counts twenty-five adverse events within 1 month, while Table 6 lists 12."
+   }
+  },
+  {
+   "id": "p449-sp-nac-necrosis",
+   "cohort": "p449-sp-nsm",
+   "kind": "observed-proportion",
+   "endpoint": "Nipple-areolar complex necrosis within 1 month",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "Within 1 month of surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 5,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 6, AE type, 1-month follow-up",
+    "text": "NAC necrosis | 5 | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "Individuals with AEs | 1-month f/u | 6-month f/u"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Medical records of 60 women aged ≥ 19 years who had undergone SP robot-assisted unilateral or bilateral NSM with immediate reconstruction between October 2020 and August 2021 were retrospectively analyzed."
+   },
+   "endpointDefinition": "Clavien–Dindo grade I in two patients, grade II in one and grade IIIa in two."
+  },
+  {
+   "id": "p449-sp-haematoma",
+   "cohort": "p449-sp-nsm",
+   "kind": "observed-proportion",
+   "endpoint": "Haematoma within 1 month",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "Within 1 month of surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 6,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 6, AE type, 1-month follow-up",
+    "text": "Hematoma | 6 | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "Individuals with AEs | 1-month f/u | 6-month f/u"
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Medical records of 60 women aged ≥ 19 years who had undergone SP robot-assisted unilateral or bilateral NSM with immediate reconstruction between October 2020 and August 2021 were retrospectively analyzed."
+   },
+   "endpointDefinition": "Clavien–Dindo grade II in four patients and grade IIIb in two."
+  },
+  {
+   "id": "p449-sp-grade3-ae",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events of Clavien–Dindo grade III or higher",
+   "endpointType": "safety",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "Within 1 month of surgery",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "percent": 7.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Discussion",
+    "text": "Moreover, only 7.6% of patients experienced AEs of Clavien–Dindo grade III or higher, which required surgical intervention."
+   },
+   "sourceConflict": {
+    "location": "Discussion",
+    "text": "Among these patients, 7.6% received interventions beyond conservative treatment owing to the severity of AEs, and 3.0% required surgical intervention.",
+    "note": "The Discussion says in one sentence that 7.6% required surgical intervention and in another that 3.0% did. Table 6 lists three grade IIIa and two grade IIIb events at 1 month. Five events is 7.6% of the 66 procedures, not of the 60 patients, so no denominator is recorded."
+   }
+  },
+  {
+   "id": "p449-sp-recurrence",
+   "cohort": "p449-sp-nsm",
+   "kind": "reported-percentage",
+   "endpoint": "Recurrence during follow-up",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center",
+   "groupBasis": "single-group",
+   "assessment": "During the 36-month follow-up period",
+   "groups": [
+    {
+     "group": "Single-port robot-assisted nipple-sparing mastectomy",
+     "numerator": 1,
+     "denominator": 60,
+     "percent": 1.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 7",
+    "text": "Recurrence | 1 (1.7%)"
+   },
+   "contextHeader": {
+    "location": "Table 7",
+    "text": "Variables | N = 60"
+   },
+   "timeOrigin": "surgery",
+   "context": {
+    "location": "Results",
+    "text": "During the 36-month follow-up period, one patient (1.7%) experienced a recurrence. This patient, who was pT1mic, hormone receptor-negative, and HER2-positive at the time of robotic surgery, developed a microinvasive carcinoma with Paget’s disease of the nipple 12 months postoperatively, necessitating another operation (Table 7)."
+   }
+  },
+  {
+   "id": "p449-sp-nac-involvement-permanent",
+   "cohort": "p449-sp-nsm-procedures",
+   "kind": "reported-percentage",
+   "endpoint": "Nipple-areolar complex involvement on definitive histopathology",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center, counted by procedure with each side of a bilateral operation separate",
+   "groupBasis": "single-group",
+   "assessment": "Pathology of the mastectomy specimen",
+   "groups": [
+    {
+     "group": "Procedures",
+     "numerator": 1,
+     "denominator": 66,
+     "percent": 1.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 5",
+    "text": "NAC involvement (permanent) | 1 (1.5%)"
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "Variables | N = 66 procedures"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Frozen biopsy did not reveal nipple-areolar complex (NAC) involvement in any of the cases; however, definitive histopathology revealed NAC involvement in one case (1.5%). This patient underwent nipple resection."
+   }
+  },
+  {
+   "id": "p449-sp-nac-involvement-frozen",
+   "cohort": "p449-sp-nsm-procedures",
+   "kind": "reported-percentage",
+   "endpoint": "Nipple-areolar complex involvement on intraoperative frozen section",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center, counted by procedure with each side of a bilateral operation separate",
+   "groupBasis": "single-group",
+   "assessment": "Intraoperative frozen section of the subareolar margin",
+   "groups": [
+    {
+     "group": "Procedures",
+     "numerator": 0,
+     "denominator": 66,
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 5",
+    "text": "NAC involvement (frozen) | 0 (0%)"
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "Variables | N = 66 procedures"
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "All tumors underwent intraoperative subareolar resection-margin frozen biopsy.",
+    "note": "Table 5 reports frozen biopsy performed in 65 of 66 procedures (98.5%), not in all."
+   }
+  },
+  {
+   "id": "p449-sp-superficial-margin",
+   "cohort": "p449-sp-nsm-procedures",
+   "kind": "reported-percentage",
+   "endpoint": "Positive superficial margin on definitive histopathology",
+   "endpointType": "clinical",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center, counted by procedure with each side of a bilateral operation separate",
+   "groupBasis": "single-group",
+   "assessment": "Pathology of the mastectomy specimen",
+   "groups": [
+    {
+     "group": "Procedures",
+     "numerator": 1,
+     "denominator": 66,
+     "percent": 1.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 5",
+    "text": "Positive superficial margin c | 1 (1.5%)"
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "Variables | N = 66 procedures"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Definitive histopathology revealed a positive superficial margin in one (1.5%) patient. This patient received additional radiotherapy in addition to adjuvant treatment after surgery."
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Lee and colleagues, women who had Da Vinci SP single-port robot-assisted nipple-sparing mastectomy with immediate reconstruction for breast cancer at Asan Medical Center, patients with an adverse event",
+   "groupBasis": "repeated-measurement",
+   "groups": [
+    {
+     "group": "1-month follow-up",
+     "denominator": 12
+    },
+    {
+     "group": "6-month follow-up",
+     "denominator": 3
+    }
+   ],
+   "events": [
+    {
+     "term": "NAC necrosis, Clavien–Dindo grade I",
+     "counts": [
+      {
+       "group": "1-month follow-up",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "term": "Hematoma, Clavien–Dindo grade II",
+     "counts": [
+      {
+       "group": "1-month follow-up",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "term": "NAC necrosis, Clavien–Dindo grade II",
+     "counts": [
+      {
+       "group": "1-month follow-up",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "term": "Cellulitis, Clavien–Dindo grade II",
+     "counts": [
+      {
+       "group": "6-month follow-up",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "term": "Fluid collection, Clavien–Dindo grade II",
+     "counts": [
+      {
+       "group": "6-month follow-up",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "term": "NAC necrosis, Clavien–Dindo grade IIIa",
+     "counts": [
+      {
+       "group": "1-month follow-up",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "term": "Pneumothorax, Clavien–Dindo grade IIIa",
+     "counts": [
+      {
+       "group": "1-month follow-up",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "term": "Hematoma, Clavien–Dindo grade IIIb",
+     "counts": [
+      {
+       "group": "1-month follow-up",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "term": "NAC deformity, Clavien–Dindo grade IIIb",
+     "counts": [
+      {
+       "group": "6-month follow-up",
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696119/",
+    "location": "Table 6, Grade (Clavien–Dindo classification) block",
+    "text": "Grade I 2  NAC necrosis 2  Grade II 5 2 Hematoma 4  NAC necrosis 1  Cellulitis  1 Fluid collection  1 Grade IIIa 3  NAC necrosis 2  Pneumothorax 1  Grade IIIb 2 1 Hematoma 2  NAC deformity  1"
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 12 | N = 3"
+   }
+  }
+ ]
+}

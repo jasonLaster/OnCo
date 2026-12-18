@@ -62,4 +62,37 @@ export const papersIngestionPilot202612: PaperInput[] = [
     tags: ["europepmc-ingest", "ingestion-pilot"], trials: ["keynote-522"],
     registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03036488", url: "https://clinicaltrials.gov/study/NCT03036488", relation: "primary-study" }],
   }),
+  /*
+   * Added 17 December 2026. The claims pembrolizumab-asia-efs and pembrolizumab-asia-os, and four results in
+   * src/data/paper-results-backfill-2026-12.json, cited this paper by PubMed id without a paper record, so their proofs
+   * reported a dangling source. The PubMed id was resolved through Europe PMC and the DOI through Crossref. Both name
+   * this paper, and its abstract carries every figure those results quote. The record rests on the abstract alone,
+   * because Europe PMC's full-text service returned a server error when it was written.
+   */
+  {
+    ...p({
+      id: "paper-keynote-522-asia-updated-breast-2026",
+      name: "Pembrolizumab plus chemotherapy followed by pembrolizumab in participants in Asia with early triple-negative breast cancer: An updated subgroup analysis of the KEYNOTE-522 randomized clinical trial",
+      aka: ["KEYNOTE-522 Asia subgroup, updated analysis", "KEYNOTE-522 Asia overall survival"],
+      tldr: "With longer follow-up of the 216 people in KEYNOTE-522 who were enrolled in Asia, adding pembrolizumab to chemotherapy lowered the risk of recurrence or death (hazard ratio 0.43) and the risk of death (hazard ratio 0.41). At 5 years, 91.9 percent were alive with pembrolizumab and 81.1 percent with placebo. The group is small, so the intervals are wide.",
+      summary: "This updated subgroup analysis reports overall survival, updated event-free survival and safety for the 216 of 1,174 KEYNOTE-522 participants who were enrolled in Asia, at a data cutoff of 22 March 2024. Participants with newly diagnosed, high-risk, early-stage triple-negative breast cancer were randomized 2:1 to neoadjuvant pembrolizumab or placebo with chemotherapy, then adjuvant pembrolizumab or placebo after surgery.\n\nEvent-free survival events occurred in 18 of 136 participants (13.2 percent) given pembrolizumab with chemotherapy and 22 of 80 (27.5 percent) given placebo with chemotherapy (hazard ratio 0.43, 95% CI 0.23 to 0.81); 60-month event-free survival was 87.4 and 72.1 percent. Deaths were 12 of 136 (8.8 percent) and 16 of 80 (20.0 percent) (hazard ratio 0.41, 95% CI 0.19 to 0.86); 60-month overall survival was 91.9 and 81.1 percent. Treatment-related adverse events led to stopping treatment in 19 of 136 (14.0 percent) and 7 of 79 (8.9 percent).\n\nSource: the abstract on Europe PMC, read as raw text on 17 December 2026. The full text could not be read that day.",
+      journal: "The Breast", year: 2026, doi: "10.1016/j.breast.2026.104904", pmid: "42743832",
+      authors: "Park YH, Hui R, Im SA, et al.", paperType: "rct", studyRole: "updated-analysis", participants: 216,
+      findings: [
+        "Event-free survival: 18 of 136 events (13.2 percent) with pembrolizumab plus chemotherapy against 22 of 80 (27.5 percent) with placebo plus chemotherapy; hazard ratio 0.43 (95% CI 0.23 to 0.81); 60-month rate 87.4 against 72.1 percent.",
+        "Overall survival: 12 of 136 deaths (8.8 percent) against 16 of 80 (20.0 percent); hazard ratio 0.41 (95% CI 0.19 to 0.86); 60-month rate 91.9 against 81.1 percent.",
+        "Treatment-related adverse events led to stopping treatment in 19 of 136 (14.0 percent) with pembrolizumab plus chemotherapy and 7 of 79 (8.9 percent) with placebo plus chemotherapy.",
+      ],
+      whatItMeans: "This is the later look at the same Asia subgroup that the 2023 secondary analysis reported at an interim cut. With more follow-up, the direction is unchanged and matches the whole trial: fewer recurrences and fewer deaths with pembrolizumab. It supports using the same treatment in Asia. It does not show that the effect there is larger or smaller than elsewhere.",
+      caveats: [
+        "A regional subgroup of 216 of 1,174 randomized participants. The hazard ratios rest on 40 event-free survival events and 28 deaths, so their confidence intervals are wide.",
+        "The 2023 report of this subgroup (PubMed 37966841) states that no alpha was assigned to it and that its results are descriptive only.",
+        "Written from the abstract alone: follow-up time, PD-L1 subgroups and the full safety table are not recorded here.",
+      ],
+      links: [doi("Breast 2026", "10.1016/j.breast.2026.104904"), pubmed("42743832"), pmc("PMC13597290"), ct("NCT03036488")],
+      tags: ["europepmc-ingest", "ingestion-pilot"], trials: ["keynote-522"], journals: ["the-breast"],
+      registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03036488", url: "https://clinicaltrials.gov/study/NCT03036488", relation: "primary-study" }],
+    }),
+    asOf: "2026-12-17",
+  },
 ];

@@ -15,6 +15,9 @@ unless stated.
 | 16 Dec | $8.87 | $4.50 | 380 |
 | 17 Dec (part day) | $9.03 | $5.40 | 88 |
 
+- *Corrected in [cycle 2](2026-12-18-cost-curves.md):* the figures in this table group traces by their
+  directory names, which are in local time, eight hours behind UTC. By UTC day, 14 Dec was traced ($70.74 against
+  $75.84 billed) and 16 Dec matches billing (1.04). Only 17 Dec has a real gap, explained there.
 - 14 Dec was billed $75.84 with no local trace directories, as already recorded. 13 trace directories from 16 Dec have
   no `meta.json`, so a run can still die before it is traced.
 - For 16 and 17 Dec the traced estimate is about half of what Modal billed. The per-day attribution is not exact (trace
@@ -121,3 +124,27 @@ Content pages, `/status/` and `/ask/` serve 200. `/build-id.txt` returns 404, so
 | 7 | Write `build-id.txt` in whichever path now deploys the site | Live commit identifiable | Ship verification and search freshness checks work again |
 | 8 | Give PMID 42743832 a paper record (resolved and read first) or unwire the two claims | `proof.test.ts` failures | 1 to 0 |
 | 9 | Compare Gemini 4 Neon and Sonnet 5.5 on matched pools | Uncached tokens per verified result | Decide routing on evidence |
+
+## Delta, 18 Dec 02:15 UTC
+
+Five of the nine backlog items above landed on PR 571's branch within 30 minutes of being dispatched. Every Modal job
+since the last review was targeted: 49 jobs, no full-suite run.
+
+| Curve | Previous | Now | Direction |
+| --- | --- | --- | --- |
+| Full-suite Vitest runs since last review | 2 on 17 Dec | 0 | down |
+| Traced Modal $ for 17 Dec (cumulative) | 5.40 | 5.98 (+0.58 in 32 min) | rising within the day |
+| Failed-job $ for 17 Dec | not tracked | 4.64 of 5.98, almost all from the earlier full-suite shards | baseline |
+| Failed jobs since last review | n/a | 9 of 49, each a worker's ordinary iteration (a pool 444 validate failure, a pool 445 type error, tracker lint) | flat |
+| Ingestion ledger events | 1,026 | 1,056; Pools 433 to 441 rebuilt | up, as intended |
+| Ops writes waiting for the hosted store | 4 items | 198 queued writes (104 records, 88 restores, 6 status changes); store not configured | waits on owner |
+| onco.cc/build-id.txt | 404 | 404; the build fix is on the branch, not yet deployed | waits on deploy |
+
+Landed: `15f5dbada` (runner refuses full-suite runs), `0e1a597c4` (every build writes `build-id.txt`), `7f7910051`
+(one machine-wide ops queue), `414451f95` (paper record for PMID 42743832), `9f34738d1` (ledger rebuilt for Waves 75
+to 77; the ledger test now fails when a registered pool has no events), `bf7000c38` (residual-disease searches stop
+adding RCB filters). The trend tracker (`scripts/ops-trends.ts`) is still in progress. Wave 78 (Pools 442 to 444) is not
+merged yet, so it has no ledger events to check.
+
+Needs the owner: register hosted Convex credentials and deploy the restore operation so the queue drains; deploy so
+`build-id.txt` is served.

@@ -268,4 +268,12 @@ import { pool438 } from "./ingestion-backfill-pool438-w76-2026-12"; ingestionPoo
 import { pool439 } from "./ingestion-backfill-pool439-w77-2026-12"; ingestionPools.push(pool439);
 import { pool440 } from "./ingestion-backfill-pool440-w77-2026-12"; ingestionPools.push(pool440);
 import { pool441 } from "./ingestion-backfill-pool441-w77-2026-12"; ingestionPools.push(pool441);
+import { pool442 } from "./ingestion-backfill-pool442-w78-2026-12"; ingestionPools.push(pool442);
+import { pool443 } from "./ingestion-backfill-pool443-w78-2026-12"; ingestionPools.push(pool443);
+import { pool444 } from "./ingestion-backfill-pool444-w78-2026-12"; ingestionPools.push(pool444);
 import { pool446 } from "./ingestion-backfill-pool446-genomics-2026-12"; ingestionPools.push(pool446);
+import { pool445 } from "./ingestion-backfill-pool445-w79-2026-12"; ingestionPools.push(pool445);
+import { pool447 } from "./ingestion-backfill-pool447-biomarkers-2026-12"; ingestionPools.push(pool447);
+import { pool450 } from "./ingestion-backfill-pool450-biomarkers-2026-12"; ingestionPools.push(pool450);
+import { pool448 } from "./ingestion-backfill-pool448-surgery-2026-12"; ingestionPools.push(pool448);
+import { pool449 } from "./ingestion-backfill-pool449-w80-2026-12"; ingestionPools.push(pool449);

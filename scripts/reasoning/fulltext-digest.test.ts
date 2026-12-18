@@ -6,6 +6,7 @@ import { afterAll, expect, it } from "vitest";
 import { checkBatch } from "./fulltext-digest";
 import { verifyPaper } from "./verify-fulltext-spans";
 
+const orderHint = ". List locations separated by semicolons in fragment order. Keep prose in document order and table fragments last.";
 const xml = `<article><front><article-meta><article-id pub-id-type="pmid">123</article-id>
   <article-id pub-id-type="pmc">456</article-id></article-meta></front><body>
   <sec><title>Counts</title><p>Cases:   19&#x2009;346
@@ -93,9 +94,9 @@ it("checks abstract quotes only against the main JATS abstract and respects numb
     id: "quote-" + i, source: { section: "abstract", text, url: i === 0 ? undefined : url },
   }));
   expect(checkBatch({ "123": rows }, dir)).toEqual({ matched: 1, appendices: 0, problems: [
-    "quote-1: mismatch at abstract", "quote-2: mismatch at abstract", "quote-3: mismatch at abstract",
+    "quote-1: mismatch at abstract" + orderHint, "quote-2: mismatch at abstract" + orderHint, "quote-3: mismatch at abstract" + orderHint,
   ] });
-  expect(checkBatch({ "123": [rows[3]] }, cache).problems).toEqual(["quote-3: missing JATS abstract"]);
+  expect(checkBatch({ "123": [rows[3]] }, cache).problems).toEqual(["quote-3: missing JATS abstract at abstract" + orderHint]);
   expect(checkBatch({ "123": [rows[0]] }, dir).problems).toEqual(["quote-0: missing PMCID"]);
 });
 
@@ -110,7 +111,7 @@ it("rejects invented periods and silent omissions in supporting quotes", () => {
     sourceConflict: { location: "Methods", text: "Age 15 years (median). None withdrew." },
   };
   expect(checkBatch({ "123": [row] }, dir)).toEqual({ matched: 1, appendices: 0, problems: [
-    "study#context: mismatch at Methods", "study#sourceConflict: mismatch at Methods",
+    "study#context: mismatch at Methods" + orderHint, "study#sourceConflict: mismatch at Methods" + orderHint,
   ] });
   row.context.text = "Age 15 years (median). … None withdrew.";
   row.sourceConflict.text = "Age 15 years...None withdrew.";
@@ -118,7 +119,7 @@ it("rejects invented periods and silent omissions in supporting quotes", () => {
   row.sourceConflict.text = "Age 15 years...One withdrew.";
   row.context.text = "…";
   expect(checkBatch({ "123": [row] }, dir).problems).toEqual([
-    "study#context: empty quote", "study#sourceConflict[1]: mismatch at Methods",
+    "study#context: empty quote", "study#sourceConflict[1]: mismatch at Methods" + orderHint,
   ]);
 });
 
@@ -136,7 +137,7 @@ it("checks supporting spans at their own locations even when the result is in th
   row.sourceConflict.text = "Age 15 years.";
   row.context.text = "Age 15 years. … Histogram of counts.";
   expect(checkBatch({ "123": [row] }, dir).problems).toEqual([
-    "study#context[1]: in-figure at Figure 1 caption", "study#sourceConflict: mismatch at abstract",
+    "study#context[1]: in-figure at Figure 1 caption" + orderHint, "study#sourceConflict: mismatch at Abstract, Results" + orderHint,
   ]);
 });
 
@@ -303,4 +304,25 @@ it("shows both help forms without a PMID or cache", () => {
   expect(help("-h")).toBe(usage);
   for (const option of ["Usage:", "--pmid", "--pmcid", "--abstract", "--figures", "--grid", "--max-rows", "--json", "--check-batch", "--supplement", "--force-supplement"])
     expect(usage).toContain(option);
+});
+
+it("checks repeated fragments in mixed prose and table scopes without accepting a different table", () => {
+  const source = { section: "full-text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/", text: "Age 15 years." };
+  const check = (location: string, text: string) => checkBatch({ "123": [{ id: "study", source, context: { location, text } }] }, cache);
+  const cells = "Age | 19 | 346";
+  const prose = "Age 15 years.";
+  expect(check("Table 2; Methods", cells + " … 19 … " + prose)).toEqual({ matched: 4, appendices: 0, problems: [] });
+  expect(check("Table 2; Methods", cells + " … 19").matched).toBe(3);
+  expect(check("Table 2 and Methods", prose).matched).toBe(2);
+  expect(check("Methods, Table 2", cells).matched).toBe(2);
+  expect(check("Counts; Table 2", prose).problems).toEqual(["study#context: mismatch at Counts or Table 2" + orderHint]);
+  expect(check("Methods; Table 1", cells).problems).toEqual([
+    "study#context: mismatch at Methods or Table 1" + orderHint,
+  ]);
+  expect(check("Methods; Table 2", cells + " … " + prose).problems).toEqual([
+    "study#context[1]: mismatch at Table 2" + orderHint,
+  ]);
+  expect(check("Methods; Table 2", prose + " … " + cells + " … " + prose).problems).toEqual([
+    "study#context[2]: mismatch at Table 2" + orderHint,
+  ]);
 });

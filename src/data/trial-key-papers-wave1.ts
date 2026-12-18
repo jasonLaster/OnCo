@@ -147,7 +147,7 @@ export const trialKeyPapersWave1: Record<string, string[]> = {
   "nct02152631": ["paper-nct02152631-front-oncol-2020"],
   "nct02257736": ["paper-nct02257736-lancet-oncol-2021"],
   "nct02332668": ["paper-nct02332668-lancet-oncol-2020"],
-  "nct02362594": ["paper-keynote-054-eggermont-nejm-2018","paper-nct02362594-lancet-oncol-2021-update"],
+  "nct02362594": ["paper-keynote-054-eggermont-jco-2020","paper-keynote-054-eggermont-nejm-2018","paper-nct02362594-lancet-oncol-2021-update"],
   "nct02411448": ["paper-nct02411448-lancet-oncol-2019","paper-nct02411448-j-thorac-oncol-2025-update"],
   "nct02453282": ["paper-nct02453282-jama-oncol-2020"],
   "nct02486718": ["paper-felip-impower010-adjuvant-atezolizumab-lancet-2021","paper-nct02486718-ann-oncol-2023-update"],

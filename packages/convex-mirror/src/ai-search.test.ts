@@ -20,7 +20,7 @@ const facets = {
   ],
   settings: [opt("adjuvant", "Adjuvant"), opt("metastatic", "Metastatic"), opt("neoadjuvant", "Neoadjuvant")],
   stages: [opt("I", "Stage I"), opt("II", "Stage II"), opt("III", "Stage III"), opt("IV", "Stage IV")],
-  rcb: [opt("rcb-ii", "RCB-II"), opt("pcr", "pCR (pathologic complete response)")],
+  rcb: [opt("rcb-any", "Any RCB / residual disease"), opt("rcb-ii", "RCB-II"), opt("pcr", "pCR (pathologic complete response)")],
   drugs: [
     opt("pembrolizumab"),
     opt("trastuzumab-deruxtecan", "Trastuzumab deruxtecan"),
@@ -206,7 +206,7 @@ test("gateway success is validated and labelled with the model", async () => {
   expect(body).toMatchObject({
     model: "google/gemini-2.5-flash",
     temperature: 0,
-    max_tokens: 400,
+    max_tokens: 2048,
     response_format: { type: "json_object" },
   });
   expect(body.messages[0].content).toContain("triple-negative");
@@ -270,4 +270,80 @@ test("empty query and missing facets never throw", async () => {
   expect((await parseWithGateway("   ", facets, {})).appliedCount).toBe(0);
   const out = await parseWithGateway("pembrolizumab safety", null, {});
   expect(out.filters).toEqual({ signal: "safety" });
+});
+
+test("extracts one complete object without guessing between answers or accepting a partial wrapper", () => {
+  const answer = { filters: { q: "POUT" }, explanation: 'Quoted "}" and { inside text' };
+  expect(parseModelJson("Filters {example}: " + JSON.stringify(answer) + " {end}")).toEqual(answer);
+  for (const invalid of ['{"filters":{"drug":"pembro"}', '{"q":"a"} {"q":"b"}', '[{"q":"a"}]', null])
+    expect(parseModelJson(invalid)).toBeNull();
+});
+
+test("POUT survives split gateway text parts and ignores non-answer parts", async () => {
+  const content = [
+    { type: "reasoning", text: '{"q":"ignore"}' },
+    { type: "text", text: 'Here are the filters: {"q":"PO' },
+    { type: "text", text: 'UT urothelial","setting":"adjuvant","endpoint":"OS"}' },
+  ];
+  const out = await parseWithGateway("POUT urothelial adjuvant survival", facets, { AI_GATEWAY_API_KEY: "k" },
+    gateway({ choices: [{ message: { content } }] }));
+  expect(out.mode).toBe("ai-gateway");
+  expect(out.filters).toEqual({ q: "POUT urothelial", setting: "adjuvant", endpoint: "overall-survival" });
+});
+
+test("reports a token limit separately and falls back even if a prefix looks usable", async () => {
+  const out = await parseWithGateway("adjuvant TNBC pembrolizumab safety conflicts", facets, { AI_GATEWAY_API_KEY: "k" },
+    gateway({ choices: [{ finish_reason: "length", message: { content: '{"q":"partial"}' } }] }));
+  expect(out.mode).toBe("fallback");
+  expect(out.warning).toContain("token limit");
+  expect(out.filters).toMatchObject({ subtype: "triple-negative", drug: "pembrolizumab", signal: "safety", onlyConflicts: true });
+});
+
+const mrdQuery = "ctDNA minimal residual disease predicting relapse in colorectal cancer after surgery";
+const mrdFacets = {
+  ...facets,
+  cancers: [opt("colorectal", "Colorectal cancer")],
+  settings: [opt("relapse", "Relapse")],
+};
+
+test("a failed gateway never narrows residual disease searches to residual cancer burden", async () => {
+  const out = await parseWithGateway(mrdQuery, mrdFacets, { AI_GATEWAY_API_KEY: "k" },
+    gateway({ choices: [{ message: { content: "{" } }] }));
+  expect(out.mode).toBe("fallback");
+  expect(out.filters).toEqual({ cancer: "colorectal", q: "ctDNA" });
+  expect(out.explanation).not.toContain("RCB");
+  for (const query of ["residual disease", "molecular residual disease", "minimal residual-disease"])
+    expect(fallbackParseQuery(query, facets)).toEqual({ q: query });
+});
+
+test("explicit burden searches still use the requested RCB facet", () => {
+  for (const query of ["any RCB", "residual cancer burden", "RCB-any"])
+    expect(fallbackParseQuery(query, facets)).toEqual({ rcb: "rcb-any" });
+  expect(fallbackParseQuery("residual disease RCB-II", facets)).toEqual({ rcb: "rcb-ii" });
+});
+
+test("a valid but unrequested rcb-any proposal is removed along with its explanation", async () => {
+  const fetchImpl = gateway(reply({ cancer: "colorectal", rcb: "rcb-any", explanation: "Any RCB." }));
+  const out = await parseWithGateway(mrdQuery, mrdFacets, { AI_GATEWAY_API_KEY: "k" }, fetchImpl);
+  expect(out.filters).toEqual({ cancer: "colorectal" });
+  expect(out.appliedCount).toBe(1);
+  expect(out.explanation).not.toContain("RCB");
+  const explicit = await parseWithGateway("any RCB", facets, { AI_GATEWAY_API_KEY: "k" }, gateway(reply({ rcb: "rcb-any" })));
+  expect(explicit.filters.rcb).toBe("rcb-any");
+});
+
+test("keeps a stated relapse setting, but does not infer it from a prediction", () => {
+  expect(fallbackParseQuery("colorectal cancer relapse", mrdFacets).setting).toBe("relapse");
+  expect(fallbackParseQuery("risk of relapse in colorectal cancer", mrdFacets)).toEqual({ cancer: "colorectal" });
+});
+
+test("a generic HPV query keeps its subject without assuming the bivalent vaccine", async () => {
+  const query = "HPV vaccine effectiveness against CIN2+ in Africa";
+  const hpvFacets = { ...facets, drugs: [opt("hpv-bivalent-vaccine", "HPV bivalent vaccine (types 16 and 18)")] };
+  expect(fallbackParseQuery(query, hpvFacets)).toEqual({ signal: "efficacy", q: "HPV vaccine CIN2+ Africa" });
+  const fetchImpl = gateway(reply({ drug: "hpv-bivalent-vaccine", q: "CIN2+ Africa" }));
+  const generic = await parseWithGateway(query, hpvFacets, { AI_GATEWAY_API_KEY: "k" }, fetchImpl);
+  expect(generic.filters).toEqual({ q: "HPV vaccine CIN2+ Africa" });
+  const specific = await parseWithGateway("bivalent HPV vaccine", hpvFacets, { AI_GATEWAY_API_KEY: "k" }, fetchImpl);
+  expect(specific.filters.drug).toBe("hpv-bivalent-vaccine");
 });

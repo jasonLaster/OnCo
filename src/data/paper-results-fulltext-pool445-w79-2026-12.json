@@ -1,0 +1,1186 @@
+{
+ "32379280": [
+  {
+   "id": "p445-co26-os-median",
+   "cohort": "p445-co26-itt",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, intention-to-treat population",
+   "analysisUnit": "patients",
+   "kind": "median-time-to-event",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "nEvents": 154,
+   "followUp": {
+    "statistic": "median",
+    "value": 15.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.16,
+     "upper": 22.0
+    }
+   },
+   "endpointDefinition": "Time from randomization to death from any cause.",
+   "groups": [
+    {
+     "group": "Durvalumab plus tremelimumab",
+     "n": 119,
+     "median": 6.6,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 6.0,
+      "upper": 7.4
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "n": 61,
+     "median": 4.1,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 3.3,
+      "upper": 6.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "At a median follow-up of 15.2 months (range, 0.16-22.0 months), 154 deaths were observed, with 149 patients (97%) dying due to disease progression. The median OS was 6.6 months for the treatment group (90% CI, 6.0-7.4 months) and 4.1 months for BSC (90% CI, 3.3-6.0 months)."
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "Durvalumab plus tremelimumab (n = 119) | Best supportive care (n = 61)"
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Overall survival and PFS were analyzed according to intention-to-treat. They were summarized by Kaplan-Meier method, and compared by a stratified log-rank test adjusting for ECOG performance status and site of the primary tumor."
+   }
+  },
+  {
+   "id": "p445-co26-os-hr",
+   "cohort": "p445-co26-itt",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, intention-to-treat population",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "nAnalysed": 180,
+   "group": "Durvalumab plus tremelimumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 0.54,
+    "upper": 0.97
+   },
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "ECOG performance status",
+     "site of the primary tumor"
+    ]
+   },
+   "nEvents": 154,
+   "followUp": {
+    "statistic": "median",
+    "value": 15.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.16,
+     "upper": 22.0
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.07,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "At a median follow-up of 15.2 months (range, 0.16-22.0 months), 154 deaths were observed, with 149 patients (97%) dying due to disease progression. The median OS was 6.6 months for the treatment group (90% CI, 6.0-7.4 months) and 4.1 months for BSC (90% CI, 3.3-6.0 months). The HR for death was 0.72 (90% CI, 0.54-0.97; P = .07) (Figure 2A)."
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "Durvalumab plus tremelimumab (n = 119) | Best supportive care (n = 61)"
+   },
+   "context": {
+    "location": "Results, Patients and Methods, Statistical Analysis",
+    "text": "Between August 2016 and June 2017, 180 patients were randomized, with 119 patients assigned to the treatment group and 61 patients to BSC alone. … compared by a stratified log-rank test adjusting for ECOG performance status and site of the primary tumor. The HRs and 90% CIs were calculated based on a stratified Cox proportional hazard model."
+   }
+  },
+  {
+   "id": "p445-co26-pfs-median",
+   "cohort": "p445-co26-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, intention-to-treat population",
+   "analysisUnit": "patients",
+   "kind": "median-time-to-event",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "endpointDefinition": "Time from randomization to the first objective documentation of disease progression or death from any cause.",
+   "groups": [
+    {
+     "group": "Durvalumab plus tremelimumab",
+     "n": 119,
+     "median": 1.8,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 1.8,
+      "upper": 1.9
+     }
+    },
+    {
+     "group": "Best supportive care",
+     "n": 61,
+     "median": 1.9,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 1.8,
+      "upper": 1.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "The median PFS was 1.8 months in the treatment group (90% CI, 1.8-1.9 months), and 1.9 months in the BSC alone group (90% CI, 1.8-1.9) (eFigure 3 in Supplement 2)."
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "Durvalumab plus tremelimumab (n = 119) | Best supportive care (n = 61)"
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Overall survival and PFS were analyzed according to intention-to-treat. They were summarized by Kaplan-Meier method, and compared by a stratified log-rank test adjusting for ECOG performance status and site of the primary tumor."
+   }
+  },
+  {
+   "id": "p445-co26-pfs-hr",
+   "cohort": "p445-co26-itt",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, intention-to-treat population",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "nAnalysed": 180,
+   "group": "Durvalumab plus tremelimumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 0.76,
+    "upper": 1.34
+   },
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "ECOG performance status",
+     "site of the primary tumor"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.97,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "The HR for progression was 1.01 (90% CI, 0.76-1.34; P = .97)."
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "Durvalumab plus tremelimumab (n = 119) | Best supportive care (n = 61)"
+   },
+   "context": {
+    "location": "Results, Patients and Methods, Statistical Analysis",
+    "text": "Between August 2016 and June 2017, 180 patients were randomized, with 119 patients assigned to the treatment group and 61 patients to BSC alone. … compared by a stratified log-rank test adjusting for ECOG performance status and site of the primary tumor. The HRs and 90% CIs were calculated based on a stratified Cox proportional hazard model."
+   }
+  },
+  {
+   "id": "p445-co26-os-mss-hr",
+   "cohort": "p445-co26-mss",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, patients with microsatellite-stable (MSS) / mismatch repair proficient (pMMR) tumours",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "MSS/pMMR tumours",
+    "basis": "measured-characteristic",
+    "containedIn": "Intention-to-treat population"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab plus tremelimumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 0.48,
+    "upper": 0.89
+   },
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "ECOG performance status",
+     "site of the primary tumor"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal",
+    "sidedness": "two-sided",
+    "test": "stratified log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "In patients with MSS/pMMR tumors, the HR for death was 0.66 (90% CI, 0.48-0.89; P = .02) (Figure 2B)."
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "In patients who were microsatellite stable (MSS), OS was significantly improved with durvalumab and tremelimumab (HR, 0.66; 90% CI, 0.49-0.89; P = .02).",
+    "note": "The abstract prints the lower interval bound as 0.49; the Results text prints 0.48. The point estimate and P value agree."
+   },
+   "context": {
+    "location": "Results, Patients and Methods, Statistical Analysis",
+    "text": "Between August 2016 and June 2017, 180 patients were randomized, with 119 patients assigned to the treatment group and 61 patients to BSC alone. … compared by a stratified log-rank test adjusting for ECOG performance status and site of the primary tumor. The HRs and 90% CIs were calculated based on a stratified Cox proportional hazard model."
+   }
+  },
+  {
+   "id": "p445-co26-os-tmb-high-hr",
+   "cohort": "p445-co26-mss-tmb-high",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, MSS patients with plasma tumour mutation burden of 28 or more",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Plasma TMB of 28 or more in MSS cases, a threshold derived from the same data by a minimum P value approach",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "MSS cases with plasma TMB"
+   },
+   "measure": "hazard-ratio",
+   "group": "Durvalumab plus tremelimumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 0.34,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 0.18,
+    "upper": 0.63
+   },
+   "nAnalysed": 35,
+   "model": {
+    "type": "cox"
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal",
+    "sidedness": "two-sided",
+    "test": "Cox model"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "Patients with TMB of 28 or more (35 of 163 MSS cases [21%]) had the greatest OS benefit (HR, 0.34; 90% CI, 0.18-0.63; P = .004) for the treatment group (interaction P = .07) (eFigures 1 and 2 in Supplement 2)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "In an exploratory analysis, a minimum P value approach was used to derive an optimal threshold for TMB as a predictive biomarker. This derived threshold was assessed as a predictive biomarker for OS benefit using a test of interaction between treatment group and TMB status in a Cox model."
+   }
+  },
+  {
+   "id": "p445-co26-os-tmb-interaction",
+   "cohort": "p445-co26-mss-tmb",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, MSS patients with plasma tumour mutation burden available",
+   "kind": "interaction-test",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "contrast": "Durvalumab plus tremelimumab versus best supportive care, overall survival",
+   "modifier": "Plasma TMB of 28 or more versus below 28 in MSS cases",
+   "hypothesisTest": {
+    "pValue": 0.07,
+    "relation": "equal",
+    "test": "interaction in a Cox model"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "Patients with TMB of 28 or more (35 of 163 MSS cases [21%]) had the greatest OS benefit (HR, 0.34; 90% CI, 0.18-0.63; P = .004) for the treatment group (interaction P = .07) (eFigures 1 and 2 in Supplement 2)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "In an exploratory analysis, a minimum P value approach was used to derive an optimal threshold for TMB as a predictive biomarker. This derived threshold was assessed as a predictive biomarker for OS benefit using a test of interaction between treatment group and TMB status in a Cox model."
+   }
+  },
+  {
+   "id": "p445-co26-bsc-tmb-prognostic-hr",
+   "cohort": "p445-co26-bsc-tmb",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, best supportive care alone, plasma tumour mutation burden",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Plasma TMB of 28 or more",
+   "referenceGroup": "Plasma TMB below 28",
+   "estimate": 2.59,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 1.46,
+    "upper": 4.62
+   },
+   "model": {
+    "type": "cox"
+   },
+   "hypothesisTest": {
+    "pValue": 0.007,
+    "relation": "equal",
+    "test": "Cox model"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "In addition, high TMB was associated with a worse OS in the BSC group (HR, 2.59; 90% CI, 1.46-4.62; P = .007)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "In an exploratory analysis, a minimum P value approach was used to derive an optimal threshold for TMB as a predictive biomarker. This derived threshold was assessed as a predictive biomarker for OS benefit using a test of interaction between treatment group and TMB status in a Cox model."
+   }
+  },
+  {
+   "id": "p445-co26-disease-control",
+   "cohort": "p445-co26-itt",
+   "endpoint": "Disease control (complete response, partial response or stable disease)",
+   "endpointType": "surrogate",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, intention-to-treat population",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "assessment": "Best response by RECIST version 1.1, radiological assessment every 8 weeks until progression",
+   "groups": [
+    {
+     "group": "Durvalumab plus tremelimumab",
+     "numerator": 27,
+     "denominator": 119
+    },
+    {
+     "group": "Best supportive care",
+     "numerator": 4,
+     "denominator": 61
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "Disease control (CR, PR, or SD) was seen in 27 (22.7%) and 4 (6.6%) of patients in the treatment group and BSC, respectively (odds ratio, 4.16; 90% CI, 1.40-12.3; P = .006)."
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "Durvalumab plus tremelimumab (n = 119) | Best supportive care (n = 61)"
+   }
+  },
+  {
+   "id": "p445-co26-disease-control-or",
+   "cohort": "p445-co26-itt",
+   "endpoint": "Disease control (complete response, partial response or stable disease)",
+   "endpointType": "surrogate",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, intention-to-treat population",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "measure": "odds-ratio",
+   "group": "Durvalumab plus tremelimumab",
+   "referenceGroup": "Best supportive care",
+   "estimate": 4.16,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 1.4,
+    "upper": 12.3
+   },
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "relation": "equal",
+    "test": "odds ratio"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "Disease control (CR, PR, or SD) was seen in 27 (22.7%) and 4 (6.6%) of patients in the treatment group and BSC, respectively (odds ratio, 4.16; 90% CI, 1.40-12.3; P = .006)."
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "Durvalumab plus tremelimumab (n = 119) | Best supportive care (n = 61)"
+   }
+  },
+  {
+   "id": "p445-co26-objective-response",
+   "cohort": "p445-co26-itt",
+   "endpoint": "Objective response (complete or partial response)",
+   "endpointType": "surrogate",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, intention-to-treat population",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "assessment": "Best response by RECIST version 1.1, radiological assessment every 8 weeks until progression",
+   "groups": [
+    {
+     "group": "Durvalumab plus tremelimumab",
+     "numerator": 1,
+     "denominator": 119
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Efficacy",
+    "text": "There was no CR. One patient with MSS tumors in the treatment group had a PR that lasted longer than 21 months."
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "Durvalumab plus tremelimumab (n = 119) | Best supportive care (n = 61)"
+   }
+  },
+  {
+   "id": "p445-co26-ae-grade3",
+   "cohort": "p445-co26-safety",
+   "endpoint": "Any grade 3 or higher adverse event",
+   "endpointType": "safety",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, patients who received at least 1 dose of study treatment, and best supportive care",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "assessment": "Adverse events graded by NCI Common Toxicity Criteria for Adverse Events version 4.0 during study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Durvalumab plus tremelimumab",
+     "numerator": 75,
+     "denominator": 118
+    },
+    {
+     "group": "Best supportive care",
+     "numerator": 12,
+     "denominator": 61
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Fisher exact"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Adverse Events",
+    "text": "Adverse events were assessed in 118 patients who received at least 1 study treatment and 61 patients in the BSC group. All patients in the treatment group experienced adverse events, and 75 (62%) had at least 1 grade 3 or higher adverse event, whereas 52 (85%) of patients in the BSC group experienced adverse events, and 12 (20%) had at least 1 grade 3 or higher adverse event (P < .001 (Table 2)."
+   },
+   "sourceConflict": {
+    "location": "Table 2, Any event",
+    "text": "Any event | 118 (100) | 75 (64) | 52 (85) | 12 (20)",
+    "note": "The Results text prints 62% for 75 patients in the treatment group; Table 2 and the abstract print 64%, which matches 75 of 118."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Adverse events were analyzed according to treatment received and compared by Fisher exact tests among patients who received at least 1 dose of protocol treatments."
+   }
+  },
+  {
+   "id": "p445-co26-ae-fatigue-grade3",
+   "cohort": "p445-co26-safety",
+   "endpoint": "Grade 3 or higher fatigue",
+   "endpointType": "safety",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, patients who received at least 1 dose of study treatment, and best supportive care",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "assessment": "Adverse events graded by NCI Common Toxicity Criteria for Adverse Events version 4.0 during study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Durvalumab plus tremelimumab",
+     "numerator": 15,
+     "denominator": 118
+    },
+    {
+     "group": "Best supportive care",
+     "numerator": 2,
+     "denominator": 61
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Table 2, Fatigue",
+    "text": "Fatigue | 91 (77) | 15 (13) | 34 (56) | 2 (3)"
+   },
+   "contextHeader": {
+    "location": "Table 2",
+    "text": "Durvalumab plus tremelimumab (n = 118) | Best supportive care (n = 61)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Any grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p445-co26-ae-hypothyroidism",
+   "cohort": "p445-co26-safety",
+   "endpoint": "Grade 1 or 2 hypothyroidism",
+   "endpointType": "safety",
+   "population": "CCTG CO.26, refractory metastatic colorectal cancer after all available standard systemic therapies, patients who received at least 1 dose of study treatment, and best supportive care",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "assessment": "Adverse events graded by NCI Common Toxicity Criteria for Adverse Events version 4.0 during study treatment",
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "groups": [
+    {
+     "group": "Durvalumab plus tremelimumab",
+     "numerator": 11,
+     "denominator": 118
+    },
+    {
+     "group": "Best supportive care",
+     "numerator": 1,
+     "denominator": 61
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206536/",
+    "location": "Results, Adverse Events",
+    "text": "11 (9%) patients in the treatment group had grade 1 and/or 2 hypothyroidism compared with 1 (2%) in the BSC group."
+   },
+   "contextHeader": {
+    "location": "Table 2",
+    "text": "Durvalumab plus tremelimumab (n = 118) | Best supportive care (n = 61)"
+   }
+  }
+ ],
+ "41862707": [
+  {
+   "id": "p445-nki-wgs-success",
+   "cohort": "p445-nki-samples",
+   "endpoint": "Successful diagnostic WGS report",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, suitable tissue samples",
+   "analysisUnit": "specimens",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Diagnostic report generated after sequencing; samples with a molecular tumour cell percentage below 15% after sequencing were counted as failed",
+   "groups": [
+    {
+     "group": "Samples suitable for WGS",
+     "numerator": 793,
+     "denominator": 888
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Feasibility in routine cancer diagnostics",
+    "text": "Successful diagnostic sequencing reports were generated for 89% (793 of 888) of samples (Fig. 1)."
+   }
+  },
+  {
+   "id": "p445-nki-wgs-success-by-sample",
+   "cohort": "p445-nki-samples",
+   "endpoint": "Successful diagnostic WGS report by sample type",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, suitable tissue samples",
+   "analysisUnit": "specimens",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Diagnostic report generated after sequencing",
+   "groups": [
+    {
+     "group": "Cytology samples",
+     "numerator": 20,
+     "denominator": 35
+    },
+    {
+     "group": "Surgical specimens or biopsies",
+     "numerator": 773,
+     "denominator": 853
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Feasibility in routine cancer diagnostics",
+    "text": "Cytology samples achieved a lower success rate (57%; 20 of 35) than surgical specimens or biopsies (91%; 773 of 853) (Supplementary Table 1b,c)."
+   }
+  },
+  {
+   "id": "p445-nki-turnaround",
+   "cohort": "p445-nki-samples",
+   "endpoint": "Turnaround time from sample reception at the sequencing facility to reporting",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, samples with a diagnostic report",
+   "analysisUnit": "specimens",
+   "kind": "continuous-summary",
+   "measure": "Turnaround time",
+   "measureUnit": "working days",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Samples with a diagnostic WGS report",
+     "summary": {
+      "statistic": "median",
+      "value": 6,
+      "spread": {
+       "type": "range",
+       "lower": 3,
+       "upper": 22
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Feasibility in routine cancer diagnostics",
+    "text": "Notably, the median turnaround time was 6 working days (average, 6.7; range, 3–22) from sample reception at the sequencing facility until reporting (Extended Data Fig. 1)."
+   }
+  },
+  {
+   "id": "p445-nki-any-actionable",
+   "cohort": "p445-nki-consented",
+   "endpoint": "At least one potentially actionable biomarker",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a WGS report and consent for patient-level analysis",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Biomarkers for available reimbursed or experimental treatments, as registered in the electronic health record after molecular tumour board discussion",
+   "groups": [
+    {
+     "group": "All patients with a WGS report and consent",
+     "numerator": 527,
+     "denominator": 723
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Clinical actionability and simulation of panel-based testing",
+    "text": "Overall, we found that 73% (527 of 723) of patients harbored at least one potentially actionable biomarker."
+   }
+  },
+  {
+   "id": "p445-nki-panel-simulation",
+   "cohort": "p445-nki-consented",
+   "endpoint": "Patients with an actionable biomarker detectable by simulated gene panel",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a WGS report and consent for patient-level analysis",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Panel coverage simulated within the WGS data",
+   "groups": [
+    {
+     "group": "50-gene panel (simulated)",
+     "numerator": 352,
+     "denominator": 723
+    },
+    {
+     "group": "523-gene panel (simulated)",
+     "numerator": 505,
+     "denominator": 723
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Clinical actionability and simulation of panel-based testing",
+    "text": "We simulated the coverage of commonly used 50-gene (small) and 523-gene (comprehensive) NGS panels within our WGS dataset and show that these test approaches would detect actionable biomarkers in only 49% (352 of 723) and 70% (505 of 723) of patients, respectively (Fig. 1 and Supplementary Table 3a–c)."
+   }
+  },
+  {
+   "id": "p445-nki-wgs-only-actionable",
+   "cohort": "p445-nki-consented",
+   "endpoint": "Actionable biomarker found by WGS but not by a simulated comprehensive panel",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a WGS report and consent for patient-level analysis",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Comparison of WGS findings with a simulated panel",
+   "groups": [
+    {
+     "group": "All patients with a WGS report and consent",
+     "numerator": 22,
+     "denominator": 723
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Clinical actionability and simulation of panel-based testing",
+    "text": "In 3% of patients (22 of 723), no potentially actionable biomarkers would have been identified using panel-based NGS, yet WGS revealed clinically relevant alterations; these were predominantly gene fusions (n = 11) and HRD in the absence of pathogenic mutations in known homologous recombination pathway genes (n = 7)."
+   }
+  },
+  {
+   "id": "p445-nki-known-actionable",
+   "cohort": "p445-nki-known",
+   "endpoint": "At least one potentially actionable biomarker, known primary tumour",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a known primary tumour",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Biomarkers for available reimbursed or experimental treatments, as registered in the electronic health record after molecular tumour board discussion",
+   "groups": [
+    {
+     "group": "Known primary tumour",
+     "numerator": 437,
+     "denominator": 600
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Actionability in patients with known primary tumors",
+    "text": "Among 600 patients with known primary tumors, 73% (437 of 600) presented one or more clinically actionable biomarkers, averaging 1.3 actionable biomarkers per patient (median, 1; range, 0–5) (Fig. 2a,b)."
+   }
+  },
+  {
+   "id": "p445-nki-known-reimbursed",
+   "cohort": "p445-nki-known",
+   "endpoint": "Biomarker linked to a reimbursed treatment, known primary tumour",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a known primary tumour",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Biomarkers for available reimbursed treatments, as registered in the electronic health record after molecular tumour board discussion",
+   "groups": [
+    {
+     "group": "Known primary tumour",
+     "numerator": 162,
+     "denominator": 600
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Actionability in patients with known primary tumors",
+    "text": "Notably, 27% (162 of 600) of tumors exhibited biomarkers linked to reimbursed treatments, most commonly EGFR mutations (70 of 600)."
+   }
+  },
+  {
+   "id": "p445-nki-known-experimental",
+   "cohort": "p445-nki-known",
+   "endpoint": "Biomarker enabling an experimental treatment, known primary tumour",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a known primary tumour",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Biomarkers for experimental treatments, as registered in the electronic health record after molecular tumour board discussion",
+   "groups": [
+    {
+     "group": "Known primary tumour",
+     "numerator": 379,
+     "denominator": 600
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Actionability in patients with known primary tumors",
+    "text": "Sixty-three percent (379 of 600) of patients had biomarkers enabling experimental treatments, mostly based on a high TMB (≥10 mutations per megabase; 147 of 379) (Fig. 2d, Supplementary Fig. 1 and Supplementary Table 2c–e)."
+   }
+  },
+  {
+   "id": "p445-nki-start-reimbursed",
+   "cohort": "p445-nki-known-alive",
+   "endpoint": "Started a biomarker-informed reimbursed treatment",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a known primary tumour and a biomarker for a reimbursed treatment",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Treatment recorded in the electronic health record after the WGS report; average follow-up 10.1 months (median, 8.8; range, 0.0–28.7)",
+   "groups": [
+    {
+     "group": "Biomarker for a reimbursed treatment",
+     "numerator": 63,
+     "denominator": 159
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Biomarker-informed treatment in patients with known primary tumors",
+    "text": "Twenty-seven percent (159 of 588) of patients had a biomarker for a reimbursed treatment, and 40% (63 of 159) of them did start such treatment."
+   }
+  },
+  {
+   "id": "p445-nki-start-experimental",
+   "cohort": "p445-nki-known-alive",
+   "endpoint": "Started a biomarker-informed experimental treatment",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a known primary tumour and a biomarker enabling an experimental treatment",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Treatment recorded in the electronic health record after the WGS report; average follow-up 10.1 months (median, 8.8; range, 0.0–28.7)",
+   "groups": [
+    {
+     "group": "Biomarker for an experimental treatment",
+     "numerator": 71,
+     "denominator": 373
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Biomarker-informed treatment in patients with known primary tumors",
+    "text": "Sixty-three percent (373 of 588) of patients had actionable biomarkers enabling experimental biomarker-informed treatments, with 19% (71 of 373) starting with this treatment."
+   }
+  },
+  {
+   "id": "p445-nki-cup-tissue-origin",
+   "cohort": "p445-nki-cup",
+   "endpoint": "Confident tissue-of-origin prediction, cancer of unknown primary",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, cancer of unknown primary",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "WGS-based tissue-of-origin prediction algorithm (CUPPA), confidence score of 0.80 or more",
+   "groups": [
+    {
+     "group": "Cancer of unknown primary",
+     "numerator": 60,
+     "denominator": 123
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, CUP tissue-of-origin analysis and actionability",
+    "text": "We found that for 49% (60 of 123) of CUP cases, a tissue of origin could be predicted confidently (confidence score ≥0.80)."
+   }
+  },
+  {
+   "id": "p445-nki-cup-diagnosis",
+   "cohort": "p445-nki-cup",
+   "endpoint": "Definitive tumour-type diagnosis after WGS, cancer of unknown primary",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, cancer of unknown primary",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Confident prediction, or lower-confidence prediction combined with prior clinicopathological findings",
+   "groups": [
+    {
+     "group": "Cancer of unknown primary",
+     "numerator": 77,
+     "denominator": 123
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, CUP tissue-of-origin analysis and actionability",
+    "text": "Collectively, WGS led to a definitive tumor-type diagnosis for 63% of CUP patients (77 of 123; Supplementary Table 4a,b)."
+   }
+  },
+  {
+   "id": "p445-nki-cup-actionable",
+   "cohort": "p445-nki-cup",
+   "endpoint": "At least one potentially actionable biomarker, cancer of unknown primary",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, cancer of unknown primary",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Biomarkers for available reimbursed or experimental treatments, as registered in the electronic health record after molecular tumour board discussion",
+   "groups": [
+    {
+     "group": "Cancer of unknown primary",
+     "numerator": 90,
+     "denominator": 123
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, CUP tissue-of-origin analysis and actionability",
+    "text": "For 73% (90 of 123) of CUP patients, at least one potentially actionable biomarker was identified (Fig. 2a,b)."
+   }
+  },
+  {
+   "id": "p445-nki-pgv",
+   "cohort": "p445-nki-germline",
+   "endpoint": "Clinically relevant pathogenic germline variant",
+   "endpointType": "biomarker",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with consent for germline analysis",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "Post hoc analysis of the paired normal blood sample sequenced as the somatic control",
+   "groups": [
+    {
+     "group": "Patients with consent for germline analysis",
+     "numerator": 45,
+     "denominator": 692
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Detection of PGVs",
+    "text": "Overall, PGVs could be identified in 6.5% (45 of 692) of patients."
+   }
+  },
+  {
+   "id": "p445-nki-overall-utility",
+   "cohort": "p445-nki-consented",
+   "endpoint": "Clinically relevant WGS result (reimbursed-treatment biomarker, diagnostic solution or improvement, or germline variant)",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with a WGS report and consent for patient-level analysis",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Patient-level synthesis of reimbursed-treatment biomarkers, diagnostic solution or improvement, and clinically relevant germline variants",
+   "groups": [
+    {
+     "group": "Known primary tumour",
+     "numerator": 211,
+     "denominator": 600
+    },
+    {
+     "group": "Cancer of unknown primary",
+     "numerator": 83,
+     "denominator": 123
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Overall clinical utility",
+    "text": "WGS provided clinically relevant results for 35% (211 of 600) with known primary tumor diagnoses (Fig. 4a). For patients with CUP, this amounted to 67% (83 of 123) (Fig. 4b). Overall, clinically valuable insights were obtained for 41% of all patients (294 of 723) who received WGS-based molecular testing."
+   }
+  },
+  {
+   "id": "p445-nki-os-bit-vs-none",
+   "cohort": "p445-nki-os-actionable",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with at least one potentially actionable biomarker and survival data",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "received-treatment",
+   "analysis": "exploratory",
+   "timeOrigin": "sequencing",
+   "endpointDefinition": "Time from WGS reporting (t = 0) to death from any cause, censored at the date of registry check for living patients.",
+   "measure": "hazard-ratio",
+   "group": "Biomarker-informed therapy after WGS",
+   "referenceGroup": "Actionable biomarker, no biomarker-informed therapy after WGS",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.96
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Improvement of OS",
+    "text": "OS was improved in patients with at least one potentially actionable biomarker who received biomarker-informed therapy after WGS compared with those harboring an actionable alteration who did not receive such treatment (hazard ratio (HR) = 0.78; 95% confidence interval (CI) 0.63–0.96). The median increased from 309 to 405 days (+31%), favoring the treated group."
+   },
+   "context": {
+    "location": "Results, Improvement of OS",
+    "text": "As these analyses represent real-world, non-randomized data, the prognostic and predictive effects of biomarkers for survival and treatment effects cannot be discriminated, and groups were not adjusted for baseline clinical condition (for example, performance status)."
+   }
+  },
+  {
+   "id": "p445-nki-os-bit-vs-no-therapy",
+   "cohort": "p445-nki-os-actionable",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with at least one potentially actionable biomarker and survival data",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "received-treatment",
+   "analysis": "exploratory",
+   "timeOrigin": "sequencing",
+   "endpointDefinition": "Time from WGS reporting (t = 0) to death from any cause, censored at the date of registry check for living patients.",
+   "measure": "hazard-ratio",
+   "group": "Biomarker-informed therapy after WGS",
+   "referenceGroup": "Actionable biomarker, no systemic therapy after WGS",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.78
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Improvement of OS",
+    "text": "In a subanalysis that split the group not receiving biomarker-informed therapy into patients receiving no treatment at all or receiving systemic therapies (Fig. 5b), biomarker-informed therapy remained superior to no therapy (HR = 0.60; 95% CI 0.47–0.78), with an almost threefold longer median OS (146 versus 405 days), whereas the difference versus non-biomarker-informed systemic therapy was smaller (+11%) and no longer significant."
+   },
+   "context": {
+    "location": "Results, Improvement of OS",
+    "text": "As these analyses represent real-world, non-randomized data, the prognostic and predictive effects of biomarkers for survival and treatment effects cannot be discriminated, and groups were not adjusted for baseline clinical condition (for example, performance status)."
+   }
+  },
+  {
+   "id": "p445-nki-os-no-prior-vs-systemic",
+   "cohort": "p445-nki-os-no-prior",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with at least one potentially actionable biomarker, survival data and no prior systemic therapy",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "received-treatment",
+   "analysis": "exploratory",
+   "timeOrigin": "sequencing",
+   "endpointDefinition": "Time from WGS reporting (t = 0) to death from any cause, censored at the date of registry check for living patients.",
+   "measure": "hazard-ratio",
+   "group": "Biomarker-informed therapy after WGS",
+   "referenceGroup": "Non-biomarker-informed systemic therapy only after WGS",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.92
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Improvement of OS",
+    "text": "These patients (median OS not reached after four years) outperformed those receiving only non-biomarker-informed systemic therapy (median OS 427 days; HR = 0.52; 95% CI 0.29–0.92) as well as those receiving no systemic therapy (median OS 214 days; HR = 0.37; 95% CI 0.21–0.64) despite having actionable biomarkers."
+   },
+   "context": {
+    "location": "Results, Improvement of OS",
+    "text": "As these analyses represent real-world, non-randomized data, the prognostic and predictive effects of biomarkers for survival and treatment effects cannot be discriminated, and groups were not adjusted for baseline clinical condition (for example, performance status)."
+   },
+   "subgroup": {
+    "definition": "No prior systemic therapy at the time of WGS",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p445-nki-os-no-prior-vs-none",
+   "cohort": "p445-nki-os-no-prior",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with solid cancers who had tumour-normal whole-genome sequencing requested in routine diagnostics at the Netherlands Cancer Institute, January 2021 to November 2022, patients with at least one potentially actionable biomarker, survival data and no prior systemic therapy",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "groupBasis": "received-treatment",
+   "analysis": "exploratory",
+   "timeOrigin": "sequencing",
+   "endpointDefinition": "Time from WGS reporting (t = 0) to death from any cause, censored at the date of registry check for living patients.",
+   "measure": "hazard-ratio",
+   "group": "Biomarker-informed therapy after WGS",
+   "referenceGroup": "No systemic therapy after WGS",
+   "estimate": 0.37,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.21,
+    "upper": 0.64
+   },
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099640/",
+    "location": "Results, Improvement of OS",
+    "text": "These patients (median OS not reached after four years) outperformed those receiving only non-biomarker-informed systemic therapy (median OS 427 days; HR = 0.52; 95% CI 0.29–0.92) as well as those receiving no systemic therapy (median OS 214 days; HR = 0.37; 95% CI 0.21–0.64) despite having actionable biomarkers."
+   },
+   "context": {
+    "location": "Results, Improvement of OS",
+    "text": "As these analyses represent real-world, non-randomized data, the prognostic and predictive effects of biomarkers for survival and treatment effects cannot be discriminated, and groups were not adjusted for baseline clinical condition (for example, performance status)."
+   },
+   "subgroup": {
+    "definition": "No prior systemic therapy at the time of WGS",
+    "basis": "measured-characteristic"
+   }
+  }
+ ]
+}

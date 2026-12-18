@@ -55,10 +55,13 @@ calls unless you pass `--allow-remote`. Check the destination before enabling it
 queries do not use this guard. The [phase0 and phase3](../../packages/convex-mirror/src/evidence-cli.ts#L363)
 and [phase3b](../../packages/convex-mirror/src/shadow-sync.ts#L696) drills still require loopback.
 
-[Snapshots and ops](../../packages/convex-mirror/src/mirror.ts#L275) use `ONCO_MIRROR_SITE` and
+[Snapshots](../../packages/convex-mirror/src/mirror.ts#L275) use `ONCO_MIRROR_SITE` and
 `ONCO_MIRROR_TOKEN`. With no site set they look for `.convex/onco-local.json`. Saved credentials
 require `http://127.0.0.1:PORT`. For a hosted destination supply an HTTPS `.convex.site` origin and
-token through the environment. [Complete archives](../../packages/convex-mirror/src/mirror.ts#L246)
+token through the environment. The ops CLI differs: its store of record is the hosted deployment,
+found through the environment pair or a credentials file registered with `ops register FILE`,
+never `.convex/onco-local.json`. Its writes wait in one queue for the machine under `~/.onco-modal/ops/`
+([continual improvement](../ops/CONTINUAL-IMPROVEMENT.md#where-writes-go)). [Complete archives](../../packages/convex-mirror/src/mirror.ts#L246)
 (`ONCO_MIRROR_LOCAL_ARCHIVE=1`) require loopback. Neither command takes `--allow-remote`.
 
 ## Sync the Explorer
@@ -141,7 +144,7 @@ argument parsers were checked instead. **Deployment calls and write actions were
 
 | Entry point | Actions and options |
 | --- | --- |
-| [ops.ts](../../packages/convex-mirror/src/ops.ts#L305) | `feedback list [--status STATUS]`, `feedback submit` and `feedback set-status ID STATUS` manage feedback. `drain` retries queued writes. `sync`, `sync-modal`, `sync-tokens` and `sync-billing` take `--since YYYY-MM-DD`. `snapshot --out FILE [--local]` writes a file even when reading the public loopback query with `--local`. |
+| [ops.ts](../../packages/convex-mirror/src/ops.ts#L593) | `feedback list [--status STATUS]`, `feedback submit` and `feedback set-status ID STATUS` manage feedback. `list` works offline from the shared queue. `drain` retries queued writes. `queue` prints queue counts. `register FILE` names the hosted store of record. `recover [--prune] DIR...` copies stranded per-checkout queues, and `restore-export DIR` queues an export of an earlier store. `sync`, `sync-modal`, `sync-tokens` and `sync-billing` take `--since YYYY-MM-DD`. `snapshot --out FILE [--local]` writes a file even when reading the public loopback query with `--local`. |
 | [mirror.ts](../../packages/convex-mirror/src/mirror.ts#L421) | `plan`, `status`, `verify`, `sync` and `enqueue` take a revision, default `HEAD`. `sync` and `verify` accept `--since ANCESTOR` for intervening changes. `enqueue` queues the revision and starts `drain`. `enable-local` checks a token from standard input and saves it with the site. `disable-local` removes that file. |
 | [evidence-cli.ts](../../packages/convex-mirror/src/evidence-cli.ts#L52) | `enable-local` verifies a token from standard input. `tokens` saves scoped credentials and prints their hashes. `status` reads the tip and publication. [Evidence commands](#evidence-and-recovery) plan, review and promote changes, cut exports and run drills. |
 | [shadow-sync.ts](../../packages/convex-mirror/src/shadow-sync.ts#L38) | `delta OLD.tsv.gz NEW.tsv.gz` compares dumps offline. `sync` imports a dump, `restore` writes to an explicit empty target and `phase3b` rehearses both. See [recovery options](#evidence-and-recovery). |

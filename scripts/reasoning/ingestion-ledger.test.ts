@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { brief, deal, duplicates, filterCandidates, preflight, openAssignments, report, resultDelta, summarizeRollout,
   spanReceipt, verificationYield, type LedgerEvent } from "./ingestion-ledger";
@@ -49,6 +50,26 @@ describe("ingestion ledger", () => {
   it("deals candidates in order and never gives a pool more than its share", () => {
     expect(deal(["a", "b", "c", "d", "e"], ["p", "q"], 2)).toEqual({ p: ["a", "c"], q: ["b", "d"] });
     expect(deal(["a"], ["p", "q"], 2)).toEqual({ p: ["a"], q: [] });
+  });
+
+  it("shares at least 90% of each rendered brief before the pool block", () => {
+    const template = readFileSync("docs/ingestion/POOL-BRIEF.md", "utf8");
+    const assignments = [
+      { POOL: "444", WAVE: "2026-12-w78", BASE: "44ca43252", PMIDS: "35036074 (PMC8757480), 33533487 (PMC8048810)",
+        BASELINE: "Shared wave baseline: `/tmp/wave-44ca43252.json`." },
+      { POOL: "501", WAVE: "2026-12-w90", BASE: "abcdef123", PMIDS: "11111111 (PMC1111111), 22222222 (PMC2222222)",
+        BASELINE: "No wave baseline supplied. Report the current score only." },
+    ];
+    const prefixes = assignments.map(fill => {
+      const rendered = Buffer.from(brief(template, fill));
+      const start = rendered.indexOf(`Pool ${fill.POOL} (wave ${fill.WAVE})`);
+      expect(start / rendered.length).toBeGreaterThanOrEqual(0.9);
+      const block = rendered.subarray(start).toString();
+      for (const value of Object.values(fill)) expect(block).toContain(value);
+      expect(block).toContain(`scripts/wave-${fill.BASE}.json`);
+      return rendered.subarray(0, start);
+    });
+    expect(prefixes[0].equals(prefixes[1])).toBe(true);
   });
 
   it("fills a brief and leaves an unknown placeholder visible", () => {
@@ -287,4 +308,34 @@ it("requires a paper disposition and keeps incomplete span receipts distinct fro
   expect(receipt).toMatchObject({spans:2, matched:1, supplements:1, strict:false, includeSupplements:true});
   expect(spanReceipt([check]).strict).toBeNull();
   expect(spanReceipt([check]).digest).not.toBe(receipt.digest);
+});
+
+it("names every registered pool that is missing an assign, run or merge event", async () => {
+  const { unrecordedPools } = await import("./ingestion-ledger");
+  const registry = [168, 431, 433, 434].map(n => `import { pool${n} } from "./ingestion-backfill-pool${n}";`).join("\n");
+  const run = { event: "run" as const, at: "", pool: "431", branch: "b", base: "a", commit: "c",
+    pmids: ["10"], resultsAdded: 1, resultsChanged: 0, filesChanged: 1, modalRuns: 0, modalSeconds: 0 };
+  const events: LedgerEvent[] = [assign("431", ["10"]), run, { event: "merge", at: "", pool: "431", commit: "d", dropped: [] },
+    assign("434", ["20"]), { ...run, pool: "434", kind: "fix" }];
+  // A fix or rescue run does not stand in for the pool's own run; 168 predates the ledger.
+  expect(unrecordedPools(registry, events)).toEqual([
+    { pool: "433", missing: ["assign", "run", "merge"] }, { pool: "434", missing: ["run", "merge"] }]);
+});
+
+it("has an assign, run and merge event for every pool in the registry", async () => {
+  const { POOL_REGISTRY, readLedger, unrecordedPools } = await import("./ingestion-ledger");
+  // A wave briefed or merged without the ledger fails here. Record it (record and merge, or plan/record/merge
+  // with --reconstructed --at for a wave already merged) rather than editing this test.
+  expect(unrecordedPools(readFileSync(POOL_REGISTRY, "utf8"), readLedger())).toEqual([]);
+});
+
+it("accepts the reconstructed marker on the events a rebuilt pool writes, and nowhere else", async () => {
+  const { parseLine } = await import("../../packages/convex-mirror/convex/ledgerFormat.js");
+  const reconstructed = "2026-12-18";
+  for (const e of [{ ...assign("9", ["10"]), reconstructed }, { event: "merge", at: "", pool: "9", commit: "d", dropped: [], reconstructed },
+    { event: "disposition", at: "", pool: "9", pmids: ["10"], reason: "failed", reconstructed },
+    { event: "run", at: "", pool: "9", branch: "b", base: "a", commit: "c", pmids: ["10"], resultsAdded: 1, resultsChanged: 0,
+      filesChanged: 1, modalRuns: 0, modalSeconds: 0, reconstructed }]) expect(() => parseLine(JSON.stringify(e))).not.toThrow();
+  expect(() => parseLine(JSON.stringify({ event: "improve", at: "", hypothesis: "h", change: "c", metric: "m", reconstructed })))
+    .toThrow();
 });

@@ -36,7 +36,7 @@ export const adjuvantClaims: ClaimInput[] = [
   },
   {
     id: "mel-adjuvant-pembrolizumab-rfs",
-    statement: "After complete resection of stage III melanoma, a year of pembrolizumab lengthened recurrence-free survival against placebo (KEYNOTE-054 hazard ratio 0.63, 95% CI 0.53 to 0.74 at a median follow-up of 6.9 years; 7-year recurrence-free survival 50% against 36%), as the first analysis had shown (0.57, 98.4% CI 0.43 to 0.74).",
+    statement: "In KEYNOTE-054 after surgery for stage III melanoma, the hazard ratio for recurrence or death with pembrolizumab versus placebo was 0.63 (95% confidence interval 0.53 to 0.74) at a median follow-up of 6.9 years. Estimated seven-year recurrence-free survival was 50% with pembrolizumab and 36% with placebo.",
     kind: "effect",
     situation: MEL_III_RESECTED,
     outcome: { endpoint: "recurrence-free-survival" },
@@ -44,17 +44,15 @@ export const adjuvantClaims: ClaimInput[] = [
     evidence: [
       { result: "keynote-054-rfs-hr-7y-2024", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CUTANEOUS_ONLY } },
       { result: "keynote-054-rfs-7y-2024", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL, applicability: { melanomaPrimary: CUTANEOUS_ONLY } },
-      { result: "keynote-054-rfs-hr-2018", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL,
-        applicability: { superseded: "The first analysis at a median follow-up of 15 months; the 7-year report gives the same comparison.", melanomaPrimary: CUTANEOUS_ONLY } },
     ],
   },
   {
     id: "mel-adjuvant-pembrolizumab-toxicity",
-    statement: "Treatment-related adverse events of grades 3 to 5 occurred in 14.7% with adjuvant pembrolizumab against 3.4% with placebo in KEYNOTE-054.",
+    statement: "In KEYNOTE-054 after surgery for stage III melanoma, 74 of 509 people given pembrolizumab (14.5%) and 17 of 502 given placebo (3.4%) had grade 3 to 5 treatment-related adverse events.",
     kind: "safety",
     situation: MEL_III_RESECTED,
     intervention: ["pembrolizumab"],
-    evidence: [{ result: "keynote-054-grade3-trae-2018", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CUTANEOUS_ONLY } }],
+    evidence: [{ result: "32946353-grade3-trae", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CUTANEOUS_ONLY } }],
   },
   {
     id: "mel-adjuvant-nivolumab-vs-ipilimumab-rfs",

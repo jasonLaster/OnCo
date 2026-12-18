@@ -47,12 +47,12 @@ export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
 
 type Source = { pmcid: string; sha256: string; provider: string; tables: number; supplements: number; rows?: number; unparsedTables?: number };
-export type Assign = { leaseUntil?: string; requested?: { model: string; effort: string }; briefHash?: string; sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
+export type Assign = { reconstructed?: string; leaseUntil?: string; requested?: { model: string; effort: string }; briefHash?: string; sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
 /** input counts every prompt token, cached or not, so Codex and Claude compare on one scale. */
 export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
   commands: number; failedCommands: number; minutes: number; sessions: number;
   providers?: string[]; models?: string[]; cacheWrite?: number };
-export type Run = { trajectory?: Trajectory; event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
+export type Run = { reconstructed?: string; trajectory?: Trajectory; event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
   verification?: { byPmid: Record<string, number>; checked: number; receipt?: ReturnType<typeof spanReceipt> };
   gateJobs?: string[];
@@ -61,14 +61,14 @@ export type Run = { trajectory?: Trajectory; event: "run"; at: string; pool: str
   usage?: Usage; modalRuns: number; modalSeconds: number; kind?: string;
   /** Share of context residency by kind of tool call, in per cent, from agent-diagnose. */
   sinks?: Record<string, number> };
-export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[]; noCancerResults?: string[] };
+export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[]; noCancerResults?: string[]; reconstructed?: string };
 /** A change to the process, and the measure it is meant to move. */
 export type Improve = { event: "improve"; at: string; hypothesis: string; change: string; metric: string };
 type Replay = { event: "trajectory"; pool: string; commit: string; trajectory: Trajectory };
 export type Disposition = { event: "disposition"; at: string; pool: string; pmids: string[];
   reason: "blocked" | "retracted" | "no-original-results" | "no-eligible-results" | "failed";
   // Only for an attempt that produced no commit. Partial runs already carry spend.
-  failedAttempt?: { branch: string; usage: Usage; trajectory: Trajectory } };
+  failedAttempt?: { branch: string; usage: Usage; trajectory: Trajectory }; reconstructed?: string };
 type BriefReplay = { event: "brief-replay"; pool: string; briefHash: string; renderedHash: string };
 export type LedgerEvent = BriefReplay | Disposition | Replay | Assign | Run | Merge | Improve;
 
@@ -504,6 +504,16 @@ export function transcriptsFor(worktree: string) {
   return [...rolloutsFor(worktree), ...claudeTranscriptsFor(worktree), ...antigravityTranscriptsFor(worktree)];
 }
 
+/** Every agent session that ran in a worktree, and what they cost together. */
+export function sessionsFor(worktree: string) {
+  const read = (f: string) => readFileSync(f, "utf8").split("\n");
+  const codex = rolloutsFor(worktree), claude = claudeTranscriptsFor(worktree), antigravity = antigravityTranscriptsFor(worktree);
+  const sessions = [...codex, ...claude, ...antigravity].map(read);
+  const usage = sumUsage(sessions.map((lines, i) => i < codex.length ? summarizeRollout(lines)
+    : i < codex.length + claude.length ? summarizeClaudeTranscript(lines) : summarizeAntigravityTranscript(lines)));
+  return { sessions, usage };
+}
+
 export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string; kind?: string; verification?: string },
   events = readLedger(), onChecks?: (checks: SpanCheck[]) => void): Run {
   const commit = git("rev-parse", opts.commit ?? opts.branch);
@@ -518,13 +528,7 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   }
   const modal = modalFor(opts.branch);
   const worktree = opts.worktree ?? modal.worktree;
-  const read = (f: string) => readFileSync(f, "utf8").split("\n");
-  const codex = worktree ? rolloutsFor(worktree) : [];
-  const claude = worktree ? claudeTranscriptsFor(worktree) : [];
-  const antigravity = worktree ? antigravityTranscriptsFor(worktree) : [];
-  const sessions = [...codex, ...claude, ...antigravity].map(read);
-  const usage = sumUsage(sessions.map((lines, i) => i < codex.length ? summarizeRollout(lines)
-    : i < codex.length + claude.length ? summarizeClaudeTranscript(lines) : summarizeAntigravityTranscript(lines)));
+  const { sessions, usage } = worktree ? sessionsFor(worktree) : { sessions: [], usage: undefined };
   const sinks = sessions.length ? sinkShares(sessions.flat()) : undefined;
   const assignment = events.find((e): e is Assign => e.event === "assign" && e.pool === opts.pool);
   const path = opts.verification ?? modal.spans;
@@ -576,6 +580,23 @@ export function unaccounted(events: LedgerEvent[], merge: Merge) {
   const known = new Set([...merge.dropped, ...merge.noCancerResults ?? [],
     ...related.flatMap(e => e.event === "run" || e.event === "disposition" ? e.pmids : [])]);
   return related.flatMap(e => e.event === "assign" ? e.pmids.filter(id => !known.has(id)) : []);
+}
+
+export const POOL_REGISTRY = resolve("src/data/reasoning/ingestion-pools.ts");
+// Registered before the ledger existed (December 2026); every later pool went through plan, record and merge.
+const PRE_LEDGER_POOLS = new Set(["168", "169"]);
+
+/** Registered pools missing an assign, run or merge event. Waves 75 to 77 were briefed and merged by hand and
+ * left nothing in the ledger for nine pools until they were reconstructed. */
+export function unrecordedPools(registry: string, events: LedgerEvent[]) {
+  const has = (kind: LedgerEvent["event"]) =>
+    new Set(events.flatMap(e => e.event === kind && "pool" in e && (e.event !== "run" || (e.kind ?? "pool") === "pool") ? [e.pool] : []));
+  const [assigned, ran, merged] = [has("assign"), has("run"), has("merge")];
+  return [...registry.matchAll(/^import \{ pool(\d+) \} from /gm)].map(m => m[1]).filter(p => !PRE_LEDGER_POOLS.has(p))
+    .flatMap(pool => {
+      const missing = [assigned.has(pool) ? "" : "assign", ran.has(pool) ? "" : "run", merged.has(pool) ? "" : "merge"].filter(Boolean);
+      return missing.length ? [{ pool, missing }] : [];
+    });
 }
 
 export function report(events: LedgerEvent[], wave?: string) {
@@ -695,7 +716,7 @@ async function main() {
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
     hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
     branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" }, "no-cancer-results": { type: "string" },
-    "lease-until": { type: "string" }, json: { type: "boolean" }, source: { type: "string" }, claim: { type: "string" }, spans: { type: "boolean" },
+    "lease-until": { type: "string" }, json: { type: "boolean" }, at: { type: "string" }, reconstructed: { type: "boolean" }, source: { type: "string" }, claim: { type: "string" }, spans: { type: "boolean" },
   } });
   if (cmd === "import") {
     if (!v.write) throw Error("Import requires --write");
@@ -721,6 +742,12 @@ async function main() {
   const transactional = source === "convex" || v.claim === "convex";
   const events = source === "convex" ? parseLedger(await exportLedger(mirror())) : readLedger();
   const list = (s?: string) => (s ?? "").split(/[,\s]+/).filter(Boolean);
+  // An event written after the fact keeps its original time, read from a primary source, and says it was rebuilt.
+  const reconstructed = v.reconstructed ? new Date().toISOString().slice(0, 10) : undefined;
+  if (reconstructed && !["plan", "record", "merge", "disposition"].includes(cmd ?? "")) throw Error("--reconstructed applies to plan, record, merge and disposition");
+  if (Boolean(reconstructed) !== (v.at !== undefined) || (v.at !== undefined && (!/(Z|[+-]\d\d:\d\d)$/.test(v.at) || !Number.isFinite(Date.parse(v.at)))))
+    throw Error("--reconstructed and --at go together: --at is the event's original time, with a time zone");
+  const at = v.at ? new Date(v.at).toISOString() : new Date().toISOString();
 
   if (cmd === "expired") { console.log(JSON.stringify(expiredAssignments(events))); return; }
   if (cmd === "plan") {
@@ -738,6 +765,16 @@ async function main() {
     const baseline = v["baseline-json"] && resolve(v["baseline-json"]);
     if (baseline) readWaveBaseline(baseline, base);
     const pools = list(v.pools);
+    if (reconstructed) {
+      // A pool briefed by hand: write the assignment it should have had. No preflight, sources or brief.
+      if (pools.length !== 1 || !list(v.pmids).length || v.candidates || !v.base || leaseUntil)
+        throw Error("A reconstructed plan takes one pool, its --pmids and --base");
+      if (v.write && events.some(e => "pool" in e && e.pool === pools[0])) throw Error("Pool name already used");
+      const a: Assign = { event: "assign", at, wave: v.wave, pool: pools[0], pmids: list(v.pmids), base, ...(requested ? { requested } : {}), reconstructed };
+      console.log(JSON.stringify(a));
+      if (v.write) append(a);
+      return;
+    }
     const fromFile = v.candidates
       ? (JSON.parse(readFileSync(v.candidates, "utf8")) as { pmid: string }[]).map(p => String(p.pmid)) : [];
     const candidates = [...fromFile, ...list(v.pmids)];
@@ -777,7 +814,15 @@ async function main() {
         !["blocked","failed","retracted","no-original-results","no-eligible-results"].includes(reason) ||
         !pmids.every(id => events.some(e => e.event === "assign" && e.pool === pool && e.pmids.includes(id))))
       throw Error("Expected --pool, assigned --pmids and a valid --reason");
-    const e: Disposition = { event: "disposition", at: new Date().toISOString(), pool, pmids, reason: reason as Disposition["reason"] };
+    const e: Disposition = { event: "disposition", at, pool, pmids, reason: reason as Disposition["reason"] };
+    if (v.branch || v.worktree) {
+      // The spend of an attempt that produced no commit, read from the sessions in its worktree.
+      if (reason !== "failed" || !v.branch || !v.worktree) throw Error("A failed attempt needs --reason failed, --branch and --worktree");
+      const { sessions, usage } = sessionsFor(v.worktree);
+      if (!usage) throw Error("No agent sessions found for that worktree");
+      e.failedAttempt = { branch: v.branch, usage, trajectory: trajectory(sessions, modalFor(v.branch).gateStart) };
+    }
+    if (reconstructed) e.reconstructed = reconstructed;
     console.log(JSON.stringify(e));
     if (v.write) append(e);
     return;
@@ -787,13 +832,14 @@ async function main() {
     let checks: SpanCheck[] | undefined;
     const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind, verification: v.verification },
       events, rows => { checks = rows; });
+    if (reconstructed) Object.assign(run, { at, reconstructed });
     console.log(JSON.stringify(run, null, v.json ? 0 : 1));
     if (v.write) append(run, checks);
     return;
   }
   if (cmd === "merge") {
     if (!v.pool || !v.commit) throw new Error("merge needs --pool and --commit");
-    const e: Merge = { event: "merge", at: new Date().toISOString(), pool: v.pool, commit: git("rev-parse", v.commit), dropped: list(v.dropped) };
+    const e: Merge = { event: "merge", at, pool: v.pool, commit: git("rev-parse", v.commit), dropped: list(v.dropped), ...(reconstructed ? { reconstructed } : {}) };
     const reviewed = list(v["no-cancer-results"]);
     if (reviewed.length) {
       const assigned = events.flatMap(a => a.event === "assign" && a.pool === v.pool ? a.pmids : []);
@@ -849,6 +895,9 @@ async function main() {
     const cols = ["pool", "provider", "model", "setting", "matchedRequest", "reasoningTokens", "requests", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
       "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "quotedPaperPct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
     if (r.unaccounted.length) console.error("Missing dispositions", r.unaccounted.join(", "));
+    const unrecorded = existsSync(POOL_REGISTRY) ? unrecordedPools(readFileSync(POOL_REGISTRY, "utf8"), events) : [];
+    if (unrecorded.length) console.error("Registered pools with no ledger events: " +
+      unrecorded.map(u => `${u.pool} (${u.missing.join(", ")})`).join("; ") + ". Record them before merging the wave.");
     console.log(cols.join("\t"));
     for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
     console.log(`\nmedians ${JSON.stringify(r.medians)}`);

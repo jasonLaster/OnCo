@@ -30,6 +30,20 @@ const kb = (s: string) => Buffer.byteLength(s, "utf8") / KB;
 const hub = (id: string) => EntityPage({ params: Promise.resolve({ kind: "cancers", id }) });
 const page = (id: string, section: string) => SectionPage({ params: Promise.resolve({ id, section }) });
 const cancer = (id: string) => { const c = graph().must(id); if (c.kind !== "cancer") throw new Error(id); return c; };
+/**
+ * A static render is a pure function of the record: the same hub, section page or section body renders the same
+ * markup every time. The budgets, the record-list cards, the deep links and the declared anchors below read the
+ * same renders, so each is made once per run and shared. Every assertion still reads a full render.
+ */
+const memo = <T,>() => {
+  const made = new Map<string, T>();
+  return (key: string, make: () => T): T => { if (!made.has(key)) made.set(key, make()); return made.get(key)!; };
+};
+const hubs = memo<Promise<string>>(), pages = memo<Promise<string>>(), bodies = memo<string>();
+const hubHtml = (id: string) => hubs(id, () => hub(id).then(inLayout));
+const pageHtml = (id: string, section: string) => pages(`${id}/${section}`, () => page(id, section).then(inLayout));
+const sectionHtml = (c: ReturnType<typeof cancer>, p: ReturnType<typeof sectionPlan>[number]) =>
+  bodies(`${c.id}/${p.def.id}/${p.placement}`, () => bare(createElement(CancerSection, { c, id: p.def.id, plan: p })));
 
 const HEAVY = ["gallbladder", "tnbc", "nsclc", "pancreatic", "colorectal", "lung-cancer", "prostate", "breast-cancer", "breast-hr-positive", "breast-her2-positive", "skin-cancer", "basal-cell-carcinoma", "cutaneous-scc"];
 /** A rare cancer with little behind it: everything but the record-list sections should stay on the hub. */
@@ -100,7 +114,7 @@ describe("budgets", () => {
   for (const id of HEAVY) {
     it(`${id}: the hub is under ${HUB_BUDGET_KB} KB of markup and each section page under ${SUBPAGE_BUDGET_KB} KB`, async () => {
       const c = cancer(id);
-      const html = inLayout(await hub(id));
+      const html = await hubHtml(id);
       expect(kb(html), `${id} hub ${kb(html).toFixed(0)} KB`).toBeLessThan(HUB_BUDGET_KB);
       const plan = sectionPlan(c);
       for (const p of plan) {
@@ -110,7 +124,7 @@ describe("budgets", () => {
         if (p.placement === "page") {
           expect(html, `${id} card ${p.def.id}`).toContain(`data-section-card="${p.def.id}"`);
           expect(html, `${id} see all ${p.def.id}`).toContain(`data-see-all="${p.def.id}"`);
-          const sub = inLayout(await page(id, p.def.id));
+          const sub = await pageHtml(id, p.def.id);
           expect(kb(sub), `${id}/${p.def.id} ${kb(sub).toFixed(0)} KB`).toBeLessThan(SUBPAGE_BUDGET_KB);
           expect(sub).toContain(`id="sec-${p.def.id}"`);
           expect(sub, "the strip is on the section page too").toContain(`data-id="overview"`);
@@ -123,7 +137,7 @@ describe("budgets", () => {
   }
 
   it(`a small rare cancer renders every section inline except the three record-list sections, which are summary cards`, async () => {
-    const html = inLayout(await hub(SMALL));
+    const html = await hubHtml(SMALL);
     expect([...html.matchAll(/data-section-card="([a-z-]+)"/g)].map((m) => m[1])).toEqual(ALWAYS_PAGED);
     for (const id of SECTION_IDS) expect(html).toContain(`id="sec-${id}"`);
     expect(kb(html)).toBeLessThan(HUB_BUDGET_KB);
@@ -131,7 +145,7 @@ describe("budgets", () => {
 
   it("the hub of every heavy cancer carries Related pages, In development and Expert centres as cards, never in full", async () => {
     for (const id of [...HEAVY, "male-breast-cancer"]) {
-      const html = inLayout(await hub(id));
+      const html = await hubHtml(id);
       for (const s of ALWAYS_PAGED) expect(html, `${id} ${s}`).toContain(`data-section-card="${s}"`);
       // The full lists would carry these ids; the cards do not.
       for (const anchor of ["relevant", "pipeline", "centres"]) expect(html, `${id} #${anchor} on hub`).not.toContain(`id="${anchor}"`);
@@ -143,7 +157,7 @@ describe("budgets", () => {
       const c = cancer(id);
       for (const p of sectionPlan(c)) {
         if (p.placement !== "inline" || p.def.pinned) continue;
-        const actual = kb(bare(createElement(CancerSection, { c, id: p.def.id, plan: p })));
+        const actual = kb(sectionHtml(c, p));
         expect(actual, `${id}/${p.def.id} inline at ${actual.toFixed(0)} KB (estimate ${p.estimate.kb.toFixed(0)})`).toBeLessThan(INLINE_MAX_KB * 2);
       }
     }
@@ -175,7 +189,7 @@ describe("deep links", () => {
     for (const l of links) { if (!g.get(l.id)) continue; (byCancer.get(l.id) ?? byCancer.set(l.id, new Set()).get(l.id)!).add(l.hash); }
     for (const [id, hashes] of byCancer) {
       const c = cancer(id);
-      const html = inLayout(await hub(id));
+      const html = await hubHtml(id);
       const fwd = forwardedAnchors(c);
       for (const h of hashes) {
         const bareHash = h.replace(/^sec-/, "");
@@ -185,7 +199,7 @@ describe("deep links", () => {
         if (!onHub && forwarded) {
           const [route, hash] = forwarded.split("#");
           const section = route.split("/").filter(Boolean).at(-1) as SectionId;
-          const sub = inLayout(await page(id, section));
+          const sub = await pageHtml(id, section);
           expect(sub, `${forwarded} renders #${hash}`).toMatch(new RegExp(`id="(sec-)?${hash}"`));
         }
       }
@@ -214,7 +228,7 @@ describe("deep links", () => {
     for (const id of [...HEAVY, SMALL]) {
       const c = cancer(id);
       for (const p of sectionPlan(c)) {
-        const html = bare(createElement(CancerSection, { c, id: p.def.id, plan: p }));
+        const html = sectionHtml(c, p);
         for (const a of p.def.anchors) if (html.includes(`id="${a}"`)) seen.add(a);
       }
     }

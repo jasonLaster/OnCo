@@ -1,0 +1,3490 @@
+{
+  "35036074": [
+    {
+      "id": "p444-evx-fatigue",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 2 fatigue",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "location": "Safety, tolerability, and clinical monitoring",
+        "text": "All treatment-related AEs are presented in Table 3. All AEs were grade 1 except for one patient experiencing grade 2 fatigue.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 2,
+        "maximum": 2
+      },
+      "endpointDefinition": "All other reported treatment-related events were grade 1. No grade 3 or higher event was reported.",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 1,
+          "denominator": 5
+        }
+      ],
+      "assessment": "During vaccination and clinical monitoring"
+    },
+    {
+      "id": "p444-evx-serious",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "location": "Safety, tolerability, and clinical monitoring",
+        "text": "No treatment-related serious AE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 0,
+          "denominator": 5
+        }
+      ],
+      "assessment": "During vaccination and clinical monitoring"
+    },
+    {
+      "id": "p444-evx-production",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Vaccine production time",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Feasibility of EVX-01 manufacturing and vaccination",
+        "text": "All five patient-specific vaccine productions were completed within a 48–55-day time frame.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "continuous-summary",
+      "measure": "Vaccine production time",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "n": 5,
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 48,
+              "upper": 55
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p444-evx-start",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Time from baseline biopsy to first vaccination",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Feasibility of EVX-01 manufacturing and vaccination",
+        "text": "The duration from baseline biopsy to the first i.p. vaccination was from 51 to 60 days",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "continuous-summary",
+      "measure": "Time from baseline biopsy to first vaccination",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "n": 5,
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 51,
+              "upper": 60
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p444-evx-completion",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Completion of all six vaccinations",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Feasibility of EVX-01 manufacturing and vaccination",
+        "text": "Four patients received all six vaccines.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 4,
+          "denominator": 5
+        }
+      ],
+      "assessment": "End of the planned vaccine course"
+    },
+    {
+      "id": "p444-evx-stop",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Discontinuation for disease progression",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Feasibility of EVX-01 manufacturing and vaccination",
+        "text": "Patient 5 was discontinued from the trial after receiving four vaccinations due to disease progression (Figure 1c).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable. ... Of the evaluable patients, four patients were candidates to begin standard treatment with CPI as monotherapy and one patient (patient 2) had stable disease during standard treatment with CPI (9 cycles) for at least 4 months (Figure 1c)."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 1,
+          "denominator": 5
+        }
+      ],
+      "assessment": "During the vaccine course"
+    },
+    {
+      "id": "p444-evx-cd4",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Vaccine-specific CD4+ T-cell response",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "location": "Discussion",
+        "text": "Indeed, at the lowest dose level reported here, we observed EVX-01-specific CD4+ T-cell responses in all five patients, and a CD8+ T-cell response in one of the patients after three i.p. administrations.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 5,
+          "denominator": 5
+        }
+      ],
+      "assessment": "After vaccination"
+    },
+    {
+      "id": "p444-evx-cd8",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Vaccine-specific CD8+ T-cell response",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "location": "Discussion",
+        "text": "Indeed, at the lowest dose level reported here, we observed EVX-01-specific CD4+ T-cell responses in all five patients, and a CD8+ T-cell response in one of the patients after three i.p. administrations.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 1,
+          "denominator": 5
+        }
+      ],
+      "assessment": "After vaccination"
+    },
+    {
+      "id": "p444-evx-orr",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "location": "Discussion",
+        "text": "Out of the five patients, three patients showed an objective response (2 PR, 1 CR).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 3,
+          "denominator": 5
+        }
+      ],
+      "assessment": "Best overall response by investigator assessment using RECIST 1.1"
+    },
+    {
+      "id": "p444-evx-cr",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "location": "Discussion",
+        "text": "Out of the five patients, three patients showed an objective response (2 PR, 1 CR).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 1,
+          "denominator": 5
+        }
+      ],
+      "assessment": "Best overall response by investigator assessment using RECIST 1.1"
+    },
+    {
+      "id": "p444-evx-pr",
+      "cohort": "p444-evx",
+      "population": "Metastatic melanoma, first dose level of EVX-01 with checkpoint inhibition",
+      "groupBasis": "single-group",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "location": "Discussion",
+        "text": "Out of the five patients, three patients showed an objective response (2 PR, 1 CR).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757480/"
+      },
+      "context": {
+        "location": "Results, Patients and demographics",
+        "text": "Of these, five patients were treated at the first dose level and deemed evaluable."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EVX-01 with anti-PD-1 therapy",
+          "numerator": 2,
+          "denominator": 5
+        }
+      ],
+      "assessment": "Best overall response by investigator assessment using RECIST 1.1"
+    }
+  ],
+  "33533487": [
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.4702,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3886,
+            "upper": 0.553
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "PPV | 0.4702 | 0.3886‐0.5530 | 0.4388 | 0.3549‐0.5255 | 0.5405 | 0.3692‐0.7051 | 0.4444 | 0.3192‐0.5751 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.4388,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3549,
+            "upper": 0.5255
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "PPV | 0.4702 | 0.3886‐0.5530 | 0.4388 | 0.3549‐0.5255 | 0.5405 | 0.3692‐0.7051 | 0.4444 | 0.3192‐0.5751 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.5405,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3692,
+            "upper": 0.7051
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "PPV | 0.4702 | 0.3886‐0.5530 | 0.4388 | 0.3549‐0.5255 | 0.5405 | 0.3692‐0.7051 | 0.4444 | 0.3192‐0.5751 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.4444,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3192,
+            "upper": 0.5751
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "PPV | 0.4702 | 0.3886‐0.5530 | 0.4388 | 0.3549‐0.5255 | 0.5405 | 0.3692‐0.7051 | 0.4444 | 0.3192‐0.5751 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.3793,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2551,
+            "upper": 0.5163
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "PPV | 0.4702 | 0.3886‐0.5530 | 0.4388 | 0.3549‐0.5255 | 0.5405 | 0.3692‐0.7051 | 0.4444 | 0.3192‐0.5751 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7284,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6678,
+            "upper": 0.7833
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "NPV | 0.7284 | 0.6678‐0.7833 | 0.7349 | 0.6266‐0.8258 | 0.7500 | 0.6302‐0.8471 | 0.7857 | 0.6319‐0.8970 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7349,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6266,
+            "upper": 0.8258
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "NPV | 0.7284 | 0.6678‐0.7833 | 0.7349 | 0.6266‐0.8258 | 0.7500 | 0.6302‐0.8471 | 0.7857 | 0.6319‐0.8970 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.75,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6302,
+            "upper": 0.8471
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "NPV | 0.7284 | 0.6678‐0.7833 | 0.7349 | 0.6266‐0.8258 | 0.7500 | 0.6302‐0.8471 | 0.7857 | 0.6319‐0.8970 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7857,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6319,
+            "upper": 0.897
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "NPV | 0.7284 | 0.6678‐0.7833 | 0.7349 | 0.6266‐0.8258 | 0.7500 | 0.6302‐0.8471 | 0.7857 | 0.6319‐0.8970 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.8148,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6192,
+            "upper": 0.937
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "NPV | 0.7284 | 0.6678‐0.7833 | 0.7349 | 0.6266‐0.8258 | 0.7500 | 0.6302‐0.8471 | 0.7857 | 0.6319‐0.8970 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.5182,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4313,
+            "upper": 0.6044
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SENS | 0.5182 | 0.4313‐0.6044 | 0.7349 | 0.6266‐0.8258 | 0.5405 | 0.3692‐0.7051 | 0.7568 | 0.5880‐0.8823 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.7349,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6266,
+            "upper": 0.8258
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SENS | 0.5182 | 0.4313‐0.6044 | 0.7349 | 0.6266‐0.8258 | 0.5405 | 0.3692‐0.7051 | 0.7568 | 0.5880‐0.8823 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.5405,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3692,
+            "upper": 0.7051
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SENS | 0.5182 | 0.4313‐0.6044 | 0.7349 | 0.6266‐0.8258 | 0.5405 | 0.3692‐0.7051 | 0.7568 | 0.5880‐0.8823 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.7568,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.588,
+            "upper": 0.8823
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SENS | 0.5182 | 0.4313‐0.6044 | 0.7349 | 0.6266‐0.8258 | 0.5405 | 0.3692‐0.7051 | 0.7568 | 0.5880‐0.8823 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.8148,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6192,
+            "upper": 0.937
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SENS | 0.5182 | 0.4313‐0.6044 | 0.7349 | 0.6266‐0.8258 | 0.5405 | 0.3692‐0.7051 | 0.7568 | 0.5880‐0.8823 | 0.8148 | 0.6192‐0.9370",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.6887,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6282,
+            "upper": 0.7448
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SPEC | 0.6887 | 0.6282‐0.7448 | 0.4388 | 0.3549‐0.5255 | 0.7500 | 0.6302‐0.8471 | 0.4853 | 0.3622‐0.6097 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.4388,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3549,
+            "upper": 0.5255
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SPEC | 0.6887 | 0.6282‐0.7448 | 0.4388 | 0.3549‐0.5255 | 0.7500 | 0.6302‐0.8471 | 0.4853 | 0.3622‐0.6097 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.75,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6302,
+            "upper": 0.8471
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SPEC | 0.6887 | 0.6282‐0.7448 | 0.4388 | 0.3549‐0.5255 | 0.7500 | 0.6302‐0.8471 | 0.4853 | 0.3622‐0.6097 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.4853,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3622,
+            "upper": 0.6097
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SPEC | 0.6887 | 0.6282‐0.7448 | 0.4388 | 0.3549‐0.5255 | 0.7500 | 0.6302‐0.8471 | 0.4853 | 0.3622‐0.6097 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, Overall, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.3793,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2551,
+            "upper": 0.5163
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, Overall",
+        "text": "SPEC | 0.6887 | 0.6282‐0.7448 | 0.4388 | 0.3549‐0.5255 | 0.7500 | 0.6302‐0.8471 | 0.4853 | 0.3622‐0.6097 | 0.3793 | 0.2551‐0.5163",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ultrasound response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, Overall, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.65,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Area under curve (AUC) analysis of all patients with US and MRI demonstrated that both methods had a comparable accuracy for detecting pCR (AUC = 0.65 and 0.62, respectively) which corresponded to the accuracy of Ki‐67 (AUC = 0.60; Figure 2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MRI response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, Overall, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.62,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Area under curve (AUC) analysis of all patients with US and MRI demonstrated that both methods had a comparable accuracy for detecting pCR (AUC = 0.65 and 0.62, respectively) which corresponded to the accuracy of Ki‐67 (AUC = 0.60; Figure 2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ki-67 response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, Overall, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.6,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Area under curve (AUC) analysis of all patients with US and MRI demonstrated that both methods had a comparable accuracy for detecting pCR (AUC = 0.65 and 0.62, respectively) which corresponded to the accuracy of Ki‐67 (AUC = 0.60; Figure 2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.3725,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2788,
+            "upper": 0.4739
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "PPV | 0.3725 | 0.2788‐0.4739 | 0.4200 | 0.2819‐0.5679 | 0.5000 | 0.2993‐0.7007 | 0.4242 | 0.2548‐0.6078 | 0.3659 | 0.2212‐0.5306",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.42,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2819,
+            "upper": 0.5679
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "PPV | 0.3725 | 0.2788‐0.4739 | 0.4200 | 0.2819‐0.5679 | 0.5000 | 0.2993‐0.7007 | 0.4242 | 0.2548‐0.6078 | 0.3659 | 0.2212‐0.5306",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2993,
+            "upper": 0.7007
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "PPV | 0.3725 | 0.2788‐0.4739 | 0.4200 | 0.2819‐0.5679 | 0.5000 | 0.2993‐0.7007 | 0.4242 | 0.2548‐0.6078 | 0.3659 | 0.2212‐0.5306",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.4242,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2548,
+            "upper": 0.6078
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "PPV | 0.3725 | 0.2788‐0.4739 | 0.4200 | 0.2819‐0.5679 | 0.5000 | 0.2993‐0.7007 | 0.4242 | 0.2548‐0.6078 | 0.3659 | 0.2212‐0.5306",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.3659,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2212,
+            "upper": 0.5306
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "PPV | 0.3725 | 0.2788‐0.4739 | 0.4200 | 0.2819‐0.5679 | 0.5000 | 0.2993‐0.7007 | 0.4242 | 0.2548‐0.6078 | 0.3659 | 0.2212‐0.5306",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7386,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6615,
+            "upper": 0.8062
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "NPV | 0.7386 | 0.6615‐0.8062 | 0.7045 | 0.5480‐0.8324 | 0.7436 | 0.5787‐0.8696 | 0.7188 | 0.5325‐0.8625 | 0.7143 | 0.4190‐0.9161",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7045,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.548,
+            "upper": 0.8324
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "NPV | 0.7386 | 0.6615‐0.8062 | 0.7045 | 0.5480‐0.8324 | 0.7436 | 0.5787‐0.8696 | 0.7188 | 0.5325‐0.8625 | 0.7143 | 0.4190‐0.9161",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7436,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5787,
+            "upper": 0.8696
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "NPV | 0.7386 | 0.6615‐0.8062 | 0.7045 | 0.5480‐0.8324 | 0.7436 | 0.5787‐0.8696 | 0.7188 | 0.5325‐0.8625 | 0.7143 | 0.4190‐0.9161",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7188,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5325,
+            "upper": 0.8625
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "NPV | 0.7386 | 0.6615‐0.8062 | 0.7045 | 0.5480‐0.8324 | 0.7436 | 0.5787‐0.8696 | 0.7188 | 0.5325‐0.8625 | 0.7143 | 0.4190‐0.9161",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7143,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.419,
+            "upper": 0.9161
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "NPV | 0.7386 | 0.6615‐0.8062 | 0.7045 | 0.5480‐0.8324 | 0.7436 | 0.5787‐0.8696 | 0.7188 | 0.5325‐0.8625 | 0.7143 | 0.4190‐0.9161",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.4872,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3723,
+            "upper": 0.6031
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SENS | 0.4872 | 0.3723‐0.6031 | 0.6176 | 0.4356‐0.7783 | 0.5652 | 0.3449‐0.7681 | 0.6087 | 0.3854‐0.8029 | 0.7895 | 0.5443‐0.9395",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.6176,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4356,
+            "upper": 0.7783
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SENS | 0.4872 | 0.3723‐0.6031 | 0.6176 | 0.4356‐0.7783 | 0.5652 | 0.3449‐0.7681 | 0.6087 | 0.3854‐0.8029 | 0.7895 | 0.5443‐0.9395",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.5652,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3449,
+            "upper": 0.7681
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SENS | 0.4872 | 0.3723‐0.6031 | 0.6176 | 0.4356‐0.7783 | 0.5652 | 0.3449‐0.7681 | 0.6087 | 0.3854‐0.8029 | 0.7895 | 0.5443‐0.9395",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.6087,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3854,
+            "upper": 0.8029
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SENS | 0.4872 | 0.3723‐0.6031 | 0.6176 | 0.4356‐0.7783 | 0.5652 | 0.3449‐0.7681 | 0.6087 | 0.3854‐0.8029 | 0.7895 | 0.5443‐0.9395",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.7895,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5443,
+            "upper": 0.9395
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SENS | 0.4872 | 0.3723‐0.6031 | 0.6176 | 0.4356‐0.7783 | 0.5652 | 0.3449‐0.7681 | 0.6087 | 0.3854‐0.8029 | 0.7895 | 0.5443‐0.9395",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.6384,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.563,
+            "upper": 0.7092
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SPEC | 0.6384 | 0.5630‐0.7092 | 0.5167 | 0.3839‐0.6477 | 0.6905 | 0.5291‐0.8238 | 0.5476 | 0.3867‐0.7015 | 0.2778 | 0.1420‐0.4519",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.5167,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3839,
+            "upper": 0.6477
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SPEC | 0.6384 | 0.5630‐0.7092 | 0.5167 | 0.3839‐0.6477 | 0.6905 | 0.5291‐0.8238 | 0.5476 | 0.3867‐0.7015 | 0.2778 | 0.1420‐0.4519",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.6905,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5291,
+            "upper": 0.8238
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SPEC | 0.6384 | 0.5630‐0.7092 | 0.5167 | 0.3839‐0.6477 | 0.6905 | 0.5291‐0.8238 | 0.5476 | 0.3867‐0.7015 | 0.2778 | 0.1420‐0.4519",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.5476,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3867,
+            "upper": 0.7015
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SPEC | 0.6384 | 0.5630‐0.7092 | 0.5167 | 0.3839‐0.6477 | 0.6905 | 0.5291‐0.8238 | 0.5476 | 0.3867‐0.7015 | 0.2778 | 0.1420‐0.4519",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.2778,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.142,
+            "upper": 0.4519
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR+/HER2+",
+        "text": "SPEC | 0.6384 | 0.5630‐0.7092 | 0.5167 | 0.3839‐0.6477 | 0.6905 | 0.5291‐0.8238 | 0.5476 | 0.3867‐0.7015 | 0.2778 | 0.1420‐0.4519",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ultrasound response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.67,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Performance of US, MRI and Ki‐67 assessment was similar in patients with HR−/HER2− EBC (AUC = 0.67, 0.66 and 0.66, respectively).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MRI response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.66,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Performance of US, MRI and Ki‐67 assessment was similar in patients with HR−/HER2− EBC (AUC = 0.67, 0.66 and 0.66, respectively).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ki-67 response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.66,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Performance of US, MRI and Ki‐67 assessment was similar in patients with HR−/HER2− EBC (AUC = 0.67, 0.66 and 0.66, respectively).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.65,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4078,
+            "upper": 0.8461
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "PPV | 0.6500 | 0.4078‐0.8461 | 0.4068 | 0.2807‐0.5425 | 0.6667 | 0.0943‐0.9916 | 0.2778 | 0.0969‐0.5348 | 0.3077 | 0.0909‐0.6143",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.4068,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2807,
+            "upper": 0.5425
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "PPV | 0.6500 | 0.4078‐0.8461 | 0.4068 | 0.2807‐0.5425 | 0.6667 | 0.0943‐0.9916 | 0.2778 | 0.0969‐0.5348 | 0.3077 | 0.0909‐0.6143",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.6667,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0943,
+            "upper": 0.9916
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "PPV | 0.6500 | 0.4078‐0.8461 | 0.4068 | 0.2807‐0.5425 | 0.6667 | 0.0943‐0.9916 | 0.2778 | 0.0969‐0.5348 | 0.3077 | 0.0909‐0.6143",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.2778,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0969,
+            "upper": 0.5348
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "PPV | 0.6500 | 0.4078‐0.8461 | 0.4068 | 0.2807‐0.5425 | 0.6667 | 0.0943‐0.9916 | 0.2778 | 0.0969‐0.5348 | 0.3077 | 0.0909‐0.6143",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.3077,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0909,
+            "upper": 0.6143
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "PPV | 0.6500 | 0.4078‐0.8461 | 0.4068 | 0.2807‐0.5425 | 0.6667 | 0.0943‐0.9916 | 0.2778 | 0.0969‐0.5348 | 0.3077 | 0.0909‐0.6143",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.7536,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6351,
+            "upper": 0.8495
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "NPV | 0.7536 | 0.6351‐0.8495 | 0.8077 | 0.6065‐0.9345 | 0.8571 | 0.6366‐0.9695 | 1.0000 | 0.5407‐1.0000 | 0.9091 | 0.5872‐0.9977",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.8077,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6065,
+            "upper": 0.9345
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "NPV | 0.7536 | 0.6351‐0.8495 | 0.8077 | 0.6065‐0.9345 | 0.8571 | 0.6366‐0.9695 | 1.0000 | 0.5407‐1.0000 | 0.9091 | 0.5872‐0.9977",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.8571,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6366,
+            "upper": 0.9695
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "NPV | 0.7536 | 0.6351‐0.8495 | 0.8077 | 0.6065‐0.9345 | 0.8571 | 0.6366‐0.9695 | 1.0000 | 0.5407‐1.0000 | 0.9091 | 0.5872‐0.9977",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 1.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5407,
+            "upper": 1.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "NPV | 0.7536 | 0.6351‐0.8495 | 0.8077 | 0.6065‐0.9345 | 0.8571 | 0.6366‐0.9695 | 1.0000 | 0.5407‐1.0000 | 0.9091 | 0.5872‐0.9977",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.9091,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5872,
+            "upper": 0.9977
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "NPV | 0.7536 | 0.6351‐0.8495 | 0.8077 | 0.6065‐0.9345 | 0.8571 | 0.6366‐0.9695 | 1.0000 | 0.5407‐1.0000 | 0.9091 | 0.5872‐0.9977",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.4333,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2546,
+            "upper": 0.6257
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SENS | 0.4333 | 0.2546‐0.6257 | 0.8276 | 0.6423‐0.9415 | 0.4000 | 0.0527‐0.8534 | 1.0000 | 0.4782‐1.0000 | 0.8000 | 0.2836‐0.9949",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.8276,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6423,
+            "upper": 0.9415
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SENS | 0.4333 | 0.2546‐0.6257 | 0.8276 | 0.6423‐0.9415 | 0.4000 | 0.0527‐0.8534 | 1.0000 | 0.4782‐1.0000 | 0.8000 | 0.2836‐0.9949",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0527,
+            "upper": 0.8534
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SENS | 0.4333 | 0.2546‐0.6257 | 0.8276 | 0.6423‐0.9415 | 0.4000 | 0.0527‐0.8534 | 1.0000 | 0.4782‐1.0000 | 0.8000 | 0.2836‐0.9949",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 1.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4782,
+            "upper": 1.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SENS | 0.4333 | 0.2546‐0.6257 | 0.8276 | 0.6423‐0.9415 | 0.4000 | 0.0527‐0.8534 | 1.0000 | 0.4782‐1.0000 | 0.8000 | 0.2836‐0.9949",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2836,
+            "upper": 0.9949
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SENS | 0.4333 | 0.2546‐0.6257 | 0.8276 | 0.6423‐0.9415 | 0.4000 | 0.0527‐0.8534 | 1.0000 | 0.4782‐1.0000 | 0.8000 | 0.2836‐0.9949",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.8814,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.7707,
+            "upper": 0.9509
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SPEC | 0.8814 | 0.7707‐0.9509 | 0.3750 | 0.2492‐0.5145 | 0.9474 | 0.7397‐0.9987 | 0.3158 | 0.1258‐0.5655 | 0.5263 | 0.2886‐0.7555",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.375,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2492,
+            "upper": 0.5145
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SPEC | 0.8814 | 0.7707‐0.9509 | 0.3750 | 0.2492‐0.5145 | 0.9474 | 0.7397‐0.9987 | 0.3158 | 0.1258‐0.5655 | 0.5263 | 0.2886‐0.7555",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.9474,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.7397,
+            "upper": 0.9987
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SPEC | 0.8814 | 0.7707‐0.9509 | 0.3750 | 0.2492‐0.5145 | 0.9474 | 0.7397‐0.9987 | 0.3158 | 0.1258‐0.5655 | 0.5263 | 0.2886‐0.7555",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.3158,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1258,
+            "upper": 0.5655
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SPEC | 0.8814 | 0.7707‐0.9509 | 0.3750 | 0.2492‐0.5145 | 0.9474 | 0.7397‐0.9987 | 0.3158 | 0.1258‐0.5655 | 0.5263 | 0.2886‐0.7555",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.5263,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2886,
+            "upper": 0.7555
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2−",
+        "text": "SPEC | 0.8814 | 0.7707‐0.9509 | 0.3750 | 0.2492‐0.5145 | 0.9474 | 0.7397‐0.9987 | 0.3158 | 0.1258‐0.5655 | 0.5263 | 0.2886‐0.7555",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ultrasound response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.63,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "In HR+/HER2+ tumors, accuracy for detecting pCR was slightly higher for US (AUC = 0.63) than for MRI and Ki‐67 (AUC = 0.58 and 0.53, respectively).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MRI response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.58,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "In HR+/HER2+ tumors, accuracy for detecting pCR was slightly higher for US (AUC = 0.63) than for MRI and Ki‐67 (AUC = 0.58 and 0.53, respectively).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ki-67 response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.53,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "In HR+/HER2+ tumors, accuracy for detecting pCR was slightly higher for US (AUC = 0.63) than for MRI and Ki‐67 (AUC = 0.58 and 0.53, respectively).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.6897,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4917,
+            "upper": 0.8472
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "PPV | 0.6897 | 0.4917‐0.8472 | 0.5333 | 0.3433‐0.7166 | 0.6250 | 0.2449‐0.9148 | 0.7500 | 0.4281‐0.9451 | 0.7500 | 0.1941‐0.9937",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.5333,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3433,
+            "upper": 0.7166
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "PPV | 0.6897 | 0.4917‐0.8472 | 0.5333 | 0.3433‐0.7166 | 0.6250 | 0.2449‐0.9148 | 0.7500 | 0.4281‐0.9451 | 0.7500 | 0.1941‐0.9937",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.625,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2449,
+            "upper": 0.9148
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "PPV | 0.6897 | 0.4917‐0.8472 | 0.5333 | 0.3433‐0.7166 | 0.6250 | 0.2449‐0.9148 | 0.7500 | 0.4281‐0.9451 | 0.7500 | 0.1941‐0.9937",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.75,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4281,
+            "upper": 0.9451
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "PPV | 0.6897 | 0.4917‐0.8472 | 0.5333 | 0.3433‐0.7166 | 0.6250 | 0.2449‐0.9148 | 0.7500 | 0.4281‐0.9451 | 0.7500 | 0.1941‐0.9937",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "sourceConflict": {
+        "location": "Results, MRI and US response",
+        "text": "The pCR rate among MRI responders was 43.8% (28/64 patients) and 52.6% among US responders (20/38 patients). US and MRI correctly predicted pCR in 9/12 (75%) and 5/8 (62.5%) of HR‐/HER2+ tumors, 5/18 (27.8%) and 2/3 (66.7%) of HR−/HER2− tumors and 14/34 (41.2%) and 13/27 (48.2%) of HR+/HER2+ tumors.",
+        "note": "The paired response fractions in the prose differ from the predictive values in the table. The subtype order of the modalities also appears reversed in the prose. Retain the table estimates separately."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.75,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1941,
+            "upper": 0.9937
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "PPV | 0.6897 | 0.4917‐0.8472 | 0.5333 | 0.3433‐0.7166 | 0.6250 | 0.2449‐0.9148 | 0.7500 | 0.4281‐0.9451 | 0.7500 | 0.1941‐0.9937",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.5714,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3402,
+            "upper": 0.7818
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "NPV | 0.5714 | 0.3402‐0.7818 | 0.6923 | 0.3857‐0.9091 | 0.5000 | 0.1570‐0.8430 | 1.0000 | 0.3976‐1.0000 | 1.0000 | 0.1581‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.6923,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3857,
+            "upper": 0.9091
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "NPV | 0.5714 | 0.3402‐0.7818 | 0.6923 | 0.3857‐0.9091 | 0.5000 | 0.1570‐0.8430 | 1.0000 | 0.3976‐1.0000 | 1.0000 | 0.1581‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.157,
+            "upper": 0.843
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "NPV | 0.5714 | 0.3402‐0.7818 | 0.6923 | 0.3857‐0.9091 | 0.5000 | 0.1570‐0.8430 | 1.0000 | 0.3976‐1.0000 | 1.0000 | 0.1581‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 1.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3976,
+            "upper": 1.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "NPV | 0.5714 | 0.3402‐0.7818 | 0.6923 | 0.3857‐0.9091 | 0.5000 | 0.1570‐0.8430 | 1.0000 | 0.3976‐1.0000 | 1.0000 | 0.1581‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 1.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1581,
+            "upper": 1.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "NPV | 0.5714 | 0.3402‐0.7818 | 0.6923 | 0.3857‐0.9091 | 0.5000 | 0.1570‐0.8430 | 1.0000 | 0.3976‐1.0000 | 1.0000 | 0.1581‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.6897,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4917,
+            "upper": 0.8472
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SENS | 0.6897 | 0.4917‐0.8472 | 0.8000 | 0.5634‐0.9427 | 0.5556 | 0.2120‐0.8630 | 1.0000 | 0.6637‐1.0000 | 1.0000 | 0.2924‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.5634,
+            "upper": 0.9427
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SENS | 0.6897 | 0.4917‐0.8472 | 0.8000 | 0.5634‐0.9427 | 0.5556 | 0.2120‐0.8630 | 1.0000 | 0.6637‐1.0000 | 1.0000 | 0.2924‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.5556,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.212,
+            "upper": 0.863
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SENS | 0.6897 | 0.4917‐0.8472 | 0.8000 | 0.5634‐0.9427 | 0.5556 | 0.2120‐0.8630 | 1.0000 | 0.6637‐1.0000 | 1.0000 | 0.2924‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 1.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6637,
+            "upper": 1.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SENS | 0.6897 | 0.4917‐0.8472 | 0.8000 | 0.5634‐0.9427 | 0.5556 | 0.2120‐0.8630 | 1.0000 | 0.6637‐1.0000 | 1.0000 | 0.2924‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 1.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2924,
+            "upper": 1.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SENS | 0.6897 | 0.4917‐0.8472 | 0.8000 | 0.5634‐0.9427 | 0.5556 | 0.2120‐0.8630 | 1.0000 | 0.6637‐1.0000 | 1.0000 | 0.2924‐1.0000",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, ultrasound group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.5714,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3402,
+            "upper": 0.7818
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SPEC | 0.5714 | 0.3402‐0.7818 | 0.3913 | 0.1971‐0.6146 | 0.5714 | 0.1841‐0.9010 | 0.5714 | 0.1841‐0.9010 | 0.6667 | 0.0943‐0.9916",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, MRI group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.3913,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1971,
+            "upper": 0.6146
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SPEC | 0.5714 | 0.3402‐0.7818 | 0.3913 | 0.1971‐0.6146 | 0.5714 | 0.1841‐0.9010 | 0.5714 | 0.1841‐0.9010 | 0.6667 | 0.0943‐0.9916",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ultrasound response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.5714,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1841,
+            "upper": 0.901
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SPEC | 0.5714 | 0.3402‐0.7818 | 0.3913 | 0.1971‐0.6146 | 0.5714 | 0.1841‐0.9010 | 0.5714 | 0.1841‐0.9010 | 0.6667 | 0.0943‐0.9916",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MRI response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group",
+      "threshold": "Complete or partial response",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.5714,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1841,
+            "upper": 0.901
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SPEC | 0.5714 | 0.3402‐0.7818 | 0.3913 | 0.1971‐0.6146 | 0.5714 | 0.1841‐0.9010 | 0.5714 | 0.1841‐0.9010 | 0.6667 | 0.0943‐0.9916",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "MRI was performed in 226 (MRI group) and US in 401 patients (US group) of whom 107 had both MRI and US (MRI and US group)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Ki-67 response at week three",
+      "referenceStandard": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging group with Ki-67 data",
+      "threshold": "At least 30% proliferation decrease or fewer than 500 invasive tumour cells",
+      "measures": [
+        {
+          "measure": "specificity",
+          "proportion": 0.6667,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0943,
+            "upper": 0.9916
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, HR−/HER2+",
+        "text": "SPEC | 0.5714 | 0.3402‐0.7818 | 0.3913 | 0.1971‐0.6146 | 0.5714 | 0.1841‐0.9010 | 0.5714 | 0.1841‐0.9010 | 0.6667 | 0.0943‐0.9916",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/",
+        "tableHeader": "US group (N = 401) | MRI group (N = 226) | US | MRI | Ki‐67 a"
+      },
+      "subgroup": {
+        "definition": "HR−/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "context": {
+        "location": "Table 4 footnote a",
+        "text": "Ki‐67 response data was available for 86 out of 107 patients with MRI and US."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ultrasound response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.56,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Ki‐67 and MRI performed better than US in HR−/HER2+ tumors (AUC = 0.83 and 0.79 vs 0.56).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MRI response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.79,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Ki‐67 and MRI performed better than US in HR−/HER2+ tumors (AUC = 0.83 and 0.79 vs 0.56).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Ki-67 response at week three",
+      "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2+, paired imaging cohort",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.83,
+      "source": {
+        "section": "full-text",
+        "location": "Results, MRI and US response",
+        "text": "Ki‐67 and MRI performed better than US in HR−/HER2+ tumors (AUC = 0.83 and 0.79 vs 0.56).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
+      }
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "p444-adapt-tp-pcr",
+      "cohort": "p444-adapt-tp",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, all imaging patients",
+      "assessment": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "groups": [
+        {
+          "group": "HR+/HER2+",
+          "numerator": 89,
+          "denominator": 288,
+          "percent": 30.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1, HR+/HER2+",
+        "text": "pCR rate, N (%) | 34 (35.42) | 78 (30.23) | 23 (34.85) | 89 (30.90)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "HR+/HER2+ | 96 (42.48) | 258 (64.34) | 66 (61.68) | 288 (55.38)"
+      },
+      "nAnalysed": 288
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "p444-adapt-tp-ki",
+      "cohort": "p444-adapt-tp",
+      "endpoint": "Ki-67 response",
+      "endpointType": "biomarker",
+      "population": "WSG ADAPT early breast cancer, HR+/HER2+, all imaging patients",
+      "assessment": "After three weeks of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HR+/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "groups": [
+        {
+          "group": "HR+/HER2+",
+          "numerator": 161,
+          "denominator": 288,
+          "percent": 55.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1, HR+/HER2+",
+        "text": "Ki‐67 response rate, N (%) | 58 (60.42) | 145 (56.20) | 42 (63.64) | 161 (55.90)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "HR+/HER2+ | 96 (42.48) | 258 (64.34) | 66 (61.68) | 288 (55.38)"
+      },
+      "nAnalysed": 288
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "p444-adapt-tn-pcr",
+      "cohort": "p444-adapt-tn",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, all imaging patients",
+      "assessment": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "groups": [
+        {
+          "group": "HR−/HER2−",
+          "numerator": 54,
+          "denominator": 155,
+          "percent": 34.84
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1, HR−/HER2−",
+        "text": "pCR rate, N (%) | 29 (33.33) | 30 (32.26) | 5 (20.00) | 54 (34.84)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "HR−/HER2− | 87 (38.50) | 93 (23.19) | 25 (23.36) | 155 (29.81)"
+      },
+      "nAnalysed": 155
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "p444-adapt-tn-ki",
+      "cohort": "p444-adapt-tn",
+      "endpoint": "Ki-67 response",
+      "endpointType": "biomarker",
+      "population": "WSG ADAPT early breast cancer, HR−/HER2−, all imaging patients",
+      "assessment": "After three weeks of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HR−/HER2−",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "groups": [
+        {
+          "group": "HR−/HER2−",
+          "numerator": 68,
+          "denominator": 155,
+          "percent": 43.87
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1, HR−/HER2−",
+        "text": "Ki‐67 response rate, N (%) | 39 (44.83) | 42 (45.16) | 13 (52.00) | 68 (43.87)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "HR−/HER2− | 87 (38.50) | 93 (23.19) | 25 (23.36) | 155 (29.81)"
+      },
+      "nAnalysed": 155
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "p444-adapt-hrneg-pcr",
+      "cohort": "p444-adapt-hrneg",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "WSG ADAPT early breast cancer, HR‐/HER2+, all imaging patients",
+      "assessment": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HR‐/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "groups": [
+        {
+          "group": "HR‐/HER2+",
+          "numerator": 40,
+          "denominator": 77,
+          "percent": 51.95
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1, HR‐/HER2+",
+        "text": "pCR rate, N (%) | 20 (46.51) | 29 (58.00) | 9 (56.25) | 40 (51.95)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "HR‐/HER2+ | 43 (19.03) | 50 (12.47) | 16 (14.96) | 77 (14.81)"
+      },
+      "nAnalysed": 77
+    },
+    {
+      "kind": "reported-percentage",
+      "id": "p444-adapt-hrneg-ki",
+      "cohort": "p444-adapt-hrneg",
+      "endpoint": "Ki-67 response",
+      "endpointType": "biomarker",
+      "population": "WSG ADAPT early breast cancer, HR‐/HER2+, all imaging patients",
+      "assessment": "After three weeks of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HR‐/HER2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "WSG ADAPT imaging cohort"
+      },
+      "groups": [
+        {
+          "group": "HR‐/HER2+",
+          "numerator": 29,
+          "denominator": 77,
+          "percent": 37.66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1, HR‐/HER2+",
+        "text": "Ki‐67 response rate, N (%) | 13 (30.23) | 20 (40.00) | 4 (25.00) | 29 (37.66)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "HR‐/HER2+ | 43 (19.03) | 50 (12.47) | 16 (14.96) | 77 (14.81)"
+      },
+      "nAnalysed": 77
+    }
+  ]
+}

@@ -668,6 +668,12 @@
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
    "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II to IIIA at resection",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
+   },
    "analysis": "secondary",
    "group": "Osimertinib",
    "referenceGroup": "Placebo",
@@ -698,6 +704,12 @@
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
    "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II to IIIA at resection",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
+   },
    "analysis": "secondary",
    "landmark": {
     "value": 5,
@@ -812,6 +824,12 @@
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
    "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II to IIIA at resection",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
+   },
    "analysis": "post-hoc",
    "supersedes": "adaura-os-hr-stage-ii-iiia-2023",
    "group": "Osimertinib",
@@ -839,6 +857,12 @@
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
    "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II to IIIA at resection",
+    "basis": "measured-characteristic",
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
+   },
    "analysis": "post-hoc",
    "landmark": {
     "value": 8,
@@ -1000,6 +1024,12 @@
    "endpointType": "clinical",
    "population": "Completely resected ALK-positive stage II or IIIA non-small-cell lung cancer (AJCC/UICC seventh edition)",
    "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Stage II or IIIA at resection",
+    "basis": "measured-characteristic",
+    "containedIn": "ALINA intention-to-treat population",
+    "formedAt": "before-randomization"
+   },
    "endpointDefinition": "Disease recurrence or death",
    "analysis": "primary",
    "group": "Alectinib",
@@ -2670,6 +2700,12 @@
    "endpointType": "clinical",
    "population": "AEGEAN modified intention-to-treat patients who had resection",
    "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Patients who underwent resection after neoadjuvant treatment",
+    "basis": "observed-outcome",
+    "containedIn": "AEGEAN modified intention-to-treat population",
+    "formedAt": "after-randomization"
+   },
    "analysis": "interim",
    "maturity": {
     "final": false,

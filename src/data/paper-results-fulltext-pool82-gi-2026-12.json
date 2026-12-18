@@ -1493,6 +1493,12 @@
       "endpoint": "Overall survival",
       "population": "6,088 patients with stage III or high-risk stage II colorectal cancer after resection",
       "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "CAPOX or FOLFOX chosen before assignment to treatment duration",
+        "basis": "received-treatment",
+        "containedIn": "SCOT intention-to-treat population",
+        "formedAt": "before-randomization"
+      },
       "contrast": "3 months versus 6 months of adjuvant chemotherapy",
       "modifier": "Chemotherapy regimen (CAPOX or FOLFOX)",
       "modifierBasis": "received-treatment",
@@ -2182,6 +2188,12 @@
       "endpoint": "Progression-free survival",
       "population": "62 patients with refractory RAS wild-type metastatic colorectal cancer, 31 per arm",
       "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Plasma RAS and BRAF wild type versus RAS variant before rechallenge",
+        "basis": "measured-characteristic",
+        "containedIn": "VELO randomized population",
+        "formedAt": "before-randomization"
+      },
       "contrast": "Adding panitumumab to trifluridine-tipiracil",
       "modifier": "Pretreatment plasma RAS status",
       "modifierBasis": "measured-characteristic",

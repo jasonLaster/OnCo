@@ -340,13 +340,26 @@ export function checkSpan(text: string, article: ReturnType<typeof checkedArticl
 type SupportingQuote = { location?: string; text: string };
 type BatchSpan = Span & { context?: SupportingQuote; sourceConflict?: SupportingQuote & { note?: string } };
 
+const orderHint = "List locations separated by semicolons in fragment order. Keep prose in document order and table fragments last.";
+const tableScope = /^(?:extended data )?table\s*\d/i;
+const otherScope = /^(?:(?:extended data )?(?:fig(?:ure)?s?\b|table)|abstract\b|supplement|appendix)/i;
+
+// Semicolons separate locators. Commas usually introduce a row or subsection,
+// but a new table or prose heading can also follow a comma or conjunction.
+function supportingLocations(location: string) {
+  return location.split(/\s*;\s*/).flatMap(part => {
+    if (!/\btable\s*\d/i.test(part)) return [part];
+    return part.split(/(?:,\s*|\s+(?:and|\+|&)\s+)(?=(?:table\s*\d|methods\b|results\b|discussion\b))/i);
+  }).map(s => s.trim()).filter(Boolean);
+}
+
 /** Check the final location and cell ordering before starting the independent remote audit. */
 export function checkBatch(batch: Record<string, BatchSpan[]>, cache = CACHE) {
   const problems: string[] = [];
   let matched = 0, appendices = 0;
   const pmcOf = (source: Span["source"]) => /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
   for (const [pmid, rows] of Object.entries(batch)) {
-    const docs = new Map<string, ReturnType<typeof checkedArticle> & { abstract?: string }>();
+    const docs = new Map<string, ReturnType<typeof checkedArticle> & { outline?: ReturnType<typeof digest> }>();
     // Abstract rows may cite PubMed alone. Borrow only an unambiguous PMCID for this PMID.
     const ids = new Set(rows.map(r => pmcOf(r.source)).filter(Boolean));
     const soleId = ids.size === 1 ? [...ids][0] : undefined;
@@ -362,34 +375,57 @@ export function checkBatch(batch: Record<string, BatchSpan[]>, cache = CACHE) {
         doc = checkedArticle(readFileSync(path, "utf8"), { pmid, pmcid }, "cache");
         docs.set(pmcid, doc);
       }
-      const quotes = resultQuotes(id, source, row.contextHeader);
+      const outline = () => doc.outline ??= digest(doc.xml, doc.article.tables);
+      const check = (text: string, location: string | undefined, header: boolean, abstract: boolean, mixed = false) => {
+        if (abstract) {
+          // Use the same main abstract as --abstract. A body or teaser match is insufficient.
+          const body = normalize(outline().abstract ?? "");
+          if (!body) return "missing JATS abstract";
+          return matchesFullTextSpan(text, body) ? "matched-abstract" : "mismatch";
+        }
+        const status = classify({ ...source, text, location }, doc.article, header);
+        // classify can match any table for a narrative locator. In a mixed quote
+        // that would let a wrong table number pass via the prose alternative.
+        if (mixed && location && !otherScope.test(location)) {
+          if (status !== "matched-body") return "mismatch";
+          // Prefer a real section title. Narrative locators need not use the publisher's headings.
+          const heading = normalize(location.split(",")[0]);
+          const sections = outline().sections.filter(s => s.path.split(" › ").some(h => normalize(h) === heading));
+          if (sections.length && !sections.some(s => matchesFullTextSpan(text, normalize(s.text)))) return "mismatch";
+        }
+        return status;
+      };
+      const record = (key: string, status: string, location?: string) => {
+        if (status === "in-supplementary-appendix") appendices++;
+        else if (status.startsWith("matched-")) matched++;
+        else problems.push(`${key}: ${status} at ${location || "unspecified location"}. ${orderHint}`);
+      };
+      for (const quote of resultQuotes(id, source, row.contextHeader)) {
+        const abstract = quote.header ? /^\s*abstract\b/i.test(quote.location ?? "") : source.section === "abstract";
+        record(quote.id, check(quote.text, quote.location, quote.header, abstract), abstract ? "abstract" : quote.location);
+      }
       // Only supporting quotes may mark omissions. Keep the source and header contiguous.
       for (const field of ["context", "sourceConflict"] as const) {
         const quote = row[field];
         if (!quote) continue;
         const fragments = quote.text.split(/…|\.{3}/u).map(s => s.trim()).filter(Boolean);
         if (!fragments.length) problems.push(`${id}#${field}: empty quote`);
-        // A methods excerpt and a figure caption can have separate locators in the same order.
-        const locations = quote.location?.split(/\s*;\s*/);
+        const locations = supportingLocations(quote.location ?? "");
+        const tables = locations.filter(l => tableScope.test(l));
+        const mixed = tables.length > 0 && locations.some(l => !otherScope.test(l));
+        // A single named table can supply several fragments even when the counts
+        // happen to agree. Keep explicit pairs positional across distinct tables.
+        const paired = locations.length === fragments.length && (!mixed || tables.length > 1);
+        let first = 0;
         for (const [i, text] of fragments.entries()) {
-          const location = locations?.length === fragments.length ? locations[i] : quote.location;
+          const scopes = paired ? [locations[i]] : mixed ? locations.slice(first) : [quote.location];
+          const statuses = scopes.map(location => check(text, location, false, /^\s*abstract\b/i.test(location ?? ""), mixed));
+          const hit = statuses.findIndex(status => status.startsWith("matched-"));
+          if (hit >= 0 && !paired) first += hit;
           const suffix = fragments.length > 1 ? `[${i}]` : "";
-          quotes.push({ id: `${id}#${field}${suffix}`, text, location, header: false });
+          const status = hit >= 0 ? statuses[hit] : scopes.length > 1 ? "mismatch" : statuses[0];
+          record(`${id}#${field}${suffix}`, status, scopes.join(" or "));
         }
-      }
-      for (const quote of quotes) {
-        const abstract = quote.id === id ? source.section === "abstract" : /^\s*abstract\b/i.test(quote.location ?? "");
-        if (abstract) {
-          // Use the same main abstract as --abstract. A body or teaser match is insufficient.
-          doc.abstract ??= normalize(digest(doc.xml, doc.article.tables).abstract ?? "");
-          if (matchesFullTextSpan(quote.text, doc.abstract)) matched++;
-          else problems.push(`${quote.id}: ${doc.abstract ? "mismatch at abstract" : "missing JATS abstract"}`);
-          continue;
-        }
-        const status = classify({ ...source, text: quote.text, location: quote.location }, doc.article, quote.header);
-        if (status === "in-supplementary-appendix") appendices++;
-        else if (status.startsWith("matched-")) matched++;
-        else problems.push(`${quote.id}: ${status} at ${quote.location ?? "unspecified location"}`);
       }
     }
   }

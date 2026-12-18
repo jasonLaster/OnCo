@@ -9,7 +9,8 @@
  * `--slice <id>` stands for the PubMed ids of one backfill slice in docs/proposals/paper-result-schema-v2-backfill-slices.json.
  *
  * A check fails when a file does not parse, names a group or endpoint no result uses, links an arm that is not in the
- * record it names, names a drug or trial the corpus does not hold, or makes the migration throw.
+ * record it names, names a drug or trial the corpus does not hold, or makes the migration throw, and when the
+ * generated index of review files (scripts/build-paper-result-review-index.ts) does not list exactly the files.
  */
 import fs from "node:fs";
 import { z } from "zod";
@@ -29,6 +30,8 @@ export async function checkReviews(pmids?: string[]): Promise<string[]> {
   } catch (e) {
     return [`A review file does not parse: ${(e as Error).message}`];
   }
+  const { REVIEW_INDEX, reviewIndexIsCurrent } = await import("./build-paper-result-review-index");
+  if (!reviewIndexIsCurrent()) problems.push(`${REVIEW_INDEX} does not list exactly the review files: run npx tsx scripts/build-paper-result-review-index.ts`);
   const all = await readAllResults();
   const contexts = await paperContexts(reviews);
   const { graph } = await import("../src/lib/graph");

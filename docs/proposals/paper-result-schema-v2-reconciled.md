@@ -22,11 +22,14 @@ The backfill that follows from it is [paper-result-schema-v2-backfill.md](paper-
 | Review decisions, one file per paper | `src/data/paper-result-reviews/<pmid>.json` |
 | Review checker | `scripts/check-paper-result-reviews.ts` |
 | Carrying review files to a changed corpus | `scripts/carry-paper-result-reviews.ts` |
+| Review files bundled for code that cannot read files | `src/data/paper-result-reviews/index.ts`, from `scripts/build-paper-result-review-index.ts` |
+| The layer as the site reads it, and its ids | `src/data/paper-results-v2.ts` (`paperResultsV2()`, `paperResultIdsV2()`) |
 
 ## Decisions
 
 1. **Version 1 stays the stored form. Version 2 is a typed layer derived from it.** The conversion is a pure
-   function of the built `paperResults` and the review files. Nothing reads version 2 yet, and no page changes.
+   function of the built `paperResults` and the review files. The reasoning graph takes its result ids from
+   version 2 (backfill slice G1); no other reader does yet, and no page changes.
 2. **A name is an id for good.** A result that version 1 names keeps that name as its version 2 id, so every claim
    binding resolves as before. Every other result gets a content id, `<statistic>-<hash8>`, that ignores its
    numbers, its quote and its annotations. No name may take the form of a content id.
@@ -51,9 +54,10 @@ Why derived, not stored:
   place (pool 77 swaps relabelled rows into their original slots) and the ingestion skill. The span verifier and
   the number gate in `src/lib/paper-result.test.ts` check version 1. Pools land several times a day. Converting
   storage would mean moving every writer in one step while they keep landing.
-- Every reader reads version 1: the reasoning graph through `citableResults()`, Ask, the site, the Convex
+- Every reader read version 1: the reasoning graph through `citableResults()`, Ask, the site, the Convex
   validators in `packages/convex-mirror/convex/kinds.js` and the Explorer. A derived layer lets them move one at a
-  time, each behind a parity check.
+  time, each behind a parity check. `citableResults()` moved first: it takes its ids from version 2 and still hands
+  the graph the version 1 result.
 - The conversion is proved lossless over the whole corpus on every run (below), so a reader of version 2 sees the
   same facts as a reader of version 1. Review decisions are data in their own files and need no stored version 2.
 

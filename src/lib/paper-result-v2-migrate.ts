@@ -1073,12 +1073,13 @@ export function resultIds(results: PaperResult[]): string[] {
   });
 }
 
-export function migratePaper(results: PaperResult[], context: PaperContext = {}): PaperResultsV2 {
+/** One paper's results in version 2. `ids` is `resultIds(results)`, passed by a caller that has worked them out already. */
+export function migratePaper(results: PaperResult[], context: PaperContext = {}, ids = resultIds(results)): PaperResultsV2 {
+  if (ids.length !== results.length) throw new Error(`${ids.length} ids for ${results.length} results`);
   // First pass collects every name; keys are assigned once all are known; the second pass uses them.
   const reg = new Registries();
   results.forEach(r => convertResult(r, reg));
   reg.assign();
-  const ids = resultIds(results);
   const converted = results.map((r, i) => ordered({ id: ids[i], ...convertResult(r, reg) }) as PaperResultV2);
   return { ...reg.build(converted, context), results: converted };
 }

@@ -252,12 +252,12 @@ export const mcedPapers: PaperInput[] = [
 
   p({ id: "paper-hinestrosa-ev-protein-commun-med-2022", name: "Early-stage multi-cancer detection using an extracellular vesicle protein-based blood test",
     tldr: "A pilot study found that proteins on tiny vesicles shed into blood could pick out early pancreatic, ovarian and bladder cancers from people without cancer.",
-    summary: "Hinestrosa and colleagues purified extracellular vesicles from plasma with an alternating current electrokinetics platform and built a machine-learning classifier on vesicle protein measurements. In a case-control pilot of 139 stage I and II pancreatic, ovarian or bladder cancers against 184 controls, the area under the curve was 0.95, with sensitivity 71.2% (63.2 to 78.1) at 99.5% specificity; stage I sensitivity was 70.5%, reaching 95.5% in pancreatic, 74.4% in ovarian and 43.8% in bladder cancer.",
+    summary: "Hinestrosa and colleagues used age and proteins from tiny particles in blood called extracellular vesicles to distinguish 139 people with stage I or II pancreatic, ovarian or bladder cancer from 184 controls. The researchers repeatedly split the same group into training and test sets. The area under the receiver operating characteristic curve was 0.95. Sensitivity was 71.2% at 99.5% specificity.",
     journal: "Communications Medicine", year: 2022, doi: "10.1038/s43856-022-00088-6", pmid: "35603292", authors: "Hinestrosa JP, Kurzrock R, Lewis JM, et al.", paperType: "translational", participants: 323, changedPractice: false,
-    findings: ["Sensitivity 71.2% at 99.5% specificity for stage I and II cancers of three types.", "Stage I sensitivity 70.5%."],
-    whatItMeans: "Proof of principle in three cancers from a small case-control set; it is not a screening result.",
-    caveats: ["Pilot case-control study of 323 people.", "Three cancer types only."],
-    links: [DOI("Communications Medicine 2022", "10.1038/s43856-022-00088-6"), PUBMED("35603292")],
+    findings: ["Sensitivity was 70.5% at stage I and 72.5% at stage II.", "Across both stages the test detected 95.7% of pancreatic cancers, 75.0% of ovarian cancers and 43.8% of bladder cancers."],
+    whatItMeans: "The researchers knew who had cancer. A screening study would need to test people before diagnosis.",
+    caveats: ["The researchers selected the proteins before splitting the samples into training and test sets. They had no independent group to confirm the results.", "For stage I bladder cancer the abstract reports 43.8% sensitivity and the Results report 44.4%. Table 1 gives 43.8% for both stages combined.", "For ovarian cancer across both stages, the lower confidence limit is 58.9% in Table 1 and 60.6% in the text."],
+    links: [DOI("Communications Medicine 2022", "10.1038/s43856-022-00088-6"), PUBMED("35603292"), { label: "Full text and Table 1", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/" }],
     technologies: ["mced", "proteomics"], cancers: ["pancreatic", "ovarian", "urothelial"] }),
 
   // ---- Asia
@@ -363,13 +363,13 @@ export const mcedPapers: PaperInput[] = [
     drugs: ["spot-mas"], trials: ["k-detek"], companies: ["gene-solutions"], technologies: ["mced", "fragmentomics"], terms: ["ppv"] }),
 
   p({ id: "paper-spot-mas-elife-2023", name: "Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization",
-    tldr: "The development study of SPOT-MAS: reading methylation and fragment patterns together, with shallow sequencing, found about seven in ten of five cancers in a laboratory comparison.",
-    summary: "Nguyen and colleagues developed SPOT-MAS to profile methylomics, fragmentomics, copy number and end motifs from targeted and shallow genome-wide sequencing (about 0.55x) of cell-free DNA. In 738 non-metastatic patients with breast, colorectal, gastric, lung or liver cancer and 1,550 healthy controls it detected cancer with 72.4% sensitivity at 97.0% specificity; sensitivities were 73.9% at stage I, 62.3% at stage II and 88.3% at non-metastatic stage IIIA. Tumour-of-origin accuracy was 0.7.",
+    tldr: "SPOT-MAS found about seven in ten cancers in a separate test group. Detection varied by cancer type and stage.",
+    summary: "Nguyen and colleagues studied blood from 738 people with non-metastatic breast, colorectal, gastric, liver or lung cancer and 1,550 healthy controls in Vietnam. SPOT-MAS combined several features of DNA in blood, including methylation and fragment size. The researchers set aside 239 people with cancer and 474 controls for validation. In this group sensitivity was 72.4% and specificity was 97.0%. The area under the receiver operating characteristic curve was 0.95.",
     journal: "eLife", year: 2023, doi: "10.7554/eLife.89083", pmid: "37819044", authors: "Nguyen VTC, Nguyen TH, Doan NNT, et al.", paperType: "translational", participants: 2288, changedPractice: false,
-    findings: ["72.4% sensitivity at 97.0% specificity.", "Stage I 73.9%, stage II 62.3%.", "Tumour-of-origin accuracy 0.7."],
-    whatItMeans: "High early-stage figures at a lower specificity than screening needs; in the prospective K-DETEK study the test was run at 99.7% specificity.",
-    caveats: ["Case-control; 97% specificity would mean 3 in 100 false positives in screening.", "Authors include Gene Solutions staff."],
-    links: [DOI("eLife 2023: SPOT-MAS", "10.7554/eLife.89083"), PUBMED("37819044")],
+    findings: ["In the discovery group, sensitivity was 73.8% at 95.1% specificity. In their response to reviewers, the authors reported sensitivity of 61.54% at stage I, 69.82% at stage II and 78.67% at stage IIIA in this group.", "In the validation group, sensitivity was 73.9% at stage I, 62.3% at stage II and 88.3% at stage IIIA.", "In a separate analysis of where the cancer started, the authors reported a median accuracy of 0.73 in the discovery group and 0.70 in the validation group."],
+    whatItMeans: "The study tested whether SPOT-MAS could distinguish people with a known cancer from healthy controls. It cannot tell us whether offering the test to people without symptoms saves lives.",
+    caveats: ["Stage was unknown for 198 of the 738 people with cancer. Only 23 people in the validation group had stage I cancer.", "The authors report a median accuracy of 0.70 for identifying the cancer site in the validation group. The middle value among the five site accuracies they list is 0.66.", "Authors include Gene Solutions staff."],
+    links: [DOI("eLife 2023: SPOT-MAS", "10.7554/eLife.89083"), PUBMED("37819044"), { label: "Full text and author response", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/" }],
     drugs: ["spot-mas"], companies: ["gene-solutions"], technologies: ["mced", "fragmentomics", "cfdna-methylation-testing"], journals: ["elife"] }),
 
   p({ id: "paper-trucheck-c-etac-cancer-cytopathol-2021", name: "Evaluation of circulating tumor cell clusters for pan-cancer noninvasive diagnostic triaging",

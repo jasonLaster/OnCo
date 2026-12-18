@@ -1,0 +1,1602 @@
+{
+  "35603292": [
+    {
+      "kind": "model-discrimination",
+      "model": "Extracellular vesicle proteins and age, logistic regression",
+      "predictionTask": "Distinguish stage I or II pancreatic, ovarian or bladder cancer from controls",
+      "evaluationPopulation": "Hinestrosa case-control pilot, stage I or II pancreatic, ovarian or bladder cancer and controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.92,
+        "upper": 0.97
+      },
+      "validation": "held-out",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "When the overall cancer case cohort was compared with the control individuals using the EV protein biomarker test, the average AUC was found to be 0.95 (95% CI: 0.92–0.97) as shown in Fig. 4a, with an average sensitivity of 71.2% (95% CI: 63.2–78.1) at a specificity of 99.5% (95% CI: 97.0–99.9), as shown in Table 1."
+      },
+      "n": 323,
+      "development": {
+        "selection": "machine-learning",
+        "resamples": 100,
+        "chosenOnEvaluationData": true
+      },
+      "context": {
+        "location": "Methods, coefficient determination and performance evaluation",
+        "text": "To pursue a fair assessment of our model, given our relatively small sample size and to avoid overfitting30,32–34, we resampled 100 independent training and test sets (made up of 2/3 and 1/3 of the 323 individuals stratified by cancer type) from the overall data set. The subjects in the training set, for each resample, were used to estimate biomarker regression coefficients in the model whereas the diagnostic performance was assessed independently in subjects in the held-out test set."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Free plasma proteins",
+      "predictionTask": "Distinguish stage I or II pancreatic, ovarian or bladder cancer from controls",
+      "evaluationPopulation": "Hinestrosa case-control pilot, stage I or II pancreatic, ovarian or bladder cancer and controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.87,
+      "validation": "held-out",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "For the average of the 100 test sets, the AUC for the exo-proteins was found to be larger than that of the equivalent plasma free-proteins (Fig. S8), at 0.95 vs. 0.87, respectively."
+      },
+      "development": {
+        "resamples": 100
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, controls without known cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 99.5,
+          "denominator": 184,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 97,
+            "upper": 99.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Table 1, Controls",
+        "text": "Controls | 184 | 99.5 (97.0–99.9) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | # Subjects | Specificity (%, 95% CI) a | Sensitivity (%, 95% CI) a"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 71.2,
+          "denominator": 139,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 63.2,
+            "upper": 78.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Table 1, All cancer cases",
+        "text": "All cancer cases | 139 |  | 71.2 (63.2–78.1)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | # Subjects | Specificity (%, 95% CI) a | Sensitivity (%, 95% CI) a"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage I",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage I",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 70.5,
+          "denominator": 88,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 60.2,
+            "upper": 79
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Table 1, Stage I",
+        "text": "Stage I | 88 |  | 70.5 (60.2–79.0)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | # Subjects | Specificity (%, 95% CI) a | Sensitivity (%, 95% CI) a"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage II",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage II",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 72.5,
+          "denominator": 51,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 59.1,
+            "upper": 82.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Table 1, Stage II",
+        "text": "Stage II | 51 |  | 72.5 (59.1–82.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | # Subjects | Specificity (%, 95% CI) a | Sensitivity (%, 95% CI) a"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Pancreatic cancer",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Pancreatic cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 95.7,
+          "denominator": 47,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 85.8,
+            "upper": 98.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Table 1, Pancreatic cancer",
+        "text": "Pancreatic cancer | 47 |  | 95.7 (85.8–98.8)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | # Subjects | Specificity (%, 95% CI) a | Sensitivity (%, 95% CI) a"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Ovarian cancer",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Ovarian cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 75,
+          "denominator": 44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 58.9,
+            "upper": 85.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Table 1, Ovarian cancer",
+        "text": "Ovarian cancer | 44 |  | 75.0 (58.9–85.4)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | # Subjects | Specificity (%, 95% CI) a | Sensitivity (%, 95% CI) a"
+      },
+      "sourceConflict": {
+        "location": "Results and discussion",
+        "text": "Furthermore, we analyzed the sensitivity at >99% specificity for each individual cancer, finding values of 43.8% (95% CI: 30.7–57.7) for bladder cancer, 75.0% (95% CI: 60.6–85.4) for ovarian cancer and 95.7% (95% CI: 85.8–98.8) for pancreatic cancer (Fig. 4c).",
+        "note": "The lower confidence limit for ovarian cancer differs between Table 1 and the text. The text gives 60.6 and the table gives 58.9."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Bladder cancer",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Bladder cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 43.8,
+          "denominator": 48,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.7,
+            "upper": 57.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Table 1, Bladder cancer",
+        "text": "Bladder cancer | 48 |  | 43.8 (30.7–57.7)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | # Subjects | Specificity (%, 95% CI) a | Sensitivity (%, 95% CI) a"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage I pancreatic ductal adenocarcinoma",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage I pancreatic ductal adenocarcinoma",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 95.5,
+          "denominator": 22,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 78.2,
+            "upper": 99.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "With the caveat that our sample size for each cancer type was relatively small, the test demonstrated very high sensitivities in detecting both the 22 stage I (95.5%; CI: 78.2–99.2) and 25 stage II PDAC patients (96.0%, CI: 80.5–99.3) (Fig. 5a), indicating a potential breakthrough for the early detection of this malignancy."
+      },
+      "context": {
+        "location": "Figure 5 legend",
+        "text": "All sensitivities represent values at >99% specificity for the held-out test sets. Error bars in all panels represent the two-sided 95% Wilson confidence intervals."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage II pancreatic ductal adenocarcinoma",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage II pancreatic ductal adenocarcinoma",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 96,
+          "denominator": 25,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.5,
+            "upper": 99.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "With the caveat that our sample size for each cancer type was relatively small, the test demonstrated very high sensitivities in detecting both the 22 stage I (95.5%; CI: 78.2–99.2) and 25 stage II PDAC patients (96.0%, CI: 80.5–99.3) (Fig. 5a), indicating a potential breakthrough for the early detection of this malignancy."
+      },
+      "context": {
+        "location": "Figure 5 legend",
+        "text": "All sensitivities represent values at >99% specificity for the held-out test sets. Error bars in all panels represent the two-sided 95% Wilson confidence intervals."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage I ovarian cancer",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage I ovarian cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 74.4,
+          "denominator": 39,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 58.9,
+            "upper": 85.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "Detection of stage I ovarian cancer (N = 39) was also at levels with potential clinical impact (74.4%, CI: 58.9–85.4) as shown in Fig. 5b."
+      },
+      "context": {
+        "location": "Figure 5 legend",
+        "text": "All sensitivities represent values at >99% specificity for the held-out test sets. Error bars in all panels represent the two-sided 95% Wilson confidence intervals."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage I or II ovarian serous adenocarcinoma",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage I or II ovarian serous adenocarcinoma",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 68.2,
+          "denominator": 22,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.3,
+            "upper": 83.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "We further broke down our ovarian cancer cohort into both the lethally aggressive serous adenocarcinoma histology (stage I/II, N = 22) and stage IA (N = 26), showing sensitivities ranging from 68.2% (CI: 47.3–83.6) to 73.1% (CI: 53.9–86.3 CI) at >99% specificity, respectively."
+      },
+      "context": {
+        "location": "Figure 5 legend",
+        "text": "All sensitivities represent values at >99% specificity for the held-out test sets. Error bars in all panels represent the two-sided 95% Wilson confidence intervals."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage IA ovarian cancer",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage IA ovarian cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 73.1,
+          "denominator": 26,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 53.9,
+            "upper": 86.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "We further broke down our ovarian cancer cohort into both the lethally aggressive serous adenocarcinoma histology (stage I/II, N = 22) and stage IA (N = 26), showing sensitivities ranging from 68.2% (CI: 47.3–83.6) to 73.1% (CI: 53.9–86.3 CI) at >99% specificity, respectively."
+      },
+      "context": {
+        "location": "Figure 5 legend",
+        "text": "All sensitivities represent values at >99% specificity for the held-out test sets. Error bars in all panels represent the two-sided 95% Wilson confidence intervals."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage I bladder cancer",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage I bladder cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 44.4,
+          "denominator": 27,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 27.6,
+            "upper": 62.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "In bladder cancer, the test was able to detect the 27 stage I patients at 44.4% (CI: 27.6–62.7), and the 21 stage II patients at 42.9% (CI: 24.5–63.5) as shown in Fig. 5c."
+      },
+      "context": {
+        "location": "Figure 5 legend",
+        "text": "All sensitivities represent values at >99% specificity for the held-out test sets. Error bars in all panels represent the two-sided 95% Wilson confidence intervals."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "Detection of stage I cancer reaches 95.5% in pancreatic, 74.4% in ovarian (73.1% in Stage IA) and 43.8% in bladder cancer.",
+        "note": "The abstract gives 43.8% for stage I bladder cancer. The Results give 44.4% for stage I and Table 1 gives 43.8% for both stages together."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Extracellular vesicle proteins and age, logistic regression, Stage II bladder cancer",
+      "referenceStandard": "Biopsy-confirmed cancer versus controls with no known history of cancer",
+      "population": "Hinestrosa pilot, stage I or II pancreatic, ovarian or bladder cancer",
+      "analysisUnit": "patients",
+      "threshold": "Mean threshold targeting over 99% specificity in repeated test sets",
+      "subgroup": {
+        "definition": "Stage II bladder cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 42.9,
+          "denominator": 21,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.5,
+            "upper": 63.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053211/",
+        "location": "Results and discussion",
+        "text": "In bladder cancer, the test was able to detect the 27 stage I patients at 44.4% (CI: 27.6–62.7), and the 21 stage II patients at 42.9% (CI: 24.5–63.5) as shown in Fig. 5c."
+      },
+      "context": {
+        "location": "Figure 5 legend",
+        "text": "All sensitivities represent values at >99% specificity for the held-out test sets. Error bars in all panels represent the two-sided 95% Wilson confidence intervals."
+      }
+    }
+  ],
+  "37819044": [
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS, end motifs alone",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 0.92
+      },
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "To evaluate the performance of these single-feature models, we performed 20-fold cross-validation on the discovery dataset and calculated ‘area under the curve’ (AUC) of the ‘receiver operating characteristic’ (ROC) curve. Among the nine features, EM-based model showed the highest AUC of 0.90 (95% CI: 0.89–0.92, Figure 7B) while the SHORT-based model had the lowest AUC of 0.71 (95% CI: 0.69–0.74, Figure 7B)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Clinical features | Discovery cohort (N=1575) | Validation cohort (N=713)"
+      },
+      "n": 1575
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS, short fragment counts alone",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 0.74
+      },
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "To evaluate the performance of these single-feature models, we performed 20-fold cross-validation on the discovery dataset and calculated ‘area under the curve’ (AUC) of the ‘receiver operating characteristic’ (ROC) curve. Among the nine features, EM-based model showed the highest AUC of 0.90 (95% CI: 0.89–0.92, Figure 7B) while the SHORT-based model had the lowest AUC of 0.71 (95% CI: 0.69–0.74, Figure 7B)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Clinical features | Discovery cohort (N=1575) | Validation cohort (N=713)"
+      },
+      "n": 1575
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS, extreme gradient boosting with concatenated features",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.87,
+        "upper": 0.9
+      },
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "In the first strategy, all nine feature groups were concatenated into a single data frame before being fed into the RF, LR, or XGB algorithms. Of the three algorithms, the XGB model exhibited the best performance with an AUC of 0.88 (95% CI: 0.87–0.90, Figure 7B)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Clinical features | Discovery cohort (N=1575) | Validation cohort (N=713)"
+      },
+      "n": 1575
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS stacking ensemble",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.92,
+        "upper": 0.95
+      },
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "We conducted an exhaustive search approach to evaluate the performance of 511 possible combinations. The stacking ensemble model based on combining eight features, including TM, GW, CNA, FLEN, LONG, TOTAL, RATIO, and EM, exhibited the best performance and outperformed the single-feature models (Supplementary file 1, Table S7), with an AUC of 0.93 (95% CI: 0.92–0.95, Figure 7B and Figure 7—figure supplement 1)."
+      },
+      "development": {
+        "selection": "machine-learning",
+        "modelsCompared": 511,
+        "chosenOnEvaluationData": true
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Clinical features | Discovery cohort (N=1575) | Validation cohort (N=713)"
+      },
+      "n": 1575
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS stacking ensemble",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.93,
+        "upper": 0.96
+      },
+      "validation": "held-out",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "In the independent validation cohort, we obtained similar results, where the ensemble model also outperformed single-feature models, with an AUC of 0.95 (95% CI: 0.93–0.96, Figure 7C)."
+      },
+      "development": {
+        "selection": "machine-learning",
+        "chosenOnEvaluationData": false
+      },
+      "context": {
+        "location": "Table 1; Discussion",
+        "text": "Clinical features | Discovery cohort (N=1575) | Validation cohort (N=713) … Despite a slightly higher AUC value in the validation cohort compared to the discovery cohort, no significant differences in AUC values were observed between the two cohorts at CV of 10 or 50 (p=0.1277, DeLong’s test)."
+      },
+      "n": 713,
+      "hypothesisTest": {
+        "test": "DeLong’s test comparing discovery and validation areas under the curve",
+        "pValue": 0.1277,
+        "relation": "equal"
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "Next, by performing exhaustive searches for all possible combinations of single-feature models, we identified that the stacking ensemble of seven features could achieve the AUC of 0.95 (95% CI: 0.93–0.96, Figure 8C and Figure 7—figure supplement 1), which is superior to all single-feature models.",
+        "note": "The Results list eight feature groups for the selected model. The Discussion describes seven and reports the same validation area under the curve."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS stacking ensemble",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS discovery cohort in Vietnam, stage I cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 0.95
+      },
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, influence of clinical features",
+        "text": "In the discovery cohort, the model’s accuracy was highest for stage IIIA cancers, with an AUC of 0.95 (95% CI 0.93–0.97), and lowest for stage I cancer, with an AUC of 0.90 (95% CI 0.86–0.95) (Figure 7—figure supplement 2)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS stacking ensemble",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS discovery cohort in Vietnam, stage IIIA cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.93,
+        "upper": 0.97
+      },
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, influence of clinical features",
+        "text": "In the discovery cohort, the model’s accuracy was highest for stage IIIA cancers, with an AUC of 0.95 (95% CI 0.93–0.97), and lowest for stage I cancer, with an AUC of 0.90 (95% CI 0.86–0.95) (Figure 7—figure supplement 2)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS stacking ensemble",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS validation cohort in Vietnam, stage I cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 0.98
+      },
+      "validation": "held-out",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, influence of clinical features",
+        "text": "Consistently, our model performance was lower with an AUC of 0.94 (95% CI 0.89–0.98) and 0.93 (95% CI 0.90–0.96) for stage I and II cancer, respectively, increasing to 0.98 (95% CI 0.97–0.99) for stage IIIA in the validation cohort (Figure 7—figure supplement 2)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS stacking ensemble",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS validation cohort in Vietnam, stage II cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 0.96
+      },
+      "validation": "held-out",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, influence of clinical features",
+        "text": "Consistently, our model performance was lower with an AUC of 0.94 (95% CI 0.89–0.98) and 0.93 (95% CI 0.90–0.96) for stage I and II cancer, respectively, increasing to 0.98 (95% CI 0.97–0.99) for stage IIIA in the validation cohort (Figure 7—figure supplement 2)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "SPOT-MAS stacking ensemble",
+      "predictionTask": "Distinguish non-metastatic breast, colorectal, gastric, liver or lung cancer from healthy controls",
+      "evaluationPopulation": "SPOT-MAS validation cohort in Vietnam, stage IIIA cancer and healthy controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.97,
+        "upper": 0.99
+      },
+      "validation": "held-out",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, influence of clinical features",
+        "text": "Consistently, our model performance was lower with an AUC of 0.94 (95% CI 0.89–0.98) and 0.93 (95% CI 0.90–0.96) for stage I and II cancer, respectively, increasing to 0.98 (95% CI 0.97–0.99) for stage IIIA in the validation cohort (Figure 7—figure supplement 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS, end motifs alone, discovery cohort",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Minimum specificity of 95%",
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 59.5,
+          "denominator": 499
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Accordingly, we established the cutoff value for each constructed model based on a minimum specificity threshold of 95%. Of the nine single-feature models, EM and GWM models exhibited the highest sensitivities, at 59.5% and 60.9%, respectively."
+      },
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS, genome-wide methylation alone, discovery cohort",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Minimum specificity of 95%",
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 60.9,
+          "denominator": 499
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Accordingly, we established the cutoff value for each constructed model based on a minimum specificity threshold of 95%. Of the nine single-feature models, EM and GWM models exhibited the highest sensitivities, at 59.5% and 60.9%, respectively."
+      },
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, discovery cohort",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer and healthy controls",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 73.8,
+          "denominator": 499
+        },
+        {
+          "measure": "specificity",
+          "percent": 95.1,
+          "denominator": 1076
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, discovery cohort, Liver cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Liver cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 89.6,
+          "denominator": 77
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Stratification of samples by cancer types revealed that the ensemble model performed most accurately in predicting liver cancer (89.6% sensitivity), followed by CRC (82.1% sensitivity), lung cancer (78.5% sensitivity), and gastric cancer (71.6% sensitivity) (Figure 7F, Supplementary file 1, Table S8). Breast cancer had the lowest detection rate of 58.3% (91/156 patients)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants. … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, discovery cohort, Colorectal cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Colorectal cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 82.1,
+          "denominator": 106
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Stratification of samples by cancer types revealed that the ensemble model performed most accurately in predicting liver cancer (89.6% sensitivity), followed by CRC (82.1% sensitivity), lung cancer (78.5% sensitivity), and gastric cancer (71.6% sensitivity) (Figure 7F, Supplementary file 1, Table S8). Breast cancer had the lowest detection rate of 58.3% (91/156 patients)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants. … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, discovery cohort, Lung cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Lung cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 78.5,
+          "denominator": 93
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Stratification of samples by cancer types revealed that the ensemble model performed most accurately in predicting liver cancer (89.6% sensitivity), followed by CRC (82.1% sensitivity), lung cancer (78.5% sensitivity), and gastric cancer (71.6% sensitivity) (Figure 7F, Supplementary file 1, Table S8). Breast cancer had the lowest detection rate of 58.3% (91/156 patients)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants. … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, discovery cohort, Gastric cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Gastric cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 71.6,
+          "denominator": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Stratification of samples by cancer types revealed that the ensemble model performed most accurately in predicting liver cancer (89.6% sensitivity), followed by CRC (82.1% sensitivity), lung cancer (78.5% sensitivity), and gastric cancer (71.6% sensitivity) (Figure 7F, Supplementary file 1, Table S8). Breast cancer had the lowest detection rate of 58.3% (91/156 patients)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants. … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, discovery cohort, Breast cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Breast cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 58.3,
+          "denominator": 156,
+          "numerator": 91
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Stratification of samples by cancer types revealed that the ensemble model performed most accurately in predicting liver cancer (89.6% sensitivity), followed by CRC (82.1% sensitivity), lung cancer (78.5% sensitivity), and gastric cancer (71.6% sensitivity) (Figure 7F, Supplementary file 1, Table S8). Breast cancer had the lowest detection rate of 58.3% (91/156 patients)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants. … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer and healthy controls",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 72.4,
+          "denominator": 239
+        },
+        {
+          "measure": "specificity",
+          "percent": 97,
+          "denominator": 474
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Liver cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Liver cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 91.1,
+          "denominator": 45
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Importantly, the performance of our ensemble model remained consistent in the validation cohort, with liver cancer again showing the highest sensitivity (91.1%), followed by lung cancer (83.7%), CRC (83.0%), gastric cancer (61.3%), and breast cancer (49.3%) (Figure 7G, Supplementary file 1, Table S8)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1). … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Lung cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Lung cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 83.7,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Importantly, the performance of our ensemble model remained consistent in the validation cohort, with liver cancer again showing the highest sensitivity (91.1%), followed by lung cancer (83.7%), CRC (83.0%), gastric cancer (61.3%), and breast cancer (49.3%) (Figure 7G, Supplementary file 1, Table S8)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1). … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Colorectal cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Colorectal cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 83,
+          "denominator": 53
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Importantly, the performance of our ensemble model remained consistent in the validation cohort, with liver cancer again showing the highest sensitivity (91.1%), followed by lung cancer (83.7%), CRC (83.0%), gastric cancer (61.3%), and breast cancer (49.3%) (Figure 7G, Supplementary file 1, Table S8)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1). … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Gastric cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Gastric cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 61.3,
+          "denominator": 31
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Importantly, the performance of our ensemble model remained consistent in the validation cohort, with liver cancer again showing the highest sensitivity (91.1%), followed by lung cancer (83.7%), CRC (83.0%), gastric cancer (61.3%), and breast cancer (49.3%) (Figure 7G, Supplementary file 1, Table S8)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1). … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Breast cancer",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Score cutoff of 0.546 selected in the discovery cohort",
+      "subgroup": {
+        "definition": "Breast cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 49.3,
+          "denominator": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS detection models",
+        "text": "Importantly, the performance of our ensemble model remained consistent in the validation cohort, with liver cancer again showing the highest sensitivity (91.1%), followed by lung cancer (83.7%), CRC (83.0%), gastric cancer (61.3%), and breast cancer (49.3%) (Figure 7G, Supplementary file 1, Table S8)."
+      },
+      "context": {
+        "location": "Results, clinical characteristics and detection models",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1). … The stacking ensemble model achieved a sensitivity of 73.8% and a specificity of 95.1% with a cutoff value of 0.546 in the discovery cohort (Figure 7D), and a mean sensitivity of 72.4% and a specificity of 97.0% in the validation cohort (Figure 7E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Stage I",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Threshold used for the validation cohort",
+      "subgroup": {
+        "definition": "Stage I",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 73.9,
+          "denominator": 23
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Abstract",
+        "text": "SPOT-MAS successfully detected the five cancer types with a sensitivity of 72.4% at 97.0% specificity. The sensitivities for detecting early-stage cancers were 73.9% and 62.3% for stages I and II, respectively, increasing to 88.3% for non-metastatic stage IIIA."
+      },
+      "context": {
+        "location": "Table 1, stage I",
+        "text": "Stage | I | 52 | 10.4% |  |  | 23 | 9.6% |  | 0.4947 *"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Stage II",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Threshold used for the validation cohort",
+      "subgroup": {
+        "definition": "Stage II",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 62.3,
+          "denominator": 69
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Abstract",
+        "text": "SPOT-MAS successfully detected the five cancer types with a sensitivity of 72.4% at 97.0% specificity. The sensitivities for detecting early-stage cancers were 73.9% and 62.3% for stages I and II, respectively, increasing to 88.3% for non-metastatic stage IIIA."
+      },
+      "context": {
+        "location": "Table 1, stage II",
+        "text": "II | 169 | 33.9% | 69 | 28.9%"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS stacking ensemble, validation cohort, Stage IIIA",
+      "referenceStandard": "Cancer diagnosed by imaging or histology versus controls free of cancer through one year of follow-up",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "threshold": "Threshold used for the validation cohort",
+      "subgroup": {
+        "definition": "Stage IIIA",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 88.3,
+          "denominator": 77
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Abstract",
+        "text": "SPOT-MAS successfully detected the five cancer types with a sensitivity of 72.4% at 97.0% specificity. The sensitivities for detecting early-stage cancers were 73.9% and 62.3% for stages I and II, respectively, increasing to 88.3% for non-metastatic stage IIIA."
+      },
+      "context": {
+        "location": "Table 1, stage IIIA",
+        "text": "IIIA | 150 | 30.1% | 77 | 32.2%"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, discovery cohort, reported median across cancer types",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.73
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "The median accuracy for TOO identification among the five cancer types by the GCNN-based multi-feature model was 0.73 (range 0.54–0.87) in the discovery cohort (Figure 8E)."
+      },
+      "endpointDefinition": "Reported median tissue-of-origin accuracy across cancer types",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, discovery cohort, Breast cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Breast cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.87,
+          "denominator": 156
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "The accuracy in the discovery cohort was highest for breast (0.87) and liver cancer (0.82) and lowest for gastric cancer (0.54)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, discovery cohort, Liver cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Liver cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.82,
+          "denominator": 77
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "The accuracy in the discovery cohort was highest for breast (0.87) and liver cancer (0.82) and lowest for gastric cancer (0.54)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, discovery cohort, Gastric cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS discovery cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Gastric cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.54,
+          "denominator": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "The accuracy in the discovery cohort was highest for breast (0.87) and liver cancer (0.82) and lowest for gastric cancer (0.54)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The discovery cohort comprised of 499 cancer patients (156 breast, 106 CRC, 67 gastric, 77 liver, and 93 lung, Supplementary file 1, Table S1) and 1076 healthy participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, validation cohort, reported median across cancer types",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "In the validation cohort, we obtained a slightly lower accuracy with a median of 0.70 (range 0.55–0.78)."
+      },
+      "endpointDefinition": "Reported median tissue-of-origin accuracy across cancer types",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1)."
+      },
+      "sourceConflict": {
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "The accuracies for individual cancer types were 0.78 for breast, 0.76 for liver, 0.66 for colorectal, 0.63 for lung, and 0.55 for gastric cancer (Figure 8F).",
+        "note": "The authors report a median of 0.70. The middle of the five listed site accuracies is 0.66. The article does not explain the difference."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, validation cohort, Breast cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Breast cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.78,
+          "denominator": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "In the validation cohort, we obtained a slightly lower accuracy with a median of 0.70 (range 0.55–0.78). The accuracies for individual cancer types were 0.78 for breast, 0.76 for liver, 0.66 for colorectal, 0.63 for lung, and 0.55 for gastric cancer (Figure 8F)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, validation cohort, Liver cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Liver cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.76,
+          "denominator": 45
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "In the validation cohort, we obtained a slightly lower accuracy with a median of 0.70 (range 0.55–0.78). The accuracies for individual cancer types were 0.78 for breast, 0.76 for liver, 0.66 for colorectal, 0.63 for lung, and 0.55 for gastric cancer (Figure 8F)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, validation cohort, Colorectal cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Colorectal cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.66,
+          "denominator": 53
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "In the validation cohort, we obtained a slightly lower accuracy with a median of 0.70 (range 0.55–0.78). The accuracies for individual cancer types were 0.78 for breast, 0.76 for liver, 0.66 for colorectal, 0.63 for lung, and 0.55 for gastric cancer (Figure 8F)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, validation cohort, Lung cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Lung cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.63,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "In the validation cohort, we obtained a slightly lower accuracy with a median of 0.70 (range 0.55–0.78). The accuracies for individual cancer types were 0.78 for breast, 0.76 for liver, 0.66 for colorectal, 0.63 for lung, and 0.55 for gastric cancer (Figure 8F)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS graph convolutional neural network for tissue of origin, validation cohort, Gastric cancer",
+      "referenceStandard": "Known primary cancer site among the five cancer types",
+      "population": "SPOT-MAS validation cohort in Vietnam, non-metastatic breast, colorectal, gastric, liver or lung cancer",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Gastric cancer",
+        "basis": "measured-characteristic"
+      },
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.55,
+          "denominator": 31
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567114/",
+        "location": "Results, SPOT-MAS enables prediction of cancer types",
+        "text": "In the validation cohort, we obtained a slightly lower accuracy with a median of 0.70 (range 0.55–0.78). The accuracies for individual cancer types were 0.78 for breast, 0.76 for liver, 0.66 for colorectal, 0.63 for lung, and 0.55 for gastric cancer (Figure 8F)."
+      },
+      "endpointDefinition": "Correct identification of the primary site for this cancer type",
+      "context": {
+        "location": "Results, clinical characteristics",
+        "text": "The validation cohort consisted of 239 cancer patients (67 breast, 53 CRC, 31 gastric, 45 liver, and 43 lung, Supplementary file 1, Table S1) and 474 healthy participants (Table 1)."
+      }
+    }
+  ]
+}

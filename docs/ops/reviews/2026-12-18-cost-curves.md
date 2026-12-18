@@ -504,3 +504,31 @@ build `f947af7b3` is an ancestor of `main`, and no Explorer file has changed sin
 it, deploy, backfill once and verify `/ops`. No new threads were launched.
 
 **Biggest open opportunity:** unchanged. Failed-job dollars wait on the owner's choice about the reasoning evaluation.
+
+## Delta, 18 December 3:25 PM PT
+
+The last full hour is 2 PM PT. The baseline is the median of the active hours in the previous 24 hours. The
+active-hour check is now on `main`, and no hourly curve has regressed. At 11 AM PT, one of nine had.
+
+| Curve | 2 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | --- |
+| Estimated Modal $ | 1.77 | 0.57 | ok (volume) |
+| Modal $ per job | 0.0091 | 0.0128 | ok, down |
+| Failed share of Modal $ | 7.0% | 29.0% | ok, down |
+| CPU used of requested | 74% | 97% | ok, near the 25% margin |
+| Jobs over memory request | 21.5% | 29.6% | ok, down from 44.9% at 11 AM PT |
+| Mean job wall seconds | 103 | 116 | ok |
+| Tokens per verified result | 81,108 | 117,210 | ok |
+| Full-suite runs | 0 | 0 | at target |
+
+**The traced Modal day is $13.16, against the $25 cap the owner approved for today only.** The cap returns to $10
+at midnight PT. Since 11 AM PT, failed jobs cost $0.44 of $5.16. They were ordinary test failures in work under
+way, with no repeated file. **Pools 484 to 495 all have assign, run and merge events.** Pools 490 to 495 ran on
+Codex in 14 to 20 minutes each, with 372 to 1,987 uncached tokens per verified result and a median of 1,182. The
+median for pools 479 to 483 was 855. Pools 496 to 498 are assigned. The ingestion queue manager is holding them, and
+pools 490 to 495, out of hosted Convex until the W90d audit lands. Hosted Convex is on edition 24 from `247d2e97f`.
+The live Explorer build `0c43cf0b6` is an ancestor of `main`, and no Explorer file has changed since. `main`,
+`fork/main` and the PR 571 branch are all at `0438af4a4`.
+
+The daily check reads complete days only. It still shows the same four regressions from 17 December. No new
+threads were launched.

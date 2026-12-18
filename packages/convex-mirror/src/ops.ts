@@ -10,6 +10,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import type { OpsDashboard } from "../../../src/lib/ops-dashboard";
+import { hourOf } from "../convex/opsMetrics.js";
 import policy from "../convex/opsPrivacy.json";
 import { DEFAULT_LOCAL_CONFIG, MIRROR_DIR, REPO_ROOT, sha256Hex as sha } from "./client";
 import { atomicJson, batches, client, config, encode, HttpError, LEDGER, pending, post, withLock, type Call, type Client } from "./mirror";
@@ -416,33 +417,49 @@ function running(pid?: number) {
 const dayOf = (time: number) => new Date(time).toISOString().slice(0, 10);
 export function modalRows(since: string, root = join(homedir(), ".onco-modal/traces")) {
   const run = [], job = [];
-  const earliest = dayOf(Date.parse(since) - 86400000).replaceAll("-", "");
   for (const name of existsSync(root) ? readdirSync(root).sort() : []) {
     const metaPath = join(root, name, "meta.json"), summary = join(root, name, "summary.json");
-    if (name.slice(0, 8) < earliest || !existsSync(metaPath)) continue;
+    if (!existsSync(metaPath)) continue;
     const meta = read(metaPath);
     if (meta.where !== "modal") continue;
     const day = dayOf(Date.parse(meta.started)), interrupted = !existsSync(summary);
-    if (day < since || (interrupted && running(meta.pid))) continue;
+    if (interrupted && running(meta.pid)) continue;
     const runId = sha(name);
-    run.push({ runId, day, interrupted });
+    const jobs = interrupted ? [] : read(summary).jobs ?? [];
+    const events = join(root, name, "events.jsonl");
+    const starts = new Map<string, number[]>();
+    if (existsSync(events)) for (const line of readFileSync(events, "utf8").split("\n")) {
+      if (!line) continue;
+      let event;
+      try { event = JSON.parse(line); } catch { continue; } // partially written event
+      const at = Date.parse(event.at);
+      if (event.phase !== "command" || event.event !== "start" || !Number.isFinite(at)) continue;
+      if (!starts.has(event.job)) starts.set(event.job, []);
+      starts.get(event.job)!.push(at);
+    }
+    // The runner names full-gate shards vitest-NofM. Count once per run, even across hours.
+    const fullSuite = [...starts.keys()].some(job => /^vitest-\d+of\d+$/.test(job)) ||
+      jobs.some((j: Dict) => /^vitest-\d+of\d+$/.test(String(j.job)));
+    if (day >= since) run.push({ runId, day, hour: hourOf(Date.parse(meta.started)), interrupted, fullSuite });
     if (interrupted) continue;
     const worktree = meta.worktree || "", branch = basename(worktree);
     const branchClass = branch === "t3-123bd678-6dcf81135ee31a1f" ? "coordinator"
       : worktree.split("/").includes("worktrees") || branch.startsWith("t3-") ? "worker" : "other";
     const commands = new Map<string, string>(), counts = new Map<string, number>();
     for (const item of meta.jobs ?? []) commands.set(item.name, item.cmd || "");
-    for (const row of read(summary).jobs ?? []) {
+    for (const row of jobs) {
       const wallS = row.wall_s;
       if (row.where !== "modal" || !wallS) continue;
       const n = (counts.get(row.job) ?? 0) + 1;
       counts.set(row.job, n);
+      const hour = hourOf(starts.get(row.job)?.[n - 1] ?? Date.parse(meta.started));
+      if (hour.slice(0, 10) < since) continue;
       const text = row.job + " " + (commands.get(row.job) ?? "");
       const kind = jobKind(text);
       const cpu = row.cpu || 0, memoryMb = row.memory_mb || 0, maxRssMb = row.max_rss_mb || 0;
       const usedCoreS = (row.user_s || 0) + (row.sys_s || 0);
       const estimate = Math.max(cpu * wallS, usedCoreS) * 0.00003942 + Math.max(memoryMb, maxRssMb) / 1024 * wallS * 0.00000672;
-      job.push({ runId, job: sha(encode([row.job, n])), day, kind, branchClass, cpu, memoryMb, wallS, usedCoreS, maxRssMb,
+      job.push({ runId, job: sha(encode([row.job, n])), day: hour.slice(0, 10), hour, kind, branchClass, cpu, memoryMb, wallS, usedCoreS, maxRssMb,
         exit: row.exit, estUsd: row.est_usd ?? estimate, failed: row.exit !== 0 });
     }
   }
@@ -498,7 +515,7 @@ export function tokenRows(since: string, ledger = join(REPO_ROOT, LEDGER)) {
   }
   const usage = [];
   for (const [key, run] of runs) {
-    const { pool, commit, resultsAdded } = run, day = run.at.slice(0, 10);
+    const { pool, commit, resultsAdded } = run, hour = hourOf(Date.parse(run.at)), day = hour.slice(0, 10);
     const u = run.usage;
     if (!u || day < since) continue;
     const cacheRead = u.cached ?? 0, uncached = u.input - cacheRead, output = u.output;
@@ -507,7 +524,7 @@ export function tokenRows(since: string, ledger = join(REPO_ROOT, LEDGER)) {
     const models = matched ? (trace.settings ?? []).map(s => s.split("/")[0]) : [];
     const verifiedResults = Object.entries(run.verification?.byPmid ?? {}).reduce((sum, [pmid, n]) =>
       sum + (dropped.get(pool)?.has(pmid) ? 0 : n), 0);
-    usage.push({ revision: sha(key), day, taskKind: label("taskKind", [run.kind ?? "pool"]),
+    usage.push({ revision: sha(key), day, hour, verifiedKnown: Boolean(run.verification), taskKind: label("taskKind", [run.kind ?? "pool"]),
       provider: label("provider", u.providers), model: label("model", models.length ? models : u.models),
       requests: matched ? total.requests : u.requests ?? 0, uncached, cacheRead, output, resultsAdded, verifiedResults,
       ...(/^\d{1,6}$/.test(pool) && { pool }) });

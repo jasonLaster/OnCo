@@ -45,6 +45,8 @@ export default defineSchema({
   opsModalRuns: defineTable(ops.run).index("identity", ["runId"]),
   opsModalBilling: defineTable(ops.billing).index("identity", ["day", "app", "resource"]),
   opsTokenUsage: defineTable(ops.usage).index("identity", ["revision"]),
+  opsHourly: defineTable(ops.rollup).index("start", ["start"]),
+  opsPacificDaily: defineTable(ops.rollup).index("start", ["start"]),
   opsDaily: defineTable(ops.daily).index("day", ["day"]),
   ...evidenceTables,
   ...explorerTables,

@@ -4,6 +4,7 @@ import {
 } from "convex/server";
 import { v } from "convex/values";
 import * as fields from "./opsFields";
+import { HOUR, hourOf, ptDay, totals, accumulate, figures } from "./opsMetrics";
 import policy from "./opsPrivacy.json";
 
 // Apply the same conservative field-level redaction before spooling, on direct
@@ -152,28 +153,49 @@ export const ingest = mutation({
       }
       return days.get(day);
     }
+    const periods = new Map();
+    async function apply(row, sign) {
+      contribution(await daily(row.day), type, row, sign);
+      if (!row.hour) return;
+      for (const [name, start] of [["opsHourly", row.hour], ["opsPacificDaily", ptDay(Date.parse(row.hour))]]) {
+        if (!periods.has(start)) {
+          const prev = await ctx.db.query(name).withIndex("start", q => q.eq("start", start)).unique();
+          periods.set(start, {name, data: prev ?? {start, ...totals()}});
+        }
+        accumulate(periods.get(start).data, type, row, sign);
+      }
+    }
     let changed = 0;
     for (const row of rows) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(row.day) || Object.values(row).some(value =>
         typeof value === "string" ? value.length > 128 : typeof value === "number" && !Number.isFinite(value))) {
         throw Error("Invalid telemetry");
       }
+      if (row.hour !== undefined && (!iso.test(row.hour) || hourOf(Date.parse(row.hour)) !== row.hour ||
+          row.hour.slice(0, 10) !== row.day)) throw Error("Invalid telemetry hour");
       if (type === "job") row.failed = row.exit !== 0;
       for (const key of ["kind", "provider", "model", "taskKind"]) if (key in row) row[key] = label(key, row[key]);
       const prev = await ctx.db.query(table).withIndex("identity",
         q => keys.reduce((index, key) => index.eq(key, row[key]), q)).unique();
+      // A delayed legacy queue entry cannot improve an already timestamped row.
+      if (prev?.hour && !row.hour) continue;
       if (prev && Object.keys(row).every(key => row[key] === prev[key]) && row.pool === prev.pool) continue;
       if (prev) {
-        contribution(await daily(prev.day), type, prev, -1);
+        await apply(prev, -1);
         await ctx.db.replace(prev._id, row);
       } else await ctx.db.insert(table, row);
-      contribution(await daily(row.day), type, row, 1);
+      await apply(row, 1);
       changed++;
     }
     for (const day of days.values()) {
       const modal = day.modal.filter(row => row.jobs), tokens = day.tokens.filter(row => row.tasks);
       if (day._id) await ctx.db.patch(day._id, {modal, tokens, billedUsd: day.billedUsd, interruptedRuns: day.interruptedRuns});
       else await ctx.db.insert("opsDaily", day);
+    }
+    for (const {name, data: {_id, _creationTime, ...data}} of periods.values()) {
+      if (_id && !data.records) await ctx.db.delete(_id);
+      else if (_id) await ctx.db.replace(_id, data);
+      else if (data.records) await ctx.db.insert(name, data);
     }
     return changed;
   },
@@ -197,9 +219,38 @@ function publicItem({id, createdAt, area, severity, title, status, expectedSavin
   };
 }
 
+// Opt-in projection keeps the static dashboard snapshot contract unchanged.
+// The current partial hour needs 24 earlier buckets for its baseline.
+async function curves(ctx, now) {
+  const today = ptDay(now);
+  const since = new Date(Date.parse(today) - 13 * 24 * HOUR).toISOString().slice(0, 10);
+  async function series(table, first, last, limit) {
+    const rows = await ctx.db.query(table).withIndex("start", q => q.gte("start", first).lte("start", last)).take(limit);
+    return rows.map(row => ({start: row.start, ...figures(row)}));
+  }
+  const items = await ctx.db.query("feedback").withIndex("status", q => q.eq("status", "open")).order("desc").take(10);
+  const days = await series("opsPacificDaily", since, today, 14);
+  const observed = await series("opsHourly", hourOf(now - 24 * HOUR), hourOf(now), 25);
+  const hours = [];
+  for (let i = 24; i >= 0; i--) {
+    const at = now - i * HOUR, start = hourOf(at);
+    const row = observed.find(r => r.start === start);
+    if (row) hours.push(row);
+    // As in the CLI, idle hours contribute zero traced dollars and suites.
+    // Leave whole missing days and an unsynced current hour blank.
+    else if (i && days.some(d => d.start === ptDay(at))) hours.push({start, ...figures(totals())});
+  }
+  return {
+    generatedAt: new Date(now).toISOString(), budget: {modalDailyUsd: 10}, hours, days,
+    feedback: {open: (await counter(ctx, "open"))?.count ?? 0,
+      items: items.map(publicItem).map(({id, title, area, severity}) => ({id, title, area, severity}))},
+  };
+}
+
 export const dashboard = query({
-  args: {days: v.optional(v.number())},
-  handler: async (ctx, {days = 14}) => {
+  args: {days: v.optional(v.number()), curves: v.optional(v.boolean()), refreshHour: v.optional(v.number())},
+  handler: async (ctx, {days = 14, curves: showCurves}) => {
+    if (showCurves) return curves(ctx, Date.now());
     if (!Number.isInteger(days) || days < 1 || days > 90) throw Error("Expected 1 to 90 days");
     const now = Date.now(), generatedAt = new Date(now).toISOString();
     const since = new Date(now - (days - 1) * 86400000).toISOString().slice(0, 10);

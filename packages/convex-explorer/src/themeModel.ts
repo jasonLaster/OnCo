@@ -43,6 +43,11 @@ export const readings = {
 export const themeUrl = (id = "", part?: string, params?: Record<string, string | undefined>) =>
   buildUrl("research", id, { view: "themes", part, ...params });
 
+// An earlier edition may cover a question only as part of a broader theme.
+export function themeForQuestion(analysis: Analysis | undefined, id: string) {
+  return analysis?.themes.find(t => t.cases[0] === id) ?? analysis?.themes.find(t => t.cases.includes(id));
+}
+
 export function researchView(edition: Edition, id: string, params: URLSearchParams) {
   const explicit = params.get("view");
   if (explicit === "authors") return "authors";
@@ -109,6 +114,61 @@ export function readTheme(edition: Edition, theme: Theme) {
     names: [...new Set(authors.map(a => a.original.author))] };
 }
 export type ThemeView = ReturnType<typeof readTheme>;
+
+// A statement can be discussed in multiple essays. Keep every local reading in
+// its essay and use the dedicated question's reading once in the author history.
+export function authorHistory(views: ThemeView[]) {
+  const entries = new Map<string, ThemeView["authors"][number] & { view: ThemeView }>();
+  for (const view of views) for (const note of view.authors) {
+    const existing = entries.get(note.statement);
+    if (!existing || (view.primary.id === note.card && existing.view.primary.id !== note.card)) {
+      entries.set(note.statement, { ...note, view });
+    }
+  }
+  return [...entries.values()];
+}
+
+export function researchSearch(query: string) {
+  const normalize = (s: string) => s.toLowerCase().replace(/\belliot\b/g, "eliot").replace(/[-‐‑–]/g, " ");
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  return (fields: string[]) => {
+    if (!terms.length) return true;
+    const text = normalize(fields.join(" "));
+    return terms.every(term => text.includes(term));
+  };
+}
+
+export function filterThemes(views: ThemeView[], query: string, speaker: string, topic: string) {
+  const matches = researchSearch(query);
+  const direct: ThemeView[] = [], related: ThemeView[] = [];
+  for (const view of views) {
+    const { theme, primary } = view;
+    if (topic && primary.topic !== topic) continue;
+    if (speaker && !view.authors.some(a => a.original.authorId === speaker)) continue;
+    const subject = [theme.name, primary.title, primary.question, primary.scope, primary.topic];
+    if (matches(subject)) direct.push(view);
+    else if (matches([...subject, theme.headline, theme.lead, theme.caseFor.text, theme.rival.text,
+      theme.verdict.text, theme.search.text, ...view.names, ...theme.forecasts.flatMap(f => [f.question, f.url]),
+      ...[...view.sources.values()].flatMap(s => [s.title, s.body, s.source.url]),
+      ...view.cards.slice(1).flatMap(c => [c.title, c.question, c.scope])])) {
+      related.push(view);
+    }
+  }
+  return [...direct, ...related];
+}
+
+export function filterForecasts(views: ThemeView[], query: string, themeId: string) {
+  const matches = researchSearch(query);
+  // A registry number can appear only in the resolver URL or the cited record.
+  return views.filter(v => !themeId || v.theme.id === themeId).flatMap(({ theme, primary, sources }) =>
+    theme.forecasts.filter(f => matches([
+      theme.name, primary.question, primary.topic, f.question, f.by, f.resolver, f.url, f.why, f.yes, f.no, f.unresolved,
+      ...f.refs.flatMap(ref => {
+        const entry = sources.get(ref);
+        return entry ? [entry.title, entry.source.url] : [];
+      }),
+    ])).map(f => ({ f, theme })));
+}
 
 // One observation can address several questions. Keep all of its links under one
 // reading, then group readings of the same study, dataset or transaction together.

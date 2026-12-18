@@ -227,8 +227,8 @@
   .rt-citations button { min-width: 27px; height: 27px; }
   .rt-assessment time { margin-left: 0; }
   .rt-filter .rt-controls { justify-content: start; }
-  .rt-filter .rt-controls .rb-search { flex: 1; min-width: 180px; }
-  .rt-filter .rt-controls input[type="search"] { width: 100%; }
+  .rt-controls .rb-search { flex: 1; min-width: 180px; }
+  .rt-controls .rb-search input[type="search"] { width: 100%; }
   .rt-parts { gap: 0 15px; margin: 12px 0 22px; }
   .rt-parts a { font-size: 14px; padding: 9px 0; }
 }
@@ -248,7 +248,7 @@
   .rt-reader .rt-subject-name { display: none; }
   .rt-assessment { padding-left: 12px; }
   .rt-lead { font-size: 16px; }
-  .rt-index .rt-controls, .rt-filter .rt-controls select { width: 100%; }
+  .rt-index .rt-controls, :is(.rt-filter, .rt-ledger) .rt-controls select { width: 100%; }
   .rt-parts { column-gap: 13px; }
   .rt-short { grid-template-columns: 1fr 64px; gap: 12px; }
   .rt-forecast-summary .rb-line { row-gap: 4px; }

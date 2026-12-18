@@ -150,8 +150,17 @@ outside Git. Put the main question first in each theme’s `cases`. The reader u
 `kind` and `question` in the theme list and every section. Put the current assessment in
 `headline` and the opening context in `lead`. Explain unfamiliar technologies and identify
 the developer where its identity matters for interpreting a study.
-The remaining cases appear as related questions. Each theme names the sources for its sections,
-comparisons, assumptions, author assessments, forecasts and milestones. References use
+The remaining cases appear as related questions. A question can start as a related case and
+later receive its own analysis. Keep the earlier essay and its forecasts intact. The argument,
+related links and author history prefer the theme where the question comes first. When there
+is no dedicated theme, the argument still links to the broader analysis. The author history
+shows one reading per statement, while each essay retains its own interpretation.
+The topic filter uses the main question. Search lists direct matches ahead of related ones.
+Forecast search includes the question, deadline, decision rules, resolver and cited records.
+Readers can use a trial identifier even when it appears only in a link.
+
+Each theme names the sources for its sections, comparisons, assumptions, author assessments,
+forecasts and milestones. References use
 the public observation or statement ID. Append `-revision-1`, `-revision-2` and so on for
 author updates, or `-withdrawal` for a publisher's notice. A claim of an author update
 requires that author's own revision. List prerequisites before the steps that use them.

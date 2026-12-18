@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "luc
 import { buildUrl, navigate } from "./router";
 import type { Edition } from "./researchModel";
 import {
-  forecastScore, readings, readTheme, stances, themeUrl,
+  authorHistory, filterForecasts, filterThemes, forecastScore, readings, readTheme, stances, themeForQuestion, themeUrl,
   type Analysis, type Forecast, type Theme, type ThemeView,
 } from "./themeModel";
 import { Cites, dateLabel, SourceLink, SourceScope, sourceDate, Standing } from "./ResearchSources";
@@ -56,16 +56,11 @@ function ThemeHeading({ view, featured = false }: { view: ThemeView; featured?: 
 function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }) {
   const [query, setQuery] = useState("");
   const [speaker, setSpeaker] = useState("");
+  const [topic, setTopic] = useState("");
+  const topics = [...new Set(views.map(v => v.primary.topic))].sort();
   const people = new Map(views.flatMap(v => v.authors.map(a => [a.original.authorId, a.original.author] as const)));
-  const normalize = (s: string) => s.toLowerCase().replace(/\belliot\b/g, "eliot").replace(/[-‐‑–]/g, " ");
-  const terms = normalize(query).trim().split(/\s+/);
-  const results = views.filter(v => {
-    if (speaker && !v.authors.some(a => a.original.authorId === speaker)) return false;
-    const text = normalize([v.theme.name, v.theme.headline, v.theme.lead, ...v.names, ...v.theme.forecasts.map(f => f.question),
-      ...[...v.sources.values()].flatMap(s => [s.title, s.body]), ...v.cards.flatMap(c => [c.title, c.question, c.scope])].join(" "));
-    return terms.every(term => text.includes(term));
-  });
-  const feature = !query.trim() && !speaker ? results[0] : undefined;
+  const results = filterThemes(views, query, speaker, topic);
+  const feature = !query.trim() && !speaker && !topic ? results[0] : undefined;
   return <>
     <div className="rt-meta"><span>{views.length} themes · {views.reduce((n, v) => n + v.theme.forecasts.length, 0)} forecasts</span>
       <span>Evidence through {dateLabel(edition.asOf)}</span></div>
@@ -81,6 +76,9 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
         <div className="rt-controls">
           <div className="rb-search"><Search size={16} /><input type="search" aria-label="Search themes" placeholder="Search themes or sources"
             value={query} onChange={e => setQuery(e.target.value)} /></div>
+          {topics.length > 1 && <select aria-label="Filter themes by topic" value={topic} onChange={e => setTopic(e.target.value)}>
+            <option value="">All topics</option>{topics.map(t => <option key={t}>{t}</option>)}
+          </select>}
           <select aria-label="Filter themes by author" value={speaker} onChange={e => setSpeaker(e.target.value)}>
             <option value="">All authors</option>{[...people].map(([id, name]) => <option key={id} value={id}>{name}</option>)}
           </select>
@@ -94,7 +92,7 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
           <Stance theme={t} /><small>{new Set([...sources.values()].map(s => s.source.url)).size} sources</small>
           <ChevronRight size={17} />
         </a>)}
-        {!results.length && <div className="rt-empty">No themes match these filters. <button onClick={() => { setQuery(""); setSpeaker(""); }}>Reset</button></div>}
+        {!results.length && <div className="rt-empty">No themes match these filters. <button onClick={() => { setQuery(""); setSpeaker(""); setTopic(""); }}>Reset</button></div>}
       </div>
     </section>
     <p className="rt-method">OnCo frames each question and proposes a test. Read the linked paraphrases for what each author actually said. The evidence reflects the date of the review.</p>
@@ -104,15 +102,17 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
 function ForecastList({ views, asOf }: { views: ThemeView[]; asOf: string }) {
   const [order, sort] = useState("deadline");
   const [filter, select] = useState("");
-  const entries = views.flatMap(v => v.theme.forecasts.map(f => ({ f, theme: v.theme })));
-  const all = entries.filter(({ theme }) => !filter || filter === theme.id).sort((a, b) =>
+  const [query, setQuery] = useState("");
+  const all = filterForecasts(views, query, filter).sort((a, b) =>
     order === "high" ? b.f.probability - a.f.probability : order === "low" ? a.f.probability - b.f.probability : a.f.by.localeCompare(b.f.by));
   const { score, count } = forecastScore(all.map(x => x.f));
   return <div className="rt-ledger">
-    <div className="rt-meta"><span>OnCo · {all.length} forecasts · {count} scored</span><span>As of {dateLabel(asOf)}</span></div>
+    <div className="rt-meta"><span aria-live="polite">OnCo · {all.length} {all.length === 1 ? "forecast" : "forecasts"} · {count} scored</span><span>As of {dateLabel(asOf)}</span></div>
     <h2>What we expect to see</h2>
-    <p className="rt-deck">Each percentage estimates the chance of a specific event by a deadline. A study can start or a deal can close while the underlying hypothesis remains open. Select a forecast to see how we’ll score it.</p>
+    <p className="rt-deck">Each percentage is OnCo’s estimate of the chance of a specific event by a deadline. A study can start or a deal can close while the underlying hypothesis remains open. Select a forecast to see how we’ll score it.</p>
     <div className="rt-controls">
+      <div className="rb-search"><Search size={16} /><input type="search" aria-label="Search forecasts" placeholder="Search forecasts or trial IDs"
+        value={query} onChange={e => setQuery(e.target.value)} /></div>
       <select aria-label="Forecast theme" value={filter} onChange={e => select(e.target.value)}>
         <option value="">All themes</option>{views.map(v => <option key={v.theme.id} value={v.theme.id}>{v.theme.name}</option>)}
       </select>
@@ -124,16 +124,15 @@ function ForecastList({ views, asOf }: { views: ThemeView[]; asOf: string }) {
     <div className="rt-rows">{all.map(({ f, theme }) => <a key={f.id} className="rt-frow" href={themeUrl(theme.id, "forecasts", { call: f.id })}>
       <time dateTime={f.by}>{dateLabel(f.by)}</time><span><small>{theme.name}</small>{f.question}</span>
       <Probability forecast={f} /><span className="rt-outcome">{f.decision?.result ?? (asOf > f.by ? "Review due" : "Open")}</span><ChevronRight size={17} />
-    </a>)}</div>
+    </a>)}
+      {!all.length && <div className="rt-empty">No forecasts match these filters. <button onClick={() => { setQuery(""); select(""); }}>Reset</button></div>}
+    </div>
     <p className="rt-method">The wording, probability and deadline are fixed at publication. A later edition can record a decision with a dated source. The Brier score averages squared errors on yes and no outcomes. Lower is better. Unresolved calls stay out of the score.</p>
   </div>;
 }
 
 export function AuthorRecord({ analysis, edition, author }: Props & { author: string }) {
-  const entries = analysis.themes.flatMap(theme => {
-    const view = readTheme(edition, theme);
-    return view.authors.map(a => ({ theme, view, ...a }));
-  });
+  const entries = authorHistory(analysis.themes.map(theme => readTheme(edition, theme)));
   const people = new Map(entries.map(a => [a.original.authorId, a.original.author]));
   const active = people.has(author) ? author : entries[0]?.original.authorId;
   if (!active) return null;
@@ -143,8 +142,8 @@ export function AuthorRecord({ analysis, edition, author }: Props & { author: st
     <p>What was public at the time and what came later. The comparisons use the sources in this edition. These editorial readings carry no points.</p>
     <div className="rt-people">{[...people].map(([id, name]) => <a key={id} href={buildUrl("research", "", { view: "authors", author: id })}
       aria-current={active === id ? "page" : undefined}>{name}</a>)}</div>
-    <div className="rt-notes" key={active}>{notes.map((a, i) => <details key={a.statement + a.theme.id} open={i === 0}>
-      <summary><time dateTime={a.original.source.date}>{sourceDate(a.original.source)}</time> <strong>{a.theme.name}</strong>
+    <div className="rt-notes" key={active}>{notes.map((a, i) => <details key={a.statement} open={i === 0}>
+      <summary><time dateTime={a.original.source.date}>{sourceDate(a.original.source)}</time> <strong>{a.view.theme.name}</strong>
         <span>{readings[a.reading]}</span></summary>
       <p><strong>Paraphrase</strong> · {a.original.summary}</p>
       <p><strong>At the time</strong> · {a.before}</p>
@@ -159,13 +158,13 @@ export function AuthorRecord({ analysis, edition, author }: Props & { author: st
       </div>)}
       {a.original.revisions.map(r => <p key={r.source.url}><SourceLink citation={r.source} label="Author update" /> · {r.summary}</p>)}
       <div className="rt-source-actions"><SourceLink citation={a.original.source} label="Original statement" />
-        <a href={themeUrl(a.theme.id, "timeline")}>Review timeline <ArrowRight size={14} /></a></div>
+        <a href={themeUrl(a.view.theme.id, "timeline")}>Review timeline <ArrowRight size={14} /></a></div>
     </details>)}</div>
     <a href={buildUrl("research", "", { author: active })}>All questions with {people.get(active)} <ArrowRight size={14} /></a>
   </section>;
 }
 
-function Essay({ view }: { view: ThemeView }) {
+function Essay({ view, analysis }: { view: ThemeView; analysis: Analysis }) {
   const { theme: t, cards, authors } = view;
   const copy = [["Evidence so far", t.caseFor], ["The strongest objection", t.rival],
     ["Where we land", t.verdict], ["What we checked", t.search]] as const;
@@ -190,8 +189,12 @@ function Essay({ view }: { view: ThemeView }) {
         </div>)}
       </section>}
       {cards.length > 1 && <section className="rt-side"><h3>Other questions in this theme</h3>
-        {cards.slice(1).map(c => <a className="rt-question" href={buildUrl("research", c.id)} key={c.id}>
-          <span>{c.question}</span><ArrowUpRight size={15} /></a>)}</section>}
+        {cards.slice(1).map(c => {
+          const related = themeForQuestion(analysis, c.id);
+          const href = related?.cases[0] === c.id ? themeUrl(related.id) : buildUrl("research", c.id);
+          return <a className="rt-question" href={href} key={c.id}>
+            <span>{c.question}</span><ArrowUpRight size={15} /></a>;
+        })}</section>}
     </aside>}
   </div>;
 }
@@ -242,7 +245,7 @@ function Reader({ views, view, analysis, edition, params }: Props & { views: The
         {part === "timeline" ? <Timeline view={view} /> : part === "stress" ? <StressTest view={view} /> :
           part === "evidence" ? <EvidenceComparison view={view} /> :
           part === "forecasts" ? <Forecasts theme={t} call={params.get("call")} asOf={edition.asOf} /> :
-          part === "trials" && roster ? <TrialAudit table={roster} /> : <Essay view={view} />}
+          part === "trials" && roster ? <TrialAudit table={roster} /> : <Essay view={view} analysis={analysis} />}
         {part === "analysis" && <div className="rt-end"><ForecastSummary theme={t} /></div>}
         <details className="rt-sources">
           <summary>Sources for this theme ({view.sources.size})</summary>

@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Edition, Question } from "./researchModel";
-import { consequences, evidenceGroups, filterRoster, forecastScore, readTheme, researchView, themeUrl, type Forecast, type Roster, type Theme } from "./themeModel";
+import {
+  authorHistory, consequences, evidenceGroups, filterForecasts, filterRoster, filterThemes, forecastScore, readTheme,
+  researchSearch, researchView, themeForQuestion, themeUrl, type Forecast, type Roster, type Theme,
+} from "./themeModel";
 
 const convex = await import("convex/server").catch(() => null);
 const source = { publisher: "Library", date: "2025-02-01", access: "full-primary", url: "https://library.example/post" };
@@ -67,6 +70,75 @@ describe("research themes", () => {
     const view = readTheme({ ...edition, cards: [question, bet] }, selection);
     expect(view.primary).toBe(bet);
     expect(view.authors[0]?.card).toBe(question.id);
+  });
+
+  const overview = {
+    ...theme, id: "campus", name: "Campus", cases: [bet.id, question.id],
+    authors: [{ ...theme.authors[0]!, after: "The wider context" }],
+    forecasts: [{ ...f, id: "campus-loans" }],
+  };
+  const expanded: Edition = {
+    ...edition, cards: [{ ...bet, topic: "Education", title: "Schools" }, question],
+    analysis: { themes: [overview, theme] },
+  };
+
+  it("prefers each question's own analysis and keeps a single author reading in either order", () => {
+    for (const themes of [[overview, theme], [theme, overview]]) {
+      expect(themeForQuestion({ themes }, question.id)).toBe(theme);
+      const notes = authorHistory(themes.map(t => readTheme(expanded, t)));
+      expect(notes).toHaveLength(1);
+      expect(notes[0]?.after).toBe("Local growth");
+      expect(notes[0]?.view.theme).toBe(theme);
+    }
+    expect(themeForQuestion({ themes: [overview] }, question.id)).toBe(overview);
+    expect(themeForQuestion(undefined, question.id)).toBeUndefined();
+    expect(themeForQuestion(expanded.analysis, "absent")).toBeUndefined();
+    const views = [readTheme(expanded, overview), readTheme(expanded, { ...theme, authors: [] })];
+    expect(authorHistory(views)[0]?.after).toBe("The wider context");
+  });
+
+  it("puts primary search matches first and combines author and topic filters", () => {
+    const views = [overview, theme].map(t => readTheme(expanded, t));
+    const results = (q = "", speaker = "", topic = "") =>
+      filterThemes(views, q, speaker, topic).map(v => v.theme.id);
+    expect(results()).toEqual(["campus", "books"]);
+    expect(results(question.question)).toEqual(["books", "campus"]);
+    expect(results("One branch only", "finch", "Library")).toEqual(["books"]);
+    expect(results("Loans", "finch", "Education")).toEqual(["campus"]);
+    expect(results("Loans", "unknown")).toEqual([]);
+    expect(researchSearch("Eliot follow-up")(["Elliot", "follow‑up study"])).toBe(true);
+  });
+
+  it("finds forecasts by linked identifiers, deadline and theme without searching unrelated studies", () => {
+    const trial = { ...f, url: "https://clinicaltrials.gov/study/NCT00000123" };
+    const views = [overview, { ...theme, forecasts: [trial] }].map(t => readTheme(expanded, t));
+    const results = (q: string, id = "") => filterForecasts(views, q, id).map(row => row.f.id);
+    expect(results("NCT00000123 2026")).toEqual(["next"]);
+    expect(results("nct00000123", "campus")).toEqual([]);
+    expect(results("survey", "campus")).toEqual(["campus-loans"]);
+    expect(results("followup")).toEqual([]);
+    expect(filterThemes(views, "NCT00000123", "", "").map(v => v.theme.id)).toEqual(["books"]);
+  });
+
+  it.skipIf(!convex)("links to the dedicated forecast and keeps dated and older readings intact", async () => {
+    const { Board } = await import("./Research");
+    const render = (id: string, query: string, data = expanded) =>
+      renderToStaticMarkup(createElement(Board, { edition: data, id, params: new URLSearchParams(query) }));
+    expect(render(question.id, "")).toContain('href="/research/books?view=themes&amp;part=forecasts"');
+    expect(render(question.id, "on=2025-04-01")).not.toContain("Read the analysis");
+    const essay = render(overview.id, "view=themes");
+    expect(essay).toContain('class="rt-question" href="/research/books?view=themes"');
+    expect(essay).toContain("The wider context");
+    const earlier = { ...expanded, analysis: { themes: [overview] } };
+    expect(render(overview.id, "view=themes", earlier)).toContain('class="rt-question" href="/research/library"');
+    const history = render("", "view=authors&author=finch");
+    expect(history).toContain("Local growth");
+    expect(history).not.toContain("The wider context");
+    expect(history).toContain('href="/research/books?view=themes&amp;part=timeline"');
+    const ledger = render("", "view=forecasts");
+    expect(ledger).toContain("Search forecasts");
+    expect(ledger).toContain("call=campus-loans");
+    expect(ledger).toContain("call=next");
   });
 
   it.skipIf(!convex)("puts the question before the assessment on the cover, in the list and across reader tabs", async () => {

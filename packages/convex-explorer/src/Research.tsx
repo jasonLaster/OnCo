@@ -7,7 +7,7 @@ import { buildUrl, navigate } from "./router";
 import { Empty, Skeleton } from "./ui";
 import { atDate, dayFor, matches, scoreReason, standings, type Edition, type Viewed } from "./researchModel";
 import { dateLabel, SourceLink, sourceDate, Standing, words, labels } from "./ResearchSources";
-import { researchView, themeUrl } from "./themeModel";
+import { researchView, themeForQuestion, themeUrl } from "./themeModel";
 import { AuthorRecord, QuestionTest, Themes } from "./ResearchThemes";
 import "./research.css";
 import "./themes.css";
@@ -145,7 +145,7 @@ export function Board({ edition, id, params }: { edition: Edition; id: string; p
   const before = events.filter(d => d < day).at(-1);
   const after = events.find(d => d > day) ?? (on && edition.asOf);
   const related = selected?.related.flatMap(key => cards.filter(c => c.id === key)) ?? [];
-  const theme = !on && selected ? edition.analysis?.themes.find(t => t.cases.includes(selected.id)) : undefined;
+  const theme = !on && selected ? themeForQuestion(edition.analysis, selected.id) : undefined;
   const questions = buildUrl("research", "", { view: "questions", on });
   return <div className="rb">
     <div className="rb-top"><div><h1>Bets &amp; hypotheses</h1>

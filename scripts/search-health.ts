@@ -5,7 +5,8 @@
  * record had been in the corpus since 16 September and was first in the ranking; the index (9.5 MB, 2.1 MB over the
  * wire) had simply not finished loading. This script measures each of the ways a record can fail to be found:
  *
- *   1. Staleness. Only scripts/ship.sh deploys, so main can be ahead of the site. The live build id
+ *   1. Staleness. Production is built by Vercel's Git integration from pushes to main and by scripts/ship.sh, and a
+ *      build can fail or lag, so main can be ahead of the site. The live build id
  *      (https://onco.cc/build-id.txt) against origin/main gives the commits and days behind, and the live index's ids
  *      against the documents the checked-out tree would ship (siteSearchDocs) give the records missing from the site.
  *   2. Ranking. Each record's exact name is searched in the live index with the site's own ranking (searchRanked) and
@@ -127,7 +128,7 @@ async function main(): Promise<void> {
 
     lines.push("### The live site against main", "");
     lines.push(`- Live build: \`${liveSha.slice(0, 12) || "unknown"}\`${liveDate ? ` (${liveDate.toISOString().slice(0, 10)})` : ""}; ${mainRef}: \`${mainSha.slice(0, 12)}\` (${mainDate.toISOString().slice(0, 10)}).`);
-    lines.push(known ? `- The live site is ${behind} commit${behind === 1 ? "" : "s"} and ${days.toFixed(1)} days behind ${mainRef}. Only \`scripts/ship.sh\` deploys; merges and bot pull requests do not.` : `- The live build id is not a commit in this clone, so how far behind it is cannot be counted.`);
+    lines.push(known ? `- The live site is ${behind} commit${behind === 1 ? "" : "s"} and ${days.toFixed(1)} days behind ${mainRef}.` : `- The live build id is not a commit in this clone, so how far behind it is cannot be counted.`);
     lines.push(`- Records the checked-out tree (\`${tree.slice(0, 12)}\`) would ship that the live index lacks: ${missing.length}. Records the live index has that the tree no longer does: ${gone.length}.`);
     lines.push(`- search.json: ${mb(idx.body.length)} raw, ${mb(idx.wire)} over the wire (${idx.encoding}), ${(idx.ms / 1000).toFixed(1)} s to download from the runner. Results stay empty until it has loaded.`, "");
     if (missing.length) {

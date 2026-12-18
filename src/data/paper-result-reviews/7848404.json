@@ -1,0 +1,40 @@
+{
+  "pmid": "7848404",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Clinical follow-up (physical examination and mammography)": {
+      "decision": "arm",
+      "arm": "clinical",
+      "record": "article",
+      "evidence": "Design Randomized clinical trial allocating breast cancer patients to two alternative follow-up protocols (intensive vs clinical) for at least 5 years."
+    },
+    "Clinical visits and mammography": {
+      "decision": "same-as",
+      "sameAs": "Clinical follow-up (physical examination and mammography)",
+      "evidence": "Design Randomized clinical trial allocating breast cancer patients to two alternative follow-up protocols (intensive vs clinical) for at least 5 years."
+    },
+    "Intensive follow-up (physical examination, mammography, and chest roentgenography and bone scan every 6 months)": {
+      "decision": "arm",
+      "arm": "intensive follow-up group",
+      "record": "article",
+      "evidence": "Intervention Patients in both treatment groups had physical examination and mammography, while patients of the intensive follow-up group had, in addition, chest roentgenography and bone scan every 6 months."
+    },
+    "Intensive surveillance": {
+      "decision": "same-as",
+      "sameAs": "Intensive follow-up (physical examination, mammography, and chest roentgenography and bone scan every 6 months)",
+      "evidence": "Intervention Patients in both treatment groups had physical examination and mammography, while patients of the intensive follow-up group had, in addition, chest roentgenography and bone scan every 6 months."
+    }
+  },
+  "endpoints": {
+    "Overall mortality": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "No difference in 5-year overall mortality (18.6% vs 19.5%) was observed between the two follow-up groups."
+    },
+    "Five-year overall mortality": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "No difference in 5-year overall mortality (18.6% vs 19.5%) was observed between the two follow-up groups."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "pmid": "38538574",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Capecitabine": {
+      "decision": "arm",
+      "arm": "capecitabine",
+      "record": "article",
+      "evidence": "Forty-five women with TNBC and residual invasive disease after standard neoadjuvant chemotherapy were randomized to nivolumab, capecitabine, or the combination."
+    },
+    "Capecitabine (Arm B)": {
+      "decision": "same-as",
+      "sameAs": "Capecitabine",
+      "evidence": "Forty-five women with TNBC and residual invasive disease after standard neoadjuvant chemotherapy were randomized to nivolumab, capecitabine, or the combination."
+    },
+    "Nivolumab": {
+      "decision": "arm",
+      "arm": "nivolumab",
+      "record": "article",
+      "evidence": "Forty-five women with TNBC and residual invasive disease after standard neoadjuvant chemotherapy were randomized to nivolumab, capecitabine, or the combination."
+    },
+    "Nivolumab (Arm A)": {
+      "decision": "same-as",
+      "sameAs": "Nivolumab",
+      "evidence": "Forty-five women with TNBC and residual invasive disease after standard neoadjuvant chemotherapy were randomized to nivolumab, capecitabine, or the combination."
+    },
+    "Nivolumab plus capecitabine": {
+      "decision": "arm",
+      "arm": "the combination",
+      "record": "article",
+      "evidence": "Forty-five women with TNBC and residual invasive disease after standard neoadjuvant chemotherapy were randomized to nivolumab, capecitabine, or the combination."
+    },
+    "Nivolumab plus capecitabine (Arm C)": {
+      "decision": "same-as",
+      "sameAs": "Nivolumab plus capecitabine",
+      "evidence": "Forty-five women with TNBC and residual invasive disease after standard neoadjuvant chemotherapy were randomized to nivolumab, capecitabine, or the combination."
+    },
+    "ctDNA-positive at landmark": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    },
+    "ctDNA-negative at landmark": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    }
+  },
+  "endpoints": {
+    "Treatment discontinuation for a drug-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Only one patient (in Arm C) discontinued treatment due to drug-related adverse event."
+    },
+    "At least one drug-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "A total of 11 of the patients in the nivolumab group (Arm A), 14 in the capecitabine group (Arm B) and 14 in the combination group (Arm C) had at least one drug-related adverse event."
+    }
+  }
+}

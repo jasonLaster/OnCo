@@ -1,0 +1,85 @@
+{
+  "pmid": "31813636",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Accelerated partial breast irradiation": {
+      "decision": "arm",
+      "arm": "APBI",
+      "record": "article",
+      "evidence": "randomly assigned (1:1) using a biased-coin-based minimisation algorithm to receive either whole-breast irradiation (whole-breast irradiation group) or APBI (APBI group)."
+    },
+    "Whole-breast irradiation": {
+      "decision": "arm",
+      "arm": "whole-breast irradiation",
+      "record": "article",
+      "evidence": "randomly assigned (1:1) using a biased-coin-based minimisation algorithm to receive either whole-breast irradiation (whole-breast irradiation group) or APBI (APBI group)."
+    }
+  },
+  "endpoints": {
+    "Ipsilateral breast-tumour recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "To declare APBI and whole-breast irradiation equivalent regarding the risk of IBTR, the 90% CI for the observed HR comparing APBI to whole-breast irradiation had to be entirely between 0·667 and 1·5. We observed an HR of 1·22 with a 90% CI of 0·94–1·58, which did not meet the equivalence criteria and favoured whole-breast irradiation."
+    },
+    "Cumulative incidence of ipsilateral breast-tumour recurrence at 10 years": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The 10-year cumulative incidence of IBTR was 3·9% (95% CI 3·1–5·0) in the whole-breast irradiation group and 4·6% (3·7–5·7) in the APBI group for an absolute difference of 0·7%"
+    },
+    "Ipsilateral breast-tumour recurrence events": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "71 (3%) of 2036 patients in the whole-breast irradiation group and 90 (4%) of 2089 in the APBI group who were evaluable for the primary outcome had IBTR."
+    },
+    "Ipsilateral breast-tumour recurrence, per-protocol": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary equivalence analysis was repeated using the per-protocol population of 4023 patients and yielded consistent findings. 67 (3%) of 2004 patients in the whole-breast irradiation group and 88 (4%) of 2019 in the APBI group in the per-protocol population had IBTR. The HR was 1·29 (90% CI 0·99–1·69), again not meeting the criteria for equivalence and favouring whole-breast irradiation."
+    },
+    "Recurrence-free interval at 10 years": {
+      "decision": "none"
+    },
+    "Distant disease-free interval at 10 years": {
+      "decision": "none"
+    },
+    "Highest treatment toxicity grade 1": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+    },
+    "Highest treatment toxicity grade 2": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+    },
+    "Highest treatment toxicity grade 3": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+    },
+    "Highest treatment toxicity grade 4 or 5": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+    },
+    "Second primary cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "There were no significant differences in the number of patients with second primary cancers reported between the two groups. Of the 4125 patients with clinical follow-up data available, there were 392 (10%) with at least one second primary cancer reported, 200 (10%) of 2036 in the whole-breast irradiation group and 192 (9%) of 2089 in the APBI group (HR 0·93, 95% CI 0·76–1·13, p=0·46)."
+    },
+    "Second primary cancers": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "There were no significant differences in the number of patients with second primary cancers reported between the two groups. Of the 4125 patients with clinical follow-up data available, there were 392 (10%) with at least one second primary cancer reported, 200 (10%) of 2036 in the whole-breast irradiation group and 192 (9%) of 2089 in the APBI group (HR 0·93, 95% CI 0·76–1·13, p=0·46)."
+    },
+    "Contralateral breast cancer or ipsilateral breast sarcoma": {
+      "decision": "none"
+    },
+    "Adjuvant hormonal therapy among hormone receptor-positive patients": {
+      "decision": "none"
+    },
+    "Tumour-bed boost after whole-breast irradiation": {
+      "decision": "none"
+    }
+  }
+}

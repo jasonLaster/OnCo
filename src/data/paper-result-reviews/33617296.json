@@ -1,0 +1,93 @@
+{
+  "pmid": "33617296",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Stage I": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage II": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage III": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage IV": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Node-negative": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Node-positive": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Premenopausal": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Postmenopausal": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Well-differentiated tumours": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Other grades": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Hormone receptor-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Hormone receptor status"
+    },
+    "Hormone receptor-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Hormone receptor status"
+    }
+  },
+  "endpoints": {
+    "Alive at last follow-up": {
+      "decision": "none"
+    },
+    "Deaths at last follow-up": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "With a median follow-up period of 59.8 months, there were 107 (47.6%) women alive, 92 (40.9%) women died, and 26 (11.6%) were lost to follow-up. For those who were alive at last follow-up, there were 87.9% (94/107) women free of disease and 12.1% (13/107) women with disease progression."
+    },
+    "Lost to follow-up at last follow-up": {
+      "decision": "none"
+    },
+    "Free of disease at last follow-up among survivors": {
+      "decision": "none"
+    },
+    "Disease progression at last follow-up among survivors": {
+      "decision": "none"
+    },
+    "Treatment received – Modified radical mastectomy": {
+      "decision": "none"
+    },
+    "Treatment received – Breast-conserving surgery": {
+      "decision": "none"
+    },
+    "Treatment received – Neoadjuvant chemotherapy": {
+      "decision": "none"
+    },
+    "Treatment received – Palliative treatment": {
+      "decision": "none"
+    },
+    "Treatment received – Radiotherapy": {
+      "decision": "none"
+    },
+    "Treatment received – Hormonal therapy prescribed": {
+      "decision": "none"
+    }
+  }
+}

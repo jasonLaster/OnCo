@@ -1,0 +1,104 @@
+{
+  "pmid": "32275467",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Capecitabine regimen": {
+      "decision": "arm",
+      "arm": "capecitabine",
+      "record": "article",
+      "evidence": "Eligible female patients with early TNBC after definitive surgery were randomly assigned (1:1) to either capecitabine (3 cycles of capecitabine and docetaxel followed by 3 cycles of capecitabine, epirubicin, and cyclophosphamide) or control treatment (3 cycles of docetaxel followed by 3 cycles of fluorouracil, epirubicin, and cyclophosphamide)."
+    },
+    "Fluorouracil regimen": {
+      "decision": "arm",
+      "arm": "control treatment",
+      "record": "article",
+      "evidence": "Eligible female patients with early TNBC after definitive surgery were randomly assigned (1:1) to either capecitabine (3 cycles of capecitabine and docetaxel followed by 3 cycles of capecitabine, epirubicin, and cyclophosphamide) or control treatment (3 cycles of docetaxel followed by 3 cycles of fluorouracil, epirubicin, and cyclophosphamide)."
+    },
+    "T-FEC": {
+      "decision": "same-as",
+      "sameAs": "Fluorouracil regimen",
+      "evidence": "T-FEC, 3 cycles of docetaxel followed by 3 cycles of fluorouracil, epirubicin, and cyclophosphamide; XT-XEC, 3 cycles of capecitabine plus docetaxel followed by 3 cycles of capecitabine, epirubicin, and cyclophosphamide."
+    },
+    "the capecitabine regimen": {
+      "decision": "same-as",
+      "sameAs": "Capecitabine regimen",
+      "evidence": "Eligible female patients with early TNBC after definitive surgery were randomly assigned (1:1) to either capecitabine (3 cycles of capecitabine and docetaxel followed by 3 cycles of capecitabine, epirubicin, and cyclophosphamide) or control treatment (3 cycles of docetaxel followed by 3 cycles of fluorouracil, epirubicin, and cyclophosphamide)."
+    },
+    "the control regimen": {
+      "decision": "same-as",
+      "sameAs": "Fluorouracil regimen",
+      "evidence": "Eligible female patients with early TNBC after definitive surgery were randomly assigned (1:1) to either capecitabine (3 cycles of capecitabine and docetaxel followed by 3 cycles of capecitabine, epirubicin, and cyclophosphamide) or control treatment (3 cycles of docetaxel followed by 3 cycles of fluorouracil, epirubicin, and cyclophosphamide)."
+    },
+    "XT-XEC (capecitabine-containing)": {
+      "decision": "same-as",
+      "sameAs": "Capecitabine regimen",
+      "evidence": "T-FEC, 3 cycles of docetaxel followed by 3 cycles of fluorouracil, epirubicin, and cyclophosphamide; XT-XEC, 3 cycles of capecitabine plus docetaxel followed by 3 cycles of capecitabine, epirubicin, and cyclophosphamide."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher hand-foot syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Overall, 39.1% of patients had capecitabine dose reductions, and 8.4% reported grade ≥ 3 hand-foot syndrome."
+    },
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥ 3 hematologic toxicities were neutropenia (capecitabine, 136 [45.8%]; control, 118 [41.0%]) and febrile neutropenia (capecitabine, 50 [16.8%]; control, 46 [16.0%])."
+    },
+    "Withdrawal before study treatment": {
+      "decision": "none"
+    },
+    "Major protocol violations": {
+      "decision": "none"
+    },
+    "Grade 3 or higher febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥ 3 hematologic toxicities were neutropenia (capecitabine, 136 [45.8%]; control, 118 [41.0%]) and febrile neutropenia (capecitabine, 50 [16.8%]; control, 46 [16.0%])."
+    },
+    "Grade 3 or higher stomatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "More patients treated with capecitabine had grade ≥ 3 stomatitis (5.1% v 1.0% [control])."
+    },
+    "Docetaxel or epirubicin dose reduction": {
+      "decision": "none"
+    },
+    "Completion of all planned chemotherapy cycles": {
+      "decision": "none"
+    },
+    "Noncompletion of the docetaxel phase": {
+      "decision": "none"
+    },
+    "Noncompletion of the epirubicin and cyclophosphamide phase": {
+      "decision": "none"
+    },
+    "Hand-foot syndrome of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Patients who received capecitabine had a higher incidence (52.5%) of hand-foot syndrome (HFS), of which 8.4% was grade ≥ 3."
+    },
+    "Capecitabine dose reduction": {
+      "decision": "none"
+    },
+    "Capecitabine dose reduction in cycle 1": {
+      "decision": "none"
+    },
+    "Capecitabine dose reduction in cycle 2": {
+      "decision": "none"
+    },
+    "Capecitabine dose reduction in cycle 3": {
+      "decision": "none"
+    },
+    "Capecitabine dose reduction in cycle 4": {
+      "decision": "none"
+    },
+    "Capecitabine dose reduction in cycle 5": {
+      "decision": "none"
+    },
+    "Capecitabine dose reduction in cycle 6": {
+      "decision": "none"
+    }
+  }
+}

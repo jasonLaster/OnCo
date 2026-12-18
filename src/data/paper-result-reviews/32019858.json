@@ -1,0 +1,43 @@
+{
+  "pmid": "32019858",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "High tumour mutation burden (at least ten mutations per megabase)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Tumour mutation burden"
+    },
+    "Lower tumour mutation burden": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Tumour mutation burden"
+    },
+    "PTEN mutation or deletion": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PTEN"
+    },
+    "No qualifying PTEN alteration": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PTEN"
+    },
+    "PD-L1 positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1"
+    },
+    "PD-L1 negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1"
+    }
+  },
+  "endpoints": {
+    "Treatment stopped because of toxicity among patients still free of progression": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Eight patients remained free of disease progression: 3 patients continued on immune checkpoint inhibitor therapy, 3 stopped treatment per protocol after 2 years of therapy, and 2 stopped due to toxicity."
+    }
+  }
+}

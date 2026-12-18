@@ -1,0 +1,45 @@
+{
+  "pmid": "29052503",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Clinical visits and mammography": {
+      "decision": "same-as",
+      "sameAs": "Less intensive follow-up",
+      "evidence": "There is moderate certainty of evidence showing that intensive follow-up, including more frequent diagnostic tests or visits, does not have effects on 5- or 10-year overall mortality and recurrences in women with breast cancer, compared with less intensive follow-up."
+    },
+    "Intensive follow-up": {
+      "decision": "arm",
+      "arm": "intensive follow-up",
+      "record": "article",
+      "evidence": "There is moderate certainty of evidence showing that intensive follow-up, including more frequent diagnostic tests or visits, does not have effects on 5- or 10-year overall mortality and recurrences in women with breast cancer, compared with less intensive follow-up."
+    },
+    "Intensive surveillance": {
+      "decision": "same-as",
+      "sameAs": "Intensive follow-up",
+      "evidence": "There is moderate certainty of evidence showing that intensive follow-up, including more frequent diagnostic tests or visits, does not have effects on 5- or 10-year overall mortality and recurrences in women with breast cancer, compared with less intensive follow-up."
+    },
+    "Less intensive follow-up": {
+      "decision": "arm",
+      "arm": "less intensive follow-up",
+      "record": "article",
+      "evidence": "There is moderate certainty of evidence showing that intensive follow-up, including more frequent diagnostic tests or visits, does not have effects on 5- or 10-year overall mortality and recurrences in women with breast cancer, compared with less intensive follow-up."
+    }
+  },
+  "endpoints": {
+    "Ten-year overall mortality": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "10-year overall mortality: one trial [38], that compared intensive vs. standard follow-up in 1243 women, found a RR = 1.05 (95%CI: 0.90 to 1.22)."
+    },
+    "Breast cancer recurrence at five years": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "5-year breast cancer recurrences (any loco-regional and distant): three trials [35, 36, 40], on 3035 patients, that compared intensive and standard follow-up, resulted in a RR = 1.08 (95%CI: 0.89 to 1.30; I2 = 60%)."
+    },
+    "Breast cancer recurrence at any reported follow-up": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Breast cancer recurrences at any time: five trials [35, 36, 39, 40, 42], on 3217 women, found a RR = 1.10 (95%CI: 0.95 to 1.27; I2 = 23%, when comparing intensive vs. standard follow-up."
+    }
+  }
+}

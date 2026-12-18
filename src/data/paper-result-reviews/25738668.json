@@ -1,0 +1,48 @@
+{
+  "pmid": "25738668",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Chemotherapy alone": {
+      "decision": "arm",
+      "arm": "chemotherapy-alone group",
+      "record": "article",
+      "evidence": "In this phase 3 trial, patients were randomly assigned, in a 1:1 ratio, to standard adjuvant or neoadjuvant chemotherapy with the GnRH agonist goserelin (goserelin group) or to chemotherapy without goserelin (chemotherapy-alone group)."
+    },
+    "Goserelin plus chemotherapy": {
+      "decision": "arm",
+      "arm": "goserelin group",
+      "record": "article",
+      "evidence": "In this phase 3 trial, patients were randomly assigned, in a 1:1 ratio, to standard adjuvant or neoadjuvant chemotherapy with the GnRH agonist goserelin (goserelin group) or to chemotherapy without goserelin (chemotherapy-alone group)."
+    },
+    "Goserelin with chemotherapy": {
+      "decision": "same-as",
+      "sameAs": "Goserelin plus chemotherapy",
+      "evidence": "In this phase 3 trial, patients were randomly assigned, in a 1:1 ratio, to standard adjuvant or neoadjuvant chemotherapy with the GnRH agonist goserelin (goserelin group) or to chemotherapy without goserelin (chemotherapy-alone group)."
+    }
+  },
+  "endpoints": {
+    "Ovarian failure": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Among 135 with complete primary end-point data, the ovarian failure rate was 8% in the goserelin group and 22% in the chemotherapy-alone group (odds ratio, 0.30; 95% confidence interval [CI], 0.09 to 0.97; two-sided P=0.04)."
+    },
+    "At least one pregnancy": {
+      "decision": "none"
+    },
+    "Grade 2 or higher toxic effects": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Thus, 5% of the patients in the chemotherapy-alone group and 7% in the goserelin group had grade 3 or higher toxic effects (P = 0.89), and 24% and 48%, respectively, had grade 2 or higher toxic effects (P<0.001) (Table 2)."
+    },
+    "Ovarian failure at two years": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A total of 15 of 69 patients (22%) in the chemotherapy-alone group and 5 of 66 patients (8%) in the goserelin group had protocol-defined ovarian failure. In the protocol-specified stratified logistic-regression analysis, this difference was significant (odds ratio, 0.30; 95% confidence interval [CI], 0.09 to 0.97; one-sided P = 0.02, two-sided P = 0.04)."
+    },
+    "Grade 3 or higher toxic effects": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Thus, 5% of the patients in the chemotherapy-alone group and 7% in the goserelin group had grade 3 or higher toxic effects (P = 0.89)"
+    }
+  }
+}

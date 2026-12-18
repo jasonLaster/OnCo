@@ -1,0 +1,28 @@
+{
+  "pmid": "42229584",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Tamoxifen alone": {
+      "decision": "arm",
+      "arm": "tamoxifen 20 mg daily",
+      "record": "article",
+      "evidence": "Women in SOFT were randomly allocated 1:1:1 to tamoxifen 20 mg daily, or tamoxifen plus OFS, or exemestane 25 mg daily plus OFS."
+    },
+    "Tamoxifen with ovarian suppression": {
+      "decision": "arm",
+      "arm": "tamoxifen plus OFS",
+      "record": "article",
+      "evidence": "Women in SOFT were randomly allocated 1:1:1 to tamoxifen 20 mg daily, or tamoxifen plus OFS, or exemestane 25 mg daily plus OFS."
+    }
+  },
+  "endpoints": {
+    "Breast cancer-free interval": {
+      "decision": "none"
+    },
+    "Cumulative incidence of late fractures": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cumulative late fracture incidence was 4.2% in SOFT tamoxifen group, 6.6% in SOFT tamoxifen plus OFS group and 6.8% in SOFT exemestane plus OFS group."
+    }
+  }
+}

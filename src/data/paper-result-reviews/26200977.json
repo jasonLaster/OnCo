@@ -1,0 +1,255 @@
+{
+  "pmid": "26200977",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Regional and whole-breast irradiation": {
+      "decision": "arm",
+      "arm": "nodal-irradiation group",
+      "record": "article",
+      "evidence": "Methods We randomly assigned women with node-positive or high-risk node-negative breast cancer who were treated with breast-conserving surgery and adjuvant systemic therapy to undergo either whole-breast irradiation plus regional nodal irradiation (including internal mammary, supraclavicular, and axillary lymph nodes) (nodal-irradiation group) or whole-breast irradiation alone (control group)."
+    },
+    "Whole-breast irradiation": {
+      "decision": "arm",
+      "arm": "control group",
+      "record": "article",
+      "evidence": "Methods We randomly assigned women with node-positive or high-risk node-negative breast cancer who were treated with breast-conserving surgery and adjuvant systemic therapy to undergo either whole-breast irradiation plus regional nodal irradiation (including internal mammary, supraclavicular, and axillary lymph nodes) (nodal-irradiation group) or whole-breast irradiation alone (control group)."
+    }
+  },
+  "endpoints": {
+    "Grade 2 or worse lymphoedema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Patients in the nodal-irradiation group had higher rates of grade 2 or greater acute pneumonitis (1.2% vs. 0.2%, P=0.01) and lymphedema (8.4% vs. 4.5%, P=0.001)."
+    },
+    "Isolated locoregional disease-free survival": {
+      "decision": "none"
+    },
+    "Isolated locoregional recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Isolated locoregional recurrence"
+    },
+    "Isolated in-breast recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Local (in breast) only"
+    },
+    "Regional recurrence alone": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Regional only"
+    },
+    "Combined local and regional recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Local and regional"
+    },
+    "Any recurrence or contralateral breast cancer": {
+      "decision": "none"
+    },
+    "Any recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Any recurrence"
+    },
+    "Contralateral breast cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Contralateral breast cancer"
+    },
+    "Cardiovascular death": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Cardiovascular cause"
+    },
+    "Death from another cause": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Other cause"
+    },
+    "Death of unknown cause": {
+      "decision": "none"
+    },
+    "Grade 3 acute fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "Grade 4 acute fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "Grade 2 or higher acute fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "Grade 3 acute pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain"
+    },
+    "Grade 4 acute pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain"
+    },
+    "Grade 2 or higher acute pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain"
+    },
+    "Grade 3 acute pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis"
+    },
+    "Grade 4 acute pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis"
+    },
+    "Grade 2 or higher acute pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis"
+    },
+    "Grade 3 acute radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Radiation dermatitis"
+    },
+    "Grade 4 acute radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Radiation dermatitis"
+    },
+    "Grade 2 or higher acute radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Radiation dermatitis"
+    },
+    "Grade 3 delayed cardiac toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac"
+    },
+    "Grade 4 delayed cardiac toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac"
+    },
+    "Grade 2 or higher delayed cardiac toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac"
+    },
+    "Grade 3 delayed lymphoedema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphedema"
+    },
+    "Grade 4 delayed lymphoedema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphedema"
+    },
+    "Grade 2 or higher delayed lymphoedema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphedema"
+    },
+    "Grade 3 delayed neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neuropathy"
+    },
+    "Grade 4 delayed neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neuropathy"
+    },
+    "Grade 2 or higher delayed neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neuropathy"
+    },
+    "Grade 3 delayed pneumonitis or fibrosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis or fibrosis"
+    },
+    "Grade 4 delayed pneumonitis or fibrosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis or fibrosis"
+    },
+    "Grade 2 or higher delayed pneumonitis or fibrosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis or fibrosis"
+    },
+    "Grade 3 delayed joint toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Joint"
+    },
+    "Grade 4 delayed joint toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Joint"
+    },
+    "Grade 2 or higher delayed joint toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Joint"
+    },
+    "Grade 3 delayed skin toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin"
+    },
+    "Grade 4 delayed skin toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin"
+    },
+    "Grade 2 or higher delayed skin toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin"
+    },
+    "Grade 3 delayed subcutaneous tissue toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Subcutaneous tissue"
+    },
+    "Grade 4 delayed subcutaneous tissue toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Subcutaneous tissue"
+    },
+    "Grade 2 or higher delayed subcutaneous tissue toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Subcutaneous tissue"
+    },
+    "Second cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Second cancer"
+    },
+    "Cumulative regional recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The treatment effect was associated mainly with a reduction in the rate of regional recurrence (Table 2)."
+    },
+    "No irradiation received": {
+      "decision": "none"
+    },
+    "Receipt of the other radiation regimen": {
+      "decision": "none"
+    }
+  }
+}

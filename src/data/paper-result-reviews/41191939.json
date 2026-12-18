@@ -1,0 +1,79 @@
+{
+  "pmid": "41191939",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Chest wall irradiation": {
+      "decision": "arm",
+      "arm": "chest wall irradiation",
+      "record": "article",
+      "evidence": "Patients were randomized to 40 - 50 Gy chest wall irradiation (CWI) or no CWI."
+    },
+    "Chest-wall irradiation": {
+      "decision": "same-as",
+      "sameAs": "Chest wall irradiation",
+      "evidence": "Patients were randomized to 40 - 50 Gy chest wall irradiation (CWI) or no CWI."
+    },
+    "No chest-wall irradiation": {
+      "decision": "arm",
+      "arm": "no CWI",
+      "record": "article",
+      "evidence": "Patients were randomized to 40 - 50 Gy chest wall irradiation (CWI) or no CWI."
+    },
+    "No chest wall irradiation": {
+      "decision": "same-as",
+      "sameAs": "No chest-wall irradiation",
+      "evidence": "Patients were randomized to 40 - 50 Gy chest wall irradiation (CWI) or no CWI."
+    }
+  },
+  "endpoints": {
+    "Chest-wall recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "A total of 29 patients had a chest-wall recurrence - 9 (1.1%) in the irradiation group and 20 (2.5%) in the no-irradiation group (between-group difference, <2 percentage points; hazard ratio, 0.45; 95% CI, 0.20 to 0.99)."
+    },
+    "Deaths": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "We observed 295 primary endpoint events (150 in the irradiation group and 145 in the no irradiation group). There was no evidence of a difference in overall survival with chest wall irradiation: estimated at 10 years as 81.4% with irradiation, 81.9% without irradiation (Fig. 2); hazard ratio [HR] 1.04, 95% confidence interval [CI], 0.82 to 1.30, p=0.80. Most deaths (195/295, 65.8%) were due to breast cancer (S3.2)."
+    },
+    "Locoregional recurrences": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "We observed 58 locoregional recurrences, 36 (4.5%) without irradiation and 22 (2.7%) with irradiation; HR 0.61; 95% CI 0.36 to 1.03, Fig 3B."
+    },
+    "Recurrences or deaths": {
+      "decision": "none"
+    },
+    "Chest wall recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Only 29 chest wall recurrences occurred, 20 (2.5%) without and 9 (1.1%) with irradiation, an absolute difference of <2%. A reduction in chest wall recurrence with irradiation (HR 0.45; 95% CI, 0.20 to 0.99) was seen (Fig. 3A); the confidence interval is wide due to a low number of events."
+    },
+    "Chest wall recurrence adjusted for centre and subtype": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "For chest wall recurrence, there was a paucity of events, but there seemed to be a reduced hazard of chest wall recurrence with CWI, adjusted for center and subtype; HR 0.44, 95% CI (0.19 to 1.02) but no reduction for TNBC patients, Fig. S3.5A and S3.8A-B."
+    },
+    "Grade 2 or higher lung toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Safety information on all 1607 patients in the ITT analysis is summarized in S3.3. Radiotoxicity was mild. Lung toxicity of grade ≥2 was <2% overall but shows the greatest difference by treatment arm (13 with CWI versus 5 without, OR = 2.59; 95% CI, 0.97 to 8.12). Heart and bone toxicity show less difference by treatment arm. Causes of death are given in S3.2. Cardiac deaths occurred in 8/799 (1%) patients in the no CWI group, and 6/808 (0.7%) in the CWI group. Lung cancer caused death in 7/799 (0.9%) patients in the no CWI group and 7/808 (0.9%) in the CWI group."
+    },
+    "Lung toxicity of grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Safety information on all 1607 patients in the ITT analysis is summarized in S3.3. Radiotoxicity was mild. Lung toxicity of grade ≥2 was <2% overall but shows the greatest difference by treatment arm (13 with CWI versus 5 without, OR = 2.59; 95% CI, 0.97 to 8.12). Heart and bone toxicity show less difference by treatment arm. Causes of death are given in S3.2. Cardiac deaths occurred in 8/799 (1%) patients in the no CWI group, and 6/808 (0.7%) in the CWI group. Lung cancer caused death in 7/799 (0.9%) patients in the no CWI group and 7/808 (0.9%) in the CWI group."
+    },
+    "Death from cardiac causes": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Safety information on all 1607 patients in the ITT analysis is summarized in S3.3. Radiotoxicity was mild. Lung toxicity of grade ≥2 was <2% overall but shows the greatest difference by treatment arm (13 with CWI versus 5 without, OR = 2.59; 95% CI, 0.97 to 8.12). Heart and bone toxicity show less difference by treatment arm. Causes of death are given in S3.2. Cardiac deaths occurred in 8/799 (1%) patients in the no CWI group, and 6/808 (0.7%) in the CWI group. Lung cancer caused death in 7/799 (0.9%) patients in the no CWI group and 7/808 (0.9%) in the CWI group."
+    },
+    "Irradiation of the supraclavicular fossa": {
+      "decision": "none"
+    },
+    "Irradiation of the internal mammary chain": {
+      "decision": "none"
+    }
+  }
+}

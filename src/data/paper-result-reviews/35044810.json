@@ -1,0 +1,37 @@
+{
+  "pmid": "35044810",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Bevacizumab added": {
+      "decision": "not-an-arm",
+      "note": "This comparison pools two arms of the factorial trial by treatment assignment."
+    },
+    "Carboplatin added to weekly paclitaxel followed by doxorubicin and cyclophosphamide": {
+      "decision": "not-an-arm",
+      "note": "This comparison pools two arms of the factorial trial by treatment assignment."
+    },
+    "Carboplatin assigned": {
+      "decision": "same-as",
+      "sameAs": "Carboplatin added to weekly paclitaxel followed by doxorubicin and cyclophosphamide",
+      "evidence": "We created a Cox PH model to identify interactions between treatment variables (ie, with or without carboplatin and with or without bevacizumab) and genomic features to determine if this could improve our ability to predict EFS."
+    },
+    "No bevacizumab": {
+      "decision": "not-an-arm",
+      "note": "This comparison pools two arms of the factorial trial by treatment assignment."
+    },
+    "No carboplatin assigned": {
+      "decision": "not-an-arm",
+      "note": "This comparison pools two arms of the factorial trial by treatment assignment."
+    },
+    "Weekly paclitaxel followed by doxorubicin and cyclophosphamide without carboplatin": {
+      "decision": "same-as",
+      "sameAs": "No carboplatin assigned",
+      "evidence": "We created a Cox PH model to identify interactions between treatment variables (ie, with or without carboplatin and with or without bevacizumab) and genomic features to determine if this could improve our ability to predict EFS."
+    }
+  },
+  "endpoints": {
+    "Multiple missed doses of weekly paclitaxel": {
+      "decision": "none"
+    }
+  }
+}

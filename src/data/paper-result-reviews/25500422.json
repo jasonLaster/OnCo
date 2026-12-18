@@ -1,0 +1,30 @@
+{
+  "pmid": "25500422",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Boost": {
+      "decision": "arm",
+      "arm": "a radiation boost",
+      "record": "article",
+      "evidence": "Findings Between May 24, 1989, and June 25, 1996, 2657 patients were randomly assigned to receive no radiation boost and 2661 patients randomly assigned to receive a radiation boost."
+    },
+    "No boost": {
+      "decision": "arm",
+      "arm": "no radiation boost",
+      "record": "article",
+      "evidence": "Findings Between May 24, 1989, and June 25, 1996, 2657 patients were randomly assigned to receive no radiation boost and 2661 patients randomly assigned to receive a radiation boost."
+    }
+  },
+  "endpoints": {
+    "Ipsilateral breast tumour recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The 20-year cumulative incidence of ipsilatelal breast tumour recurrence was 16.4% (99% CI 14.1-18.8) in the no boost group versus 12.0% (9.8-14.4) in the boost group."
+    },
+    "Severe fibrosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The cumulative incidence of severe fibrosis at 20 years was 1.8% (99% CI 1.1-2.5) in the no boost group versus 5.2% (99% CI 3.9-6.4) in the boost group (p<0.0001)."
+    }
+  }
+}

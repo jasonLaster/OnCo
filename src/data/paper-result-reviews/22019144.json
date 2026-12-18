@@ -1,0 +1,35 @@
+{
+  "pmid": "22019144",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "No radiotherapy": {
+      "decision": "arm",
+      "arm": "breast-conserving surgery only",
+      "record": "article",
+      "evidence": "In both pN0 and pN+ disease, the first recurrence was locoregional for a higher proportion of women allocated to breast-conserving surgery only than of women allocated to breast-conserving surgery plus radiotherapy (webappendix p 10)."
+    },
+    "Radiotherapy": {
+      "decision": "arm",
+      "arm": "breast-conserving surgery plus radiotherapy",
+      "record": "article",
+      "evidence": "In both pN0 and pN+ disease, the first recurrence was locoregional for a higher proportion of women allocated to breast-conserving surgery only than of women allocated to breast-conserving surgery plus radiotherapy (webappendix p 10)."
+    }
+  },
+  "endpoints": {
+    "Any first recurrence, locoregional or distant": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Overall, radiotherapy reduced the 10-year risk of any (ie, locoregional or distant) first recurrence from 35·0% to 19·3% (absolute reduction 15·7%, 95% CI 13·7-17·7, 2p<0·00001) and reduced the 15-year risk of breast cancer death from 25·2% to 21·4% (absolute reduction 3·8%, 1·6-6·0, 2p=0·00005)."
+    },
+    "Breast cancer death": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Overall, radiotherapy reduced the 10-year risk of any (ie, locoregional or distant) first recurrence from 35·0% to 19·3% (absolute reduction 15·7%, 95% CI 13·7-17·7, 2p<0·00001) and reduced the 15-year risk of breast cancer death from 25·2% to 21·4% (absolute reduction 3·8%, 1·6-6·0, 2p=0·00005)."
+    },
+    "Absolute reduction in 10-year risk of any first recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Allocation to radiotherapy halved the average annual rate of any first recurrence (rate ratio [RR] 0·52, 95% CI 0·48–0·56, figure 1)."
+    }
+  }
+}

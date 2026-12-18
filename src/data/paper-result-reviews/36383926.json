@@ -1,0 +1,35 @@
+{
+  "pmid": "36383926",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Axillary dissection": {
+      "decision": "arm",
+      "arm": "ALND",
+      "record": "article",
+      "evidence": "Methods In this open-label multicenter phase III noninferiority trial, 4,806 patients underwent SN biopsy; 1,425 were node-positive and randomly assigned to either ALND (n = 744) or ART (n = 681)."
+    },
+    "Axillary radiotherapy": {
+      "decision": "arm",
+      "arm": "ART",
+      "record": "article",
+      "evidence": "Methods In this open-label multicenter phase III noninferiority trial, 4,806 patients underwent SN biopsy; 1,425 were node-positive and randomly assigned to either ALND (n = 744) or ART (n = 681)."
+    }
+  },
+  "endpoints": {
+    "Cumulative incidence of axillary recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Per intention-to-treat analysis, 10-year ARR cumulative incidence was 0.93% (95% CI, 0.18 to 1.68; seven events) after ALND and 1.82% (95% CI, 0.74 to 2.94; 11 events) after ART (hazard ratio [HR], 1.71; 95% CI, 0.67 to 4.39)."
+    },
+    "Axillary recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Per intention-to-treat analysis, 10-year ARR cumulative incidence was 0.93% (95% CI, 0.18 to 1.68; seven events) after ALND and 1.82% (95% CI, 0.74 to 2.94; 11 events) after ART (hazard ratio [HR], 1.71; 95% CI, 0.67 to 4.39)."
+    },
+    "Lymphoedema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "ALND was associated with a higher lymphedema rate in updated 5-year analyses (24.5% v 11.9%; P < .001)."
+    }
+  }
+}

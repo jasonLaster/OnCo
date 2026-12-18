@@ -1,0 +1,25 @@
+{
+  "pmid": "39665649",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Omit axillary surgery": {
+      "decision": "arm",
+      "arm": "surgery-omission group",
+      "record": "article",
+      "evidence": "The per-protocol population included 4858 patients; 962 were assigned to undergo treatment without axillary surgery (the surgery-omission group), and 3896 to undergo sentinel-lymph-node biopsy (the surgery group)."
+    },
+    "Sentinel biopsy": {
+      "decision": "arm",
+      "arm": "surgery group",
+      "record": "article",
+      "evidence": "The per-protocol population included 4858 patients; 962 were assigned to undergo treatment without axillary surgery (the surgery-omission group), and 3896 to undergo sentinel-lymph-node biopsy (the surgery group)."
+    }
+  },
+  "endpoints": {
+    "Invasive disease or death": {
+      "decision": "canonical",
+      "canonical": "idfs",
+      "evidence": "The estimated 5-year invasive disease-free survival rate was 91.9% (95% confidence interval [CI], 89.9 to 93.5) among patients in the surgery-omission group and 91.7% (95% CI, 90.8 to 92.6) among patients in the surgery group, with a hazard ratio of 0.91 (95% CI, 0.73 to 1.14), which was below the prespecified noninferiority margin."
+    }
+  }
+}

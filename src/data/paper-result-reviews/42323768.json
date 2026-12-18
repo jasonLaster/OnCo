@@ -1,0 +1,97 @@
+{
+  "pmid": "42323768",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Clinical T3-4": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Clinical T1-2": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "ypT3–4": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Other ypT stages": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    }
+  },
+  "endpoints": {
+    "Radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "For the Grade 2–3 dermatitis endpoint (40 events among 95 patients; events-per-variable [EPV] = 13.3)"
+    },
+    "Radiotherapy interruption for skin toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "During treatment, 5 of the 95 patients required RT interruptions, all of which were due to skin toxicity. Capecitabine dose reductions were necessary in 5 patients, primarily because of Grade 3 skin toxicity. In addition, capecitabine treatment was discontinued in 2 patients, one due to hand–foot syndrome and the other due to Grade 3 neutropenia."
+    },
+    "Capecitabine discontinuation": {
+      "decision": "none"
+    },
+    "Hematologic toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hematologic toxicity (any grade) was observed in 26.3% of patients (25/95), while gastrointestinal toxicity was reported in 8.4% (8/95). No Grade 4 adverse events were observed."
+    },
+    "Grade 2-3 radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Multivariable forward stepwise binary logistic regression (entry p < 0.10, exit p < 0.15) identified advanced clinical T stage as the sole independent predictor of Grade 2–3 dermatitis (cT3-4 vs. cT1-2; OR 4.62, 95% CI 1.80-11.91, p = 0.002)."
+    },
+    "Grade 3 radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Total lymphatic irradiation (OR 9.93, 95% CI 1.85–82.03, p = 0.006) and bolus application (OR 7.08, 95% CI 1.15–51.76, p = 0.036) emerged as independent predictors of Grade 3 dermatitis, while ypT3-4 stage did not retain statistical significance (OR 5.71, 95% CI 0.97–35.14, p = 0.055)."
+    },
+    "Receipt of mastectomy": {
+      "decision": "none"
+    },
+    "Receipt of breast-conserving surgery": {
+      "decision": "none"
+    },
+    "Receipt of sentinel lymph node biopsy": {
+      "decision": "none"
+    },
+    "Receipt of axillary lymph node dissection": {
+      "decision": "none"
+    },
+    "Receipt of conventionally fractionated radiotherapy": {
+      "decision": "none"
+    },
+    "Receipt of hypofractionated radiotherapy": {
+      "decision": "none"
+    },
+    "Receipt of intensity-modulated or volumetric arc radiotherapy": {
+      "decision": "none"
+    },
+    "Receipt of helical tomotherapy": {
+      "decision": "none"
+    },
+    "Receipt of three-dimensional conformal or field-in-field radiotherapy": {
+      "decision": "none"
+    },
+    "Capecitabine dose reduction": {
+      "decision": "none"
+    },
+    "Gastrointestinal toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Other treatment-related toxicities were relatively uncommon. Hematologic toxicity (any grade) was observed in 26.3% of patients (25/95), while gastrointestinal toxicity was reported in 8.4% (8/95). No Grade 4 adverse events were observed."
+    },
+    "Hand–foot syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Comparative analysis demonstrated no statistically significant differences between the skin toxicity groups with respect to gastrointestinal toxicities (diarrhea and abdominal discomfort), hematologic toxicities (neutropenia, anemia, and thrombocytopenia), or other treatment-related adverse events. (Suppl Table 1). Hand–foot syndrome was observed in only one patient, indicating a very low incidence of this capecitabine-related toxicity in our cohort. No cases of febrile neutropenia were observed."
+    },
+    "Grade 2 radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin toxicity occurred at varying degrees across the cohort. Grade 0–1 toxicity was observed in 57.9% (n = 55) of patients, Grade 2 toxicity in 33.7% (n = 32), and Grade 3 toxicity in 8.4% (n = 8)."
+    }
+  }
+}

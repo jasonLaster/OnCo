@@ -1,0 +1,28 @@
+{
+  "pmid": "29718793",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Chemotherapy alone": {
+      "decision": "arm",
+      "arm": "chemotherapy alone",
+      "record": "article",
+      "evidence": "Methods The trials in which premenopausal women with early breast cancer were randomly assigned to receive (neo)adjuvant chemotherapy alone or with concurrent GnRHa were eligible for inclusion."
+    },
+    "GnRH agonist with chemotherapy": {
+      "decision": "arm",
+      "arm": "with concurrent GnRHa",
+      "record": "article",
+      "evidence": "Methods The trials in which premenopausal women with early breast cancer were randomly assigned to receive (neo)adjuvant chemotherapy alone or with concurrent GnRHa were eligible for inclusion."
+    }
+  },
+  "endpoints": {
+    "Premature ovarian insufficiency": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "POI rate was 14.1% in the GnRHa group and 30.9% in the control group (adjusted odds ratio, 0.38; 95% CI, 0.26 to 0.57; P < .001)."
+    },
+    "At least one pregnancy": {
+      "decision": "none"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pmid": "37302395",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Integrated 48 Gy": {
+      "decision": "arm",
+      "arm": "Test group 1",
+      "record": "article",
+      "evidence": "Test group 1 received 36 Gy in 15 fractions to the whole breast, 40 Gy in 15 fractions to the partial breast, and 48 Gy in 15 fractions concomitant photon boost to the tumour-bed volume."
+    },
+    "Integrated 53 Gy": {
+      "decision": "arm",
+      "arm": "Test group 2",
+      "record": "article",
+      "evidence": "Test group 2 received 36 Gy in 15 fractions to the whole breast, 40 Gy in 15 fractions to the partial breast, and 53 Gy in 15 fractions concomitant photon boost to the tumour-bed volume."
+    },
+    "Sequential boost": {
+      "decision": "arm",
+      "arm": "control group",
+      "record": "article",
+      "evidence": "The control group received 40 Gy in 15 fractions to the whole breast and 16 Gy in 8 fractions sequential photon tumour-bed boost."
+    }
+  },
+  "endpoints": {
+    "Ipsilateral breast tumour relapse": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "5-year IBTR incidence was 1·9% (95% CI 1·2 to 3·1) for the control group, 2·0% (1·2 to 3·2) for test group 1, and 3·2% (2·2 to 4·7) for test group 2. The estimated absolute differences versus the control group were 0·1% (-0·8 to 1·7) for test group 1 and 1·4% (0·03 to 3·8) for test group 2. The upper confidence limit for test group 1 versus the control group indicated non-inferiority for 48 Gy."
+    }
+  }
+}

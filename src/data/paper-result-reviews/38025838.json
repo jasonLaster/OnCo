@@ -1,0 +1,124 @@
+{
+  "pmid": "38025838",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Patients experiencing immune-related adverse events": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    },
+    "Patients without immune-related adverse events": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    },
+    "Age 65 or older": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Younger than 65": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Stopped neoadjuvant treatment at or before week 12": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Did not stop by week 12": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Patients with a dose reduction": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Patients without a dose reduction": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "With immune-related adverse events": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    },
+    "Without immune-related adverse events": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    },
+    "Discontinued by week 12": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Did not discontinue by week 12": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    }
+  },
+  "endpoints": {
+    "Treatment phase in which immune-related adverse events occurred": {
+      "decision": "none"
+    },
+    "Corticosteroid use for immune-related adverse events": {
+      "decision": "none"
+    },
+    "Other immunosuppression for immune-related adverse events": {
+      "decision": "none"
+    },
+    "Pembrolizumab discontinuation among patients with immune-related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment of irAEs mainly involved the use of corticosteroids (in 68.2% of cases), and pembrolizumab was discontinued in most (81.8%) of patients experiencing irAEs."
+    },
+    "Discontinuation of neoadjuvant pembrolizumab": {
+      "decision": "none"
+    },
+    "Pembrolizumab stopped while chemotherapy continued": {
+      "decision": "none"
+    },
+    "Permanent discontinuation of neoadjuvant chemotherapy": {
+      "decision": "none"
+    },
+    "Discontinuation of neoadjuvant treatment at or before week 12": {
+      "decision": "none"
+    },
+    "Dose reduction of neoadjuvant chemotherapy": {
+      "decision": "none"
+    },
+    "Chemotherapy backbone given as in the KEYNOTE-522 protocol": {
+      "decision": "none"
+    },
+    "Median number of neoadjuvant pembrolizumab cycles": {
+      "decision": "none"
+    },
+    "Median duration of chemotherapy": {
+      "decision": "none"
+    },
+    "Treatment discontinuation by age": {
+      "decision": "none"
+    },
+    "Chemotherapy dose reduction by age": {
+      "decision": "none"
+    },
+    "Breast-conserving surgery": {
+      "decision": "none"
+    },
+    "Axillary dissection": {
+      "decision": "none"
+    },
+    "Age": {
+      "decision": "none"
+    },
+    "Menopausal status": {
+      "decision": "none"
+    },
+    "Primary tumour category": {
+      "decision": "none"
+    },
+    "Nodal involvement": {
+      "decision": "none"
+    },
+    "Disease stage": {
+      "decision": "none"
+    },
+    "Germline BRCA1/2 mutation": {
+      "decision": "none"
+    }
+  }
+}

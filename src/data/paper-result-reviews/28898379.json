@@ -1,0 +1,33 @@
+{
+  "pmid": "28898379",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Axillary dissection": {
+      "decision": "arm",
+      "arm": "ALND group",
+      "record": "article",
+      "evidence": "patients with 1 or 2 sentinel nodes with metastases detected by hematoxylin and eosin stain were randomized to no further axillary-specific treatment including no axillary third-field irradiation (SLND alone group) or completion ALND (ALND group)."
+    },
+    "Completion axillary dissection": {
+      "decision": "same-as",
+      "sameAs": "Axillary dissection",
+      "evidence": "patients with 1 or 2 sentinel nodes with metastases detected by hematoxylin and eosin stain were randomized to no further axillary-specific treatment including no axillary third-field irradiation (SLND alone group) or completion ALND (ALND group)."
+    },
+    "Sentinel node dissection alone": {
+      "decision": "arm",
+      "arm": "SLND alone group",
+      "record": "article",
+      "evidence": "patients with 1 or 2 sentinel nodes with metastases detected by hematoxylin and eosin stain were randomized to no further axillary-specific treatment including no axillary third-field irradiation (SLND alone group) or completion ALND (ALND group)."
+    }
+  },
+  "endpoints": {
+    "Receipt of adjuvant systemic therapy": {
+      "decision": "none"
+    },
+    "Morbidity associated with axillary dissection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Axillary dissections are associated with considerable morbidity, and the results of this trial demonstrated that this morbidity can be avoided without decreasing cancer control."
+    }
+  }
+}

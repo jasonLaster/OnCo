@@ -1,0 +1,35 @@
+{
+  "pmid": "28581356",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Pertuzumab plus trastuzumab and chemotherapy": {
+      "decision": "arm",
+      "arm": "pertuzumab",
+      "record": "article",
+      "evidence": "Methods We randomly assigned patients with node-positive or high-risk node-negative HER2-positive, operable breast cancer to receive either pertuzumab or placebo added to standard adjuvant chemotherapy plus 1 year of treatment with trastuzumab."
+    },
+    "Placebo plus trastuzumab and chemotherapy": {
+      "decision": "arm",
+      "arm": "placebo",
+      "record": "article",
+      "evidence": "Methods We randomly assigned patients with node-positive or high-risk node-negative HER2-positive, operable breast cancer to receive either pertuzumab or placebo added to standard adjuvant chemotherapy plus 1 year of treatment with trastuzumab."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea, anemia, and neutropenia were the most common (in >5% of patients) grade 3 or higher adverse events reported in the trial (Table 3). The largest absolute difference between the treatment groups was found for diarrhea (9.8% in the pertuzumab group and 3.7% in the placebo group)."
+    },
+    "Primary cardiac events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Primary cardiac events occurred in 17 patients (0.7%) in the pertuzumab group and in 8 patients (0.3%) in the placebo group (95% CI of the treatment difference, 0.0 to 0.8 percentage points); 15 patients in the pertuzumab group and 6 patients in the placebo group had NYHA class III or IV heart failure and a substantial decrease in left ventricular ejection fraction, and 2 patients in each group died from cardiac causes (Table 3)."
+    },
+    "Treatment discontinuation for safety reasons": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "One year of treatment was completed by 84.5% of the patients in the pertuzumab group and 87.4% of the patients in the placebo group. Treatment was discontinued for safety reasons by 7.8% of the patients in the pertuzumab group and 6.4% of the patients in the placebo group (Table S5 in the Supplementary Appendix)."
+    }
+  }
+}

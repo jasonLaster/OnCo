@@ -206,7 +206,7 @@ test("gateway success is validated and labelled with the model", async () => {
   expect(body).toMatchObject({
     model: "google/gemini-2.5-flash",
     temperature: 0,
-    max_tokens: 400,
+    max_tokens: 2048,
     response_format: { type: "json_object" },
   });
   expect(body.messages[0].content).toContain("triple-negative");
@@ -270,4 +270,31 @@ test("empty query and missing facets never throw", async () => {
   expect((await parseWithGateway("   ", facets, {})).appliedCount).toBe(0);
   const out = await parseWithGateway("pembrolizumab safety", null, {});
   expect(out.filters).toEqual({ signal: "safety" });
+});
+
+test("extracts one complete object without guessing between answers or accepting a partial wrapper", () => {
+  const answer = { filters: { q: "POUT" }, explanation: 'Quoted "}" and { inside text' };
+  expect(parseModelJson("Filters {example}: " + JSON.stringify(answer) + " {end}")).toEqual(answer);
+  for (const invalid of ['{"filters":{"drug":"pembro"}', '{"q":"a"} {"q":"b"}', '[{"q":"a"}]', null])
+    expect(parseModelJson(invalid)).toBeNull();
+});
+
+test("POUT survives split gateway text parts and ignores non-answer parts", async () => {
+  const content = [
+    { type: "reasoning", text: '{"q":"ignore"}' },
+    { type: "text", text: 'Here are the filters: {"q":"PO' },
+    { type: "text", text: 'UT urothelial","setting":"adjuvant","endpoint":"OS"}' },
+  ];
+  const out = await parseWithGateway("POUT urothelial adjuvant survival", facets, { AI_GATEWAY_API_KEY: "k" },
+    gateway({ choices: [{ message: { content } }] }));
+  expect(out.mode).toBe("ai-gateway");
+  expect(out.filters).toEqual({ q: "POUT urothelial", setting: "adjuvant", endpoint: "overall-survival" });
+});
+
+test("reports a token limit separately and falls back even if a prefix looks usable", async () => {
+  const out = await parseWithGateway("adjuvant TNBC pembrolizumab safety conflicts", facets, { AI_GATEWAY_API_KEY: "k" },
+    gateway({ choices: [{ finish_reason: "length", message: { content: '{"q":"partial"}' } }] }));
+  expect(out.mode).toBe("fallback");
+  expect(out.warning).toContain("token limit");
+  expect(out.filters).toMatchObject({ subtype: "triple-negative", drug: "pembrolizumab", signal: "safety", onlyConflicts: true });
 });

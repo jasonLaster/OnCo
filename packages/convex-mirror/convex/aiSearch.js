@@ -408,25 +408,38 @@ function buildResult(filters, facets, mode, model, explanation, warning) {
   return result;
 }
 
-/** Extract a JSON object from a model reply (tolerates code fences and prose). */
+/** Read one complete object, ignoring prose and fences but never salvaging a nested partial reply. */
 export function parseModelJson(content) {
+  if (Array.isArray(content)) {
+    content = content.filter(part => part?.type === "text" && typeof part.text === "string").map(part => part.text).join("");
+  }
   if (typeof content !== "string") return null;
-  const trimmed = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "");
   try {
-    const out = JSON.parse(trimmed);
-    return isObject(out) ? out : null;
+    const value = JSON.parse(content);
+    return isObject(value) ? value : null;
   } catch {
-    const start = trimmed.indexOf("{");
-    const end = trimmed.lastIndexOf("}");
-    if (start >= 0 && end > start) {
-      try {
-        const out = JSON.parse(trimmed.slice(start, end + 1));
-        return isObject(out) ? out : null;
-      } catch {
-        return null;
+    // Match balanced objects in decorated replies. Quotes can contain escaped quotes and braces.
+    let start = 0, depth = 0, quoted = false;
+    let result = null;
+    for (let i = 0; i < content.length; i++) {
+      const ch = content[i];
+      if (quoted) {
+        if (ch === "\\") i++;
+        else if (ch === '"') quoted = false;
+      } else if (ch === '"' && depth) quoted = true;
+      else if (ch === "{") {
+        if (depth++ === 0) start = i;
+      } else if (ch === "}" && depth && --depth === 0) {
+        try {
+          const value = JSON.parse(content.slice(start, i + 1));
+          if (result) return null; // Multiple answers are ambiguous.
+          result = value;
+        } catch {
+          // A brace in the surrounding prose need not be JSON.
+        }
       }
     }
-    return null;
+    return depth ? null : result;
   }
 }
 
@@ -452,7 +465,8 @@ export async function parseWithGateway(query, facets, env = process.env, fetchIm
       body: JSON.stringify({
         model,
         temperature: 0,
-        max_tokens: 400,
+        // Leave room for reasoning before the short JSON answer.
+        max_tokens: 2048,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },
@@ -463,7 +477,9 @@ export async function parseWithGateway(query, facets, env = process.env, fetchIm
     });
     if (!res.ok) return fallback(`AI Gateway returned ${res.status}; used the local parser.`);
     const body = await res.json();
-    const raw = parseModelJson(body?.choices?.[0]?.message?.content);
+    const choice = body?.choices?.[0];
+    if (choice?.finish_reason === "length") return fallback("AI Gateway reply reached the token limit; used the local parser.");
+    const raw = parseModelJson(choice?.message?.content);
     if (!raw) return fallback("AI Gateway reply was not valid JSON; used the local parser.");
     const { filters } = validateParsedFilters(raw, facets);
     if (countApplied(filters) === 0) return fallback("AI Gateway returned no usable filters; used the local parser.");

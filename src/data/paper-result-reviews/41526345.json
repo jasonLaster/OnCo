@@ -1,0 +1,81 @@
+{
+  "pmid": "41526345",
+  "reviewedBy": "Codex",
+  "groups": {
+    "ERBB2 copy number > 9.45": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2 copy number"
+    },
+    "ERBB2 copy number ≤ 9.45": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2 copy number"
+    },
+    "ERBB2:CEN17 ratio > 5": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2:CEN17 ratio"
+    },
+    "ERBB2:CEN17 ratio ≤ 5": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2:CEN17 ratio"
+    }
+  },
+  "endpoints": {
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE"
+    },
+    "Discontinuation of trastuzumab due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinued trastuzumab"
+    },
+    "Tucatinib dose modification due to adverse events": {
+      "decision": "none"
+    },
+    "Tucatinib dose held due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Dose held"
+    },
+    "Tucatinib dose reduction due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Dose reduced"
+    },
+    "Grade 3 hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 TEAEs were hypertension (7.0%), diarrhea (3.5%) and abdominal pain (3.5%)."
+    },
+    "Grade 3 diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 TEAEs were hypertension (7.0%), diarrhea (3.5%) and abdominal pain (3.5%)."
+    },
+    "Grade 3 abdominal pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 TEAEs were hypertension (7.0%), diarrhea (3.5%) and abdominal pain (3.5%)."
+    },
+    "Grade 4 alanine aminotransferase elevation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 4 TEAEs that occurred in more than one patient included elevated alanine aminotransferase in two patients (2.3%), elevated aspartate aminotransferase in two patients (2.3%), and COVID-19 pneumonia in two patients (2.3%)."
+    },
+    "Grade 4 aspartate aminotransferase elevation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 4 TEAEs that occurred in more than one patient included elevated alanine aminotransferase in two patients (2.3%), elevated aspartate aminotransferase in two patients (2.3%), and COVID-19 pneumonia in two patients (2.3%)."
+    },
+    "Grade 4 COVID-19 pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 4 TEAEs that occurred in more than one patient included elevated alanine aminotransferase in two patients (2.3%), elevated aspartate aminotransferase in two patients (2.3%), and COVID-19 pneumonia in two patients (2.3%)."
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "pmid": "41424028",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Atezolizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "atezolizumab",
+      "evidence": "Patients were randomly assigned in a 2:1 ratio to receive open-label treatment with either atezolizumab 1200 mg intravenously every 3 weeks until progressive disease (PD) per Response Evaluation Criteria in Solid Tumors (RECIST) v1.1 or loss of clinical benefit, or investigator’s choice of chemotherapy consisting of oral or intravenous vinorelbine or intravenous gemcitabine until PD.",
+      "drugIds": [
+        "atezolizumab"
+      ]
+    },
+    "Vinorelbine or gemcitabine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "investigator’s choice of chemotherapy",
+      "evidence": "Patients were randomly assigned in a 2:1 ratio to receive open-label treatment with either atezolizumab 1200 mg intravenously every 3 weeks until progressive disease (PD) per Response Evaluation Criteria in Solid Tumors (RECIST) v1.1 or loss of clinical benefit, or investigator’s choice of chemotherapy consisting of oral or intravenous vinorelbine or intravenous gemcitabine until PD.",
+      "drugIds": [
+        "vinorelbine",
+        "gemcitabine"
+      ],
+      "note": "Each person received one of the two chemotherapy drugs, chosen by the investigator."
+    }
+  },
+  "endpoints": {
+    "Deaths at data cutoff": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "At data cutoff, 72.1% of the patients (n = 31) in the atezolizumab group and 63.0% of the patients (n = 17) in the chemotherapy group had died [Figure 1].",
+      "note": "The overall survival analysis counts deaths from any cause."
+    },
+    "Partial response": {
+      "decision": "none",
+      "evidence": "PR | 11 (25.6) | 2 (7.4)",
+      "note": "Table 2 reports this individual category under best overall response. The registry has no separate ID for this category."
+    },
+    "Stable disease": {
+      "decision": "none",
+      "evidence": "Stable disease | 19 (44.2) | 10 (37.0)",
+      "note": "Table 2 reports this individual category under best overall response. The registry has no separate ID for this category."
+    },
+    "Progressive disease": {
+      "decision": "none",
+      "evidence": "PD | 6 (14.0) | 4 (14.8)",
+      "note": "Table 2 reports this individual category under best overall response. The registry has no separate ID for this category."
+    },
+    "Response not evaluable": {
+      "decision": "none",
+      "evidence": "NE | 2 (4.7) | 3 (11.1)",
+      "note": "Table 2 separates unevaluable and missing assessments. The registry has no outcome ID for this assessment status."
+    },
+    "Missing response assessment": {
+      "decision": "none",
+      "evidence": "Missing | 4 (9.3) | 8 (29.6)",
+      "note": "Table 2 separates unevaluable and missing assessments. The registry has no outcome ID for this assessment status."
+    },
+    "Grade 3 or 4 treatment-related events": {
+      "decision": "unsure",
+      "evidence": "Treatment-related grade 3–4 AE | 14 (33.3) | 12 (52.2)",
+      "note": "This row counts all grade 3 or 4 adverse events attributed to treatment. The shortened label cannot link to the aggregate ID and does not identify a single toxicity."
+    },
+    "Fatal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 5 AEs occurred in 4.8% of the patients (n = 2) in the atezolizumab group and 0 in the chemotherapy group. Grade 5 AEs in the atezolizumab group were pneumonia and acute left ventricular failure, with the latter considered treatment-related."
+    },
+    "Fatal treatment-related events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 5 AEs occurred in 4.8% of the patients (n = 2) in the atezolizumab group and 0 in the chemotherapy group. Grade 5 AEs in the atezolizumab group were pneumonia and acute left ventricular failure, with the latter considered treatment-related.",
+      "note": "The named event is treatment-related death. The authors attributed the fatal acute left ventricular failure to treatment."
+    },
+    "Serious treatment-related events": {
+      "decision": "unsure",
+      "evidence": "Treatment-related SAE | 15 (35.7) | 7 (30.4)",
+      "note": "This row combines all serious adverse events linked to treatment. The shortened label cannot link to the aggregate ID and does not identify a single toxicity."
+    },
+    "Grade 1 or 2 events of special interest": {
+      "decision": "unsure",
+      "evidence": "Grade 1–2 AESI | 19 (45.2) | 3 (13.0)",
+      "note": "Table 3 counts a selected group of adverse events of special interest. A single named event would be too narrow, and an unrestricted adverse-event count would also include events outside this group."
+    },
+    "Grade 3 or 4 events of special interest": {
+      "decision": "unsure",
+      "evidence": "Grade 3–4 AESI | 2 (4.8) | 1 (4.3)",
+      "note": "Table 3 counts a selected group of adverse events of special interest. A single named event would be too narrow, and an unrestricted adverse-event count would also include events outside this group."
+    },
+    "Fatal events of special interest": {
+      "decision": "unsure",
+      "evidence": "Grade 5 AESI | 0 | 0",
+      "note": "Table 3 counts a selected group of adverse events of special interest. A single named event would be too narrow, and an unrestricted adverse-event count would also include events outside this group."
+    },
+    "Events of special interest requiring corticosteroids": {
+      "decision": "unsure",
+      "evidence": "All-grade AESI requiring use of corticosteroids | 3 (7.1) | 1 (4.3)",
+      "note": "Table 3 counts a selected group of adverse events of special interest. A single named event would be too narrow, and an unrestricted adverse-event count would also include events outside this group."
+    }
+  }
+}

@@ -32,6 +32,13 @@ const spec = new Map([
   })],
 ]);
 
+// The graph arm can also use entity tools. Its name alone says nothing about
+// which evidence a model actually consulted.
+export function graphOnly(name: string) {
+  const rule = spec.get(name);
+  return !!rule && rule.allowed.includes("full-graph") && !rule.allowed.includes("entities");
+}
+
 export function listTools(arm: Arm) {
   return [...spec].filter(([, t]) => t.allowed.includes(arm)).map(([name, t]) => ({
     name, description: t.description, inputSchema: z.toJSONSchema(t.schema, { target: "draft-7" }),

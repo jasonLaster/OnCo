@@ -10,7 +10,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import type { OpsDashboard } from "../../../src/lib/ops-dashboard";
-import { hourOf } from "../convex/opsMetrics.js";
+import { hourOf, ptDay } from "../convex/opsMetrics.js";
 import policy from "../convex/opsPrivacy.json";
 import { DEFAULT_LOCAL_CONFIG, MIRROR_DIR, REPO_ROOT, sha256Hex as sha } from "./client";
 import { atomicJson, batches, client, config, encode, HttpError, LEDGER, pending, post, withLock, type Call, type Client } from "./mirror";
@@ -415,27 +415,37 @@ function running(pid?: number) {
   catch (error) { return (error as NodeJS.ErrnoException).code === "EPERM"; }
 }
 const dayOf = (time: number) => new Date(time).toISOString().slice(0, 10);
-export function modalRows(since: string, root = join(homedir(), ".onco-modal/traces")) {
+export function modalRows(since: string, root = join(process.env.ONCO_MODAL_HOME || join(homedir(), ".onco-modal"), "traces")) {
   const run = [], job = [];
   for (const name of existsSync(root) ? readdirSync(root).sort() : []) {
     const metaPath = join(root, name, "meta.json"), summary = join(root, name, "summary.json");
     if (!existsSync(metaPath)) continue;
-    const meta = read(metaPath);
+    // A killed runner can leave a truncated file. Keep collecting the other runs.
+    let meta, result;
+    try {
+      meta = read(metaPath);
+      if (meta.where === "modal" && existsSync(summary)) result = read(summary);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      if (!meta) continue;
+    }
     if (meta.where !== "modal") continue;
-    const day = dayOf(Date.parse(meta.started)), interrupted = !existsSync(summary);
+    const day = dayOf(Date.parse(meta.started)), interrupted = !result;
     if (interrupted && running(meta.pid)) continue;
     const runId = sha(name);
-    const jobs = interrupted ? [] : read(summary).jobs ?? [];
+    const jobs = result?.jobs ?? [];
     const events = join(root, name, "events.jsonl");
-    const starts = new Map<string, number[]>();
+    const starts = new Map<string, number[]>(), ends = new Map<string, number[]>();
     if (existsSync(events)) for (const line of readFileSync(events, "utf8").split("\n")) {
       if (!line) continue;
       let event;
       try { event = JSON.parse(line); } catch { continue; } // partially written event
       const at = Date.parse(event.at);
-      if (event.phase !== "command" || event.event !== "start" || !Number.isFinite(at)) continue;
-      if (!starts.has(event.job)) starts.set(event.job, []);
-      starts.get(event.job)!.push(at);
+      if (event.phase !== "command" || !Number.isFinite(at)) continue;
+      const times = event.event === "start" ? starts : event.event === "end" ? ends : null;
+      if (!times) continue;
+      if (!times.has(event.job)) times.set(event.job, []);
+      times.get(event.job)!.push(at);
     }
     // The runner names full-gate shards vitest-NofM. Count once per run, even across hours.
     const fullSuite = [...starts.keys()].some(job => /^vitest-\d+of\d+$/.test(job)) ||
@@ -459,7 +469,9 @@ export function modalRows(since: string, root = join(homedir(), ".onco-modal/tra
       const cpu = row.cpu || 0, memoryMb = row.memory_mb || 0, maxRssMb = row.max_rss_mb || 0;
       const usedCoreS = (row.user_s || 0) + (row.sys_s || 0);
       const estimate = Math.max(cpu * wallS, usedCoreS) * 0.00003942 + Math.max(memoryMb, maxRssMb) / 1024 * wallS * 0.00000672;
-      job.push({ runId, job: sha(encode([row.job, n])), day: hour.slice(0, 10), hour, kind, branchClass, cpu, memoryMb, wallS, usedCoreS, maxRssMb,
+      const end = ends.get(row.job)?.[n - 1] ?? Date.parse(result.finished);
+      job.push({ ...(Number.isFinite(end) && { finishedAt: new Date(end).toISOString() }),
+        runId, job: sha(encode([row.job, n])), day: hour.slice(0, 10), hour, kind, branchClass, cpu, memoryMb, wallS, usedCoreS, maxRssMb,
         exit: row.exit, estUsd: row.est_usd ?? estimate, failed: row.exit !== 0 });
     }
   }
@@ -594,6 +606,30 @@ export async function snapshot(call: Call, path: string, supplement: () => Dict 
 class UsageError extends Error {
   constructor(message: string, readonly exitCode = 2) { super(message); }
 }
+// Persist only hashes after the queue has taken custody. Even an unchanged
+// scan must drain pending writes. Separate loopback sites from the shared store.
+export async function autoSync(remote: Client | null, name: string, collect: () => Record<string, Dict[]>,
+  root = opsPaths().queue) {
+  const dest = !remote || remote.site === recordSite(root, remote) ? RECORD : siteQueue(remote.site);
+  const dir = join(dirname(root), "automatic", dest, name);
+  return withLock(dir, async () => {
+    const file = join(dir, "rows.json");
+    const previous = new Set<string>(existsSync(file) ? read(file) : []);
+    const hashes: string[] = [];
+    const changes: Record<string, Dict[]> = {};
+    for (const [type, rows] of Object.entries(collect())) {
+      changes[type] = rows.filter(row => {
+        const hash = sha(encode([type, row]));
+        hashes.push(hash);
+        return !previous.has(hash);
+      });
+    }
+    const result = await deliver(remote, ingest(changes), root);
+    atomicJson(file, hashes);
+    return result;
+  });
+}
+
 const sources = { "sync-modal": modalRows, "sync-tokens": tokenRows, "sync-billing": billingRows };
 function connect() {
   const { site, token } = opsConfig();
@@ -622,7 +658,8 @@ ops queue
 ops register FILE
 ops recover [--prune] QUEUE_DIR...
 ops restore-export DIR
-ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]`);
+ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]
+ops sync-modal|sync-tokens|sync-telemetry --auto`);
     return 0;
   }
   const str = { type: "string" } as const;
@@ -695,8 +732,10 @@ ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]`);
     print(result);
     return Number(result.pending > 0);
   }
-  if (command !== "sync" && !Object.hasOwn(sources, command)) throw new UsageError("Expected feedback, snapshot, drain, queue, register, recover, restore-export or sync");
-  const { values } = parseArgs({ args, options: { since: str } });
+  const telemetry = command === "sync-telemetry";
+  if (!telemetry && command !== "sync" && !Object.hasOwn(sources, command)) throw new UsageError("Expected feedback, snapshot, drain, queue, register, recover, restore-export or sync");
+  const { values } = parseArgs({ args, options: { since: str, auto: { type: "boolean" } } });
+  if (values.auto && !telemetry && command !== "sync-modal" && command !== "sync-tokens") throw new UsageError("Expected sync-modal or sync-tokens");
   const since = values.since ?? dayOf(Date.now() - 13 * 86400000);
   if (!/^\d{4}-\d\d-\d\d$/.test(since) || !Number.isFinite(Date.parse(since)) || dayOf(Date.parse(since)) !== since) {
     throw new UsageError("Expected --since YYYY-MM-DD");
@@ -704,9 +743,14 @@ ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]`);
   const result: Dict = {};
   let failed = false;
   for (const [name, collect] of Object.entries(sources)) {
-    if (command !== "sync" && name !== command) continue;
-    try { result[name] = await deliver(remote, ingest(collect(since))); }
-    catch (error) {
+    if (telemetry ? name === "sync-billing" : command !== "sync" && name !== command) continue;
+    // UTC buckets overlap the preceding PT evening, including jobs crossing midnight.
+    const start = values.auto && name === "sync-modal" ? values.since ?? ptDay(Date.now()) : since;
+    try {
+      result[name] = values.auto
+        ? await autoSync(remote, name, () => collect(start))
+        : await deliver(remote, ingest(collect(start)));
+    } catch (error) {
       failed = true;
       result[name] = { error: error instanceof SyntaxError ? "JSONDecodeError" : error instanceof Error && "status" in error ? "CalledProcessError" : "OSError" };
     }

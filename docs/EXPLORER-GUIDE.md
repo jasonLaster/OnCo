@@ -1,6 +1,6 @@
 # OnCo Explorer guide
 
-OnCo Explorer (`packages/convex-explorer/`) is a standalone, read-only React and Vite application that queries OnCo's public Convex read model (`packages/convex-mirror/convex/explorer.js`). It lets readers, reviewers and editors inspect entities, full-text paper results, source conflicts, clinical reasoning slices, immutable editions and per-row revision history live over WebSockets.
+OnCo Explorer (`packages/convex-explorer/`) is a standalone, read-only React and Vite application that queries OnCo's public Convex read model (`packages/convex-mirror/convex/`). It lets readers, reviewers and editors inspect entities, full-text paper results, source conflicts, clinical reasoning slices, immutable editions and per-row revision history live over WebSockets.
 
 ## Where Explorer fits
 
@@ -13,8 +13,8 @@ is set. [Cutover status](convex/CUTOVER.md) lists what has landed and what still
    no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
    edition. Without it the build reads the content modules under `src/data/`, and until the default changes
    that is how the live site is built.
-2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
-   `explorer:*` Convex queries. It ships no corpus.
+2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app. It reads only public
+   Convex queries and two public actions (an article reader and a query parser), and it ships no corpus.
 3. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
    `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
 
@@ -33,7 +33,7 @@ Explorer has zero `src/data` imports, holds no static corpus snapshot, carries n
    bun install
    bun run dev
    ```
-   Open `http://127.0.0.1:4173/#/`.
+   Open `http://127.0.0.1:4173/`.
 
 By default Explorer connects to `http://127.0.0.1:3210`. To point at another Convex deployment, set `VITE_CONVEX_URL` before starting Vite or building; never place a secret or admin token in `VITE_CONVEX_URL`.
 
@@ -48,32 +48,37 @@ bun run build
 
 ## Navigation, shortcuts and shareable URLs
 
-The top bar links the five primary tabs: **Overview** (`#/`), **Catalog** (`#/catalog`), **Slices** (`#/slices`), **Conflicts** (`#/conflicts`) and **Editions** (`#/editions`). Clicking any entity opens the sixth view, **Entity** (`#/entity/<id>`), highlighting **Catalog** as active.
+The top bar links eleven tabs: **Overview** (`/`), **Catalog** (`/catalog`), **Claims** (`/claims`), **Ask** (`/ask`), **Slices** (`/slices`), **Research** (`/research`), **Conflicts** (`/conflicts`), **Ingest** (`/ingest`), **Editions** (`/editions`), **Ops** (`/ops`) and **Evals** (`/evals`). Clicking any entity opens **Entity** (`/entity/<id>`), highlighting **Catalog** as active.
 
-- **Keyboard shortcut:** Press `/` anywhere outside an input, textarea, select or open modal dialog to focus the active search box (or jump to `#/catalog` if the current view has no search box).
-- **Header actions:** Click the magnifying glass (**Search catalog**) to jump straight to `#/catalog` and focus search, or click the sun/moon toggle (**Use light mode** / **Use dark mode**) to switch themes.
-- **Hash URLs:** Every view, search term, kind filter, sort order, slice tab and open revision drawer is stored in the hash URL (for example `#/catalog?kind=paper&sort=results` or `#/slices/<slice-id>?kind=claim`), so links can be shared and browser Back/Forward works directly.
+- **Keyboard shortcut:** Press `/` anywhere outside an input, textarea, select or open modal dialog to focus the active search box (or jump to `/catalog` if the current view has no search box).
+- **Header actions:** Click the magnifying glass (**Search catalog**) to jump straight to `/catalog` and focus search, or click the sun/moon toggle (**Use light mode** / **Use dark mode**) to switch themes.
+- **Shareable URLs:** Every view, search term, kind filter, sort order, slice tab and open revision drawer is stored in the path and query of the address (for example `/catalog?kind=paper&sort=results` or `/slices/<slice-id>?kind=claim`), so links can be shared and browser Back/Forward works directly.
 - **Connection status:** When connected, **Overview** shows `Connected to Convex · <url>`. If the WebSocket drops for more than 2.5 seconds, a warning banner states `Disconnected from Convex at <url>. Retrying automatically.` Before the first sync finishes, Explorer displays **Waiting for the first sync** with the Bun sync command and updates automatically when the sync completes.
 
 ## The six views
 
-### 1. Overview (`#/`)
+These six sections were written on 16 December 2026. On 18 December 2026 the query names and limits
+in them were checked against the code, and the addresses were changed from the older `#/` form to
+paths. The labels and link parameters they quote were not rechecked. [More pages](#more-pages) lists
+the seven pages added since.
+
+### 1. Overview (`/`)
 
 Heading: **Knowledge graph & evidence**.
 
 - **Quick search:** Enter a term in `Keyword, PMID, NCT or entity ID` and press **Search** to open **Catalog** with that query.
 - **Exact corpus metric strip:** Seven clickable cards show exact corpus totals computed during sync:
-  - **Entities** (links to `#/catalog`)
-  - **Evidence rows** (links to `#/conflicts?all=1`)
-  - **Paper results**, with `<N> full-text papers` below (links to `#/catalog?kind=paper&sort=results`)
-  - **Claims** (links to `#/conflicts?all=1&kind=claim`)
-  - **Defeaters**, with exact open defeaters `<N> open` from `totalOpenDefeaters` (links to `#/conflicts?all=1&kind=defeater`)
-  - **Source conflicts**, with `<N> papers` below (links to `#/conflicts`)
-  - **Clinical slices** (links to `#/slices`)
+  - **Entities** (links to `/catalog`)
+  - **Evidence rows** (links to `/conflicts?all=1`)
+  - **Paper results**, with `<N> full-text papers` below (links to `/catalog?kind=paper&sort=results`)
+  - **Claims** (links to `/conflicts?all=1&kind=claim`)
+  - **Defeaters**, with exact open defeaters `<N> open` from `totalOpenDefeaters` (links to `/conflicts?all=1&kind=defeater`)
+  - **Source conflicts**, with `<N> papers` below (links to `/conflicts`)
+  - **Clinical slices** (links to `/slices`)
 - **Browse by kind:** Lists every entity kind with its count, proportional bar and total connection count (`<N> kinds · <M> connections`). Clicking a kind opens **Catalog** filtered to that kind.
-- **Publication & Recent editions:** Shows the published edition number (`Edition #<seq>` or `No published edition`), the synced Git commit short SHA, the `Content SHA-256` digest, `Catalog synced <timestamp>`, and the latest 3 editions with an **Audit trail →** link to `#/editions`.
+- **Publication & Recent editions:** Shows the published edition number (`Edition #<seq>` or `No published edition`), the synced Git commit short SHA, the `Content SHA-256` digest, `Catalog synced <timestamp>`, and the latest 3 editions with an **Audit trail →** link to `/editions`.
 
-### 2. Catalog (`#/catalog`)
+### 2. Catalog (`/catalog`)
 
 Heading: **Catalog** (with `<N> entities` beside it).
 
@@ -85,7 +90,7 @@ Heading: **Catalog** (with `<N> entities` beside it).
 - **Browse defaults:** With no search query, Catalog defaults to `cancer` (or `paper` when **Full-text only** is checked). Unqueried `paper` and `trial` views default to **Most results**; other kinds default to **Name**.
 - **Result cards and limit:** Each card shows kind and metadata tags (year, phase, status, journal, paper type, PMID, NCT, `Full text`), name, TL;DR and result, conflict and edge counts. Catalog loads up to **100** records per request (`Up to 100 search matches` or `Up to 100 records per kind`, matching `explorer:searchEntities` limit `100`).
 
-### 3. Entity (`#/entity/<id>`)
+### 3. Entity (`/entity/<id>`)
 
 Opened from any Catalog card, connection edge or direct link using an entity ID, PMID or NCT ID.
 
@@ -98,7 +103,7 @@ Opened from any Catalog card, connection edge or direct link using an entity ID,
 - **Connected graph** sidebar:
   - Displays `<loaded> of <total> edges loaded` (capped at **350** edges per entity by `explorer:getEntity`), a **Filter connections** search box, and collapsible groups by target kind showing direction (`in` or `out`), relation name and links to neighbouring entities.
 
-### 4. Slices (`#/slices` and `#/slices/<slice-id>`)
+### 4. Slices (`/slices` and `/slices/<slice-id>`)
 
 Heading: **Reasoning slices** (with `<N> clinical slices`).
 
@@ -113,7 +118,7 @@ Heading: **Reasoning slices** (with `<N> clinical slices`).
   - **Consumer** (`consumer`)
 - **Limit:** Selecting a tab loads up to **150** hydrated rows for that kind (`<shown> of <total> shown · Up to 150 rows per kind`, matching `explorer:getSlice` limit `150`). Each row renders as an evidence card with **Revision History** and **Raw JSON**.
 
-### 5. Conflicts (`#/conflicts`)
+### 5. Conflicts (`/conflicts`)
 
 Heading: **Source conflicts & evidence**.
 
@@ -121,7 +126,7 @@ Heading: **Source conflicts & evidence**.
 - **Cards and links:** Each result renders an evidence card with its kind tag, a link to either `Paper · PMID <pmid> →` (for paper results) or `Open slice →` (for reasoning rows), the **Source conflict** comparison box when conflicted, **Revision History** button, row key, sequence number and **Raw JSON**.
 - **Limit:** Loads up to **80** matches per query (`<N> shown · Up to 80 matches`, matching `explorer:searchEvidence` limit `80`).
 
-### 6. Editions (`#/editions`)
+### 6. Editions (`/editions`)
 
 Heading: **Editions & audit trail** (with `Promotion #<seq>` and optional `In flight <changeset>` beside it).
 
@@ -134,6 +139,23 @@ Clicking **Revision History** on any paper result, reasoning row or slice, or su
 
 - **Current head:** Shows the kind tag, row key, `Head #<seq> · <status>` (`live` or `retired`), group, optional `Position <ordinal>`, revision SHA-256 and collapsible **Raw JSON** of the current body (or `No head found for this kind and key.` if absent).
 - **Timeline:** Shows `Timeline · <N> most recent`, loading up to **25** immutable revisions (`explorer:getRevisionHistory` `.take(25)`), newest first. Each entry shows `#<createdSeq> · <op>` (`put` or `retire`), author, byte count, `Superseded at #<supersededSeq>` when superseded, changeset ID and revision hash.
+
+## More pages
+
+Seven pages were added after the six above. [Convex Explorer architecture](convex/EXPLORER.md#views-and-query-limits)
+gives the function and limit behind each.
+
+| Page | What it shows | Reads |
+| --- | --- | --- |
+| **Claims** (`/claims`) | Every claim in the argument graph, filtered by cancer, setting, drug, endpoint, claim kind and more. A search box turns a typed question into those filters. | `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
+| **Ask** (`/ask`) | The same claims, starting from a question. | `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
+| **Research** (`/research`) | The one reviewed public research release. | `researchBoard:current` |
+| **Ingest** (`/ingest`) | The queue of papers awaiting ingestion, with counts by status and source. | `ingestQueue:summary`, `ingestQueue:list` |
+| **Ops** (`/ops`) | Operations measurements and open feedback. | `ops:dashboard` |
+| **Evals** (`/evals`) | Evaluation suites, their inputs, runs and case results. | Six `evals:*` queries |
+| **Design** (`/design`) | A style reference. It has no tab and reads no data. | None |
+
+An article opened from an entity loads in a reading pane through `articles:getArticle`.
 
 ## Summary of query limits
 
@@ -149,4 +171,5 @@ All limits below are enforced in `packages/convex-mirror/convex/explorer.js`:
 | Entity trial preview (no PMID selected) | `explorer:getEntity` | Up to 40 rows from each of up to 4 linked PMIDs (from up to 6 linked paper edges) |
 | Reasoning slice workbench | `explorer:getSlice` | Up to 150 rows per kind (unfiltered default: 20 decision models, 30 per other kind) |
 | Source conflicts & evidence search | `explorer:searchEvidence` | Up to 80 matches (default query arg 30, clamped 1 to 80) |
+| Claims and Ask | `explorer:searchClaims` | Up to 80 claims (default query arg 50, clamped 1 to 80) |
 | Revision History drawer | `explorer:getRevisionHistory` | Live head plus up to 25 most recent immutable revisions |

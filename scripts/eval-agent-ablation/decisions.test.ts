@@ -4,9 +4,12 @@ import { replayDecisions } from "./decision-replay";
 import type { Run } from "../evals/model";
 import { selectTasks } from "./run";
 import { summarizeRun } from "./grader";
-import { arms } from "./mcp-server";
+import { arms, graphOnly, listTools } from "./mcp-server";
 import { tasks } from "./tasks";
 import { project } from "../evals/score";
+import { byId } from "../evals/catalog";
+import { settings } from "../evals/capture";
+import { defaultModel, reportedModels } from "./models";
 
 const runtime = process.versions.bun ? "bun:test" : "vitest";
 const { test, expect }: typeof import("vitest") = await import(runtime);
@@ -158,5 +161,54 @@ test("only complete and identical question matrices can be replayed", () => {
   for (const patch of [{ dirty: true }, { dirty: undefined }, { exit: undefined }, { commit: "c".repeat(40) }, { status: "running" as const }, { cases: 71 },
     { exit: 1 }, { variant: "Sonnet" }, { mode: "Decision scenarios · sample" }, { mode: "Decision scenarios · regrade" }]) {
     expect(() => replayDecisions({ ...run, ...patch }, raw)).toThrow();
+  }
+});
+
+test("Opus is the CLI and receipt default, preserving explicit choices and identifying samples", () => {
+  const agent = byId.get("agent-ablation")!;
+  expect(defaultModel).toBe("opus");
+  expect(settings(agent, [])).toEqual({ mode: "Original benchmark", variant: "Opus" });
+  expect(settings(agent, ["--set", "decisions"])).toEqual({ mode: "Decision scenarios", variant: "Opus" });
+  expect(settings(agent, ["--model=sonnet", "--arms=bare,entities"])).toEqual({ mode: "Original benchmark · sample", variant: "Sonnet" });
+  expect(settings(agent, ["--set=decisions", "--case", "nipple-calendar", "--model", "haiku"]))
+    .toEqual({ mode: "Decision scenarios · sample", variant: "Haiku" });
+  expect(settings(agent, ["--set=decisions", "--from-run", "key"])).toEqual({ mode: "Decision scenarios · regrade" });
+  expect(settings(agent, ["--model", "unknown"]).variant).toBeUndefined();
+  expect(reportedModels({ "claude-opus-5-5": { cost: 25 }, "not a model": {}, "claude-project/private": {} }))
+    .toEqual(["claude-opus-5-5"]);
+  expect(reportedModels(null)).toEqual([]);
+});
+
+test("graph tool use is observed separately from entity lookups and never inferred for old answers", () => {
+  const shared = listTools("entities").map(t => t.name);
+  const graph = listTools("full-graph").map(t => t.name);
+  expect(shared.every(t => !graphOnly(t))).toBe(true);
+  expect(graph.filter(graphOnly)).toEqual(graph.filter(t => !shared.includes(t)));
+  expect(graphOnly("search_claims")).toBe(true);
+  expect(graphOnly("get_paper_results")).toBe(false);
+  expect(graphOnly("unknown")).toBe(false);
+
+  const results = [0, 1, undefined, -1, 3, 0.5, 2].map((graphCalls, i) => ({
+    id: "case-" + i, arm: i === 6 ? "entities" : "full-graph", toolCalls: 2, graphCalls, grade: {},
+    toolNames: ["PRIVATE_TOOL_SENTINEL"], modelIds: ["PRIVATE_MODEL_SENTINEL"],
+  }));
+  for (const set of ["core", "decisions"]) {
+    const score = project("agent-ablation", { set, results });
+    expect(score.cases.map(r => r.metrics.find(m => m.name === "Graph-only calls")?.value))
+      .toEqual([0, 1, undefined, undefined, undefined, undefined, undefined]);
+    expect(JSON.stringify(score)).not.toContain("SENTINEL");
+  }
+});
+
+test("a registry regrade can change only citation checks, and preserves the task grade", () => {
+  const taskGrade = { missingFigures: [], missingCaveats: [], traps: [], invalidCitations: [], figurePass: true, caveatPass: true, trapAvoided: true, citationPass: false, overallPass: false };
+  const grade = { ...taskGrade, citationPass: true, overallPass: true };
+  const item = { id: "check", arm: "bare" as const, category: "clinical-safety" as const, grade, taskGrade };
+  const raw = { set: "core", citationPolicy: "corpus-and-task", results: [item], summary: summarizeRun([item]) };
+  const scored = project("agent-ablation", raw);
+  expect(scored.metrics.slice(0, 2).map(m => [m.name, m.value, m.total])).toEqual([["bare", 1, 1], ["Task allowlist · bare", 0, 1]]);
+  expect(scored.cases[0].metrics).toContainEqual(expect.objectContaining({ name: "Task citation", value: 0, total: 1 }));
+  for (const broken of [undefined, { ...taskGrade, figurePass: false }, { ...taskGrade, overallPass: true }]) {
+    expect(() => project("agent-ablation", { ...raw, results: [{ ...item, taskGrade: broken }] })).toThrow();
   }
 });

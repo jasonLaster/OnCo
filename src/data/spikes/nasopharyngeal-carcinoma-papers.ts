@@ -159,7 +159,7 @@ const trials: TrialInput[] = [
     tldr: "Pembrolizumab did not help people live longer than chemotherapy.",
     summary: "233 people were randomised. The primary end point, overall survival, was not met.",
     result: "Overall survival hazard ratio 0.90 (95% CI 0.67 to 1.19).",
-    drugs: ["pembrolizumab", "capecitabine", "gemcitabine", "docetaxel"], cancers: RM, companies: ["merck"], keyPapers: ["paper-keynote-122-pembrolizumab-npc-ann-oncol-2023"],
+    drugs: ["pembrolizumab", "capecitabine", "gemcitabine", "docetaxel"], cancers: RM, companies: ["merck"], keyPapers: ["paper-keynote-122-pembrolizumab-npc-ann-oncol-2023", "paper-keynote-122-ebv-dna"],
     journal: "Annals of Oncology 2023", doi: "10.1016/j.annonc.2022.12.007",
   }),
   trial({

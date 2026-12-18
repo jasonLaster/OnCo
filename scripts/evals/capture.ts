@@ -5,6 +5,7 @@ import { join, relative, resolve } from "node:path";
 import { byEntry, byId, fixtureCommands, lineageBuild, lineageVariant, type Suite } from "./catalog";
 import { bundle, definition, empty, inSandbox, newKey, revision, root, workflowReference, type Bundle, type Run } from "./model";
 import { project, obj, safe } from "./score";
+import { defaultModel, modelLabel } from "../eval-agent-ablation/models";
 import { connection, queue, rpc, save } from "./store";
 
 export function writeReceipt(dir: string, receipt: Bundle) {
@@ -16,17 +17,16 @@ export function writeReceipt(dir: string, receipt: Bundle) {
   return file;
 }
 
-function settings(suite: Suite) {
-  const args = process.argv.slice(2);
+export function settings(suite: Suite, args = process.argv.slice(2)) {
   const arg = (key: string) => args.includes(key) ? args[args.indexOf(key) + 1] : args.find(a => a.startsWith(key + "="))?.slice(key.length + 1);
-  if (suite.id === "agent-ablation" && arg("--set") === "decisions") {
-    if (arg("--from-run")) return { mode: "Decision scenarios · regrade" };
+  if (suite.id === "agent-ablation") {
+    const decisions = arg("--set") === "decisions";
+    if (decisions && arg("--from-run")) return { mode: "Decision scenarios · regrade" };
     const armNames = new Set(arg("--arms")?.split(","));
     const partial = !!(args.includes("--limit") || arg("--limit") || arg("--case") || process.env.ONCO_EVAL_SAMPLE === "1" ||
       (armNames.size && !["bare", "paper-rag", "entities", "full-graph"].every(arm => armNames.has(arm))));
-    const model = arg("--model") ?? "haiku";
-    return { mode: partial ? "Decision scenarios · sample" : "Decision scenarios",
-      variant: ["haiku", "sonnet", "opus"].includes(model) ? model[0].toUpperCase() + model.slice(1) : undefined };
+    const name = decisions ? "Decision scenarios" : "Original benchmark";
+    return { mode: partial ? name + " · sample" : name, variant: modelLabel(arg("--model") ?? defaultModel) };
   }
   const mode = ["strict", "check", "strict-all-fields", "bounds", "preflight", "verify-gold", "no-supplement"]
     .filter(k => args.includes("--" + k)).join(", ");
@@ -40,7 +40,7 @@ function settings(suite: Suite) {
     suite.id === "check-results" && args.length ? "Selected batches" :
     args.includes("--coverage") ? "Coverage" : args.includes("--candidates") ? "Candidates" :
     args.includes("--scores-json") ? "Paper scores" : arg("--top-backfill") ? "Top papers" : filter ? "Selected checks" : arg("--limit") ? "Limited sample" :
-    arg("--pmid") ? "Selected papers" : suite.id === "agent-ablation" ? safe(arg("--model") ?? "haiku") : undefined;
+    arg("--pmid") ? "Selected papers" : undefined;
   const custom = !!(arg("--probes") || arg("--gold") || arg("--jats-dir") || arg("--ledger") || arg("--thresholds"));
   return { mode: mode || undefined, variant: custom ? "Custom inputs" : variant };
 }
@@ -79,8 +79,7 @@ function begin(suite: Suite, options: { mode?: string; variant?: string }) {
     if (suite.id === "efficiency" && !custom) base.variant = safe(obj(obj(data).check).wave);
     if (suite.id === "agent-ablation" && base.mode === "Decision scenarios · regrade") {
       const replay = obj(data);
-      const model = String(replay.model);
-      if (/^(haiku|sonnet|opus)$/.test(model)) base.variant = model[0].toUpperCase() + model.slice(1);
+      base.variant = modelLabel(String(replay.model));
       if (typeof replay.replayOf === "string" && /^[a-f0-9]{64}$/.test(replay.replayOf)) base.reference = "Regraded " + replay.replayOf;
       // Require a common originating checkout as well as a common grader revision when pairing.
       base.mode += " · " + String(replay.revision).slice(0, 12) + " · " + String(replay.originalInputs).slice(0, 12);

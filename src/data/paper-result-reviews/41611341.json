@@ -1,0 +1,62 @@
+{
+  "pmid": "41611341",
+  "reviewedBy": "OpenAI Codex GPT-6.3 Astra",
+  "groups": {
+    "Nivolumab with carboplatin, paclitaxel and bevacizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab with CP plus bevacizumab",
+      "drugIds": [
+        "nivolumab",
+        "carboplatin",
+        "paclitaxel",
+        "bevacizumab"
+      ],
+      "evidence": "Between June 2017 and July 2019, a total of 550 patients were randomized 1:1 to either treatment with nivolumab with CP plus bevacizumab (the nivolumab combination) or treatment with placebo with CP plus bevacizumab (the placebo combination). The treatment was nivolumab 360 mg or placebo, in addition to paclitaxel 200 mg/m2, carboplatin at an area under the curve of 6, and bevacizumab 15 mg/kg every 3 weeks for up to 6 cycles."
+    },
+    "Placebo with carboplatin, paclitaxel and bevacizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo with CP plus bevacizumab",
+      "drugIds": [
+        "carboplatin",
+        "paclitaxel",
+        "bevacizumab"
+      ],
+      "evidence": "Between June 2017 and July 2019, a total of 550 patients were randomized 1:1 to either treatment with nivolumab with CP plus bevacizumab (the nivolumab combination) or treatment with placebo with CP plus bevacizumab (the placebo combination). The treatment was nivolumab 360 mg or placebo, in addition to paclitaxel 200 mg/m2, carboplatin at an area under the curve of 6, and bevacizumab 15 mg/kg every 3 weeks for up to 6 cycles."
+    }
+  },
+  "endpoints": {
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TRAEs"
+    },
+    "Fatal treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs leading to death were observed in 2.2% and 1.5%, respectively"
+    },
+    "Subsequent immunotherapy": {
+      "decision": "none"
+    },
+    "Age below 65 years": {
+      "decision": "none"
+    },
+    "ECOG performance status zero": {
+      "decision": "none"
+    },
+    "Bone metastases": {
+      "decision": "none"
+    },
+    "Tumour PD-L1 distribution": {
+      "decision": "none"
+    },
+    "Tumour diameter distribution": {
+      "decision": "none"
+    },
+    "Clinical stage distribution": {
+      "decision": "none"
+    }
+  }
+}

@@ -30,8 +30,8 @@ Three boundaries hold across every surface:
    no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
    edition. Without it the build reads the content modules under `src/data/`, and until the default changes
    that is how the live site is built.
-4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
-   `explorer:*` Convex queries. It ships no corpus.
+4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app. It reads only public
+   Convex queries and two public actions (an article reader and a query parser), and it ships no corpus.
 5. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
    `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
 6. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/`
@@ -78,9 +78,9 @@ Beyond individual entity pages, OnCo encodes the evidence chain between a paper'
 
 ## The standalone Explorer
 
-The Explorer (`packages/convex-explorer/`) is a standalone, read-only React and Vite application that reads only the public Convex queries (`packages/convex-mirror/convex/explorer.js`). It imports nothing from `src/data`, holds no credentials, and lets readers and contributors inspect live synced entities, full-text paper results, source conflicts, clinical reasoning slices, immutable editions and per-row revision history.
+The Explorer (`packages/convex-explorer/`) is a standalone, read-only React and Vite application that reads only public Convex queries and two public actions (`packages/convex-mirror/convex/`). It imports nothing from `src/data`, holds no credentials, and lets readers and contributors inspect live synced entities, full-text paper results, source conflicts, clinical reasoning slices, immutable editions and per-row revision history.
 
-See the [Explorer guide](EXPLORER-GUIDE.md) for a walkthrough of all six views and [Convex Explorer architecture](convex/EXPLORER.md) for the read model and query bounds.
+See the [Explorer guide](EXPLORER-GUIDE.md) for a walkthrough of its pages and [Convex Explorer architecture](convex/EXPLORER.md) for the read model and query bounds.
 
 ## Machine access
 

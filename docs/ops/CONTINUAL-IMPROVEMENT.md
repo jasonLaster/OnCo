@@ -110,6 +110,37 @@ Sync also defaults to 14 days. Use an earlier start to refresh older corrections
   It includes checks outside ingestion and excludes subscription pricing. No verified
   results means no ratio.
 
+### Keep Explorer up to date on macOS
+
+Deploy the mirror schema, index and ops functions first, then the Explorer. The shared
+`~/.claude/skills/onco-modal-runner/scripts/onco_modal.py` starts
+`bun run packages/convex-mirror/src/ops.ts sync-modal --auto` in the run checkout on
+exit. Ledger `record` and `merge` writes start `sync-tokens --auto`. These detached
+processes discard output. Install one five-minute backstop from a persistent checkout
+that receives ledger updates, with Bun and the mirror dependencies installed.
+
+```sh
+python3 scripts/ops-sync-agent.py install
+launchctl print "gui/$(id -u)/io.jlast.onco-ops-sync" | grep 'last exit code'
+```
+
+The user agent runs `sync-telemetry --auto` at load and every 300 seconds while logged
+in. It uses the registered store and skips billing. It recovers dead runner PIDs as
+interrupted runs without inventing job costs. Automatic scans start at the current
+Pacific date for Modal (UTC buckets include part of the previous evening) and cover
+14 UTC days for tokens. They save hashes under the ops home after queueing changed
+rows and retry pending writes even on an unchanged scan. Use manual sync without
+`--auto` to replay after a store reset or recover older history.
+
+Run `python3 scripts/ops-sync-agent.py remove` to unload the timer and delete
+`~/Library/LaunchAgents/io.jlast.onco-ops-sync.plist`. This leaves the hooks and
+queue intact. Remove before moving the checkout, then reinstall from its new path.
+
+Explorer's “Data as of” uses the latest synced command end, falling back to run
+completion for older traces. An idle runner can show “Stale” after 30 minutes even
+if sync is healthy. The query time is displayed separately. A replay keeps the
+original completion time.
+
 ## Triage
 
 Start with high severity and recurring, measurable waste. Check the evidence, name one
@@ -167,11 +198,21 @@ had already been removed, and its 2 jobs had been copied first.
 ## Cost curves
 
 The [Explorer operations page](https://onco.jlast.io/ops) shows the partial current hour beside the
-median of the previous 24 hours and charts the last 14 Pacific days. The CLI checks the last **complete**
+median of active hours in the previous 24 and charts the last 14 Pacific days. The CLI checks the last **complete**
 hour. Both use runner command start times (run start when unavailable) and ledger record times.
 Failed dollars count nonzero exits. Memory shows the share of sized jobs above their request, wall time
 is the mean per job, and each sharded Vitest suite counts once per runner invocation. Idle hours count
 zero traced dollars and suites. Ratios without denominators are missing. Billing is daily only.
+
+The CLI and Explorer share the same comparison for each metric. The partial and complete hours have different windows.
+The baseline includes hours with jobs for dollar totals and hours with runner records for suite counts.
+An active hour with no failures or no full suites contributes zero. Rates use hours with a denominator.
+The check reports each sample count and returns `insufficient` below four samples. Estimated dollars
+per job and the percentage of estimated dollars spent on failed jobs are checked independently.
+A dollar total regresses only if both it and its corresponding rate exceed their medians by more
+than the margin (25% by default). When upgrading older rollups, run the internal Convex mutation
+`ops:backfillHourlyRuns` once after deploying the functions and before publishing Explorer.
+It counts runner records for the current and preceding 24 hours. New rollups track this during ingest.
 
 Hourly writes save [the latest complete hours](trends/hours.json) and redraw [the chart](trends/curves.svg).
 Daily writes update [the billing-day and wave history](trends/series.json) and redraw the same chart.

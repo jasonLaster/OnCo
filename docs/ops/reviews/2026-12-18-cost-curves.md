@@ -476,3 +476,31 @@ No new threads were launched.
 
 **Biggest open opportunity:** unchanged. Failed-job dollars (44% of the trailing three days) wait on the owner's
 choice about the reasoning evaluation.
+
+## Delta, 18 December 12:10 PM PT
+
+The last full hour is 11 AM PT. The baseline is the previous 24 hours, measured over active hours with the
+unlanded `50af5b1b9` check. The `main` check compares against all hours, so it flags hours that were only busier.
+
+| Curve | 11 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | --- |
+| Estimated Modal $ | 2.52 | 0.59 | ok (volume) |
+| Modal $ per job | 0.0107 | 0.0129 | ok |
+| Failed share of Modal $ | 11.6% | 35.0% | ok, falling for 3 hours |
+| CPU used of requested | 108% | 93% | ok |
+| Jobs over memory request | 44.9% | 26.9% | regressed once (16.4% at 10 AM PT), filed as `fb-310559b8` |
+| Mean job wall seconds | 111.5 | 120.3 | ok |
+| Tokens per verified result | 82,821 | 133,005 | ok |
+| Full-suite runs | 0 | 0 | at target |
+
+**The Modal day is at $10.46 against the $25 cap the owner approved for today only.** The cap returns to $10 at
+midnight PT. **Pools 476 to 483 all have assign, run and merge events.** Uncached tokens per verified result for
+pools 479 to 483 ran from 562 to 1,588, with a median of 855; the earlier median was 1,223. Hosted Convex is up on
+edition 23, and `aiSearch` answered all five fixed questions through the gateway with no fallback. The live Explorer
+build `f947af7b3` is an ancestor of `main`, and no Explorer file has changed since.
+
+**The active-hour check is verified and waiting to land.** On branch `t3/ops-trends-active-hour-baseline` at
+`50af5b1b9`, `ops-trends.test` passes 18 of 18 and `ops-hourly.test` passes 1 of 1. The coordinator was asked to land
+it, deploy, backfill once and verify `/ops`. No new threads were launched.
+
+**Biggest open opportunity:** unchanged. Failed-job dollars wait on the owner's choice about the reasoning evaluation.

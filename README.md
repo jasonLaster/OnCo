@@ -22,8 +22,8 @@ OnCo is a public, cited knowledge graph of oncology, aiming at total information
    no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
    edition. Without it the build reads the content modules under `src/data/`, and until the default changes
    that is how the live site is built.
-4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
-   `explorer:*` Convex queries. It ships no corpus.
+4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app. It reads only public
+   Convex queries and two public actions (an article reader and a query parser), and it ships no corpus.
 5. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
    `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
 6. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/`
@@ -54,7 +54,7 @@ Start with the [documentation index](docs/README.md). The main entry points are:
 
 - [Product overview](docs/PRODUCT.md): who OnCo serves, the two surfaces, what Ask OnCo and the decision aids guarantee, and governance.
 - [System architecture](docs/ARCHITECTURE.md): as-built system diagram, authority boundaries, data flow and dated scale table.
-- [Explorer guide](docs/EXPLORER-GUIDE.md): reader guide to the six views of the standalone Convex Explorer.
+- [Explorer guide](docs/EXPLORER-GUIDE.md): reader guide to the pages of the standalone Convex Explorer.
 - [Argument graph](docs/REASONING.md) and [Ask OnCo](docs/ASK.md): claims, defeaters, decision models and the deterministic question-answering pipeline.
 - [Evaluations](docs/evals/README.md), [Testing](docs/TESTING.md) and [Operations](docs/ops/README.md): eval suites, ratchet floors, CI, Modal gates and `/admin/ops/`.
 

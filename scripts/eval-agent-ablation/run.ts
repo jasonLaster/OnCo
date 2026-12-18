@@ -1,4 +1,4 @@
-/** bun run scripts/eval-agent-ablation/run.ts --limit 1 --arms bare,full-graph --model haiku */
+/** bun run scripts/eval-agent-ablation/run.ts --limit 1 --arms bare,full-graph --model opus */
 import { recordEval } from "../evals/capture";
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -6,7 +6,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 import { z } from "zod";
-import { arms, type Arm } from "./mcp-server";
+import { defaultModel, models, reportedModels } from "./models";
+import { arms, graphOnly, type Arm } from "./mcp-server";
 import { tasks, type Task } from "./tasks";
 import { decisions, type Decision } from "./decisions";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
@@ -56,15 +57,23 @@ async function runOne(task: Task | Decision, arm: Arm, model: string, root: stri
     const { stdout } = await execute("claude", cliArgs(arm, model, log, question), {
       cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
     });
-    const parsed = response.safeParse(JSON.parse(stdout));
+    const raw = JSON.parse(stdout);
+    const parsed = response.safeParse(raw);
     if (!parsed.success) throw new Error("Invalid Claude response");
     const data = parsed.data;
+    const modelIds = reportedModels(raw.modelUsage);
+    if (modelIds.length && !modelIds.some(id => id.split("-").includes(model))) {
+      throw new Error("Reported model differs from the requested family");
+    }
     const audit = existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").map(row => JSON.parse(row)) : [];
-    return { ...base, error: undefined, ...data, grade: grade(data.result), toolCalls: audit.length,
+    const toolNames = audit.map(row => String(row.tool));
+    return { ...base, modelIds, toolNames, error: undefined, ...data, grade: grade(data.result), toolCalls: audit.length,
+      graphCalls: arm === "full-graph" ? toolNames.filter(graphOnly).length : undefined,
       toolErrors: audit.filter(r => r.isError).length, audit: audit.length ? log : null };
   } catch (e) {
     // ChildProcess errors include the full command. Do not copy environment or stderr into reports.
-    const code = e && typeof e === "object" && "code" in e ? String(e.code) : "invalid output";
+    const code = e && typeof e === "object" && "killed" in e && e.killed ? "process killed" :
+      e && typeof e === "object" && "code" in e && e.code != null ? String(e.code) : "invalid output";
     return { ...base, toolCalls: undefined, error: "Claude invocation failed (" + code + ")", grade: grade("") };
   }
 }
@@ -72,7 +81,7 @@ async function runOne(task: Task | Decision, arm: Arm, model: string, root: stri
 async function main() {
   const { values: v } = parseArgs({ options: {
     set: { type: "string", default: "core" }, case: { type: "string" }, "from-run": { type: "string" },
-    model: { type: "string", default: "haiku" }, arms: { type: "string", default: arms.join(",") },
+    model: { type: "string", default: defaultModel }, arms: { type: "string", default: arms.join(",") },
     limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
   } });
   if (v["from-run"]) {
@@ -83,7 +92,7 @@ async function main() {
     console.log("Regraded", report.results.length, report.model, "answers", report.summary.table.map(t => [t.arm, t.passed]));
     return;
   }
-  const model = z.enum(["haiku", "sonnet", "opus"]).parse(v.model);
+  const model = z.enum(models).parse(v.model);
   const selected = [...new Set(v.arms!.split(",").map(a => z.enum(arms).parse(a)))];
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);

@@ -1,0 +1,44 @@
+{
+  "pmid": "41576297",
+  "reviewedBy": "OpenAI Codex",
+  "endpoints": {
+    "Completion of six cycles": {
+      "decision": "none",
+      "note": "The endpoint list does not include this measure."
+    },
+    "Chemotherapy dose reduction": {
+      "decision": "unsure",
+      "note": "The paper describes reasons to reduce doses but does not attribute every reported reduction to an adverse event."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "All (at least one event) | 357 (93.5) | 79 (20.7) | 5 (1.3) | 366 (95.3) | 133 (34.6) | 18 (4.7)"
+    },
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia | 69 (18.1) | 26 (6.9) | 5 (1.3) | 141 (36.7) | 63 (16.4) | 11 (2.9)"
+    },
+    "Grade 3 or higher leukopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Leukopenia | 79 (20.7) | 21 (5.5) | 0 | 155 (40.4) | 57 (14.8) | 0"
+    },
+    "Grade 3 or higher diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea | 93 (24.3) | 10 (2.6) | 0 | 109 (28.4) | 16 (4.2) | 0"
+    },
+    "Treatment-related deaths": {
+      "decision": "none",
+      "note": "Deaths attributed to treatment are narrower than all-cause mortality. The authors give no separate cause classification.",
+      "evidence": "No treatment-related deaths were reported."
+    },
+    "Treatment discontinuation for any reason": {
+      "decision": "none",
+      "note": "The report counts all discontinuations without restricting them to adverse events.",
+      "evidence": "Treatment discontinuation was observed in 17 patients (4.5%) in THP and 22 patients (5.7%) in TCbHP (Fig 1)."
+    }
+  }
+}

@@ -31,7 +31,7 @@
  * details: it is published with the repository.
  */
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 import { abstractQuotes, fetchAbstract, sha256, type AbstractRow } from "./abstract-source";
@@ -84,7 +84,17 @@ export function readLedger(path = LEDGER): LedgerEvent[] {
 function parseLedger(text: string): LedgerEvent[] {
   return text.split("\n").filter(Boolean).map(line => JSON.parse(line));
 }
-const append = (e: LedgerEvent, checks?: SpanCheck[]) => appendEvent(LEDGER, e, checks);
+function append(e: LedgerEvent, checks?: SpanCheck[]) {
+  appendEvent(LEDGER, e, checks);
+  if (e.event !== "run" && e.event !== "merge") return;
+  try {
+    const child = spawn("bun", ["run", "packages/convex-mirror/src/ops.ts", "sync-tokens", "--auto"],
+      { cwd: resolve(dirname(LEDGER), "../.."), detached: true, stdio: "ignore" });
+    child.on("error", () => {}).unref();
+  } catch {
+    // The periodic sync can recover a missed launch from the ledger.
+  }
+}
 const git = (...args: string[]) =>
   execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }).trim();
 

@@ -1606,9 +1606,9 @@ export const papersSubtypesWave: PaperInput[] = [
     authors: "Riely GJ, Smit EF, Ahn MJ, et al.", paperType: "nonrandomized-trial", studyRole: "primary-report", participants: 98,
     findings: ["Median response duration could not be estimated in the untreated group and was 16.7 months in the previously treated group.", "Treatment-related adverse events led to dose reductions in 24 people and permanent discontinuation of both medicines in 15. The investigators reported one fatal treatment-related brain haemorrhage."],
     whatItMeans: "Responses occurred in both groups. The study cannot establish the effect of prior treatment on response.",
-    caveats: ["Abstract only. The full text was not available to us.", "The study had no comparison arm. The abstract gives no overall survival estimate or follow-up duration."],
+    caveats: ["Abstract only. The full text was not available to us.", "The study had no comparison arm. The abstract gives no overall survival estimate or follow-up duration.", "A correction was published in the Journal of Clinical Oncology in 2024. Its text was not retrieved for this record."],
     changedPractice: true,
-    links: [{ label: "J Clin Oncol 2023", url: "https://doi.org/10.1200/JCO.23.00774" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/37270692/" }],
+    links: [{ label: "J Clin Oncol 2023", url: "https://doi.org/10.1200/JCO.23.00774" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/37270692/" }, { label: "Correction, J Clin Oncol 2024", url: "https://doi.org/10.1200/jco.23.02518" }],
     cancers: ["braf-v600e-nsclc"], drugs: ["binimetinib", "encorafenib"], trials: ["pharos"], journals: ["jco"], people: ["gregory-riely"] }),
 
   p({ id: "paper-destiny-lung01-nejm-2022", name: "DESTINY-Lung01: trastuzumab deruxtecan in HER2-mutant non-small-cell lung cancer",
@@ -3991,8 +3991,8 @@ export const papersSubtypesWave: PaperInput[] = [
     authors: "Kudo M, Ren Z, Guo Y, et al.", paperType: "rct", studyRole: "primary-report", registrations: [{"registry": "ClinicalTrials.gov", "id": "NCT04246177", "url": "https://clinicaltrials.gov/study/NCT04246177", "statedIn": "abstract"}], analysisTiming: {"dataCutoff": "2024-01-30", "medianFollowUpMonths": 25.6}, sampleFlow: [{"stage": "Screened", "n": 847}, {"stage": "Randomly assigned", "n": 480}, {"stage": "Combination, as treated", "n": 237}, {"stage": "Placebo, as treated", "n": 241}], participants: 480, changedPractice: true,
     findings: ["Median progression-free survival 14.6 vs 10.0 months; hazard ratio 0.66.", "Grade 3 or worse treatment-related adverse events 71 percent vs 32 percent."],
     whatItMeans: "Lenvatinib-pembrolizumab with chemoembolisation is an emerging option for intermediate-stage disease, balanced against substantial toxicity.",
-    caveats: ["Abstract only. The full text was not available to us.", "Progression-free survival met the one-sided threshold of 0.025. Overall survival did not meet the interim threshold of 0.0012.", "High toxicity may limit uptake."],
-    links: [{ label: "Lancet 2025", url: "https://doi.org/10.1016/S0140-6736(24)02575-3" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/39798578/" }],
+    caveats: ["Abstract only. The full text was not available to us.", "Progression-free survival met the one-sided threshold of 0.025. Overall survival did not meet the interim threshold of 0.0012.", "High toxicity may limit uptake.", "The Lancet printed a correction to this paper in its 8 February 2025 issue (linked below). The publisher's page refused our request, so we could not read the correction and do not know which figures it changes."],
+    links: [{ label: "Lancet 2025", url: "https://doi.org/10.1016/S0140-6736(24)02575-3" }, { label: "Correction, Lancet 2025", url: "https://doi.org/10.1016/s0140-6736(25)00205-3" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/39798578/" }],
     cancers: ["hcc-intermediate"], drugs: ["lenvatinib", "pembrolizumab"], trials: ["leap-012"], journals: ["lancet"] }),
 
   p({ id: "paper-demetri-imatinib-gist-nejm-2002", name: "Efficacy and safety of imatinib mesylate in advanced gastrointestinal stromal tumours",

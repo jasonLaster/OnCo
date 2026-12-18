@@ -9,11 +9,11 @@ import { buildUrl, navigate, setParams } from "./router";
 import { Empty, SearchBox, Skeleton } from "./ui";
 import {
   attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, number, sample, source, status, trend, value,
-  chartWindow, evalName, filterInputs, historyFilter, matchesEval, modelName, modelPair, modelSuite, sources, studyPeer,
-  compatibleRuns, decisionPair, decisionRun, decisionTopics, modelTools as tools, scenarioGrade, scenarioTopic, scoreScope,
+  chartWindow, evalName, filterInputs, historyFilter, matchesEval, modelName, modelTitle, modelPair, modelSuite, sources, studyPeer,
+  compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
   type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
 } from "./evalData";
-import { ModelSets, ScenarioPrompt, ScenarioTable } from "./DecisionResults";
+import { criteria, ModelSets, ScenarioPrompt, ScenarioTable, toolOutcomes } from "./DecisionResults";
 import "./evals.css";
 
 type Params = Record<string, string | undefined>;
@@ -21,7 +21,7 @@ const url = (id = "", params: Params = {}) => buildUrl("evals", id, params);
 const shortLabel = (run: Run) => {
   const label = run.at.includes("T") ? run.at.slice(5, 10) + " · " + run.at.slice(11, 19) + " UTC"
     : run.source === "study" && run.variant ? run.variant.split(" · ")[0] : run.at;
-  return (decisionRun(run) ? modelName(run) + " · " : "") + label + " · " + run.key.slice(0, 5);
+  return (decisionRun(run) || coreRun(run) ? modelName(run) + " · " : "") + label + " · " + run.key.slice(0, 5);
 };
 const listingParams = (params: URLSearchParams) => Object.fromEntries(
   ["q", "order", "family", "status", "view", "suite", "source", "through"].map(k => [k, params.get(k) ?? undefined]),
@@ -57,7 +57,7 @@ function countText(n: number, singular: string, plural = singular + "s") {
   return number(n) + " " + (n === 1 ? singular : plural);
 }
 function SourceMark({ run }: { run: Run }) {
-  return <span className="ev-origin">{source(run)}{run.variant && " · " + run.variant}</span>;
+  return <span className="ev-origin">{source(run)}{run.variant && " · " + (coreRun(run) || decisionRun(run) ? modelTitle(run) : run.variant)}</span>;
 }
 export function MiniTrend({ suite, run = latestRun(suite) }: { suite: Suite; run?: Run }) {
   const primary = run?.metrics[0];
@@ -371,12 +371,17 @@ function CaseRow({ item, previous, comparing }: { item: EvalCase; previous?: Eva
     </div>
   );
 }
-function CaseList({ detail, params, baseline }: { detail: Detail; params: URLSearchParams; baseline?: Detail }) {
-  const { run, pages, rows: first } = detail;
-  const scenarioInputs = useQuery(evals.inputs, decisionRun(run) && run.inputs ? { suite: run.suite, version: run.inputs } : "skip");
+function useCasePages(detail: Detail) {
+  return usePaginatedQuery(evals.cases, detail.pages > 1 ? { key: detail.run.key } : "skip", { initialNumItems: 2 });
+}
+function CaseList({ detail, params, baseline, more, all }: {
+  detail: Detail; params: URLSearchParams; baseline?: Detail; more: ReturnType<typeof useCasePages>; all: EvalCase[];
+}) {
+  const { run, pages } = detail;
+  const grouped = decisionRun(run) || coreRun(run);
+  const scenarioInputs = useQuery(evals.inputs, grouped && run.inputs ? { suite: run.suite, version: run.inputs } : "skip");
   const q = params.get("case") ?? "", filter = params.get("outcome") ?? "";
-  const { results, loadMore, status } = usePaginatedQuery(evals.cases, pages > 1 ? { key: run.key } : "skip", { initialNumItems: 2 });
-  const all = [...first, ...results.flat()];
+  const { loadMore, status } = more;
   const { results: olderRows, status: olderStatus, loadMore: loadOlder } = usePaginatedQuery(
     evals.cases, baseline && baseline.pages > 1 ? { key: baseline.run.key } : "skip", { initialNumItems: 2 });
   const previous = baseline ? [...baseline.rows, ...olderRows.flat()] : [];
@@ -398,9 +403,9 @@ function CaseList({ detail, params, baseline }: { detail: Detail; params: URLSea
   const start = (page - 1) * pageSize;
   const last = Math.min(start + pageSize, matches.length);
   useEffect(() => {
-    if (status === "CanLoadMore" && (decisionRun(run) || comparing || q || filter || (requested + 1) * pageSize >= all.length)) loadMore(6);
-  }, [status, loadMore, q, filter, requested, all.length, comparing, run]);
-  if (decisionRun(run)) {
+    if (status === "CanLoadMore" && (grouped || comparing || q || filter || (requested + 1) * pageSize >= all.length)) loadMore(6);
+  }, [status, loadMore, q, filter, requested, all.length, comparing, grouped]);
+  if (grouped) {
     const models = [{ run, rows: all }, ...(baseline ? [{ run: baseline.run, rows: previous }] : [])];
     if (!loaded || (run.inputs && scenarioInputs === undefined)) return <div id="eval-cases"><Skeleton /></div>;
     return <ScenarioTable models={models} params={params} inputs={scenarioInputs ?? []} />;
@@ -493,7 +498,11 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
 }) {
   const run = detail.run;
   const decision = decisionRun(run);
-  const modelChart = suite.id === modelSuite && (run.source === "study" || decision) && !run.exclusion && run.metrics.length > 0;
+  const invocationRows = decision || coreRun(run);
+  const audit = toolAudit(run);
+  const modelChart = suite.id === modelSuite && (run.source === "study" || invocationRows) && !run.exclusion && run.metrics.length > 0;
+  const more = useCasePages(detail);
+  const all = [...detail.rows, ...more.results.flat()];
   const duration = run.durationMs != null ? value({ name: "Duration", value: run.durationMs, unit: "ms" }) : null;
   const options = !run.metrics.length ? [] : runs.filter(r => r.key !== run.key && !r.exclusion && r.metrics.length && compatibleRuns(run, r));
   if (baseline && !options.some(r => r.key === baseline.run.key)) options.unshift(baseline.run);
@@ -501,12 +510,12 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
     <div className="ev-detail-main">
       <section className="ev-panel">
         {suite.id === modelSuite && <ModelSets run={run} params={params} />}
-        {modelChart && <AgentScores selected={run} baseline={baseline?.run} taskGrade={params.get("grade") === "task"} params={params} />}
+        {modelChart && <AgentScores selected={run} baseline={baseline?.run} rows={all} taskGrade={params.get("grade") === "task"} params={params} />}
         <div className="ev-run-head">
           <div className="ev-run-title"><Badge run={run} /><time dateTime={run.at}>{date(run.at)}</time></div>
           <div className="ev-run-meta">
             <SourceMark run={run} />
-            {run.mode && <span>{scoreScope(run)}</span>}
+            {scoreScope(run) && <span>{scoreScope(run)}</span>}
             {duration && <span>{duration}</span>}
             {run.commit && <code title={run.commit}>{run.commit.slice(0, 9)}{run.dirty && " + changes"}</code>}
           </div>
@@ -524,19 +533,24 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
         {problem && <Note>{problem}</Note>}
         {!run.exclusion && (sample(run) || (baseline && sample(baseline.run))) &&
           <Note>Selected inputs only. This score describes a sample. The full evaluation can have a different result.</Note>}
+        {audit && <div className="ev-sealed ev-audit">
+          <History size={16} aria-hidden="true" />
+          <span>This analysis uses the <a href={url("", { suite: modelSuite, run: audit.original, ...modelContext(modelSuite, params) })}>original run</a>.
+            {audit.retry && <> One invocation returned no answer. This analysis includes its <a href={url("", { suite: modelSuite, run: audit.retry })}>separate retry</a>.</>}</span>
+        </div>}
         {run.reference?.match(/^Regraded [a-f0-9]{64}$/) && <OriginalRun id={run.reference.slice(9)} params={params} />}
         {suite.restricted && <div className="ev-sealed"><LockKeyhole size={15} />Only aggregate measurements are available for this suite.</div>}
         {suite.id === "cohort-evaluation" && run.metrics[0]?.name === "Recall ceiling" &&
           <Note>The ceiling is the best possible recall given the number of rows submitted. The reviewed matches describe reconciliation only. No final precision or recall was issued.</Note>}
         {!modelChart && <Timeline key={run.key} suite={suite} runs={runs} active={run} baseline={baseline?.run} params={params} />}
-        {decision && run.metrics.length ? <details className="ev-metrics-expanded">
+        {invocationRows && run.metrics.length ? <details className="ev-metrics-expanded">
           <summary className="ev-inset">All measurements and tool calls</summary>
           <Measurements run={run} baseline={baseline?.run} params={params} />
         </details> : <Measurements run={run} baseline={baseline?.run} params={params} />}
         <Provenance suite={suite} run={run} revision={detail.revision} />
       </section>
       {!run.exclusion && !suite.restricted && (detail.pages > 0
-        ? <CaseList detail={detail} params={params} baseline={baseline} key={run.key} />
+        ? <CaseList detail={detail} params={params} baseline={baseline} more={more} all={all} key={run.key} />
         : <p className="ev-caption">No individual cases were recorded for this run.</p>)}
     </div>
   );
@@ -550,20 +564,20 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
     from: browsing ? undefined : view, input: undefined, ip: undefined,
     group: !browsing && suite.id === modelSuite ? scenarioTopic(params.get("topic")) : undefined });
   const latest = latestRun(suite, params.get("status") === "excluded");
-  // A one-off command must not displace the paired study from the type shortcut.
-  // Direct run links and the Latest action still open the requested measurement.
+  // Pinning a run or comparison always wins. The catalog only carries the first
+  // score, so wait for full history before choosing a complete Opus benchmark.
   const auto = !browsing && !params.has("run") && !params.has("compare") && params.get("status") !== "excluded";
   const history = usePaginatedQuery(evals.history, browsing ? "skip" : { suite: suite.id }, { initialNumItems: 24 });
   const runs = history.results.length ? history.results : suite.recent;
   const models = suite.id === modelSuite && auto;
   const requested = params.get("set");
-  const preferDecisions = models && requested !== "core" && params.get("grade") !== "task";
-  const decisions = preferDecisions ? decisionPair(history.results) : undefined;
-  // Model runs may have fallen out of the catalog's 12 most recent records.
-  const seek = preferDecisions && requested === "decisions" && !decisions && history.status === "CanLoadMore";
+  const core = requested === "core" || params.get("grade") === "task";
+  const opus = models ? opusRun(history.results, core) : undefined;
+  const decisions = models && !core && !opus ? decisionPair(history.results) : undefined;
+  const seek = models && !opus && history.status === "CanLoadMore";
   const fetchHistory = history.loadMore;
   useEffect(() => { if (seek) fetchHistory(60); }, [seek, fetchHistory, history.results.length]);
-  const preferStudy = models && !decisions && requested !== "decisions";
+  const preferStudy = models && !opus && !decisions && requested !== "decisions";
   const recentPair = preferStudy ? modelPair(suite.recent) : undefined;
   const findStudy = preferStudy && !recentPair;
   const studies = usePaginatedQuery(evals.history, findStudy ? { suite: modelSuite, source: "study" } : "skip",
@@ -571,8 +585,8 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const pair = decisions ?? recentPair ?? (findStudy ? modelPair(studies.results) : undefined);
   const fallback = models && requested === "decisions" ? runs.find(r => decisionRun(r) && !r.exclusion) :
     models && requested === "core" ? runs.find(r => !decisionRun(r) && !r.exclusion) : latest;
-  const key = params.get("run") || pair?.run.key || fallback?.key;
-  const compare = params.get("compare") || pair?.other.key || (auto ? studyPeer(fallback, suite.recent)?.key : undefined);
+  const key = params.get("run") || opus?.key || pair?.run.key || fallback?.key;
+  const compare = params.get("compare") || (!opus && auto ? pair?.other.key || studyPeer(fallback, suite.recent)?.key : undefined);
   const detail = useQuery(evals.detail, !browsing && key ? { key, page: 0 } : "skip");
   const older = useQuery(evals.detail, !browsing && compare && compare !== key ? { key: compare, page: 0 } : "skip");
   const baseline = older?.run.suite === suite.id && !older.run.exclusion && older.run.metrics.length &&
@@ -581,10 +595,13 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
     compare && older !== undefined && detail && !baseline ?
       decisionRun(detail.run) || decisionRun(older?.run) ? "Choose two full runs with different models and the same questions, code and grading rule." :
         "This baseline is unavailable for this suite." : undefined;
-  const preferredLoading = preferDecisions && (history.status === "LoadingFirstPage" ||
-    requested === "decisions" && !decisions && (seek || history.status === "LoadingMore"));
+  const preferredLoading = models && !opus && (seek || history.status === "LoadingFirstPage" || history.status === "LoadingMore");
+  const [allModels, setAllModels] = useState(false);
+  const focused = detail && isOpus(detail.run) && !compare;
+  const visible = focused && !allModels ? runs.filter(isOpus) : runs;
+  const newest = focused && !allModels ? visible.find(r => !r.exclusion) : latest;
   const back = listingParams(params);
-  const latestUrl = (inline || suite.id === modelSuite) && latest ? runUrl(latest, undefined, params) : url(suite.id, back);
+  const latestUrl = (inline || suite.id === modelSuite) && newest ? runUrl(newest, undefined, params) : url(suite.id, back);
   useEffect(() => { window.scrollTo(0, 0); }, [key, browsing]);
   return (
     <>
@@ -610,9 +627,14 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
             <Empty><h2>Record unavailable</h2><p>This record doesn’t belong to this suite or could not be found.</p><a href={latestUrl}>Show latest</a></Empty>
             : <RunPanel suite={suite} detail={detail} baseline={baseline} problem={problem} params={params} runs={runs} />}
           <aside className="ev-panel ev-history">
-            <div className="ev-history-head"><h2>Run history</h2><a href={latestUrl}>Latest</a></div>
+            <div className="ev-history-head">
+              <h2>{focused && !allModels ? "Opus runs" : "Run history"}</h2>
+              {focused ? <button className="subtle" onClick={() => setAllModels(!allModels)}>
+                {allModels ? "Opus only" : "All models"}
+              </button> : <a href={latestUrl}>Latest</a>}
+            </div>
             <div className="ev-history-scroller">
-              {runs.map(r => (
+              {visible.map(r => (
                 <div className="ev-history-item" key={r.key} data-selected={r.key === key} data-baseline={r.key === baseline?.run.key}>
                   <a href={runUrl(r, !r.metrics.length ? undefined : r.key === compare && baseline ? key :
                     baseline && compatibleRuns(r, baseline.run) ? baseline.run.key : undefined, params)} aria-current={r.key === key ? "true" : undefined}>
@@ -620,7 +642,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
                     <span><strong>{r.metrics[0] ? value(r.metrics[0]) : "—"}</strong>
                       {r.suite === modelSuite && r.metrics[0] && " " + metricName(r.metrics[0].name)} <Badge run={r} /></span>
                     <SourceMark run={r} />
-                    {decisionRun(r) && <small className="ev-history-mode">{scoreScope(r)}</small>}
+                    {(decisionRun(r) || coreRun(r)) && <small className="ev-history-mode">{scoreScope(r)}</small>}
                   </a>
                   {r.key !== key && !!r.metrics.length && !!detail?.run.metrics.length && compatibleRuns(detail.run, r) && <button title={r.key === compare ? "Clear comparison" : "Use as baseline"}
                     aria-label={(r.key === compare ? "Remove baseline " : "Compare with ") + date(r.at) + " " + (r.variant ?? r.key.slice(0, 6))}
@@ -687,7 +709,6 @@ export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
   </div>;
 }
 
-const originalGrade = "Task allowlist · ";
 function metricName(name: string) {
   for (const [id, label] of tools) {
     if (name === id || name.endsWith(" · " + id)) return name.slice(0, -id.length) + label;
@@ -696,19 +717,32 @@ function metricName(name: string) {
   return name;
 }
 
-export function AgentScores({ selected, baseline, taskGrade, params = new URLSearchParams() }: {
-  selected: Run; baseline?: Run; taskGrade?: boolean; params?: URLSearchParams;
+function ToolChange({ stats, bare }: { stats?: NonNullable<ReturnType<typeof toolOutcomes>>[number]; bare: boolean }) {
+  if (bare || !stats) return <><td>—</td><td>—</td></>;
+  return <>
+    <td>{stats.used === undefined ? "—" : stats.used + " / " + stats.total}</td>
+    <td>{stats.gained || stats.lost ? <span className="ev-change" role="group" aria-label={stats.gained + " new passes, " + stats.lost + " new misses"}>
+      <b className="ev-good">+{stats.gained}</b> <b className="ev-miss">−{stats.lost}</b>
+    </span> : "Same"}</td>
+  </>;
+}
+
+export function AgentScores({ selected, baseline, taskGrade, params = new URLSearchParams(), rows }: {
+  selected: Run; baseline?: Run; taskGrade?: boolean; params?: URLSearchParams; rows?: EvalCase[];
 }) {
-  const decision = decisionRun(selected);
-  const runs = baseline && !baseline.exclusion && (decision ? compatibleRuns(selected, baseline) : baseline.source === "study")
+  const decision = decisionRun(selected), core = coreRun(selected);
+  const runs = baseline && !baseline.exclusion && (decision || core ? compatibleRuns(selected, baseline) : baseline.source === "study")
     ? [selected, baseline] : [selected];
-  const hasBoth = !decision && runs.every(r => r.metrics.some(m => m.name.startsWith(originalGrade)));
+  const hasBoth = !decision && runs.every(r => r.metrics.some(m => m.name.startsWith(taskPrefix)) && (!core || hasCorpusGrade(r)));
   const { topic, strict, dual } = scenarioGrade(selected, params);
-  const prefix = decision ? (strict ? "Strict · " : "") + (topic ? topic + " · " : "") : hasBoth && taskGrade ? originalGrade : "";
+  const prefix = decision ? (strict ? "Strict · " : "") + (topic ? topic + " · " : "") : (core && !hasBoth || hasBoth && taskGrade) ? taskPrefix : "";
+  const single = runs.length === 1 && (decision || core) && !sample(selected);
+  const changes = single && rows ? toolOutcomes(selected, rows, params) : undefined;
+  const graph = changes?.[3];
   return (
-    <div className="ev-agent">
+    <div className="ev-agent" data-single={single}>
       <div className="ev-chart-title">
-        <h2>{decision ? "Scenarios passed" : "Tasks passed"}</h2>
+        <h2>{single ? modelTitle(selected) + " by tool set" : decision ? "Scenarios passed" : "Tasks passed"}</h2>
         {decision && dual && <label><span>Grading</span>
           <select aria-label="Grading rule" value={strict ? "strict" : ""} onChange={e => setParams({ grade: e.target.value })}>
             <option value="">Answer content</option>
@@ -724,10 +758,17 @@ export function AgentScores({ selected, baseline, taskGrade, params = new URLSea
       </div>
       <table aria-label={decision ? "Scenarios passed by model and tool set" : "Tasks passed by model and tool set"}>
         <thead>
-          <tr><th scope="col">Tool set</th>{runs.map(r => <th key={r.key} scope="col">{modelName(r)}</th>)}</tr>
+          <tr>
+            <th scope="col">Tool set</th>
+            {single ? <>
+              <th scope="col">Passed</th>
+              <th scope="col">Used tools</th>
+              <th scope="col">vs no tools</th>
+            </> : runs.map(r => <th key={r.key} scope="col">{modelName(r)}</th>)}
+          </tr>
         </thead>
         <tbody>
-          {tools.map(([arm, label, hint]) => (
+          {tools.map(([arm, label, hint], i) => (
             <tr key={arm}>
               <th scope="row">{label}<small>{hint}</small></th>
               {runs.map(r => {
@@ -739,17 +780,38 @@ export function AgentScores({ selected, baseline, taskGrade, params = new URLSea
                   <div className="ev-score-track" aria-hidden="true"><i style={{ width: 100 * rate + "%" }} /></div>
                 </td>;
               })}
+              {single && <ToolChange stats={changes?.[i]} bare={!i} />}
             </tr>
           ))}
         </tbody>
       </table>
+      {single && <p className="ev-caption ev-tool-key">
+        {graph?.graphUsed !== undefined && <><strong>{graph.graphUsed} of {graph.total} answers</strong> used tools unique to the OnCo graph.{" "}</>}
+        Tool use counts answers with at least one call. Changes count new passes (+) and misses (−) on the same questions.
+      </p>}
+      {core && changes?.every(x => x.checks) && <details className="ev-criteria">
+        <summary>Passes by criterion</summary>
+        <table aria-label="Tasks passing each criterion">
+          <thead><tr><th scope="col">Check</th>{["None", "RAG", "Entities", "Graph"].map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
+          <tbody>{criteria.map(([key, label], i) => <tr key={key}>
+            <th scope="row">{label}</th>{changes.map((x, j) => <td key={j}>{x.checks![i]} / {x.total}</td>)}
+          </tr>)}</tbody>
+        </table>
+        <p className="ev-caption">Each answer must pass every check. The citation check accepts an answer with no explicit identifiers.</p>
+      </details>}
+      {core && <div className="ev-scenario-footer">
+        <a href="#eval-cases"><ArrowDown size={15} />View tasks</a>
+        <p className="ev-caption">{prefix ? "Each task has a fixed list of accepted citations." :
+          "The registry accepts additional IDs found in OnCo. A matching ID alone cannot establish support for a claim."}{" "}
+          Text checks can miss paraphrases or flag a contradiction in a quote.</p>
+      </div>}
       {decision && <div className="ev-scenario-footer">
         {!!selected.cases && <a href="#eval-cases"><ArrowDown size={15} />View scenarios</a>}
         <p className="ev-caption">Synthetic exercises test calculations, decisions, evidence limits and study IDs.{" "}
           {strict || !dual ? "Only a standalone structured answer counts." : "One structured answer may include surrounding explanation."}{" "}
           Tool use is optional. Explanations need human review.</p>
       </div>}
-      {hasBoth && <p className="ev-caption">A pass requires correct figures, caveats, trap checks and citations. {prefix
+      {hasBoth && !core && <p className="ev-caption">A pass requires correct figures, caveats, trap checks and citations. {prefix
         ? "Only citations listed for the task count. The category results below use corpus citations on the same answers."
         : "Citations are checked against the full OnCo collection. Choose the task allowlist to see the original grading."}</p>}
     </div>

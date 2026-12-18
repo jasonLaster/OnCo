@@ -6,9 +6,11 @@ directly, independently of a catalogue edition or a static site build. It works 
 | To inspect | Explorer path |
 | --- | --- |
 | Suites by family, latest results and checks needing attention | `/evals` |
-| Compare models with no tools, simple paper RAG, entities and the OnCo graph | `/evals?suite=agent-ablation` |
+| Compare Opus with no tools, simple paper RAG, entities and the OnCo graph | `/evals?suite=agent-ablation` |
 | Synthetic decisions on nipple margins, treatment timing and three postoperative drugs | `/evals?suite=agent-ablation&set=decisions` |
-| Same answers with the original task citation allowlist | `/evals?suite=agent-ablation&grade=task` |
+| Look at original tasks where the graph and simple RAG disagree | `/evals?suite=agent-ablation&set=core&outcome=rag` |
+| Original tasks where Opus used graph-only tools | `/evals?suite=agent-ablation&set=core&outcome=graph` |
+| Same original answers with the task citation allowlist | `/evals?suite=agent-ablation&grade=task` |
 | Runs, old reports, studies, failures and interruptions | `/evals?view=history` |
 | Published Ask results through a UTC date | `/evals?view=history&suite=benchmark-ask&source=public&through=2026-09-10` |
 | Indirect comparison back-test | `/evals?view=history&suite=indirect-backtest` |
@@ -19,10 +21,21 @@ directly, independently of a catalogue edition or a static site build. It works 
 | A particular run and a comparison | `/evals/v18?run=<key>&compare=<other-key>` |
 | Registered questions, expected answers or rubric where public | `/evals/benchmark-ask?view=inputs` |
 
-Use **All eval types** to pick a suite, or select **Model comparison** for the paired study.
-The selection follows you across **Suites**, **Run history** and **Tests**. Clear the type to
-return to the full list. A link with a specific `run` keeps that selection. The comparison
-uses two models from the same recorded study. Both grading rules score the same answers.
+Use **All eval types** to pick a suite. The selection follows you across **Suites**, **Run history**
+and **Tests**. Clear the type to return to the full list. A specific `run` or `compare` link keeps its selection.
+
+**Model comparison** opens the latest complete, clean Opus results for the chosen question set.
+The tool comparison matches answers by question. **Used tools** counts answers with at least one call.
+The graph row includes ordinary entity lookups. The separate graph-only count requires a call to a tool
+unavailable to the entities arm. Missing logs leave that count unknown. The plus and minus columns count
+passes gained and lost against the same questions with no tools. Filters narrow the list below the scores.
+Use **All models** for older records and **Compare with** for an optional matched comparison.
+
+A tool audit is a study of archived answers. Follow its source links to the original command and any
+separate retry. Only an invocation that returned no answer can be replaced. The original command keeps
+its exit status and score. Do not add study rows to the number of model calls. Where both citation
+rules are available, the selector applies a different set of accepted identifiers
+to the same answers. The [decision guide](DECISIONS.md) describes the exercises and their limits.
 
 The [evaluation registry](README.md) explains the underlying checks and the floors they enforce.
 The [catalogue](../../scripts/evals/catalog.ts) maps each suite to its executable, data, grading code

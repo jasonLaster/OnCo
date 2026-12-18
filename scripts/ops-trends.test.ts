@@ -215,23 +215,61 @@ describe("ops trends after the runner checks known failures and keeps a heartbea
 });
 
 describe("hourly loop", () => {
-  it("checks only the last complete hour against the preceding 24, including idle spend", () => {
-    const now = Date.parse("2026-12-18T19:31:00Z");
-    const job = (ago: number, estUsd: number) => ({
-      hour: new Date(now - 31 * 60000 - ago * 3600000).toISOString(), estUsd,
-      failed: true, usedCoreS: 6, wallS: 10, cpu: 2, memoryMb: 100, maxRssMb: 101,
-    });
+  const now = Date.parse("2026-12-18T19:31:00Z");
+  const job = (ago: number, estUsd: number) => ({
+    hour: new Date(now - 31 * 60000 - ago * 3600000).toISOString(), estUsd,
+    failed: true, usedCoreS: 6, wallS: 10, cpu: 2, memoryMb: 100, maxRssMb: 101,
+  });
+
+  it("excludes partial hours and needs at least four active baseline hours", () => {
     const rows = computeHours({
-      job: [job(0, 99), job(1, 2), job(2, 1), job(26, 22)],
+      job: [job(0, 99), job(1, 2), job(2, 1), job(3, 1), job(4, 1), job(26, 22)],
       run: [{hour: job(1, 0).hour, fullSuite: true}],
       usage: [{hour: job(1, 0).hour, verifiedKnown: true, uncached: 10, cacheRead: 15, output: 5, verifiedResults: 2}],
     }, 25, now);
     expect(rows.at(-1)).toMatchObject({estUsd: 2, failedUsd: 2, cpuUtilPct: 30, memOverPct: 100,
       meanWallS: 10, fullSuiteRuns: 1, tokensPerVerified: 15});
-    expect(checkHours(rows)[0]).toMatchObject({recent: 2, median24: 0, samples: 24, status: "regressed"});
+    expect(checkHours(rows)[0]).toMatchObject({recent: 2, median24: 1, samples: 3, status: "insufficient"});
     expect(checkHours(rows)[5].status).toBe("insufficient");
     expect(hourlyChart(rows)).toContain("Fri 18 Dec 10:00 AM PT");
     expect(hourlyChart(rows)).not.toContain("NaN");
+  });
+
+  const baseline = [2, 3, 4, 25].map(ago => job(ago, 1));
+
+  it("skips idle hours by source and retains active zeroes", () => {
+    const rows = computeHours({
+      job: [...baseline.map((j, i) => ({ ...j, failed: i === 0 })), job(1, 1)],
+      run: [6, 7, 8, 9].map(ago => ({ hour: job(ago, 0).hour, fullSuite: ago !== 9 })),
+    }, 25, now);
+    expect(rows.at(-2)).toMatchObject({ usdPerJob: 1, failedUsdPct: 100 });
+    expect(rows.at(-6)).toMatchObject({ usdPerJob: null, failedUsdPct: null });
+    expect(checkHours(rows)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: "estUsd", median24: 1, samples: 4, status: "ok" }),
+      expect.objectContaining({ key: "failedUsd", median24: 0, samples: 4, status: "regressed" }),
+      expect.objectContaining({ key: "fullSuiteRuns", median24: 1, samples: 4, status: "ok" }),
+    ]));
+  });
+
+  it("weights failures by dollars and leaves zero-spend shares undefined", () => {
+    const rows = computeHours({ job: [job(2, 0), job(1, 1), { ...job(1, 3), failed: false }] }, 2, now);
+    expect(rows[0]).toMatchObject({ usdPerJob: 0, failedUsdPct: null });
+    expect(rows[1]).toMatchObject({ usdPerJob: 2, failedUsdPct: 25 });
+  });
+
+  it("accepts more jobs at the usual cost and failed-dollar share", () => {
+    const rows = computeHours({ job: [...baseline, job(1, 1), job(1, 1), job(1, 1)] }, 25, now);
+    const checks = checkHours(rows);
+    for (const key of ["estUsd", "failedUsd", "usdPerJob", "failedUsdPct"]) {
+      expect(checks.find(v => v.key === key)?.status).toBe("ok");
+    }
+  });
+
+  it("flags doubled per-job cost even when fewer jobs keep total spend flat", () => {
+    const rows = computeHours({ job: [...baseline, ...baseline, job(1, 2)] }, 25, now);
+    expect(checkHours(rows).find(v => v.key === "usdPerJob")).toMatchObject({
+      recent: 2, median24: 1, samples: 4, status: "regressed",
+    });
   });
 
   it("keeps the two Pacific fall-back hours distinct and skips the spring gap", () => {

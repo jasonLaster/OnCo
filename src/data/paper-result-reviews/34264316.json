@@ -1,0 +1,40 @@
+{
+  "pmid": "34264316",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Nivolumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab",
+      "evidence": "Of 275 enrolled patients, 252 (mean age, 67.5 years [range 41.8-90.3 years]; 169 men [67%]; 206 White patients [82%]) were deemed eligible (125 randomized to nivolumab/ipilimumab and 127 to nivolumab)."
+    },
+    "Nivolumab plus ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab/ipilimumab",
+      "evidence": "Of 275 enrolled patients, 252 (mean age, 67.5 years [range 41.8-90.3 years]; 169 men [67%]; 206 White patients [82%]) were deemed eligible (125 randomized to nivolumab/ipilimumab and 127 to nivolumab)."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher treatment-related fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 and higher treatment-related events in patients receiving nivolumab plus ipilimumab or nivolumab alone included fatigue (11 of 124 [8.9%] and 7 of 123 [5.7%], respectively) and pneumonitis (9 of 124 [7.3%] and 6 of 123 [4.9%], respectively)."
+    },
+    "Grade 3 or higher treatment-related pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 and higher treatment-related events in patients receiving nivolumab plus ipilimumab or nivolumab alone included fatigue (11 of 124 [8.9%] and 7 of 123 [5.7%], respectively) and pneumonitis (9 of 124 [7.3%] and 6 of 123 [4.9%], respectively)."
+    },
+    "Treatment-related death": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Treatment-related deaths occurred in 3 of 124 patients (2.4%) who received nivolumab plus ipilimumab (dyspnea, respiratory failure, or death not otherwise specified) and in 1 of 123 patients (0.8%) who received nivolumab alone (pneumonitis)."
+    },
+    "Treatment discontinuation because of toxic effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "A total of 50 patients (20%) discontinued due to toxic effects (31 of 124 [25%] in the nivolumab plus ipilimumab group and 19 of 123 [15%] in the nivolumab group)."
+    }
+  }
+}

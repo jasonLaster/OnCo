@@ -1,0 +1,35 @@
+{
+  "pmid": "28438473",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Bevacizumab plus carboplatin and paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "the same chemotherapy regimen plus bevacizumab",
+      "evidence": "Patients were randomly assigned (1:1) to standard chemotherapy (six 3-weekly cycles of paclitaxel [175 mg/m 2 of body surface area] and carboplatin [area under the curve 5]) or the same chemotherapy regimen plus bevacizumab (15 mg/kg of bodyweight) every 3 weeks and continued as maintenance every 3 weeks until disease progression or unacceptable toxicity."
+    },
+    "Carboplatin and paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "standard chemotherapy",
+      "evidence": "Patients were randomly assigned (1:1) to standard chemotherapy (six 3-weekly cycles of paclitaxel [175 mg/m 2 of body surface area] and carboplatin [area under the curve 5]) or the same chemotherapy regimen plus bevacizumab (15 mg/kg of bodyweight) every 3 weeks and continued as maintenance every 3 weeks until disease progression or unacceptable toxicity."
+    },
+    "Chemotherapy": {
+      "decision": "same-as",
+      "sameAs": "Carboplatin and paclitaxel",
+      "evidence": "Patients were randomly assigned (1:1) to standard chemotherapy (six 3-weekly cycles of paclitaxel [175 mg/m 2 of body surface area] and carboplatin [area under the curve 5]) or the same chemotherapy regimen plus bevacizumab (15 mg/kg of bodyweight) every 3 weeks and continued as maintenance every 3 weeks until disease progression or unacceptable toxicity."
+    },
+    "Chemotherapy plus bevacizumab": {
+      "decision": "same-as",
+      "sameAs": "Bevacizumab plus carboplatin and paclitaxel",
+      "evidence": "Patients were randomly assigned (1:1) to standard chemotherapy (six 3-weekly cycles of paclitaxel [175 mg/m 2 of body surface area] and carboplatin [area under the curve 5]) or the same chemotherapy regimen plus bevacizumab (15 mg/kg of bodyweight) every 3 weeks and continued as maintenance every 3 weeks until disease progression or unacceptable toxicity."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or worse hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the safety population (all patients who initiated treatment), 317 (96%) of 325 patients in the chemotherapy plus bevacizumab group had at least one grade 3 or worse adverse event compared with 282 (86%) of 332 in the chemotherapy group; the most frequently reported of these in the chemotherapy plus bevacizumab group compared with the chemotherapy group were hypertension (39 [12%] vs two [1%]), fatigue (27 [8%] vs eight [2%]), and proteinuria (27 [8%] vs none)."
+    }
+  }
+}

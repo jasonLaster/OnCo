@@ -1,0 +1,45 @@
+{
+  "pmid": "24552320",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Cisplatin plus paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "cisplatin-paclitaxel",
+      "evidence": "Using a 2-by-2 factorial design, we randomly assigned 452 patients to chemotherapy with or without bevacizumab at a dose of 15 mg per kilogram of body weight. Chemotherapy consisted of cisplatin at a dose of 50 mg per square meter of body-surface area, plus paclitaxel at a dose of 135 or 175 mg per square meter or topotecan at a dose of 0.75 mg per square meter on days 1 to 3, plus paclitaxel at a dose of 175 mg per square meter on day 1."
+    },
+    "Topotecan plus paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "topotecan-paclitaxel",
+      "evidence": "Using a 2-by-2 factorial design, we randomly assigned 452 patients to chemotherapy with or without bevacizumab at a dose of 15 mg per kilogram of body weight. Chemotherapy consisted of cisplatin at a dose of 50 mg per square meter of body-surface area, plus paclitaxel at a dose of 135 or 175 mg per square meter or topotecan at a dose of 0.75 mg per square meter on days 1 to 3, plus paclitaxel at a dose of 175 mg per square meter on day 1."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher gastrointestinal or genitourinary fistula": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Gastrointestinal or genitourinary fistulas of grade 3 or higher were significantly increased with the bevacizumab-containing regimens"
+    },
+    "Grade 2 or higher hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension (grade ≥2)‡ 4 (2) 54 (25) 17.50 (6.23–67.50) <0.001"
+    },
+    "Grade 4 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia (grade ≥4) 57 (26) 78 (35) 1.56 (1.02–2.40) 0.04"
+    },
+    "Grade 3 or higher febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia (grade ≥3) 12 (5) 12 (5) 1.00 (0.40–2.48) 1.00"
+    },
+    "Grade 3 or higher thromboembolism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thromboembolism (grade ≥3) 3 (1) 18 (8) 6.42 (1.83–34.4) 0.001"
+    }
+  }
+}

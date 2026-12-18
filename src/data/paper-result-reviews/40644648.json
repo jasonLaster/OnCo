@@ -1,0 +1,48 @@
+{
+  "pmid": "40644648",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Avutometinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "oral avutometinib 4.0 mg two times per week monotherapy",
+      "evidence": "In this phase II, open-label study, patients with recurrent, measurable LGSOC after ≥1 line of platinum chemotherapy were stratified by tumor Kirsten rat sarcoma virus homolog ( KRAS ) mutation status and randomly assigned to oral avutometinib 4.0 mg two times per week monotherapy or avutometinib 3.2 mg two times per week in combination with oral defactinib 200 mg two times per day."
+    },
+    "Avutometinib plus defactinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "avutometinib 3.2 mg two times per week in combination with oral defactinib 200 mg two times per day",
+      "evidence": "In this phase II, open-label study, patients with recurrent, measurable LGSOC after ≥1 line of platinum chemotherapy were stratified by tumor Kirsten rat sarcoma virus homolog ( KRAS ) mutation status and randomly assigned to oral avutometinib 4.0 mg two times per week monotherapy or avutometinib 3.2 mg two times per week in combination with oral defactinib 200 mg two times per day."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher treatment-related raised creatine phosphokinase": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Increased blood CPK 69 (60) 28 (24) 40 (57) 17 (24)"
+    },
+    "Grade 3 or higher treatment-related diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea 67 (58) 9 (8) 46 (66) 7 (10)"
+    },
+    "Grade 3 or higher treatment-related anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia 26 (23) 6 (5) 17 (24) 7 (10)"
+    },
+    "Grade 3 or higher treatment-related acne-like rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dermatitis acneiform 39 (34) 5 (4) 28 (40) 7 (10)"
+    },
+    "Dose holds and reductions for treatment-related adverse events": {
+      "decision": "none"
+    },
+    "Deaths on treatment or within 30 days of stopping": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "There were five deaths in the combination group (on treatment or within 30 days of discontinuation): one each with GI hemorrhage, intestinal obstruction, and large intestine perforation and 2 with disease progression; none were considered by the investigator to be related to study treatment."
+    }
+  }
+}

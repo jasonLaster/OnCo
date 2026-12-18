@@ -1,0 +1,45 @@
+{
+  "pmid": "42407012",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Polatuzumab vedotin + R-GemOx": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Pola-R-GemOx",
+      "evidence": "Following a Pola-R-GemOx safety run-in (n = 15), patients with R/R DLBCL (not otherwise specified or transformed indolent lymphoma) ineligible for autologous stem cell transplant were randomly assigned 1:1 to receive Pola-R-GemOx or R-GemOx alone every 21 days for up to eight cycles."
+    },
+    "R-GemOx": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "R-GemOx",
+      "evidence": "Following a Pola-R-GemOx safety run-in (n = 15), patients with R/R DLBCL (not otherwise specified or transformed indolent lymphoma) ineligible for autologous stem cell transplant were randomly assigned 1:1 to receive Pola-R-GemOx or R-GemOx alone every 21 days for up to eight cycles."
+    }
+  },
+  "endpoints": {
+    "Any grade 3 or 4 adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "All-causality treatment-emergent AEs of any grade and grade 3/4 occurred in 125 (97.7%) and 73 (57.0%) patients, respectively, receiving Pola-R-GemOx and R-GemOx in 117 (93.6%) and 73 (58.4%) patients, respectively."
+    },
+    "Grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia (any grade) was observed in 68 (53.1%) patients in the Pola-R-GemOx arm versus 51 (40.8%) patients in the R-GemOx arm (grade 3/4: n = 44 [34.4%] v n = 33 [26.4%])."
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rates of neutropenia (any grade) were similar in both arms (Pola-R-GemOx, n = 53 [41.4%] v R-GemOx, n = 52 [41.6%] patients; grade 3/4: n = 43 [33.6%] v n = 38 [30.4%])"
+    },
+    "Peripheral neuropathy, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Peripheral neuropathy was more commonly reported in patients receiving Pola-R-GemOx, occurring in 73 (57.0%) patients versus 36 (28.8%) patients with R-GemOx."
+    },
+    "Discontinuation of at least one study drug because of adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "In the R-GemOx arm, AEs led to the discontinuation of at least one study drug in 10 (8.0%) patients; conversely, in the Pola-R-GemOx arm, 30 (23.4%) patients discontinued a study drug due to toxicity."
+    }
+  }
+}

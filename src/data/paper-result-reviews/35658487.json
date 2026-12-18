@@ -13,6 +13,9 @@
       "record": "athena-mono",
       "arm": "Oral placebo plus intravenous placebo",
       "evidence": "Within 8 weeks of day 1 of their last cycle of chemotherapy, patients were randomly assigned 4:1 to oral rucaparib + intravenous (IV) placebo or oral placebo + IV placebo."
+    },
+    "ITT population, rucaparib and placebo groups together": {
+      "decision": "not-an-arm"
     }
   },
   "endpoints": {
@@ -20,6 +23,26 @@
       "decision": "canonical",
       "canonical": "pfs",
       "evidence": "The primary end point of investigator-assessed progression-free survival was assessed in a step-down procedure, first in the HRD population (BRCA-mutant or BRCA wild-type/loss of heterozygosity high tumor), and then in the intent-to-treat population."
+    },
+    "Any grade 3 or higher treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "TEAEs of grade ≥ 3 were reported in 257 (60.5%) patients in the rucaparib group and 25 (22.7%) in the placebo group"
+    },
+    "Myelodysplastic syndrome or acute myeloid leukaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "MDS and AML were reported in two patients in the rucaparib group (one MDS during treatment [0.2%] and one AML during long-term follow-up [0.2%]; additional details in the Data Supplement) and no patients in the placebo group."
+    },
+    "Grade 3 or higher treatment-emergent hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥ 3 TEAE reported in the placebo group was hypertension, reported in four (3.6%) patients with placebo and seven (1.6%) patients with rucaparib."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "A TEAE of any grade occurred in 411 (96.7%) patients in the rucaparib group and 102 (92.7%) in the placebo group (Table 3)."
     }
   }
 }

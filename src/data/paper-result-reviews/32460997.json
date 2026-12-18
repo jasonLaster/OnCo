@@ -1,0 +1,24 @@
+{
+  "pmid": "32460997",
+  "reviewedBy": "gpt-6.3-astra",
+  "endpoints": {
+    "Treatment failure": {
+      "decision": "none"
+    },
+    "Alive at analysis": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "At the time of analysis all patients in this study are alive and 79% and 88% met the criteria for a complete response on the actinomycin-D and methotrexate arms respectively (Table 2)."
+    },
+    "Mucositis, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Considering all grades of toxicity reveals that mouth sores (mucositis), and eye disorders (mostly related to watering and dry eye) were significantly more common in the MTX arm (p = 0.001 and 0.01 respectively)."
+    },
+    "Eye disorders, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Considering all grades of toxicity reveals that mouth sores (mucositis), and eye disorders (mostly related to watering and dry eye) were significantly more common in the MTX arm (p = 0.001 and 0.01 respectively)."
+    }
+  }
+}

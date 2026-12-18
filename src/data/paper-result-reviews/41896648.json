@@ -1,0 +1,40 @@
+{
+  "pmid": "41896648",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Docetaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "docetaxel",
+      "evidence": "Patients with sqNSCLC were randomized (1:1) to gotistobart (6 mg kg -1 with two 10 mg kg -1 loading doses every 3 weeks (N = 45)) or docetaxel (75 mg m - 2 every 3 weeks (N = 42))."
+    },
+    "Gotistobart": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "gotistobart",
+      "evidence": "Patients with sqNSCLC were randomized (1:1) to gotistobart (6 mg kg -1 with two 10 mg kg -1 loading doses every 3 weeks (N = 45)) or docetaxel (75 mg m - 2 every 3 weeks (N = 42))."
+    }
+  },
+  "endpoints": {
+    "Treatment-related diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea 13 (28.9) 2 (4.4) 4 (9.8) 0"
+    },
+    "Treatment-related anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia 7 (15.6) 0 15 (36.6) 1 (2.4)"
+    },
+    "Treatment-related decrease in neutrophil count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased neutrophil count 5 (11.1) 0 10 (24.4) 10 (24.4)"
+    },
+    "Treatment-related colitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Colitis 5 (11.1) 4 (8.9) 0 0"
+    }
+  }
+}

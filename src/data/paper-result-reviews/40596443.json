@@ -1,0 +1,80 @@
+{
+  "pmid": "40596443",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "SBSB and SBSA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "SBSB and SBSD": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "SBSB and SBSC": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "B cells": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Naive T cells": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Memory T cells": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Blood stem and progenitor cells": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Monocytes": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    }
+  },
+  "endpoints": {
+    "Exposure to multiple chemotherapy agents": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "exposed to multiple chemotherapy classes and multiple members of each class"
+    },
+    "Exposure to local radiotherapy": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Seven patients had also received localized radiotherapy"
+    },
+    "Prior exposure to alkylating agents": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "chemotherapy treatment (1, platinum agents; 2, alkylating agents; 3, antimetabolites; 4, topoisomerase I inhibitors; 5, topoisomerase II inhibitors; 6, vinca alkaloids; 7, cytotoxic antibiotics)"
+    },
+    "Prior exposure to platinum agents": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "chemotherapy treatment (1, platinum agents; 2, alkylating agents; 3, antimetabolites; 4, topoisomerase I inhibitors; 5, topoisomerase II inhibitors; 6, vinca alkaloids; 7, cytotoxic antibiotics)"
+    },
+    "Prior exposure to antimetabolites": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "chemotherapy treatment (1, platinum agents; 2, alkylating agents; 3, antimetabolites; 4, topoisomerase I inhibitors; 5, topoisomerase II inhibitors; 6, vinca alkaloids; 7, cytotoxic antibiotics)"
+    },
+    "Prior exposure to topoisomerase inhibitors": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "chemotherapy treatment (1, platinum agents; 2, alkylating agents; 3, antimetabolites; 4, topoisomerase I inhibitors; 5, topoisomerase II inhibitors; 6, vinca alkaloids; 7, cytotoxic antibiotics)"
+    },
+    "Prior exposure to vinca alkaloids": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "chemotherapy treatment (1, platinum agents; 2, alkylating agents; 3, antimetabolites; 4, topoisomerase I inhibitors; 5, topoisomerase II inhibitors; 6, vinca alkaloids; 7, cytotoxic antibiotics)"
+    },
+    "Prior exposure to cytotoxic antibiotics": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "chemotherapy treatment (1, platinum agents; 2, alkylating agents; 3, antimetabolites; 4, topoisomerase I inhibitors; 5, topoisomerase II inhibitors; 6, vinca alkaloids; 7, cytotoxic antibiotics)"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "pmid": "32014125",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Hydroxyurea": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "hydroxyurea",
+      "evidence": "Patients were randomly assigned 1:1 to ropeginterferon alfa-2b (subcutaneously every 2 weeks, starting at 100 μg) or hydroxyurea (orally starting at 500 mg/day)."
+    },
+    "Ropeginterferon alfa-2b": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ropeginterferon alfa-2b",
+      "evidence": "Patients were randomly assigned 1:1 to ropeginterferon alfa-2b (subcutaneously every 2 weeks, starting at 100 μg) or hydroxyurea (orally starting at 500 mg/day)."
+    }
+  },
+  "endpoints": {
+    "Complete haematological response with normal spleen size at 12 months": {
+      "decision": "none"
+    },
+    "Complete haematological response with improved disease burden at 36 months": {
+      "decision": "none"
+    },
+    "Complete haematological response without the spleen criterion at 36 months": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "Complete haematological response without the spleen criterion in the ropeginterferon alfa-2b group versus standard therapy group"
+    },
+    "Complete haematological response without the spleen criterion at 12 months": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "Complete haematological response without the spleen criterion in the ropeginterferon alfa-2b group versus standard therapy group"
+    }
+  }
+}

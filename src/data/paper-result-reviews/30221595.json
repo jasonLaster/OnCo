@@ -1,0 +1,35 @@
+{
+  "pmid": "30221595",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Aspirin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "aspirin",
+      "evidence": "Participants were randomly assigned to receive 100 mg of enteric-coated aspirin or placebo."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Participants were randomly assigned to receive 100 mg of enteric-coated aspirin or placebo."
+    }
+  },
+  "endpoints": {
+    "Fatal major haemorrhage including haemorrhagic stroke": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "cardiovascular disease (including ischemic stroke) in 19.3%, and major hemorrhage (including hemorrhagic stroke) in 5.0%"
+    },
+    "Death from ovarian or endometrial cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "The risk of cancer-related death was 6.7 events per 1000 person-years in the aspirin group and 5.1 events per 1000 person-years in the placebo group"
+    },
+    "Death from melanoma": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "The risk of cancer-related death was 6.7 events per 1000 person-years in the aspirin group and 5.1 events per 1000 person-years in the placebo group"
+    }
+  }
+}

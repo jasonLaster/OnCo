@@ -1,0 +1,40 @@
+{
+  "pmid": "35419607",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Nivolumab with radiation": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NIVO + RT",
+      "evidence": "randomized 1:1 to receive NIVO + RT or TMZ + RT."
+    },
+    "Nivolumab with radiotherapy": {
+      "decision": "same-as",
+      "sameAs": "Nivolumab with radiation",
+      "evidence": "randomized 1:1 to receive NIVO + RT or TMZ + RT."
+    },
+    "Radiotherapy plus temozolomide": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "TMZ + RT",
+      "evidence": "randomized 1:1 to receive NIVO + RT or TMZ + RT."
+    },
+    "Temozolomide with radiotherapy": {
+      "decision": "same-as",
+      "sameAs": "Radiotherapy plus temozolomide",
+      "evidence": "randomized 1:1 to receive NIVO + RT or TMZ + RT."
+    }
+  },
+  "endpoints": {
+    "Treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Three treatment-related deaths were reported in the nivolumab arm due to vasogenic cerebral edema, sudden death, and respiratory failure (1 each); no treatment-related deaths were reported in the temozolomide arm."
+    },
+    "Grade 3 or 4 neurological treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neurological TRAEs occurred in 16.5% (grade 3/4, 1.8%) of patients treated with NIVO + RT and 9.5% (grade 3/4, 0%) of patients treated with TMZ + RT."
+    }
+  }
+}

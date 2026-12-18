@@ -1,0 +1,56 @@
+{
+  "pmid": "41862707",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Cytology samples": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Surgical specimens or biopsies": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "50-gene panel (simulated)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "523-gene panel (simulated)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Known primary tumour": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Cancer of unknown primary": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    }
+  },
+  "endpoints": {
+    "Successful diagnostic WGS report": {
+      "decision": "none"
+    },
+    "Successful diagnostic WGS report by sample type": {
+      "decision": "none"
+    },
+    "Turnaround time from sample reception at the sequencing facility to reporting": {
+      "decision": "none"
+    },
+    "Started a biomarker-informed reimbursed treatment": {
+      "decision": "none"
+    },
+    "Started a biomarker-informed experimental treatment": {
+      "decision": "none"
+    },
+    "Confident tissue-of-origin prediction, cancer of unknown primary": {
+      "decision": "none"
+    },
+    "Definitive tumour-type diagnosis after WGS, cancer of unknown primary": {
+      "decision": "none"
+    },
+    "Clinically relevant WGS result (reimbursed-treatment biomarker, diagnostic solution or improvement, or germline variant)": {
+      "decision": "none"
+    }
+  }
+}

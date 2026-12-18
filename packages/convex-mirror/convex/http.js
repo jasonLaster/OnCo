@@ -8,12 +8,19 @@ const hash = async text => {
 };
 
 // Never expose generic Convex function dispatch, deployment credentials or download URLs.
+// ONCO_OPS_TOKEN opens only the operations the ops CLI needs: feedback and aggregate
+// telemetry. Agents on any machine can hold it without holding the mirror's own token.
+const OPS = new Set(["opsDashboard", "opsList", "submit", "setStatus", "ingest", "restore"]);
+async function holds(request, name) {
+  const token = process.env[name];
+  return !!token && token.length >= 32 && await hash(request.headers.get("authorization") ?? "") === await hash("Bearer " + token);
+}
+
 router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, request) => {
-  const token = process.env.ONCO_MIRROR_TOKEN;
-  if (!token || token.length < 32 || await hash(request.headers.get("authorization") ?? "") !== await hash("Bearer " + token)) {
-    return new Response(null, {status:401});
-  }
+  const full = await holds(request, "ONCO_MIRROR_TOKEN");
+  if (!full && !await holds(request, "ONCO_OPS_TOKEN")) return new Response(null, {status:401});
   const {op, args} = await request.json();
+  if (!full && !OPS.has(op)) return new Response(null, {status:403});
   if (op === "opsDashboard") return Response.json(await ctx.runQuery(anyApi.ops.dashboard, args));
   if (op === "opsList") return Response.json(await ctx.runQuery(anyApi.ops.list, args));
   if (["submit", "setStatus", "ingest", "restore"].includes(op)) {

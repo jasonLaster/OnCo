@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
+import { getFunctionName } from "convex/server";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import fixture from "../../../public/ops-dashboard.json";
 import * as convexOps from "../convex/ops.js";
+import router from "../convex/http.js";
 import { atomicJson, config, encode, HttpError, pending, type Client } from "./mirror";
 import {
   billingRows, clean, deliver, enqueueStamped, exportJobs, feedbackList, importQueues, ingest, listFeedback, localDashboard,
@@ -444,4 +446,35 @@ test("the restore mutation keeps dates and history, scrubs text, counts once and
     await expect(restoreHandler(ctx, { item: bad, events: [] })).rejects.toThrow("Invalid feedback");
   }
   await expect(restoreHandler(ctx, { item, events: [{ eventId: "short", at, status: "open" }] })).rejects.toThrow("Invalid feedback");
+});
+
+test("the ops token opens the ops operations and nothing else on the mirror route", async () => {
+  const saved = { mirror: process.env.ONCO_MIRROR_TOKEN, ops: process.env.ONCO_OPS_TOKEN };
+  const handler = (router.lookup("/mirror", "POST")![0] as unknown as { _handler: (ctx: unknown, request: Request) => Promise<Response> })._handler;
+  const run = async (ref: unknown) => getFunctionName(ref as Parameters<typeof getFunctionName>[0]);
+  const request = (authorization: string, op: string) => handler({ runQuery: run, runMutation: run },
+    new Request("http://localhost/mirror", { method: "POST", headers: { authorization }, body: JSON.stringify({ op, args: {} }) }));
+  try {
+    process.env.ONCO_MIRROR_TOKEN = "m".repeat(40);
+    process.env.ONCO_OPS_TOKEN = "o".repeat(40);
+    for (const [op, fn] of [["opsList", "ops:list"], ["opsDashboard", "ops:dashboard"], ["submit", "ops:submit"],
+      ["setStatus", "ops:setStatus"], ["ingest", "ops:ingest"], ["restore", "ops:restore"]]) {
+      expect(await (await request("Bearer " + "o".repeat(40), op)).json()).toBe(fn);
+      expect(await (await request("Bearer " + "m".repeat(40), op)).json()).toBe(fn);
+    }
+    for (const op of ["ledgerAppend", "put", "explorerUpsertClaims", "articleUpsert"]) {
+      expect((await request("Bearer " + "o".repeat(40), op)).status).toBe(403);
+    }
+    expect((await request("Bearer " + "x".repeat(40), "opsList")).status).toBe(401);
+    expect((await request("", "opsList")).status).toBe(401);
+    process.env.ONCO_OPS_TOKEN = "short";
+    expect((await request("Bearer short", "opsList")).status).toBe(401);
+    delete process.env.ONCO_OPS_TOKEN;
+    expect((await request("Bearer " + "o".repeat(40), "opsList")).status).toBe(401);
+  } finally {
+    for (const [key, value] of [["ONCO_MIRROR_TOKEN", saved.mirror], ["ONCO_OPS_TOKEN", saved.ops]] as const) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
 });

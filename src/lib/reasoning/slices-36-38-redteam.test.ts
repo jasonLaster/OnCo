@@ -1,3 +1,4 @@
+import { measureCheck } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import batch from "@/data/paper-results-wave13b-2026-12.json";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
@@ -137,8 +138,11 @@ describe("Treatment evidence for metastatic colorectal cancer, AML, MDS and SCLC
       expect(g.doubts(c).filter(d => !d.advisory && d.status === "open" &&
         c.evidence.find(l => l.result === d.on.result)?.inference.startsWith("randomized")), c.id).toEqual([]);
     }
-    expect(auditContradictions(g, decisionModels, REGULATORY_RECORDS, corpus).findings.filter(f => f.category === "dual-side-claim")).toEqual([]);
-    expect(auditLineage(g, decisionModels, DECISION_TOOLS, lineageCorpus(), { regulatory: REGULATORY_RECORDS }).broken).toEqual([]);
-    expect(runFreshnessRatchet(g, corpus)).toMatchObject({ stale: 0, mixed: 0 });
+    const variant = "Slices 36–38 regression test";
+    const review = measureCheck("audit-contradictions", variant, () => auditContradictions(g, decisionModels, REGULATORY_RECORDS, corpus));
+    expect(review.findings.filter(f => f.category === "dual-side-claim")).toEqual([]);
+    const audit = measureCheck("trace-lineage", variant, () => auditLineage(g, decisionModels, DECISION_TOOLS, lineageCorpus(), { regulatory: REGULATORY_RECORDS }));
+    expect(audit.broken).toEqual([]);
+    expect(measureCheck("check-freshness-ratchet", variant, () => runFreshnessRatchet(g, corpus))).toMatchObject({ stale: 0, mixed: 0 });
   });
 });

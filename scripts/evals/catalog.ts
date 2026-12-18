@@ -7,6 +7,8 @@ export type Suite = {
 
 const steps = "scripts/reasoning/";
 const lib = "src/lib/reasoning/";
+export const lineageBuild = "scripts/build-lineage-api.ts";
+export const lineageVariant = "Static API build";
 const suite = (id: string, name: string, family: string, description: string, entry: string, files: string[] = [], restricted = false): Suite =>
   ({ id, name, family, description, entry, files: [entry, ...files], restricted });
 const sharedAsk = (id: string) => {
@@ -51,7 +53,9 @@ export const suites: Suite[] = [
   suite("verify-fulltext-spans", "Full-text spans", "Evidence", "Checks whether quotations occur at their stated source locations in selected papers.",
     steps + "verify-fulltext-spans.ts", [steps + "verify-fulltext-spans.test.ts", steps + "jats-text.ts",
       steps + "result-locator.ts", steps + "supplements.ts"]),
-  suite("trace-lineage", "Evidence lineage", "Evidence", "Traces claims, options, inputs and tool cards to primary sources and counts broken links.", steps + "trace-lineage.ts"),
+  suite("trace-lineage", "Evidence lineage", "Evidence", "Traces claims, options, inputs and tool cards to primary sources and counts broken links.",
+    steps + "trace-lineage.ts", [lineageBuild, lib + "lineage.ts", lib + "lineage-export.ts",
+      lib + "lineage.test.ts", lib + "slices-36-38-redteam.test.ts"]),
   suite("check-freshness-ratchet", "Trial prose freshness", "Evidence", "Compares trial summaries with the latest result. The expanded audit is advisory unless selected.",
     steps + "check-freshness-ratchet.ts", [lib + "trial-outcomes.ts"]),
   suite("reasoning", "Reasoning composite", "Reasoning", "Multi-axis check of the argument graph, including bias, tumour board, tool safety and surface stress tests.",

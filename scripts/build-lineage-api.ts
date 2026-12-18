@@ -6,6 +6,7 @@
  *
  *   npx tsx scripts/build-lineage-api.ts
  */
+import { recordEval } from "./evals/capture";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { lineageApiFiles, type ApiLineageIndex } from "../src/lib/reasoning/lineage-export";
@@ -31,4 +32,5 @@ console.log(
   `lineage api: ${bundles.length} files, ${kb(bundles.reduce((n, [, b]) => n + b, 0))} in all, largest ${largest} ${kb(largestBytes)}; ` +
   `${audit.claims.reachingPrimary}/${audit.claims.total} claims reach a raw source, ${audit.broken.length} broken hops`,
 );
-if (audit.broken.length) process.exit(1);
+recordEval(audit);
+if (audit.broken.length) process.exitCode = 1;

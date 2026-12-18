@@ -7,13 +7,13 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { byEntry, byId, suites } from "./catalog";
+import { byEntry, byId, lineageBuild, lineageVariant, suites } from "./catalog";
 import { accessReport } from "./github";
 import { jobResults } from "./ci-history";
 import { canonical } from "../../packages/convex-mirror/convex/lib/canonical.js";
 import { parseChecks, testOwners } from "./checks";
 import { indirectReport, snapshotScore, spanReceipts, studies } from "./history";
-import { parseOutput } from "./logs";
+import { lineageFooter, parseOutput } from "./logs";
 import { bundle, definition, digest, empty, pack, ratio, root, unpack, workflowReference, type Bundle } from "./model";
 import { archivedAnswers, project, safe } from "./score";
 import { restore, rpc, save, type Send } from "./store";
@@ -34,6 +34,7 @@ const key = digest("test-run");
 const meta = { key, at, suite: "v18", source: "command", status: "complete" } as const;
 const job = { id: "trace", name: "tests", at, commit: "1234567", dirty: false };
 const file = "src/lib/reasoning/eval-v18.test.ts";
+const footer = "lineage api: 4 files, 21.1 KB in all, largest slices/example.json 5.2 KB; 42/42 claims reach a raw source, 2 broken hops";
 
 describe("eval catalog and immutable archives", () => {
   it("keeps the published indirect comparison separate from a clinical gate", () => {
@@ -116,6 +117,8 @@ describe("eval catalog and immutable archives", () => {
   it("resolves every authored entry point and private input without a corpus build", () => {
     expect(byId.size).toBe(suites.length);
     expect(byEntry.size).toBe(suites.length);
+    expect(testOwners.get("src/lib/reasoning/lineage.test.ts")).toBe("trace-lineage");
+    expect(testOwners.get("src/lib/reasoning/slices-36-38-redteam.test.ts")).toBe("trace-lineage");
     expect(suites.filter(s => s.restricted).map(s => s.id)).toEqual(["ask-holdout", "cohort-evaluation"]);
     for (const s of suites) {
       expect(readFileSync(join(root, s.entry), "utf8")).toContain("capture");
@@ -248,6 +251,37 @@ describe("source recovery", () => {
   const log = ["OnCo Eval v18", "0/2 passed, 1 known gaps, 1 unexpected failures, 0 stale gaps, 4 ms",
     "2/4 observations hold, 2/2 controls pass, 2/2 probes with every control clean, 0 false alarms",
     "Track A  0/2", "  GAP v18-a 0/1 observations", "  FAIL v18-b 0/1 observations"].join("\n");
+  it("recovers the build's own lineage result even when every claim reaches a source", () => {
+    const a = { repo: "owner/repo", id: 20, attempt: 1, commit: "b".repeat(40) };
+    const line = at + " " + footer;
+    const archive = (text: string) => zipSync({ "1_build.txt": strToU8(text), "build/1_export.txt": strToU8(text) });
+    const result = jobResults(a, archive(line));
+    expect(result.runs).toHaveLength(1);
+    expect(result.runs[0].run).toMatchObject({ suite: "trace-lineage", source: "github", variant: lineageVariant, gate: false,
+      metrics: [{ value: 2, target: 0 }, { value: 42, total: 42 }, { value: 4 }], cases: 0 });
+    expect(JSON.stringify(result)).not.toContain("example.json");
+    expect(jobResults(a, archive(line))).toEqual(result);
+    expect(jobResults(a, archive(line + "\n.github/actions/eval-receipts")).runs).toEqual([]);
+    expect(lineageFooter(footer.replace("2 broken", "0 broken"))?.score.gate).toBe(true);
+    expect(lineageFooter(footer.replace("42/42", "42/41"))).toBeUndefined();
+    expect(lineageFooter(footer + " extra")).toBeUndefined();
+  });
+  it("records build summaries separately from an audit invocation and skips a repeated native receipt", () => {
+    const dir = trace("npm run build:api && npx tsx scripts/reasoning/trace-lineage.ts --audit",
+      footer + "\nOnCo lineage audit: 42 claims\nLineage whole: 0 broken hops.", 1);
+    const rows = readTrace(dir);
+    expect(rows.map(r => r.run.metrics[0].value)).toEqual([2, 0]);
+    expect(new Set(rows.map(r => r.run.key)).size).toBe(2);
+    expect(rows.every(r => r.run.exit === undefined)).toBe(true);
+    const path = join(dir, "pulled", "measure", ".eval-runs");
+    mkdirSync(path, { recursive: true });
+    const native = bundle({ ...meta, suite: "trace-lineage", variant: lineageVariant }, lineageFooter(footer)!.score);
+    writeFileSync(join(path, key + ".json"), JSON.stringify(native));
+    const second = readTrace(dir);
+    expect(second.map(r => r.run.key)).toEqual([key, rows[1].run.key]);
+    expect(readTrace(trace("echo example", footer))).toEqual([]);
+    expect(readTrace(trace("npm run build", "early failure", 1))).toEqual([]);
+  });
   it("preserves a scored failure, and never infers results from a green exit or a short-circuited chain", () => {
     const dir = trace(cmd, log, 1);
     const [reading] = readTrace(dir);
@@ -310,6 +344,26 @@ describe("source recovery", () => {
 });
 
 describe("local delivery and CI", () => {
+  it("captures an unsuccessful static API audit with its original status, cases and inputs", () => {
+    const dir = folder();
+    const report = { claims: { reachingPrimary: 42, total: 42 }, broken: [{ code: "missing", at: "input-1", detail: "Missing source" }] };
+    const code = [
+      "process.argv[1] = " + JSON.stringify(join(root, lineageBuild)),
+      "require(" + JSON.stringify(join(root, "scripts/evals/capture.ts")) + ").recordEval(" + JSON.stringify(report) + ")",
+      "process.exitCode = 1",
+    ].join("; ");
+    const cli = spawnSync(process.execPath, ["--import", pathToFileURL(createRequire(import.meta.url).resolve("tsx")).href, "-e", code],
+      { cwd: dir, encoding: "utf8", env: { ...process.env, ONCO_EVAL_HOME: dir, ONCO_EVAL_CONFIG: join(dir, "missing"),
+        ONCO_EVAL_MODAL: "0", ONCO_EVAL_SITE: "", ONCO_EVAL_TOKEN: "" } });
+    expect(cli.status, cli.stderr).toBe(1);
+    const entries = pending(join(dir, "eval-queue"));
+    expect(entries).toHaveLength(1);
+    const { run, rows, blobs } = entries[0].bundle;
+    expect(run).toMatchObject({ suite: "trace-lineage", variant: lineageVariant, status: "complete", exit: 1, gate: false, cases: 1 });
+    expect(rows[0]).toMatchObject({ id: "missing", group: "input-1", detail: "Missing source" });
+    expect(unpack(blobs.find(b => b.hash === run.report)!)).toEqual(report);
+    expect(run.inputs).toBe(definition(byId.get(run.suite)!).item.version);
+  });
   it("attributes CI invocations only to the matching workflow checkout and attempt", () => {
     const commit = "a".repeat(40);
     const job = { GITHUB_ACTIONS: "true", GITHUB_SHA: commit, GITHUB_REPOSITORY: "owner/repo",

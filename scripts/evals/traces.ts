@@ -2,8 +2,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, basename } from "node:path";
 import { homedir } from "node:os";
 import { parseChecks, queuedChecks, type FileCheck } from "./checks";
-import { byEntry, byId, fixtureCommands } from "./catalog";
-import { parseOutput, type Reading } from "./logs";
+import { byEntry, byId, fixtureCommands, lineageVariant } from "./catalog";
+import { lineageFooter, parseOutput, type Reading } from "./logs";
 import { bundle, digest, empty, type Bundle, type Run } from "./model";
 import { obj, probeMetrics } from "./score";
 
@@ -134,12 +134,26 @@ export function readTrace(dir: string, since = "", checks?: FileCheck[]): Bundle
       // Vitest fixtures does not measure the corpus. Keep only the test-file outcome.
       if (fixtureCommands.has(run.suite) && /\bvitest\b/.test(cmd) && !cmd.includes(byId.get(run.suite)!.entry)) continue;
       out.push({ run: { ...run, source: "modal", commit, dirty, status: run.status === "running" ? "interrupted" : run.status }, rows, blobs });
-      seen.add(run.suite);
+      seen.add(run.suite === "trace-lineage" && run.variant === lineageVariant ? "build-lineage-api" : run.suite);
     }
     const ids = candidates(cmd).filter(id => !seen.has(id));
-    if (!checks && !ids.length && name !== "replay29") continue;
+    const build = !seen.has("build-lineage-api") && /\b(?:build-lineage-api|npm run (?:-s )?(?:build(?::api)?|dev))\b/.test(cmd);
+    if (!checks && !ids.length && !build && name !== "replay29") continue;
     const file = join(dir, "jobs", name + ".log");
     const log = existsSync(file) ? readFileSync(file, "utf8") : "";
+    if (build && log.includes("lineage api: ")) {
+      let ordinal = 0;
+      for (const line of log.split(/\r?\n/)) {
+        const audit = lineageFooter(line);
+        if (!audit) continue;
+        // The same job can contain both the static export and a CLI audit.
+        // Give them independent identities and never inherit the chain's exit.
+        const key = digest([meta.run_id || basename(dir), name, "build-lineage-api", ordinal++].join("\n"));
+        out.push(bundle({ key, suite: "trace-lineage", source: "modal", status: "complete", variant: lineageVariant,
+          at: times.get(name) ?? iso(meta.started), commit, dirty, reference: "Trace " + digest(meta.run_id || basename(dir)).slice(0, 12) },
+        audit.score, audit.data));
+      }
+    }
     if (checks) {
       const native = new Set<string>();
       for (const { check } of queuedChecks(receipts)) {

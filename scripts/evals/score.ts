@@ -254,7 +254,7 @@ export function project(id: string, data: unknown): Score {
     pair(a, "Verbatim figures", obj(r.figures).verbatim, obj(r.figures).total);
     pair(a, "Verified statements", obj(r.statements).hashVerified, obj(r.statements).total);
     if (Array.isArray(r.broken)) score.gate = !r.broken.length;
-    for (const x of list(r.broken)) add({ id: String(x.code), title: safe(x.at), state: "miss", metrics: [] });
+    for (const x of list(r.broken)) add({ id: String(x.code), group: safe(x.at), detail: safe(x.detail), state: "miss", metrics: [] });
   } else if (id === "freshness") {
     value(a, "Overdue critical", r.criticalStale, r.limit);
     numbers(a, r, { total: "Entities" });

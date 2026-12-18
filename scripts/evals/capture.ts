@@ -2,7 +2,7 @@
  * Persist before sending. Capture must never change a command's stdout or exit status. */
 import { mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { byEntry, byId, fixtureCommands, type Suite } from "./catalog";
+import { byEntry, byId, fixtureCommands, lineageBuild, lineageVariant, type Suite } from "./catalog";
 import { bundle, definition, empty, inSandbox, newKey, revision, root, workflowReference, type Bundle, type Run } from "./model";
 import { project, obj, safe } from "./score";
 import { connection, queue, rpc, save } from "./store";
@@ -119,12 +119,16 @@ export function startMeasurement(id: string, mode: string, variant?: string) {
 
 function command() {
   const path = process.argv[1];
-  const suite = path && byEntry.get(relative(root, resolve(path)));
-  if (!suite || (suite.id === "link-sense-audit" && process.argv.includes("--write-floor")) || (suite.id === "trace-lineage" && !process.argv.includes("--audit"))) return;
+  if (!path) return;
+  const entry = relative(root, resolve(path));
+  const build = entry === lineageBuild;
+  const suite = build ? byId.get("trace-lineage") : byEntry.get(entry);
+  if (!suite || (suite.id === "link-sense-audit" && process.argv.includes("--write-floor")) ||
+    (suite.id === "trace-lineage" && !build && !process.argv.includes("--audit"))) return;
   // Keep the test-file outcome without treating injected errors as product scores.
   if (process.env.VITEST && fixtureCommands.has(suite.id)) return;
   if (suite.id === "i18n-coverage" && process.argv.includes("--missing")) return;
-  const run = start(suite, settings(suite));
+  const run = start(suite, build ? { variant: lineageVariant } : settings(suite));
   if (!run) return;
   process.once("beforeExit", code => void run.flush(code));
   process.once("exit", code => {

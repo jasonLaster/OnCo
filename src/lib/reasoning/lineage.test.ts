@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
@@ -207,7 +208,9 @@ describe("lineage: the premise DAG is cycle-free, and a cycle is caught", () => 
 });
 
 describe("lineage: the audit", () => {
+  const record = testMeasurement("trace-lineage");
   const audit = auditLineage(g, decisionModels, DECISION_TOOLS, lineageCorpus(), { context });
+  record(audit);
 
   it("walks every claim, option, input and card", () => {
     expect(audit.claims.total).toBe(g.claims.size);

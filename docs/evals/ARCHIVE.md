@@ -9,6 +9,7 @@ directly, independently of a catalogue edition or a static site build. It works 
 | Runs, old reports, studies, failures and interruptions | `/evals?view=history` |
 | Published Ask results through a UTC date | `/evals?view=history&suite=benchmark-ask&source=public&through=2026-09-10` |
 | Indirect comparison back-test | `/evals?view=history&suite=indirect-backtest` |
+| Lineage audits from builds, tests and the CLI | `/evals?view=history&suite=trace-lineage` |
 | Vitest file outcomes, including failures before a measurement | `/evals?view=tests` |
 | Historical GitHub Actions test outcomes | `/evals?view=tests&source=github` |
 | A safety evaluation with challenges and controls | `/evals/v18` |
@@ -113,9 +114,17 @@ to avoid counting one command twice.
 
 `--ci-history` reads completed main-branch pushes for the CI workflow. It requests each available
 attempt and parses the consolidated job log in memory. It keeps the timestamps and counts of recognised
-test files and printed freshness measurements. A build can report freshness without enforcing the
-limit. Only a printed check invocation gets a gate result. GitHub timestamps are when output was
-logged. A workflow using native capture instead supplies its own receipts.
+test files, freshness measurements and static API lineage audits. A build can report freshness
+without enforcing the limit. Only a printed freshness check invocation gets that gate result.
+GitHub timestamps are when output was logged. A workflow using native capture supplies its own
+receipts. For the short interval between the uploader and the static lineage integration, recovery
+requires Git to confirm the uninstrumented version of the exporter at the job’s commit.
+
+The static export checks all links, including options and tool cards. Every claim can reach at
+least one source while other links remain broken. A printed lineage summary preserves the two
+counts separately. New reports also store the audit and the failing locations. The slices 36–38
+regression test records each full audit only when the test reaches it. The file’s overall outcome
+appears once under evidence lineage.
 
 Use a private, existing directory outside the checkout for optional `--ci-cache`. A dry run can populate
 it with derived results. Review the totals and repeat without `--dry-run` to import. The cache stores

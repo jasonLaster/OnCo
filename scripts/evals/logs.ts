@@ -5,6 +5,20 @@ import { count, empty, metric, ratio, state, type Case, type Metric, type Score 
 import { askMetrics, consistencyMetrics, obj, probeMetrics, project, safe } from "./score";
 
 export type Reading = { id: string; score: Score; variant?: string; data?: unknown };
+
+// This is the exact footer printed by build-lineage-api.ts. The break count
+// covers all hops. A claim may reach one raw source while another link is broken.
+export function lineageFooter(line: string) {
+  const m = /^lineage api: (\d+) files, \d+\.\d KB in all, largest (?:decisions|slices)\/[\w.-]+\.json \d+\.\d KB; (\d+)\/(\d+) claims reach a raw source, (\d+) broken hops$/.exec(line);
+  if (!m) return;
+  const [files, reachingPrimary, total, broken] = m.slice(1).map(Number);
+  if (![files, reachingPrimary, total, broken].every(Number.isSafeInteger) || !files || !total || reachingPrimary > total) return;
+  return {
+    data: { files, reachingPrimary, total, broken },
+    score: { metrics: [count("Broken links", broken, 0), ratio("claims", reachingPrimary, total), metric("Files", files)],
+      gate: broken === 0, cases: [] },
+  };
+}
 const num = (s: string | undefined) => s === undefined ? undefined : Number(s);
 const fields = (s: string) => Object.fromEntries(Array.from(s.matchAll(/^\s*(\w+):\s*(\d+),?\s*$/gm), m => [m[1], +m[2]]));
 const frac = (a: Metric[], name: string, m: RegExpMatchArray | null) => {

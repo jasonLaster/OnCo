@@ -15,6 +15,13 @@ export function testMeasurement(id: string, variant?: string) {
     uploads.push(record(report, gate));
   };
 }
+// In a chain of assertions start each measurement only once execution reaches it.
+export function measureCheck<T>(id: string, variant: string, evaluate: () => T): T {
+  const record = testMeasurement(id, variant);
+  const result = evaluate();
+  record(result);
+  return result;
+}
 afterAll(async () => {
   // A scorer that threw before returning data is a failed invocation, never a zero.
   await Promise.all([...uploads, ...Array.from(pending, record => record())]);

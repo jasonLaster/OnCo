@@ -6,7 +6,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { unzipSync } from "fflate";
 import { parseChecks, type FileCheck } from "./checks";
-import { bundle, count, digest, metric, type Bundle } from "./model";
+import { lineageBuild, lineageVariant } from "./catalog";
+import { lineageFooter } from "./logs";
+import { bundle, count, digest, metric, root, type Bundle } from "./model";
 import { destination } from "./revisions";
 
 type Attempt = { repo: string; id: number; attempt: number; commit: string };
@@ -15,6 +17,17 @@ const header = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+Z) (.*)$/;
 const deadline = /^freshness: (\d+) stale records and (\d+) past calendar events across (\d+) entities; (\d+) critical \(limit (\d+)\)$/;
 const origin = (a: Attempt) => [a.repo, a.id, a.attempt, a.commit].join("/");
 
+// The receipt uploader landed before the static exporter was instrumented.
+// Only the original exporter (the blob introduced in 8f4ee8dc7) can be
+// recovered from an uploader-enabled job without duplicating a real receipt.
+function legacyExporter(commit: string) {
+  if (!/^[a-f0-9]{40}$/.test(commit)) return false;
+  try {
+    return execFileSync("git", ["rev-parse", "--verify", commit + ":" + lineageBuild],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() === "641ca327c119376bd7acd5f7bbba460ba920ce5f";
+  } catch { return false; }
+}
+
 export function jobResults(a: Attempt, zip: Uint8Array): Evidence {
   const checks: FileCheck[] = [], runs: Bundle[] = [];
   const entries = unzipSync(zip, { filter: file => /^\d+_(?:gates|build|check)\.txt$/.test(file.name) && file.originalSize <= 3000000 });
@@ -22,14 +35,23 @@ export function jobResults(a: Attempt, zip: Uint8Array): Evidence {
     const name = path.replace(/^\d+_/, "").replace(/\.txt$/, "");
     const log = new TextDecoder().decode(bytes).replace(/\u001b\[[\d;]*m/g, "");
     // Once the workflow has native capture, its receipts supersede the printed output.
-    if (log.includes(".github/actions/eval-receipts") || log.includes("onco-eval-results")) continue;
+    const native = log.includes(".github/actions/eval-receipts") || log.includes("onco-eval-results");
+    if (native && !(log.includes("lineage api: ") && legacyExporter(a.commit))) continue;
     const job = { id: origin(a), name, commit: a.commit };
     const workflow = a.repo + " · " + a.id + "/" + a.attempt + " · " + name;
-    let checked = false, ordinal = 0;
+    let checked = false, ordinal = 0, builds = 0;
     for (const line of log.split(/\r?\n/)) {
       const m = header.exec(line);
       if (!m) continue;
       const [, timestamp, text] = m;
+      const exportAudit = lineageFooter(text);
+      if (exportAudit) {
+        const key = digest(["ci", job.id, name, "build-lineage-api", builds++].join("\n"));
+        runs.push(bundle({ key, suite: "trace-lineage", source: "github", at: new Date(timestamp).toISOString(),
+          status: "complete", commit: a.commit, variant: lineageVariant, reference: workflow },
+        exportAudit.score, { workflow, timestamp, ...exportAudit.data }));
+      }
+      if (native) continue;
       if (/^\s*(?:##\[group\]Run )?npx tsx scripts\/freshness\.ts --check\s*$/.test(text)) checked = true;
       if (text.includes(".test.ts (")) {
         for (const row of parseChecks(text, { ...job, at: new Date(timestamp).toISOString() })) {
@@ -77,7 +99,9 @@ export function* ciHistory(repo: string, since: string, checks: FileCheck[], cac
       visited.add(row.id);
       for (let attempt = 1; attempt <= row.run_attempt; attempt++) {
         const a = { repo, id: row.id, attempt, commit: row.head_sha };
-        const path = dir && join(dir, digest(origin(a)) + ".json");
+        // The first cache retained freshness and file checks only. Re-read the
+        // source logs when adding a measurement instead of trusting partial data.
+        const path = dir && join(dir, digest("v2\n" + origin(a)) + ".json");
         let evidence: Evidence;
         if (totals.attempts && totals.attempts % 50 === 0) console.log("CI progress", JSON.stringify(totals));
         totals.attempts++;

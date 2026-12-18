@@ -1,12 +1,114 @@
 {
   "pmid": "33610123",
-  "reviewedBy": "gpt-6.2-sol",
-  "groups": {},
+  "reviewedBy": "gpt-6.2-sol; claude-fable-5-2",
+  "groups": {
+    "Cediranib during chemotherapy then placebo": {
+      "decision": "arm",
+      "record": "nct00532194",
+      "arm": "Chemotherapy with cediranib, then placebo",
+      "evidence": "arm B (concurrent) received daily oral cediranib during chemotherapy then switched to placebo during maintenance"
+    }
+  },
   "endpoints": {
     "Time to first subsequent treatment or death": {
       "decision": "unsure",
       "note": "The result reports TFST, but the available evidence did not establish the article's event definition.",
       "evidence": "Cediranib as a maintenance treatment prolonged the median TFST compared with placebo with a difference in RMST of 5.2 months from 13.2 to 18.5 months. An HR of 0.64 (0.49-0.85) was observed, illustrating that patients on cediranib were delayed going onto a subsequent treatment, LR P value = 0.0014"
+    },
+    "Deaths at final analysis": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "At this point 106/118 (90%) deaths in arm A and 149/164 (91%) in arm C had occurred."
+    },
+    "Restricted mean time to first subsequent treatment or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "the time to first subsequent treatment (TFST) was measured as an exploratory outcome given its emerging clinical relevance",
+      "note": "The article names the outcome and does not say whether death counts as an event."
+    },
+    "On trial drug beyond 12 months": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "On treatment >12 months | 22 (19%) | 31 (18%) | 42 (26%)"
+    },
+    "On trial drug beyond 18 months": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "On treatment >18 months | 6 (5%) | 13 (7%) | 18 (11%)"
+    },
+    "Deaths during follow-up": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "A similar number of deaths occurred (90%:156/174) in arm B (concurrent treatment)"
+    },
+    "On trial drug beyond 24 months": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "On treatment >24 months | 3 (3%) | 4 (2%) | 5 (3%)"
+    },
+    "On trial drug beyond 48 months": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "On treatment >48 months | 0 | 0 | 1 (<1%)"
+    },
+    "Time on trial drug": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "Median time on treatment | 8.2 months | 8.2 months | 7.6 months"
+    },
+    "Never initiated trial treatment": {
+      "decision": "none",
+      "evidence": "Three patients (2.5%) on arm A and six patients (3.7%) on arm C never started any trial treatment."
+    },
+    "Grade 3 fatigue after one year": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 fatigue occurred in 5% of patients (one patient) in arm A but in 14% (six patients) in arm C."
+    },
+    "Grade 2 diarrhoea after one year": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 diarrhoea was reported by 14% (three) of patients in arm A but by 50% (21 patients) in arm C."
+    },
+    "Grade 3 diarrhoea after one year": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 diarrhoea was also more common in patients on cediranib compared with placebo, with 5% (one patient) in arm A versus 24% (10 patients) in arm C."
+    },
+    "Grade 2 nausea after one year": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 nausea was less common in arm A (four patients, 18%) than arm C (11 patients, 26%)."
+    },
+    "Grade 3 nausea after one year": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 nausea was less common in arm A (four patients, 18%) than arm C (11 patients, 26%). This slight increase was also mirrored in grade 3 nausea with 5% (1 patient) versus 10% (four) for patients on cediranib."
+    },
+    "Grade 2 hypertension after one year": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension generally was more common; at grade 2.18% (four patients) versus 38% (16 patients) and grade 3.5% (1 patient) versus 10% (4 patients)."
+    },
+    "Grade 3 hypertension after one year": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension generally was more common; at grade 2.18% (four patients) versus 38% (16 patients) and grade 3.5% (1 patient) versus 10% (4 patients)."
+    },
+    "Grade 4 thrombosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The only incidents of grade 4 or above were experienced by <5% of patients; these were one grade 4 thrombosis and one intra-operative injury, both in arm A."
+    },
+    "Intra-operative injury of grade 4 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The only incidents of grade 4 or above were experienced by <5% of patients; these were one grade 4 thrombosis and one intra-operative injury, both in arm A."
+    },
+    "Stopped for toxicity after one year": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of the 26% (42/164) of patients in arm C who were on trial drug at 1 year, 12% (5/42) stopped due to toxicity rather than progression."
     }
   }
 }

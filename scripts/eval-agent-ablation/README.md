@@ -29,6 +29,12 @@ Run both models at the same clean commit for a paired comparison. A case, limit 
 run as a sample. Each invocation gets a separate Convex record. The [design and sources](../../docs/evals/DECISIONS.md)
 explain the assumptions, scoring and limits. Each complete decision run uses 64 calls to the local Claude CLI.
 
+To rescore the same complete matrix of answers, use
+`bun run scripts/eval-agent-ablation/run.ts --set decisions --from-run KEY`.
+This reads a previous decision report with the configured Convex writer and archives a separate linked regrade.
+It rejects changed prompts, mismatched revisions, incomplete sets, samples, exclusions and invocation failures.
+Regrades make no model calls. Tool counts and response latencies belong to the original answers.
+
 ## Evidence available to each arm
 
 | Arm | Information available |

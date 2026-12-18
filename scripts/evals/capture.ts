@@ -20,6 +20,7 @@ function settings(suite: Suite) {
   const args = process.argv.slice(2);
   const arg = (key: string) => args.includes(key) ? args[args.indexOf(key) + 1] : args.find(a => a.startsWith(key + "="))?.slice(key.length + 1);
   if (suite.id === "agent-ablation" && arg("--set") === "decisions") {
+    if (arg("--from-run")) return { mode: "Decision scenarios · regrade" };
     const armNames = new Set(arg("--arms")?.split(","));
     const partial = !!(args.includes("--limit") || arg("--limit") || arg("--case") || process.env.ONCO_EVAL_SAMPLE === "1" ||
       (armNames.size && !["bare", "paper-rag", "entities", "full-graph"].every(arm => armNames.has(arm))));
@@ -76,6 +77,14 @@ function begin(suite: Suite, options: { mode?: string; variant?: string }) {
     if (suite.id === "ask-retrieval-diag" && obj(data).excluded) base.variant = "Index exclusion";
     if (suite.id === "reasoning") base.variant = safe(obj(data).version);
     if (suite.id === "efficiency" && !custom) base.variant = safe(obj(obj(data).check).wave);
+    if (suite.id === "agent-ablation" && base.mode === "Decision scenarios · regrade") {
+      const replay = obj(data);
+      const model = String(replay.model);
+      if (/^(haiku|sonnet|opus)$/.test(model)) base.variant = model[0].toUpperCase() + model.slice(1);
+      if (typeof replay.replayOf === "string" && /^[a-f0-9]{64}$/.test(replay.replayOf)) base.reference = "Regraded " + replay.replayOf;
+      // Require a common originating checkout as well as a common grader revision when pairing.
+      base.mode += " · " + String(replay.revision).slice(0, 12) + " · " + String(replay.originalInputs).slice(0, 12);
+    }
     if (suite.id === "benchmark-score") {
       base.variant = safe(obj(obj(data).summary).system);
       const replay = safe(obj(data).replayOf);

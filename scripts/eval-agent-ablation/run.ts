@@ -9,7 +9,7 @@ import { z } from "zod";
 import { arms, type Arm } from "./mcp-server";
 import { tasks, type Task } from "./tasks";
 import { decisions, type Decision } from "./decisions";
-import { decisionPrompt, gradeDecision } from "./decision-grader";
+import { decisionPrompt, scoreDecision } from "./decision-grader";
 import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 
 const prompt = "Answer the research question concisely in English. Use the provided evidence tools if available to verify your answer. Distinguish evidence from inference and state uncertainty. Cite only identifiers you can verify. Use PMID or NCT prefixes. Never guess.";
@@ -46,7 +46,7 @@ async function runOne(task: Task | Decision, arm: Arm, model: string, root: stri
   mkdirSync(cwd, { recursive: true, mode: 0o700 });
   const log = join(out, key + ".jsonl");
   const question = "figures" in task ? decisionPrompt(task) : task.question;
-  const grade = (answer: string) => "figures" in task ? gradeDecision(task, answer) : gradeAnswer(task, answer);
+  const grade = (answer: string) => "figures" in task ? scoreDecision(task, answer) : gradeAnswer(task, answer);
   const base = { id: task.id, category: task.category, arm, model, question,
     title: "figures" in task ? task.title : undefined, requireSource: "figures" in task ? !!task.requireSource : undefined };
   // Local Claude login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
@@ -71,10 +71,18 @@ async function runOne(task: Task | Decision, arm: Arm, model: string, root: stri
 
 async function main() {
   const { values: v } = parseArgs({ options: {
-    set: { type: "string", default: "core" }, case: { type: "string" },
+    set: { type: "string", default: "core" }, case: { type: "string" }, "from-run": { type: "string" },
     model: { type: "string", default: "haiku" }, arms: { type: "string", default: arms.join(",") },
     limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
   } });
+  if (v["from-run"]) {
+    if (v.set !== "decisions" || v.case || v.limit || v.out || process.argv.slice(2).some(arg =>
+      /^--(?:model|arms|concurrency)(=|$)/.test(arg))) throw Error("Use --set decisions --from-run KEY by itself");
+    const report = await (await import("./decision-replay")).fromRun(v["from-run"]);
+    recordEval(report);
+    console.log("Regraded", report.results.length, report.model, "answers", report.summary.table.map(t => [t.arm, t.passed]));
+    return;
+  }
   const model = z.enum(["haiku", "sonnet", "opus"]).parse(v.model);
   const selected = [...new Set(v.arms!.split(",").map(a => z.enum(arms).parse(a)))];
   const bank = selectTasks(v.set!, v.case);

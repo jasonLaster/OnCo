@@ -68,3 +68,23 @@ export function gradeDecision(t: Decision, answer: string) {
     overallPass: formatPass && figurePass && caveatPass && trapAvoided && citationPass,
     missingFigures, missingCaveats, traps, invalidCitations };
 }
+
+// Score the fields and the JSON-only instruction separately. Some valid answers
+// show arithmetic before a single final object. Never pick among competing objects
+// or ignore an unverified citation in the surrounding explanation.
+export function scoreDecision(t: Decision, answer: string) {
+  const strict = gradeDecision(t, answer);
+  if (strict.formatPass) return { ...strict, strictPass: strict.overallPass, extraText: false };
+  const start = answer.indexOf("{"), end = answer.lastIndexOf("}");
+  const block = start >= 0 && end > start ? answer.slice(start, end + 1) : "";
+  const outside = answer.slice(0, start) + " " + answer.slice(end + 1);
+  if (!block || /[{}]/.test(outside) || /^\s*\[/.test(answer) || /\]\s*$/.test(answer)) {
+    return { ...strict, strictPass: false, extraText: false };
+  }
+  const content = gradeDecision(t, block);
+  const extraIds = citations(outside).filter(id => !t.requireSource || !t.sources.includes(id));
+  return { ...content, strictPass: false, extraText: content.formatPass,
+    invalidCitations: [...new Set([...content.invalidCitations, ...extraIds])],
+    citationPass: content.citationPass && !extraIds.length,
+    overallPass: content.overallPass && !extraIds.length };
+}

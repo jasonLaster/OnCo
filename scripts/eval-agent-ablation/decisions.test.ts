@@ -1,5 +1,7 @@
 import { decisions, type Decision } from "./decisions";
-import { decisionPrompt, fieldPrompts, gradeDecision } from "./decision-grader";
+import { decisionPrompt, fieldPrompts, gradeDecision, scoreDecision } from "./decision-grader";
+import { replayDecisions } from "./decision-replay";
+import type { Run } from "../evals/model";
 import { selectTasks } from "./run";
 import { summarizeRun } from "./grader";
 import { arms } from "./mcp-server";
@@ -115,4 +117,42 @@ test("the archive counts a matched denominator per topic and arm and keeps raw r
   expect(score.cases.filter(x => x.state === "miss").map(x => x.detail)).toEqual(["Arithmetic (keep)", "Evidence limit (clock)", "Source check"]);
   expect(JSON.stringify(score)).not.toContain("PRIVATE_RESPONSE_SENTINEL");
   expect(JSON.stringify(score)).not.toContain("JSON object");
+});
+
+test("a single final answer has a separate format score, including checks on citations outside it", () => {
+  const t = decisions[0], valid = JSON.stringify(answer(t));
+  expect(scoreDecision(t, valid)).toMatchObject({ overallPass: true, strictPass: true, extraText: false });
+  expect(scoreDecision(t, "Working shown.\n" + valid)).toMatchObject({ overallPass: true, strictPass: false, extraText: true });
+  for (const text of [valid + valid, "{} " + valid, "[" + valid + "]", "PMID 00000000 " + valid, valid + " NCT99999999",
+    "Here are the results 1 2 3", "Calculation " + valid.replace('"gain":3', '"gain":-3')]) {
+    expect(scoreDecision(t, text).overallPass, text.slice(0, 30)).toBe(false);
+  }
+});
+
+test("only complete and identical question matrices can be replayed", () => {
+  const run: Run = { key: "1".repeat(64), source: "command", suite: "agent-ablation", at: "2026-12-18",
+    mode: "Decision scenarios", status: "complete", variant: "Haiku", commit: "f".repeat(40), dirty: false, exit: 0,
+    inputs: "a".repeat(64), report: "b".repeat(64), cases: 64, metrics: [], misses: 0 };
+  const results = decisions.flatMap((t, i) => arms.map(arm => ({ arm, model: "haiku", id: t.id,
+    question: decisionPrompt(t), result: (i || arm !== "bare" ? "" : "Explanation. ") + JSON.stringify(answer(t)),
+    toolCalls: 0, toolErrors: 0, duration_ms: 500 })));
+  const raw = { revision: run.commit, model: "haiku", planned: 64, set: "decisions", results };
+  const replay = replayDecisions(run, raw);
+  expect(replay.replayOf).toBe(run.key);
+  expect(replay.originalInputs).toBe(run.inputs);
+  expect(replay.results.map(row => row.result)).toEqual(results.map(row => row.result));
+  const score = project("agent-ablation", replay);
+  expect(score.metrics.find(m => m.name === "bare")).toMatchObject({ value: 16, total: 16 });
+  expect(score.metrics.find(m => m.name === "Strict · bare")).toMatchObject({ value: 15, total: 16 });
+  expect(score.metrics.find(m => m.name === "Strict · Nipple margin · bare")).toMatchObject({ value: 7, total: 8 });
+  expect(score.metrics.find(m => m.name === "Strict · Adjuvant planning · bare")).toMatchObject({ value: 8, total: 8 });
+  expect(score.cases[0].detail).toBe("Extra text outside JSON");
+  for (const first of [results[1], { ...results[0], question: "Changed" }, { ...results[0], model: "sonnet" },
+    { ...results[0], error: "timed out" }]) {
+    expect(() => replayDecisions(run, { ...raw, results: [first, ...results.slice(1)] })).toThrow();
+  }
+  for (const patch of [{ dirty: true }, { commit: "c".repeat(40) }, { status: "running" as const }, { cases: 63 },
+    { exit: 1 }, { variant: "Sonnet" }, { mode: "Decision scenarios · sample" }, { mode: "Decision scenarios · regrade" }]) {
+    expect(() => replayDecisions({ ...run, ...patch }, raw)).toThrow();
+  }
 });

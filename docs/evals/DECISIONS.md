@@ -64,12 +64,18 @@ Each task requires all its numbers, branch choices and evidence limits, a single
 explanation. Four tasks require a matching primary report or registry identifier. The other twelve use only
 the information given and request an empty source list. The grader checks the presence of an explanation
 but does not judge its reasoning. Review raw answers before drawing conclusions about clinical usefulness.
-Incorrect output format can cause a miss. A model can choose a correct option by chance. A model with tools
+A model can choose a correct option by chance. A model with tools
 can also decline to use them. Tool-call counts and errors accompany each result.
+
+**Answer content** scores one unambiguous structured answer even when it has accompanying prose.
+**Strict format** additionally requires that the answer stand alone, with only an optional JSON code fence.
+Both modes check citations, reject conflicting or duplicate objects and require explicit keyed numbers and
+choices. Neither mode checks every assertion in explanatory prose. The first recorded runs used strict format
+only. The paired regrades keep the original reports and recompute both scores without asking the models again.
 
 Show decision scores separately from the original 24 tasks. The two sets differ in format, source coverage
 and grading. The smaller topic denominators are eight tasks per model and tool set. Each task is run once
-per condition. Differences are descriptive. These are authored probes with public rubrics, not a holdout.
+per condition. Differences are descriptive. These are authored probes with public rubrics. They do not constitute an unseen holdout.
 
 The [Convex archive](ARCHIVE.md) stores versioned inputs, answers, grades and scores. The public view exposes
 the approved synthetic questions, rubric fields, case status and missed checks. Raw model output and answer

@@ -292,7 +292,15 @@ export function project(id: string, data: unknown): Score {
         pair(a, "Arithmetic · " + arm.arm, arm.figurePass, arm.total);
         pair(a, "Decisions · " + arm.arm, arm.caveatPass, arm.total);
         pair(a, "Evidence limits · " + arm.arm, arm.trapAvoided, arm.total);
-        const studies = list(r.results).filter(x => x.arm === arm.arm && x.requireSource === true);
+        const responses = list(r.results).filter(x => x.arm === arm.arm);
+        if (responses.some(x => typeof obj(x.grade).strictPass === "boolean")) {
+          for (const group of ["", "Nipple margin", "Adjuvant planning"]) {
+            const subset = responses.filter(x => !group || x.category === group);
+            if (subset.length) pair(a, "Strict · " + (group ? group + " · " : "") + arm.arm,
+              subset.filter(x => !x.error && obj(x.grade).strictPass === true).length, subset.length);
+          }
+        }
+        const studies = responses.filter(x => x.requireSource === true);
         if (studies.length) pair(a, "Study IDs · " + arm.arm,
           studies.filter(x => !x.error && obj(x.grade).citationPass === true).length, studies.length);
       }
@@ -317,6 +325,8 @@ export function project(id: string, data: unknown): Score {
           grade.trapAvoided === false && "Evidence limit (" + missed("traps") + ")",
           grade.citationPass === false && "Source check",
         ].filter(Boolean);
+        if (grade.extraText === true) fields.push("Extra text outside JSON");
+        if (typeof grade.strictPass === "boolean") pair(metrics, "Strict response", grade.strictPass ? 1 : 0, 1);
         const detail = x.error ? "Invocation failed" : !grade.formatPass ? "Incomplete or malformed response" : fields.join(" · ");
         const group = [safe(x.category), safe(x.arm)].join(" · ");
         add({ id: String(x.id), title: safe(x.title), group, state: state(!x.error && !!grade.overallPass), metrics, detail: safe(detail) });

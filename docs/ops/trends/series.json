@@ -1,0 +1,3824 @@
+{
+ "schema": 1,
+ "note": "UTC days. Dollars are estimates from traces unless billed. Written by the ops trends script, described in the ops README",
+ "days": [
+  {
+   "day": "2026-12-11",
+   "modal": {
+    "jobs": 414,
+    "estUsd": 18.93,
+    "billedUsd": 19.16,
+    "billedCpuUsd": 11.29,
+    "billedMemoryUsd": 7.86,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 0,
+    "unfinishedFloorUsd": 0,
+    "unfinishedCeilingUsd": 0,
+    "baseBuildUsd": 0.066,
+    "accountedUsd": 19,
+    "billedOverAccounted": 1.01,
+    "failedJobs": 87,
+    "failedUsd": 5.34,
+    "failedSharePct": 28.2,
+    "requestedCoreS": 278188,
+    "usedCoreS": 110632,
+    "cpuUtilPct": 39.8,
+    "requestedGibS": 1185277,
+    "rssGibS": 185499,
+    "memUtilPct": 15.7,
+    "memOver90Pct": 0
+   },
+   "runs": 170,
+   "emptyTraceDirs": 2,
+   "wall": {
+    "dedupe": {
+     "jobs": 1,
+     "p50S": 33.4,
+     "p90S": 33.4,
+     "hours": 0.01
+    },
+    "lint": {
+     "jobs": 54,
+     "p50S": 151.7,
+     "p90S": 177.5,
+     "hours": 2.11
+    },
+    "other": {
+     "jobs": 42,
+     "p50S": 92.8,
+     "p90S": 221.9,
+     "hours": 1.31
+    },
+    "typecheck": {
+     "jobs": 80,
+     "p50S": 116,
+     "p90S": 134.5,
+     "hours": 2.52
+    },
+    "validate": {
+     "jobs": 81,
+     "p50S": 22,
+     "p90S": 25.8,
+     "hours": 0.47
+    },
+    "vitest": {
+     "jobs": 156,
+     "p50S": 106.9,
+     "p90S": 242.1,
+     "hours": 5.89
+    }
+   },
+   "tests": {
+    "files": 4107,
+    "slowest": [
+     {
+      "file": "src/app/a11y.test.ts",
+      "runs": 8,
+      "medianS": 158.2,
+      "totalS": 1369
+     },
+     {
+      "file": "src/lib/ask.test.ts",
+      "runs": 8,
+      "medianS": 152.6,
+      "totalS": 1226.1
+     },
+     {
+      "file": "src/app/nested-anchors.test.ts",
+      "runs": 9,
+      "medianS": 108.8,
+      "totalS": 924.5
+     },
+     {
+      "file": "scripts/search-health.test.ts",
+      "runs": 8,
+      "medianS": 98.8,
+      "totalS": 788.9
+     },
+     {
+      "file": "src/lib/record-sections.test.ts",
+      "runs": 8,
+      "medianS": 59.2,
+      "totalS": 447.7
+     }
+    ]
+   },
+   "tokens": null,
+   "tokensByModel": []
+  },
+  {
+   "day": "2026-12-12",
+   "modal": {
+    "jobs": 3136,
+    "estUsd": 154.36,
+    "billedUsd": 186.83,
+    "billedCpuUsd": 111.69,
+    "billedMemoryUsd": 75.13,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 111,
+    "unfinishedFloorUsd": 6.58,
+    "unfinishedCeilingUsd": 26.05,
+    "baseBuildUsd": 0.028,
+    "accountedUsd": 160.97,
+    "billedOverAccounted": 1.16,
+    "failedJobs": 541,
+    "failedUsd": 40.68,
+    "failedSharePct": 26.4,
+    "requestedCoreS": 2312762,
+    "usedCoreS": 696820,
+    "cpuUtilPct": 30.1,
+    "requestedGibS": 9401099,
+    "rssGibS": 1444669,
+    "memUtilPct": 15.4,
+    "memOver90Pct": 0
+   },
+   "runs": 710,
+   "emptyTraceDirs": 3,
+   "wall": {
+    "audit": {
+     "jobs": 113,
+     "p50S": 40.4,
+     "p90S": 136.1,
+     "hours": 1.77
+    },
+    "build": {
+     "jobs": 11,
+     "p50S": 378,
+     "p90S": 3600.1,
+     "hours": 3.46
+    },
+    "dedupe": {
+     "jobs": 15,
+     "p50S": 27.5,
+     "p90S": 38.7,
+     "hours": 0.13
+    },
+    "eval": {
+     "jobs": 372,
+     "p50S": 37.1,
+     "p90S": 267.2,
+     "hours": 10.04
+    },
+    "freshness": {
+     "jobs": 33,
+     "p50S": 26.6,
+     "p90S": 78.4,
+     "hours": 0.42
+    },
+    "lineage": {
+     "jobs": 61,
+     "p50S": 32.2,
+     "p90S": 106,
+     "hours": 1.07
+    },
+    "lint": {
+     "jobs": 594,
+     "p50S": 120.5,
+     "p90S": 181.2,
+     "hours": 20.54
+    },
+    "other": {
+     "jobs": 395,
+     "p50S": 33.7,
+     "p90S": 280.9,
+     "hours": 11.33
+    },
+    "render": {
+     "jobs": 23,
+     "p50S": 62.7,
+     "p90S": 95.1,
+     "hours": 0.38
+    },
+    "spans": {
+     "jobs": 8,
+     "p50S": 65.7,
+     "p90S": 391.2,
+     "hours": 0.29
+    },
+    "typecheck": {
+     "jobs": 411,
+     "p50S": 107.6,
+     "p90S": 144.9,
+     "hours": 12.79
+    },
+    "validate": {
+     "jobs": 386,
+     "p50S": 17.5,
+     "p90S": 23.6,
+     "hours": 1.98
+    },
+    "vitest": {
+     "jobs": 700,
+     "p50S": 116.5,
+     "p90S": 334.3,
+     "hours": 31.41
+    },
+    "yield": {
+     "jobs": 14,
+     "p50S": 26,
+     "p90S": 34.3,
+     "hours": 0.09
+    }
+   },
+   "tests": {
+    "files": 13139,
+    "slowest": [
+     {
+      "file": "src/app/nested-anchors.test.ts",
+      "runs": 24,
+      "medianS": 354.5,
+      "totalS": 8476.2
+     },
+     {
+      "file": "src/app/a11y.test.ts",
+      "runs": 24,
+      "medianS": 212.5,
+      "totalS": 4959.2
+     },
+     {
+      "file": "src/lib/ask.test.ts",
+      "runs": 24,
+      "medianS": 136,
+      "totalS": 3098.1
+     },
+     {
+      "file": "src/lib/reasoning/decision-compiler.test.ts",
+      "runs": 24,
+      "medianS": 103.6,
+      "totalS": 2547.2
+     },
+     {
+      "file": "scripts/search-health.test.ts",
+      "runs": 24,
+      "medianS": 98,
+      "totalS": 2239.7
+     }
+    ]
+   },
+   "tokens": null,
+   "tokensByModel": []
+  },
+  {
+   "day": "2026-12-13",
+   "modal": {
+    "jobs": 4862,
+    "estUsd": 161.74,
+    "billedUsd": 187.91,
+    "billedCpuUsd": 122.75,
+    "billedMemoryUsd": 65.16,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 77,
+    "unfinishedFloorUsd": 3.08,
+    "unfinishedCeilingUsd": 24.39,
+    "baseBuildUsd": 0.025,
+    "accountedUsd": 164.84,
+    "billedOverAccounted": 1.14,
+    "failedJobs": 773,
+    "failedUsd": 39.78,
+    "failedSharePct": 24.6,
+    "requestedCoreS": 2644587,
+    "usedCoreS": 446229,
+    "cpuUtilPct": 16.9,
+    "requestedGibS": 8552106,
+    "rssGibS": 1337464,
+    "memUtilPct": 15.6,
+    "memOver90Pct": 0
+   },
+   "runs": 817,
+   "emptyTraceDirs": 1,
+   "wall": {
+    "audit": {
+     "jobs": 357,
+     "p50S": 30.7,
+     "p90S": 52.8,
+     "hours": 3.62
+    },
+    "build": {
+     "jobs": 2,
+     "p50S": 123.3,
+     "p90S": 145.9,
+     "hours": 0.07
+    },
+    "dedupe": {
+     "jobs": 90,
+     "p50S": 36.5,
+     "p90S": 44.5,
+     "hours": 0.92
+    },
+    "eval": {
+     "jobs": 390,
+     "p50S": 53.5,
+     "p90S": 167.1,
+     "hours": 12.93
+    },
+    "freshness": {
+     "jobs": 309,
+     "p50S": 29.1,
+     "p90S": 43.1,
+     "hours": 2.61
+    },
+    "lineage": {
+     "jobs": 286,
+     "p50S": 51.9,
+     "p90S": 74.5,
+     "hours": 4.11
+    },
+    "lint": {
+     "jobs": 582,
+     "p50S": 46.9,
+     "p90S": 141.6,
+     "hours": 11.77
+    },
+    "other": {
+     "jobs": 556,
+     "p50S": 34.1,
+     "p90S": 118.5,
+     "hours": 9.01
+    },
+    "render": {
+     "jobs": 92,
+     "p50S": 96.8,
+     "p90S": 140.4,
+     "hours": 2.47
+    },
+    "spans": {
+     "jobs": 401,
+     "p50S": 21.4,
+     "p90S": 35.1,
+     "hours": 2.92
+    },
+    "typecheck": {
+     "jobs": 438,
+     "p50S": 132.3,
+     "p90S": 194,
+     "hours": 16.98
+    },
+    "validate": {
+     "jobs": 441,
+     "p50S": 18.1,
+     "p90S": 25.9,
+     "hours": 2.42
+    },
+    "vitest": {
+     "jobs": 754,
+     "p50S": 110.9,
+     "p90S": 175,
+     "hours": 25.76
+    },
+    "yield": {
+     "jobs": 164,
+     "p50S": 25.1,
+     "p90S": 36.4,
+     "hours": 1.18
+    }
+   },
+   "tests": null,
+   "tokens": {
+    "runs": 86,
+    "pools": 83,
+    "verified": 5907,
+    "uncached": 10283856,
+    "cacheRead": 657702056,
+    "output": 1961098,
+    "uncachedPerVerified": 1741,
+    "cacheReadPerVerified": 111343,
+    "outputPerVerified": 332,
+    "commands": 5384,
+    "failedCommandPct": 6,
+    "minutes": 1317.5,
+    "minutesPerPool": 15.9
+   },
+   "tokensByModel": [
+    {
+     "provider": "codex",
+     "model": "gpt-6.3-astra",
+     "runs": 70,
+     "verified": 5907,
+     "uncachedPerVerified": 1223,
+     "cacheReadPerVerified": 75743,
+     "outputPerVerified": 231,
+     "failedCommandPct": 6.4,
+     "minutesPerPool": 13.3
+    },
+    {
+     "provider": "unknown",
+     "model": "gpt-6.3-astra",
+     "runs": 10,
+     "verified": 0,
+     "uncachedPerVerified": null,
+     "cacheReadPerVerified": null,
+     "outputPerVerified": null,
+     "failedCommandPct": 6.6,
+     "minutesPerPool": 16.8
+    },
+    {
+     "provider": "claude",
+     "model": "claude-opus-5-5",
+     "runs": 6,
+     "verified": 0,
+     "uncachedPerVerified": null,
+     "cacheReadPerVerified": null,
+     "outputPerVerified": null,
+     "failedCommandPct": 0.5,
+     "minutesPerPool": 72.6
+    }
+   ]
+  },
+  {
+   "day": "2026-12-14",
+   "modal": {
+    "jobs": 1526,
+    "estUsd": 70.74,
+    "billedUsd": 75.84,
+    "billedCpuUsd": 45.39,
+    "billedMemoryUsd": 30.45,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 31,
+    "unfinishedFloorUsd": 1.5,
+    "unfinishedCeilingUsd": 4.95,
+    "baseBuildUsd": 0.062,
+    "accountedUsd": 72.3,
+    "billedOverAccounted": 1.05,
+    "failedJobs": 156,
+    "failedUsd": 16.69,
+    "failedSharePct": 23.6,
+    "requestedCoreS": 1069562,
+    "usedCoreS": 211618,
+    "cpuUtilPct": 19.8,
+    "requestedGibS": 4253223,
+    "rssGibS": 720028,
+    "memUtilPct": 16.9,
+    "memOver90Pct": 0
+   },
+   "runs": 244,
+   "emptyTraceDirs": 0,
+   "wall": {
+    "audit": {
+     "jobs": 275,
+     "p50S": 41.8,
+     "p90S": 73.8,
+     "hours": 3.48
+    },
+    "dedupe": {
+     "jobs": 33,
+     "p50S": 39.3,
+     "p90S": 42.7,
+     "hours": 0.34
+    },
+    "eval": {
+     "jobs": 37,
+     "p50S": 57.9,
+     "p90S": 1331.5,
+     "hours": 5.58
+    },
+    "freshness": {
+     "jobs": 144,
+     "p50S": 31.3,
+     "p90S": 46.3,
+     "hours": 1.38
+    },
+    "lineage": {
+     "jobs": 144,
+     "p50S": 54.1,
+     "p90S": 78.9,
+     "hours": 2.28
+    },
+    "lint": {
+     "jobs": 170,
+     "p50S": 34.3,
+     "p90S": 57,
+     "hours": 2.04
+    },
+    "other": {
+     "jobs": 100,
+     "p50S": 49.1,
+     "p90S": 151.9,
+     "hours": 2.93
+    },
+    "render": {
+     "jobs": 41,
+     "p50S": 123,
+     "p90S": 165.1,
+     "hours": 1.42
+    },
+    "spans": {
+     "jobs": 153,
+     "p50S": 5.4,
+     "p90S": 9.5,
+     "hours": 0.3
+    },
+    "typecheck": {
+     "jobs": 173,
+     "p50S": 176.1,
+     "p90S": 237.6,
+     "hours": 8.62
+    },
+    "validate": {
+     "jobs": 16,
+     "p50S": 21,
+     "p90S": 159.5,
+     "hours": 0.19
+    },
+    "vitest": {
+     "jobs": 240,
+     "p50S": 122,
+     "p90S": 168.9,
+     "hours": 9.25
+    }
+   },
+   "tests": null,
+   "tokens": {
+    "runs": 115,
+    "pools": 115,
+    "verified": 22737,
+    "uncached": 17267141,
+    "cacheRead": 626445023,
+    "output": 3744355,
+    "uncachedPerVerified": 759,
+    "cacheReadPerVerified": 27552,
+    "outputPerVerified": 165,
+    "commands": 4965,
+    "failedCommandPct": 4.7,
+    "minutes": 1329.6,
+    "minutesPerPool": 11.6
+   },
+   "tokensByModel": [
+    {
+     "provider": "claude",
+     "model": "claude-sonnet-5-5",
+     "runs": 79,
+     "verified": 12663,
+     "uncachedPerVerified": 1023,
+     "cacheReadPerVerified": 26866,
+     "outputPerVerified": 229,
+     "failedCommandPct": 5.1,
+     "minutesPerPool": 10.8
+    },
+    {
+     "provider": "codex",
+     "model": "gpt-6.3-astra",
+     "runs": 36,
+     "verified": 10074,
+     "uncachedPerVerified": 428,
+     "cacheReadPerVerified": 28414,
+     "outputPerVerified": 84,
+     "failedCommandPct": 4.3,
+     "minutesPerPool": 13.3
+    }
+   ]
+  },
+  {
+   "day": "2026-12-15",
+   "modal": {
+    "jobs": 0,
+    "estUsd": 0,
+    "billedUsd": 0,
+    "billedCpuUsd": 0,
+    "billedMemoryUsd": 0,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 0,
+    "unfinishedFloorUsd": 0,
+    "unfinishedCeilingUsd": 0,
+    "baseBuildUsd": 0,
+    "accountedUsd": 0,
+    "billedOverAccounted": null,
+    "failedJobs": 0,
+    "failedUsd": 0,
+    "failedSharePct": null,
+    "requestedCoreS": 0,
+    "usedCoreS": 0,
+    "cpuUtilPct": null,
+    "requestedGibS": 0,
+    "rssGibS": 0,
+    "memUtilPct": null,
+    "memOver90Pct": null
+   },
+   "runs": 0,
+   "emptyTraceDirs": 0,
+   "wall": {},
+   "tests": null,
+   "tokens": null,
+   "tokensByModel": []
+  },
+  {
+   "day": "2026-12-16",
+   "modal": {
+    "jobs": 707,
+    "estUsd": 8.49,
+    "billedUsd": 8.87,
+    "billedCpuUsd": 5.18,
+    "billedMemoryUsd": 3.69,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 4,
+    "unfinishedFloorUsd": 0.03,
+    "unfinishedCeilingUsd": 0.08,
+    "baseBuildUsd": 0.022,
+    "accountedUsd": 8.54,
+    "billedOverAccounted": 1.04,
+    "failedJobs": 37,
+    "failedUsd": 0.64,
+    "failedSharePct": 7.6,
+    "requestedCoreS": 89207,
+    "usedCoreS": 116902,
+    "cpuUtilPct": 131,
+    "requestedGibS": 356557,
+    "rssGibS": 529656,
+    "memUtilPct": 148.5,
+    "memOver90Pct": 45
+   },
+   "runs": 166,
+   "emptyTraceDirs": 13,
+   "wall": {
+    "audit": {
+     "jobs": 94,
+     "p50S": 43.4,
+     "p90S": 74,
+     "hours": 1.28
+    },
+    "build": {
+     "jobs": 2,
+     "p50S": 84,
+     "p90S": 151.3,
+     "hours": 0.07
+    },
+    "eval": {
+     "jobs": 51,
+     "p50S": 70.3,
+     "p90S": 212.2,
+     "hours": 1.33
+    },
+    "freshness": {
+     "jobs": 12,
+     "p50S": 42.3,
+     "p90S": 42.8,
+     "hours": 0.13
+    },
+    "lineage": {
+     "jobs": 31,
+     "p50S": 73.8,
+     "p90S": 117.1,
+     "hours": 0.67
+    },
+    "lint": {
+     "jobs": 88,
+     "p50S": 162.1,
+     "p90S": 198.6,
+     "hours": 3.53
+    },
+    "other": {
+     "jobs": 40,
+     "p50S": 47.9,
+     "p90S": 383.5,
+     "hours": 1.92
+    },
+    "spans": {
+     "jobs": 72,
+     "p50S": 6,
+     "p90S": 7.5,
+     "hours": 0.12
+    },
+    "typecheck": {
+     "jobs": 145,
+     "p50S": 208.6,
+     "p90S": 245.8,
+     "hours": 8.22
+    },
+    "validate": {
+     "jobs": 10,
+     "p50S": 24,
+     "p90S": 30.2,
+     "hours": 0.07
+    },
+    "vitest": {
+     "jobs": 162,
+     "p50S": 141.6,
+     "p90S": 289.7,
+     "hours": 6.83
+    }
+   },
+   "tests": null,
+   "tokens": {
+    "runs": 56,
+    "pools": 56,
+    "verified": 6005,
+    "uncached": 11475467,
+    "cacheRead": 193220089,
+    "output": 3953200,
+    "uncachedPerVerified": 1911,
+    "cacheReadPerVerified": 32177,
+    "outputPerVerified": 658,
+    "commands": 2872,
+    "failedCommandPct": 0.3,
+    "minutes": 782.4,
+    "minutesPerPool": 14
+   },
+   "tokensByModel": [
+    {
+     "provider": "antigravity",
+     "model": "gemini-4-neon",
+     "runs": 51,
+     "verified": 5939,
+     "uncachedPerVerified": 1848,
+     "cacheReadPerVerified": 31304,
+     "outputPerVerified": 652,
+     "failedCommandPct": 0.3,
+     "minutesPerPool": 14.8
+    },
+    {
+     "provider": "antigravity",
+     "model": "claude-sonnet-5-5",
+     "runs": 5,
+     "verified": 66,
+     "uncachedPerVerified": 7561,
+     "cacheReadPerVerified": 110683,
+     "outputPerVerified": 1205,
+     "failedCommandPct": 1.6,
+     "minutesPerPool": 5.8
+    }
+   ]
+  },
+  {
+   "day": "2026-12-17",
+   "modal": {
+    "jobs": 109,
+    "estUsd": 5.6,
+    "billedUsd": 9.03,
+    "billedCpuUsd": 5.54,
+    "billedMemoryUsd": 3.5,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 23,
+    "unfinishedFloorUsd": 1.1,
+    "unfinishedCeilingUsd": 1.65,
+    "baseBuildUsd": 0.026,
+    "accountedUsd": 6.73,
+    "billedOverAccounted": 1.34,
+    "failedJobs": 40,
+    "failedUsd": 4.51,
+    "failedSharePct": 80.5,
+    "requestedCoreS": 75585,
+    "usedCoreS": 78598,
+    "cpuUtilPct": 104,
+    "requestedGibS": 252662,
+    "rssGibS": 251416,
+    "memUtilPct": 99.5,
+    "memOver90Pct": 35.8
+   },
+   "runs": 18,
+   "emptyTraceDirs": 0,
+   "wall": {
+    "eval": {
+     "jobs": 8,
+     "p50S": 25.9,
+     "p90S": 1143.1,
+     "hours": 0.86
+    },
+    "lineage": {
+     "jobs": 2,
+     "p50S": 40.1,
+     "p90S": 48.8,
+     "hours": 0.02
+    },
+    "lint": {
+     "jobs": 15,
+     "p50S": 135.1,
+     "p90S": 180.3,
+     "hours": 0.59
+    },
+    "other": {
+     "jobs": 2,
+     "p50S": 990.6,
+     "p90S": 1280.2,
+     "hours": 0.63
+    },
+    "spans": {
+     "jobs": 11,
+     "p50S": 19,
+     "p90S": 36.1,
+     "hours": 0.07
+    },
+    "typecheck": {
+     "jobs": 16,
+     "p50S": 177.4,
+     "p90S": 238,
+     "hours": 0.84
+    },
+    "validate": {
+     "jobs": 16,
+     "p50S": 22.9,
+     "p90S": 31.9,
+     "hours": 0.11
+    },
+    "vitest": {
+     "jobs": 39,
+     "p50S": 236.4,
+     "p90S": 1356.1,
+     "hours": 5.11
+    }
+   },
+   "tests": {
+    "files": 2080,
+    "slowest": [
+     {
+      "file": "src/app/nested-anchors.test.ts",
+      "runs": 3,
+      "medianS": 1063.5,
+      "totalS": 2643
+     },
+     {
+      "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+      "runs": 2,
+      "medianS": 525.2,
+      "totalS": 1050.4
+     },
+     {
+      "file": "src/app/a11y.test.ts",
+      "runs": 4,
+      "medianS": 277.5,
+      "totalS": 1140.4
+     },
+     {
+      "file": "src/lib/record-sections.test.ts",
+      "runs": 4,
+      "medianS": 255.8,
+      "totalS": 935.4
+     },
+     {
+      "file": "src/lib/reasoning/api-export.test.ts",
+      "runs": 2,
+      "medianS": 185.6,
+      "totalS": 371.1
+     }
+    ]
+   },
+   "tokens": null,
+   "tokensByModel": []
+  }
+ ],
+ "waves": [
+  {
+   "wave": "2026-12-w31-pilot",
+   "firstDay": "2026-12-13",
+   "pools": 3,
+   "poolIds": [
+    "188",
+    "189",
+    "190"
+   ],
+   "modalJobs": 0,
+   "modalUsd": 0,
+   "failedUsd": 0,
+   "modalUsdPerVerified": null,
+   "criticalPathMin": null,
+   "modalSpanMin": null,
+   "assignToMergeMin": 77.8,
+   "ledgerRuns": 3,
+   "verified": 0,
+   "uncachedPerVerified": null,
+   "cacheReadPerVerified": null,
+   "outputPerVerified": null,
+   "failedCommandPct": 0.8,
+   "minutesPerPool": 37.8,
+   "poolPaths": [
+    {
+     "pool": "188",
+     "modalMin": null,
+     "interrupted": false,
+     "agentMin": 18.5
+    },
+    {
+     "pool": "189",
+     "modalMin": null,
+     "interrupted": false,
+     "agentMin": 18.1
+    },
+    {
+     "pool": "190",
+     "modalMin": null,
+     "interrupted": false,
+     "agentMin": 76.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w32",
+   "firstDay": "2026-12-13",
+   "pools": 6,
+   "poolIds": [
+    "191",
+    "192",
+    "193",
+    "194",
+    "195",
+    "196"
+   ],
+   "modalJobs": 112,
+   "modalUsd": 6.387,
+   "failedUsd": 3.643,
+   "modalUsdPerVerified": 0.02565,
+   "criticalPathMin": 28.6,
+   "modalSpanMin": 17.5,
+   "assignToMergeMin": 30.4,
+   "ledgerRuns": 6,
+   "verified": 249,
+   "uncachedPerVerified": 2595,
+   "cacheReadPerVerified": 171905,
+   "outputPerVerified": 492,
+   "failedCommandPct": 7.2,
+   "minutesPerPool": 15.9,
+   "poolPaths": [
+    {
+     "pool": "191",
+     "modalMin": 16.6,
+     "interrupted": false,
+     "agentMin": 22.5
+    },
+    {
+     "pool": "192",
+     "modalMin": 6.2,
+     "interrupted": false,
+     "agentMin": 12.7
+    },
+    {
+     "pool": "193",
+     "modalMin": 28.6,
+     "interrupted": false,
+     "agentMin": 23.3
+    },
+    {
+     "pool": "194",
+     "modalMin": 4.8,
+     "interrupted": false,
+     "agentMin": 11.2
+    },
+    {
+     "pool": "195",
+     "modalMin": 6,
+     "interrupted": false,
+     "agentMin": 13.3
+    },
+    {
+     "pool": "196",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 12.4
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w33",
+   "firstDay": "2026-12-13",
+   "pools": 6,
+   "poolIds": [
+    "197",
+    "198",
+    "199",
+    "200",
+    "201",
+    "202"
+   ],
+   "modalJobs": 92,
+   "modalUsd": 6.775,
+   "failedUsd": 1.421,
+   "modalUsdPerVerified": 0.02172,
+   "criticalPathMin": 85,
+   "modalSpanMin": 50.6,
+   "assignToMergeMin": 59.1,
+   "ledgerRuns": 6,
+   "verified": 312,
+   "uncachedPerVerified": 1924,
+   "cacheReadPerVerified": 117495,
+   "outputPerVerified": 358,
+   "failedCommandPct": 4.9,
+   "minutesPerPool": 18.9,
+   "poolPaths": [
+    {
+     "pool": "197",
+     "modalMin": 23.5,
+     "interrupted": false,
+     "agentMin": 19.5
+    },
+    {
+     "pool": "198",
+     "modalMin": 85,
+     "interrupted": false,
+     "agentMin": 54.6
+    },
+    {
+     "pool": "199",
+     "modalMin": 4.7,
+     "interrupted": false,
+     "agentMin": 11.8
+    },
+    {
+     "pool": "200",
+     "modalMin": 3.6,
+     "interrupted": false,
+     "agentMin": 10.2
+    },
+    {
+     "pool": "201",
+     "modalMin": 2.5,
+     "interrupted": false,
+     "agentMin": 8.5
+    },
+    {
+     "pool": "202",
+     "modalMin": 2.4,
+     "interrupted": false,
+     "agentMin": 8.6
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w34",
+   "firstDay": "2026-12-13",
+   "pools": 6,
+   "poolIds": [
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "208"
+   ],
+   "modalJobs": 125,
+   "modalUsd": 4.286,
+   "failedUsd": 0.835,
+   "modalUsdPerVerified": 0.01587,
+   "criticalPathMin": 6,
+   "modalSpanMin": 20,
+   "assignToMergeMin": 34.7,
+   "ledgerRuns": 6,
+   "verified": 270,
+   "uncachedPerVerified": 2507,
+   "cacheReadPerVerified": 168145,
+   "outputPerVerified": 473,
+   "failedCommandPct": 6.8,
+   "minutesPerPool": 13.8,
+   "poolPaths": [
+    {
+     "pool": "203",
+     "modalMin": 5.7,
+     "interrupted": false,
+     "agentMin": 11.9
+    },
+    {
+     "pool": "204",
+     "modalMin": 6,
+     "interrupted": false,
+     "agentMin": 13.4
+    },
+    {
+     "pool": "205",
+     "modalMin": 3.4,
+     "interrupted": true,
+     "agentMin": 19.5
+    },
+    {
+     "pool": "206",
+     "modalMin": 5.5,
+     "interrupted": false,
+     "agentMin": 12.3
+    },
+    {
+     "pool": "207",
+     "modalMin": 6,
+     "interrupted": false,
+     "agentMin": 11.6
+    },
+    {
+     "pool": "208",
+     "modalMin": 5.7,
+     "interrupted": false,
+     "agentMin": 14
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w35",
+   "firstDay": "2026-12-13",
+   "pools": 6,
+   "poolIds": [
+    "209",
+    "210",
+    "211",
+    "212",
+    "213",
+    "214"
+   ],
+   "modalJobs": 83,
+   "modalUsd": 3.763,
+   "failedUsd": 1.491,
+   "modalUsdPerVerified": 0.00796,
+   "criticalPathMin": 27.3,
+   "modalSpanMin": 22.1,
+   "assignToMergeMin": 32.5,
+   "ledgerRuns": 6,
+   "verified": 473,
+   "uncachedPerVerified": 1296,
+   "cacheReadPerVerified": 81252,
+   "outputPerVerified": 240,
+   "failedCommandPct": 7.4,
+   "minutesPerPool": 15,
+   "poolPaths": [
+    {
+     "pool": "209",
+     "modalMin": 5.2,
+     "interrupted": false,
+     "agentMin": 11.9
+    },
+    {
+     "pool": "210",
+     "modalMin": null,
+     "interrupted": true,
+     "agentMin": 19.1
+    },
+    {
+     "pool": "211",
+     "modalMin": 27.3,
+     "interrupted": false,
+     "agentMin": 23.1
+    },
+    {
+     "pool": "212",
+     "modalMin": 7,
+     "interrupted": false,
+     "agentMin": 12
+    },
+    {
+     "pool": "213",
+     "modalMin": 5,
+     "interrupted": false,
+     "agentMin": 11.8
+    },
+    {
+     "pool": "214",
+     "modalMin": 4.4,
+     "interrupted": false,
+     "agentMin": 12.1
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w36",
+   "firstDay": "2026-12-13",
+   "pools": 6,
+   "poolIds": [
+    "215",
+    "216",
+    "217",
+    "218",
+    "219",
+    "220"
+   ],
+   "modalJobs": 83,
+   "modalUsd": 2.754,
+   "failedUsd": 0.403,
+   "modalUsdPerVerified": 0.01093,
+   "criticalPathMin": 7.2,
+   "modalSpanMin": 13.7,
+   "assignToMergeMin": 24.3,
+   "ledgerRuns": 6,
+   "verified": 252,
+   "uncachedPerVerified": 2226,
+   "cacheReadPerVerified": 117471,
+   "outputPerVerified": 384,
+   "failedCommandPct": 6.9,
+   "minutesPerPool": 10.6,
+   "poolPaths": [
+    {
+     "pool": "215",
+     "modalMin": 7.2,
+     "interrupted": false,
+     "agentMin": 12.2
+    },
+    {
+     "pool": "216",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 10.8
+    },
+    {
+     "pool": "217",
+     "modalMin": 4.1,
+     "interrupted": false,
+     "agentMin": 8.6
+    },
+    {
+     "pool": "218",
+     "modalMin": 3.2,
+     "interrupted": false,
+     "agentMin": 9.4
+    },
+    {
+     "pool": "219",
+     "modalMin": 4,
+     "interrupted": false,
+     "agentMin": 11
+    },
+    {
+     "pool": "220",
+     "modalMin": 3.7,
+     "interrupted": false,
+     "agentMin": 11.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w37",
+   "firstDay": "2026-12-13",
+   "pools": 6,
+   "poolIds": [
+    "221",
+    "222",
+    "223",
+    "224",
+    "225",
+    "226"
+   ],
+   "modalJobs": 77,
+   "modalUsd": 2.757,
+   "failedUsd": 0.699,
+   "modalUsdPerVerified": 0.00546,
+   "criticalPathMin": 5.7,
+   "modalSpanMin": 13.6,
+   "assignToMergeMin": 22.4,
+   "ledgerRuns": 6,
+   "verified": 505,
+   "uncachedPerVerified": 1182,
+   "cacheReadPerVerified": 71901,
+   "outputPerVerified": 232,
+   "failedCommandPct": 7.5,
+   "minutesPerPool": 12.2,
+   "poolPaths": [
+    {
+     "pool": "221",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 12.5
+    },
+    {
+     "pool": "222",
+     "modalMin": 5.7,
+     "interrupted": false,
+     "agentMin": 13.2
+    },
+    {
+     "pool": "223",
+     "modalMin": 4.3,
+     "interrupted": false,
+     "agentMin": 12
+    },
+    {
+     "pool": "224",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 12.4
+    },
+    {
+     "pool": "225",
+     "modalMin": 5,
+     "interrupted": false,
+     "agentMin": 11.8
+    },
+    {
+     "pool": "226",
+     "modalMin": 4.4,
+     "interrupted": false,
+     "agentMin": 11.5
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w38",
+   "firstDay": "2026-12-13",
+   "pools": 8,
+   "poolIds": [
+    "227",
+    "228",
+    "229",
+    "230",
+    "231",
+    "232",
+    "233",
+    "234"
+   ],
+   "modalJobs": 122,
+   "modalUsd": 4.217,
+   "failedUsd": 0.538,
+   "modalUsdPerVerified": 0.00391,
+   "criticalPathMin": 7.2,
+   "modalSpanMin": 20.2,
+   "assignToMergeMin": 31.4,
+   "ledgerRuns": 8,
+   "verified": 1079,
+   "uncachedPerVerified": 714,
+   "cacheReadPerVerified": 40748,
+   "outputPerVerified": 129,
+   "failedCommandPct": 4.9,
+   "minutesPerPool": 11.1,
+   "poolPaths": [
+    {
+     "pool": "227",
+     "modalMin": 2.6,
+     "interrupted": false,
+     "agentMin": 7.7
+    },
+    {
+     "pool": "228",
+     "modalMin": 4.4,
+     "interrupted": false,
+     "agentMin": 11.5
+    },
+    {
+     "pool": "229",
+     "modalMin": 7.2,
+     "interrupted": false,
+     "agentMin": 13.5
+    },
+    {
+     "pool": "230",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 8.5
+    },
+    {
+     "pool": "231",
+     "modalMin": 3.6,
+     "interrupted": false,
+     "agentMin": 10.5
+    },
+    {
+     "pool": "232",
+     "modalMin": 5.5,
+     "interrupted": false,
+     "agentMin": 11.3
+    },
+    {
+     "pool": "233",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 11.3
+    },
+    {
+     "pool": "234",
+     "modalMin": 6.6,
+     "interrupted": false,
+     "agentMin": 14.2
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w39",
+   "firstDay": "2026-12-13",
+   "pools": 6,
+   "poolIds": [
+    "235",
+    "236",
+    "237",
+    "238",
+    "239",
+    "240"
+   ],
+   "modalJobs": 111,
+   "modalUsd": 4.222,
+   "failedUsd": 1.038,
+   "modalUsdPerVerified": 0.00733,
+   "criticalPathMin": 6.6,
+   "modalSpanMin": 14.9,
+   "assignToMergeMin": 24.4,
+   "ledgerRuns": 6,
+   "verified": 576,
+   "uncachedPerVerified": 1055,
+   "cacheReadPerVerified": 63843,
+   "outputPerVerified": 193,
+   "failedCommandPct": 4.2,
+   "minutesPerPool": 12,
+   "poolPaths": [
+    {
+     "pool": "235",
+     "modalMin": 5.2,
+     "interrupted": false,
+     "agentMin": 13.4
+    },
+    {
+     "pool": "236",
+     "modalMin": 6,
+     "interrupted": false,
+     "agentMin": 11.8
+    },
+    {
+     "pool": "237",
+     "modalMin": 6.6,
+     "interrupted": false,
+     "agentMin": 12.1
+    },
+    {
+     "pool": "238",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 9.7
+    },
+    {
+     "pool": "239",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 13.2
+    },
+    {
+     "pool": "240",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 11.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w40",
+   "firstDay": "2026-12-13",
+   "pools": 8,
+   "poolIds": [
+    "241",
+    "242",
+    "243",
+    "244",
+    "245",
+    "246",
+    "247",
+    "248"
+   ],
+   "modalJobs": 160,
+   "modalUsd": 5.842,
+   "failedUsd": 1.216,
+   "modalUsdPerVerified": 0.00786,
+   "criticalPathMin": 6.3,
+   "modalSpanMin": 20.2,
+   "assignToMergeMin": 29,
+   "ledgerRuns": 8,
+   "verified": 743,
+   "uncachedPerVerified": 1192,
+   "cacheReadPerVerified": 78438,
+   "outputPerVerified": 246,
+   "failedCommandPct": 7.3,
+   "minutesPerPool": 13.5,
+   "poolPaths": [
+    {
+     "pool": "241",
+     "modalMin": 6.1,
+     "interrupted": false,
+     "agentMin": 13
+    },
+    {
+     "pool": "242",
+     "modalMin": 4.6,
+     "interrupted": false,
+     "agentMin": 11.3
+    },
+    {
+     "pool": "243",
+     "modalMin": 6.3,
+     "interrupted": false,
+     "agentMin": 14.1
+    },
+    {
+     "pool": "244",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 15.3
+    },
+    {
+     "pool": "245",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 13.4
+    },
+    {
+     "pool": "246",
+     "modalMin": 5.9,
+     "interrupted": false,
+     "agentMin": 14.6
+    },
+    {
+     "pool": "247",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 13.1
+    },
+    {
+     "pool": "248",
+     "modalMin": 6.1,
+     "interrupted": false,
+     "agentMin": 13.5
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w41",
+   "firstDay": "2026-12-13",
+   "pools": 4,
+   "poolIds": [
+    "249",
+    "250",
+    "251",
+    "252"
+   ],
+   "modalJobs": 81,
+   "modalUsd": 3.006,
+   "failedUsd": 0.649,
+   "modalUsdPerVerified": 0.01097,
+   "criticalPathMin": 8,
+   "modalSpanMin": 16.3,
+   "assignToMergeMin": 23.2,
+   "ledgerRuns": 4,
+   "verified": 274,
+   "uncachedPerVerified": 1644,
+   "cacheReadPerVerified": 105231,
+   "outputPerVerified": 312,
+   "failedCommandPct": 7,
+   "minutesPerPool": 13.1,
+   "poolPaths": [
+    {
+     "pool": "249",
+     "modalMin": 4.4,
+     "interrupted": false,
+     "agentMin": 10.6
+    },
+    {
+     "pool": "250",
+     "modalMin": 5.4,
+     "interrupted": false,
+     "agentMin": 14.1
+    },
+    {
+     "pool": "251",
+     "modalMin": 6.3,
+     "interrupted": false,
+     "agentMin": 12.9
+    },
+    {
+     "pool": "252",
+     "modalMin": 8,
+     "interrupted": false,
+     "agentMin": 14.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w42",
+   "firstDay": "2026-12-13",
+   "pools": 12,
+   "poolIds": [
+    "253",
+    "254",
+    "255",
+    "256",
+    "257",
+    "258",
+    "259",
+    "260",
+    "261",
+    "262",
+    "263",
+    "264"
+   ],
+   "modalJobs": 203,
+   "modalUsd": 7.309,
+   "failedUsd": 1.754,
+   "modalUsdPerVerified": 0.00368,
+   "criticalPathMin": 7.7,
+   "modalSpanMin": 41.4,
+   "assignToMergeMin": 48.7,
+   "ledgerRuns": 12,
+   "verified": 1985,
+   "uncachedPerVerified": 636,
+   "cacheReadPerVerified": 39858,
+   "outputPerVerified": 120,
+   "failedCommandPct": 5.8,
+   "minutesPerPool": 11.5,
+   "poolPaths": [
+    {
+     "pool": "253",
+     "modalMin": 4.8,
+     "interrupted": false,
+     "agentMin": 11.7
+    },
+    {
+     "pool": "254",
+     "modalMin": 7.7,
+     "interrupted": false,
+     "agentMin": 14.3
+    },
+    {
+     "pool": "255",
+     "modalMin": 5.4,
+     "interrupted": false,
+     "agentMin": 12.1
+    },
+    {
+     "pool": "256",
+     "modalMin": 5.4,
+     "interrupted": false,
+     "agentMin": 10.7
+    },
+    {
+     "pool": "257",
+     "modalMin": 4.8,
+     "interrupted": false,
+     "agentMin": 11.4
+    },
+    {
+     "pool": "258",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 9.1
+    },
+    {
+     "pool": "259",
+     "modalMin": 4.9,
+     "interrupted": false,
+     "agentMin": 9.9
+    },
+    {
+     "pool": "260",
+     "modalMin": 6,
+     "interrupted": false,
+     "agentMin": 13
+    },
+    {
+     "pool": "261",
+     "modalMin": 6.1,
+     "interrupted": false,
+     "agentMin": 12
+    },
+    {
+     "pool": "262",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 10
+    },
+    {
+     "pool": "263",
+     "modalMin": 4.1,
+     "interrupted": false,
+     "agentMin": 9.9
+    },
+    {
+     "pool": "264",
+     "modalMin": 5.9,
+     "interrupted": false,
+     "agentMin": 14
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w43",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "265",
+    "266",
+    "267",
+    "268",
+    "269",
+    "270",
+    "271",
+    "272",
+    "273",
+    "274",
+    "275",
+    "276"
+   ],
+   "modalJobs": 225,
+   "modalUsd": 7.757,
+   "failedUsd": 1.588,
+   "modalUsdPerVerified": 0.00208,
+   "criticalPathMin": 7.3,
+   "modalSpanMin": 34.5,
+   "assignToMergeMin": 43.2,
+   "ledgerRuns": 12,
+   "verified": 3729,
+   "uncachedPerVerified": 364,
+   "cacheReadPerVerified": 22986,
+   "outputPerVerified": 68,
+   "failedCommandPct": 4.1,
+   "minutesPerPool": 12.4,
+   "poolPaths": [
+    {
+     "pool": "265",
+     "modalMin": 5.5,
+     "interrupted": false,
+     "agentMin": 13.3
+    },
+    {
+     "pool": "266",
+     "modalMin": 6.4,
+     "interrupted": false,
+     "agentMin": 12.2
+    },
+    {
+     "pool": "267",
+     "modalMin": 5.2,
+     "interrupted": false,
+     "agentMin": 11
+    },
+    {
+     "pool": "268",
+     "modalMin": 5.2,
+     "interrupted": false,
+     "agentMin": 11.9
+    },
+    {
+     "pool": "269",
+     "modalMin": 5.8,
+     "interrupted": false,
+     "agentMin": 13.4
+    },
+    {
+     "pool": "270",
+     "modalMin": 6.6,
+     "interrupted": false,
+     "agentMin": 13.4
+    },
+    {
+     "pool": "271",
+     "modalMin": 6.2,
+     "interrupted": false,
+     "agentMin": 11.5
+    },
+    {
+     "pool": "272",
+     "modalMin": 5.9,
+     "interrupted": false,
+     "agentMin": 12.3
+    },
+    {
+     "pool": "273",
+     "modalMin": 5.9,
+     "interrupted": false,
+     "agentMin": 12
+    },
+    {
+     "pool": "274",
+     "modalMin": 4,
+     "interrupted": false,
+     "agentMin": 11.1
+    },
+    {
+     "pool": "275",
+     "modalMin": 5,
+     "interrupted": false,
+     "agentMin": 10.9
+    },
+    {
+     "pool": "276",
+     "modalMin": 7.3,
+     "interrupted": false,
+     "agentMin": 15.3
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w44",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "277",
+    "278",
+    "279",
+    "280",
+    "281",
+    "282",
+    "283",
+    "284",
+    "285",
+    "286",
+    "287",
+    "288"
+   ],
+   "modalJobs": 253,
+   "modalUsd": 9.379,
+   "failedUsd": 2.127,
+   "modalUsdPerVerified": 0.00236,
+   "criticalPathMin": 7.3,
+   "modalSpanMin": 32.7,
+   "assignToMergeMin": 44.7,
+   "ledgerRuns": 12,
+   "verified": 3967,
+   "uncachedPerVerified": 400,
+   "cacheReadPerVerified": 27736,
+   "outputPerVerified": 80,
+   "failedCommandPct": 4.9,
+   "minutesPerPool": 14.4,
+   "poolPaths": [
+    {
+     "pool": "277",
+     "modalMin": 5.9,
+     "interrupted": false,
+     "agentMin": 12.2
+    },
+    {
+     "pool": "278",
+     "modalMin": 6,
+     "interrupted": false,
+     "agentMin": 14
+    },
+    {
+     "pool": "279",
+     "modalMin": 6.5,
+     "interrupted": false,
+     "agentMin": 12.9
+    },
+    {
+     "pool": "280",
+     "modalMin": 6.9,
+     "interrupted": false,
+     "agentMin": 18
+    },
+    {
+     "pool": "281",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 15
+    },
+    {
+     "pool": "282",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 12.6
+    },
+    {
+     "pool": "283",
+     "modalMin": 5.4,
+     "interrupted": false,
+     "agentMin": 12.8
+    },
+    {
+     "pool": "284",
+     "modalMin": 7.3,
+     "interrupted": false,
+     "agentMin": 15.6
+    },
+    {
+     "pool": "285",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 15.4
+    },
+    {
+     "pool": "286",
+     "modalMin": 4.8,
+     "interrupted": false,
+     "agentMin": 13.7
+    },
+    {
+     "pool": "287",
+     "modalMin": 6.5,
+     "interrupted": false,
+     "agentMin": 13.2
+    },
+    {
+     "pool": "288",
+     "modalMin": 3.9,
+     "interrupted": true,
+     "agentMin": 17.4
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w45",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "289",
+    "290",
+    "291",
+    "292",
+    "293",
+    "294",
+    "295",
+    "296",
+    "297",
+    "298",
+    "299",
+    "300"
+   ],
+   "modalJobs": 205,
+   "modalUsd": 7.879,
+   "failedUsd": 2.044,
+   "modalUsdPerVerified": 0.0033,
+   "criticalPathMin": 7.5,
+   "modalSpanMin": 28.1,
+   "assignToMergeMin": 40.8,
+   "ledgerRuns": 12,
+   "verified": 2389,
+   "uncachedPerVerified": 675,
+   "cacheReadPerVerified": 34016,
+   "outputPerVerified": 151,
+   "failedCommandPct": 3.8,
+   "minutesPerPool": 13.9,
+   "poolPaths": [
+    {
+     "pool": "289",
+     "modalMin": 6.1,
+     "interrupted": false,
+     "agentMin": 14.6
+    },
+    {
+     "pool": "290",
+     "modalMin": 7.5,
+     "interrupted": false,
+     "agentMin": 15.9
+    },
+    {
+     "pool": "291",
+     "modalMin": 6.7,
+     "interrupted": false,
+     "agentMin": 13.5
+    },
+    {
+     "pool": "292",
+     "modalMin": 5.4,
+     "interrupted": false,
+     "agentMin": 13.3
+    },
+    {
+     "pool": "293",
+     "modalMin": 7.2,
+     "interrupted": false,
+     "agentMin": 14.1
+    },
+    {
+     "pool": "294",
+     "modalMin": 6.1,
+     "interrupted": false,
+     "agentMin": 15.8
+    },
+    {
+     "pool": "295",
+     "modalMin": 7.1,
+     "interrupted": false,
+     "agentMin": 15.6
+    },
+    {
+     "pool": "296",
+     "modalMin": 5.3,
+     "interrupted": false,
+     "agentMin": 10.2
+    },
+    {
+     "pool": "297",
+     "modalMin": 6.4,
+     "interrupted": false,
+     "agentMin": 15.9
+    },
+    {
+     "pool": "298",
+     "modalMin": 7,
+     "interrupted": false,
+     "agentMin": 16.6
+    },
+    {
+     "pool": "299",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 13
+    },
+    {
+     "pool": "300",
+     "modalMin": null,
+     "interrupted": false,
+     "agentMin": 8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w46",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "306",
+    "307",
+    "308",
+    "309",
+    "310",
+    "311",
+    "312"
+   ],
+   "modalJobs": 89,
+   "modalUsd": 3.668,
+   "failedUsd": 0.154,
+   "modalUsdPerVerified": 0.00129,
+   "criticalPathMin": 6.8,
+   "modalSpanMin": 45.3,
+   "assignToMergeMin": 51.8,
+   "ledgerRuns": 12,
+   "verified": 2834,
+   "uncachedPerVerified": 732,
+   "cacheReadPerVerified": 19854,
+   "outputPerVerified": 170,
+   "failedCommandPct": 5.6,
+   "minutesPerPool": 13.3,
+   "poolPaths": [
+    {
+     "pool": "301",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 11.1
+    },
+    {
+     "pool": "302",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 8
+    },
+    {
+     "pool": "303",
+     "modalMin": 5.6,
+     "interrupted": false,
+     "agentMin": 13.2
+    },
+    {
+     "pool": "304",
+     "modalMin": 3.7,
+     "interrupted": false,
+     "agentMin": 12
+    },
+    {
+     "pool": "305",
+     "modalMin": 4,
+     "interrupted": false,
+     "agentMin": 8
+    },
+    {
+     "pool": "306",
+     "modalMin": 4,
+     "interrupted": false,
+     "agentMin": 7.8
+    },
+    {
+     "pool": "307",
+     "modalMin": 4.6,
+     "interrupted": false,
+     "agentMin": 40.6
+    },
+    {
+     "pool": "308",
+     "modalMin": 6.8,
+     "interrupted": false,
+     "agentMin": 14
+    },
+    {
+     "pool": "309",
+     "modalMin": 2.7,
+     "interrupted": false,
+     "agentMin": 10.3
+    },
+    {
+     "pool": "310",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 15.9
+    },
+    {
+     "pool": "311",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 8.3
+    },
+    {
+     "pool": "312",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 10.6
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w47",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "313",
+    "314",
+    "315",
+    "316",
+    "317",
+    "318",
+    "319",
+    "320",
+    "321",
+    "322",
+    "323",
+    "324"
+   ],
+   "modalJobs": 107,
+   "modalUsd": 4.352,
+   "failedUsd": 0.06,
+   "modalUsdPerVerified": 0.00275,
+   "criticalPathMin": 8.2,
+   "modalSpanMin": 29.8,
+   "assignToMergeMin": 39.8,
+   "ledgerRuns": 12,
+   "verified": 1581,
+   "uncachedPerVerified": 1265,
+   "cacheReadPerVerified": 33668,
+   "outputPerVerified": 289,
+   "failedCommandPct": 5.8,
+   "minutesPerPool": 10.8,
+   "poolPaths": [
+    {
+     "pool": "313",
+     "modalMin": 2.4,
+     "interrupted": false,
+     "agentMin": 11.4
+    },
+    {
+     "pool": "314",
+     "modalMin": 3.8,
+     "interrupted": false,
+     "agentMin": 9.2
+    },
+    {
+     "pool": "315",
+     "modalMin": 4.5,
+     "interrupted": false,
+     "agentMin": 10.5
+    },
+    {
+     "pool": "316",
+     "modalMin": 7.2,
+     "interrupted": false,
+     "agentMin": 15.7
+    },
+    {
+     "pool": "317",
+     "modalMin": 3.2,
+     "interrupted": false,
+     "agentMin": 11.3
+    },
+    {
+     "pool": "318",
+     "modalMin": 4,
+     "interrupted": false,
+     "agentMin": 8.3
+    },
+    {
+     "pool": "319",
+     "modalMin": 4.6,
+     "interrupted": false,
+     "agentMin": 6.6
+    },
+    {
+     "pool": "320",
+     "modalMin": 8.2,
+     "interrupted": false,
+     "agentMin": 14.6
+    },
+    {
+     "pool": "321",
+     "modalMin": 4.5,
+     "interrupted": false,
+     "agentMin": 11.1
+    },
+    {
+     "pool": "322",
+     "modalMin": 2.6,
+     "interrupted": false,
+     "agentMin": 8.8
+    },
+    {
+     "pool": "323",
+     "modalMin": 6.5,
+     "interrupted": false,
+     "agentMin": 13.4
+    },
+    {
+     "pool": "324",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 9.1
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w48",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "325",
+    "326",
+    "327",
+    "328",
+    "329",
+    "330",
+    "331",
+    "332",
+    "333",
+    "334",
+    "335",
+    "336"
+   ],
+   "modalJobs": 91,
+   "modalUsd": 3.436,
+   "failedUsd": 0.024,
+   "modalUsdPerVerified": 0.00134,
+   "criticalPathMin": 6.6,
+   "modalSpanMin": 25,
+   "assignToMergeMin": 31.2,
+   "ledgerRuns": 12,
+   "verified": 2564,
+   "uncachedPerVerified": 792,
+   "cacheReadPerVerified": 22549,
+   "outputPerVerified": 171,
+   "failedCommandPct": 5.9,
+   "minutesPerPool": 9.5,
+   "poolPaths": [
+    {
+     "pool": "325",
+     "modalMin": 4.1,
+     "interrupted": false,
+     "agentMin": 11.3
+    },
+    {
+     "pool": "326",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 8
+    },
+    {
+     "pool": "327",
+     "modalMin": 3.4,
+     "interrupted": false,
+     "agentMin": 8.3
+    },
+    {
+     "pool": "328",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 8.8
+    },
+    {
+     "pool": "329",
+     "modalMin": 6.6,
+     "interrupted": false,
+     "agentMin": 11.7
+    },
+    {
+     "pool": "330",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 9.3
+    },
+    {
+     "pool": "331",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 9.1
+    },
+    {
+     "pool": "332",
+     "modalMin": 2.6,
+     "interrupted": false,
+     "agentMin": 9.8
+    },
+    {
+     "pool": "333",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 7.7
+    },
+    {
+     "pool": "334",
+     "modalMin": 3.8,
+     "interrupted": false,
+     "agentMin": 11
+    },
+    {
+     "pool": "335",
+     "modalMin": 3.1,
+     "interrupted": false,
+     "agentMin": 11.8
+    },
+    {
+     "pool": "336",
+     "modalMin": 2.7,
+     "interrupted": false,
+     "agentMin": 7.6
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w49",
+   "firstDay": "2026-12-14",
+   "pools": 11,
+   "poolIds": [
+    "337",
+    "338",
+    "339",
+    "340",
+    "341",
+    "342",
+    "343",
+    "345",
+    "346",
+    "347",
+    "348"
+   ],
+   "modalJobs": 90,
+   "modalUsd": 3.455,
+   "failedUsd": 0.111,
+   "modalUsdPerVerified": 0.00229,
+   "criticalPathMin": 6.6,
+   "modalSpanMin": 21.9,
+   "assignToMergeMin": 28.4,
+   "ledgerRuns": 11,
+   "verified": 1512,
+   "uncachedPerVerified": 1243,
+   "cacheReadPerVerified": 33833,
+   "outputPerVerified": 275,
+   "failedCommandPct": 5.6,
+   "minutesPerPool": 10.1,
+   "poolPaths": [
+    {
+     "pool": "337",
+     "modalMin": 6.6,
+     "interrupted": false,
+     "agentMin": 15.4
+    },
+    {
+     "pool": "338",
+     "modalMin": 4.2,
+     "interrupted": false,
+     "agentMin": 11.1
+    },
+    {
+     "pool": "339",
+     "modalMin": 5,
+     "interrupted": false,
+     "agentMin": 11.6
+    },
+    {
+     "pool": "340",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 11
+    },
+    {
+     "pool": "341",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 9.4
+    },
+    {
+     "pool": "342",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 8.8
+    },
+    {
+     "pool": "343",
+     "modalMin": 4.3,
+     "interrupted": false,
+     "agentMin": 9.1
+    },
+    {
+     "pool": "345",
+     "modalMin": 3,
+     "interrupted": false,
+     "agentMin": 8
+    },
+    {
+     "pool": "346",
+     "modalMin": 3,
+     "interrupted": false,
+     "agentMin": 7.4
+    },
+    {
+     "pool": "347",
+     "modalMin": 3.6,
+     "interrupted": false,
+     "agentMin": 9.3
+    },
+    {
+     "pool": "348",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 10.2
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w50",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "349",
+    "350",
+    "351",
+    "352",
+    "353",
+    "354",
+    "355",
+    "356",
+    "357",
+    "358",
+    "359",
+    "360"
+   ],
+   "modalJobs": 109,
+   "modalUsd": 4.376,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00204,
+   "criticalPathMin": 7.6,
+   "modalSpanMin": 31.2,
+   "assignToMergeMin": 34.3,
+   "ledgerRuns": 12,
+   "verified": 2149,
+   "uncachedPerVerified": 906,
+   "cacheReadPerVerified": 23345,
+   "outputPerVerified": 218,
+   "failedCommandPct": 4.3,
+   "minutesPerPool": 10.5,
+   "poolPaths": [
+    {
+     "pool": "349",
+     "modalMin": 7.6,
+     "interrupted": false,
+     "agentMin": 12.8
+    },
+    {
+     "pool": "350",
+     "modalMin": 7.4,
+     "interrupted": false,
+     "agentMin": 12.5
+    },
+    {
+     "pool": "351",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 7.3
+    },
+    {
+     "pool": "352",
+     "modalMin": 4.5,
+     "interrupted": false,
+     "agentMin": 10.9
+    },
+    {
+     "pool": "353",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 9.4
+    },
+    {
+     "pool": "354",
+     "modalMin": 5.2,
+     "interrupted": false,
+     "agentMin": 10.3
+    },
+    {
+     "pool": "355",
+     "modalMin": 7.4,
+     "interrupted": false,
+     "agentMin": 15
+    },
+    {
+     "pool": "356",
+     "modalMin": 4.3,
+     "interrupted": false,
+     "agentMin": 9.9
+    },
+    {
+     "pool": "357",
+     "modalMin": 3.6,
+     "interrupted": false,
+     "agentMin": 10.1
+    },
+    {
+     "pool": "358",
+     "modalMin": 2.6,
+     "interrupted": false,
+     "agentMin": 8.8
+    },
+    {
+     "pool": "359",
+     "modalMin": 2.7,
+     "interrupted": false,
+     "agentMin": 8.1
+    },
+    {
+     "pool": "360",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 11.4
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w51",
+   "firstDay": "2026-12-14",
+   "pools": 12,
+   "poolIds": [
+    "361",
+    "362",
+    "363",
+    "364",
+    "365",
+    "366",
+    "367",
+    "368",
+    "369",
+    "370",
+    "371",
+    "372"
+   ],
+   "modalJobs": 93,
+   "modalUsd": 3.993,
+   "failedUsd": 0.02,
+   "modalUsdPerVerified": 0.00406,
+   "criticalPathMin": 8.1,
+   "modalSpanMin": 29.4,
+   "assignToMergeMin": 51.6,
+   "ledgerRuns": 12,
+   "verified": 984,
+   "uncachedPerVerified": 1787,
+   "cacheReadPerVerified": 40531,
+   "outputPerVerified": 361,
+   "failedCommandPct": 3.6,
+   "minutesPerPool": 10.1,
+   "poolPaths": [
+    {
+     "pool": "361",
+     "modalMin": 3.4,
+     "interrupted": false,
+     "agentMin": 9.1
+    },
+    {
+     "pool": "362",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 8.2
+    },
+    {
+     "pool": "363",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 9.1
+    },
+    {
+     "pool": "364",
+     "modalMin": 8.1,
+     "interrupted": false,
+     "agentMin": 14.2
+    },
+    {
+     "pool": "365",
+     "modalMin": 4.1,
+     "interrupted": false,
+     "agentMin": 11.2
+    },
+    {
+     "pool": "366",
+     "modalMin": 7,
+     "interrupted": false,
+     "agentMin": 16.9
+    },
+    {
+     "pool": "367",
+     "modalMin": 3.3,
+     "interrupted": false,
+     "agentMin": 8.4
+    },
+    {
+     "pool": "368",
+     "modalMin": 3.4,
+     "interrupted": false,
+     "agentMin": 9.6
+    },
+    {
+     "pool": "369",
+     "modalMin": 4.1,
+     "interrupted": false,
+     "agentMin": 7.8
+    },
+    {
+     "pool": "370",
+     "modalMin": 3.3,
+     "interrupted": false,
+     "agentMin": 7.9
+    },
+    {
+     "pool": "371",
+     "modalMin": 3.1,
+     "interrupted": false,
+     "agentMin": 9.1
+    },
+    {
+     "pool": "372",
+     "modalMin": 6.6,
+     "interrupted": false,
+     "agentMin": 9.4
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w52",
+   "firstDay": "2026-12-14",
+   "pools": 4,
+   "poolIds": [
+    "373",
+    "374",
+    "375",
+    "376"
+   ],
+   "modalJobs": 27,
+   "modalUsd": 1.155,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00532,
+   "criticalPathMin": 5.8,
+   "modalSpanMin": 8.3,
+   "assignToMergeMin": 26.2,
+   "ledgerRuns": 4,
+   "verified": 217,
+   "uncachedPerVerified": 2667,
+   "cacheReadPerVerified": 56002,
+   "outputPerVerified": 532,
+   "failedCommandPct": 2.7,
+   "minutesPerPool": 8.4,
+   "poolPaths": [
+    {
+     "pool": "373",
+     "modalMin": 3,
+     "interrupted": false,
+     "agentMin": 8.6
+    },
+    {
+     "pool": "374",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 7.7
+    },
+    {
+     "pool": "375",
+     "modalMin": 5.8,
+     "interrupted": false,
+     "agentMin": 10.2
+    },
+    {
+     "pool": "376",
+     "modalMin": 3.2,
+     "interrupted": false,
+     "agentMin": 7
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w53",
+   "firstDay": "2026-12-16",
+   "pools": 6,
+   "poolIds": [
+    "377",
+    "378",
+    "379",
+    "380",
+    "381",
+    "382"
+   ],
+   "modalJobs": 55,
+   "modalUsd": 0.388,
+   "failedUsd": 0.029,
+   "modalUsdPerVerified": 0.00318,
+   "criticalPathMin": 5.9,
+   "modalSpanMin": 46.1,
+   "assignToMergeMin": 2773.4,
+   "ledgerRuns": 6,
+   "verified": 122,
+   "uncachedPerVerified": 5708,
+   "cacheReadPerVerified": 87131,
+   "outputPerVerified": 1163,
+   "failedCommandPct": 1,
+   "minutesPerPool": 6.8,
+   "poolPaths": [
+    {
+     "pool": "377",
+     "modalMin": 4.5,
+     "interrupted": false,
+     "agentMin": 6.3
+    },
+    {
+     "pool": "378",
+     "modalMin": 3.8,
+     "interrupted": false,
+     "agentMin": 6.3
+    },
+    {
+     "pool": "379",
+     "modalMin": 3.2,
+     "interrupted": false,
+     "agentMin": 5.3
+    },
+    {
+     "pool": "380",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 5.4
+    },
+    {
+     "pool": "381",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 5.9
+    },
+    {
+     "pool": "382",
+     "modalMin": 5.9,
+     "interrupted": false,
+     "agentMin": 11.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w54",
+   "firstDay": "2026-12-16",
+   "pools": 4,
+   "poolIds": [
+    "383",
+    "384",
+    "385",
+    "386"
+   ],
+   "modalJobs": 16,
+   "modalUsd": 0.175,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00049,
+   "criticalPathMin": 4.9,
+   "modalSpanMin": 6,
+   "assignToMergeMin": 27.2,
+   "ledgerRuns": 4,
+   "verified": 360,
+   "uncachedPerVerified": 1938,
+   "cacheReadPerVerified": 33765,
+   "outputPerVerified": 629,
+   "failedCommandPct": 1.5,
+   "minutesPerPool": 12.4,
+   "poolPaths": [
+    {
+     "pool": "383",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 12
+    },
+    {
+     "pool": "384",
+     "modalMin": 3,
+     "interrupted": false,
+     "agentMin": 11
+    },
+    {
+     "pool": "385",
+     "modalMin": 3.4,
+     "interrupted": false,
+     "agentMin": 12.4
+    },
+    {
+     "pool": "386",
+     "modalMin": 4.9,
+     "interrupted": false,
+     "agentMin": 14
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w55",
+   "firstDay": "2026-12-16",
+   "pools": 4,
+   "poolIds": [
+    "387",
+    "388",
+    "389",
+    "390"
+   ],
+   "modalJobs": 24,
+   "modalUsd": 0.275,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00054,
+   "criticalPathMin": 8.3,
+   "modalSpanMin": 9.4,
+   "assignToMergeMin": 18.8,
+   "ledgerRuns": 4,
+   "verified": 509,
+   "uncachedPerVerified": 1378,
+   "cacheReadPerVerified": 20559,
+   "outputPerVerified": 487,
+   "failedCommandPct": 0,
+   "minutesPerPool": 13.9,
+   "poolPaths": [
+    {
+     "pool": "387",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 12
+    },
+    {
+     "pool": "388",
+     "modalMin": 7.2,
+     "interrupted": false,
+     "agentMin": 16.3
+    },
+    {
+     "pool": "389",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 11
+    },
+    {
+     "pool": "390",
+     "modalMin": 8.3,
+     "interrupted": false,
+     "agentMin": 16.3
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w56",
+   "firstDay": "2026-12-16",
+   "pools": 4,
+   "poolIds": [
+    "391",
+    "392",
+    "393",
+    "394"
+   ],
+   "modalJobs": 16,
+   "modalUsd": 0.172,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00052,
+   "criticalPathMin": 3.1,
+   "modalSpanMin": 7.8,
+   "assignToMergeMin": 17.9,
+   "ledgerRuns": 4,
+   "verified": 329,
+   "uncachedPerVerified": 2019,
+   "cacheReadPerVerified": 26223,
+   "outputPerVerified": 896,
+   "failedCommandPct": 0,
+   "minutesPerPool": 13.2,
+   "poolPaths": [
+    {
+     "pool": "391",
+     "modalMin": 3.1,
+     "interrupted": false,
+     "agentMin": 15.8
+    },
+    {
+     "pool": "392",
+     "modalMin": 3,
+     "interrupted": false,
+     "agentMin": 14.2
+    },
+    {
+     "pool": "393",
+     "modalMin": 3.1,
+     "interrupted": false,
+     "agentMin": 12.2
+    },
+    {
+     "pool": "394",
+     "modalMin": 2.7,
+     "interrupted": false,
+     "agentMin": 10.4
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w57",
+   "firstDay": "2026-12-16",
+   "pools": 4,
+   "poolIds": [
+    "395",
+    "396",
+    "397",
+    "398"
+   ],
+   "modalJobs": 16,
+   "modalUsd": 0.172,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00072,
+   "criticalPathMin": 4.1,
+   "modalSpanMin": 8.6,
+   "assignToMergeMin": 15.6,
+   "ledgerRuns": 4,
+   "verified": 237,
+   "uncachedPerVerified": 2504,
+   "cacheReadPerVerified": 33867,
+   "outputPerVerified": 950,
+   "failedCommandPct": 0,
+   "minutesPerPool": 10.8,
+   "poolPaths": [
+    {
+     "pool": "395",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 6.9
+    },
+    {
+     "pool": "396",
+     "modalMin": 4.1,
+     "interrupted": false,
+     "agentMin": 10.6
+    },
+    {
+     "pool": "397",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 12.9
+    },
+    {
+     "pool": "398",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 12.9
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w58",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "399",
+    "400"
+   ],
+   "modalJobs": 8,
+   "modalUsd": 0.078,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00025,
+   "criticalPathMin": 3.8,
+   "modalSpanMin": 5.2,
+   "assignToMergeMin": 16.4,
+   "ledgerRuns": 2,
+   "verified": 314,
+   "uncachedPerVerified": 1265,
+   "cacheReadPerVerified": 20869,
+   "outputPerVerified": 469,
+   "failedCommandPct": 0,
+   "minutesPerPool": 13.9,
+   "poolPaths": [
+    {
+     "pool": "399",
+     "modalMin": 3.8,
+     "interrupted": false,
+     "agentMin": 14.7
+    },
+    {
+     "pool": "400",
+     "modalMin": 3.6,
+     "interrupted": false,
+     "agentMin": 13.2
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w59",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "401",
+    "402"
+   ],
+   "modalJobs": 11,
+   "modalUsd": 0.107,
+   "failedUsd": 0.011,
+   "modalUsdPerVerified": 0.00075,
+   "criticalPathMin": 6.9,
+   "modalSpanMin": 11.6,
+   "assignToMergeMin": 22.4,
+   "ledgerRuns": 2,
+   "verified": 143,
+   "uncachedPerVerified": 4116,
+   "cacheReadPerVerified": 49788,
+   "outputPerVerified": 1172,
+   "failedCommandPct": 0,
+   "minutesPerPool": 16.1,
+   "poolPaths": [
+    {
+     "pool": "401",
+     "modalMin": 6.9,
+     "interrupted": false,
+     "agentMin": 20.4
+    },
+    {
+     "pool": "402",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 11.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w60",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "403",
+    "404"
+   ],
+   "modalJobs": 8,
+   "modalUsd": 0.065,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00026,
+   "criticalPathMin": 3.3,
+   "modalSpanMin": 3.7,
+   "assignToMergeMin": 15.6,
+   "ledgerRuns": 2,
+   "verified": 254,
+   "uncachedPerVerified": 1527,
+   "cacheReadPerVerified": 24694,
+   "outputPerVerified": 564,
+   "failedCommandPct": 1,
+   "minutesPerPool": 13.2,
+   "poolPaths": [
+    {
+     "pool": "403",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 13.4
+    },
+    {
+     "pool": "404",
+     "modalMin": 3.3,
+     "interrupted": false,
+     "agentMin": 13
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w61",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "405",
+    "406"
+   ],
+   "modalJobs": 8,
+   "modalUsd": 0.071,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00038,
+   "criticalPathMin": 3.5,
+   "modalSpanMin": 3.5,
+   "assignToMergeMin": 15.6,
+   "ledgerRuns": 2,
+   "verified": 186,
+   "uncachedPerVerified": 1967,
+   "cacheReadPerVerified": 31007,
+   "outputPerVerified": 750,
+   "failedCommandPct": 0,
+   "minutesPerPool": 12.9,
+   "poolPaths": [
+    {
+     "pool": "405",
+     "modalMin": 3.2,
+     "interrupted": false,
+     "agentMin": 12.9
+    },
+    {
+     "pool": "406",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 13
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w62",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "407",
+    "408"
+   ],
+   "modalJobs": 13,
+   "modalUsd": 0.116,
+   "failedUsd": 0.031,
+   "modalUsdPerVerified": 0.00062,
+   "criticalPathMin": 8.4,
+   "modalSpanMin": 14.2,
+   "assignToMergeMin": 25.9,
+   "ledgerRuns": 2,
+   "verified": 186,
+   "uncachedPerVerified": 2391,
+   "cacheReadPerVerified": 56506,
+   "outputPerVerified": 865,
+   "failedCommandPct": 0,
+   "minutesPerPool": 19.3,
+   "poolPaths": [
+    {
+     "pool": "407",
+     "modalMin": 8.4,
+     "interrupted": false,
+     "agentMin": 23.7
+    },
+    {
+     "pool": "408",
+     "modalMin": 4.9,
+     "interrupted": false,
+     "agentMin": 14.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w63",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "409",
+    "410"
+   ],
+   "modalJobs": 8,
+   "modalUsd": 0.079,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00043,
+   "criticalPathMin": 4.3,
+   "modalSpanMin": 9.9,
+   "assignToMergeMin": 20.7,
+   "ledgerRuns": 2,
+   "verified": 183,
+   "uncachedPerVerified": 2348,
+   "cacheReadPerVerified": 39928,
+   "outputPerVerified": 1001,
+   "failedCommandPct": 0,
+   "minutesPerPool": 15.6,
+   "poolPaths": [
+    {
+     "pool": "409",
+     "modalMin": 4.3,
+     "interrupted": false,
+     "agentMin": 12.7
+    },
+    {
+     "pool": "410",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 18.5
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w64",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "411",
+    "412"
+   ],
+   "modalJobs": 12,
+   "modalUsd": 0.119,
+   "failedUsd": 0.009,
+   "modalUsdPerVerified": 0.00049,
+   "criticalPathMin": 7.2,
+   "modalSpanMin": 8.7,
+   "assignToMergeMin": 22.9,
+   "ledgerRuns": 2,
+   "verified": 243,
+   "uncachedPerVerified": 2508,
+   "cacheReadPerVerified": 67005,
+   "outputPerVerified": 775,
+   "failedCommandPct": 0.6,
+   "minutesPerPool": 19.6,
+   "poolPaths": [
+    {
+     "pool": "411",
+     "modalMin": 7.2,
+     "interrupted": false,
+     "agentMin": 21.1
+    },
+    {
+     "pool": "412",
+     "modalMin": 3.8,
+     "interrupted": false,
+     "agentMin": 18.2
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w65",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "413",
+    "414"
+   ],
+   "modalJobs": 12,
+   "modalUsd": 0.126,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00034,
+   "criticalPathMin": 8.2,
+   "modalSpanMin": 9.7,
+   "assignToMergeMin": 23.1,
+   "ledgerRuns": 2,
+   "verified": 374,
+   "uncachedPerVerified": 1394,
+   "cacheReadPerVerified": 31412,
+   "outputPerVerified": 456,
+   "failedCommandPct": 0,
+   "minutesPerPool": 18.2,
+   "poolPaths": [
+    {
+     "pool": "413",
+     "modalMin": 8.2,
+     "interrupted": false,
+     "agentMin": 21
+    },
+    {
+     "pool": "414",
+     "modalMin": 3.2,
+     "interrupted": false,
+     "agentMin": 15.4
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w66",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "415",
+    "416"
+   ],
+   "modalJobs": 10,
+   "modalUsd": 0.072,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00043,
+   "criticalPathMin": 3.5,
+   "modalSpanMin": 7.7,
+   "assignToMergeMin": 25.1,
+   "ledgerRuns": 2,
+   "verified": 168,
+   "uncachedPerVerified": 3820,
+   "cacheReadPerVerified": 63835,
+   "outputPerVerified": 1453,
+   "failedCommandPct": 0,
+   "minutesPerPool": 20.3,
+   "poolPaths": [
+    {
+     "pool": "415",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 22.7
+    },
+    {
+     "pool": "416",
+     "modalMin": 3.2,
+     "interrupted": false,
+     "agentMin": 17.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w67",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "417",
+    "418"
+   ],
+   "modalJobs": 10,
+   "modalUsd": 0.082,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00021,
+   "criticalPathMin": 3.9,
+   "modalSpanMin": 14.6,
+   "assignToMergeMin": 27.7,
+   "ledgerRuns": 2,
+   "verified": 393,
+   "uncachedPerVerified": 1876,
+   "cacheReadPerVerified": 22479,
+   "outputPerVerified": 462,
+   "failedCommandPct": 2,
+   "minutesPerPool": 16,
+   "poolPaths": [
+    {
+     "pool": "417",
+     "modalMin": 3.6,
+     "interrupted": false,
+     "agentMin": 17.2
+    },
+    {
+     "pool": "418",
+     "modalMin": 3.9,
+     "interrupted": false,
+     "agentMin": 14.8
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w68",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "419",
+    "420"
+   ],
+   "modalJobs": 10,
+   "modalUsd": 0.076,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00035,
+   "criticalPathMin": 3.7,
+   "modalSpanMin": 4.6,
+   "assignToMergeMin": 14.9,
+   "ledgerRuns": 2,
+   "verified": 218,
+   "uncachedPerVerified": 1855,
+   "cacheReadPerVerified": 32763,
+   "outputPerVerified": 549,
+   "failedCommandPct": 0,
+   "minutesPerPool": 11.5,
+   "poolPaths": [
+    {
+     "pool": "419",
+     "modalMin": 3.4,
+     "interrupted": false,
+     "agentMin": 10.6
+    },
+    {
+     "pool": "420",
+     "modalMin": 3.7,
+     "interrupted": false,
+     "agentMin": 12.3
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w69",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "421",
+    "422"
+   ],
+   "modalJobs": 10,
+   "modalUsd": 0.091,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00027,
+   "criticalPathMin": 4.3,
+   "modalSpanMin": 5,
+   "assignToMergeMin": 16.1,
+   "ledgerRuns": 2,
+   "verified": 337,
+   "uncachedPerVerified": 1094,
+   "cacheReadPerVerified": 16577,
+   "outputPerVerified": 331,
+   "failedCommandPct": 0,
+   "minutesPerPool": 12.3,
+   "poolPaths": [
+    {
+     "pool": "421",
+     "modalMin": 4.3,
+     "interrupted": false,
+     "agentMin": 11.6
+    },
+    {
+     "pool": "422",
+     "modalMin": 3.8,
+     "interrupted": false,
+     "agentMin": 13
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w70",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "423",
+    "424"
+   ],
+   "modalJobs": 10,
+   "modalUsd": 0.074,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00019,
+   "criticalPathMin": 4.5,
+   "modalSpanMin": 5.1,
+   "assignToMergeMin": 18.3,
+   "ledgerRuns": 2,
+   "verified": 396,
+   "uncachedPerVerified": 1004,
+   "cacheReadPerVerified": 15120,
+   "outputPerVerified": 415,
+   "failedCommandPct": 0,
+   "minutesPerPool": 14.2,
+   "poolPaths": [
+    {
+     "pool": "423",
+     "modalMin": 2.9,
+     "interrupted": false,
+     "agentMin": 13.2
+    },
+    {
+     "pool": "424",
+     "modalMin": 4.5,
+     "interrupted": false,
+     "agentMin": 15.3
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w71",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "425",
+    "426"
+   ],
+   "modalJobs": 10,
+   "modalUsd": 0.084,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00027,
+   "criticalPathMin": 3.5,
+   "modalSpanMin": 3.7,
+   "assignToMergeMin": 17.7,
+   "ledgerRuns": 2,
+   "verified": 312,
+   "uncachedPerVerified": 1291,
+   "cacheReadPerVerified": 22392,
+   "outputPerVerified": 490,
+   "failedCommandPct": 0,
+   "minutesPerPool": 14.1,
+   "poolPaths": [
+    {
+     "pool": "425",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": 14.5
+    },
+    {
+     "pool": "426",
+     "modalMin": 3.3,
+     "interrupted": false,
+     "agentMin": 13.7
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w72",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "427",
+    "428"
+   ],
+   "modalJobs": 15,
+   "modalUsd": 0.126,
+   "failedUsd": 0.011,
+   "modalUsdPerVerified": 0.00054,
+   "criticalPathMin": 7.7,
+   "modalSpanMin": 8.2,
+   "assignToMergeMin": 24.5,
+   "ledgerRuns": 2,
+   "verified": 232,
+   "uncachedPerVerified": 2052,
+   "cacheReadPerVerified": 32370,
+   "outputPerVerified": 864,
+   "failedCommandPct": 0,
+   "minutesPerPool": 18.4,
+   "poolPaths": [
+    {
+     "pool": "427",
+     "modalMin": 4.1,
+     "interrupted": false,
+     "agentMin": 16.4
+    },
+    {
+     "pool": "428",
+     "modalMin": 7.7,
+     "interrupted": false,
+     "agentMin": 20.5
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w73",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "429",
+    "430"
+   ],
+   "modalJobs": 10,
+   "modalUsd": 0.079,
+   "failedUsd": 0,
+   "modalUsdPerVerified": 0.00034,
+   "criticalPathMin": 4,
+   "modalSpanMin": 10,
+   "assignToMergeMin": 20.2,
+   "ledgerRuns": 2,
+   "verified": 235,
+   "uncachedPerVerified": 1640,
+   "cacheReadPerVerified": 30436,
+   "outputPerVerified": 585,
+   "failedCommandPct": 0,
+   "minutesPerPool": 13.5,
+   "poolPaths": [
+    {
+     "pool": "429",
+     "modalMin": 2.8,
+     "interrupted": false,
+     "agentMin": 16.7
+    },
+    {
+     "pool": "430",
+     "modalMin": 4,
+     "interrupted": false,
+     "agentMin": 10.4
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w74",
+   "firstDay": "2026-12-16",
+   "pools": 2,
+   "poolIds": [
+    "431",
+    "432"
+   ],
+   "modalJobs": 20,
+   "modalUsd": 0.159,
+   "failedUsd": 0.041,
+   "modalUsdPerVerified": 0.00058,
+   "criticalPathMin": 7.6,
+   "modalSpanMin": 9.2,
+   "assignToMergeMin": 24.9,
+   "ledgerRuns": 2,
+   "verified": 274,
+   "uncachedPerVerified": 2057,
+   "cacheReadPerVerified": 43188,
+   "outputPerVerified": 746,
+   "failedCommandPct": 0,
+   "minutesPerPool": 21,
+   "poolPaths": [
+    {
+     "pool": "431",
+     "modalMin": 7.6,
+     "interrupted": false,
+     "agentMin": 20.4
+    },
+    {
+     "pool": "432",
+     "modalMin": 6.2,
+     "interrupted": false,
+     "agentMin": 21.6
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w75",
+   "firstDay": "2026-12-17",
+   "pools": 3,
+   "poolIds": [
+    "433",
+    "434",
+    "435"
+   ],
+   "modalJobs": 18,
+   "modalUsd": 0.184,
+   "failedUsd": 0.076,
+   "modalUsdPerVerified": null,
+   "criticalPathMin": 7.4,
+   "modalSpanMin": 10.8,
+   "assignToMergeMin": null,
+   "ledgerRuns": 0,
+   "verified": null,
+   "uncachedPerVerified": null,
+   "cacheReadPerVerified": null,
+   "outputPerVerified": null,
+   "failedCommandPct": null,
+   "minutesPerPool": null,
+   "poolPaths": [
+    {
+     "pool": "433",
+     "modalMin": 7.4,
+     "interrupted": false,
+     "agentMin": null
+    },
+    {
+     "pool": "434",
+     "modalMin": 3.1,
+     "interrupted": false,
+     "agentMin": null
+    },
+    {
+     "pool": "435",
+     "modalMin": 3.6,
+     "interrupted": false,
+     "agentMin": null
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w76",
+   "firstDay": "2026-12-17",
+   "pools": 3,
+   "poolIds": [
+    "436",
+    "437",
+    "438"
+   ],
+   "modalJobs": 17,
+   "modalUsd": 0.168,
+   "failedUsd": 0.002,
+   "modalUsdPerVerified": null,
+   "criticalPathMin": 7,
+   "modalSpanMin": 8,
+   "assignToMergeMin": null,
+   "ledgerRuns": 0,
+   "verified": null,
+   "uncachedPerVerified": null,
+   "cacheReadPerVerified": null,
+   "outputPerVerified": null,
+   "failedCommandPct": null,
+   "minutesPerPool": null,
+   "poolPaths": [
+    {
+     "pool": "436",
+     "modalMin": 3,
+     "interrupted": false,
+     "agentMin": null
+    },
+    {
+     "pool": "437",
+     "modalMin": null,
+     "interrupted": true,
+     "agentMin": null
+    },
+    {
+     "pool": "438",
+     "modalMin": 7,
+     "interrupted": false,
+     "agentMin": null
+    }
+   ]
+  },
+  {
+   "wave": "2026-12-w77",
+   "firstDay": "2026-12-17",
+   "pools": 3,
+   "poolIds": [
+    "439",
+    "440",
+    "441"
+   ],
+   "modalJobs": 15,
+   "modalUsd": 0.188,
+   "failedUsd": 0.07,
+   "modalUsdPerVerified": null,
+   "criticalPathMin": 3.5,
+   "modalSpanMin": 13.1,
+   "assignToMergeMin": null,
+   "ledgerRuns": 0,
+   "verified": null,
+   "uncachedPerVerified": null,
+   "cacheReadPerVerified": null,
+   "outputPerVerified": null,
+   "failedCommandPct": null,
+   "minutesPerPool": null,
+   "poolPaths": [
+    {
+     "pool": "439",
+     "modalMin": 3.5,
+     "interrupted": false,
+     "agentMin": null
+    },
+    {
+     "pool": "440",
+     "modalMin": 3.3,
+     "interrupted": false,
+     "agentMin": null
+    },
+    {
+     "pool": "441",
+     "modalMin": 3.3,
+     "interrupted": false,
+     "agentMin": null
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  "2026-12-11, 2 trace directories with no meta, so runs that died before starting a sandbox",
+  "2026-12-12, 111 jobs in interrupted runs, priced at request from creation to the last traced event, at least 6.58 and at most 26.05 dollars",
+  "2026-12-12, 3 trace directories with no meta, so runs that died before starting a sandbox",
+  "2026-12-13, 77 jobs in interrupted runs, priced at request from creation to the last traced event, at least 3.08 and at most 24.39 dollars",
+  "2026-12-13, 1 trace directories with no meta, so runs that died before starting a sandbox",
+  "2026-12-14, 31 jobs in interrupted runs, priced at request from creation to the last traced event, at least 1.5 and at most 4.95 dollars",
+  "2026-12-16, 4 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.03 and at most 0.08 dollars",
+  "2026-12-16, 13 trace directories with no meta, so runs that died before starting a sandbox",
+  "2026-12-17, 23 jobs in interrupted runs, priced at request from creation to the last traced event, at least 1.1 and at most 1.65 dollars",
+  "2026-12-17, billed 9.03 dollars, 34% above the 6.73 the traces explain",
+  "Pools 433 to 441 have Modal traces but no ledger run event, so no tokens or verified results"
+ ],
+ "runs": [
+  {
+   "atMs": 1797559694832,
+   "commit": "2b8c32ff9",
+   "since": "2026-12-11",
+   "through": "2026-12-17",
+   "windowDays": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 12.03,
+     "sharePct": 28.8
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 2.64,
+     "sharePct": 6.3
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 3.98,
+     "sharePct": 5.3
+    },
+    {
+     "title": "Lower the audit memory request",
+     "basis": "dollars",
+     "perWeek": 0.07,
+     "sharePct": 0.2
+    },
+    {
+     "title": "Route pools to the setting with the fewest uncached tokens per verified result",
+     "basis": "tokens",
+     "perWeek": 879802,
+     "sharePct": 0.2
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars",
+    "Jobs above 90% of their memory",
+    "Output tokens per verified result"
+   ],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 959.6
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 410.6
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 244.8
+    },
+    {
+     "file": "src/lib/record-sections.test.ts",
+     "seconds": 241.3
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 189.3
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 144.2
+    },
+    {
+     "file": "src/lib/reasoning/api-export.test.ts",
+     "seconds": 137
+    },
+    {
+     "file": "src/lib/reasoning/projection.test.ts",
+     "seconds": 132
+    },
+    {
+     "file": "src/lib/reasoning/ingestion-yield.test.ts",
+     "seconds": 107.3
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 105.8
+    }
+   ]
+  }
+ ]
+}

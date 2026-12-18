@@ -15,6 +15,9 @@ unless stated.
 | 16 Dec | $8.87 | $4.50 | 380 |
 | 17 Dec (part day) | $9.03 | $5.40 | 88 |
 
+- *Corrected in [cycle 2](2026-12-18-cost-curves.md):* the figures in this table group traces by their
+  directory names, which are in local time, eight hours behind UTC. By UTC day, 14 Dec was traced ($70.74 against
+  $75.84 billed) and 16 Dec matches billing (1.04). Only 17 Dec has a real gap, explained there.
 - 14 Dec was billed $75.84 with no local trace directories, as already recorded. 13 trace directories from 16 Dec have
   no `meta.json`, so a run can still die before it is traced.
 - For 16 and 17 Dec the traced estimate is about half of what Modal billed. The per-day attribution is not exact (trace

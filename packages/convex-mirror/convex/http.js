@@ -16,7 +16,7 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   const {op, args} = await request.json();
   if (op === "opsDashboard") return Response.json(await ctx.runQuery(anyApi.ops.dashboard, args));
   if (op === "opsList") return Response.json(await ctx.runQuery(anyApi.ops.list, args));
-  if (["submit", "setStatus", "ingest"].includes(op)) {
+  if (["submit", "setStatus", "ingest", "restore"].includes(op)) {
     return Response.json(await ctx.runMutation(anyApi.ops[op], args));
   }
   if (op === "ledgerPage") return Response.json(await ctx.runQuery(anyApi.ledger.page, args));

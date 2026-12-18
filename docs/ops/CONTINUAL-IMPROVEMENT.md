@@ -3,9 +3,38 @@
 Use this CLI to file process findings, track their triage and measured impact, sync Modal compute and token telemetry into Convex, and refresh the committed snapshot (`public/ops-dashboard.json`) that serves `/admin/ops/`. For what each dashboard panel shows, the live-or-snapshot loading rule, and which feedback fields are public versus redacted or private, see [the operations overview](README.md).
 
 Run the Bun CLI (`packages/convex-mirror/src/ops.ts`) from any checkout. It uses Bun with
-Node standard libraries and the mirror's ignored loopback configuration, or the pair
-`ONCO_MIRROR_SITE` and `ONCO_MIRROR_TOKEN` in the environment. Keep credentials out of
-arguments, feedback, Git and chat.
+Node standard libraries. Keep credentials out of arguments, feedback, Git and chat.
+
+## Where writes go
+
+The hosted Convex deployment is the store of record for ops feedback and telemetry, by the
+owner's decision of 18 December 2026. The coordinator's loopback mirror is no longer where
+feedback lives.
+
+Every write goes first to one queue for the whole machine, `~/.onco-modal/ops/queue`
+(`ONCO_OPS_HOME` moves `~/.onco-modal/ops`). It is outside every checkout, so removing a
+worktree never removes a write. Each command then drains the queue to the store if one is
+configured, and stops at the first failure so order is kept. The CLI finds the store in
+this order:
+
+1. `ONCO_MIRROR_SITE` and `ONCO_MIRROR_TOKEN` in the environment.
+2. The hosted store registered with `ops register FILE`. FILE is an ignored credentials file
+   holding `site` (the `.convex.site` origin) and `token`. Only its path is saved, in
+   `~/.onco-modal/ops/store.json`, and only after the site answers.
+
+A checkout's own `.convex/onco-local.json` is never used for ops. A worker's throwaway
+loopback backend must not take everyone's queue.
+
+| Queue directory | Holds | Drained by |
+| --- | --- | --- |
+| `record` | Submissions, status changes and telemetry for the store of record | The registered store, or a hosted site in the environment if none is registered |
+| `restore` | History recovered from an earlier store (`ops restore-export`) | The same store, after `record`, so a deployment without the `restore` operation holds back only these |
+| a 24-character hash | Writes made while the environment named another site, such as a loopback test mirror | That site only |
+| `rejected` | Status changes for an id the store does not hold | Nobody. They are kept for inspection |
+
+A status change for an item that is still waiting in `restore` waits behind it rather than
+being rejected. `delivered.jsonl` and `recovered.jsonl` in the queue directory are receipts.
+`ops queue` prints the counts and which store is configured, without credentials.
 
 ## File one finding
 
@@ -18,6 +47,13 @@ bun run "$ops" feedback submit --area gate --severity high \
   --metric "Repeated failed jobs per wave" --role worker
 bun run "$ops" feedback list --status open
 ```
+
+`feedback list` works with no store configured. It prints an object whose `showing` field
+says what it shows: `store` when the store answered, `last known store state` when it did not
+(the last successful list, saved in `~/.onco-modal/ops/feedback-cache.json` with its `asOf`
+time), or `no store state yet`. The suffix `plus queued changes` means undelivered
+submissions, restores and status changes from the shared queue are applied on top. Those items
+carry `queued` (`submit`, `restore` or `status`).
 
 Use a short public description. The title, evidence label, optional `--expected-saving`,
 resolution commit and measured effect appear publicly. Describe the evidence without pasting
@@ -41,9 +77,8 @@ credentials. When `node_modules/tsx` is present, `snapshot` also runs `scripts/o
 to attach three repository-computed sections (`effortBreakdown`, `sinkTrends` for the last 10
 waves, and `evalScoreboard` with the ranked gap count from `docs/evals/EVAL-COVERAGE-MAP.md`
 plus measured and ratcheted eval suites) before running the public privacy check. Writes queue
-in this worktree's ignored `.convex/ops` directory. Check `pending` and retry with `drain`
-when the mirror is back. Unconfigured submissions drain only to loopback. A failed snapshot
-leaves the previous file intact.
+in the shared queue described above. Check `pending` and retry with `drain` once a store is
+configured. A failed snapshot leaves the previous file intact.
 
 The public `ops:dashboard` query covers 14 UTC days by default (1 to 90 via `days`), includes
 days with observations, and shows all-time counts plus the 100 most recently updated items.
@@ -78,3 +113,33 @@ bun run "$ops" feedback set-status "$id" done --resolved-by "$commit" --effect "
 Close only after comparing the stated metric before and after on comparable work.
 Give the units and sample size. Use a verified commit SHA where one exists. If the
 follow-up measurement is missing, keep the item in progress.
+
+## Recover a stranded queue
+
+Code before the shared queue left writes in each checkout's ignored
+`packages/convex-mirror/.convex/ops/<local or hash>/` directory. A checkout's own old queue is
+copied into the shared queue on its next write. For another checkout's queue:
+
+```sh
+bun run "$ops" recover path/to/packages/convex-mirror/.convex/ops   # copies, never deletes
+bun run "$ops" drain
+bun run "$ops" recover --prune path/to/packages/convex-mirror/.convex/ops
+```
+
+`--prune` deletes only originals whose delivered receipt has the same digest. Jobs addressed
+to `local` or to any loopback port join `record`.
+
+To put an export of an earlier store back, run `restore-export DIR` on a directory holding
+`recovered-feedback.jsonl`, `recovered-feedbackEvents.jsonl`, `recovered-opsTokenUsage.jsonl` and
+`recovered-opsModalJobs.jsonl.gz`. Feedback becomes `restore` jobs. The `ops:restore` mutation keeps
+each item's dates and status history and leaves alone an id the store already holds. Telemetry
+becomes `ingest` batches stamped by day, so they reach the store before anything synced later
+and a later sync of the same identity wins. Job names are derived from content, so running it
+twice queues nothing new.
+
+On 18 December 2026 this recovered 17 jobs stranded in three worktrees (4 in the coordinator's,
+2 and 11 in two workers'), all of them for items absent from the stopped coordinator store. It also
+queued that store's 88 feedback items with 222 history events, 255 token-usage rows and 10,605
+Modal job rows. `feedback list` then showed 100 items: 88 restored and 12 new submissions, 5 of
+which carry a queued status change. The store's 1,026 ledger events match
+`docs/ingestion/ledger.jsonl` line for line, so the ledger's own import covers them.

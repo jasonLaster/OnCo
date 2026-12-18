@@ -26,7 +26,7 @@ export const mcrpcClaims: ClaimInput[] = [
   },
   {
     id: "mprost-card-harms", kind: "safety", situation: CARD, outcome: { endpoint: "adverse-event" }, ...card,
-    statement: "Grade 3 or higher adverse events occurred in 56.3% receiving cabazitaxel and 52.4% receiving the switched hormone-pathway drug.",
+    statement: "In CARD, grade 3 or higher adverse events occurred in 56.3% receiving cabazitaxel and 52.4% receiving the switched androgen-signalling-targeted inhibitor.",
     evidence: [assigned("card-grade3-ae")],
   },
   {

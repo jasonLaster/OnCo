@@ -118,7 +118,7 @@ export const claims: ClaimInput[] = [
   { ...claim("javelin", maintenancePositive, os, "javelin-os-positive",
     "In the trial-defined PD-L1-positive population, maintenance avelumab improved survival over supportive care alone (primary hazard ratio 0.56).", subgroup("javelin-os-positive")), assay: javelinAssay },
   claim("javelin", maintenance, ae, "javelin-safety",
-    "Grade 3 or higher events of any cause occurred in 47.4% with avelumab plus supportive care and 25.2% with supportive care alone."),
+    "In JAVELIN Bladder (Powles et al.), grade 3 or higher adverse events of any cause occurred in 47.4% with avelumab plus best supportive care versus 25.2% with best supportive care alone."),
   ...absenceClaims,
   {
     id: "uro-indirect-choice", kind: "translation", situation: cis,

@@ -46,10 +46,8 @@ export const inputs: ModelInputInput[] = [
     values: [18], basis: "claim", claim: "her2-tdxd-toxicity" },
   { id: "her2-tdm1-discontinuation-db05", use: MODEL, label: "Stopped T-DM1 for an adverse reaction, DESTINY-Breast05 control arm (%)",
     basis: "unsourced", note: "The Enhertu label gives the T-DXd figure only; the paper's safety table refused automated reading." },
-  { id: "her2-tdxd-effect-in-ypn0-operable", use: MODEL, label: "T-DXd against T-DM1 for operable disease that is node-negative at surgery",
-    basis: "judgment", note: "Outside DESTINY-Breast05's eligibility (node-positive at surgery or inoperable at diagnosis). A planner who applies 0.47 here extrapolates; one who does not keeps T-DM1 as KATHERINE's standard." },
-  { id: "her2-tdm1-effect-constant-by-rcb", use: MODEL, label: "T-DM1's relative effect assumed the same in every RCB class",
-    basis: "judgment", note: "No RCB-specific estimate from KATHERINE has been read; applying 0.54 to Symmans's RCB-I, II and III baselines assumes proportional benefit." },
+  // her2-tdxd-effect-in-ypn0-operable and her2-tdm1-effect-constant-by-rcb are now wired as verified
+  // ModelInput.composition entries in ./compositions.ts.
   { id: "her2-neratinib-residual-idfs-hr", use: MODEL, label: "Invasive disease-free survival hazard ratio, neratinib against placebo, hormone receptor-positive residual disease after trastuzumab",
     values: [0.60, 0.33, 1.07], basis: "claim", claim: "her2-neratinib-after-trastuzumab" },
   { id: "her2-neratinib-residual-os-hr", use: MODEL, label: "Overall survival hazard ratio, neratinib against placebo, same subset",

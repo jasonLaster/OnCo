@@ -50,7 +50,7 @@ export const pool298 = definePool({
     ["ca-os-surgical-procedure-unilateral-mastectomy", "unilateral", "overall-survival", "registry",
       "In California, unilateral mastectomy was associated with higher all-cause mortality than conservation with radiation (hazard ratio 1.35)."],
     ["ca-os-bilateral-vs-unilateral", "bilateralUnilateral", "overall-survival", "registry",
-      "In California, bilateral mastectomy was associated with lower all-cause mortality than unilateral mastectomy (hazard ratio 0.75)."],
+      "In the California Cancer Registry cohort by Kurian et al., bilateral mastectomy was associated with lower all-cause mortality than unilateral mastectomy (hazard ratio 0.75, 95% CI 0.70 to 0.82)."],
     ["ca-bcss-surgical-procedure-bilateral-mastectomy", "bilateral", "breast-cancer-mortality", "imprecise",
       "In California, deaths from breast cancer did not clearly differ after bilateral mastectomy versus conservation with radiation (hazard ratio 1.09)."],
   ],

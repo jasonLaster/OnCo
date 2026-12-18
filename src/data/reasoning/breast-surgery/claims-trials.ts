@@ -48,7 +48,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "bsurg-rt-recurrence", kind: "effect", situation: BCS, outcome: { endpoint: "time-to-recurrence" },
-    statement: "In 10,801 women from 17 randomised trials after breast conservation, irradiation reduced the 10-year risk of any first recurrence from 35.0% to 19.3%.",
+    statement: "In the EBCTCG meta-analysis of 10,801 women from 17 randomised trials after breast conservation, irradiation reduced the 10-year risk of any first recurrence from 35.0% to 19.3% (absolute reduction 15.7%, 95% CI 13.7 to 17.7); in NSABP B-06, ipsilateral breast tumour recurrence was 14.3% with irradiation versus 39.2% without (P < 0.001).",
     evidence: [
       { ...randomized, result: "bsurg-ebct-first" },
       { ...randomized, result: "bsurg-b06-ipsilateral", applicability: { endpoint: "B-06 counted recurrence in the treated breast here. EBCTCG included regional and distant recurrence and specified a ten-year horizon." },
@@ -88,7 +88,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "bsurg-needle-context", kind: "translation", situation: NEEDLE, premises: ["bsurg-arm"],
-    statement: "For a node already positive on preoperative needle biopsy, AMAROS gives context for discussing arm morbidity but cannot supply the absolute risk in this group.",
+    statement: "For a node already positive on preoperative needle biopsy, AMAROS (5-year lymphoedema 24.5% after axillary dissection versus 11.9% after axillary radiotherapy in sentinel-node-positive disease, P < 0.001) gives context for discussing arm morbidity but cannot supply the absolute risk in this group.",
     assumptions: [{
       id: "direction-carries-across-detection-routes", kind: "effect-homogeneity",
       statement: "The direction of the difference in arm morbidity may carry across detection routes. The size of the difference may change with disease burden and other treatment.",

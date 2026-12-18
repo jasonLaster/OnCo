@@ -88,7 +88,7 @@ export const bispecificClaims: ClaimInput[] = [
   },
   {
     id: "dlbcl-bispecific-cytokine-release", kind: "safety", situation: THIRD_LINE_PLUS, intervention: ["epcoritamab", "glofitamab"], outcome: { endpoint: "adverse-event" },
-    statement: "Cytokine release syndrome occurred in 49.7% of patients given epcoritamab (grade 3 in 2.5%) and 63% of patients given glofitamab (grade 3 or higher in 4%), and immune effector cell-associated neurotoxicity in 6.4% on epcoritamab, in single-arm trials.",
+    statement: "In single-arm trials, cytokine release syndrome occurred in 49.7% given epcoritamab in EPCORE NHL-1 (grade 3 in 2.5%; ICANS in 6.4% with one fatal event) and in 63% given glofitamab in NP30179 (Dickinson et al., grade 3 or higher in 4%).",
     evidence: [
       { result: "epcore-crs-any-2023", direction: "supports", inference: "rate-description", applicability: { intervention: "Reports epcoritamab only; the claim also states glofitamab's rates." } },
       { result: "epcore-crs-grade3-2023", direction: "supports", inference: "rate-description", overlapNote: "Grade 3 events among the same epcoritamab patients.", applicability: { intervention: "Reports epcoritamab only." } },

@@ -994,8 +994,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
       .filter(c => c && c.kind !== "absence" && c.kind !== "practice" && c.evidence.some(l => l.result));
     const zeroDigits = decisionNumeric.filter(c => !/\d/.test(c.statement));
     const missingStudy = decisionNumeric.filter(c => !hasStudyOrTrialToken(c));
-    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(251);
-    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(375);
+    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(145);
+    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(236);
   });
 
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {

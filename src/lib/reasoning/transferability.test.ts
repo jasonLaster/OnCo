@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { composedInputs, compositionClaims, COMPOSITION_HOLDER } from "@/data/reasoning/tnbc-residual/compositions";
+import { composedInputs, COMPOSITION_HOLDER } from "@/data/reasoning/tnbc-residual/compositions";
 import { RESIDUAL_AFTER_IO_NO_BRCA, RESIDUAL_WITHOUT_IO } from "@/data/reasoning/tnbc-residual/situations";
 import { graph } from "@/lib/graph";
 import {
@@ -33,11 +33,9 @@ function edit(base: ArgumentGraph, change: (d: ArgumentData) => void): ArgumentG
   change(d);
   return base.derive(d);
 }
-/** The live graph with the worked composition's holder claim and composed input added. */
-const holderClaims = compositionClaims.map(c => ClaimSchema.parse(c));
-const composed = composedInputs.map(i => ModelInputSchema.parse(i));
-const G = edit(g, d => { d.claims.push(...holderClaims); d.inputs = [...(d.inputs ?? []), ...composed]; });
-const input = composed[0]!;
+/** The live graph already includes the worked composition's holder claim and composed input. */
+const G = g;
+const input = g.inputs.find(i => i.id === composedInputs[0]!.id)!;
 const comp = input.composition!;
 
 /** A composition that differs from the worked one by `change`. */
@@ -60,7 +58,20 @@ describe("schema: typed assumptions are additive", () => {
     for (const c of g.claims.values()) {
       if (c.assumptions === undefined) expect("assumptions" in c).toBe(false);
     }
-    expect(g.inputs.filter(i => i.composition !== undefined)).toEqual([]);
+    const liveComposed = g.inputs.filter(i => i.composition !== undefined);
+    expect(liveComposed.map(i => i.id).sort()).toEqual([
+      "capecitabine-rcb2-efs-36m-composed",
+      "her2-tdm1-effect-constant-by-rcb",
+      "her2-tdxd-effect-in-ypn0-operable",
+      "hrpos-input-cdk46-after-olaparib-gbrca",
+    ]);
+    for (const ci of liveComposed) {
+      const est = g.composeEstimate(ci);
+      expect(est.valid, ci.id).toBe(true);
+      expect(est.errors, ci.id).toEqual([]);
+      expect(g.inputStanding(ci).verdict, ci.id).not.toBe("composition-invalid");
+      expect(g.inputStanding(ci).verdict, ci.id).not.toBe("unsourced-value");
+    }
   });
 
   it("refuses a claim that states its assumption both as a sentence and typed", () => {

@@ -189,9 +189,9 @@ three("p91-et-os-median", "overall-survival", "rate", "os",
 ao("p91-et-os-ao", "overall-survival", "effect", "os",
   "Acalabrutinib plus obinutuzumab versus chlorambucil plus obinutuzumab had an overall survival hazard ratio of 0.62.", "analysis");
 mono("p91-et-os-mono", "overall-survival", "effect", "os",
-  "Acalabrutinib versus chlorambucil plus obinutuzumab had an overall survival hazard ratio of 0.89.", "analysis", "imprecise");
+  "In ELEVATE-TN, acalabrutinib alone versus chlorambucil plus obinutuzumab had an overall survival hazard ratio of 0.89 (95% CI 0.58 to 1.35, P = 0.5868).", "analysis", "imprecise");
 combo("p91-et-os-combo", "overall-survival", "effect", "os",
-  "Acalabrutinib plus obinutuzumab versus acalabrutinib had an overall survival hazard ratio of 0.69.", "analysis", "imprecise");
+  "In ELEVATE-TN, acalabrutinib plus obinutuzumab versus acalabrutinib alone had an overall survival hazard ratio of 0.69 (95% CI 0.44 to 1.09, P = 0.122).", "analysis", "imprecise");
 ighv("p91-et-os-ighv", "overall-survival", "rate", "sub",
   "Unmutated IGHV was associated with 72-month survival of 83.6%, 76.4%, 74.3% with combination acalabrutinib, acalabrutinib alone and chemoimmunotherapy respectively.", "subgroup", "analysis");
 tp("p91-et-os-tp", "overall-survival", "rate", "sub",

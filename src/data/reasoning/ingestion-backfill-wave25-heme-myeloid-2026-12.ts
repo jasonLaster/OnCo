@@ -167,7 +167,7 @@ viale("os-risk-2021", os, "The authors described a consistent direction of the s
 
 const { situation, ...regimen } = cep;
 const cepheus = report(myeloma, "mm-cepheus-", situation, regimen);
-cepheus("os", os, "Overall survival remained uncertain with the addition of daratumumab to VRd.",
+cepheus("os", os, "In CEPHEUS, immature overall survival remained uncertain with daratumumab plus VRd versus VRd alone (51 versus 60 deaths; hazard ratio 0.85, 95% CI 0.58 to 1.24).",
   "The pandemic affected deaths in both groups. Analyses excluding COVID deaths answer a different question.",
   "randomized-comparison", { imprecise: "The confidence interval includes benefit and harm.", immature: "Follow-up for survival was ongoing." });
 const safety = {

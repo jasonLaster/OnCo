@@ -1207,7 +1207,7 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
     "In PRIME, blinded review found longer median time without progression with niraparib maintenance than with placebo.",
     "The trial included patients in China who had responded to first-line platinum chemotherapy.");
   add("prime-os", "overall-survival", "comparison",
-    "The overall survival estimate in PRIME numerically favoured niraparib but remained inconclusive.",
+    "In PRIME (Li et al.), the interim overall survival estimate numerically favoured niraparib maintenance over placebo but remained inconclusive (hazard ratio 0.63, 95% CI 0.38 to 1.03; estimated 24-month overall survival 87.3% versus 82.7%).",
     "Few deaths had occurred at this analysis and the interval includes no difference.", { ...uncertain, ...immature });
 }
 

@@ -510,9 +510,10 @@ export const papersSolidTumours: PaperInput[] = [
     studyDesign: {"allocation": {"method": "randomized", "ratio": "1:1", "masking": "double-blind", "country": "China", "sites": 55, "stratifiedBy": ["Histology", "Clinical stage", "PD-L1 expression"]}, "arms": [{"name": "Ivonescimab", "role": "experimental", "n": 198, "description": "20 mg/kg intravenously every three weeks"}, {"name": "Pembrolizumab", "role": "active-comparator", "n": 200, "description": "200 mg intravenously every three weeks"}]},
     findings: ["Median progression-free survival was 11.1 versus 5.8 months (hazard ratio 0.51, 95% confidence interval 0.38 to 0.69).", "The hazard ratios were 0.54 for PD-L1 scores of 1 to 49% and 0.48 in the higher group.", "Grade 3 or higher treatment-related events occurred in 29% versus 16%."],
     whatItMeans: "The abstract reports no overall survival result. The subgroup results do not establish that benefit differs by PD-L1 level.",
-    caveats: ["Abstract only. The full text was not available to us.", "The abstract gives no subgroup sizes or interaction test. It prints “50% of higher” for the higher PD-L1 group."],
+    caveats: ["Abstract only. The full text was not available to us.", "The abstract gives no subgroup sizes or interaction test. It prints “50% of higher” for the higher PD-L1 group.", "The Lancet printed a correction to this paper in its 1 November 2025 issue (linked below). The publisher's page refused our request, so we could not read the correction and do not know which figures it changes."],
     trials: ["harmoni-2"],
     links: [
+      { label: "Correction, Lancet 2025", url: "https://doi.org/10.1016/s0140-6736(25)02154-3" },
       { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/40057343/" },
       { label: "ClinicalTrials.gov NCT05499390", url: "https://clinicaltrials.gov/study/NCT05499390" },
     ],

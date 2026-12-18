@@ -164,7 +164,7 @@ export const pool471 = definePool({
   },
   limits: {
     agile: "Accrual stopped early for limited efficacy. Controls differed by setting. The abstract gives neither sample sizes nor uncertainty intervals.",
-    sky: "The primary analysis excluded anyone with previous or current brain metastases. The overall survival estimate is compatible with benefit or harm.",
+    sky: "The primary analysis excluded anyone with previous or current brain metastases. The authors describe the improvements as numerical and report no significance test. The overall survival estimate is compatible with benefit or harm.",
     pyn: "The study pooled several cancer types and dose levels. These rates cannot predict the experience of someone with a particular tumour or dose.",
     pynSub: "The subgroup combines tumour genetics and dose. Its size is missing and there is no comparison that isolates either factor.",
     tbcrc: "The trial enrolled several breast cancer subtypes. The groups were defined by different mutations and were not compared at random.",
@@ -278,7 +278,7 @@ export const pool471 = definePool({
     ["41248848-os-12", "kan", "overall-survival", "kan", `${kan} 12-month survival was 70.5% at a median follow-up of 15.4 months.`],
     ["41248848-brain", "brain", "objective-response", "brain", `${kan} systemic response was confirmed in 47.4% of 38 people with brain metastases (95% confidence interval 31.5% to 63.2%).`],
     ["41248848-severe", "kan", "adverse-event", "kanSafe", `${kan} 40.2% of the 92 treated patients had grade 3 or higher treatment-related adverse events.`],
-    ["41248848-diarrhoea", "kan", "adverse-event", "kanSafe", `${kan} 12% of the 92 treated patients had diarrhoea.`],
-    ["41248848-rash", "kan", "adverse-event", "kanSafe", `${kan} 7.6% of the 92 treated patients had rash.`],
+    ["41248848-diarrhoea", "kan", "adverse-event", "kanSafe", `${kan} 12% of the 92 treated patients had grade 3 or higher treatment-related diarrhoea.`],
+    ["41248848-rash", "kan", "adverse-event", "kanSafe", `${kan} 7.6% of the 92 treated patients had grade 3 or higher treatment-related rash.`],
   ],
 });

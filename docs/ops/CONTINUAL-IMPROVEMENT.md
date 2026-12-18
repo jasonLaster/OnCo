@@ -173,6 +173,14 @@ Failed dollars count nonzero exits. Memory shows the share of sized jobs above t
 is the mean per job, and each sharded Vitest suite counts once per runner invocation. Idle hours count
 zero traced dollars and suites. Ratios without denominators are missing. Billing is daily only.
 
+The CLI compares the last complete hour with the median of the preceding 24 hours for each metric.
+The baseline includes hours with jobs for dollar totals and hours with runner records for suite counts.
+An active hour with no failures or no full suites contributes zero. Rates use hours with a denominator.
+The check reports each sample count and returns `insufficient` below four samples. Estimated dollars
+per job and the percentage of estimated dollars spent on failed jobs are checked independently.
+A dollar total regresses only if both it and its corresponding rate exceed their medians by more
+than the margin (25% by default). Explorer computes its partial-hour comparison separately.
+
 Hourly writes save [the latest complete hours](trends/hours.json) and redraw [the chart](trends/curves.svg).
 Daily writes update [the billing-day and wave history](trends/series.json) and redraw the same chart.
 The billing periods retain their original boundaries and display their Pacific start times.

@@ -4,7 +4,8 @@
  *
  *   bun run scripts/ops-trends.ts                          print the days, the waves and the top five opportunities
  *   bun run scripts/ops-trends.ts --write                  also update the series and redraw the chart
- *   bun run scripts/ops-trends.ts --hours 24 --check       last full hour vs previous 24 (default for --check)
+ *   bun run scripts/ops-trends.ts --hours 24 --check       last full PT hour vs active hours in prior 24 (default for --check)
+ *   Require four baseline samples. Higher totals also need higher $/job or failed-dollar share to regress.
  *   bun run scripts/ops-trends.ts --daily --check          trailing 3 days vs 7-day median
  *   options: --since 2026-12-11  --window 3  --margin 25  --billing FILE | --no-billing  --json  --markdown
  *
@@ -718,32 +719,49 @@ export function ptLabel(start: string) {
 const humanDays = (s: string) => s.replace(/\b\d{4}-\d\d-\d\d\b/g, ptLabel);
 
 type SourceRows = Record<string, Dict[]>;
-type Hour = { start: string } & ReturnType<typeof figures>;
+type Hour = { start: string; jobs: number; runs: number; usdPerJob: number | null; failedUsdPct: number | null } & ReturnType<typeof figures>;
 const hourlyMetrics = [
   ["estUsd", "Estimated Modal $"], ["failedUsd", "Failed jobs $"], ["cpuUtilPct", "CPU used %"],
   ["memOverPct", "Jobs over memory request %"], ["meanWallS", "Mean job wall seconds"],
   ["tokensPerVerified", "Tokens per verified result"], ["fullSuiteRuns", "Full-suite runs"],
+  ["usdPerJob", "Modal $ per job"], ["failedUsdPct", "Failed share of Modal $ (%)"],
 ] as const;
 
 export function computeHours(data: SourceRows, count: number, now = Date.now()): Hour[] {
-  const buckets = new Map(Array.from({ length: count }, (_, i) => [hourOf(now - (count - i) * HOUR), totals()] as const));
+  const buckets = new Map<string, ReturnType<typeof totals> & { runs: number }>();
+  for (let i = count; i > 0; i--) buckets.set(hourOf(now - i * HOUR), { ...totals(), runs: 0 });
   for (const [type, rows] of Object.entries(data)) for (const row of rows) {
     const bucket = buckets.get(row.hour as string);
-    if (bucket) accumulate(bucket, type, row);
+    if (!bucket) continue;
+    if (type === "run") bucket.runs++;
+    accumulate(bucket, type, row);
   }
-  return [...buckets].map(([start, t]) => ({ start, ...figures(t) }));
+  return [...buckets].map(([start, t]) => ({
+    start, ...figures(t), jobs: t.jobs, runs: t.runs,
+    usdPerJob: ratio(t.estUsd, t.jobs, 8), failedUsdPct: ratio(100 * t.failedUsd, t.estUsd, 4),
+  }));
 }
 
 export function checkHours(hours: Hour[], margin = 25) {
-  return hourlyMetrics.map(([key, label]) => {
+  const checks = hourlyMetrics.map(([key, label]) => {
     const recent = hours.at(-1)?.[key] ?? null;
-    const base = hours.slice(-25, -1).map(row => row[key]).filter((v): v is number => v !== null);
+    // Keep genuine zeroes (e.g. successful jobs) and skip only hours without source rows.
+    const base = hours.slice(-25, -1)
+      .filter(row => key === "fullSuiteRuns" ? row.runs > 0
+        : key === "estUsd" || key === "failedUsd" ? row.jobs > 0 : true)
+      .map(row => row[key]).filter((v): v is number => v !== null);
     const m = median(base), median24 = m === null ? null : round(m, 9);
     const worse = key === "cpuUtilPct" ? -1 : 1;
-    const status = hours.length < 25 || recent === null || median24 === null ? "insufficient"
+    const status = hours.length < 25 || base.length < 4 || recent === null || median24 === null ? "insufficient"
       : (recent - median24) * worse > median24 * margin / 100 ? "regressed" : "ok";
     return { key, label, recent, median24, samples: base.length, status };
   });
+  // A higher dollar total can reflect volume alone. Require the corresponding rate to regress too.
+  for (const [total, rate] of [["estUsd", "usdPerJob"], ["failedUsd", "failedUsdPct"]] as const) {
+    const spend = checks.find(v => v.key === total)!;
+    if (spend.status === "regressed") spend.status = checks.find(v => v.key === rate)!.status;
+  }
+  return checks;
 }
 
 export function hourlyChart(hours: Hour[]) {
@@ -751,7 +769,7 @@ export function hourlyChart(hours: Hour[]) {
     title, unit: "", xLabels: hours.map(h => clockPT.format(Date.parse(h.start)).replace(":00", "")),
     series: [{ name: "", slot: 1, points: hours.map((h, j) => [j, h[key]]) }],
   }, (i % 2) * 480, 24 + Math.floor(i / 2) * 190, 480, 190)).join("\n");
-  return svgFrame(panels, 790, "Complete hours through " + ptLabel(hours.at(-1)!.start) + " · Billing is daily only");
+  return svgFrame(panels, 30 + Math.ceil(hourlyMetrics.length / 2) * 190, "Complete hours through " + ptLabel(hours.at(-1)!.start) + " · Billing is daily only");
 }
 
 function hourly(ops: OpsModule, root: string, count: number, margin: number, options: {json?: boolean; write?: boolean; check?: boolean}) {
@@ -759,7 +777,7 @@ function hourly(ops: OpsModule, root: string, count: number, margin: number, opt
   const now = Date.now(), size = Math.max(count, 25), since = dayOf(now - size * HOUR);
   const all = computeHours({ ...ops.modalRows(since, root), ...ops.tokenRows(since) }, size, now);
   const hours = all.slice(-count), verdicts = checkHours(all, margin);
-  const note = "Completed hours PT. Modal estimates from traces. Billing is daily only. Missing ratios are excluded from medians.";
+  const note = "Completed hours PT. Modal estimates from traces. Billing is daily only. Medians require 4 active hours. Dollar totals regress only when their rates also regress.";
   const result = { note, hours, check: verdicts };
   if (options.write) {
     mkdirSync(dirname(CHART), { recursive: true });
@@ -776,7 +794,7 @@ function hourly(ops: OpsModule, root: string, count: number, margin: number, opt
     console.log(line(["---", ...hourlyMetrics.map(() => "---:")]));
     for (const row of hours) console.log(line([ptLabel(row.start), ...hourlyMetrics.map(([key]) => row[key])]));
     console.log("\nLast full hour against the previous 24 hours (median, margin " + margin + "%)\n");
-    for (const v of verdicts) console.log(`- ${v.status} · ${v.label} · ${v.recent ?? "—"} against ${v.median24 ?? "—"} (${v.samples} samples)`);
+    for (const v of verdicts) console.log(`- ${v.status} · ${v.label} · ${v.recent ?? "—"} against ${v.median24 ?? "—"} (${v.samples} active hours)`);
   }
   if (options.check && verdicts.some(v => v.status === "regressed")) process.exitCode = 1;
 }

@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import { useEffect } from "react";
+import { ChevronDown, Link2 } from "lucide-react";
 import { buildUrl, setParams } from "./router";
 import { SearchBox } from "./ui";
 import {
@@ -35,7 +36,7 @@ function sourceLink(id: string) {
   if (/^NCT\d{8}$/.test(id)) return "https://clinicaltrials.gov/study/" + id;
 }
 
-export function ScenarioPrompt({ input }: { input: EvalInput }) {
+export function ScenarioPrompt({ input, misses }: { input: EvalInput; misses?: Set<string> }) {
   return <div className="ev-prompt">
     <p><strong>Synthetic exercise. </strong>{input.title}</p>
     {!!input.records?.length && <div className="ev-sources">Related studies
@@ -43,7 +44,9 @@ export function ScenarioPrompt({ input }: { input: EvalInput }) {
     </div>}
     <details className="ev-fields">
       <summary>Requested calculations and choices</summary>
-      <ul>{input.rubric?.map(([field]) => <li key={field}>{field}</li>)}</ul>
+      <ul>{input.rubric?.map(([field]) => <li key={field}>
+        {field && misses?.has(field.split(" — ")[0]!) && <strong className="ev-miss">Missed · </strong>}{field}
+      </li>)}</ul>
     </details>
   </div>;
 }
@@ -80,19 +83,37 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
   }).sort((a, b) => (inputOrder.get(a.id) ?? Infinity) - (inputOrder.get(b.id) ?? Infinity));
 }
 
+// Only the fixed criterion names are public. Relate the names in the outcome
+// table back to their full definitions in this run's version of the question.
+function missedFields(question: Question) {
+  const missed = new Set<string>();
+  for (const row of question.byModel.flat()) {
+    for (const group of row?.detail?.matchAll(/\(([a-zA-Z, ]+)\)/g) ?? []) {
+      for (const field of group[1]!.split(", ")) missed.add(field);
+    }
+  }
+  return missed;
+}
+
 export function ScenarioTable({ models, inputs, params }: {
   models: ModelCases[]; inputs: EvalInput[]; params: URLSearchParams;
 }) {
-  if (!models[0]) return null;
   const questions = groupDecisions(models, inputs, params);
+  const linked = questions.find(q => q.id === params.get("case"))?.id;
+  useEffect(() => {
+    if (!linked || document.activeElement?.matches("input")) return;
+    const frame = requestAnimationFrame(() => document.getElementById("eval-cases")?.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(frame);
+  }, [linked]);
+  if (!models[0]) return null;
   const { strict } = scenarioGrade(models[0].run, params);
   const names = models.map(m => modelName(m.run));
-  return <section className="ev-panel ev-scenarios" data-paired={models.length === 2} id="eval-cases">
+  return <section className="ev-panel ev-scenarios" data-paired={models.length === 2} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
       <h2 aria-live="polite">Scenarios <span>{questions.length}</span></h2>
       <div className="ev-toolbar">
         <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ case: s })} placeholder="Search scenarios" />
-        <select aria-label="Filter scenario outcomes" value={params.get("outcome") ?? ""}
+        <select aria-label="Filter scenario outcomes" value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}
           onChange={e => setParams({ outcome: e.target.value })}>
           <option value="">All outcomes</option><option value="issues">Any miss</option>
           {models.length === 2 && <option value="changed">Models differ</option>}
@@ -101,14 +122,14 @@ export function ScenarioTable({ models, inputs, params }: {
     </div>
     <div className="ev-scenario-line ev-columns"><span>Tool sets passed</span>{names.map(n => <span key={n}>{n}</span>)}</div>
     {questions.map(q => (
-      <details className="ev-scenario" key={q.id}>
+      <details className="ev-scenario" key={q.id} open={linked === q.id || undefined}>
         <summary className="ev-scenario-line">
           <span><span className="ev-scenario-topic">{q.topic}</span><strong>{q.title}</strong></span>
           {q.byModel.map((rows, col) => <strong key={names[col]}>{count(rows)}</strong>)}
           <ChevronDown size={16} />
         </summary>
         <div className="ev-inset ev-scenario-content">
-          {q.input ? <ScenarioPrompt input={q.input} /> : <p>This run has no published question for its input version.</p>}
+          {q.input ? <ScenarioPrompt input={q.input} misses={missedFields(q)} /> : <p>This run has no published question for its input version.</p>}
           <table aria-label={"Outcomes for " + q.title}>
             <thead><tr><th scope="col">Tool set</th>{names.map(n => <th scope="col" key={n}>{n}</th>)}</tr></thead>
             <tbody>{modelTools.map(([arm, name], ix) =>
@@ -124,6 +145,12 @@ export function ScenarioTable({ models, inputs, params }: {
                 </> : "—"}</td>;
               })}</tr>)}</tbody>
           </table>
+          {linked === q.id ?
+            <button className="subtle ev-scenario-link" onClick={() => setParams({ case: undefined, outcome: undefined })}>Show all scenarios in this view</button> :
+            <a className="ev-scenario-link" href={buildUrl("evals", "", {
+              suite: modelSuite, set: "decisions", topic: params.get("topic") ?? undefined,
+              case: q.id, grade: strict ? "strict" : undefined, run: models[0]?.run.key, compare: models[1]?.run.key,
+            })}><Link2 size={15} />Link to this scenario</a>}
         </div>
       </details>
     ))}

@@ -119,6 +119,17 @@ describe("decision detail", () => {
     expect(groupDecisions(models, inputs, page("case=Trodelvy&topic=nipple"))).toHaveLength(0);
     expect(html(<ScenarioTable models={models} inputs={inputs} params={page("case=nothing")} />)).toContain("Clear filters");
   });
+  it("pins share links to the selected reports and opens the linked scenario with its full criterion", () => {
+    const table = (q: string) => html(<ScenarioTable models={models} inputs={inputs} params={page(q)} />);
+    const view = table("grade=strict&topic=nipple");
+    expect(view).toContain('case=timing&amp;grade=strict&amp;run=Sonnet&amp;compare=Haiku');
+    expect(view).toContain('class="ev-miss">Missed · </strong>delay — Extra wait');
+    const linked = table("topic=nipple&case=timing");
+    expect(linked).toContain('class="ev-scenario" open=""');
+    expect(linked).toContain("Show all scenarios");
+    expect(linked).not.toContain("Three plans");
+    expect(html(<AgentScores selected={sonnet} />)).toContain('href="#eval-cases"');
+  });
   it("shows versioned questions, study links, tool counts and criterion names without fabricating missing data", () => {
     const view = html(<ScenarioTable models={models} inputs={inputs} params={page()} />);
     expect(view).toContain("3 / 4");

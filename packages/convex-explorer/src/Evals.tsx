@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePaginatedQuery, useQuery } from "convex/react";
 import {
-  ArrowLeft, ArrowLeftRight, ArrowUpRight, Bot, CheckCircle2, ChevronDown, ChevronRight, Columns2,
+  ArrowDown, ArrowLeft, ArrowLeftRight, ArrowUpRight, Bot, CheckCircle2, ChevronDown, ChevronRight, Columns2,
   CircleAlert, CircleDashed, Clock3, Database, FileCode2, History, Layers3, ListFilter,
   ListChecks, LockKeyhole, MessageCircleQuestion, Network, Search, ShieldCheck, TriangleAlert, X, type LucideIcon,
 } from "lucide-react";
@@ -402,7 +402,7 @@ function CaseList({ detail, params, baseline }: { detail: Detail; params: URLSea
   }, [status, loadMore, q, filter, requested, all.length, comparing, run]);
   if (decisionRun(run)) {
     const models = [{ run, rows: all }, ...(baseline ? [{ run: baseline.run, rows: previous }] : [])];
-    if (!loaded || (run.inputs && scenarioInputs === undefined)) return <Skeleton />;
+    if (!loaded || (run.inputs && scenarioInputs === undefined)) return <div id="eval-cases"><Skeleton /></div>;
     return <ScenarioTable models={models} params={params} inputs={scenarioInputs ?? []} />;
   }
   const next = (page: number) => {
@@ -649,6 +649,14 @@ export function EvalTabs({ selected, view, params }: { selected?: string; view?:
   );
 }
 
+function modelDescription(params: URLSearchParams) {
+  if (!params.get("view") && params.get("set") === "decisions") {
+    if (params.get("topic") === "nipple") return "Residual tumor, recurrence and treatment timing.";
+    if (params.get("topic") === "adjuvant") return "Olaparib, Trodelvy and capecitabine after surgery.";
+  }
+  return "No tools, simple RAG, entities and the OnCo graph.";
+}
+
 export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
   const catalog = useQuery(evals.catalog, {});
   if (!catalog) return <Skeleton />;
@@ -663,7 +671,7 @@ export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
       <>
         <div className="ev-title">
           <div><h1>{suite ? evalName(suite) : "Product evaluations"}</h1>
-            <p>{suite?.id === modelSuite ? "No tools, simple RAG, entities and the OnCo graph." :
+            <p>{suite?.id === modelSuite ? modelDescription(params) :
               suite?.description ?? countText(catalog.length, "suite") + " · " + countText(count, "record") + " from runs, snapshots and studies"}</p>
           </div>
           <EvalTabs selected={selected} params={params} view={history ? "history" : tests ? "tests" : undefined} />
@@ -735,9 +743,12 @@ export function AgentScores({ selected, baseline, taskGrade, params = new URLSea
           ))}
         </tbody>
       </table>
-      {decision && <p className="ev-caption">Synthetic scenarios test calculations, decisions, evidence limits and study IDs.{" "}
-        {strict || !dual ? "Only a standalone structured answer counts." : "One structured answer may include surrounding explanation."}{" "}
-        Explanations need human review.</p>}
+      {decision && <div className="ev-scenario-footer">
+        {!!selected.cases && <a href="#eval-cases"><ArrowDown size={15} />View scenarios</a>}
+        <p className="ev-caption">Synthetic exercises test calculations, decisions, evidence limits and study IDs.{" "}
+          {strict || !dual ? "Only a standalone structured answer counts." : "One structured answer may include surrounding explanation."}{" "}
+          Explanations need human review.</p>
+      </div>}
       {hasBoth && <p className="ev-caption">A pass requires correct figures, caveats, trap checks and citations. {prefix
         ? "Only citations listed for the task count. The category results below use corpus citations on the same answers."
         : "Citations are checked against the full OnCo collection. Choose the task allowlist to see the original grading."}</p>}

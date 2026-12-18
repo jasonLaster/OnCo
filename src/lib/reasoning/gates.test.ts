@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
+import { readLedger } from "../../../scripts/reasoning/ingestion-ledger";
 import {
   allowedNumbers, ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, cutMisalignment, InterventionSchema, interventionDrugs, resultEstimateNumbers,
   statementNumbers, type ArgumentData, type CitedResult, type Claim, type InterventionItem, type ResultBinding,
@@ -1082,32 +1083,55 @@ describe("statement completeness, sample-size and design ratchets", () => {
   });
 
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {
-    // Lower-bound ratchets pinned at exact post-Next-#4 counts and shares (never lower; raise as extractions deepen).
-    let total = 0;
-    let withN = 0;
-    let withClock = 0;
+    // Full-text pools also quote abstracts. Only a pinned abstract assignment can move a PMID
+    // out of the original population, regardless of batch name or caveat wording. Any full-text
+    // result (even a non-TTE one) puts the whole paper back after an upgrade.
+    const abstractOnly = new Set<string>();
+    for (const event of readLedger()) {
+      if (event.event !== "assign") continue;
+      for (const pmid of event.pmids) {
+        if (event.sources?.[pmid]?.section === "abstract") abstractOnly.add(pmid);
+      }
+    }
+    for (const { pmid, result } of g.results.values()) {
+      if (result.source.section === "full-text") abstractOnly.delete(pmid);
+    }
+
+    const full = { total: 0, withN: 0, withClock: 0 };
+    const abstract = { total: 0, withN: 0, withClock: 0 };
     let withBoth = 0;
     let withEvents = 0;
-    for (const { result: r } of g.results.values()) {
+    for (const { pmid, result: r } of g.results.values()) {
       const isTte = r.kind === "median-time-to-event" || r.kind === "landmark-rate" || r.kind === "restricted-mean-time"
         || (r.kind === "relative-effect" && r.measure === "hazard-ratio");
       if (!isTte) continue;
-      total++;
+      const group = abstractOnly.has(pmid) ? abstract : full;
+      group.total++;
       const hasN = ("nAnalysed" in r && typeof r.nAnalysed === "number")
         || ("groups" in r && Array.isArray(r.groups) && r.groups.some(gr => ("n" in gr && typeof gr.n === "number") || ("denominator" in gr && typeof gr.denominator === "number")));
       const hasClock = "timeOrigin" in r && typeof r.timeOrigin === "string" && r.timeOrigin !== "not-stated";
       const hasEvents = "nEvents" in r && typeof r.nEvents === "number";
-      if (hasN) withN++;
-      if (hasClock) withClock++;
+      if (hasN) group.withN++;
+      if (hasClock) group.withClock++;
       if (hasN && hasClock) withBoth++;
       if (hasEvents) withEvents++;
     }
-    expect(withN).toBeGreaterThanOrEqual(1665);
-    expect(withClock).toBeGreaterThanOrEqual(8015);
+    // Keep the post-Next-#4 absolute floors across all results.
+    expect(full.withN + abstract.withN).toBeGreaterThanOrEqual(1665);
+    expect(full.withClock + abstract.withClock).toBeGreaterThanOrEqual(8015);
     expect(withBoth).toBeGreaterThanOrEqual(1128);
     expect(withEvents).toBeGreaterThanOrEqual(361);
-    expect(withN / total).toBeGreaterThanOrEqual(1665 / 10730 - 1e-6);
-    expect(withClock / total).toBeGreaterThanOrEqual(8015 / 10730 - 1e-6);
+
+    // Abstract-only clocks are bounded by what the abstract states. Growing that coverage
+    // must not dilute the full-text shares. Ratchet both shares independently in each group.
+    for (const [label, counts, nFloor, clockFloor] of [
+      ["full-text", full, 1665 / 10730, 8015 / 10730],
+      ["abstract-only", abstract, 95 / 142, 3 / 142], // fork/main 11d5d57da, 18 Dec 2026
+    ] as const) {
+      const { total, withN, withClock } = counts;
+      expect(withN / total, `${label} n: ${withN}/${total}`).toBeGreaterThanOrEqual(nFloor);
+      expect(withClock / total, `${label} timeOrigin: ${withClock}/${total}`).toBeGreaterThanOrEqual(clockFloor);
+    }
   });
 
   it("forbids open uncontrolled or no-control defeaters on randomized-comparison or randomized-subgroup claims", () => {

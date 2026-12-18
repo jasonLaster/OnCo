@@ -222,10 +222,10 @@ const papers: PaperInput[] = [
     findings: [
       "98.8% had never heard of clinical trials.",
       "Willingness to participate was 37.0%, rising to 61.5% if transport and safety were guaranteed.",
-      "Having an information source raised willingness (adjusted odds ratio 5.42); religious or social traditions guiding refusal (0.32) and receiving palliative care only (0.28) lowered it.",
+      "Having an information source was associated with greater willingness (adjusted odds ratio 5.42). Religious or social traditions guiding refusal (0.32) and receiving palliative care only (0.28) were associated with lower willingness.",
     ],
     whatItMeans: "Rebuilding cancer research in Syria will need transport support, trusted physicians and plain information, as well as sponsors.",
-    caveats: ["One hospital, surveyed by telephone."],
+    caveats: ["Abstract only. The full text was not available to us.", "This survey at one hospital measured willingness. It did not measure actual enrolment. The abstract does not identify the regression reference groups or model sample size."],
     institutions: ["al-bairouni-university-hospital"],
     links: [doi("10.1200/GO-26-00095", "JCO Glob Oncol 2026"), pubmed("42269136")] }),
 

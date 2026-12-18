@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, basename } from "node:path";
 import { homedir } from "node:os";
 import { parseChecks, queuedChecks, type FileCheck } from "./checks";
-import { byEntry, byId } from "./catalog";
+import { byEntry, byId, fixtureCommands } from "./catalog";
 import { parseOutput, type Reading } from "./logs";
 import { bundle, digest, empty, type Bundle, type Run } from "./model";
 import { obj, probeMetrics } from "./score";
@@ -132,7 +132,7 @@ export function readTrace(dir: string, since = "", checks?: FileCheck[]): Bundle
       if (run.key + ".json" !== file || !byId.has(run.suite)) throw Error("Invalid eval receipt");
       // The first pilot predated the subprocess guard. A checker started by its own
       // Vitest fixtures does not measure the corpus. Keep only the test-file outcome.
-      if (run.suite === "check-results" && /\bvitest\b/.test(cmd) && !cmd.includes(byId.get(run.suite)!.entry)) continue;
+      if (fixtureCommands.has(run.suite) && /\bvitest\b/.test(cmd) && !cmd.includes(byId.get(run.suite)!.entry)) continue;
       out.push({ run: { ...run, source: "modal", commit, dirty, status: run.status === "running" ? "interrupted" : run.status }, rows, blobs });
       seen.add(run.suite);
     }

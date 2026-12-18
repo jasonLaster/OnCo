@@ -126,3 +126,7 @@ export const suites: Suite[] = [
 
 export const byId = new Map(suites.map(s => [s.id, s]));
 export const byEntry = new Map(suites.map(s => [s.entry, s]));
+
+// These tests invoke a CLI on fabricated batches. Other subprocesses, such as
+// eval-real-world, actually evaluate the corpus and should still be captured.
+export const fixtureCommands = new Set(["check-results", "verify-fulltext-spans"]);

@@ -3,7 +3,7 @@ import { mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Reporter } from "vitest/node";
 import { testOwners, type FileCheck } from "./checks";
-import { inSandbox, newKey, revision, root } from "./model";
+import { inSandbox, newKey, revision, root, workflowReference } from "./model";
 import { connection, queue, rpc, saveChecks } from "./store";
 
 export function evalReporter(): Reporter {
@@ -23,9 +23,12 @@ export function evalReporter(): Reporter {
         const modal = inSandbox();
         const dir = modal ? join(root, ".eval-runs") : queue;
         const tests = Array.from(mod.children.allTests(), test => test.result().state);
+        const repo = modal ? undefined : (head ??= revision());
+        // Only CI jobs run the file reporter. The other workflows run standalone audits.
+        const workflow = workflowReference(repo?.commit, "test");
         const check: FileCheck = {
           key: newKey(), suite, file, at: started.get(file) ?? new Date().toISOString(),
-          source: modal ? "modal" : "command", ...(!modal && (head ??= revision())), status,
+          source: modal ? "modal" : workflow ? "github" : "command", workflow, ...repo, status,
           total: tests.length, failed: tests.filter(s => s === "failed").length,
           skipped: tests.filter(s => s === "skipped").length, durationMs: Math.round(mod.diagnostic().duration),
         };

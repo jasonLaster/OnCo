@@ -2,8 +2,8 @@
  * Persist before sending. Capture must never change a command's stdout or exit status. */
 import { mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { byEntry, byId, type Suite } from "./catalog";
-import { bundle, definition, empty, inSandbox, newKey, revision, root, type Bundle, type Run } from "./model";
+import { byEntry, byId, fixtureCommands, type Suite } from "./catalog";
+import { bundle, definition, empty, inSandbox, newKey, revision, root, workflowReference, type Bundle, type Run } from "./model";
 import { project, obj, safe } from "./score";
 import { connection, queue, rpc, save } from "./store";
 
@@ -47,9 +47,11 @@ function begin(suite: Suite, options: { mode?: string; variant?: string }) {
   const modal = inSandbox();
   const dir = modal ? join(root, ".eval-runs") : queue;
   const at = new Date().toISOString();
+  const head = modal ? undefined : revision();
+  const reference = workflowReference(head?.commit, "run");
   const base: Omit<Run, "status" | "cases" | "misses" | "metrics"> = {
-    key: newKey(), suite: suite.id, source: modal ? "modal" : "command", at,
-    ...(!modal && revision()), ...options,
+    key: newKey(), suite: suite.id, source: modal ? "modal" : reference ? "github" : "command", at,
+    ...head, reference, ...options,
   };
   const custom = options.variant === "Custom inputs";
   const input = custom ? undefined : definition(suite).blob;
@@ -119,9 +121,8 @@ function command() {
   const path = process.argv[1];
   const suite = path && byEntry.get(relative(root, resolve(path)));
   if (!suite || (suite.id === "link-sense-audit" && process.argv.includes("--write-floor")) || (suite.id === "trace-lineage" && !process.argv.includes("--audit"))) return;
-  // check-results.test.ts deliberately launches the CLI on malformed synthetic fixtures.
-  // The file reporter records those assertions, not the scores of the injected errors.
-  if (suite.id === "check-results" && process.env.VITEST) return;
+  // Keep the test-file outcome without treating injected errors as product scores.
+  if (process.env.VITEST && fixtureCommands.has(suite.id)) return;
   if (suite.id === "i18n-coverage" && process.argv.includes("--missing")) return;
   const run = start(suite, settings(suite));
   if (!run) return;

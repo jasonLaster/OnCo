@@ -34,6 +34,8 @@ The instrumented CLI entry points also work directly. Invoking a command creates
 repeat of the same measurement. Importing a scoring library does not start a run. Set `ONCO_EVAL_SAMPLE=1`
 for a hand-picked subset that the command cannot recognise automatically. A long-running Vitest process
 can report individual measurements and a separate result for each registered test file.
+The publication and full-text checker tests launch their CLIs against fabricated articles.
+Only the file outcomes count for those invocations. The same commands on real data still record runs.
 
 Ordinary local runs write a start receipt, then replace it atomically with the outcome. Online writers
 also send the start to Convex. A failed gate keeps its measurements and nonzero exit. A run without a
@@ -76,6 +78,8 @@ npm run evals:sync -- --trace /path/to/one/completed/trace
 ### GitHub Actions
 
 The CI, accessibility, links and fact-check workflows collect receipts even after a failing check.
+GitHub receipts include the repository, run ID, attempt and job when the workflow SHA matches
+the checked-out commit. A different checkout retains the actual revision as a command run.
 Configure repository variable `ONCO_EVAL_SITE` and secret `ONCO_EVAL_TOKEN` for direct delivery from
 trusted main-branch jobs. The checked-in workflows withhold the writer from pull requests. When delivery
 is unavailable the [receipt action](../../.github/actions/eval-receipts/action.yml) exports only the

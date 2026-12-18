@@ -438,7 +438,9 @@ it("checks the declared table in the local batch even if the same cells exist el
   writeFileSync(join(dir, "PMC456.xml"), article.replace("</body>", table + "</body>"));
   const row = (location: string) => ({ id: location, source: { ...source, text: "A | 12", location } });
   const result = checkBatch({ "123": [row("Table 1"), row("Table 2"), row("Supplementary Table S1")] }, dir);
-  expect(result).toEqual({ matched: 1, appendices: 1, problems: ["Table 2: mismatch at Table 2"] });
+  expect(result).toEqual({ matched: 1, appendices: 1, problems: [
+    "Table 2: mismatch at Table 2. List locations separated by semicolons in fragment order. Keep prose in document order and table fragments last.",
+  ] });
 });
 
 it("checks pipe and space joined table spans against the same JATS breaks in single and batch mode", async () => {
@@ -466,9 +468,12 @@ function strictRun(dir: string, xml: string, rows: unknown[]) {
   const preload = join(dir, "fixture.mjs");
   writeFileSync(preload, `process.chdir(${JSON.stringify(dir)}); globalThis.fetch = async () => new Response(${JSON.stringify(xml)});`);
   writeFileSync(join(dir, "src/data/paper-results-test.json"), JSON.stringify({ "123": rows }));
-  return spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
+  const result = spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
     join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", "--no-supplement"],
-  { encoding: "utf8" });
+  { encoding: "utf8", env: { ...process.env, ONCO_EVAL_HOME: dir, ONCO_EVAL_CONFIG: join(dir, "missing"),
+    ONCO_EVAL_MODAL: "0", ONCO_EVAL_SITE: "", ONCO_EVAL_TOKEN: "" } });
+  expect(existsSync(join(dir, "eval-queue"))).toBe(false);
+  return result;
 }
 
 it("verifies only the named XML caption in the cached batch and independent strict CLI", async () => {

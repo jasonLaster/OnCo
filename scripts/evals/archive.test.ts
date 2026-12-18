@@ -14,7 +14,7 @@ import { canonical } from "../../packages/convex-mirror/convex/lib/canonical.js"
 import { parseChecks, testOwners } from "./checks";
 import { indirectReport, snapshotScore, spanReceipts, studies } from "./history";
 import { parseOutput } from "./logs";
-import { bundle, definition, digest, empty, pack, ratio, root, unpack, type Bundle } from "./model";
+import { bundle, definition, digest, empty, pack, ratio, root, unpack, workflowReference, type Bundle } from "./model";
 import { archivedAnswers, project, safe } from "./score";
 import { restore, rpc, save, type Send } from "./store";
 import { changed, exportSummaries, pending } from "./sync";
@@ -268,6 +268,17 @@ describe("source recovery", () => {
     expect(records).toHaveLength(1);
     expect(records[0].run).toMatchObject({ key, status: "interrupted", commit: "012345678", source: "modal" });
   });
+  it.each(["check-results", "verify-fulltext-spans"])("skips legacy %s fixture receipts but keeps standalone checks", suite => {
+    const { entry } = byId.get(suite)!;
+    const read = (command: string) => {
+      const dir = trace(command, ""), path = join(dir, "pulled", "measure", ".eval-runs");
+      mkdirSync(path, { recursive: true });
+      writeFileSync(join(path, key + ".json"), JSON.stringify(bundle({ ...meta, suite }, empty())));
+      return readTrace(dir);
+    };
+    expect(read("npx vitest run " + entry.replace(".ts", ".test.ts"))).toEqual([]);
+    expect(read("npx tsx " + entry).map(item => item.run.key)).toEqual([key]);
+  });
   it("accepts timestamped span receipts only with a matching checksum and matching totals", () => {
     const dir = folder();
     const checks = [{ result: "a", status: "matched-exact", pmid: "123" }];
@@ -299,6 +310,17 @@ describe("source recovery", () => {
 });
 
 describe("local delivery and CI", () => {
+  it("attributes CI invocations only to the matching workflow checkout and attempt", () => {
+    const commit = "a".repeat(40);
+    const job = { GITHUB_ACTIONS: "true", GITHUB_SHA: commit, GITHUB_REPOSITORY: "owner/repo",
+      GITHUB_RUN_ID: "42", GITHUB_RUN_ATTEMPT: "2", GITHUB_JOB: "gates" };
+    expect(workflowReference(commit, "test", job)).toBe("owner/repo · 42/2 · gates");
+    expect(workflowReference(commit, "run", { ...job, GITHUB_JOB: "axe" })).toBe("owner/repo · 42/2 · axe");
+    expect(workflowReference(commit, "test", { ...job, GITHUB_JOB: "axe" })).toBeUndefined();
+    expect(workflowReference("b".repeat(40), "run", job)).toBeUndefined();
+    expect(workflowReference(undefined, "run", {})).toBeUndefined();
+    expect(workflowReference(commit, "run", { ...job, GITHUB_REPOSITORY: "/tmp/untrusted" })).toBeUndefined();
+  });
   it("does not interrupt a live process and retains the same key when recovering a dead one", () => {
     const dir = folder(), path = join(dir, key + ".json");
     const running = bundle({ ...meta, status: "running" }, empty());

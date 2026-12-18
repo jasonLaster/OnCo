@@ -20,6 +20,18 @@ export function revision() {
   const tree = commit ? git("status", "--porcelain", "--untracked-files=normal") : undefined;
   return { commit, dirty: tree === undefined ? undefined : !!tree };
 }
+
+/** Bind receipts to the job that ran the checked-out code. Never infer a
+ * workflow from a CI flag alone, a branch name or a different checkout. */
+export function workflowReference(commit: string | undefined, kind: "run" | "test", env: Record<string, string | undefined> = process.env) {
+  const { GITHUB_ACTIONS, GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: id, GITHUB_RUN_ATTEMPT: attempt, GITHUB_JOB: job } = env;
+  if (GITHUB_ACTIONS !== "true" || !commit || commit !== env.GITHUB_SHA || !/^[a-f0-9]{40}$/.test(commit) ||
+    !repo || !/^[\w-]+\/[\w-]+$/.test(repo) || !id || !/^\d+$/.test(id) || !attempt || !/^\d+$/.test(attempt) ||
+    !job || !/^(gates|build|check|axe|links|factcheck)$/.test(job)) return;
+  if (kind === "test" && !/^(gates|build|check)$/.test(job)) return;
+  return repo + " · " + id + "/" + attempt + " · " + job;
+}
+
 export type Metric = {
   name: string; value: number; unit: "number" | "fraction" | "percent" | "ms" | "bytes";
   total?: number; target?: number; lower?: boolean;

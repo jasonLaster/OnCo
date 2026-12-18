@@ -1,0 +1,1847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Does better ADC target design lead to better clinical outcomes? | OnCo</title>
+<link rel="canonical" href="https://onco.jlast.io/reports/targets">
+<meta name="description" content="A visual guide to antibody-drug conjugates, from head-to-head trials to what patients report. Open a result to see the study, its limits and the original publication.">
+<style>
+/* All figures, study notes and bibliographic records travel with this file. */
+:root {
+  --ink:var(--foreground,#14243c); --soft:var(--muted-foreground,#52637a);
+  --paper:var(--background,#fff); --line:var(--border,#dce3ec);
+  --band:var(--secondary,#f2f6fa); --blue:#2057c9; --teal:#087c76;
+  --violet:#7045bc; --warm:#b34626; --ref:#62768c;
+  --hint:color-mix(in srgb,var(--blue) 6%,var(--paper));
+  --mono:var(--font-mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);
+  --type:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif);
+  --edge:clamp(16px,4vw,64px); --gap:clamp(36px,4.2vw,60px);
+  color-scheme:light dark;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --ink:var(--foreground,#eef4ff); --soft:var(--muted-foreground,#b2bfd0);
+    --paper:var(--background,#111b2a); --line:var(--border,#34455c);
+    --band:var(--secondary,#202f44); --blue:#8fb2ff; --teal:#55d6c3;
+    --violet:#c2a7ff; --warm:#ff9976; --ref:#a1b3cc;
+  }
+}
+*,*::before,*::after {box-sizing:border-box}
+html {--mast:68px;scroll-padding-block:calc(var(--mast) + 6px) 20px}
+body {font:16px/1.53 var(--type); color:var(--ink); margin:0; background:var(--paper); -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure,dl,dd {margin:0}
+h1,h2,h3,h4 {text-wrap:balance}
+p,dd {text-wrap:pretty}
+[hidden] {display:none!important}
+button,input {color:inherit; font:inherit}
+button,a {touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+button {cursor:pointer; text-align:inherit; border:0; padding:0; background:none}
+button:disabled {cursor:default; opacity:.4}
+a {color:var(--blue); text-decoration-thickness:1px; text-underline-offset:3px}
+:focus-visible {outline:3px solid var(--blue); outline-offset:3px; border-radius:5px}
+button:focus-visible {z-index:1}
+svg {display:block;flex:none}
+b,strong {font-weight:650}
+.icon {width:1.12em;height:1.12em;vertical-align:middle;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.num,.big,.value,.hr-val,.metric {font-variant-numeric:tabular-nums lining-nums}
+.num {font-family:var(--mono);letter-spacing:-.04em}
+.muted {color:var(--soft)}
+.blue {color:var(--blue)}
+.small {font-size:13px;line-height:1.5;color:var(--soft)}
+.shell {max-width:calc(1192px + 2 * var(--edge));margin:0 auto;padding-inline:var(--edge)}
+.mast,.brand,.nav,.action,.plain,.legend,.fig-header,.pills,.inline,.caption,.item-title,.modal-head,.cite-meta {
+  display:flex;align-items:center
+}
+.mast,.fig-header,.modal-head,.caption {justify-content:space-between}
+.mast {position:sticky;top:0;z-index:10;min-height:var(--mast);gap:14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.brand,.toc a {text-decoration:none;color:inherit}
+.brand {font-size:22px;letter-spacing:-.055em;gap:9px;font-weight:740;min-height:44px}
+.brand>svg {color:var(--blue);width:29px;height:29px}
+.brand small {color:var(--soft);margin-left:9px;padding-left:17px;border-left:1px solid var(--line);font-size:14px;font-weight:450;letter-spacing:-.008em}
+.nav {gap:12px}
+.action,.plain {min-height:44px;justify-content:center;gap:8px;font-size:14px;font-weight:570;line-height:1.3;border-radius:8px}
+.action {padding:8px 11px}
+.action .icon,.plain .icon {font-size:17px}
+.action:last-child {padding-right:5px}
+.plain {color:var(--blue);justify-content:flex-start}
+.plain .icon {width:17px;height:17px}
+.action .count {font:12px var(--mono);color:var(--soft);padding:.24em .42em;background:var(--band);border-radius:.35em}
+/* Left column is the short read. The figure works independently at phone widths. */
+.spread {display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.55fr);gap:var(--gap);align-items:start;
+  padding-block:clamp(56px,5.5vw,88px)}
+.spread+.spread {border-top:1px solid var(--line)}
+.spread.cover {grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;padding-block:clamp(44px,4.75vw,76px)}
+.story,.figure {min-width:0}
+.story {align-self:start}
+.cover .story {align-self:center}
+.kicker {display:flex;align-items:center;gap:10px;color:var(--blue);font-size:12px;font-weight:680;line-height:1.4;letter-spacing:.115em;text-transform:uppercase}
+.kicker .num {font-size:12px;letter-spacing:.02em;font-weight:600}
+.kicker::before {content:"";background:currentColor;height:2px;width:25px}
+.headline {font-size:clamp(34px,3.25vw,45px);line-height:1.09;letter-spacing:-.045em;font-weight:690;margin:19px 0 18px}
+.cover h1 {font-size:clamp(42px,4.5vw,64px);line-height:1.045;letter-spacing:-.043em;margin-block:21px 24px}
+.headline:focus {outline:0}
+.intro {font-size:clamp(17px,1.32vw,19px);line-height:1.48;letter-spacing:-.012em;color:var(--soft);max-width:51ch}
+.intro b {color:var(--ink)}
+.story .plain {margin-top:14px}
+.story .context {color:var(--soft);font-size:15px;margin-top:15px;max-width:54ch}
+.readout {border-left:3px solid var(--blue);padding:2px 0 2px 16px;margin-top:33px;min-height:130px}
+.readout b {font-size:14px;display:block;margin-bottom:5px}
+.readout p {color:var(--soft);font-size:14px;line-height:1.45}
+.figure {align-self:center;container-type:inline-size}
+.fig-header :is(h2,h3) {font-weight:670;font-size:21px;line-height:1.27;letter-spacing:-.025em}
+.fig-header {gap:10px;margin-bottom:6px}
+.descriptor+.rows {margin-top:14px}
+@media(min-width:965px) and (min-height:800px) {.spread:not(.cover) .story {position:sticky;top:calc(var(--mast) + 26px)}}
+.descriptor {color:var(--soft);font-size:14px;line-height:1.45}
+.caption {gap:12px;font-size:13px;color:var(--soft);line-height:1.45;margin-top:14px;flex-wrap:wrap}
+.caption .plain {font-size:13px;min-height:44px}
+.footnote {font-size:13px;line-height:1.48;margin-top:14px;color:var(--soft);max-width:82ch}
+.footnote b {color:var(--ink)}
+/* The entire row is a single control, including its drawn mark and label. */
+.hit {display:grid;width:100%;align-items:center;text-align:left;position:relative;gap:12px;padding:14px 5px;border-bottom:1px solid var(--line);min-height:50px;scroll-margin-block:8px}
+.hit .arrow {width:16px;height:16px;justify-self:end;color:var(--soft)}
+.hit::before {content:"";position:absolute;inset:0;z-index:-1;border-radius:8px}
+.hit:focus-visible::before,.hit.picked::before {background:var(--hint)}
+.hit:focus-visible .arrow,.hit.picked .arrow {color:var(--blue)}
+.hit:active {background:var(--hint)}
+@media(hover:hover) {
+  .action:hover,.close:hover,.toc a:hover,.tag:hover,.choice:hover {background:var(--band);color:var(--blue)}
+  .plain:hover,.link-icon:hover {text-decoration:underline;text-underline-offset:4px}
+  .hit:hover::before {background:var(--hint)}
+  .hit:hover .arrow {color:var(--blue)}
+}
+.pills {gap:4px;flex-wrap:wrap;margin:17px 0 14px}
+.choice {min-height:40px;flex:0 0 auto;padding:7px 12px;border-radius:7px;font-size:14px;font-weight:560;color:var(--soft);line-height:1.25}
+.choice[aria-pressed=true] {background:var(--hint);color:var(--blue);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 24%,var(--paper))}
+.legend {flex-wrap:wrap;gap:7px 21px;font-size:13px;color:var(--soft);margin:19px 0 9px}
+.legend span {display:inline-flex;align-items:center;gap:7px}
+.key {display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mark,var(--blue));flex:none}
+.square {border-radius:2px}
+.row-name {display:block;font-size:15px;line-height:1.35;font-weight:635;letter-spacing:-.01em}
+.row-note {display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-top:3px;font-weight:400;letter-spacing:0;text-wrap:pretty}
+.rows {isolation:isolate;border-top:1px solid var(--line)}
+.call {grid-template-columns:minmax(0,1fr) auto 16px;gap:12px}
+.call .metric {font-size:18px;color:var(--blue);font-weight:640}
+.call .metric:empty {display:none}
+.call:has(.metric:empty) {grid-template-columns:minmax(0,1fr) 16px}
+.note-link {font-size:13px;color:var(--blue);min-height:44px;display:inline-flex;align-items:center;gap:5px}
+.subhead {font-size:13px;color:var(--soft);font-weight:550;margin:19px 0 8px}
+/* Absolute estimates are printed next to the rounded pictograms. */
+.cover-figure {border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.3vw,34px);isolation:isolate}
+.cover-figure .fig-header h2 {font-size:clamp(20px,1.75vw,24px)}
+.cover-figure .descriptor {margin-top:7px}
+.people {display:grid;grid-template-columns:1fr 1fr;margin:25px 0 20px;gap:12px}
+.group {display:flex;flex-direction:column;gap:5px;align-items:center;color:var(--mark);border-radius:9px;min-width:0;padding:8px 0}
+.group:focus-visible,.group.picked {background:var(--hint)}
+.group .big {font-weight:680;font-size:clamp(32px,7.4cqw,43px);letter-spacing:-.045em;line-height:1.15}
+.group .medicine {font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}
+.medicine::before {content:"";height:10px;width:10px;background:var(--mark);border-radius:50%}
+.grid100 {width:85%;max-width:190px;margin-top:14px;display:grid;gap:4.15%;grid-template-columns:repeat(10,1fr);aspect-ratio:1}
+.grid100 i {background:var(--line);border-radius:50%}
+.grid100 .yes {background:var(--mark)}
+.cover-figure .footnote {margin-top:0;text-align:center}
+.cover-figure .hit {border-bottom:0;border-top:1px solid var(--line);margin-top:17px;padding-bottom:0}
+.cover-figure .hit .row-name {color:var(--blue);font-size:14px}
+@media(hover:hover){.group:hover {background:var(--hint)}}
+/* Forest plots share one logarithmic scale. HTML labels keep their natural size. */
+.axis,.forest {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(118px,1fr) 85px 14px;gap:12px;align-items:center}
+.axis {font-size:12px;color:var(--soft);line-height:1.4;min-height:34px;padding:3px 5px}
+.axis .right {text-align:right}
+.ticks,.lineplot {position:relative;height:18px;display:block}
+.ticks span {position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:18px}
+.ticks .null {color:var(--ink);font-weight:650}
+.lineplot {align-self:stretch;display:flex;align-items:center;min-height:28px;height:auto}
+.lineplot .rule {position:absolute;top:-15px;bottom:-15px;border-left:1px dotted var(--line)}
+.lineplot .null {border-left:1px dashed var(--ref)}
+.whisker {display:block;height:2px;background:var(--mark);position:absolute;left:var(--lo);width:calc(var(--hi) - var(--lo))}
+.whisker::after,.whisker::before {content:"";position:absolute;background:inherit;height:9px;width:1.5px;top:-3.5px;left:0}
+.whisker::after {left:auto;right:0}
+.dot {width:11px;height:11px;position:absolute;border-radius:50%;background:var(--mark);left:var(--x);transform:translateX(-50%);box-shadow:0 0 0 1.5px var(--paper)}
+.open-dot {background:var(--paper);border:2px solid var(--mark)}
+.hr-val {text-align:right;line-height:1.3;display:block}
+.hr-val strong {display:block;font-size:17px;letter-spacing:-.02em;color:var(--mark)}
+.hr-val small {display:block;font-size:12px;color:var(--soft);white-space:nowrap;margin-top:2px}
+.forest .arrow {width:14px}
+.forest .row-note {font-size:14px;line-height:1.4}
+.forest {padding-block:10px}
+.forest .rule {top:-10px;bottom:-10px}
+.axis .ticks {margin:0}
+.forest-caption {display:flex;align-items:start;gap:8px}
+.forest-caption .icon {margin-top:2px}
+/* Rate and time comparisons use the same zero-based scale for both groups. */
+.pair {grid-template-columns: minmax(115px,.9fr) minmax(0,1.45fr) 16px;gap:18px;padding-block:20px}
+.bars {display:grid;gap:9px}
+.lane {display:grid;grid-template-columns:minmax(0,1fr) 62px;align-items:center;gap:9px}
+.track-bg {height:13px;width:100%;border-radius:3px;background:var(--band);display:block;position:relative}
+.fill {height:100%;border-radius:3px;display:block;background:var(--mark);width:var(--size)}
+.lane .value,.bar .value {text-align:right;font-weight:610;font-size:15px;line-height:1.2;letter-spacing:-.01em}
+.lane .value {color:var(--mark)}
+.bar {grid-template-columns:minmax(105px,.88fr) minmax(0,1.3fr) 56px 16px;gap:14px}
+.bar .track-bg {height:14px}
+.bar .value {color:var(--mark);font-size:16px}
+.bar .lineplot .rule {top:0;bottom:0}
+.bar .lineplot {align-self:center;height:30px}
+.bar .lineplot::before {content:"";height:2px;position:absolute;inset-inline:0;background:var(--line)}
+.compare .value {font-weight:670}
+.compare {position:relative;display:block;height:34px}
+.compare .rule {position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line)}
+.compare .range {position:absolute;left:var(--lo);width:calc(var(--hi) - var(--lo));height:3px;top:16px;background:var(--ref)}
+.compare .point {border-radius:50%;position:absolute;left:var(--x);top:11px;width:12px;height:12px;background:var(--mark);transform:translateX(-50%);box-shadow:0 0 0 2px var(--paper)}
+.compare .point.square {border-radius:2px}
+.sequence {grid-template-columns:minmax(120px,1.4fr) minmax(104px,1fr) 116px 14px}
+.sequence .value {text-align:right;font-size:14px;font-weight:630;white-space:nowrap}
+.sequence .value i {font-style:normal;color:var(--soft);font-weight:400}
+.duo {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(70px,.75fr) minmax(70px,.75fr) 14px;gap:10px;align-items:center}
+.duo .value,.duo .num {text-align:right;white-space:nowrap}
+.duo .value {font-size:16px;font-weight:625}
+.duo-head {font-weight:580;font-size:14px;margin-top:17px;padding:9px 5px}
+.duo.hit {padding-block:12px}
+.duo .row-name {font-size:14px;font-weight:520}
+.split {display:flex;gap:3px;height:35px;width:100%;overflow:hidden;border-radius:6px;margin-top:24px;position:relative}
+.split span {background:var(--mark);display:block;flex:var(--portion)}
+.split [data-stripe] {background:repeating-linear-gradient(-45deg,var(--ref) 0 3px,var(--band) 3px 6px)}
+.stat {display:flex;align-items:center;gap:16px;margin:18px 0 8px}
+.stat b {font-size:clamp(29px,8cqw,38px);white-space:nowrap;line-height:1.2;letter-spacing:-.04em;color:var(--blue)}
+.stat span {font-size:15px;line-height:1.4;color:var(--soft)}
+.audit-score {display:grid;gap:10px;grid-template-columns:minmax(0,1.25fr) minmax(70px,1fr) 100px 14px}
+.audit-score .track-bg {height:11px}
+.audit-score .track-bg::after {content:"";position:absolute;left:var(--start);top:-3px;bottom:-3px;width:2px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.audit-score .value {font-size:14px;text-align:right;white-space:nowrap}
+.trend {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));isolation:isolate;position:relative;margin:17px 0 12px}
+.trend svg {width:100%;height:119px;position:absolute;top:20px;left:0;pointer-events:none;overflow:visible}
+.trend .hit {padding:0;display:flex;flex-direction:column;gap:0;min-height:170px;border:0;align-items:center;justify-content:flex-end}
+.trend .hit::before {inset:0}
+.trend b {position:absolute;bottom:calc(31px + var(--val) * 1.19px + 10px);color:var(--blue);font-size:16px}
+.trend i {position:absolute;bottom:calc(31px + var(--val) * 1.19px - 5px);width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--paper)}
+.trend small {color:var(--soft);font-size:13px}
+.effort {display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 16px;text-align:right;gap:10px}
+.effort span:first-child {text-align:left}
+.effort .value {font-size:15px;font-weight:550}
+#peek {position:fixed;pointer-events:none;z-index:8;width:min(348px,calc(100% - 20px));font-size:14px;line-height:1.43;
+  padding:14px 16px;box-shadow:0 8px 30px #17243829;border:1px solid var(--line);background:var(--paper);border-radius:10px}
+#peek b {display:block;margin-bottom:5px}
+#peek p {color:var(--soft)}
+#peek b,.readout[data-active] b {color:var(--blue)}
+.example-hr .lineplot {--mark:var(--blue);height:32px}
+@media(max-width:685px) {.call .metric {font-size:15px}.call .metric:not(:empty) {text-align:right;white-space:nowrap}}
+/* One native dialog serves as a study page, a reading guide or the source index. */
+html:has(dialog[open]) {overflow:hidden}
+dialog {border:1px solid var(--line);background:var(--paper);color:inherit;max-width:min(680px,calc(100% - 32px));width:100%;max-height:calc(100% - 56px);border-radius:18px;padding:0;box-shadow:0 24px 90px #03163130;overscroll-behavior:contain}
+dialog::backdrop {background:#0a1c36a1}
+dialog[open] {display:flex;flex-direction:column}
+.modal-head {padding:10px 18px 10px 27px;gap:10px;border-bottom:1px solid var(--line);flex-shrink:0}
+.modal-head .kicker {font-size:11px;flex:1}
+.modal-head .kicker::before {display:none}
+.jump {min-height:44px;font-size:14px;white-space:nowrap;font-weight:570;color:var(--blue)}
+.jump span {font-size:17px}
+.jump:hover {text-decoration:underline;text-underline-offset:3px}
+#panel-body:focus-visible {outline-offset:-4px}
+.modal-head .kicker {overflow-wrap:anywhere}
+.close {min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;font-size:19px}
+.close:focus-visible {outline-offset:-2px}
+.html-panel {padding:25px 28px 30px;overflow:auto;overscroll-behavior:contain;scroll-padding-block:15px}
+.html-panel h2 {font-size:28px;letter-spacing:-.035em;line-height:1.16;margin-bottom:14px}
+.html-panel h3 {font-size:16px;line-height:1.3;margin:22px 0 8px;letter-spacing:-.01em}
+.html-panel p {color:var(--soft);font-size:15px;line-height:1.55}
+.html-panel p+p {margin-top:12px}
+.html-panel .evidence-lead {font-size:17px;color:var(--ink)}
+.facts {margin:20px 0;padding:4px 16px;background:var(--band);border-radius:10px;font-size:14px;line-height:1.5}
+.facts div {display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2.2fr);gap:14px;padding:11px 0}
+.facts div+div {border-top:1px solid var(--line)}
+.facts dt {font-weight:560;color:var(--soft)}
+.facts dd {font-weight:440;font-variant-numeric:tabular-nums}
+.citation {padding:16px 0 12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.citation:last-child {padding-bottom:0}
+.citation .topic {margin:0 0 6px;font-size:14px;line-height:1.42;color:var(--ink);font-weight:630}
+.citation .cite-title {font-size:15px;line-height:1.42;letter-spacing:-.01em;color:var(--ink);font-weight:500;margin:5px 0}
+.citation .cite-meta {font-size:13px;line-height:1.45;color:var(--soft);gap:4px 8px;flex-wrap:wrap}
+.citation .locator {font-size:13px;margin-top:5px}
+.citation a {font-size:14px;display:inline-flex;min-height:44px;align-items:center;text-decoration:none;gap:5px;font-weight:560}
+.citation a:hover {text-decoration:underline}
+.citation .icon {width:15px;height:15px}
+.inline {column-gap:20px;row-gap:0;flex-wrap:wrap}
+.link-icon {display:flex;gap:6px;align-items:center;font-size:13px;min-height:44px;font-weight:550;color:var(--blue)}
+.search {margin:17px 0 10px;display:block;width:100%;border-radius:8px;border:1px solid var(--ref);padding:10px 12px;background:var(--paper);font-size:16px}
+.search::placeholder {color:var(--soft)}
+.toc {margin-top:12px}
+.toc a {display:grid;width:100%;align-items:center;grid-template-columns:25px minmax(0,1fr) 20px;gap:10px;border-top:1px solid var(--line);min-height:50px;padding:13px 5px;text-align:left;font-size:15px;font-weight:560}
+.toc a[aria-current] {color:var(--blue);background:var(--hint)}
+.toc .num {font-size:13px;color:var(--soft)}
+.toc .icon {justify-self:end}
+.toc .row-note {margin-top:2px}
+#library h3 {color:var(--soft);letter-spacing:.03em;font-size:13px}
+#library section:not(:has(.citation:not([hidden]))) {display:none}
+.term {white-space:nowrap}
+.guide dt {font-weight:635;font-size:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.guide dd {font-size:15px;color:var(--soft);margin-top:4px}
+.scheme {width:100%;height:156px;display:grid;place-content:center;margin-block:12px;background:var(--band);border-radius:12px}
+.scheme svg {width:100%;max-width:380px;height:150px}
+.gloss {display:grid;grid-template-columns:12px 1fr;gap:10px;margin:12px 0;font-size:15px;color:var(--soft)}
+.gloss .key {margin-top:7px}
+.gloss b {color:var(--ink)}
+.pair .row-note,.audit-score .row-note {font-size:13px}
+@media(min-width:965px) and (max-height:820px) {
+  .spread:not(.cover) .readout {margin-top:23px}
+  .rows .hit:not(.forest) {padding-block:12px}
+  .rows .hit.duo {padding-block:10px}
+  .cover-figure {padding:24px}
+  .grid100 {max-width:166px}
+  .people {margin:17px 0}
+}
+@media(min-width:965px) and (max-height:900px) {
+  .forest {padding-block:6px}
+  .forest .rule {top:-7px;bottom:-7px}
+  .figure:has(.forest) .pills {margin-block:12px 8px}
+}
+@media(max-width:1040px) {
+  :root {--gap:35px;--edge:30px}
+  .spread {grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr)}
+}
+@media(max-width:964px) {
+  :root {--edge:24px;--gap:26px}
+  .shell {max-width:808px}
+  .spread,.spread.cover {grid-template-columns:1fr;padding-block:48px;align-items:start}
+  .story .readout {display:none}
+  .headline,.cover h1 {font-size:39px;max-width:26ch;line-height:1.08;margin:14px 0 12px}
+  .intro {font-size:18px;max-width:64ch}
+  .story .plain {margin:3px 0 -6px}
+  .story .context {max-width:66ch;margin-top:12px}
+  .cover-figure {padding:22px}
+  .cover-figure .fig-header h2 {font-size:21px}
+  .grid100 {max-width:147px;margin-top:9px}
+  .people {margin:9px auto 15px;max-width:500px}
+  .group .big {font-size:36px}
+  .nav {gap:3px}
+  .brand small {font-size:13px}
+  .action {font-size:13px}
+}
+@media(min-width:686px) and (max-width:964px) {
+  .spread.cover {grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:28px}
+  .cover h1 {font-size:clamp(34px,5.2vw,40px)}
+  .cover .intro {font-size:17px}
+  .cover-figure {padding:16px}
+  .cover-figure .fig-header h2 {font-size:20px}
+  .cover-figure .group .big {font-size:30px}
+  .cover-figure .grid100 {max-width:125px}
+  .cover-figure .people {margin:8px auto 12px}
+}
+@media(max-width:685px) {
+  :root {--edge:18px;--gap:22px}
+  html {--mast:60px}
+  .mast {gap:6px}
+  .brand {font-size:20px;gap:6px}
+  .brand>svg {width:25px;height:25px}
+  .brand small,.action .count {display:none}
+  .nav {gap:2px}
+  .action {font-size:13px;padding-inline:8px;gap:5px}
+  .action .icon {width:17px;height:17px}
+  .action:last-child {padding-right:0}
+  .spread {padding-block:38px}
+  .spread.cover {padding-block:24px 38px;gap:16px}
+  .spread:last-child {padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+  .spread.cover .context {display:none}
+  .cover-figure .grid100 {max-width:118px}
+  .headline,.cover h1 {font-size:clamp(30px,7.8vw,37px);line-height:1.08;margin:12px 0}
+  .cover h1 {font-size:clamp(33px,8.8vw,41px)}
+  .intro {font-size:16.5px;line-height:1.45}
+  .context {font-size:15px}
+  .kicker {font-size:11px;gap:8px}
+  .kicker::before {width:19px}
+  .kicker .num {font-size:11px}
+  .fig-header :is(h2,h3) {font-size:19px;line-height:1.28}
+  .descriptor {font-size:13.5px}
+  .choice {min-height:44px;font-size:14px;text-align:center;padding-inline:10px}
+  .pills {gap:4px;margin-block:12px}
+  .legend {margin-top:14px;column-gap:14px}
+  .fig-header {align-items:baseline}
+  .caption {margin-top:8px;gap:4px}
+  .modal-head {padding:6px 10px 6px 19px;gap:7px}
+  dialog {margin:auto auto 0;max-width:100%;max-height:94%;border:0;border-radius:18px 18px 0 0}
+  .html-panel {padding:21px 19px calc(24px + env(safe-area-inset-bottom))}
+  .html-panel h2 {font-size:24px;text-wrap:pretty}
+  .facts {padding:3px 12px}
+  .facts div {grid-template-columns:1fr;gap:3px}
+  .facts dt {font-size:13px}
+  .cover-figure {padding:16px}
+  .cover-figure .fig-header h2 {font-size:19px}
+  .cover-figure .descriptor {font-size:13px}
+  .people {gap:8px;margin:6px 0 6px}
+  .group .big {font-size:31px}
+  .grid100 {max-width:134px;width:89%}
+  .cover-figure .footnote {font-size:12.5px}
+  .cover-figure .hit {margin-top:10px;padding:10px 0 0}
+  .row-note,.forest .row-note {font-size:14px}
+}
+@media(max-width:456px) {
+  .action .icon {display:none}
+  .nav {gap:3px}
+  .action {padding-inline:7px;font-size:13px}
+}
+@media(max-width:374px) {
+  :root {--edge:14px}
+  .brand {font-size:18px}
+  .brand>svg {width:21px;height:21px}
+  .nav {gap:0}
+  .action {padding-inline:6px;font-size:12.5px}
+  .cover-figure {padding:14px}
+  .group .big {font-size:28px}
+  .html-panel {padding-inline:15px}
+  .group .medicine {font-size:14px}
+}
+@container (max-width:610px) {
+  .axis,.forest {grid-template-columns:minmax(0,1.3fr) minmax(98px,.74fr) 80px 14px;gap:10px}
+  .sequence {grid-template-columns:minmax(110px,1fr) minmax(93px,.8fr) 116px 14px;gap:10px}
+  .pair {gap:13px}
+  .bar {gap:11px;grid-template-columns:minmax(121px,1fr) minmax(76px,1fr) 56px 14px}
+  .audit-score {gap:9px}
+}
+@container (max-width:510px) {
+  .hit {column-gap:9px;padding-inline:3px}
+
+  .axis,.forest {grid-template-columns:minmax(0,1fr) 90px 16px;gap:6px 11px}
+  .axis {padding-inline:3px}
+  .axis>span:first-child {display:none}
+  .axis .ticks {margin-inline:10px}
+  .forest .words {grid-column:1/3;grid-row:1}
+  .forest .arrow {grid-row:1;grid-column:3}
+  .forest .hr-val {grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center}
+  .forest .lineplot {grid-column:1;grid-row:2;margin-inline:10px}
+  .forest .rule {top:2px;bottom:2px}
+  .forest .lineplot::before {content:"";height:1px;position:absolute;inset-inline:-5px;background:var(--line)}
+  .pills .choice {flex:1 1 auto;font-size:13.5px;padding-inline:8px}
+  .pair {grid-template-columns:minmax(0,1fr) 16px;gap:12px 8px;padding-block:16px}
+  .pair .bars {grid-row:2;grid-column:1;gap:8px}
+  .pair .arrow {grid-row:1/3;grid-column:2}
+  .pair .row-note {font-size:13.5px}
+  .bar {grid-template-columns:minmax(0,1fr) 54px 16px;row-gap:5px;column-gap:9px}
+  .bar>.words {grid-column:1/3;grid-row:1}
+  .bar .arrow {grid-column:3;grid-row:1/3}
+  .bar .track-bg,.bar .lineplot {grid-column:1;grid-row:2}
+  .bar .value {grid-column:2;grid-row:2}
+  .bar .row-note {font-size:13.5px}
+  .sequence {grid-template-columns:minmax(0,1fr) 115px 16px;gap:5px 9px}
+  .sequence .words {grid-column:1/3;grid-row:1}
+  .sequence .arrow {grid-column:3;grid-row:1/3}
+  .sequence .compare {margin-inline:6px}
+  .duo {grid-template-columns:minmax(0,1fr) 74px 74px 14px;gap:8px}
+  .duo .row-name {font-size:14px;line-height:1.35}
+  .duo .value {font-size:14px}
+  .duo-head {font-size:13px;padding-inline:3px}
+  .audit-score {grid-template-columns:minmax(0,1fr) 91px 14px;row-gap:8px}
+  .audit-score .track-bg {grid-row:2;grid-column:1/3}
+  .audit-score .row-name {font-size:14px}
+  .audit-score .value {font-size:13px}
+  .effort {grid-template-columns: .9fr 1fr 1fr 1.1fr 14px;gap:5px}
+  .effort .value,.effort .row-name {font-size:14px}
+  .effort.duo-head {font-size:12px}
+  .trend b {font-size:14px}
+  .trend small {font-size:12px}
+}
+@container(max-width:335px) {
+  .duo:not(.effort) {grid-template-columns:minmax(0,1fr) 64px 64px 12px;gap:7px}
+  .duo .row-name,.duo .value,.duo-head {font-size:13px}
+  .duo .row-name {overflow-wrap:normal;hyphens:auto}
+  .duo-head .value {white-space:normal}
+  .pills .choice {padding-inline:6px}
+  .sequence .compare {margin-inline:3px}
+  .row-name {overflow-wrap:anywhere}
+  .effort {font-size:13px}
+  .stat b {font-size:29px}
+  .stat {flex-wrap:wrap;gap:3px 10px}
+}
+@media(forced-colors:active) {
+  .grid100 .yes,.dot,.key,.fill,.point,.split span {background:ButtonText;forced-color-adjust:none}
+  .grid100 i:not(.yes) {border:1px solid GrayText}
+  .whisker,.range {border-bottom:2px solid CanvasText}
+  .choice[aria-pressed=true] {outline:2px solid Highlight}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hit::before,.action,.group {transition:background-color .14s ease}
+  dialog[open] {animation:show .14s ease-out}
+  @keyframes show {from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+/* A shared surface marker can have two functions. */
+.sample-row {grid-template-columns:1fr auto;gap:17px 10px;padding-block:22px}
+.sample-row .samples {display:grid;grid-row:2;grid-template-columns:repeat(16,minmax(0,1fr));max-width:525px;gap:clamp(3px,.9cqw,8px)}
+.sample-row i {aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ref);background:var(--band)}
+.sample-row i.responded {background:var(--blue);border-color:var(--blue)}
+.sample-row .arrow {grid-row:1/3;grid-column:2}
+#daisy .legend {margin:11px 0}
+#daisy .key[style*="--line"] {border:1.5px solid var(--ref);background:var(--band)}
+#daisy .footnote {margin-bottom:11px}
+.role-fig {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 24px;isolation:isolate}
+.role-item {padding:0 0 12px;align-content:start;grid-template-columns:1fr auto;align-items:start;gap:10px 7px}
+.role-item svg:first-child {width:100%;height:clamp(103px,21cqw,147px);grid-column:1/-1;display:block;background:color-mix(in srgb,var(--paper) 55%,var(--band));border-radius:10px}
+.role-item .words {padding:3px 0 0 7px}
+.role-item .arrow {margin:6px 6px 0 0}
+#roles .call .metric {font-size:16px;white-space:nowrap;letter-spacing:-.015em}
+#roles .subhead,#ascent .subhead {font-size:15px;color:var(--ink);margin:17px 0 9px;font-weight:640;letter-spacing:-.01em}
+#ascent .pills {margin-bottom:19px}
+#ascent .legend {margin-block:10px 12px}
+#ascent .footnote,#roles .footnote {margin-bottom:5px}
+#ascent .pair {padding-block:15px}
+#ascent .lane {grid-template-columns:minmax(0,1fr) 46px}
+@container (max-width:550px) {
+  #roles .call {grid-template-columns:1fr 16px;gap:6px 7px}
+  #roles .call .metric {grid-column:1;grid-row:2;justify-self:start}
+  #roles .call .arrow {grid-column:2;grid-row:1/3}
+  .role-fig {gap:12px;margin-bottom:16px}
+  .role-item {gap:9px 2px}
+  .role-item .words {padding-left:0}
+  .role-item svg:first-child {height:auto;aspect-ratio:25/13}
+  .role-item .arrow {width:14px;margin-right:0}
+  .role-item .row-name {font-size:14.5px}
+  .role-item .row-note {font-size:13.5px}
+  #ascent .pills .choice {flex:1 1 auto}
+}
+@container(max-width:382px) {
+  .role-item {display:block;position:relative}
+  .role-item svg:first-child {margin-bottom:12px}
+  .role-item .arrow {display:none}
+  .role-item .row-name {color:var(--blue)}
+  .role-item .row-name::after {content:" ›"}
+  #ascent .pills .choice:first-child {flex-basis:100%}
+}
+@media print {
+  :root {color-scheme:light;--ink:#14243c;--paper:#fff;--soft:#495870;--line:#dce3ec;--band:#f3f5f8;--blue:#2057c9;--teal:#087c76;--warm:#ad411c;--violet:#7045bc}
+  body {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html:has(dialog[open]) {overflow:visible}
+  .shell,dialog[open] {display:none}
+  #paper {display:block!important}
+  #paper article {break-before:page}
+  #paper article:first-child {break-before:auto}
+  #paper .readout,#paper .plain,#paper .arrow,#paper .pills,#paper .link-icon {display:none}
+  #paper .spread {display:block;padding:0;min-height:0}
+  #paper .figure {margin:22px 0}
+  #paper .headline {font-size:30px;max-width:none}
+  #paper .hit {break-inside:avoid;padding-block:9px}
+  #paper .citation {break-inside:avoid}
+  #paper .rule {top:-9px;bottom:-9px}
+  #paper .row-note {font-size:12px}
+  #paper .kicker {margin-top:12px}
+  #paper .sources {margin:15px 0 25px;color:var(--soft);font-size:12px}
+  #paper a {color:inherit}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="mast">
+    <a class="brand" href="#overview" data-go="overview">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M6 8 16 17 26 8M16 17V27" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="currentColor"><circle cx="6" cy="7" r="4.6"/><circle cx="26" cy="7" r="4.6"/><circle cx="16" cy="26" r="4.6"/></g>
+      </svg>OnCo <small>ADC evidence review</small><span class="sr"> · Return to the overview</span>
+    </a>
+    <nav class="nav" aria-label="Report tools">
+      <button class="action" data-panel="contents"><span data-icon="list"></span>Contents</button>
+      <button class="action" data-panel="guide"><span data-icon="guide"></span>Guide</button>
+      <button class="action" data-panel="sources"><span data-icon="book"></span>Sources <span class="count" id="ref-count"></span></button>
+    </nav>
+  </header>
+  <main id="report" aria-label="ADC evidence review"></main>
+  <noscript>
+    <h1>Does a better target make a better ADC?</h1>
+    <p>Two medicines aimed at HER2 gave different results in the same study. After a year, 75.8% of people on T-DXd and 34.1% on T-DM1 were alive without their cancer getting worse. <a href="https://pubmed.ncbi.nlm.nih.gov/35320644/">Read DESTINY-Breast03</a>.</p>
+    <p>A tissue stain measures the protein a test can detect. Whether cancer needs that protein to grow and whether an ADC can deliver medicine through it are separate questions. <a href="https://pubmed.ncbi.nlm.nih.gov/38422473/">ASCENT biomarker analysis</a></p>
+    <p>Enable JavaScript to explore the charts, study details and full list of publications.</p>
+  </noscript>
+</div>
+<dialog id="reader" aria-labelledby="panel-title">
+  <header class="modal-head">
+    <span class="kicker" id="panel-type"></span>
+    <button class="jump" data-jump hidden>Sources <span aria-hidden="true">↓</span></button>
+    <button class="close" data-close aria-label="Close and return to the report" autofocus><span data-icon="close"></span></button>
+  </header>
+  <div class="html-panel" id="panel-body" tabindex="0" role="region" aria-label="Details"></div>
+</dialog>
+<div id="paper" hidden></div>
+<script>
+"use strict";
+// Bibliographic records resolved by PMID. The study notes below name the source section.
+const papers = {
+  37488289: {"author": "Mosele F", "journal": "Nat Med", "year": 2023, "title": "Trastuzumab deruxtecan in metastatic breast cancer with variable HER2 expression: the phase 2 DAISY trial.", "loc": "DAISY · Figure 2a and the review of tissue samples in Extended Data Figure 7", "pmc": "PMC10427426"},
+  23334330: {"author": "Shiu KK", "journal": "Oncogene", "year": 2014, "title": "Integrative molecular and functional profiling of ERBB2-amplified breast cancers identifies new genetic dependencies.", "loc": "HER2 dependency in breast cancer cell lines · functional results"},
+  38931874: {"author": "Major M", "journal": "Pharmaceutics", "year": 2024, "title": "Surface-Available HER2 Levels Alone Are Not Indicative of Cell Response to HER2-Targeted Antibody-Drug Conjugate Therapies.", "loc": "HER2 surface availability and uptake · Figure 5", "pmc": "PMC11206718"},
+  25332249: {"author": "Perez EA", "journal": "J Clin Oncol", "year": 2014, "title": "Trastuzumab plus adjuvant chemotherapy for human epidermal growth factor receptor 2-positive breast cancer: planned joint analysis of overall survival from NSABP B-31 and NCCTG N9831.", "loc": "NSABP B-31 and NCCTG N9831 · planned joint analysis of ten-year survival", "pmc": "PMC4226805"},
+  31821109: {"author": "Fehrenbacher L", "journal": "J Clin Oncol", "year": 2020, "title": "NSABP B-47/NRG Oncology Phase III Randomized Trial Comparing Adjuvant Chemotherapy With or Without Trastuzumab in High-Risk Invasive Breast Cancer Negative for HER2 by FISH and With IHC 1+ or 2.", "loc": "NSABP B-47 · five-year invasive disease-free survival", "pmc": "PMC7007289"},
+  34116144: {"author": "Bardia A", "journal": "Ann Oncol", "year": 2021, "title": "Biomarker analyses in the phase III ASCENT study of sacituzumab govitecan versus chemotherapy in patients with metastatic triple-negative breast cancer.", "loc": "ASCENT · TROP-2 H-scores, Table 1 footnote a, Figures 2 and 3", "pdf": "https://scientiasalut.gencat.cat/bitstream/handle/11351/7666/biomarker_analyses_phase_iii_ascent_study_sacituzumab_govitecan_versus_chemotherapy_patients_metastatic_triple_negative_breast_cancer_2021.pdf?isAllowed=y&sequence=1"},
+  38422473: {"author": "Bardia A", "journal": "J Clin Oncol", "year": 2024, "title": "Final Results From the Randomized Phase III ASCENT Clinical Trial in Metastatic Triple-Negative Breast Cancer and Association of Outcomes by Human Epidermal Growth Factor Receptor 2 and Trophoblast Cell Surface Antigen 2 Expression.", "loc": "ASCENT · Table 1, Figure 2 and interaction tests in the results", "pmc": "PMC11107894"},
+  34404686: {"author": "Coates JT", "journal": "Cancer Discov", "year": 2021, "title": "Parallel Genomic Alterations of Antigen and Payload Targets Mediate Polyclonal Acquired Clinical Resistance to Sacituzumab Govitecan in Triple-Negative Breast Cancer.", "loc": "Sacituzumab govitecan resistance · clinical samples and laboratory findings", "pmc": "PMC8495771"},
+  28687420: {"author": "Kantarjian HM", "journal": "Lancet Haematol", "year": 2017, "title": "Hepatic adverse event profile of inotuzumab ozogamicin in adult patients with relapsed or refractory acute lymphoblastic leukaemia: results from the open-label, randomised, phase 3 INO-VATE study.", "loc": "INO-VATE · findings after stem cell transplant"},
+  29027591: {"author": "Masters JC", "journal": "Invest New Drugs", "year": 2018, "title": "Clinical toxicity of antibody drug conjugates: a meta-analysis of payloads.", "loc": "Meta-analysis of payloads · abstract and results"},
+  35320644: {"author": "Cortés J", "journal": "N Engl J Med", "year": 2022, "title": "Trastuzumab Deruxtecan versus Trastuzumab Emtansine for Breast Cancer.", "loc": "DESTINY-Breast03 · primary results at 12 months"},
+  35665782: {"author": "Modi S", "journal": "N Engl J Med", "year": 2022, "title": "Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer.", "loc": "DESTINY-Breast04 · Figure 1B and Table 2, all patients", "pmc": "PMC10561652"},
+  36379186: {"author": "Loibl S", "journal": "Eur J Cancer", "year": 2023, "title": "Health-related quality of life in the phase III ASCENT trial of sacituzumab govitecan versus standard chemotherapy in metastatic triple-negative breast cancer.", "loc": "ASCENT · patient-reported outcomes", "pmc": "PMC11195534"},
+  36408673: {"author": "Zhu Y", "journal": "Cancer", "year": 2023, "title": "Treatment-related adverse events of antibody-drug conjugates in clinical trials: A systematic review and meta-analysis.", "loc": "Results · overall incidence, discontinuation and deaths, and analysis by payload", "pmc": "PMC10099922"},
+  37086745: {"author": "André F", "journal": "Lancet", "year": 2023, "title": "Trastuzumab deruxtecan versus treatment of physician's choice in patients with HER2-positive metastatic breast cancer (DESTINY-Breast02): a randomised, open-label, multicentre, phase 3 trial.", "loc": "DESTINY-Breast02 · methods and findings"},
+  37179020: {"author": "Curigliano G", "journal": "Ann Oncol", "year": 2023, "title": "Patient-reported outcomes and hospitalization data in patients with HER2-positive metastatic breast cancer receiving trastuzumab deruxtecan or trastuzumab emtansine in the phase III DESTINY-Breast03 study.", "loc": "DESTINY-Breast03 · patient reports and hospitalizations"},
+  37622738: {"author": "Nooka AK", "journal": "Cancer", "year": 2023, "title": "Single-agent belantamab mafodotin in patients with relapsed/refractory multiple myeloma: Final analysis of the DREAMM-2 trial.", "loc": "DREAMM-2 · efficacy, safety, Tables 1 to 3 and Supplementary Table S4", "pmc": "PMC11055177"},
+  37639687: {"author": "Maecker H", "journal": "MAbs", "year": 2023, "title": "Exploration of the antibody-drug conjugate clinical landscape.", "loc": "Clinical landscape · Figures 3, 6 and 7, approved ADCs and discontinued programs", "pmc": "PMC10464553"},
+  37694347: {"author": "Goto K", "journal": "J Clin Oncol", "year": 2023, "title": "Trastuzumab Deruxtecan in Patients With HER2-Mutant Metastatic Non-Small-Cell Lung Cancer: Primary Results From the Randomized, Phase II DESTINY-Lung02 Trial.", "loc": "DESTINY-Lung02 · randomized dose comparison", "pmc": "PMC10617843"},
+  38055253: {"author": "Moore KN", "journal": "N Engl J Med", "year": 2023, "title": "Mirvetuximab Soravtansine in FRα-Positive, Platinum-Resistant Ovarian Cancer.", "loc": "MIRASOL · eligibility and overall survival"},
+  38697155: {"author": "Fehm T", "journal": "Lancet Oncol", "year": 2024, "title": "Trastuzumab deruxtecan versus treatment of physician's choice in patients with HER2-positive metastatic breast cancer (DESTINY-Breast02): patient-reported outcomes from a randomised, open-label, multicentre, phase 3 trial.", "loc": "DESTINY-Breast02 · findings on global health and hospitalization"},
+  38825627: {"author": "Cortés J", "journal": "Nat Med", "year": 2024, "title": "Trastuzumab deruxtecan versus trastuzumab emtansine in HER2-positive metastatic breast cancer: long-term survival analysis of the DESTINY-Breast03 trial.", "loc": "DESTINY-Breast03 · long-term efficacy and safety results", "pmc": "PMC11333275"},
+  38843511: {"author": "Paz-Ares LG", "journal": "J Clin Oncol", "year": 2024, "title": "Sacituzumab Govitecan Versus Docetaxel for Previously Treated Advanced or Metastatic Non-Small Cell Lung Cancer: The Randomized, Open-Label Phase III EVOKE-01 Study.", "loc": "EVOKE-01 · primary analysis, overall survival", "pmc": "PMC11328920"},
+  39116902: {"author": "Raghav K", "journal": "Lancet Oncol", "year": 2024, "title": "Trastuzumab deruxtecan in patients with HER2-positive advanced colorectal cancer (DESTINY-CRC02): primary results from a multicentre, randomised, phase 2 trial.", "loc": "DESTINY-CRC02 · methods and findings"},
+  39230571: {"author": "Brave MH", "journal": "Clin Cancer Res", "year": 2024, "title": "FDA Approval Summary: Enfortumab Vedotin plus Pembrolizumab for Locally Advanced or Metastatic Urothelial Carcinoma.", "loc": "EV-302 · FDA safety review and Table 4", "pmc": "PMC11530298"},
+  39250535: {"author": "Ahn MJ", "journal": "J Clin Oncol", "year": 2025, "title": "Datopotamab Deruxtecan Versus Docetaxel for Previously Treated Advanced or Metastatic Non-Small Cell Lung Cancer: The Randomized, Open-Label Phase III TROPION-Lung01 Study.", "loc": "TROPION-Lung01 · parent trial, methods and results", "pmc": "PMC11771353"},
+  39704752: {"author": "Tang SC", "journal": "Cancer Metastasis Rev", "year": 2024, "title": "Influence of antibody-drug conjugate cleavability, drug-to-antibody ratio, and free payload concentration on systemic toxicities: A systematic review and meta-analysis.", "loc": "Results · Figure 2A and models adjusted for drug-to-antibody ratio", "pmc": "PMC11662062"},
+  39745368: {"author": "Abelman RO", "journal": "Clin Cancer Res", "year": 2025, "title": "TOP1 Mutations and Cross-Resistance to Antibody-Drug Conjugates in Patients with Metastatic Breast Cancer.", "loc": "TOP1 alterations · results and study limits", "pmc": "PMC12079096"},
+  40006625: {"author": "Ballestín P", "journal": "Pharmaceutics", "year": 2025, "title": "Understanding the Toxicity Profile of Approved ADCs.", "loc": "Toxicity by organ · Table 4 and Supplementary Table S3", "pmc": "PMC11858992"},
+  40036179: {"author": "Pala L", "journal": "J Natl Cancer Inst", "year": 2025, "title": "Surrogate endpoints for overall survival in randomized clinical trials testing antibody-drug conjugates.", "loc": "Results · trial-level regression models and breast cancer subgroup"},
+  40234477: {"author": "Huppert LA", "journal": "NPJ Breast Cancer", "year": 2025, "title": "Multicenter retrospective cohort study of the sequential use of the antibody-drug conjugates (ADCs) trastuzumab deruxtecan (T-DXd) and sacituzumab govitecan (SG) in patients with HER2-low metastatic breast cancer (MBC).", "loc": "Results · efficacy by hormone receptor status and sequence, safety data", "pmc": "PMC12000457"},
+  40349139: {"author": "Ueno NT", "journal": "Oncologist", "year": 2025, "title": "Patient-reported outcomes from DESTINY-Breast04: trastuzumab deruxtecan versus physician's choice of chemotherapy in patients with HER2-low mBC.", "loc": "DESTINY-Breast04 · patient reports, Figures 2 and 3, hospital use and Table S6", "pmc": "PMC12065936"},
+  40440568: {"author": "Mai N", "journal": "JCO Precis Oncol", "year": 2025, "title": "Sequential Antibody-Drug Conjugate Therapy in Patients With Metastatic Breast Cancer Treated With Sacituzumab Govitecan and Trastuzumab Deruxtecan.", "loc": "Results · Figures 1, 3 and 5, treatment order and genomic analyses", "pmc": "PMC13532763"},
+  40507364: {"author": "Rugo HS", "journal": "Cancers (Basel)", "year": 2025, "title": "A Meta-Analysis of Patient-Reported Outcomes of Sacituzumab Govitecan Versus Treatment of Physician's Choice in Previously Treated HR+/HER- mBC Using Two Phase 3 (TROPiCS-02 and EVER-132-002) Trials.", "loc": "Patient-reported outcomes · pooled analyses", "pmc": "PMC12153749"},
+  40749900: {"author": "Jänne PA", "journal": "J Thorac Oncol", "year": 2025, "title": "Final Analysis Results and Patient-Reported Outcomes From DESTINY-Lung02-A Dose-Blinded, Randomized, Phase 2 Study of Trastuzumab Deruxtecan in Patients With HER2-Mutant Metastatic NSCLC.", "loc": "DESTINY-Lung02 · final efficacy and safety results"},
+  41212147: {"author": "Chen W", "journal": "Cancer Discov", "year": 2026, "title": "Trastuzumab Deruxtecan Resistance via Loss of HER2 Expression and Binding.", "loc": "Paired samples and preclinical models of HER2 loss", "pmc": "PMC12631751"},
+  41826432: {"author": "Tarantino P", "journal": "NPJ Precis Oncol", "year": 2026, "title": "Quantitative HER2 tissue and plasma profiling predicts the activity of trastuzumab deruxtecan for breast cancer.", "loc": "Quantitative HER2 profiling · Supplementary Tables 3, 4, 13 and 14", "pmc": "PMC13046964"},
+  41920510: {"author": "Lucassen MJJ", "journal": "Clin Pharmacokinet", "year": 2026, "title": "Exposure-Response Relationships of Antibody Drug Conjugates in Solid Tumours.", "loc": "Exposure and response · review findings", "pmc": "PMC13183693"},
+  42135959: {"author": "Lee JY", "journal": "J Gynecol Oncol", "year": 2026, "title": "Trastuzumab deruxtecan in HER2-expressing gynecologic cancers from DESTINY-PanTumor02: antitumor activity, safety, and exploratory biomarker analyses.", "loc": "DESTINY-PanTumor02 · results, sections 3 and 4", "pmc": "PMC13226093"},
+  42721623: {"author": "Sarfraz Z", "journal": "ESMO Open", "year": 2026, "title": "Antibody-drug conjugates in brain metastases: evidence outpacing trial design.", "loc": "Commentary on brain metastases and trial design", "pmc": "PMC13581994"},
+  42727418: {"author": "Wang S", "journal": "ESMO Open", "year": 2026, "title": "Datopotamab deruxtecan versus chemotherapy in previously treated inoperable/metastatic hormone receptor-positive, human epidermal growth factor receptor 2-negative breast cancer: results from the TROPION-Breast01 China cohort.", "loc": "TROPION-Breast01 · China cohort, safety and events of special interest", "pmc": "PMC13583573"},
+  42933461: {"author": "Hong S", "journal": "Lancet", "year": 2026, "title": "Izalontamab brengitecan versus platinum-based chemotherapy in EGFR-mutated advanced non-squamous non-small-cell lung cancer after progression on third-generation EGFR tyrosine kinase inhibitors (PANKU-Lung01): a multicentre, randomised, open-label, phase 3 trial in China.", "loc": "PANKU-Lung01 · methods and findings"},
+  43015400: {"author": "Garassino MC", "journal": "Nat Med", "year": 2026, "title": "Normalized membrane ratio of TROP2 as a predictor of clinical outcomes with datopotamab deruxtecan in non-small-cell lung cancer.", "loc": "TROPION-Lung01 · Figures 4b and 4c and biomarker methods", "pmc": "PMC13863483"},
+  43026874: {"author": "Tykocki T", "coauthor": "Szalecki K", "journal": "Cancers (Basel)", "year": 2026, "title": "Intracranial Activity of Deruxtecan-Based Antibody-Drug Conjugates in Non-Small Cell Lung Cancer Brain Metastases: A Systematic Review and Meta-Analysis of Prospective Trial Cohorts.", "loc": "Results · Table 1, section 3.3 and Figure 2", "pmc": "PMC13762147"},
+  43139048: {"author": "Li Z", "journal": "Lancet", "year": 2026, "title": "SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China.", "loc": "SYNSTAR01 · interim findings"},
+  43178181: {"author": "Chen R", "journal": "Front Immunol", "year": 2026, "title": "Predictive value of TROP2 expression for TROP2-targeted antibody-drug conjugates in advanced solid tumors: a systematic review and meta-analysis of randomized trials.", "loc": "TROP2 evidence review · Figure 3 and sensitivity analyses", "pmc": "PMC13856180"},
+};
+const evidence = new Map();
+function study(id,title,design,summary,facts,limit,refs) {
+  evidence.set(id,{id,title,design,summary,facts,limit,refs});
+  return id;
+}
+
+// Surface abundance, dependency and uptake are different measurements.
+study("roles-evidence","What would a useful target have to do?","A way to read the evidence",
+  "A cancer may rely on a protein for growth. A medicine can also use that protein to reach the cell. The same protein can serve both roles.",
+  [["What is present?","A tissue stain shows how much protein the test detects in that sample. The sample may predate treatment. RNA, protein and a binding site accessible to an antibody are different measurements."],
+   ["Does growth depend on it?","To test dependence, ask whether the cancer keeps growing when the signal is interrupted. An active pathway may have alternatives. Laboratory work on HER2 found different dependencies even among cells with extra copies of the same gene."],
+   ["Can it deliver a drug?","An ADC has to bind and deliver enough active drug to sensitive cells. A strong stain alone cannot tell us how much reaches them. A weak stain does not by itself rule out delivery."],
+   ["Who benefits?","Compare the drug with an alternative inside each marker group, then test whether the treatment advantage differs across groups. Check the side effects as well."]],
+  "These are separate questions. A clinical trial can show that a whole treatment helped without identifying the mechanism. A study that only measures staining leaves dependence unknown.",
+  [23334330,38931874,35665782,38422473]);
+study("growth","Is HER2 driving growth?","Laboratory evidence · breast cancer",
+  "Even among breast cancer cell lines with extra copies of the HER2 gene, some depended more on it than others.",
+  [["What the study tested","ERBB2 is the gene for the HER2 protein. Researchers studied which genes the cells needed to survive."],
+   ["What they found","Only some ERBB2-amplified cell lines depended strongly on ERBB2 at the RNA level. Other genetic dependencies varied between cell lines."],
+   ["Why it matters","Seeing a signal is different from showing that the cancer needs it. A growth pathway may be active even if the cancer has other ways to grow."]],
+  "Cell lines cannot establish whether a particular person’s cancer depends on HER2 or whether an ADC will help.",[23334330]);
+study("uptake","How much gets inside?","Laboratory evidence · eight cell lines",
+  "Cells with more HER2 on their surface did not consistently take in a larger fraction of it.",
+  [["What researchers measured","The number of HER2 proteins available on the surface, the fraction taken inside and the cells’ response to two HER2-directed ADCs."],
+   ["Amount versus fraction","Two cells can take in the same fraction but very different numbers of molecules. The study found no correlation between the surface level and the percentage taken in."],
+   ["After binding","What happens inside the cell and how sensitive it is to the released drug can also influence the result."]],
+  "This laboratory study cannot set a cutoff for treating patients. It did not directly measure the dose delivered to a person’s tumor.",[38931874]);
+study("her2-positive","Adding trastuzumab in HER2-positive disease","Two randomized trials · B-31 and N9831",
+  "Adding trastuzumab to chemotherapy helped more people with early HER2-positive breast cancer live at least ten years.",
+  [["Who took part","4,046 people with operable HER2-positive breast cancer in the planned joint analysis."],
+   ["Treatment","Both groups received chemotherapy. One group also received trastuzumab, an antibody with no chemotherapy drug attached."],
+   ["Survival at ten years","84.0% with trastuzumab and 75.2% without it. The hazard ratio for death was 0.63 (95% confidence interval 0.54 to 0.73)."]],
+  "This tests adding an antibody in a selected group. The result alone cannot show how much each tumor depended on HER2 or which action of the antibody mattered.",[25332249]);
+study("b47","Adding trastuzumab with lower HER2 staining","Randomized trial · NSABP B-47",
+  "For people with lower HER2 staining in this early breast cancer trial, adding trastuzumab to chemotherapy did not clearly improve the main outcome.",
+  [["Who took part","3,270 women with high-risk, early invasive breast cancer. Tumors scored 1+ or 2+ on the HER2 stain and met the trial’s criteria for HER2-negative disease."],
+   ["At five years","Invasive disease-free survival was 89.8% with trastuzumab and chemotherapy and 89.2% with chemotherapy alone."],
+   ["Uncertainty","The hazard ratio for an invasive disease-free survival event was 0.98 (95% confidence interval 0.76 to 1.25, P = 0.85)."]],
+  "This trial tested an antibody added to chemotherapy after surgery. It cannot tell us whether a drug carried by that antibody will help in metastatic disease.",[31821109]);
+study("db04-efficacy","Using HER2 to deliver an ADC","Randomized trial · DESTINY-Breast04",
+  "In previously treated HER2-low metastatic breast cancer, T-DXd delayed cancer growth compared with chemotherapy.",
+  [["Who took part","557 people. HER2-low meant a score of 1+ or a score of 2+ without amplification on an in situ hybridization test."],
+   ["Median time without progression","Across all participants, 9.9 months with T-DXd versus 5.1 with the physician’s choice of chemotherapy. The hazard ratio for progression or death was 0.50 (95% confidence interval 0.40 to 0.63)."],
+   ["Median overall survival","23.4 versus 16.8 months. The hazard ratio for death was 0.64 (95% confidence interval 0.49 to 0.84)."],
+   ["Which analysis?","The primary outcome was progression-free survival in the hormone receptor-positive group. These figures are for the whole trial, a secondary analysis."]],
+  "The study required a HER2 test. It did not require proof that the cancer depended on HER2. Its results do not show that every HER2-low tumor lacks that dependence.",[35665782]);
+
+// ASCENT 2021, Figures 2 and 3, in high / medium / low H-score order.
+// Match paper-results-adc-expression-2026-12.json. Rates use the printed rounding.
+const ascentGroups = [
+  {"id": "high", "title": "High", "band": "above 200", "n": [85, 72], "responses": [37, 1], "pfs": {"values": [6.9, 2.5], "ci": ["5.8 to 7.4", "1.5 to 2.9"]}, "os": {"values": [14.2, 6.9], "ci": ["11.3 to 17.5", "5.3 to 8.9"]}, "orr": {"values": [44, 1], "ci": ["33% to 55%", "0% to 8%"]}},
+  {"id": "medium", "title": "Medium", "band": "100 to 200", "n": [39, 35], "responses": [15, 4], "pfs": {"values": [5.6, 2.2], "ci": ["2.9 to 8.2", "1.4 to 4.3"]}, "os": {"values": [14.9, 6.9], "ci": ["6.9 to an upper limit the authors could not evaluate", "4.6 to 10.1"]}, "orr": {"values": [38, 11], "ci": ["23% to 55%", "3% to 27%"]}},
+  {"id": "low", "title": "Low", "band": "0 to below 100", "n": [27, 32], "responses": [6, 2], "pfs": {"values": [2.7, 1.6], "ci": ["1.4 to 5.8", "1.4 to 2.7"]}, "os": {"values": [9.3, 7.6], "ci": ["7.5 to 17.8", "5.0 to 9.6"]}, "orr": {"values": [22, 6], "ci": ["9% to 42%", "1% to 21%"]}}
+];
+const ascentMetrics = {
+  pfs:{name:"Time without progression",heading:"Median months without cancer growth",limit:8,format:v=>v.toFixed(1),unit:"months",figure:"Figure 2A"},
+  orr:{name:"Response",heading:"People whose tumors shrank",limit:50,format:v=>v+"%",unit:"",figure:"Figure 3"},
+  os:{name:"Survival",heading:"Median months people lived",limit:16,format:v=>v.toFixed(1),unit:"months",figure:"Figure 2B"}
+};
+const ascentViews=Object.entries(ascentMetrics).map(([id,m])=>[id,m.name]);
+for (const g of ascentGroups) {
+  for(const [view,m] of Object.entries(ascentMetrics)) {
+    const [sg,control]=g[view].values;
+    const note=i=>{
+      const value=m.format(g[view].values[i]);
+      const size=view==="orr"?`${g.responses[i]} of ${g.n[i]} people`:`${g.n[i]} people`;
+      return `${value}${m.unit?" "+m.unit:""} (95% confidence interval ${g[view].ci[i]}). ${size}.`;
+    };
+    const gap=(sg-control).toFixed(1);
+    const summary=view==="orr"
+      ?`${g.responses[0]} of ${g.n[0]} people on SG responded, compared with ${g.responses[1]} of ${g.n[1]} on chemotherapy.`
+      :`The group medians were ${sg.toFixed(1)} months with SG and ${control.toFixed(1)} with chemotherapy. The gap was ${gap} months.`;
+    study(`ascent-${g.id}-${view}`,`${g.title} TROP-2 staining · ${m.name.toLowerCase()}`,"ASCENT · exploratory subgroup",
+      summary,
+      [["Who took part",`${g.n[0]+g.n[1]} people in the ${g.id} group (H-score ${g.band}). The analysis included people with previously treated metastatic triple-negative breast cancer and no brain metastases.`],
+       ["Sacituzumab govitecan (SG)",note(0)],["Single-agent chemotherapy",note(1)],
+       [m.figure,view==="orr"?"The authors counted complete and partial responses. A response does not tell us how long the benefit lasted.":`${m.heading}. Subtracting the reported group medians gives a descriptive gap, not the extra time any one person gained.`]],
+      `This was a planned exploratory analysis. The authors reported no formal test of benefit across these groups. ${g.id==="low"?"The small group with low staining included people with no detectable staining. Its combined results cannot answer how those people did.":"High, medium and low are categories from this tissue test. The results do not establish a cutoff for choosing treatment."}`,[34116144]);
+  }
+}
+study("daisy","How did the whole study turn out?","DAISY · phase 2 · Figure 2a",
+  "More tumors shrank in the groups with more HER2. Everyone received T-DXd, so this study can’t say how much better it worked than another drug.",
+  [["Who took part","177 people with metastatic breast cancer were in the analysis. A confirmed response meant the tumor shrank enough to meet the study criteria or disappeared on scans."],
+   ["HER2 overexpression","48 of 68 responded (70.6%, 95% confidence interval 58.3% to 81%)."],
+   ["Low HER2","27 of 72 responded (37.5%, 95% confidence interval 26.4% to 49.7%)."],
+   ["HER2 score of zero","11 of 37 responded (29.7%, 95% confidence interval 15.9% to 47%). The primary result in this group was inconclusive."],
+   ["Where the 31 come from","Two pathologists looked again at samples from 31 of the 37 people in the third group. The chart shows only those 31. The review is part of the same study."]],
+  "The three groups had different treatment histories. These response rates do not measure a survival benefit or establish a rule for treatment.",[37488289]);
+study("daisy-seen","A little HER2 became visible on review","DAISY · additional analysis · Extended Data Figure 7",
+  "The pathologists saw some HER2 in 15 of 31 samples originally scored zero. Six of those 15 people had a confirmed response.",
+  [["What changed?","Two pathologists reviewed the original stained tissue. They classified 8 samples as ultralow and 7 as IHC 1+."],
+   ["Response on T-DXd","6 of 15 people (40%, 95% confidence interval 16.3% to 67.7%)."]],
+  "The researchers looked again at existing samples. This does not mean that the cancer gained HER2 over time.",[37488289]);
+study("daisy-none","Some tumors shrank even when the stain showed nothing","DAISY · additional analysis · Extended Data Figure 7",
+  "The reviewers still saw no HER2 in 16 samples. Four of those people had a confirmed response to T-DXd.",
+  [["Response on T-DXd","4 of 16 people (25%, 95% confidence interval 7.3% to 52.4%)."],
+   ["What a zero can miss","A sample covers only part of a tumor. Small amounts of HER2 may escape detection. This observation cannot tell us exactly how the drug reached those cells."]],
+  "This was a small subset without a comparison treatment. It cannot establish that the drug works in the complete absence of HER2, or answer what happens at zero TROP-2 in ASCENT.",[37488289]);
+study("ascent-zero","Did anyone with a zero score respond?","ASCENT · Table 1 and Figure 3",
+  "We can’t tell. Seven people on SG had no detectable staining. Six responded in the whole low group. The paper doesn’t say how many people were in both groups.",
+  [["Low includes zero","In this analysis, low meant an H-score from 0 up to, but excluding, 100. A score of zero means this assay detected no staining in that sample."],
+   ["SG group","7 of 27 had no detectable staining. A total of 6 of 27 responded. The two counts describe different features of the same group."],
+   ["Chemotherapy group","4 of 32 had no detectable staining. A total of 2 of 32 responded."],
+   ["What is missing?","To estimate the response rate at zero, we would need the number of responders among the people with zero staining in each arm. Table 1 and Figure 3 do not give that breakdown."]],
+  "A result from one tissue sample cannot establish that every tumor cell lacks the protein. A response to combination therapy also cannot tell us which drug helped.",[34116144]);
+study("ascent-update","Does the treatment advantage change with the stain?","ASCENT · later analysis of the same trial",
+  "The early results suggested a larger advantage at higher levels. A later analysis left the difference in benefit uncertain.",
+  [["First report","290 of 468 patients without brain metastases had a TROP-2 result. The authors described three groups. They did not formally test whether the benefit differed among them."],
+   ["Later report","Using the full trial population of 529, a post hoc analysis included 318 with staining data, 168 on SG and 150 on chemotherapy. It used four groups and continuous measures. These reports overlap."],
+   ["Time without progression","The estimates favored SG in each group. Tests of whether the treatment effect varied with TROP-2 gave P values from 0.24 to 0.73."],
+   ["Overall survival","The interaction test gave P = 0.054 for four H-score groups and P = 0.04 to 0.05 for continuous measures. The apparent signal depended on how staining was analyzed."]],
+  "The later analysis used stored samples and had limited power. It leaves open the size of any difference. Neither analysis establishes a staining cutoff for choosing SG.",[34116144,38422473]);
+study("trop2-pool","What did other trials find?","Pooled randomized evidence · conventional TROP-2 staining",
+  "On average, the ADCs helped in both higher and lower staining groups. The review could not establish how much the treatment advantage changed with staining.",
+  [["What was compared","The review covered 19 trials. For the standard stain, it compared ADC monotherapy with each trial’s control separately in the higher and lower groups."],
+   ["How to read the ratio","Divide the treatment hazard ratio in the higher group by the one in the lower group within each trial. A ratio below 1 suggests a larger relative benefit with higher staining."],
+   ["Progression or death","9 trials, 3,078 people. Pooled ratio 0.87 (95% confidence interval 0.66 to 1.13, nominal P = 0.292)."],
+   ["Death","7 trials, 2,721 people. Pooled ratio 0.86 (95% confidence interval 0.65 to 1.13, nominal P = 0.278)."],
+   ["An important exception","Two triple-negative breast cancer trials suggested a larger survival benefit with higher staining. The interval widened from 0.39–0.80 to 0.11–2.75 after adjustment for the small number of studies."]],
+  "Both main intervals cross 1. The data allow differences in either direction. The studies used different cutoffs, and this review includes ASCENT. These results cannot establish equal benefit or a rule for a zero score.",[43178181]);
+
+// A hazard ratio always has a named event and reference group. These rows are never pooled.
+const comparisons = [];
+function contrast(id,view,mark,label,meaning,hr,low,high,design,summary,facts,limit,refs) {
+  comparisons.push({id,view,mark,label,meaning,hr,low,high});
+  study(id,label,design,summary,[...facts,["Hazard ratio",`${hr.toFixed(2)} (95% confidence interval ${low.toFixed(2)} to ${high.toFixed(2)})`]],limit,refs);
+}
+contrast("breast03","trials","blue","DESTINY-Breast03 · T-DXd vs T-DM1",
+  "More people on T-DXd went a year without cancer growth.",.28,.22,.37,
+  "Randomized trial · breast cancer",
+  "At one year, about 76 in 100 people taking T-DXd were alive without their cancer getting worse, compared with 34 in 100 taking T-DM1.",
+  [["Who took part","524 people with HER2-positive metastatic breast cancer previously treated with trastuzumab and a taxane."],
+   ["Comparison","Trastuzumab deruxtecan (T-DXd), 261 people, versus trastuzumab emtansine (T-DM1), 263 people."],
+   ["T-DXd at one year","75.8% (95% confidence interval 69.8% to 80.7%)"],
+   ["T-DM1 at one year","34.1% (95% confidence interval 27.7% to 40.5%)"],
+   ["What counted","Cancer growth or death, assessed by independent review. The percentages are estimates at 12 months. The hazard ratio uses follow-up over time."]],
+  "The two medicines share a target and differ in several ways, including the drug they carry and how it is attached. The trial cannot tell how much each difference contributed. In the primary report, drug-related lung inflammation occurred in 10.5% on T-DXd and 1.9% on T-DM1.",
+  [35320644,38825627,37639687]);
+contrast("breast02","trials","blue","DESTINY-Breast02 · T-DXd vs other options",
+  "T-DXd delayed growth after T-DM1 stopped working.",.36,.28,.45,
+  "Randomized trial · breast cancer",
+  "After cancer grew on T-DM1, the median time alive without further growth was 17.8 months on T-DXd and 6.9 months on the alternatives.",
+  [["Who took part","608 people with advanced HER2-positive breast cancer that had progressed after T-DM1."],
+   ["Comparison","406 assigned to T-DXd and 202 to a physician’s choice of capecitabine plus trastuzumab or lapatinib."],
+   ["Time to worsening","Independent review measured progression-free survival from randomization. The reported P value was below 0.0001."],
+   ["Daily life","Global health scores took longer to worsen on T-DXd. The medians were 14.1 and 5.9 months."]],
+  "Everyone had already received T-DM1. The comparison was with other drug combinations, so it cannot isolate the effect of changing the payload.",
+  [37086745,38697155]);
+contrast("panku","trials","violet","PANKU-Lung01 · iza-bren vs chemotherapy",
+  "The two-target drug nearly doubled time without cancer growth.",.40,.31,.51,
+  "Randomized trial · lung cancer",
+  "Median time alive without progression was 11.1 months with iza-bren and 5.7 months with chemotherapy.",
+  [["Who took part","432 people in China with advanced, nonsquamous EGFR-mutated lung cancer that grew after a third-generation EGFR inhibitor."],
+   ["Analysis","422 received treatment. Of those, 216 took izalontamab brengitecan (iza-bren) and 206 took pemetrexed plus a platinum drug."],
+   ["Design","Iza-bren recognizes EGFR and HER3. Independent reviewers assessed progression-free survival."],
+   ["Trade-off","Grade 3 or worse treatment-related side effects affected 79% with iza-bren and 62% with chemotherapy."]],
+  "PANKU compared iza-bren with chemotherapy. SYNSTAR tested a different drug in a separate trial. Comparing the two results cannot show whether targeting two markers works better than targeting one.",
+  [42933461]);
+contrast("synstar","trials","violet","SYNSTAR01 · SYS6010 vs chemotherapy",
+  "The one-target drug also delayed cancer growth.",.36,.27,.48,
+  "Interim randomized trial · lung cancer",
+  "Median time alive without progression was 10.1 months with SYS6010 and 5.7 months with chemotherapy.",
+  [["Who took part","399 people in China with advanced EGFR-mutated lung cancer that progressed after an EGFR inhibitor."],
+   ["Comparison","199 assigned to SYS6010, an ADC aimed at EGFR, and 200 to pemetrexed plus platinum chemotherapy."],
+   ["Trade-off","Among those treated, 65% on SYS6010 and 34% on chemotherapy had grade 3 or worse treatment-related side effects."]],
+  "This was an interim analysis of progression-free survival. The trial had no two-target ADC group, and the people enrolled differed from those in PANKU-Lung01.",
+  [43139048]);
+contrast("mirasol","trials","teal","MIRASOL · mirvetuximab vs chemotherapy",
+  "With high levels of the target, people lived longer on mirvetuximab.",.67,.50,.89,
+  "Randomized trial · ovarian cancer",
+  "Among people with high levels of a marker called FRα, median survival was 16.46 months with mirvetuximab and 12.75 months with chemotherapy.",
+  [["Who took part","453 people with platinum-resistant, high-grade serous ovarian cancer after one to three previous lines of treatment."],
+   ["Marker threshold","At least 75% of tumor cells showed at least 2+ staining for folate receptor alpha (FRα)."],
+   ["Comparison","227 assigned to mirvetuximab soravtansine and 226 to the investigator’s choice of chemotherapy."],
+   ["What counted","Death from any cause. Overall survival was a key secondary outcome."]],
+  "All participants had high FRα. A separate comparison would be needed to measure how much the treatment effect differs at lower levels.",
+  [38055253]);
+contrast("evoke","trials","teal","EVOKE-01 · SG vs docetaxel",
+  "The study couldn’t tell whether people lived longer on SG.",.84,.68,1.04,
+  "Randomized trial · lung cancer",
+  "Median survival was 11.1 months with sacituzumab govitecan (SG) and 9.8 months with docetaxel. The difference was uncertain.",
+  [["Who took part","603 people with previously treated advanced or metastatic non-small cell lung cancer."],
+   ["Comparison","299 assigned to SG, which targets TROP2, and 304 to docetaxel."],
+   ["What counted","Death from any cause. The study did not meet its primary endpoint for overall survival (one-sided P = 0.0534)."]],
+  "The confidence interval includes 1, so the results remain compatible with no difference. This trial did not test whether using a TROP2 cutoff would change the result.",
+  [38843511]);
+const symptoms = [
+  ["pain","Pain",16.4,6.1,.40,.30,.54,"Pain took longer to get worse on T-DXd.","Pain was a prespecified patient-reported measure. The trial reported P < 0.0001."],
+  ["health","Overall quality of life",11.4,7.5,.69,.52,.92,"People on T-DXd reported a later drop in quality of life.","Average scores stayed broadly stable during treatment in both groups. The study reported P = 0.0096 for time to deterioration."],
+  ["nausea","Nausea and vomiting",5.7,9.3,1.46,1.09,1.96,"Nausea and vomiting got worse sooner on T-DXd.","This was an additional analysis. The study reported P = 0.0128. It measured sustained worsening, which can happen after the first symptom appears."]
+];
+for (const [id,name,adc,chemo,hr,lo,hi,meaning,caveat] of symptoms) {
+  contrast(id,"symptoms",hr>1?"warm":"blue",`DESTINY-Breast04 · ${name.toLowerCase()}`,meaning,hr,lo,hi,
+    "Patient reports · breast cancer",`${meaning} The median time to lasting worsening was ${adc} months with T-DXd and ${chemo} months with chemotherapy.`,
+    [["Who took part","The hormone receptor-positive group with previously treated HER2-low metastatic breast cancer. The analysis included 331 people assigned to T-DXd and 163 to the doctor’s choice of chemotherapy."],
+     ["Reported by patients",`${name} on the EORTC QLQ-C30 questionnaire. The outcome was time to definitive deterioration.`],
+     ["How to read it","A longer time means the sustained decline happened later. It does not tell how severe a symptom was at any one visit."]],
+    caveat,[40349139,35665782]);
+}
+contrast("trop2","markers","teal","TROPION-Lung01 · TROP2 test groups",
+  "On Dato-DXd, cancer grew more slowly in one test group.",.40,.25,.64,
+  "Exploratory analysis · lung cancer",
+  "Among 108 people on Dato-DXd, median time without progression was 7.2 months in the test-positive group and 4.0 months in the test-negative group.",
+  [["Who took part","221 people with nonsquamous non-small cell lung cancer without actionable genomic alterations. Of these, 108 received Dato-DXd and 113 received docetaxel (Figure 4b)."],
+   ["The test","The normalized membrane ratio (NMR) compares TROP-2 staining on the surface with staining on the surface and inside the cell combined. A lower ratio counted as positive. It is an image measure, not a direct test of uptake or dependence."],
+   ["Comparison in the plot","Test-positive versus test-negative people taking datopotamab deruxtecan (Dato-DXd). Both groups took the same medicine."],
+   ["Docetaxel group","Median time without progression was 4.1 versus 4.4 months for positive versus negative samples."],
+   ["Across both treatments","A separate test asked whether the advantage of Dato-DXd over docetaxel differed by marker status. The interaction gave P = 0.0098 for progression-free survival and P = 0.014 for overall survival."]],
+  "The researchers chose the cutoff using data from this trial. An independent review judged the signal very uncertain. It needs testing in another group before it can guide treatment selection.",
+  [43015400,43178181,39250535]);
+contrast("sg","markers","warm","Sequential SG · after T-DXd vs SG first",
+  "Cancer worsened sooner when SG came second. We don’t know why.",2.11,1.25,3.77,
+  "Medical records · breast cancer",
+  "People who took SG second had less time before their cancer got worse. The two ADCs aim at different targets, but their payloads work in a similar way.",
+  [["Who took part","85 people with metastatic breast cancer. Of these, 52 took T-DXd first and 33 took SG first."],
+   ["Comparison","Time on sacituzumab govitecan (SG) until progression or death, comparing SG as the second ADC with SG as the first. See Figure 3A (P = 0.006)."],
+   ["Reverse order","The estimate for T-DXd second versus first was 1.25 (95% confidence interval 0.76 to 2.06). Some people benefited for longer on the second medicine."],
+   ["Possible explanation","SG and T-DXd aim at different targets. Their payloads are different drugs that act on the same enzyme, TOP1. Resistance to one might affect the other."]],
+  "Doctors and patients chose the order. The cancer may also have changed over time. This study cannot separate drug resistance from other reasons that later treatment might work for less time.",
+  [40440568,39745368]);
+
+const her2 = [
+  ["endometrial","Endometrial",84.6,47.1,"11 of 13","8 of 17","54.6% to 98.1%","23.0% to 72.2%"],
+  ["cervical","Cervical",75.0,40.0,"6 of 8","8 of 20","34.9% to 96.8%","19.1% to 63.9%"],
+  ["ovarian","Ovarian",63.6,36.8,"7 of 11","7 of 19","30.8% to 89.1%","16.3% to 61.6%"]
+];
+for (const [id,name,a,b,n,m,left,right] of her2) {
+  study(id,`${name} cancer · HER2 levels`,"Single-arm trial · DESTINY-PanTumor02",
+    `${n} people with a stronger HER2 stain and ${m} with a moderate stain had tumors that shrank enough to count as a response.`,
+    [["Who took part",`The ${name.toLowerCase()} group included 40 people with previously treated, advanced cancer. The chart shows those with a central HER2 score of 3+ or 2+.`],
+     ["Stronger stain (3+)",`${a.toFixed(1)}% responded (95% confidence interval ${left}).`],
+     ["Moderate stain (2+)",`${b.toFixed(1)}% responded (95% confidence interval ${right}).`],
+     ["What counted","Confirmed complete or partial response according to the study investigators. A separate central review gave different estimates."]],
+    "Everyone received T-DXd. The groups were small, and the amount of HER2 was not randomly assigned. The results cannot establish a cutoff or tell whether patients lived longer.",[42135959]);
+}
+study("assays","Measuring HER2 more precisely","Observational study · breast cancer",
+  "When researchers measured HER2 on a continuous scale, higher levels were associated with longer survival among people taking T-DXd.",
+  [["Who took part","191 people with metastatic breast cancer in a retrospective study. Different tests were available for different subsets."],
+   ["High-sensitivity HER2","For each 5-unit increase, the hazard ratio for death was 0.79 (95% confidence interval 0.69 to 0.90)."],
+   ["HER2DX RNA score","For each 1-unit increase, the hazard ratio for death was 0.65 (95% confidence interval 0.50 to 0.84)."]],
+  "These tests have different units. The study cannot show that choosing treatment based on either test improves outcomes compared with the usual approach.",[41826432]);
+const brain = [
+  ["brain-her2","HER2","T-DXd",37,25,51,54],
+  ["brain-trop2","TROP2","Dato-DXd",29,17,47,34],
+  ["brain-her3","HER3","HER3-DXd",29,19,43,51],
+  ["brain-all","All three targets","8 study groups",32,25,41,139]
+];
+for (const [id,name,drug,rate,lo,hi,n] of brain) {
+  study(id,`${name} · response in the brain`,"Pooled studies · lung cancer",
+    id==="brain-all"?"Of 139 people with measurable tumors in the brain, 45 had a response. The pooled estimate was 32%.":`In groups receiving ${drug}, the estimated response rate for tumors in the brain was ${rate}%.`,
+    [["Who took part",`${n} people with non-small cell lung cancer and measurable brain metastases in ${id==="brain-all"?"the full analysis":`the ${name} groups`}.`],
+     ["Response rate",`${rate}% (95% confidence interval ${lo}% to ${hi}%). Each ADC carried deruxtecan (DXd).`],
+     ["Across targets","The exploratory comparison gave P = 0.65. In five groups, 83% had disease control in the brain, which also counts patients whose tumors stayed stable."]],
+    "The authors rated the certainty of the response estimates very low. The groups differed in tumor genetics and prior treatment. Similar estimates do not establish equal effects or explain how a drug reached the brain.",[43026874]);
+}
+const sequence = [
+  ["sg-plus","SG","T-DXd","positive",24,77.3,34.8,"17 of 22","8 of 23","6.3 and 3.6 months"],
+  ["dx-plus","T-DXd","SG","positive",32,46.9,17.2,"15 of 32","5 of 29","5.3 and 2.1 months"],
+  ["sg-minus","SG","T-DXd","negative",25,68.0,33.3,"17 of 25","7 of 21","7.5 and 2.8 months"],
+  ["dx-minus","T-DXd","SG","negative",3,33.3,0,"1 of 3","0 of 2",null]
+];
+for (const [id,a,b,hr,n,x,y,first,second,time] of sequence) {
+  study(id,`${a} then ${b} · hormone receptor-${hr}`,"Medical records · five centers",
+    `At the first scan, ${first} people assessed on ${a} responded. On ${b}, ${second} responded.`,
+    [["Who took part",`${n} of the 84 people in this study had this treatment order and hormone receptor status. All had HER2-low metastatic breast cancer.`],
+     [`First ADC · ${a}`,`${x.toFixed(1)}% (${first} assessed)`],[`Second ADC · ${b}`,`${y.toFixed(1)}% (${second} assessed)`],
+     ["Time on each drug",time?`The median times before stopping for any reason were ${time}, in treatment order.`:"The authors could not estimate the medians reliably in a group of three."]],
+    "Scan timing and response assessments came from routine care. The numbers assessed at each step differ. Some people had other treatment in between. This comparison cannot establish the cause of the change.",[40234477]);
+}
+study("resistance","Why might the second drug work for less time?","Clinical and laboratory evidence",
+  "The tumor can change in more than one way. Some changes may affect a family of payloads, while others may affect a particular target.",
+  [["Different targets","T-DXd attaches to HER2 and carries DXd. SG attaches to TROP2 and carries SN-38. Both payloads act on an enzyme called TOP1."],
+   ["One possibility","Researchers found changes in TOP1 in some patients after treatment. Laboratory tests suggest that some changes can affect both payloads."],
+   ["Two changes in one cancer","In one person whose cancer became resistant to SG, different groups of cells had changes in TROP-2 or TOP1. Laboratory work linked the TROP-2 change to reduced antibody binding. This illustrates two ways treatment could stop working."],
+   ["Another possibility","Paired samples and laboratory models linked changes in HER2 to loss of T-DXd activity."],
+   ["Another clue","In a small genomic analysis, PTEN mutations were associated with shorter time without progression on T-DXd. The association was unclear for SG."]],
+  "These are possible explanations. They do not establish why a particular person responded or which treatment order to choose.",[39745368,34404686,41212147,40440568]);
+study("hospital","What else did patients experience?","Patient reports · several trials",
+  "Daily symptoms and use of hospital care can tell different stories from a scan.",
+  [["DESTINY-Breast04","Time to first hospital stay was 151 days with T-DXd and 53.5 days with chemotherapy. During the trial, 27.5% and 20.2% were hospitalized, respectively."],
+   ["DESTINY-Breast03","Median treatment time was 14.3 months on T-DXd and 6.9 months on T-DM1. Overall quality-of-life scores stayed broadly stable on both."],
+   ["ASCENT","In metastatic triple-negative breast cancer, pain took longer to worsen on SG. The medians were 21.6 weeks with SG and 9.9 weeks with chemotherapy."],
+   ["SG across trials","A pooled analysis found later deterioration in global quality of life (hazard ratio 0.76), alongside worse diarrhea and nausea or vomiting scores."]],
+  "Time to a hospital stay among people who were hospitalized cannot tell us how likely hospitalization was. The studies also involved different groups of patients.",[40349139,37179020,36379186,40507364]);
+const toxicities = [
+  ["calicheamicin","Calicheamicin",61.3,56.7,65.8],
+  ["sn38","SN-38",61.1,57.6,64.6],
+  ["mmae","MMAE",53.4,51.7,55.1],
+  ["dxd","DXd",50.6,48.0,53.2],
+  ["pooled","All ADCs in this analysis",46.1,45.2,47.0]
+];
+for (const [id,name,rate,low,high] of toxicities) {
+  study(id,`${name} · grade 3 or worse`,"Pooled studies · treatment-related side effects",
+    `The estimated rate of severe or worse treatment-related side effects was ${rate}% ${id==="pooled"?"across the studies reporting this outcome":`for ADCs carrying ${name}`}.`,
+    [["Evidence","Zhu and colleagues reviewed 169 trials with 22,492 people. Of these trials, 96 reported grade 3 or worse treatment-related events."],
+     ["Reported rate",`${rate}% (95% confidence interval ${low.toFixed(1)}% to ${high.toFixed(1)}%).`],
+     ["Stopping treatment","Across studies reporting this outcome, 2,132 of 16,126 people (13.2%) stopped because of treatment-related side effects."],
+     ["Treatment-related deaths","204 of 15,340 people (1.3%) in studies reporting deaths. Lung inflammation was the most common specified cause."]],
+    "These are pooled rates for different medicines, cancers and doses. They cannot tell us which component caused a side effect or predict one person’s risk. The four displayed payloads are examples from a larger set.",[36408673,29027591,40006625]);
+}
+study("linkers","How the drug is attached","Pooled studies · 40 trials",
+  "Severe events were reported more often in studies of ADCs with a linker that can be cut. The studies also differed in which drugs they tested.",
+  [["Who took part","7,879 people treated with one of 11 ADCs."],
+   ["Cleavable linkers","47% had a grade 3 or worse event across nine medicines (2,985 people)."],
+   ["Non-cleavable linkers","34% across two medicines (4,894 people)."],
+   ["Other differences","The association persisted after adjustment for the number of drug molecules per antibody (P = 0.002). A separate review found links between circulating free payload and side effects for some ADCs."]],
+  "The review compared different trials, without randomly assigning people to different linkers on the same medicine. Its composite event measure differs from Zhu’s treatment-related measure.",[39704752,41920510]);
+const organs = [
+  ["skin","Skin","Severe rash with enfortumab vedotin","14%"],
+  ["eye","Eyes and mouth","Eye surface problems and mouth sores with Dato-DXd","47.7% · 43.2%"],
+  ["lung","Lungs","Lung inflammation on T-DXd in a breast cancer cohort","16.7%"],
+  ["nerve","Nerves","Grade 3 nerve problems on a combination treatment","8%"],
+  ["liver","Liver","Blocked liver vessels after a stem cell transplant","22%"]
+];
+study("skin","Skin · enfortumab vedotin","Review · possible link to the target",
+  "Nectin-4, the marker this ADC recognizes, is also present in healthy skin. That could help explain why some people developed a rash.",
+  [["Outcome","Grade 3 or worse rash occurred in 14% of patients treated with enfortumab vedotin in the reviewed data."],
+   ["Evidence","Researchers looked for the same marker in normal tissue. OnCo also linked these reports to skin expression data in the Human Protein Atlas."],
+   ["Design check","The drug carries MMAE attached by a cleavable linker."]],
+  "Finding the target in healthy tissue is a clue. It cannot prove what caused a particular rash. This percentage is from a review and may differ from individual trial rates.",[40006625,37639687]);
+study("eye","Eye surface and mouth · Dato-DXd","Trial subgroup · breast cancer",
+  "In the China cohort, about half of those taking Dato-DXd experienced an eye surface problem and about four in ten had mouth inflammation.",
+  [["Who took part","44 people receiving Dato-DXd in the TROPION-Breast01 China cohort had previously treated hormone receptor-positive, HER2-negative advanced breast cancer."],
+   ["Eye surface events","47.7% had a treatment-related event of any grade."],
+   ["Mouth sores","43.2% had treatment-related oral mucositis or stomatitis of any grade."]],
+  "These are separate groups of symptoms and may overlap in a person. The data cannot establish which part of the ADC caused them.",[42727418]);
+study("lung","Lung inflammation · T-DXd","Medical records and a single-arm trial",
+  "In a breast cancer series, the median time to lung inflammation among people who developed it was 3.8 months. The timing varied widely.",
+  [["Metastatic breast cancer","14 of 84 people (16.7%) treated with both T-DXd and SG developed interstitial lung disease or pneumonitis during T-DXd treatment."],
+   ["Timing and severity","Reported onset ranged from 0.3 to 22.9 months. Three of 84 people (3.6%) had a fatal event."],
+   ["A separate study","Across three gynecologic cancer groups in DESTINY-PanTumor02, independent reviewers identified 13 cases in 120 people (10.8%), including one fatal event."]],
+  "The studies differed in population, follow-up and assessment. The two rates do not establish that one cancer group is more at risk.",[40234477,42135959]);
+study("nerve","Nerve symptoms · EV-302","FDA safety review · urothelial cancer",
+  "In EV-302, 8% of people on enfortumab vedotin plus pembrolizumab had grade 3 peripheral neuropathy, a problem affecting nerves outside the brain and spinal cord.",
+  [["Who took part","440 people received this combination and 433 received platinum chemotherapy plus gemcitabine in the safety analysis."],
+   ["Treatment duration","Median exposure was 9.4 months with the combination and 4.1 months with chemotherapy."],
+   ["Treatment changes","Events during combination treatment led to interruptions in 79%, reductions in 42% and discontinuations in 40%. These figures include events other than nerve problems."]],
+  "People received two medicines and were on treatment for different lengths of time. The results cannot isolate a single drug’s effect.",[39230571]);
+study("liver","Liver complications · INO-VATE","Trial safety analysis · leukemia",
+  "Among people who received inotuzumab ozogamicin and went on to a stem cell transplant, 17 of 77 developed a blockage of small blood vessels in the liver.",
+  [["Who took part","Adults with relapsed or refractory acute lymphoblastic leukemia who received inotuzumab and subsequently had a transplant."],
+   ["Reported outcome","22% developed sinusoidal obstruction syndrome, also called veno-occlusive disease. Five cases after transplant were fatal."]],
+  "The denominator is the group who went on to a transplant. The percentage does not apply to everyone treated with inotuzumab.",[28687420]);
+const doses = [
+  ["dose-response","Cancer responded","32%","35%","The response rates were close. The study did not establish that the doses were equivalent.","The 97.5% confidence intervals were 21.7% to 43.6% and 24.8% to 47.0%."],
+  ["dose-duration","Median response duration","12.5 mo","6.2 mo","Among people who responded, the response lasted longer at the lower dose in this analysis.","This measure includes only people who responded. The groups of responders can differ in other ways."],
+  ["dose-survival","Median overall survival","15.3 mo","14.0 mo","Median survival was similar in these two groups. The study cannot establish a survival advantage for either dose.","A median describes a group. Half of the group lived longer than the median and half for less time."],
+  ["dose-severe","Severe side effects","58%","64%","The lower dose group reported fewer severe treatment-related events.","These events were grade 3 or worse. Events from any cause were more frequent, affecting 84% and 83% respectively."],
+  ["dose-reduced","Dose reduced","36%","44%","More people in the higher dose group needed a reduction because of a side effect.","34 of 95 and 44 of 99 people needed a dose reduction. In each group, 12% stopped permanently because of side effects."],
+  ["dose-eyes","First corneal problem","63 days","45 days","The first moderate or worse change to the clear front of the eye appeared later at the lower dose.","These are median times to the first grade 2 or worse corneal event on the trial’s eye assessment scale."],
+  ["dose-break","Benefit during a long pause","88%","84%","Most responders who had a long delay kept or deepened their response during that pause.","This exploratory analysis covered 14 of 16 and 16 of 19 responders with a delay of at least 63 days. People were not assigned to take a break."]
+];
+for (const [id,name,low,high,summary,note] of doses) {
+  study(id,`DREAMM-2 · ${name.toLowerCase()}`,"Randomized dose study · multiple myeloma",summary,
+    [["Who took part","People with relapsed or refractory multiple myeloma. The two belantamab mafodotin groups included 97 and 99 people for efficacy and 95 and 99 for safety."],
+     ["2.5 mg/kg",low],["3.4 mg/kg",high],["What counted",note]],
+    "These are descriptive comparisons from the final phase 2 report. A separate formulation group is omitted. The results cannot determine an individual’s dose or whether to delay treatment.",[37622738]);
+}
+study("other-doses","Other randomized dose studies","Phase 2 trials · lung and colorectal cancers",
+  "Two studies of T-DXd reported fewer cases of lung inflammation in the lower dose groups.",
+  [["Dose comparison","These studies compared 5.4 and 6.4 mg/kg of T-DXd, a different ADC from the one in DREAMM-2."],
+   ["DESTINY-Lung02","In HER2-mutant lung cancer, 15 of 101 (14.9%) and 16 of 50 (32.0%) developed drug-related lung inflammation. Response rates were 50% and 56%."],
+   ["DESTINY-CRC02","In HER2-positive colorectal cancer, 8% and 13% developed drug-related lung inflammation. Response rates were 37.8% and 27.5%. The lower dose group included an additional group enrolled after randomization."]],
+  "Different trials used different designs. They do not establish a general dosing rule across ADCs.",[40749900,37694347,39116902]);
+const signals = [
+  ["control","Time without progression","All cancer types studied",.79,.66,.92],
+  ["shrinkage","Tumor response","All cancer types studied",.47,.11,.83],
+  ["breast-response","Tumor response","Breast cancer trials only",.77,.51,.90]
+];
+for (const [id,name,group,r,lo,hi] of signals) {
+  study(id,`${name} · ${group.toLowerCase()}`,"Trial-level analysis · 25 trials",
+    id==="control"?"Trials with larger improvements in time without progression tended to show larger gains in overall survival.":id==="shrinkage"?"Across cancers, differences in tumor response were less closely linked with survival gains.":"The link between tumor response and survival appeared stronger in the breast cancer studies than in the full set.",
+    [["Source set","25 randomized trials in advanced solid tumors involving 11,729 people and 26 treatment comparisons. Sixteen comparisons involved breast cancer."],
+     ["What was compared",id==="control"?"Hazard ratios for progression or death versus hazard ratios for death.":"Relative risks of response versus hazard ratios for death."],
+     ["Model fit",`R² = ${r.toFixed(2)} (95% confidence interval ${lo.toFixed(2)} to ${hi.toFixed(2)}). The overall models adjusted for tumor type.`]],
+    "R² measures how closely differences across trials fit a statistical model. It cannot give an individual’s chance of survival or guarantee that an effect in a new trial will translate into longer life.",[40036179]);
+}
+study("pipeline","What happened to 267 ADCs?","Drug development review · 2023",
+  "The review counted 92 discontinued programs, including 54 formally ended and 38 removed from company pipelines.",
+  [["Status at review","11 FDA-approved ADCs, 164 still in clinical testing without FDA approval and 92 discontinued."],
+   ["Among discontinued ADCs","63% carried microtubule inhibitors, about 27% carried DNA-damaging drugs and about 10% carried other or undisclosed payloads."],
+   ["Reasons","Side effects that patients could not tolerate were one reason for ending programs. Some companies did not report a reason."]],
+  "These are historical program counts. To estimate how often a type of drug fails, we would also need to count all the drugs of that type that entered testing.",[37639687]);
+study("targets","The same target can appear in both groups","Drug development review · 2023",
+  "The researchers found six targets shared by FDA-approved ADCs and ADCs whose development had stopped.",
+  [["Six targets","CD19, CD22, CD33, CD79b, HER2 and TROP2."],
+   ["One payload family","At the time of the review, one of 26 ADCs carrying pyrrolobenzodiazepine (PBD) payloads had FDA approval. Other programs included drugs still being studied."],
+   ["Interpretation","A target on its own could not tell researchers which whole medicines would reach approval."]],
+  "A development decision is different from a clinical endpoint. This review cannot isolate why each program stopped or give a current approval rate.",[37639687]);
+// Audit values are snapshots of the four passes recorded in ledger.json on 18 December 2026.
+// The row counts here deliberately distinguish the timed batches from the completed files.
+const scores = [
+  ["design","Drug components",20,[5.4,100,100,100,92.7],"Checks for structured information on the antibody, linker and payload, plus comparisons across targets."],
+  ["safety","Safety details",20,[32.7,36.6,41,40.5,41.2],"Checks for severe events, stopping, dose changes, fatal events and exposure or timing. This was the least complete area."],
+  ["durability","Duration and daily life",15,[39.4,44.8,48.6,61.9,64.7],"Looks for duration of response, patient reports, brain outcomes and prior ADC use."],
+  ["expression","Target level comparisons",15,[68.8,69.7,68.4,68.5,67.8],"Checks for outcomes across marker levels and evidence that treatment effects differ between groups."],
+  ["tissue","Side effects and tissue links",15,[16,100,100,100,100],"Checks that the graph connects drugs, adverse events and normal tissues. A high score cannot confirm what caused a side effect."],
+  ["benchmarks","Coverage of key studies",15,[0,59.5,59.5,86.5,91],"Checks inclusion of selected publications and outcome detail across the papers reporting each major trial."]
+];
+const rounds = [
+  {label:"Start",score:26.3},
+  {label:"Pass 1",score:68.4,ids:"r01 to r03",papers:19,rows:66,first:57,calls:14,secs:480,topic:"Target design and safety",
+    finding:"An Elicit report misclassified the linker on enfortumab vedotin. The published review lists a cleavable linker.",
+    refs:[37639687,39704752,40006625,29027591,39745368,41920510,42721623]},
+  {label:"Pass 2",score:69.7,ids:"r04 and r05",papers:24,rows:89,first:85,calls:14,secs:480,topic:"Doses and patient reports",
+    finding:"Direct searches added randomized dose studies that the initial search missed, including DREAMM-2 and DESTINY-Lung02.",
+    refs:[37622738,37694347,40749900,39116902,36408673,40036179,40507364,40349139,37179020,36379186]},
+  {label:"Pass 3",score:75.6,ids:"r06 and r07",papers:7,rows:26,first:24,calls:5,secs:180,topic:"One target or two",
+    finding:"Separate searches located PANKU-Lung01 and SYNSTAR01. Both used chemotherapy as the comparison.",
+    refs:[42933461,43139048,37639687,43015400,41826432,43178181,38843511]},
+  {label:"Pass 4",score:75.3,ids:"r08",papers:8,rows:29,first:29,calls:3,secs:90,topic:"Treatment order",
+    finding:"Two medical record studies showed that a second ADC often helped for less time. Why that happens remains an open question.",
+    refs:[40234477,40440568,41212147,37086745,38697155,39230571]}
+];
+study("coverage","How much of the evidence was captured?","OnCo · 18 December 2026",
+  "The four recorded passes raised coverage from 26.3 to 75.3 out of 100. It measures what the graph records. It cannot grade a drug or the certainty of a clinical claim.",
+  [["At the fourth pass","111 papers flagged by the ADC analysis, 79 with full-text results and 2,321 structured results. The graph contained 146 ADC records, with component details for 29, including 20 of the 21 it marked approved."],
+   ["Tissue checks","878 links to normal-tissue records, 124 records with a mechanism field and eight matching on-target links. Tissue expression alone cannot establish cause."],
+   ["Five checks","The final evaluation passed checks on the enfortumab linker, HER2 drug comparison, Nectin-4 skin link, and the MMAE and DXd groups spanning multiple targets."],
+   ["What changed","The score combines six weighted measures. Component coverage fell in the last pass when one drug kept its older record format. The final score was above the 75-point threshold."],
+   ["How rows were counted","The timed batches logged 210 additions. The five original files contained 217 results across 58 papers. Efficiency figures use the logged batches."],
+   ["Follow-up review","We separated two pooled outcomes and corrected the treatment groups. We added ten ASCENT results from the printed figures and Table 1, plus one from the DAISY tissue review."],
+   ["After the follow-up","The updated search identified 112 papers, including 81 with full-text results, and 2,340 structured results. Coverage was 75.4 out of 100. All eight checks passed. Three new checks distinguish the comparisons in TROPION-Lung01, keep the ASCENT analyses separate and preserve uncertainty in the pooled results."]],
+  "This report highlights selected comparisons. Its source index covers the papers cited here, a subset of the graph. The method changed during the review, so these scores are descriptive snapshots.",[]);
+for (const [id,name,weight,values,summary] of scores) {
+  study("score-"+id,name,"OnCo · coverage measure",summary,
+    [["Weight",`${weight}% of the overall score`],...values.map((value,i)=>[rounds[i].label,`${value.toFixed(1)} out of 100`])],
+    "These are records of the extraction process. Performance on a checklist cannot determine the quality of care.",[]);
+}
+const rateText = r => `${Number((100*r.first/r.rows).toFixed(1))}%`;
+for (const [i,r] of rounds.entries()) {
+  if(!i) continue;
+  study("pass-"+i,r.topic,`OnCo · ${r.label} · Elicit ${r.ids}`,r.finding,
+    [["Coverage",`${r.score} out of 100. The graph passed five integrity checks.`],
+     ["Logged additions",`${r.rows} results from ${r.papers} papers. ${r.first} passed the first check (${rateText(r)}).`],
+     ["Work per result",`${r.calls} tool calls and ${r.secs} seconds in the ledger, or ${(r.calls/r.rows).toFixed(2)} calls and ${(r.secs/r.rows).toFixed(1)} seconds per logged result.`]],
+    "The batches involved different tasks and different numbers of papers. The publication links are the evidence used in this pass. The search reports were for discovery.",r.refs);
+}
+
+// Every figure uses semantic buttons for touch, mouse and keyboard input.
+const $ = selector => document.querySelector(selector);
+const escapeText = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const pad = n => String(n).padStart(2,"0");
+const glyphs = {
+  book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.4M3 12h.4M3 18h.4"/>',
+  guide:'<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 0 1 5.2 0c0 2-2.7 2-2.7 4m0 3.5h.01"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  chevron:'<path d="m9 5 7 7-7 7"/>',
+  external:'<path d="M14 4h6v6m0-6L9 15m1-10H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/>',
+  info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/>',
+};
+const icon = (key,extra="") => `<svg class="icon ${extra}" viewBox="0 0 24 24" aria-hidden="true">${glyphs[key]}</svg>`;
+const arrow = icon("chevron","arrow");
+const tone = name => `var(--${name})`;
+const mark = name => `--mark:${tone(name)}`;
+const legend = items => `<div class="legend">${items.map(([color,text,shape=""])=>`<span><i class="key ${shape}" style="${mark(color)}"></i>${text}</span>`).join("")}</div>`;
+const textPair = (title,note) => `<span class="words"><span class="row-name">${title}</span>${note?`<span class="row-note">${note}</span>`:""}</span>`;
+const button = (id,classes,inner,css="") => `<button class="hit ${classes}" data-study="${id}" aria-haspopup="dialog" style="${css}">${inner}${arrow}</button>`;
+const rows = content => `<div class="rows">${content}</div>`;
+const panelLink = (id,title,symbol="book") => `<button class="plain" data-panel="${id}" aria-haspopup="dialog">${icon(symbol)}${title}</button>`;
+const line = (key,title,blurb="",metric="") => button(key,"call",textPair(title,blurb)+`<span class="metric">${metric}</span>`);
+const tabs = (items,current,label) => `<div class="pills" role="group" aria-label="${label}">${items.map(([key,text])=>`<button class="choice" aria-pressed="${key===current}" data-view="${key}">${text}</button>`).join("")}</div>`;
+const heading = (title,note,level=3) => `<div class="fig-header"><h${level}>${title}</h${level}></div>${note?`<p class="descriptor">${note}</p>`:""}`;
+const foot = text => `<p class="footnote">${text}</p>`;
+const bar = (value,max,color) => `<span class="track-bg" aria-hidden="true"><span class="fill" style="--size:${value/max*100}%;${mark(color)}"></span></span>`;
+function pair(id,title,note,a,b,max,format,labels) {
+  const bars = [a,b].map((v,i)=>`<span class="lane" style="${mark(i?"teal":"blue")}">
+    ${bar(v,max,i?"teal":"blue")}<span class="value"><span class="sr">${labels[i]} </span>${format(v)}</span></span>`).join("");
+  return button(id,"pair",textPair(title,note)+`<span class="bars">${bars}</span>`);
+}
+const fmtPct = value => `${value.toFixed(1)}%`;
+function singleBar(id,title,note,value,color,max=100) {
+  return button(id,"bar",textPair(title,note)+bar(value,max,color)+`<span class="value">${value}%</span>`,mark(color));
+}
+function rangePlot(center,low,high,scale,guides="",hollow=false) {
+  return `<span class="lineplot" aria-hidden="true" style="--lo:${scale(low)}%;--hi:${scale(high)}%;--x:${scale(center)}%">
+    ${guides}<i class="whisker"></i><i class="dot ${hollow?"open-dot":""}"></i></span>`;
+}
+function rangeRow(id,title,note,value,lo,hi,scale,display,color) {
+  return button(id,"bar",textPair(title,note)+rangePlot(value,lo,hi,scale)+
+    `<span class="value">${display(value)}<span class="sr">, 95% confidence interval ${display(lo)} to ${display(hi)}</span></span>`,mark(color));
+}
+function overview() {
+  const grids = [["T-DXd",75.8,"blue"],["T-DM1",34.1,"teal"]].map(([drug,estimate,color])=>
+    `<button class="group" data-study="breast03" aria-haspopup="dialog" style="${mark(color)}">
+      <span class="big">${estimate}%</span><span class="medicine">${drug}</span>
+      <span class="grid100" aria-hidden="true">${Array.from({length:100},(_,i)=>i<Math.round(estimate)?'<i class="yes"></i>':'<i></i>').join("")}</span>
+      <span class="sr">Open the DESTINY-Breast03 results</span>
+    </button>`).join("");
+  return `<div class="cover-figure">
+    ${heading("Alive without cancer growth at one year","DESTINY-Breast03 · HER2-positive breast cancer",2)}
+    <div class="people">${grids}</div>
+    ${foot("Each colored dot is about 1 in 100 people.")}
+    ${line("breast03","Open the study and its results","524 people · Cortés et al. · 2022")}
+  </div>`;
+}
+function rolesChart() {
+  // The two schematics show different functions of the same surface protein.
+  const receptor=`<path d="M0 76Q60 65 115 75T250 75V130H0Z" fill="var(--band)"/>
+    <path d="M0 76Q60 65 115 75T250 75" stroke="var(--ref)" stroke-width="1.5" fill="none"/>
+    <path d="M92 81V61l-9-11m9 11 10-11" stroke="var(--teal)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M91 47l25-21V6m9 0v20l24 21M87 40l16-14m35 0 16 14" fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-width="6"/>
+    <path d="M56 55H74" stroke="var(--ref)" stroke-width="1.25"/><text x="13" y="59" fill="var(--ink)" font-size="13" font-weight="600">HER2</text>`;
+  const signal=`<path d="M92 86V105H157" stroke="var(--ref)" stroke-dasharray="4 4" stroke-width="2" fill="none"/>
+    <g stroke="var(--warm)" stroke-width="3.4" stroke-linecap="round"><path d="M109 97l16 16m0-16-16 16"/></g>
+    <path d="M155 101l6 4-6 4" fill="none" stroke="var(--ref)" stroke-width="2"/>
+    <g fill="none" stroke="var(--ref)" stroke-width="1.5"><ellipse cx="183" cy="105" rx="14" ry="12"/><ellipse cx="195" cy="105" rx="14" ry="12"/></g>`;
+  const payload=`<path d="M129 13h13m-30 0H99m47 30 6 10" stroke="var(--teal)" stroke-width="2.8"/>
+    <g fill="var(--warm)"><circle cx="145" cy="13" r="5"/><circle cx="96" cy="13" r="5"/><circle cx="153" cy="56" r="5"/></g>
+    <path d="M97 89Q114 108 148 103m-6-5 7 5-6 6" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="var(--warm)"><circle cx="169" cy="95" r="5"/><circle cx="182" cy="107" r="5"/><circle cx="204" cy="95" r="5"/></g>`;
+  const role=(id,title,note,diagram)=>button(id,"role-item",
+    `<svg aria-hidden="true" viewBox="0 0 250 130">${receptor}${diagram}</svg>${textPair(title,note)}`);
+  return heading("What can a drug do with HER2?","One protein can play both roles.")+
+    `<div class="role-fig">${role("growth","Block a signal","Interrupt a signal the cancer uses to grow.",signal)}
+    ${role("uptake","Deliver a drug","Bind to the protein so the drug can get inside.",payload)}</div>`+
+    `<div class="subhead">Three comparisons in breast cancer</div>`+
+    rows(line("her2-positive","Early · HER2-positive","Adding trastuzumab to chemotherapy improved 10-year survival.","84% vs 75.2%")+
+         line("b47","Early · lower HER2 staining","Adding trastuzumab showed no clear benefit in 5-year invasive disease-free survival.","89.8% vs 89.2%")+
+         line("db04-efficacy","Metastatic · HER2-low","T-DXd delayed progression compared with chemotherapy. These are median times.","9.9 vs 5.1 mo"))+
+    foot("Read each row separately. These trials studied different people, treatments and outcomes.");
+}
+function daisyChart() {
+  const group=(id,label,n,responded)=>button(id,"sample-row",
+    textPair(label,`${responded} of ${n} people responded`)+
+    `<span class="samples" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<responded?"responded":""}"></i>`).join("")}</span>`);
+  return heading("A second look at 31 samples","DAISY · metastatic breast cancer · everyone received T-DXd")+
+    `<p class="subhead">Each circle represents one person.</p>`+
+    legend([["blue","Confirmed response"],["line","No confirmed response"]])+
+    rows(group("daisy-seen","Some HER2 visible on review",15,6)+group("daisy-none","Still no visible HER2",16,4))+
+    foot("The original group had 37 people with a HER2 score of zero. The chart includes the 31 whose samples the pathologists reviewed.")+
+    line("daisy","All three HER2 groups","See the results for all 177 people in the analysis.");
+}
+function ascentChart(view) {
+  const m=ascentMetrics[view];
+  const names=["SG","Chemotherapy"];
+  return heading("Results by TROP-2 staining","ASCENT · 290 people with a tissue result · metastatic triple-negative breast cancer")+
+    tabs(ascentViews,view,"Choose an ASCENT outcome")+
+    `<div class="subhead">${m.heading}</div>`+
+    legend([["blue",names[0]],["teal",names[1]]])+
+    rows(ascentGroups.map(g=>pair(`ascent-${g.id}-${view}`,`${g.title} staining`,`${g.n[0]} on SG · ${g.n[1]} on chemo`,
+      ...g[view].values,m.limit,m.format,names)).join(""))+
+    foot("The low group included people with no detectable stain. Their responses were not reported separately in this figure.")+
+    line("ascent-zero","What about a score of zero?","Why the six responses in the low SG group can’t answer that.")+
+    line("trop2-pool","What did other trials find?","The pooled results still leave room for a difference.");
+}
+const trialViews = [["trials","Trials"],["symptoms","Symptoms"],["markers","Test & order"],["all","All 11"]];
+function forest(view) {
+  const scale = x => 100*Math.log(x/.2)/Math.log(25);
+  const ticks = [.25,.5,1,2,4];
+  const guides = ticks.map(x=>`<i class="rule ${x===1?"null":""}" style="left:${scale(x)}%"></i>`).join("");
+  const axis = ticks.map(x=>`<span class="${x===1?"null":""}" style="left:${scale(x)}%">${x}</span>`).join("");
+  const selected = comparisons.filter(row=>view==="all"||view===row.view);
+  const header = `<div class="axis" aria-hidden="true"><span>Open a row for results and sources</span><span class="ticks">${axis}</span><span class="right">HR (95% CI)</span><span></span></div>`;
+  const plot = selected.map(({id,mark:color,label,meaning,hr,low,high})=>
+    button(id,"forest",textPair(label,meaning)+rangePlot(hr,low,high,scale,guides,low<=1&&high>=1)+
+      `<span class="hr-val"><strong><span class="sr">Hazard ratio </span>${hr.toFixed(2)}</strong><small><span class="sr">95% confidence interval </span>${low.toFixed(2)} to ${high.toFixed(2)}</small></span>`,mark(color))).join("");
+  const sub={
+    trials:"Read each row separately. Left of 1 favors the first treatment.",
+    symptoms:"Left of 1 means symptoms worsened later on T-DXd than on chemotherapy.",
+    markers:"These rows compare patient groups. Neither group difference was assigned at random.",
+    all:"The studies measured different outcomes. Read each row on its own."
+  };
+  return heading("Comparing outcomes over time",sub[view])+tabs(trialViews,view,"Filter the forest plot")+header+rows(plot)+
+    foot("Each dot shows the hazard ratio (HR). Its line is the 95% confidence interval (CI). An open dot means the interval includes 1, the point of no difference.");
+}
+function markerChart() {
+  const labels=["Stronger stain (3+)","Moderate stain (2+)"];
+  return heading("Tumors that shrank on T-DXd","DESTINY-PanTumor02 · response by HER2 staining level")+
+    legend([["blue",labels[0]],["teal",labels[1]]])+
+    rows(her2.map(([id,name,x,y,n,m])=>pair(id,name,`${n} vs ${m}`,x,y,100,fmtPct,labels)).join(""))+
+    foot("A lab used a tissue stain called IHC to measure HER2. The numbers under each cancer name show how many people responded in each small group.")+
+    line("assays","A more precise HER2 test","What researchers saw when they measured HER2 on a continuous scale.")+
+    line("trop2","A different test in lung cancer","A computer measured where the stain appeared inside each cell.");
+}
+function brainChart() {
+  return heading("Brain metastases that responded","Lung cancer · pooled response rates and 95% confidence intervals")+
+    `<div class="stat"><b class="num">45/139</b><span>people had a response in the brain</span></div>`+
+    rows(brain.map(([id,name,drug,rate,lo,hi,n])=>rangeRow(id,name,`${drug} · ${n} people`,rate,lo,hi,x=>100*x/60,x=>x+"%",id==="brain-all"?"blue":"violet")).join(""))+
+    foot("Each line shows the uncertainty around a response rate on the same 0% to 60% scale. The groups were small and differed in tumor genetics and previous treatment.");
+}
+function orderChart() {
+  const plots=sequence.map(([id,a,b,hr,n,first,second])=>{
+    const place = (x,color,shape) => `<i class="point ${shape}" style="--x:${x}%;${mark(color)}"></i>`;
+    return button(id,"sequence",textPair(`${a} then ${b}`,`Hormone receptor-${hr} · ${n} people`)+
+      `<span class="compare" aria-hidden="true"><i class="rule"></i><i class="range" style="--lo:${second}%;--hi:${first}%"></i>${place(first,"blue","")}${place(second,"warm","square")}</span>
+       <span class="value"><span class="sr">First </span><span class="blue">${fmtPct(first)}</span> <i aria-hidden="true">→</i> <span class="sr">Second </span><span style="color:var(--warm)">${fmtPct(second)}</span></span>`);
+  }).join("");
+  return heading("Response at the first scan on each drug","84 people with HER2-low metastatic breast cancer · five centers")+
+    legend([["blue","First ADC"],["warm","Second ADC","square"]])+rows(plots)+
+    foot("Different numbers of people had scans at each step. In the smallest group, the 0% comes from two scans. Open a row for the counts.")+
+    line("sg","SG after T-DXd vs SG first","A separate study of 85 people found less time before cancer worsened when SG came second.");
+}
+function dailyLife() {
+  const names=["T-DXd","Chemotherapy"];
+  return heading("Months until symptoms or quality of life worsened","DESTINY-Breast04 · hormone receptor-positive, HER2-low breast cancer")+
+    legend([["blue",names[0]],["teal",names[1]]])+
+    rows(symptoms.map(([id,title,a,b])=>pair(id,title,"",a,b,18,n=>n.toFixed(1)+" mo",names)).join(""))+
+    foot("Longer bars mean a later decline. The researchers looked at nausea and vomiting in an additional analysis.")+
+    line("hospital","Hospital stays and other trials","How soon people went to hospital and how many needed a stay.");
+}
+function safetyChart() {
+  return heading("Severe side effects by payload","Grade 3 or worse events linked to treatment · selected payloads")+
+    `<div class="subhead">Zhu and colleagues · 96 studies reporting severe events</div>`+
+    rows(toxicities.map(([id,name,rate])=>singleBar(id,name,"",rate,id==="pooled"?"ref":"blue")).join(""))+
+    `<div class="subhead">A separate review by Tang and colleagues · 40 trials</div>`+
+    rows(singleBar("linkers","Cleavable linker","",47,"violet")+singleBar("linkers","Non-cleavable linker","",34,"teal"))+
+    foot("A linker holds the drug on the antibody. The two reviews counted severe events differently, so compare the two linker rows only with each other.");
+}
+function organChart() {
+  return heading("Which side effects did studies record?","Each row comes from a different group. Grades and treatments vary.")+
+    rows(organs.map(([id,name,note,value])=>line(id,name,note,value)).join(""))+
+    foot("The eye and mouth figures and the lung figure include all grades. Select a row for severity, timing and the study population.");
+}
+function doseChart() {
+  return heading("Two doses of belantamab mafodotin","DREAMM-2 · relapsed or refractory multiple myeloma")+
+    `<div class="duo duo-head"><span>Outcome</span><span class="value blue">2.5 mg/kg</span><span class="value">3.4 mg/kg</span><span></span></div>`+
+    rows(doses.map(([id,name,low,high])=>button(id,"duo",textPair(name)+
+      `<span class="value blue"><span class="sr">2.5 mg/kg </span>${low}</span><span class="value"><span class="sr">3.4 mg/kg </span>${high}</span>`)).join(""))+
+    foot("The last row covers responders with a break of at least 63 days. The study did not assign people to take breaks.")+
+    line("other-doses","How did dose affect other ADC trials?","Two T-DXd studies also tracked lung inflammation.");
+}
+function signalChart() {
+  return heading("How closely did each measure track survival?","25 randomized trials · 11,729 participants · 26 treatment comparisons")+
+    `<div class="subhead">Model fit (R²) and 95% confidence interval</div>`+
+    rows(signals.map(([id,name,set,v,lo,hi])=>rangeRow(id,name,set,v,lo,hi,x=>100*x,x=>x.toFixed(2),id==="breast-response"?"teal":"blue")).join(""))+
+    foot("The scale runs from 0 to 1. A value nearer 1 means a closer fit across trials. The horizontal lines show uncertainty. The breast cancer trials are also part of the full set.");
+}
+function stoppedChart() {
+  return heading("Where 267 ADC programs stood in 2023","A historical review of drugs that had entered clinical testing")+
+    `<div class="split" aria-hidden="true"><span style="--portion:11;${mark("teal")}"></span><span style="--portion:164;${mark("blue")}"></span><span style="--portion:92;${mark("ref")}"></span></div>`+
+    legend([["teal","11 FDA-approved"],["blue","164 in testing"],["ref","92 discontinued"]])+
+    line("pipeline","Which programs counted as discontinued?","54 formally ended and 38 left company pipelines.")+
+    `<h4 class="subhead">Payloads among the 92 discontinued programs</h4>`+
+    rows([["Microtubule inhibitors",63],["DNA-damaging drugs",27],["Other or undisclosed",10]].map(([name,n])=>singleBar("pipeline",name,"",n,"ref")).join(""))+
+    foot("Shares are approximate. This breakdown describes what the discontinued ADCs carried. It does not measure the failure rate for each payload.");
+}
+const auditViews=[["scores","Coverage"],["effort","Efficiency"],["audit","Elicit checks"]];
+function takeaways() {
+  return heading("Five questions to ask about a new ADC","Open any question to see an example and the evidence behind it.")+
+    rows(line("growth","Does the cancer depend on this protein?","A strong stain can’t show whether blocking one signal will stop growth.")+
+         line("uptake","How much drug gets inside?","Even cells with plenty of HER2 took up different fractions of it.")+
+         line("resistance","Can the payload still kill the cell?","Switching targets may leave the drug facing the same resistance.")+
+         line("skin","Which healthy cells could be affected?","A protein on the tumor can also be present in healthy skin.")+
+         line("ascent-update","Who does better than on another treatment?","Check whether the advantage changes with the test result."))+
+    foot("The first two examples come from laboratory studies. The others draw on treatment results, patient samples and safety reports.");
+}
+function auditChart(view) {
+  let html=heading("How the review changed","OnCo evidence graph · 18 December 2026")+
+    tabs(auditViews,view,"Choose an audit view");
+  if(view==="scores") {
+    const axes=scores.map(([id,name,,values])=>button("score-"+id,"audit-score",textPair(name)+
+      `<span class="track-bg" style="--start:${values[0]}%" aria-hidden="true"><i class="fill" style="--size:${values[4]}%;${mark(values[4]<values[0]?"warm":"blue")}"></i></span><span class="value">${values[0]} → ${values[4]}</span>`)).join("");
+    return html+`<div class="subhead">Coverage score out of 100 · start to finish</div>`+
+      rows(axes)+foot("Each tick marks the starting score. The bar shows where the review finished. A full bar means the coverage goal was met.")+
+      line("coverage","What went into the score?","Four discovery passes · separate checks on marker evidence");
+  }
+  if(view==="effort") {
+    const pts=rounds.map((r,i)=>`${i*20+10},${100-r.score}`).join(" ");
+    const table=rounds.slice(1).map((r,i)=>button("pass-"+(i+1),"effort",textPair(r.label)+
+      `<span class="value"><span class="sr">Tool calls per result </span>${(r.calls/r.rows).toFixed(2)}</span><span class="value"><span class="sr">Seconds per result </span>${(r.secs/r.rows).toFixed(1)}s</span><span class="value"><span class="sr">Passed first check </span>${rateText(r)}</span>`)).join("");
+    return html+`<div class="subhead">Coverage score out of 100</div><div class="trend">
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" vector-effect="non-scaling-stroke" fill="none" stroke="var(--blue)" stroke-width="2"/></svg>
+      ${rounds.map((r,i)=>`<button class="hit" data-study="${i?"pass-"+i:"coverage"}" aria-haspopup="dialog" style="--val:${r.score}"><b>${r.score}</b><i></i><small>${r.label}</small></button>`).join("")}
+      </div><div class="duo-head effort"><span>Pass</span><span>Calls / row</span><span>Time / row</span><span>First check</span><span></span></div>`+
+      rows(table)+foot("Time per logged result fell from 7.3 to 3.1 seconds. The mix of papers changed each time. The last column shows the share that passed the first check.");
+  }
+  return html+rows(rounds.slice(1).map((r,i)=>line("pass-"+(i+1),`${r.label} · ${r.topic}`,r.finding)).join(""))+
+    foot("Eight Elicit reports led to four rounds of checks against the publications. Select a pass to see the papers and the recorded work.");
+}
+
+const sections = [
+  {id:"overview",gist:"Two drugs aimed at HER2 gave different results.",
+    name:"The question",title:"Does a better target make a better ADC?",
+    intro:"<b>The target is only part of the answer.</b> These two antibody-drug conjugates (ADCs) both bind HER2. T-DXd kept cancer in check longer than T-DM1.",
+    context:"Does the cancer need that protein to grow? Can the antibody use it to deliver a drug? Those are separate questions.",
+    action:["anatomy","How an ADC works"],figure:overview},
+  {id:"roles",gist:"A protein can help cancer grow, give a drug a place to bind, or do both.",
+    name:"Two roles for a target",title:"Does the cancer need it to grow?",
+    intro:"A cancer can depend on a growth signal called a driver. <b>A tissue stain shows how much protein the test sees. It can’t show that dependence.</b>",
+    context:"Some medicines work by blocking a signal. An ADC can also use a surface protein to deliver the drug it carries, called the payload.",
+    tip:["A useful distinction","A tumor can have other ways to keep growing. That can limit the effect of blocking one signal, even if the protein still gives an ADC a place to bind."],
+    action:["roles-evidence","What evidence would tell us?"],figure:rolesChart},
+  {id:"markers",gist:"More tumors shrank in groups with a stronger HER2 stain.",
+    name:"Target levels",title:"Does having more of the target matter?",
+    intro:"In three cancer groups, tumors with a stronger HER2 stain shrank more often on T-DXd. <b>Some with less HER2 shrank too.</b>",
+    context:"Everyone here received T-DXd. To learn who gains more from it than from another drug, we need a comparison group.",
+    tip:["Small groups","In the cervical cancer group, for example, six of eight people with the stronger stain responded."],
+    action:["assays","Other ways to measure HER2"],figure:markerChart},
+  {id:"ascent",gist:"The benefit looked larger with more TROP-2, but the trial couldn’t establish a cutoff.",
+    name:"Testing a prediction",title:"Who gains more from the drug?",
+    intro:"With more TROP-2, the gap between treatments looked bigger. <b>It’s still unclear whether the stain can tell who benefits more.</b>",
+    context:"ASCENT compared sacituzumab govitecan (SG) with chemotherapy. A later analysis of the same trial tested whether the advantage changed with the stain.",
+    tip:["Compare both groups","The gap between the reported medians was 4.4 months with high staining and 1.1 with low staining. Those gaps describe groups. They can’t predict one person’s extra time."],
+    action:["ascent-update","What the later analysis found"],views:ascentViews,figure:ascentChart},
+  {id:"daisy",gist:"When pathologists looked again, they saw some HER2 in 15 of 31 samples scored zero.",
+    name:"Reading a zero",title:"What can a zero score miss?",
+    intro:"Two pathologists looked again at breast cancers with a HER2 score of zero. <b>They found some HER2 in 15 of 31 samples.</b>",
+    context:"Even when they still couldn’t see HER2, 4 of 16 people had tumors shrink on T-DXd. We don’t know how the drug reached those cells.",
+    tip:["Two different tests","DAISY measured HER2. ASCENT measured TROP-2. A result for one protein can’t fill in the missing answer for the other."],
+    action:["daisy-none","What does a response at zero mean?"],figure:daisyChart},
+  {id:"trials",gist:"A one-target drug and a two-target drug each delayed growth in separate trials.",
+    name:"Trial results",title:"Same target, different results",
+    intro:"T-DXd and T-DM1 both target HER2. They carry different drugs. <b>People on T-DXd went longer without their cancer getting worse.</b>",
+    context:"In lung cancer, both a one-target drug and a two-target drug delayed cancer growth compared with chemotherapy. No trial here compared them directly.",
+    tip:["Reading the rows","The first four rows track cancer growth or death. The last two track survival. Compare the two groups within each row."],
+    action:["ratios","How to read this plot"],views:trialViews,figure:forest},
+  {id:"brain",gist:"About one in three people saw brain tumors shrink.",
+    name:"Brain metastases",title:"Three targets, a shared payload",
+    intro:"In studies of lung cancer that spread to the brain, <b>about one in three people had tumors in the brain shrink.</b>",
+    context:"The medicines carried the same drug, DXd. The evidence is too limited to say whether one target worked better.",
+    tip:["What counts as a response?","A tumor has to shrink enough to meet the study’s rules. Keeping it stable can matter too, but that is a different measure."],
+    action:["brain-all","See the pooled evidence"],figure:brainChart},
+  {id:"sequence",gist:"Fewer people responded to the second ADC. We don’t know why.",
+    name:"Treatment order",title:"What happens the second time?",
+    intro:"<b>Fewer people responded to the second ADC.</b> The medicines aim at different targets, but the drugs they carry work in a similar way.",
+    context:"The cancer may change over time. It might lose a place for the antibody to bind or become less sensitive to the payload. These records can’t tell us why.",
+    tip:["Two different medicines","SG binds TROP-2 and carries SN-38. T-DXd binds HER2 and carries DXd. Both drugs act on an enzyme called TOP1."],
+    action:["resistance","What might explain the change?"],figure:orderChart},
+  {id:"daily-life",gist:"Pain worsened later on T-DXd, but nausea worsened sooner.",
+    name:"Daily life",title:"Pain got worse later. Nausea got worse sooner.",
+    intro:"People taking T-DXd reported a later decline in overall quality of life than those on chemotherapy. <b>Their symptoms didn’t all move together.</b>",
+    context:"Researchers asked patients how they felt throughout treatment. A single quality-of-life score can hide an important trade-off.",
+    tip:["Reading the bars","A longer bar means more time before a lasting change for the worse. These are group medians."],
+    action:["hospital","What about hospital stays?"],figure:dailyLife},
+  {id:"safety",gist:"About 13 in 100 people stopped because of side effects.",
+    name:"Severe side effects",title:"What can make treatment hard to stay on?",
+    intro:"In a review of ADC trials, <b>about 13 in 100 people stopped treatment because of side effects</b> in studies that tracked this.",
+    context:"The drug an ADC carries and the link that holds it in place may both matter. Cancer type, dose and treatment time also varied across studies.",
+    tip:["How severe is grade 3?","Grade 3 events are severe. The figures also include life-threatening and fatal events."],
+    action:["pooled","See the safety data"],figure:safetyChart},
+  {id:"organs",gist:"Healthy skin can carry the same target as a tumor.",
+    name:"Where side effects appear",title:"Healthy cells can share the target",
+    intro:"Enfortumab vedotin targets a protein called Nectin-4. Healthy skin has it too. <b>That may help explain why some people developed a rash.</b>",
+    context:"For other side effects, the payload, the dose or another treatment may play a role. A tissue match alone can’t tell us the cause.",
+    tip:["Different questions","The studies count different symptoms and levels of severity. A higher percentage in one row does not mean that medicine is less safe."],
+    action:["skin","See the skin evidence"],figure:organChart},
+  {id:"dose",gist:"More people needed a dose cut in the higher dose group.",
+    name:"Dose and tolerability",title:"Did a higher dose help more?",
+    intro:"In this myeloma trial, <b>about a third of people responded at either dose.</b> More people on the higher dose needed to lower it.",
+    context:"The first moderate or worse eye problem also tended to appear sooner in the higher dose group.",
+    tip:["What the study can tell us","The results describe these two groups. They can’t tell an individual which dose to take or when to pause treatment."],
+    action:["other-doses","Explore two other dose studies"],figure:doseChart},
+  {id:"signals",gist:"Time without cancer growth tracked survival better than shrinkage.",
+    name:"Signs of benefit",title:"Which early result tells us more?",
+    intro:"Across trials, <b>extra time without the cancer growing tracked longer survival more closely</b> than the share of people whose tumors shrank.",
+    context:"A tumor can stay the same size for a long time. Counting only tumors that shrink misses that time.",
+    tip:["Across trials","The researchers compared how treatments performed against their alternatives. These values do not predict how long any one person will live."],
+    action:["control","How the researchers compared trials"],figure:signalChart},
+  {id:"programs",gist:"Some targets appear in both approved and discontinued drugs.",
+    name:"Stopped programs",title:"A promising target is no guarantee",
+    intro:"<b>Six targets appeared on both sides.</b> Some medicines aimed at them reached FDA approval. Other medicines aimed at the same targets were dropped.",
+    context:"Looking at drugs that never reached approval helps us see what we would miss by studying successful treatments alone.",
+    tip:["A reason to be cautious","Some programs stopped because of side effects. For others the company did not publish a reason."],
+    action:["targets","Which six targets?"],figure:stoppedChart},
+  {id:"takeaways",gist:"A useful target can help deliver a drug even when the cancer has other ways to grow.",
+    name:"What to look for",title:"What makes a target useful?",
+    intro:"<b>A protein can help a drug get into a cancer cell even if the cell can grow without it.</b> Seeing a lot of that protein tells us little about what happens after the drug binds.",
+    context:"The strongest evidence comes from comparing the finished medicine with another treatment. Look at how long the benefit lasts, how people feel and what makes them stop.",
+    tip:["What remains open","These trials can tell us which medicine did better. They can’t tell us what would happen if we changed only the target."],
+    action:["breast03","Revisit the two HER2 medicines"],figure:takeaways},
+  {id:"methods",gist:"The largest gaps were in the details of side effects.",
+    name:"Evidence audit",title:"What did the review miss?",
+    intro:"Four rounds of checking filled in missing evidence. <b>Safety details still had the biggest gaps</b>, especially the timing of side effects and changes to treatment.",
+    context:"The score describes how much the OnCo graph records. A higher score doesn’t make a clinical finding more certain.",
+    tip:["The search process","Eight Elicit reports helped locate papers. Checking the publications revealed errors and gaps in the search results."],
+    action:["coverage","See the scoring method"],views:auditViews,figure:auditChart}
+];
+const alternatives = {
+  orr:{title:"Does a strong stain mean it will work?",intro:"<b>Fewer than half of people with high TROP-2 responded to SG.</b> Some with low staining responded too.",context:"The stain gives us one clue about groups. We still can’t use it to predict what will happen to one person.",tip:["Look at the counts","With high staining, 37 of 85 people on SG responded. With low staining, 6 of 27 responded. The low group was small."]},
+  os:{title:"Did more staining mean longer life?",intro:"<b>The medium and high groups on SG lived about the same length of time at the median.</b> More staining didn’t consistently go with longer survival.",context:"Comparing groups on one treatment can be misleading. To judge whether the test helps choose between drugs, we also need to look at the chemotherapy group.",tip:["One trial, two analyses","The later report grouped the samples differently. Its survival results varied with how the researchers analyzed the test."]},
+  symptoms:{title:"Symptoms can tell different stories",intro:"On T-DXd, people reported <b>more time before pain got worse</b> but less time before nausea and vomiting worsened.",context:"These outcomes came from patient questionnaires in the same study of HER2-low breast cancer.",tip:["Reading the rows","A ratio below 1 means a lower rate of lasting deterioration on T-DXd. A ratio above 1 means a higher rate."]},
+  markers:{title:"The comparison matters",intro:"<b>These two rows ask different questions.</b> One compares people with different test results. The other looks at which medicine came first.",context:"A difference between groups can suggest a reason to investigate. Other differences between the people may also explain the result.",tip:["Treatment order","The two medicines carry different drugs that work in a similar way. Some people benefited from both."]},
+  all:{title:"Eleven ways to compare outcomes",intro:"<b>Start with the question in each row.</b> A study can measure cancer growth, survival or the time before a symptom gets worse.",context:"The first six comparisons are between treatments. Three report how patients felt. The last two compare groups defined by a test or treatment history.",tip:["The reference line","A ratio of 1 means no difference. The rows have different comparison groups and outcomes, so the plot is not a ranking."]},
+  effort:{title:"Checking each result got faster",intro:"In the final batch, <b>all 29 results passed the first check.</b> The recorded work per result was less than half that of the first pass.",context:"These numbers describe the work that was logged. The completed files also contain results added outside those counts."},
+  audit:{title:"What changed after checking the papers?",intro:"The searches found useful reviews but missed some trials. <b>Checking the original publications changed what we could say.</b>",context:"One correction concerned how a drug is attached to its antibody. Another was knowing when the evidence left a question open."}
+};
+// Source links are ordinary external links. The notes, search and charts also work offline.
+function byline(s) {
+  return s.coauthor ? `${s.author} and ${s.coauthor}` : `${s.author} et al.`;
+}
+function citation(id,topic="") {
+  const s=papers[id];
+  const external=(url,text)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${text} ${icon("external")}<span class="sr"> (new tab)</span></a>`;
+  return `<article class="citation" data-paper="${id}">
+    ${topic?`<h4 class="topic">${escapeText(topic)}</h4>`:""}
+    <div class="cite-meta">${escapeText(byline(s))} · ${escapeText(s.journal)} · ${s.year}</div>
+    <p class="cite-title">${escapeText(s.title)}</p>
+    <p class="locator">${escapeText(s.loc)}</p>
+    <div class="inline">${external(`https://pubmed.ncbi.nlm.nih.gov/${id}/`,`PubMed ${id}`)}
+    ${s.pmc?external(`https://pmc.ncbi.nlm.nih.gov/articles/${s.pmc}/`,"Full text"):""}${s.pdf?external(s.pdf,"Full text (PDF)"):""}</div>
+  </article>`;
+}
+// In notes combining multiple papers, say what each one contributes.
+const sourceTopics={
+  37488289:"DAISY response rates and repeat reading of HER2 staining",
+  23334330:"Gene dependence in cell lines",
+  38931874:"Surface abundance and uptake in cell lines",
+  25332249:"Adding trastuzumab in HER2-positive disease",
+  31821109:"Adding trastuzumab with lower HER2 staining",
+  34116144:"Original three groups and counts at zero staining",
+  38422473:"Later ASCENT analysis by level of TROP-2",
+  34404686:"Two routes to resistance in one case",
+  29027591:"Earlier review of payload toxicity",
+  35320644:"One-year estimates and hazard ratio",
+  35665782:"Study design, groups and results for all patients",
+  36379186:"Patient reports in ASCENT",
+  36408673:"Severe events, stopping treatment and deaths",
+  37086745:"Time before cancer worsened",
+  37179020:"Treatment duration and patient reports in DESTINY-Breast03",
+  37639687:"What the medicines carry and how it is attached",
+  37694347:"First dose comparison in DESTINY-Lung02",
+  38697155:"Quality of life in DESTINY-Breast02",
+  38825627:"Longer follow-up in DESTINY-Breast03",
+  39116902:"Lung inflammation and response in DESTINY-CRC02",
+  39250535:"The original TROPION-Lung01 trial",
+  39704752:"Comparing the two linker types",
+  39745368:"Evidence for possible shared resistance",
+  40006625:"Side effects by organ",
+  40234477:"Timing and severity in the breast cancer group",
+  40349139:"Symptoms and hospital stays in DESTINY-Breast04",
+  40440568:"Treatment order and genetic findings",
+  40507364:"Patient reports across SG trials",
+  40749900:"Final response and safety results in DESTINY-Lung02",
+  41212147:"Changes in HER2 after treatment",
+  41920510:"Drug exposure and side effects",
+  42135959:"Lung inflammation in the gynecologic cancer groups",
+  43015400:"The TROP2 test and group results",
+  43178181:"Independent assessment of the test evidence"
+};
+function citations(list,showTopics=false) {
+  return list.length?`<h3>${list.length===1?"Source":"Sources"}</h3>${list.map(id=>citation(id,showTopics?sourceTopics[id]:"")).join("")}`:"";
+}
+function factList(pairs) {
+  return `<dl class="facts">${pairs.map(([key,text])=>`<div><dt>${escapeText(key)}</dt><dd>${escapeText(text)}</dd></div>`).join("")}</dl>`;
+}
+function studyDetail(id) {
+  const e=evidence.get(id);
+  const internal=id==="coverage"||id.startsWith("pass-")||id.startsWith("score-");
+  const record=internal?`<h3>Review record</h3><p>The figures come from the OnCo ADC evaluation and the four recorded passes. The ledger values are included here so they remain available offline.</p>
+    <div class="inline"><button class="link-icon" data-panel="ledger">${icon("list")}View the ledger</button></div>`:"";
+  return {type:e.design,title:e.title,body:
+    `<p class="evidence-lead">${escapeText(e.summary)}</p>${factList(e.facts)}
+    <h3>What to keep in mind</h3><p>${escapeText(e.limit)}</p>${record}${citations(e.refs,!internal&&e.refs.length>1)}`};
+}
+function anatomy() {
+  return `<p class="evidence-lead">An antibody-drug conjugate, or ADC, joins a cancer drug to an antibody. The antibody recognizes a marker on a cell.</p>
+    <div class="scheme">
+      <svg viewBox="0 0 330 158" role="img" aria-label="A blue Y-shaped antibody binds to a marker on the cell. Teal links attach orange drug molecules to the antibody.">
+        <path d="M0 144Q85 116 170 138T330 135V158H0Z" fill="var(--ref)" opacity=".15"/>
+        <path d="M0 144Q85 116 170 138T330 135" fill="none" stroke="var(--ref)" stroke-width="2"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M104 129V110l-12-11m12 11 12-11" stroke="var(--ref)" stroke-width="7"/>
+          <path d="M102 95 141 57V17m12 0v40l37 38" stroke="var(--blue)" stroke-width="9"/>
+          <path d="M92 86l25-25m58 0 25 25" stroke="var(--blue)" stroke-width="7"/>
+          <path d="M155 33h22m-42 2h-16m56 46-12 13m-48-12 14 14" stroke="var(--teal)" stroke-width="4"/>
+        </g>
+        <g fill="var(--warm)"><circle cx="181" cy="33" r="7"/><circle cx="116" cy="35" r="7"/><circle cx="160" cy="97" r="7"/><circle cx="132" cy="99" r="7"/></g>
+        <g stroke="var(--ref)" stroke-width="1" fill="none">
+          <path d="M72 51H91l13 18M78 116H97M172 25V13h49M193 33l16 16h12"/>
+        </g>
+        <g fill="var(--ink)" font-family="inherit" font-size="13" font-weight="570">
+          <text x="7" y="55">Antibody</text><text x="26" y="120">Target</text>
+          <text x="228" y="18">Linker</text><text x="228" y="54">Payload</text><text x="247" y="126">Cell</text>
+        </g>
+      </svg>
+    </div>
+    <div class="gloss"><i class="key" style="${mark("blue")}"></i><span><b>Antibody.</b> The part that recognizes a particular target, such as HER2.</span></div>
+    <div class="gloss"><i class="key" style="${mark("teal")}"></i><span><b>Linker.</b> The connection that holds the drug on the antibody and helps determine when the drug is released.</span></div>
+    <div class="gloss"><i class="key" style="${mark("warm")}"></i><span><b>Payload.</b> The drug carried by the antibody. It can damage cancer cells and sometimes healthy cells too.</span></div>
+    <h3>How does the target help?</h3><p>A protein can carry a growth signal, give the antibody somewhere to bind, or both. A stain alone can’t tell us how much of the payload will reach a tumor.</p>
+    <h3>One example</h3><p>T-DXd and T-DM1 target HER2. They carry different drugs, DXd and DM1, with different linkers. The drawing is a simplified illustration. The number and position of drug molecules vary.</p>
+    ${citations([37639687,35320644,23334330,38931874])}`;
+}
+function ratios() {
+  return `<p class="evidence-lead">First check what happened, to whom and compared with what. A dot farther left means the event happened at a lower rate in the first group.</p>
+    <div class="example-hr" style="padding:24px 14px 12px;margin-top:16px">
+      ${rangePlot(.28,.22,.37,x=>100*Math.log(x/.2)/Math.log(25),'<i class="rule null" style="left:50%"></i>')}
+      <div class="ticks small" style="margin-top:15px"><span style="left:7%">0.25</span><span style="left:28.5%">0.5</span><span class="null" style="left:50%">1</span><span style="left:71.5%">2</span><span style="left:93%">4</span></div>
+    </div>
+    <dl class="guide">
+      <dt>Dot · hazard ratio (HR)</dt><dd>A comparison of how quickly an event happens over follow-up. In DESTINY-Breast03, the event was cancer growth or death. The hazard ratio for T-DXd compared with T-DM1 was 0.28.</dd>
+      <dt>Vertical line · 1</dt><dd>A value of 1 means the rates are the same. Below 1 means a lower rate in the first group. Above 1 means a higher rate. The scale is logarithmic, so doubling and halving take the same amount of space.</dd>
+      <dt>Horizontal line · 95% confidence interval</dt><dd>The interval shows uncertainty in the estimate. For the dot above, it runs from 0.22 to 0.37. If an interval crosses 1, the data are also compatible with no difference.</dd>
+      <dt>What about a percentage?</dt><dd>A hazard ratio of 0.28 doesn’t mean 28% of people responded. The one-year estimates in this study were 75.8% and 34.1% alive without cancer growth.</dd>
+    </dl>${citations([35320644])}`;
+}
+function guide() {
+  return `<p class="evidence-lead">Hover over a row or focus it with the keyboard for a quick explanation. Click or tap it for the study and sources. Scroll through the report or use Contents to jump to a section. Escape closes an open panel.</p>
+    <div class="inline">${panelLink("anatomy","How an ADC works","info")}${panelLink("ratios","How to read a forest plot","info")}</div>
+    <dl class="guide">
+      <dt>Target and payload</dt><dd>The target is a marker on a cell. The payload is the cancer drug that the antibody carries.</dd>
+      <dt>Driver</dt><dd>A signal a cancer depends on to keep growing. A protein may also be useful for delivering an ADC even if the cancer’s dependence on it is unknown.</dd>
+      <dt>Tissue staining</dt><dd>Immunohistochemistry (IHC) uses an antibody to make a protein visible in a tissue sample. An H-score combines how many cells stain and how strongly they stain.</dd>
+      <dt>Does a test predict benefit?</dt><dd>Researchers compare two treatments within each marker group. An interaction test asks if the treatment difference itself changes across groups. An uncertain answer leaves more than one possibility open.</dd>
+      <dt>Drug names</dt><dd>T-DXd is trastuzumab deruxtecan. T-DM1 is trastuzumab emtansine. SG is sacituzumab govitecan. Dato-DXd is datopotamab deruxtecan.</dd>
+      <dt>Progression-free survival (PFS)</dt><dd>Time alive without the cancer getting worse. Overall survival (OS) measures time alive, including after the cancer grows.</dd>
+      <dt>Response</dt><dd>The share of people whose cancer shrinks enough to meet the study’s definition. How long a response lasts is a separate question.</dd>
+      <dt>Median</dt><dd>The midpoint for a group. For median survival, half lived longer and half for less time. It cannot predict one person’s experience.</dd>
+      <dt>Trial or medical records?</dt><dd>In a randomized trial, chance decides which treatment each person receives. In a review of medical records, differences between the people receiving each treatment can also explain differences in the results.</dd>
+      <dt>About this report</dt><dd>OnCo research review, 18 December 2026. It summarizes selected evidence about ADCs. Individual treatment decisions depend on a person’s circumstances and clinical team.</dd>
+    </dl>`;
+}
+function ledger() {
+  return `<p class="evidence-lead">A snapshot of the saved evaluation ledger. The baseline score was 26.3 out of 100.</p>`+
+    rounds.slice(1).map(r=>`<h3>${r.label} · ${r.topic}</h3>${factList([
+      ["Reports",r.ids],["Score",r.score+"/100"],["Papers processed",r.papers],["Results added",r.rows],
+      ["First check",`${r.first} of ${r.rows} (${rateText(r)})`],["Tool calls",r.calls],["Elapsed time",`${r.secs} seconds`]])}`).join("")+
+    `<h3>Counting the completed files</h3><p>At the end of the original review the five files held 66, 27, 64, 27 and 33 results. The logged batches covered 210 of these 217 rows. Splitting the pooled results by outcome brought the count to 218. The follow-up added ten ASCENT results and one DAISY result, bringing the total to 229 rows from 59 publications. This subsequent review is excluded from the timing comparison.</p>`;
+}
+// Start with the studies behind the current figure, then its supporting references.
+// The same list supplies the source line for the printed version of each view.
+function figureSources(container) {
+  const groups=[...container.querySelectorAll("[data-study],[data-panel]")]
+    .map(el=>evidence.get(el.dataset.study||el.dataset.panel)?.refs||[]);
+  return [...new Set([...groups.map(g=>g[0]).filter(Boolean),...groups.flat()])];
+}
+function sourceIndex(index) {
+  const current=figureSources(blocks[index]);
+  const remaining=Object.keys(papers).map(Number).filter(id=>!current.includes(id))
+    .sort((a,b)=>papers[a].author.localeCompare(papers[b].author));
+  const section=(heading,ids)=>ids.length?`<section><h3>${heading}</h3>${ids.map(id=>citation(id)).join("")}</section>`:"";
+  return `<p>Search by study, author, drug or PubMed ID. Links open the original records in a new tab.</p>
+    ${sections[index].id==="methods"?panelLink("ledger","View the review ledger","list"):""}
+    <input type="search" class="search" aria-label="Search the sources" placeholder="Search the sources" autocomplete="off">
+    <div class="small" id="matches" role="status">${Object.keys(papers).length} publications</div>
+    <div id="library">
+      ${section(`In this section · ${sections[index].name}`,current)}
+      ${section(current.length?"Other publications":"All publications",remaining)}
+    </div>`;
+}
+function panelContent(id,index) {
+  if (evidence.has(id)) return studyDetail(id);
+  switch(id) {
+    case "anatomy": return {type:"Reading guide",title:"How an ADC works",body:anatomy()};
+    case "ratios": return {type:"Reading guide",title:"How to read the forest plot",body:ratios()};
+    case "guide": return {type:"OnCo · ADC evidence review",title:"Reading guide",body:guide()};
+    case "ledger": return {type:"OnCo · methods",title:"What each pass recorded",body:ledger()};
+    case "contents": return {type:"OnCo · ADC evidence review",title:"Contents",body:
+      `<div class="toc">${sections.map((s,i)=>`<a href="#${s.id}" data-go="${s.id}" ${index===i?'aria-current="location"':""}><span class="num">${pad(i+1)}</span>${textPair(s.name,s.gist)}${arrow}</a>`).join("")}</div>`};
+    case "sources": return {type:"OnCo · source index",title:"Studies and reviews",body:sourceIndex(index)};
+  }
+}
+const normalize = x => String(x).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9α]+/g,"");
+// Search both the printed names and the abbreviations used in this report.
+const sourceTerms = new Map(Object.entries(papers).map(([id,item])=>{
+  const text=[id,item.title,item.loc,item.year,byline(item),item.journal,item.pmc].join(" ");
+  const aliases=[
+    [/trastuzumab deruxtecan/i,"T-DXd"],[/trastuzumab emtansine/i,"T-DM1"],
+    [/sacituzumab govitecan/i,"SG"],[/datopotamab deruxtecan/i,"Dato-DXd"],
+    [/izalontamab brengitecan/i,"iza-bren"],[/folate receptor|FRα/i,"FR alpha"]
+  ].filter(([pattern])=>pattern.test(text)).map(([,name])=>name);
+  if(id==="34116144"||id==="38422473") aliases.push("SG","TROP2","ASCENT","H-score");
+  if(id==="23334330") aliases.push("HER2","driver");
+  if(id==="38931874") aliases.push("delivery","internalization");
+  if(id==="40440568"||id==="40234477") aliases.push("SG","T-DXd","sequential");
+  const words=[...aliases,...text.split(/\s+/)].map(normalize).filter(Boolean);
+  return [id,{words,full:words.join("")}];
+}));
+function searchPapers(query) {
+  const terms=query.trim().split(/\s+/).map(normalize).filter(Boolean);
+  let found=0;
+  for(const item of document.querySelectorAll("#library .citation")) {
+    const id=item.dataset.paper;
+    const {words,full}=sourceTerms.get(id);
+    item.hidden=!terms.every(term=>term.length<3?words.includes(term):full.includes(term));
+    if(!item.hidden) found++;
+  }
+  $("#matches").textContent=found?`${found} publication${found===1?"":"s"}`:"No matches. Try a shorter study name or a PubMed ID.";
+}
+const report=$("#report"), mast=$(".mast"), modal=$("#reader"), panelBody=$("#panel-body");
+const helperPanels=["contents","guide","anatomy","ratios","sources","ledger"];
+const isPanel=name=>helperPanels.includes(name)||evidence.has(name);
+let detail=null,opener,previewed,previewTimer,activeTip,priorTip;
+const preview=document.createElement("div");
+preview.id="peek";
+preview.setAttribute("aria-hidden","true");
+preview.hidden=true;
+document.body.append(preview);
+
+function readRoute(hash) {
+  const parts=hash.replace(/^#/,"").split("/");
+  const index=sections.findIndex(s=>s.id===parts[0]);
+  if(index<0) return {index:0,view:"",panel:isPanel(parts[0])?parts[0]:""};
+  parts.shift();
+  const views=sections[index].views;
+  const view=views?(views.some(([key])=>key===parts[0])?parts.shift():views[0][0]):"";
+  return {index,view,panel:isPanel(parts[0])?parts[0]:""};
+}
+function path({index,view,panel}) {
+  const section=sections[index], showView=section.views&&section.views[0][0]!==view;
+  return "#"+[section.id,showView&&view,panel].filter(Boolean).join("/");
+}
+const keepNames = text => text.replace(/\b(?:T-DM1|T-DXd|Dato-DXd|HER3-DXd)\b/g,'<span class="term">$&</span>');
+function spread(index,view,print=false) {
+  const base=sections[index];
+  const s=base.views?{...base,...alternatives[view]}:base;
+  const action=s.action[0],helper=helperPanels.includes(action);
+  const tip=s.tip?`<aside class="readout"><b>${s.tip[0]}</b><p>${s.tip[1]}</p></aside>`:"";
+  const tag=index===0?"h1":"h2";
+  const sectionAttrs=print?"":`id="${s.id}" data-index="${index}" data-filter="${view}" aria-labelledby="${s.id}-title"`;
+  return `<section class="spread${index===0?" cover":""}" ${sectionAttrs}>
+    <div class="story">
+      <div class="kicker"><span class="num">${pad(index+1)}</span> ${s.name}</div>
+      <${tag} class="headline" ${print?"":`id="${s.id}-title" tabindex="-1"`}>${s.title}</${tag}>
+      <p class="intro">${keepNames(s.intro)}</p>
+      ${s.context?`<p class="context">${keepNames(s.context)}</p>`:""}
+      ${panelLink(action,s.action[1],helper?"info":"book")}
+      ${tip}
+    </div>
+    <div class="figure">${s.figure(view)}</div>
+  </section>`;
+}
+
+// Every section is present from the start. Filters belong to their own chart.
+report.innerHTML=sections.map((s,i)=>spread(i,s.views?.[0][0]||"")).join("");
+const blocks=report.children;
+function currentIndex() {
+  const line=mast.offsetHeight+(innerHeight-mast.offsetHeight)*.38;
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2&&scrollY>0) return blocks.length-1;
+  return sections.findLastIndex((_,i)=>blocks[i].getBoundingClientRect().top<=line);
+}
+function routeAt(index) {
+  return {index,view:blocks[index].dataset.filter,panel:""};
+}
+function applyFilter(index,view) {
+  if(blocks[index].dataset.filter===view) return;
+  clearPeek();
+  blocks[index].outerHTML=spread(index,view);
+}
+// Hashes make sections, filtered views and studies directly linkable. Ordinary
+// scrolling never writes history, changes a filter, or moves the reader.
+let lastHash;
+function remember(route,replace,returnable=false) {
+  try {
+    history[replace?"replaceState":"pushState"]({report:true,returnable},"",path(route));
+    lastHash=location.hash;
+  } catch { /* A sandboxed copy can still work without browser history. */ }
+}
+function filterChart(button) {
+  const i=Number(button.closest(".spread").dataset.index), view=button.dataset.view;
+  if(routeAt(i).view===view) return;
+  const y=button.getBoundingClientRect().top;
+  applyFilter(i,view);
+  const choice=blocks[i].querySelector('[aria-pressed="true"]');
+  choice.focus({preventScroll:true});
+  // A different summary can change the height above the selected filter.
+  if(blocks[i].getBoundingClientRect().top<mast.offsetHeight)
+    window.scrollBy(0,choice.getBoundingClientRect().top-y);
+  remember(routeAt(i),true);
+}
+function reveal(index,focus=false) {
+  const block=blocks[index];
+  if(focus) block.querySelector(".headline").focus({preventScroll:true});
+  block.scrollIntoView({block:"start"});
+}
+function jumpTo(index) {
+  clearPeek();
+  const replace=modal.open;
+  if(replace) hideDetail();
+  const route=routeAt(index);
+  remember(route,replace||location.hash===path(route));
+  reveal(index,true);
+}
+function showDetail(route) {
+  clearPeek();
+  detail=route;
+  const {title,type,body}=panelContent(route.panel,route.index);
+  $("#panel-type").textContent=type;
+  panelBody.innerHTML=`<h2 id="panel-title">${escapeText(title)}</h2>${body}`;
+  if(!modal.open) modal.showModal();
+  panelBody.scrollTop=0;
+  $("[data-jump]").hidden=!panelBody.querySelector(".citation")||route.panel==="sources";
+  const focus=route.panel==="sources"&&matchMedia("(pointer:fine)").matches?$(".search"):$("[data-close]");
+  focus.focus({preventScroll:true});
+}
+function openDetail(panel,button) {
+  const parent=button.closest(".spread");
+  const index=detail?.index??(parent?Number(parent.dataset.index):Math.max(0,currentIndex()));
+  const route=routeAt(index);
+  if(!modal.open) {
+    opener=button;
+    remember(route,true);
+  }
+  route.panel=panel;
+  remember(route,modal.open,!modal.open||history.state?.returnable===true);
+  showDetail(route);
+}
+function hideDetail() {
+  modal.close();
+  detail=null;
+  if(opener?.isConnected) opener.focus({preventScroll:true});
+  opener=null;
+}
+function closeDetail() {
+  if(!modal.open) return;
+  if(history.state?.returnable&&location.hash===path(detail)) {
+    history.back();
+  } else {
+    remember(routeAt(detail.index),true);
+    hideDetail();
+  }
+}
+function restore(initial=false) {
+  if(!initial&&lastHash===location.hash) return;
+  lastHash=location.hash;
+  const route=readRoute(location.hash);
+  const samePlace=detail&&route.index===detail.index&&route.view===detail.view;
+  if(modal.open&&!route.panel) hideDetail();
+  applyFilter(route.index,route.view);
+  if(!samePlace&&(!initial||location.hash)) reveal(route.index);
+  if(route.panel) showDetail(route);
+}
+window.addEventListener("popstate",()=>restore());
+window.addEventListener("hashchange",()=>restore());
+modal.addEventListener("cancel",e=>{e.preventDefault();closeDetail()});
+modal.addEventListener("click",e=>{
+  if(e.target!==modal) return;
+  const box=modal.getBoundingClientRect();
+  if(e.clientX<box.left||e.clientY<box.top||e.clientX>box.right||e.clientY>box.bottom) closeDetail();
+});
+panelBody.addEventListener("input",e=>{if(e.target.matches(".search")) searchPapers(e.target.value)});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-go]");
+  if(!b||b.disabled||e.defaultPrevented) return;
+  const d=b.dataset;
+  if(d.go) {
+    if(e.metaKey||e.shiftKey||e.altKey||e.ctrlKey) return;
+    e.preventDefault();
+    jumpTo(sections.findIndex(s=>s.id===d.go));
+    return;
+  }
+  if(b.hasAttribute("data-close")) {closeDetail();return}
+  if(b.hasAttribute("data-jump")) {
+    const firstSource=panelBody.querySelector(".citation");
+    const link=firstSource.querySelector("a");
+    link.focus({preventScroll:true});
+    const top=firstSource.offsetTop-panelBody.offsetTop-45;
+    const linkBottom=link.getBoundingClientRect().bottom-panelBody.getBoundingClientRect().bottom+panelBody.scrollTop+12;
+    panelBody.scrollTop=Math.max(top,linkBottom);
+    return;
+  }
+  if(d.study||d.panel) openDetail(d.study||d.panel,b);
+  if(d.view) filterChart(b);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") clearPeek();
+});
+function clearPeek() {
+  clearTimeout(previewTimer);
+  if(previewed) previewed.classList.remove("picked");
+  previewed=null;
+  preview.hidden=true;
+  if(activeTip) {
+    activeTip.innerHTML=priorTip;
+    delete activeTip.dataset.active;
+    activeTip=null;
+  }
+}
+function peek(target,keyboard=false) {
+  if(!target||modal.open||target===previewed) return;
+  const item=evidence.get(target.dataset.study);
+  if(!item) return;
+  clearPeek();
+  previewed=target;
+  previewTimer=setTimeout(()=>{
+    if(modal.open||!target.isConnected||previewed!==target) return;
+    const side=target.closest(".spread").querySelector(".readout"), box=target.getBoundingClientRect(), r=side?.getBoundingClientRect();
+    const safeTop=mast.getBoundingClientRect().bottom+8, safeBottom=innerHeight-10;
+    const label=item.refs.length?`${byline(papers[item.refs[0]])} · ${papers[item.refs[0]].year}`:item.design;
+    target.classList.add("picked");
+    if(r&&r.width>0&&r.top>=safeTop&&r.bottom<safeBottom) {
+      activeTip=side;
+      priorTip=side.innerHTML;
+      side.dataset.active="true";
+      side.innerHTML=`<b>${escapeText(label)}</b><p>${escapeText(item.summary)}</p>`;
+    } else {
+      preview.innerHTML=`<b>${escapeText(label)}</b><p>${escapeText(item.summary)}</p>`;
+      preview.hidden=false;
+      const w=preview.offsetWidth,h=preview.offsetHeight;
+      preview.style.left=Math.max(10,Math.min(innerWidth-w-10,box.left+(box.width-w)/2))+"px";
+      if(box.bottom+h+10<=safeBottom) preview.style.top=box.bottom+10+"px";
+      else if(box.top>=h+safeTop+10) preview.style.top=box.top-h-10+"px";
+      else preview.hidden=true;
+    }
+  },keyboard?0:170);
+}
+report.addEventListener("pointerover",e=>{
+  if(e.pointerType==="mouse"&&matchMedia("(any-hover:hover)").matches) peek(e.target.closest("[data-study]"));
+});
+report.addEventListener("pointerout",e=>{
+  const row=e.target.closest("[data-study]");
+  if(row&&!row.contains(e.relatedTarget)&&previewed===row) clearPeek();
+});
+report.addEventListener("focusin",e=>{
+  if(e.target.matches("[data-study]:focus-visible")) peek(e.target,true);
+});
+report.addEventListener("focusout",clearPeek);
+window.addEventListener("resize",clearPeek);
+// Tabbing to a row can scroll the page after focusin. Reposition its preview
+// against the new viewport rather than dismissing it on that same keystroke.
+window.addEventListener("scroll",()=>{
+  const row=previewed;
+  if(!row) return;
+  clearPeek();
+  if(modal.open||row!==document.activeElement||!row.matches(":focus-visible")) return;
+  const bounds=row.getBoundingClientRect();
+  if(bounds.top<innerHeight&&bounds.bottom>0) peek(row,true);
+},{passive:true});
+window.addEventListener("blur",clearPeek);
+
+// Print every section and the alternate chart views, even with a study open.
+window.addEventListener("beforeprint",()=>{
+  clearPeek();
+  const printPages=sections.map((s,i)=>{
+    const views=s.id==="trials"?["trials","symptoms","markers"]:s.views?.map(v=>v[0])||[""];
+    return views.map(v=>{
+      const el=document.createElement("article");
+      el.innerHTML=spread(i,v,true);
+      const seen=figureSources(el);
+      if(seen.length) el.insertAdjacentHTML("beforeend",`<p class="sources">Sources · ${seen.map(id=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${id}/">${escapeText(papers[id].author)} (PMID ${id})</a>`).join(" · ")}</p>`);
+      return el.outerHTML;
+    }).join("");
+  }).join("");
+  $("#paper").innerHTML=printPages;
+});
+window.addEventListener("afterprint",()=>$("#paper").replaceChildren());
+for(const span of document.querySelectorAll("[data-icon]")) span.replaceWith(document.createRange().createContextualFragment(icon(span.dataset.icon)));
+for(const b of document.querySelectorAll(".nav button")) b.setAttribute("aria-haspopup","dialog");
+$("#ref-count").textContent=Object.keys(papers).length;
+restore(true);
+</script>
+</body>
+</html>

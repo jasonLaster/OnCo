@@ -49,6 +49,8 @@ describe("Explorer build id", () => {
       const outDir = await buildPackage();
       expect(readFileSync(join(outDir, "build-id.txt"), "utf8")).toBe(`${SHA}\n`);
       expect(existsSync(join(outDir, "index.html"))).toBe(true);
+      const report = "reports/targets.html";
+      expect(readFileSync(join(outDir, report), "utf8")).toBe(readFileSync(join(root, "public", report), "utf8"));
     } finally {
       if (prev === undefined) delete process.env.VERCEL_GIT_COMMIT_SHA;
       else process.env.VERCEL_GIT_COMMIT_SHA = prev;
@@ -76,5 +78,21 @@ describe("Explorer build id", () => {
     const headers = vercel.headers.find(h => h.source === "/build-id.txt")!.headers;
     expect(headers).toContainEqual({ key: "Cache-Control", value: "no-store" });
     expect(headers.find(h => h.key === "Content-Type")?.value).toMatch(/^text\/plain/);
+  });
+});
+
+describe("Explorer public reports", () => {
+  it("serves the ADC review at its permanent address and leaves Explorer routes alone", () => {
+    const { rewrites } = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")) as {
+      rewrites: { source: string; destination: string }[];
+    };
+    const matches = (path: string) => rewrites.filter(r => new RegExp("^" + r.source + "$").test(path));
+    for (const path of ["/reports/targets", "/reports/targets/"]) {
+      expect(matches(path).map(r => r.destination)).toEqual(["/reports/targets.html"]);
+    }
+    expect(matches("/reports/targets.html")).toEqual([]);
+    for (const path of ["/", "/reports/targets-other", "/research", "/claims", "/ask"]) {
+      expect(matches(path).map(r => r.destination)).toEqual(["/index.html"]);
+    }
   });
 });

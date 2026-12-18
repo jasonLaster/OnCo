@@ -1,7 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|favicon\\.ico|robots\\.txt|build-id\\.txt).*)",
+      "source": "/reports/targets",
+      "destination": "/reports/targets.html"
+    },
+    {
+      "source": "/reports/targets/",
+      "destination": "/reports/targets.html"
+    },
+    {
+      "source": "/((?!assets/|favicon\\.ico|robots\\.txt|build-id\\.txt|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
       "destination": "/index.html"
     }
   ],

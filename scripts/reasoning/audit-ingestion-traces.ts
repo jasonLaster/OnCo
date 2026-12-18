@@ -173,7 +173,7 @@ function overheadAudit(events: LedgerEvent[]) {
       if (files.length !== 1 || !u || !row) throw Error("out of scope");
       const lines = readFileSync(files[0], "utf8").split("\n");
       const a = events.find(e => e.event === "assign" && e.pool === r.pool);
-      const ids = a?.event === "assign" ? a.pmids.flatMap(id => [id, ...(a.sources?.[id] ? [a.sources[id].pmcid] : [])]) : r.pmids;
+      const ids = a?.event === "assign" ? a.pmids.flatMap(id => [id, ...(a.sources?.[id]?.pmcid ? [a.sources[id].pmcid] : [])]) : r.pmids;
       const o = overhead(lines, r.pool, ids);
       if (!o.complete || o.total.output !== u.output || o.total.read !== u.cached || o.total.uncached !== u.input - u.cached)
         throw Error("counters differ");

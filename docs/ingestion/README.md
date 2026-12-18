@@ -1,6 +1,6 @@
 # Ingestion documentation
 
-This folder holds the briefs, protocols, dated measurements and append-only data files for OnCo's full-text paper ingestion pipeline. For the full five-stage procedure, read [the ingestion workflow](../INGESTION-WORKFLOW.md). For corpus-wide counts, read [the architecture overview](../ARCHITECTURE.md). For how gates run on Modal and in CI, read [testing and gates](../TESTING.md).
+This folder holds the briefs, protocols, dated measurements and append-only data files for OnCo's paper ingestion pipeline. For the full five-stage procedure, read [the ingestion workflow](../INGESTION-WORKFLOW.md). For corpus-wide counts, read [the architecture overview](../ARCHITECTURE.md). For how gates run on Modal and in CI, read [testing and gates](../TESTING.md).
 
 ## Procedure
 
@@ -8,9 +8,40 @@ This folder holds the briefs, protocols, dated measurements and append-only data
 - [ingest-oncology-article SKILL.md](../../.claude/skills/ingest-oncology-article/SKILL.md): compact worker checklist read once at pool startup. Maintained to a token budget.
 - [COHORT-DEPTH.md](COHORT-DEPTH.md): analysis-preserving cohort protocol and worker review checklist for denominators, subgroup families, omnibus tests, shared bounds and interaction tests.
 
+## Abstract-only pools
+
+Use this route for reports whose full text was unavailable to us. Check access first. A PMCID alone
+establishes neither manuscript status nor the absence of XML. Use the [abstract brief](POOL-BRIEF-ABSTRACT.md)
+printed by the planner. The default is 12 papers per pool. The planner skips existing abstract and full-text
+results and applies the usual reservations, open assignments and review exclusions. Full-text plans can
+still upgrade abstract rows.
+
+```sh
+L=scripts/reasoning/ingestion-ledger.ts
+npx tsx "$L" plan --abstract-only --wave "$WAVE" --pools "$POOLS" --pmids "$PMIDS" --claim convex --write
+# Worker Modal job named spans. Expand PINS from the brief and list only PMIDs with result rows.
+npx tsx scripts/reasoning/verify-fulltext-spans.ts --abstract-only --pmid "$RESULT_PMIDS" --pins "$PINS" --strict --json
+# Coordinator, after worker commit. Omit --verification to use the latest JSON spans job on this branch.
+npx tsx "$L" record --pool "$POOL" --branch "$BRANCH" --commit "$SHA" --verification "$SPANS_LOG" --write
+# Only for papers without original results, before merge
+npx tsx "$L" disposition --pool "$POOL" --pmids "$NO_RESULTS_PMIDS" --reason no-original-results --write
+npx tsx "$L" merge --pool "$POOL" --commit "$INTEGRATION_SHA" --write
+npx tsx "$L" report --wave "$WAVE"
+```
+
+Omit `--write` for a dry run. Reprint a saved assignment with `npx tsx "$L" brief-replay --pool "$POOL"`,
+supplying the original `--baseline-json` path if used. Use `--candidates queue.json` instead of `--pmids` for a ranked queue.
+Each assignment source marks `section: "abstract"` and pins the provider and SHA-256 of the text,
+without storing the abstract. Europe PMC is tried first, then PubMed efetch. Read the pinned text with
+`npx tsx scripts/reasoning/abstract-source.ts --pins "$PINS"` and add `--check-batch <file>` for local checks.
+The independent verifier refetches that provider and requires exact, contiguous source, context and conflict
+quotes. A changed source needs review. A pool with no result rows needs dispositions and no span job.
+`record` rejects incomplete or stale verification for abstract results. `report` shows the mode and counts
+each retained verified result once. See the [wave workflow](../INGESTION-WORKFLOW.md) for shared gates and integration.
+
 ## Tooling
 
-Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run on Modal; `pool-kit.ts`, `fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts`, single-file `check-results.ts` and local strict supplement verification with `pdftotext` run locally.
+Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run on Modal; `pool-kit.ts`, `fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts`, `abstract-source.ts`, single-file `check-results.ts` and local strict supplement verification with `pdftotext` run locally.
 
 | Script | Role | Key flags verified in source |
 | --- | --- | --- |
@@ -19,10 +50,10 @@ Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run o
 | `scripts/reasoning/supplements.ts` | Library backing supplement fetching (PMC manifest and Europe PMC ZIP), `pdftotext` layout and default text layers, DOCX XML, XLSX structure inventory and marker OCR leads | Used by `fulltext-digest.ts` and `verify-fulltext-spans.ts` |
 | `scripts/reasoning/pool-kit.ts` | Code-generated pool guide, result schemas and slice summaries | `--kind`, `--field`, `--slice`, `--match`, `-h`, `--help` |
 | `scripts/reasoning/check-results.ts` | Zod schema (`PaperResultSchema`), source-number and cross-file ID checker | Positional `<file.json> [...]` (no arguments checks all `src/data/*paper-results*.json`) |
-| `scripts/reasoning/verify-fulltext-spans.ts` | Independent strict quotation verifier against fetched XML and supplement text layers | `--pmid`, `--strict`, `--cloud-first`, `--no-supplement`, `--json`, `--trace`, `--limit` |
+| `scripts/reasoning/verify-fulltext-spans.ts` | Independent strict quotation verifier against fetched abstract, XML and supplement text layers | `--abstract-only`, `--pins`, `--pmid`, `--strict`, `--cloud-first`, `--no-supplement`, `--json`, `--trace`, `--limit` |
 | `scripts/reasoning/ingestion-audit.ts` | Extraction yield scorer (8 checklist items, 70 per cent extraction and 30 per cent wiring) | `--summary`, `--top-backfill`, `--candidates`, `--slice`, `--paper`, `--scores-json`, `--baseline-json`, `--coverage`, `--json` |
 | `scripts/reasoning/wave-baseline.ts` | Single Modal audit emitting shared wave score baseline and candidate queue | `--out`, `--base`, `--queue-out`, `--known-json` |
-| `scripts/reasoning/ingestion-ledger.ts` and `ledger-mirror.ts` | Append-only wave planning, recording, reporting, diagnosis, improvement tracking and Convex mirror sync | `plan`, `record`, `disposition`, `merge`, `replay`, `report`, `diagnose`, `improve`, `import`, `export`, `parity`, `drain`, `pending`, `expired` |
+| `scripts/reasoning/ingestion-ledger.ts` and `ledger-mirror.ts` | Append-only wave planning, recording, reporting, diagnosis, improvement tracking and Convex mirror sync | `plan`, `record`, `disposition`, `merge`, `replay`, `brief-replay`, `report`, `diagnose`, `improve`, `import`, `export`, `parity`, `drain`, `pending`, `expired` |
 | `scripts/reasoning/wave-review.ts` | Per-wave and per-setting efficiency, context residency sinks and Modal cost estimates | `--last`, `--wave`, `--json` |
 
 ## Dated measurements and research notes
@@ -43,7 +74,7 @@ Process changes logged as `improve` events in `ledger.jsonl` (13 entries recorde
 
 Code and tests read the files below directly. Never hand-edit them.
 
-- **`POOL-BRIEF.md` (frozen):** `scripts/reasoning/ingestion-ledger.ts` (`BRIEF`) renders this template and hashes its exact bytes. Hand-editing breaks replay matching against the 112 `brief-replay` entries in `ledger.jsonl`.
+- **`POOL-BRIEF.md` and `POOL-BRIEF-ABSTRACT.md` (frozen):** `scripts/reasoning/ingestion-ledger.ts` renders the selected template and hashes its exact bytes. Hand-editing breaks replay matching against the 112 `brief-replay` entries in `ledger.jsonl`.
 - **`TRACE-OVERHEAD.md` (frozen):** `scripts/reasoning/worker-overhead.test.ts` reads this file and asserts that 13 figures from `trace-overhead.json` appear in it verbatim.
 - **`ledger.jsonl` (data, append-only):** Written by `scripts/reasoning/ingestion-ledger.ts` and read by `packages/convex-mirror/src/mirror.ts`, `packages/convex-mirror/src/ops.ts` and `scripts/reasoning/paper_archive.py` (which remains Python). Modify only through `ingestion-ledger.ts` subcommands.
 - **`*.json` files (data):**

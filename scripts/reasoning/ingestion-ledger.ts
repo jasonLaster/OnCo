@@ -1,18 +1,19 @@
 /**
  * The ingestion ledger: who was given which papers, what each pool cost, and what it yielded.
  *
- *   npx tsx scripts/reasoning/ingestion-ledger.ts plan --wave 2026-12-w30 --pools 188,189 --per 4 \
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts plan [--abstract-only] --wave 2026-12-w30 --pools 188,189 --per 4 \
  *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--baseline-json base.json] [--claim convex] [--lease-until <ISO time>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts replay [--write]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts brief-replay --pool 188 [--baseline-json base.json]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts report [--wave <id>] [--json] [--source file|convex]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts import --write [--spans] | export | drain | parity | expired | pending --pool <id>
  *   npx tsx scripts/reasoning/ingestion-ledger.ts diagnose (--branch <b> | --worktree <dir> | --transcript f.jsonl) [--top 12]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts improve --hypothesis "..." --change <sha> [--metric inputTokensPerResult] [--write]
  *
  * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops
- *          papers without a verified article body, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
+ *          papers without a verified body (or abstract with --abstract-only), and prints each pool's brief.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
  *          added (results new and changed per PMID), from the Codex rollout, Claude Code or Antigravity transcript, Modal traces and git.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
@@ -32,6 +33,8 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
+import { abstractQuotes, fetchAbstract, sha256, type AbstractRow } from "./abstract-source";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,8 +48,10 @@ import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 
 export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
+const ABSTRACT_BRIEF = resolve("docs/ingestion/POOL-BRIEF-ABSTRACT.md");
 
-type Source = { pmcid: string; sha256: string; provider: string; tables: number; supplements: number; rows?: number; unparsedTables?: number };
+// The Convex ledger allows a fixed set of event keys. Mark the mode on each pinned source.
+type Source = { pmcid?: string; section?: "abstract"; authorManuscript?: boolean; sha256: string; provider: string; tables: number; supplements: number; rows?: number; unparsedTables?: number };
 export type Assign = { reconstructed?: string; leaseUntil?: string; requested?: { model: string; effort: string }; briefHash?: string; sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
 /** input counts every prompt token, cached or not, so Codex and Claude compare on one scale. */
 export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
@@ -85,16 +90,22 @@ const git = (...args: string[]) =>
 
 // ---------- plan ----------
 
-/** PMIDs with any result quoted from beyond the abstract, in any results file, whatever the file is called. */
-export function fullTextPmids(dir = resolve("src/data")): Set<string> {
-  const out = new Set<string>();
+/** Scan every results batch once. A PMID may have both abstract and full-text evidence. */
+export function resultCoverage(dir = resolve("src/data")) {
+  const fullText = new Set<string>(), abstract = new Set<string>();
   for (const f of readdirSync(dir).filter(f => /paper-results.*\.json$/.test(f))) {
     const batch = JSON.parse(readFileSync(join(dir, f), "utf8")) as Record<string, { source?: { section?: string } }[]>;
     for (const [pmid, rows] of Object.entries(batch)) {
-      if (Array.isArray(rows) && rows.some(r => r.source?.section && r.source.section !== "abstract")) out.add(pmid);
+      if (!Array.isArray(rows)) continue;
+      for (const { source } of rows) if (source?.section)
+        (source.section === "abstract" ? abstract : fullText).add(pmid);
     }
   }
-  return out;
+  return { fullText, abstract };
+}
+
+export function fullTextPmids(dir = resolve("src/data")) {
+  return resultCoverage(dir).fullText;
 }
 
 /** Held by a pool, assigned or recorded, that has not merged. */
@@ -123,7 +134,7 @@ export function expiredAssignments(events: LedgerEvent[], now = Date.now()) {
 }
 
 export type Skip = { pmid: string; reason: string };
-type LocalCoverage = { fullText: Set<string>; open: Map<string, string>; noCancerResults?: Set<string> };
+type LocalCoverage = { abstract?: Set<string>; fullText: Set<string>; open: Map<string, string>; noCancerResults?: Set<string> };
 
 // Keep the frozen evaluation isolated from normal workers until adjudication and scoring finish.
 const reserved = new Set(holdout.map(r => r.pmid));
@@ -134,6 +145,7 @@ export function filterCandidates(candidates: string[], ctx: LocalCoverage) {
     if (!/^[1-9]\d*$/.test(pmid)) throw new Error(`Invalid PMID: ${pmid}`);
     if (reserved.has(pmid)) skipped.push({ pmid, reason: "reserved for the blinded cohort pilot" });
     else if (ctx.fullText.has(pmid)) skipped.push({ pmid, reason: "already has full-text results" });
+    else if (ctx.abstract?.has(pmid)) skipped.push({ pmid, reason: "already has abstract results" });
     else if (ctx.noCancerResults?.has(pmid)) skipped.push({ pmid, reason: "reviewed without cancer results" });
     else if (ctx.open.has(pmid)) skipped.push({ pmid, reason: `assigned to pool ${ctx.open.get(pmid)}, not yet merged` });
     else keep.push(pmid);
@@ -177,6 +189,25 @@ export async function preflight(candidates: string[], ctx: LocalCoverage, capaci
   return { sources, skipped, stats: { candidates: candidates.length, pending: pending.length, resolved, probed, cached, ready: sources.size } };
 }
 
+export async function preflightAbstracts(candidates: string[], ctx: LocalCoverage & { abstract: Set<string> },
+  capacity: number, read: (pmid: string) => ReturnType<typeof fetchAbstract>) {
+  const { keep: pending, skipped } = filterCandidates(candidates, ctx);
+  const sources = new Map<string, Source>();
+  let probed = 0;
+  for (const pmid of pending) {
+    if (sources.size >= capacity) break;
+    probed++;
+    try {
+      const { text, ...source } = await read(pmid);
+      if (!text.trim()) throw Error("empty abstract");
+      sources.set(pmid, { ...source, section: "abstract", tables: 0, supplements: 0 });
+    } catch (error) {
+      skipped.push({ pmid, reason: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  return { sources, skipped, stats: { candidates: candidates.length, pending: pending.length, probed, ready: sources.size } };
+}
+
 /** Deal in candidate order, so each pool gets a share of the highest-value papers. */
 export function deal(pmids: string[], pools: string[], per: number): Record<string, string[]> {
   const out: Record<string, string[]> = Object.fromEntries(pools.map(p => [p, []]));
@@ -192,6 +223,32 @@ export function deal(pmids: string[], pools: string[], per: number): Record<stri
 
 export function brief(template: string, fill: Record<string, string>) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k] ?? `{{${k}}}`);
+}
+
+function abstractOnly(a: Assign) {
+  return a.pmids.length > 0 && a.pmids.every(id => a.sources?.[id]?.section === "abstract");
+}
+
+/** Replay from the assignment pins, without fetching a later version of the source. */
+export function poolBrief(a: Assign, baseline?: string, replayHash?: string) {
+  if (!a.base) throw Error("Missing assignment base");
+  const isAbstract = abstractOnly(a);
+  const template = readFileSync(isAbstract ? ABSTRACT_BRIEF : BRIEF, "utf8");
+  const briefHash = sha256(template);
+  if ((a.briefHash ?? replayHash ?? briefHash) !== briefHash) throw Error("Brief template differs from the assigned version");
+  const pins: string[] = [];
+  const papers = a.pmids.map(id => {
+    const source = a.sources?.[id];
+    if (!source) throw Error("Missing source for PMID " + id);
+    if (!isAbstract) return id + " (" + source.pmcid + ")";
+    pins.push([id, source.provider, source.sha256].join(":"));
+    const notes = [source.pmcid, source.authorManuscript && "author manuscript"].filter(Boolean);
+    return notes.length ? id + " (" + notes.join(", ") + ")" : id;
+  });
+  const rendered = brief(template, { POOL: a.pool, WAVE: a.wave, BASE: a.base.slice(0, 9),
+    BASELINE: baseline ? `Shared wave baseline: \`${baseline}\`.` : "No wave baseline supplied. Report the current score only.",
+    PMIDS: papers.join(", "), PINS: pins.join(",") });
+  return { briefHash, rendered };
 }
 
 // ---------- record ----------
@@ -431,10 +488,11 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
   return { runs, seconds, gateStart, worktree, gateJobs, firstBatchPassed, firstBatchFailures, spans };
 }
 
-type ResultRow = { id?: string; contextHeader?: HeaderQuote; source?: { section?: string; location?: string; text?: string } };
-export type SpanCheck = { pmid: string; pmcid: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
+type ResultRow = { id?: string; contextHeader?: HeaderQuote; context?: AbstractRow["context"]; sourceConflict?: AbstractRow["sourceConflict"];
+  source?: { section?: string; location?: string; text?: string; tableHeader?: string } };
+export type SpanCheck = { pmid: string; pmcid?: string; provider?: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
 type Quote = { id: string; location?: string; quoteHash: string };
-type ChangedSpan = Quote & { pmid: string; header?: Quote };
+type ChangedSpan = Quote & { pmid: string; section?: "abstract"; header?: Quote; abstractContext?: Quote[] };
 
 const matchedStatuses = new Set(["matched-body", "matched-table", "matched-footnote", "matched-figure-caption", "matched-supplement"]);
 const unmatchedStatuses = new Set(["mismatch", "xml-unavailable", "in-figure", "in-supplementary-appendix"]);
@@ -443,7 +501,7 @@ export function spanReceipt(checks: SpanCheck[], options?: {strict?: boolean; su
   const statuses: Record<string,number> = {};
   let matched = 0;
   for (const c of checks) {
-    const verified = matchedStatuses.has(c.status);
+    const verified = c.status === "matched-abstract" || matchedStatuses.has(c.status);
     if (verified) matched++;
     const status = verified || unmatchedStatuses.has(c.status) ? c.status : "other";
     statuses[status] = (statuses[status] ?? 0) + 1;
@@ -460,15 +518,15 @@ export function verificationYield(changes: ChangedSpan[], assignment: Assign, ch
   const byPmid: Record<string, number> = {};
   for (const row of changes) {
     const source = assignment.sources?.[row.pmid];
-    if (!source) continue;
+    if (!source || source.section !== row.section) continue;
     const verified = (quote: Quote) => {
       const matches = checks.filter(c => c.pmid === row.pmid && c.result === quote.id);
       const c = matches[0];
-      return matches.length === 1 && c.pmcid === source.pmcid && c.sha256 === source.sha256 &&
-        c.location === quote.location && c.quoteHash === quote.quoteHash &&
-        (quote === row.header ? c.status === "matched-table" : matchedStatuses.has(c.status));
+      if (matches.length !== 1 || c.sha256 !== source.sha256 || c.location !== quote.location || c.quoteHash !== quote.quoteHash) return false;
+      if (source.section === "abstract") return c.status === "matched-abstract" && c.provider === source.provider;
+      return !!source.pmcid && c.pmcid === source.pmcid && (quote === row.header ? c.status === "matched-table" : matchedStatuses.has(c.status));
     };
-    if (!verified(row) || (row.header && !verified(row.header))) continue;
+    if (!verified(row) || (row.header && !verified(row.header)) || row.abstractContext?.some(q => !verified(q))) continue;
     byPmid[row.pmid] = (byPmid[row.pmid] ?? 0) + 1;
   }
   return { byPmid, checked: changes.length };
@@ -486,6 +544,11 @@ export function resultDelta(before: Record<string, ResultRow[]>, after: Record<s
       if (old.has(id)) changed++;
       else added++;
       pmids.add(pmid);
+      if (changes && r.source?.text && r.source.section === "abstract" && !r.contextHeader && !r.source.tableHeader) {
+        const [primary, ...abstractContext] = abstractQuotes(id, { ...r, source: { ...r.source, section: "abstract", text: r.source.text } })
+          .map(q => ({ id: q.id, location: q.location, quoteHash: sha256(q.text) }));
+        changes.push({ pmid, section: "abstract", ...primary, abstractContext });
+      }
       if (changes && r.source?.text && r.source.section === "full-text") {
         const [primary, header] = resultQuotes(id, { text: r.source.text, location: r.source.location }, r.contextHeader)
           .map(q => ({ id: q.id, location: q.location, quoteHash: createHash("sha256").update(q.text).digest("hex") }));
@@ -533,16 +596,22 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   const assignment = events.find((e): e is Assign => e.event === "assign" && e.pool === opts.pool);
   const path = opts.verification ?? modal.spans;
   let verification: Run["verification"];
+  const requireAbstract = assignment && abstractOnly(assignment) && added + changed > 0;
   if (path && assignment?.sources) {
     const { checks, strict, supplements } = JSON.parse(readFileSync(path, "utf8"));
     if (!Array.isArray(checks)) throw new Error("Expected --verification to contain the verifier JSON checks");
     if (checks.some(c => !c.quoteHash)) {
       console.error("Verifier log predates quote fingerprints. Run the current verifier on the integrated batches and pass --verification.");
     } else {
-      verification = { ...verificationYield(changes, assignment, checks), receipt: spanReceipt(checks, { strict, supplements }) };
+      const receipt = spanReceipt(checks, { strict, supplements });
+      verification = { ...verificationYield(changes, assignment, checks), receipt };
+      if (requireAbstract && (receipt.strict !== true || receipt.statuses["matched-abstract"] !== checks.length ||
+        Object.values(verification.byPmid).reduce((sum, n) => sum + n, 0) !== added + changed))
+        throw Error("Strict verification failed for one or more assigned abstract results");
       onChecks?.(checks);
     }
   }
+  if (requireAbstract && !verification) throw Error("Abstract results require a strict --verification receipt");
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
     verification, gateJobs: modal.gateJobs, firstBatchPassed: modal.firstBatchPassed, firstBatchFailures: modal.firstBatchFailures,
@@ -620,7 +689,7 @@ export function report(events: LedgerEvent[], wave?: string) {
     const dropped = new Set(merges.filter(m => m.pool === r.pool).flatMap(m => m.dropped));
     const verified = r.verification && Object.entries(r.verification.byPmid).filter(([id]) => !dropped.has(id));
     const count = verified?.reduce((sum, [, n]) => sum + n, 0) ?? null;
-    return { pool: r.pool, kind: r.kind ?? "pool", wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
+    return { pool: r.pool, mode: a && abstractOnly(a) ? "abstract-only" : a?.sources ? "full-text" : null, kind: r.kind ?? "pool", wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
       sourceRows: a?.sources && a.pmids.every(id => a.sources?.[id]?.rows !== undefined)
         ? a.pmids.reduce((n, id) => n + (a.sources?.[id]?.rows ?? 0), 0) : null,
       unparsedTables: a?.sources && a.pmids.every(id => a.sources?.[id]?.unparsedTables !== undefined)
@@ -710,7 +779,7 @@ export function parity(file: string, remote: string, wave?: string) {
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { values: v } = parseArgs({ args: rest, options: {
-    reason: { type: "string" }, model: { type: "string" }, effort: { type: "string" },
+    "abstract-only": { type: "boolean" }, reason: { type: "string" }, model: { type: "string" }, effort: { type: "string" },
     "baseline-json": { type: "string" }, wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
     pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
@@ -718,6 +787,7 @@ async function main() {
     branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" }, "no-cancer-results": { type: "string" },
     "lease-until": { type: "string" }, json: { type: "boolean" }, at: { type: "string" }, reconstructed: { type: "boolean" }, source: { type: "string" }, claim: { type: "string" }, spans: { type: "boolean" },
   } });
+  if (v["abstract-only"] && (cmd !== "plan" || v.reconstructed)) throw Error("--abstract-only requires a new plan");
   if (cmd === "import") {
     if (!v.write) throw Error("Import requires --write");
     console.log(JSON.stringify(await importLedger(mirror(), readFileSync(LEDGER, "utf8"), v.spans ? spanDirectory : undefined)));
@@ -749,6 +819,16 @@ async function main() {
     throw Error("--reconstructed and --at go together: --at is the event's original time, with a time zone");
   const at = v.at ? new Date(v.at).toISOString() : new Date().toISOString();
 
+  if (cmd === "brief-replay") {
+    const assignment = events.find((e): e is Assign => e.event === "assign" && e.pool === v.pool);
+    if (!assignment || v.write) throw Error("brief-replay needs an assigned --pool and is read-only");
+    const replay = events.find((e): e is BriefReplay => e.event === "brief-replay" && e.pool === v.pool);
+    const baseline = v["baseline-json"] && resolve(v["baseline-json"]);
+    const { rendered } = poolBrief(assignment, baseline || undefined, replay?.briefHash);
+    if (replay && sha256(rendered) !== replay.renderedHash) throw Error("Rendered brief differs from replay. Check the original baseline path.");
+    console.log(rendered);
+    return;
+  }
   if (cmd === "expired") { console.log(JSON.stringify(expiredAssignments(events))); return; }
   if (cmd === "plan") {
     const lease = v["lease-until"];
@@ -778,21 +858,30 @@ async function main() {
     const fromFile = v.candidates
       ? (JSON.parse(readFileSync(v.candidates, "utf8")) as { pmid: string }[]).map(p => String(p.pmid)) : [];
     const candidates = [...fromFile, ...list(v.pmids)];
-    const per = Number(v.per ?? 4);
+    const per = Number(v.per ?? (v["abstract-only"] ? 12 : 4));
     if (!Number.isSafeInteger(per) || per < 1 || !pools.length || new Set(pools).size !== pools.length)
       throw new Error("Expected distinct pool names and a positive --per");
     if (v.write && events.some(e => "pool" in e && pools.includes(e.pool))) throw new Error("Pool name already used");
     const noCancerResults = new Set(events.flatMap(e => e.event === "merge" ? e.noCancerResults ?? [] : []));
-    const { sources, skipped, stats } = await preflight(candidates, { fullText: fullTextPmids(), open: openAssignments(events), noCancerResults },
-      pools.length * per, await import("./fulltext-digest"));
+    const { fullText, abstract } = resultCoverage();
+    const ctx = { fullText, open: openAssignments(events), noCancerResults };
+    const { sources, skipped, stats } = v["abstract-only"]
+      ? await preflightAbstracts(candidates, { ...ctx, abstract }, pools.length * per, async id => {
+          await delay(400);
+          return fetchAbstract(id);
+        })
+      : await preflight(candidates, ctx, pools.length * per, await import("./fulltext-digest"));
     console.error(JSON.stringify(stats));
     const plan = deal([...sources.keys()], pools, per);
-    const template = readFileSync(BRIEF, "utf8");
     for (const s of skipped) console.error(`skip ${s.pmid}: ${s.reason}`);
     const assignments: Assign[] = pools.filter(pool => plan[pool].length).map(pool => ({
       event: "assign", at: new Date().toISOString(), wave: v.wave!, pool, pmids: plan[pool], base, requested, leaseUntil,
-      briefHash: createHash("sha256").update(template).digest("hex"),
       sources: Object.fromEntries(plan[pool].map(p => [p, sources.get(p)!])),
+    }));
+    const briefs = new Map(assignments.map(a => {
+      const { briefHash, rendered } = poolBrief(a, baseline || undefined);
+      a.briefHash = briefHash;
+      return [a.pool, rendered];
     }));
     if (v.write && assignments.length) {
       // Reserve the whole wave before emitting any brief. The ledger append itself is always file-first.
@@ -802,9 +891,7 @@ async function main() {
     for (const pool of pools) {
       const pmids = plan[pool];
       if (pmids.length < per) console.error(`pool ${pool} has ${pmids.length} of ${per} papers: too few candidates`);
-      console.log(`\n===== POOL ${pool} =====\n` + brief(template, { POOL: pool, WAVE: v.wave, BASE: base.slice(0, 9),
-        BASELINE: baseline ? `Shared wave baseline: \`${baseline}\`.` : "No wave baseline supplied. Report the current score only.",
-        PMIDS: pmids.map(p => `${p} (${sources.get(p)!.pmcid})`).join(", ") }));
+      if (pmids.length) console.log(`\n===== POOL ${pool} =====\n` + briefs.get(pool));
     }
     return;
   }
@@ -843,9 +930,10 @@ async function main() {
     const reviewed = list(v["no-cancer-results"]);
     if (reviewed.length) {
       const assigned = events.flatMap(a => a.event === "assign" && a.pool === v.pool ? a.pmids : []);
-      const extracted = fullTextPmids();
-      if (reviewed.some(id => !assigned.includes(id) || extracted.has(id) || e.dropped.includes(id)))
-        throw Error("Only assigned papers without full-text results can be marked as reviewed without cancer results");
+      const { fullText, abstract } = resultCoverage();
+      const abstractPool = events.some(a => a.event === "assign" && a.pool === v.pool && abstractOnly(a));
+      if (reviewed.some(id => !assigned.includes(id) || fullText.has(id) || (abstractPool && abstract.has(id)) || e.dropped.includes(id)))
+        throw Error("Only assigned papers without results in this mode can be marked as reviewed without cancer results");
       e.noCancerResults = reviewed;
     }
     const missing = unaccounted(events, e);
@@ -892,7 +980,7 @@ async function main() {
   if (cmd === "report") {
     const r = report(events, v.wave);
     if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
-    const cols = ["pool", "provider", "model", "setting", "matchedRequest", "reasoningTokens", "requests", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
+    const cols = ["pool", "mode", "provider", "model", "setting", "matchedRequest", "reasoningTokens", "requests", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
       "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "quotedPaperPct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
     if (r.unaccounted.length) console.error("Missing dispositions", r.unaccounted.join(", "));
     const unrecorded = existsSync(POOL_REGISTRY) ? unrecordedPools(readFileSync(POOL_REGISTRY, "utf8"), events) : [];
@@ -929,7 +1017,7 @@ async function main() {
     if (v.write) append(e);
     return;
   }
-  throw new Error("usage: ingestion-ledger.ts plan|record|disposition|merge|replay|report|diagnose|improve|import|export|parity|drain|pending|expired (see the header)");
+  throw new Error("usage: ingestion-ledger.ts plan|record|disposition|merge|replay|brief-replay|report|diagnose|improve|import|export|parity|drain|pending|expired (see the header)");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

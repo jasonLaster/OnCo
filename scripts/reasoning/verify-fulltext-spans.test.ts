@@ -462,14 +462,14 @@ it("checks pipe and space joined table spans against the same JATS breaks in sin
   }
 });
 
-function strictRun(dir: string, xml: string, rows: unknown[]) {
+function strictRun(dir: string, xml: string, rows: unknown[], flags: string[] = []) {
   // Run the actual strict CLI on an isolated batch. Supply JATS over the fetch boundary, without network access.
   mkdirSync(join(dir, "src/data"), { recursive: true });
   const preload = join(dir, "fixture.mjs");
   writeFileSync(preload, `process.chdir(${JSON.stringify(dir)}); globalThis.fetch = async () => new Response(${JSON.stringify(xml)});`);
   writeFileSync(join(dir, "src/data/paper-results-test.json"), JSON.stringify({ "123": rows }));
   const result = spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
-    join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", "--no-supplement"],
+    join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", "--no-supplement", ...flags],
   { encoding: "utf8", env: { ...process.env, ONCO_EVAL_HOME: dir, ONCO_EVAL_CONFIG: join(dir, "missing"),
     ONCO_EVAL_MODAL: "0", ONCO_EVAL_SITE: "", ONCO_EVAL_TOKEN: "" } });
   expect(existsSync(join(dir, "eval-queue"))).toBe(false);
@@ -543,4 +543,54 @@ it("checks header cells separately against the named table in cached XML and a s
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+describe("strict abstract spans", () => {
+  it("checks the exact text from the identified MED record, including context and conflicts", async () => {
+    const { sha256 } = await import("./abstract-source");
+    const dir = mkdtempSync(join(tmpdir(), "onco-abstract-"));
+    try {
+      const body = JSON.stringify({ resultList: { result: [
+        { pmid: "321", source: "MED", abstractText: "Wrong article." },
+        { pmid: "123", source: "MED", abstractText: "<h4>Methods</h4>A &amp; B.<h4>Results</h4>20–25% <i>responded</i>. Elsewhere 19%." },
+      ] } });
+      const hash = sha256("A & B. 20–25% responded. Elsewhere 19%.");
+      const flags = ["--abstract-only", "--pins", "123:europepmc:" + hash];
+      const row = { source: { section: "abstract", text: "20–25% responded." }, context: { text: "A & B." },
+        sourceConflict: { text: "Elsewhere 19%.", location: "Abstract" } };
+      const good = strictRun(dir, body, [row], flags);
+      expect(good.status, good.stderr).toBe(0);
+      const receipt = JSON.parse(good.stdout);
+      expect(receipt).toMatchObject({ strict: true, supplements: false, totals: { matched: 3, "matched-abstract": 3 } });
+      expect(receipt.checks[0]).toMatchObject({ result: "paper-results-test.json#123[0]", provider: "europepmc", sha256: hash,
+        quoteHash: sha256(row.source.text) });
+      expect(good.stdout).not.toContain("responded");
+      const bad = strictRun(dir, body, ["20-25% responded.", "20–25%  responded.", "Wrong article.", "20…responded.", " "]
+        .map(text => ({ source: { section: "abstract", text } })), flags);
+      expect(bad.status).toBe(1);
+      expect(JSON.parse(bad.stdout).totals.mismatch).toBe(5);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 30000);
+
+  it("falls back to the requested PubMed article only and refuses changed pins and non-abstract evidence", async () => {
+    const { fetchAbstract, sha256 } = await import("./abstract-source");
+    const { verifyAbstract, selectPapers } = await import("./verify-fulltext-spans");
+    const request = async (url: string) => url.includes("efetch") ? new Response(`<PubmedArticleSet><PubmedArticle>
+      <MedlineCitation><PMID>123</PMID><Article><Abstract><AbstractText Label="Methods">A &amp; B.</AbstractText>
+      <AbstractText>Results.</AbstractText></Abstract></Article><OtherAbstract><AbstractText>Translation.</AbstractText></OtherAbstract>
+      </MedlineCitation></PubmedArticle></PubmedArticleSet>`) : new Response("", { status: 503 });
+    const doc = await fetchAbstract("123", request);
+    expect(doc).toMatchObject({ provider: "pubmed", text: "A & B. Results.", sha256: sha256("A & B. Results.") });
+    await expect(fetchAbstract("321", request)).rejects.toThrow("unconfirmed PMID");
+    await expect(fetchAbstract("123", request, { provider: "pubmed", sha256: sha256("old") })).rejects.toThrow("differs");
+    const source = { section: "abstract", text: "Results." };
+    const checks = await verifyAbstract("123", [
+      { id: "a", source: { ...source, location: "Table 1" } }, { id: "b", source: { ...source, section: "full-text" } },
+      { id: "c", source, contextHeader: { location: "Table 2", text: "Results." } },
+      { id: "d", source, context: { text: "Translation." } },
+    ], request, doc);
+    expect(checks.map(c => c.status)).toEqual(["mismatch", "mismatch", "mismatch", "matched-abstract", "mismatch"]);
+    expect(() => selectPapers([], ["--abstract-only", "--strict", "--pmid", "123"])).toThrow("abstract results");
+    expect(() => selectPapers([], ["--abstract-only", "--pmid", "123", "--pins", "321:pubmed:" + doc.sha256])).toThrow("Missing abstract pin");
+  });
 });

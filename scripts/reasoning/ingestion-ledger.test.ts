@@ -339,3 +339,69 @@ it("accepts the reconstructed marker on the events a rebuilt pool writes, and no
   expect(() => parseLine(JSON.stringify({ event: "improve", at: "", hypothesis: "h", change: "c", metric: "m", reconstructed })))
     .toThrow();
 });
+
+describe("abstract-only pools", () => {
+  it("keeps all exclusions, skips empty abstracts and stops at capacity without a PMC requirement", async () => {
+    const { preflightAbstracts, resultCoverage, poolBrief } = await import("./ingestion-ledger");
+    const { fetchAbstract, sha256 } = await import("./abstract-source");
+    const { parseLine } = await import("../../packages/convex-mirror/convex/ledgerFormat.js");
+    const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const dir = mkdtempSync(tmpdir() + "/abstract-coverage-");
+    try {
+      writeFileSync(dir + "/paper-results-owning.json", JSON.stringify({
+        "1": [{ source: { section: "abstract" } }], "2": [{ source: { section: "full-text" } }],
+      }));
+      const coverage = resultCoverage(dir);
+      expect(filterCandidates(["1"], { fullText: coverage.fullText, open: new Map() }).keep).toEqual(["1"]);
+      const reads: string[] = [];
+      const plan = await preflightAbstracts(["1","2","3","4","40674053","5","6","6","7","8"], {
+        ...coverage, open: new Map([["3","x"]]), noCancerResults: new Set(["4"]),
+      }, 2, async pmid => {
+        reads.push(pmid);
+        return fetchAbstract(pmid, async url => url.includes("efetch") ? new Response("<PubmedArticleSet/>")
+          : Response.json({ resultList: { result: [{ pmid, source: "MED", abstractText: pmid === "5" ? "<h4>Methods</h4>  " : "A &amp; B",
+            ...(pmid === "7" ? { authMan: "Y", pmcid: "PMC70" } : {}) }] } }));
+      });
+      expect(reads).toEqual(["5","6","7"]);
+      expect(plan.skipped.map(s => s.pmid)).toEqual(["1","2","3","4","40674053","5"]);
+      expect(plan.sources.get("6")).toEqual({ provider: "europepmc", section: "abstract", sha256: sha256("A & B"), tables: 0, supplements: 0 });
+      const a = { event: "assign" as const, pool: "1", wave: "w", at: "", base: "abc123def", pmids: ["6","7"],
+        sources: Object.fromEntries(plan.sources) };
+      const { briefHash, rendered } = poolBrief(a);
+      expect(briefHash).toBe(sha256(readFileSync("docs/ingestion/POOL-BRIEF-ABSTRACT.md", "utf8")));
+      expect(rendered).toContain("Papers: 6, 7 (PMC70, author manuscript)");
+      expect(rendered).toContain("6:europepmc:" + sha256("A & B"));
+      expect(rendered).not.toContain("{{");
+      expect(poolBrief(parseLine(JSON.stringify({ ...a, briefHash }))).rendered).toBe(rendered);
+      expect(() => poolBrief(a, undefined, "wrong")).toThrow("template differs");
+      expect(JSON.stringify(a)).not.toContain("A & B");
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it("requires matching abstract version, provider, result and context and counts one result after merge", async () => {
+    const { sha256, checkAbstractRow } = await import("./abstract-source");
+    const text = "We enrolled 24. Response was 50%.";
+    const doc = { text, sha256: sha256(text), provider: "pubmed" as const };
+    const row = { id: "r", source: { section: "abstract", text: "Response was 50%." }, context: { text: "We enrolled 24." } };
+    const changes: NonNullable<Parameters<typeof resultDelta>[2]> = [];
+    resultDelta({}, { "10": [row] }, changes);
+    const a = { event: "assign" as const, pool: "1", at: "", wave: "w", pmids: ["10","11"],
+      sources: Object.fromEntries(["10","11"].map(id => [id, { section: "abstract" as const, provider: doc.provider,
+        sha256: doc.sha256, tables: 0, supplements: 0 }])) };
+    const checks = checkAbstractRow("10", row.id, row, doc);
+    const [c, ctx] = checks;
+    for (const bad of [[c], [c, ctx, ctx], [c, { ...ctx, quoteHash: "old" }], [{ ...c, status: "matched-body" }, ctx],
+      [{ ...c, provider: "europepmc" }, ctx], [{ ...c, sha256: "stale" }, ctx]])
+      expect(verificationYield(changes, a, bad).byPmid).toEqual({});
+    const verification = { ...verificationYield(changes, a, checks), receipt: spanReceipt(checks, { strict: true, supplements: false }) };
+    expect(verification).toMatchObject({ checked: 1, byPmid: { "10": 1 }, receipt: { matched: 2, statuses: { "matched-abstract": 2 } } });
+    const r = report([a, { event: "brief-replay", pool: "1", briefHash: "abc", renderedHash: "xyz" },
+      { event: "run", pool: "1", at: "", base: "a", branch: "b", commit: "c", pmids: ["10"], resultsAdded: 1,
+        resultsChanged: 0, filesChanged: 1, verification, usage: { ...summarizeRollout([]), input: 90, cached: 60 }, modalRuns: 1, modalSeconds: 1 },
+      { event: "disposition", pool: "1", at: "", pmids: ["11"], reason: "no-original-results" },
+      { event: "merge", at: "", pool: "1", commit: "x", dropped: [] }]);
+    expect(r.unaccounted).toEqual([]);
+    expect(r.rows[0]).toMatchObject({ mode: "abstract-only", briefHash: "abc", verifiedResults: 1, uncachedPerVerifiedResult: 30 });
+  });
+});

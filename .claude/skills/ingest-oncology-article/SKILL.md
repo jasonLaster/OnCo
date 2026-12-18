@@ -9,6 +9,14 @@ For a pool, use your assignment for scope, local preflight, Modal gates and hand
 For standalone work see `docs/INGESTION-WORKFLOW.md` for selection, dedupe, before/after audits, registration
 and both gate sets. Coordinators use its parallel ingestion and improvement sections.
 
+## Coordinators
+
+When the full text is unavailable, use `ingestion-ledger.ts plan --abstract-only` (12 per pool) and
+send its pinned brief unchanged. Follow [the abstract-only commands](../../../docs/ingestion/README.md#abstract-only-pools).
+Workers use `abstract-source.ts` locally in place of JATS and the strict `--abstract-only` spans job
+on Modal. Record its JSON and give papers without original results a `no-original-results` disposition
+before merge. Keep the paper caveat explicit, including confirmed PMC manuscripts without readable XML.
+
 ## Identify and read
 
 - Follow AGENTS.md. Keep the work local to your own branch. No push, ship or product override.

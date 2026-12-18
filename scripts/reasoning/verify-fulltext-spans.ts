@@ -1,5 +1,6 @@
 /**
  * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json] [--no-supplement] [--strict] [--cloud-first]
+ * --abstract-only --pmid <ids> [--pins PMID:provider:sha256,...] checks exact abstract source, context and conflict spans.
  * Repeat --pmid to add IDs. Apply the limit after filtering in corpus order.
  * --trace saves a local receipt, including failed checks, under ~/.onco-modal/span-traces. One check per non-abstract result plus one per contextHeader.
  * A table match checks cell order, not the interpretation of merged headings.
@@ -9,6 +10,7 @@
  * Supplement checks need poppler's pdftotext; without it the run stops and names the missing tool. --no-supplement
  * skips the supplement step (the Modal image has no pdftotext), leaving every appendix span a lead.
  */
+import { checkAbstractRow, fetchAbstract, parsePins, type AbstractRow } from "./abstract-source";
 import { recordEval, runKey } from "../evals/capture";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
@@ -17,13 +19,13 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { detachTableNote, prepareTableCells, squash } from "./jats-text";
-import { resultLocator, resultQuotes, type HeaderQuote } from "./result-locator";
+import { resultLocator, resultQuotes } from "./result-locator";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
 import { IMAGE_ONLY_CHARS, MissingToolError, pagesOf, supplementFiles, textChars,
   type PdfText, type SupplementOptions, type Supplements, type TextMode } from "./supplements";
 
-export type Span = { id: string; contextHeader?: HeaderQuote; source: { section: string; text: string; url?: string; location?: string } };
+export type Span = AbstractRow & { id: string; source: { url?: string } };
 type DocumentId = { pmid: string; pmcid: string };
 type Status = "matched-body" | "matched-table" | "matched-footnote" | "matched-figure-caption" | "matched-supplement" | "mismatch"
   | "in-supplementary-appendix" | "in-figure" | "xml-unavailable";
@@ -267,17 +269,17 @@ export function findInSupplement(text: string, supp: Supplements, pdfText?: PdfT
 }
 
 /** Upgrading an abstract row in its owning file must put it through the same checks as new pool rows. */
-export function loadPapers(dir = resolve("src/data")) {
+export function loadPapers(dir = resolve("src/data"), section: "abstract" | "full-text" = "full-text") {
   const papers = new Map<string, Span[]>();
   for (const file of readdirSync(dir).filter(f => /paper-results.*\.json$/.test(f)).sort()) {
     const batch: Record<string, Span[]> = JSON.parse(readFileSync(resolve(dir, file), "utf8"));
     for (const [pmid, results] of Object.entries(batch)) {
-      const spans = results.flatMap((r, i) => r.source?.section === "full-text"
+      const spans = results.flatMap((r, i) => r.source?.section === section
         ? [{ ...r, id: resultLocator(r.id, file, pmid, i) }] : []);
       if (spans.length) papers.set(pmid, [...papers.get(pmid) ?? [], ...spans]);
     }
   }
-  if (!papers.size) throw new Error("No full-text result batches found");
+  if (!papers.size) throw new Error(`No ${section} result batches found`);
   return [...papers].sort(([a], [b]) => Number(a) - Number(b));
 }
 
@@ -364,9 +366,14 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
   return checks;
 }
 
+export async function verifyAbstract(pmid: string, spans: Span[], request: RequestXml = fetch, pin?: Parameters<typeof fetchAbstract>[2]) {
+  const doc = await fetchAbstract(pmid, request, pin);
+  return spans.flatMap(row => checkAbstractRow(pmid, row.id, row, doc));
+}
+
 export function selectPapers(all: [string, Span[]][], args: string[]) {
   const { values } = parseArgs({ args, options: {
-    trace: { type: "boolean" }, pmid: { type: "string", multiple: true }, limit: { type: "string" }, json: { type: "boolean" },
+    "abstract-only": { type: "boolean" }, pins: { type: "string" }, trace: { type: "boolean" }, pmid: { type: "string", multiple: true }, limit: { type: "string" }, json: { type: "boolean" },
     "no-supplement": { type: "boolean" }, strict: { type: "boolean" }, "cloud-first": { type: "boolean" },
   } });
   if (values.limit !== undefined && (!/^\d+$/.test(values.limit) || !Number.isSafeInteger(Number(values.limit)))) {
@@ -375,17 +382,24 @@ export function selectPapers(all: [string, Span[]][], args: string[]) {
   const ids = values.pmid?.flatMap(value => value.split(",").map(id => id.trim()));
   if (ids?.some(id => !/^[1-9]\d*$/.test(id))) throw new Error("Expected --pmid <id1,id2,...>");
   const requested = ids && new Set(ids);
+  const abstractOnly = values["abstract-only"];
+  if (abstractOnly && !requested) throw Error("--abstract-only requires --pmid");
+  if (values.pins !== undefined && !abstractOnly) throw Error("--pins requires --abstract-only");
+  const pins = values.pins === undefined ? undefined : parsePins(values.pins);
+  if (pins && ids?.some(id => !pins.has(id))) throw Error("Missing abstract pin for requested PMID");
   const selected = requested ? all.filter(([id]) => requested.has(id)) : all;
   const papers = selected.slice(0, values.limit === undefined ? selected.length : Number(values.limit));
-  if (values.strict && (!papers.length || (requested && requested.size !== papers.length)))
-    throw new Error("Strict verification requires full-text results for every requested PMID");
-  return { papers, trace: values.trace, json: values.json, strict: values.strict, cloudFirst: values["cloud-first"],
-    noSupplement: values["no-supplement"] };
+  const strict = abstractOnly || values.strict;
+  if (strict && (!papers.length || (requested && requested.size !== papers.length)))
+    throw new Error(`Strict verification requires ${abstractOnly ? "abstract" : "full-text"} results for every requested PMID`);
+  return { papers, trace: values.trace, json: values.json, strict, cloudFirst: values["cloud-first"],
+    abstractOnly, pins, noSupplement: abstractOnly || values["no-supplement"] };
 }
 
 async function main() {
-  const all = loadPapers();
-  const { papers, trace, json, noSupplement, strict, cloudFirst } = selectPapers(all, process.argv.slice(2));
+  const args = process.argv.slice(2);
+  const all = loadPapers(undefined, args.includes("--abstract-only") ? "abstract" : "full-text");
+  const { papers, trace, json, noSupplement, strict, cloudFirst, abstractOnly, pins } = selectPapers(all, args);
   // Allow slow responses to overlap, spacing request starts across both providers.
   let ready = Promise.resolve();
   const request: RequestXml = async (url, init) => {
@@ -396,17 +410,21 @@ async function main() {
   };
   const checks = [];
   for (let i = 0; i < papers.length; i += 3) {
-    const batch = await Promise.all(papers.slice(i, i + 3).map(([pmid, spans]) => verifyPaper(pmid, spans, request, noSupplement ? false : {}, cloudFirst)));
+    const batch = await Promise.all(papers.slice(i, i + 3).map(([pmid, spans]) => abstractOnly
+      ? verifyAbstract(pmid, spans, request, pins?.get(pmid))
+      : verifyPaper(pmid, spans, request, noSupplement ? false : {}, cloudFirst)));
     for (const results of batch) {
       checks.push(...results);
       if (!json) for (const c of results) {
-        if (!c.status.startsWith("matched-")) console.log([c.status, c.pmid, c.pmcid, c.result, c.location, c.reason, c.supplements?.map(s => s.href).join(", ")].join("\t"));
+        if (!("supplement" in c)) {
+          if (c.status === "mismatch") console.log([c.status, c.pmid, c.result, c.location].join("\t"));
+        } else if (!c.status.startsWith("matched-")) console.log([c.status, c.pmid, c.pmcid, c.result, c.location, c.reason, c.supplements?.map(s => s.href).join(", ")].join("\t"));
         else if (c.supplement) console.log([c.status, c.pmid, c.pmcid, c.result, c.location, `${c.supplement.file} p${c.supplement.page} (${c.supplement.mode})`].join("\t"));
       }
     }
   }
   const totals = { papers: papers.length, availablePapers: all.length, spans: checks.length, matched: 0,
-    "matched-body": 0, "matched-table": 0, "matched-footnote": 0, "matched-figure-caption": 0, "matched-supplement": 0, "in-figure": 0,
+    "matched-abstract": 0, "matched-body": 0, "matched-table": 0, "matched-footnote": 0, "matched-figure-caption": 0, "matched-supplement": 0, "in-figure": 0,
     "in-supplementary-appendix": 0, mismatch: 0, "xml-unavailable": 0 };
   for (const c of checks) {
     totals[c.status]++;

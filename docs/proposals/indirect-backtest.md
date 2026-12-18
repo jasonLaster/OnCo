@@ -1,0 +1,89 @@
+# Indirect comparison back-test
+
+Written by `scripts/reasoning/indirect-backtest.ts --write`. Do not edit by hand. It is the evidence for Phase 2 of
+`docs/proposals/10x-composition-algebra.md`: the arithmetic of an anchored indirect comparison, run against what
+the graph already holds. Nothing here is on a page and nothing here ranks one treatment over another.
+
+## 1. Can a standard error be rebuilt from a printed interval?
+
+The graph cites 3,453 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
+rebuilt from 3,285 of them and refused for 168.
+
+| Refused because | Intervals |
+| --- | --- |
+| The interval states no confidence level (`ci-level-missing`). 95% is never assumed | 27 |
+| The estimate is not the geometric centre of its bounds at the printed precision (`ci-log-asymmetry`) | 136 |
+| The three numbers are not an estimate inside a positive interval (`invalid-log-estimate`) | 5 |
+
+120 intervals are printed at a level other than 95%, from 60% to 99.9%: 44 below it and 76 above.
+The commonest are 90% (30), 97.5% (13), 80% (8), 99% (5). Each is converted at its own level. Read as 95%, a 99.9%
+interval gives a standard error 1.68 times too large.
+
+The log-symmetry refusals rise with the precision of the print, which is what a real effect looks like: the finer
+the print, the less rounding can hide an interval that was not built as estimate times or divided by one factor.
+
+| Decimal places stored | Intervals | Refused as not log-symmetric |
+| --- | --- | --- |
+| 0 | 1 | 0 |
+| 1 | 70 | 6 |
+| 2 | 3160 | 99 |
+| 3 | 212 | 28 |
+| 4 | 4 | 1 |
+| 5 | 2 | 0 |
+| 6 | 1 | 1 |
+| 7 | 1 | 0 |
+| 11 | 1 | 0 |
+| 12 | 1 | 1 |
+
+More than four stored decimal places is a number that was computed and not transcribed, and belongs in an extraction review.
+
+## 2. Triangles: a direct contrast beside the indirect one
+
+A triangle is three cited whole-population randomised hazard ratios on one endpoint in one cancer: A against B, A
+against C and B against C, each with both arms named. The indirect estimate of A against B is the second divided by
+the third. The graph holds 4 by this mechanical match, 4 with a standard error for both legs.
+
+- **Within one trial** (4). The legs share the control arm, so the formula's standard error is too wide. The point
+  estimate should agree with the direct one, which tests the algebra and the orientation of each ratio.
+- **Across trials** (0). The direct contrast comes from a different trial than the legs. This is the test of
+  whether trials can be compared through a shared control at all.
+
+### Within one trial
+
+| Direct contrast | Direct | Indirect (95% interval) | Direct inside? | Standard error, indirect over direct | Anchor checked |
+| --- | --- | --- | --- | --- | --- |
+| `bcc-dutch-imi-fu` (imiquimod against fluorouracil, through methyl-aminolevulinate; legs `bcc-dutch-imi-pdt`, `bcc-dutch-fu-pdt`) | 0.65 | 0.65 (0.38 to 1.11) | yes | 1.27 | no |
+| `checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015` (ipilimumab + nivolumab against nivolumab, through ipilimumab; legs `checkmate-067-pfs-hr-nivo-ipi-vs-ipi-2015`, `checkmate-067-pfs-hr-nivo-vs-ipi-2015`) | 0.74 | 0.74 (0.54 to 1.00) | yes | 1.36 | by hand |
+| `p91-et-os-combo` (acalabrutinib + obinutuzumab against acalabrutinib, through chlorambucil + obinutuzumab; legs `p91-et-os-ao`, `p91-et-os-mono`) | 0.69 | 0.70 (0.37 to 1.31) | yes | 1.37 | no |
+| `p91-et-pfs-combo` (acalabrutinib + obinutuzumab against acalabrutinib, through chlorambucil + obinutuzumab; legs `p91-et-pfs-ao`, `p91-et-pfs-mono`) | 0.58 | 0.58 (0.35 to 0.97) | yes | 1.19 | no |
+
+The direct estimate lies inside the indirect interval in 4 of 4, and the two point estimates differ by at most
+0.01. The ratio of standard errors runs from 1.19 to 1.37 (median 1.27): treating two legs that
+share a control arm as independent overstates the uncertainty by that factor. This is why the proposal refuses
+a shared control (`shared-control-double-count`) and cites the within-trial contrast.
+
+### Across trials
+
+None. The graph holds no direct randomised contrast whose two arms were each also compared, in other trials, with a
+common third arm, with every arm named. That is itself a finding: the cross-trial case, which is the one that
+matters for patients, cannot yet be back-tested on this graph.
+
+Part of the reason is how results are bound. Of 1,471 cited whole-population randomised hazard ratios with an interval,
+483 name no comparator and 971 name both arms. An empty comparator can be a placebo, an observation arm or a
+backbone both arms received, and nothing here may treat two of them as the same control.
+
+## 3. The comparisons the proposal names
+
+Computed from the two results named, with each standard error at its own stated level. The anchor of each was named
+by hand in the proposal and is not checked here. None of these is a conversion: each caveat is a reason it may be
+refused or capped in Phase 2.
+
+| Comparison (anchor) | Legs | Indirect hazard ratio (95% interval) | From the bounds as printed | Reads as | What stands in the way |
+| --- | --- | --- | --- | --- | --- |
+| Nivolumab plus relatlimab against nivolumab plus ipilimumab, overall survival (nivolumab) | `relativity-047-os-hr-5y`, `checkmate-067-os-hr-nivo-ipi-vs-nivo-10y` | 0.92 (0.68 to 1.24) | 0.688 to 1.224 | not distinguished | Five years of follow-up against ten. Both overall-survival analyses are descriptive. |
+| Nivolumab plus cabozantinib against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk (sunitinib) | `cm9er-os-hr-ip-2024`, `cm214-os-hr-ip-2026` | 0.94 (0.70 to 1.27) | 0.705 to 1.260 | not distinguished | 44 months of follow-up against 9.3 years. CheckMate 214 excluded brain metastases. IMDC risk was a subgroup in CheckMate 9ER. |
+| Lenvatinib plus pembrolizumab against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk (sunitinib) | `clear-os-hr-ip-2024`, `cm214-os-hr-ip-2026` | 1.07 (0.78 to 1.47) | 0.791 to 1.455 | not distinguished | IMDC risk was a subgroup in CLEAR and not a stratification factor. Crossover differed between the trials. |
+| Abemaciclib against ribociclib, invasive disease-free survival, node-positive (endocrine therapy alone) | `monarche-idfs-hr-itt-2026`, `p46-nat-nodes` | 1.00 (0.82 to 1.21) | 0.823 to 1.205 | not distinguished | Neither result names its comparator in the graph. The endocrine backbones differ. NATALEE's node-positive result is a subgroup. |
+| Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival (placebo) | `combi-ad-rfs-hr-final`, `keynote-054-rfs-hr-7y-2024` | 0.83 (0.63 to 1.08) | 0.641 to 1.064 | not distinguished | COMBI-AD enrolled BRAF V600-mutant disease only; KEYNOTE-054 enrolled any. The graph holds no BRAF-mutant result for KEYNOTE-054. |
+
+"Not distinguished" means the interval contains 1. It does not mean the two treatments are equivalent.

@@ -1,0 +1,72 @@
+{
+  "pmid": "42060297",
+  "reviewedBy": "OpenAI Codex",
+  "groups": {
+    "Placebo plus pembrolizumab and chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo plus pembrolizumab plus chemotherapy",
+      "drugIds": [
+        "pembrolizumab",
+        "pemetrexed",
+        "carboplatin",
+        "cisplatin"
+      ],
+      "evidence": "randomly assigned to receive either tiragolumab plus atezolizumab plus chemotherapy (n = 269) or placebo plus pembrolizumab plus chemotherapy (n = 273)",
+      "note": "The platinum component was either carboplatin or cisplatin."
+    },
+    "Tiragolumab plus atezolizumab and chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "tiragolumab plus atezolizumab plus chemotherapy",
+      "drugIds": [
+        "tiragolumab",
+        "atezolizumab",
+        "pemetrexed",
+        "carboplatin",
+        "cisplatin"
+      ],
+      "evidence": "randomly assigned to receive either tiragolumab plus atezolizumab plus chemotherapy (n = 269) or placebo plus pembrolizumab plus chemotherapy (n = 273)",
+      "note": "The platinum component was either carboplatin or cisplatin."
+    }
+  },
+  "endpoints": {
+    "Fatal adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "grade 5 AEs were reported in 27 of 267 patients (10.1%) (treatment-related, 9 [3.4%]) and 16 of 272 patients (5.9%) (treatment-related, 7 [2.6%]) in each group, respectively."
+    },
+    "Fatal treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "grade 5 AEs were reported in 27 of 267 patients (10.1%) (treatment-related, 9 [3.4%]) and 16 of 272 patients (5.9%) (treatment-related, 7 [2.6%]) in each group, respectively."
+    },
+    "Chemotherapy discontinuation due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs resulting in treatment discontinuation occurred in 61 patients (22.8%) in the tiragolumab plus atezolizumab plus chemotherapy group and 72 patients (26.5%) in the placebo plus pembrolizumab plus chemotherapy group"
+    },
+    "Immunotherapy or placebo discontinuation due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs resulting in treatment discontinuation occurred in 61 patients (22.8%) in the tiragolumab plus atezolizumab plus chemotherapy group and 72 patients (26.5%) in the placebo plus pembrolizumab plus chemotherapy group"
+    },
+    "Dose change or interruption due to an adverse event": {
+      "decision": "none",
+      "note": "The table combines dose changes and interruptions. Neither individual endpoint describes the combined count."
+    },
+    "Chemotherapy dose change or interruption due to an adverse event": {
+      "decision": "none",
+      "note": "The table combines dose changes and interruptions. Neither individual endpoint describes the combined count."
+    },
+    "Immunotherapy or placebo dose change or interruption due to an adverse event": {
+      "decision": "none",
+      "note": "The table combines dose changes and interruptions. Neither individual endpoint describes the combined count."
+    },
+    "Fatal adverse event of special interest": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 5 | 7 (2.6) | 3 (1.1)"
+    }
+  }
+}

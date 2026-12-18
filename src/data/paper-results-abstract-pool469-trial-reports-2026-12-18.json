@@ -1,0 +1,2590 @@
+{
+ "43038178": [
+  {
+   "id": "p469-forte-pfs-medians",
+   "cohort": "p469-forte-r1",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "FORTE, transplant-eligible newly diagnosed multiple myeloma aged 65 years or younger, first randomisation (R1)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "KRd-ASCT",
+     "median": 98
+    },
+    {
+     "group": "KRd12",
+     "median": 70
+    },
+    {
+     "group": "KCd-ASCT",
+     "median": 67
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 99,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "KRd-ASCT significantly increased progression-free survival (PFS, median 98 months) versus KRd12 (median 70 months; HR 0.71, p=0.027) and KCd-ASCT (median 67 months; HR 0.66, p=0.006)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   }
+  },
+  {
+   "id": "p469-forte-pfs-krd-vs-krd12",
+   "cohort": "p469-forte-r1",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "FORTE, transplant-eligible newly diagnosed multiple myeloma aged 65 years or younger, first randomisation (R1)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KRd-ASCT",
+   "referenceGroup": "KRd12",
+   "estimate": 0.71,
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "KRd-ASCT significantly increased progression-free survival (PFS, median 98 months) versus KRd12 (median 70 months; HR 0.71, p=0.027) and KCd-ASCT (median 67 months; HR 0.66, p=0.006)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.027,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-pfs-krd-vs-kcd",
+   "cohort": "p469-forte-r1",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "FORTE, transplant-eligible newly diagnosed multiple myeloma aged 65 years or younger, first randomisation (R1)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KRd-ASCT",
+   "referenceGroup": "KCd-ASCT",
+   "estimate": 0.66,
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "KRd-ASCT significantly increased progression-free survival (PFS, median 98 months) versus KRd12 (median 70 months; HR 0.71, p=0.027) and KCd-ASCT (median 67 months; HR 0.66, p=0.006)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-pfs2-krd-vs-krd12",
+   "cohort": "p469-forte-r1",
+   "endpoint": "Progression-free survival 2 (PFS2)",
+   "endpointType": "clinical",
+   "population": "FORTE, transplant-eligible newly diagnosed multiple myeloma aged 65 years or younger, first randomisation (R1)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KRd-ASCT",
+   "referenceGroup": "KRd12",
+   "estimate": 0.65,
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "A significant benefit in PFS2 was also observed versus both KRd12 (HR 0.65, p=0.02) and KCd-ASCT (HR 0.68, p=0.04)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-pfs2-krd-vs-kcd",
+   "cohort": "p469-forte-r1",
+   "endpoint": "Progression-free survival 2 (PFS2)",
+   "endpointType": "clinical",
+   "population": "FORTE, transplant-eligible newly diagnosed multiple myeloma aged 65 years or younger, first randomisation (R1)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KRd-ASCT",
+   "referenceGroup": "KCd-ASCT",
+   "estimate": 0.68,
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "A significant benefit in PFS2 was also observed versus both KRd12 (HR 0.65, p=0.02) and KCd-ASCT (HR 0.68, p=0.04)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-os-krd-vs-kcd",
+   "cohort": "p469-forte-r1",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "FORTE, transplant-eligible newly diagnosed multiple myeloma aged 65 years or younger, first randomisation (R1)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KRd-ASCT",
+   "referenceGroup": "KCd-ASCT",
+   "estimate": 0.65,
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "in terms of overall survival (OS) versus KCd-ASCT (8-year OS: 76% vs 68%; HR 0.65, p=0.04)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-os-8y",
+   "cohort": "p469-forte-r1",
+   "endpoint": "Overall survival at 8 years",
+   "endpointType": "clinical",
+   "population": "FORTE, transplant-eligible newly diagnosed multiple myeloma aged 65 years or younger, first randomisation (R1)",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 8,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "KRd-ASCT",
+     "percent": 76
+    },
+    {
+     "group": "KCd-ASCT",
+     "percent": 68
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "in terms of overall survival (OS) versus KCd-ASCT (8-year OS: 76% vs 68%; HR 0.65, p=0.04)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   }
+  },
+  {
+   "id": "p469-forte-maint-pfs-kr-vs-r",
+   "cohort": "p469-forte-r2",
+   "endpoint": "Progression-free survival with maintenance",
+   "endpointType": "clinical",
+   "population": "FORTE, eligible patients at the second randomisation (R2) to maintenance",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KR (carfilzomib plus lenalidomide)",
+   "referenceGroup": "R (lenalidomide alone)",
+   "estimate": 0.67,
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "KR maintenance significantly improved PFS versus R (HR 0.67, p=0.02)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-maint-mrd-duration",
+   "cohort": "p469-forte-r2",
+   "endpoint": "Duration of measurable residual disease (MRD) negativity",
+   "endpointType": "clinical",
+   "population": "FORTE, eligible patients at the second randomisation (R2) to maintenance",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "KR (carfilzomib plus lenalidomide)",
+     "median": 50.5
+    },
+    {
+     "group": "R (lenalidomide alone)",
+     "median": 38
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "Median duration of MRD negativity was 50.5 months in KR vs. 38 months in R arm."
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   }
+  },
+  {
+   "id": "p469-forte-maint-pfs-mrd-negative",
+   "cohort": "p469-forte-r2",
+   "endpoint": "Progression-free survival with maintenance, MRD-negative patients",
+   "endpointType": "clinical",
+   "population": "FORTE, eligible patients at the second randomisation (R2) to maintenance",
+   "groupBasis": "observed-outcome",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KR (carfilzomib plus lenalidomide)",
+   "referenceGroup": "R (lenalidomide alone)",
+   "estimate": 0.6,
+   "subgroup": {
+    "definition": "MRD-negative patients",
+    "basis": "observed-outcome",
+    "containedIn": "p469-forte-r2"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "MRD-negative patients had significantly prolonged PFS with KR (HR 0.60, p=0.031)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.031,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-maint-pfs-mrd-positive",
+   "cohort": "p469-forte-r2",
+   "endpoint": "Progression-free survival with maintenance, MRD-positive patients",
+   "endpointType": "clinical",
+   "population": "FORTE, eligible patients at the second randomisation (R2) to maintenance",
+   "groupBasis": "observed-outcome",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "KR (carfilzomib plus lenalidomide)",
+   "referenceGroup": "R (lenalidomide alone)",
+   "estimate": 0.46,
+   "subgroup": {
+    "definition": "MRD-positive patients",
+    "basis": "observed-outcome",
+    "containedIn": "p469-forte-r2"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "MRD-positive patients benefited from KR mainly during carfilzomib therapy (HR 0.46, p=0.05)"
+   },
+   "context": {
+    "text": "With extended follow-up (median 99 months from R1 and 85 months from R2)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-forte-second-primary",
+   "cohort": "p469-forte-all",
+   "endpoint": "Cumulative incidence of second primary malignancies",
+   "endpointType": "safety",
+   "population": "FORTE patients, population not specified in the abstract",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "FORTE patients",
+     "percent": 6
+    }
+   ],
+   "assessment": "Cumulative incidence, time window not stated in the abstract",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038178/",
+    "text": "The cumulative incidence of second primary malignancies was 6%."
+   }
+  }
+ ],
+ "43038173": [
+  {
+   "id": "p469-etentamig-orr",
+   "cohort": "p469-etentamig-pooled",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "population": "Adults with relapsed/refractory multiple myeloma, triple-class exposure and 3 or more prior lines of therapy, pooled etentamig phase 1 and phase 1b Arm A (n=146)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Etentamig",
+     "percent": 66,
+     "denominator": 146
+    }
+   ],
+   "assessment": "Response during follow-up, assessment criteria not stated in the abstract",
+   "analysisUnit": "patients",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038173/",
+    "text": "Objective responses and ≥ very good partial responses occurred in 66% and 54% of patients."
+   },
+   "context": {
+    "text": "Among 146 patients (median age: 68 years; median [range] prior LoT: 4 [3-23]), median follow-up was 13 months (range: 1-48)."
+   }
+  },
+  {
+   "id": "p469-etentamig-vgpr",
+   "cohort": "p469-etentamig-pooled",
+   "endpoint": "Very good partial response or better",
+   "endpointType": "clinical",
+   "population": "Adults with relapsed/refractory multiple myeloma, triple-class exposure and 3 or more prior lines of therapy, pooled etentamig phase 1 and phase 1b Arm A (n=146)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Etentamig",
+     "percent": 54,
+     "denominator": 146
+    }
+   ],
+   "assessment": "Response during follow-up, assessment criteria not stated in the abstract",
+   "analysisUnit": "patients",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038173/",
+    "text": "Objective responses and ≥ very good partial responses occurred in 66% and 54% of patients."
+   },
+   "context": {
+    "text": "Among 146 patients (median age: 68 years; median [range] prior LoT: 4 [3-23]), median follow-up was 13 months (range: 1-48)."
+   }
+  },
+  {
+   "id": "p469-etentamig-dor",
+   "cohort": "p469-etentamig-pooled",
+   "endpoint": "Duration of response",
+   "endpointType": "clinical",
+   "population": "Adults with relapsed/refractory multiple myeloma, triple-class exposure and 3 or more prior lines of therapy, pooled etentamig phase 1 and phase 1b Arm A (n=146)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Etentamig",
+     "median": "not-reached"
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038173/",
+    "text": "Median duration of response and progression-free survival were not reached."
+   },
+   "context": {
+    "text": "Among 146 patients (median age: 68 years; median [range] prior LoT: 4 [3-23]), median follow-up was 13 months (range: 1-48)."
+   }
+  },
+  {
+   "id": "p469-etentamig-pfs",
+   "cohort": "p469-etentamig-pooled",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "Adults with relapsed/refractory multiple myeloma, triple-class exposure and 3 or more prior lines of therapy, pooled etentamig phase 1 and phase 1b Arm A (n=146)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Etentamig",
+     "median": "not-reached"
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038173/",
+    "text": "Median duration of response and progression-free survival were not reached."
+   },
+   "context": {
+    "text": "Among 146 patients (median age: 68 years; median [range] prior LoT: 4 [3-23]), median follow-up was 13 months (range: 1-48)."
+   }
+  },
+  {
+   "id": "p469-etentamig-neutropenia-g34",
+   "cohort": "p469-etentamig-pooled",
+   "endpoint": "Grade 3 or 4 neutropenia",
+   "endpointType": "safety",
+   "population": "Adults with relapsed/refractory multiple myeloma, triple-class exposure and 3 or more prior lines of therapy, pooled etentamig phase 1 and phase 1b Arm A (n=146)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Etentamig",
+     "percent": 38,
+     "denominator": 146
+    }
+   ],
+   "assessment": "Adverse events in the pooled data, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038173/",
+    "text": "Pooled data suggest etentamig has a manageable safety profile, with Grade 3/4 neutropenia and infection occurring in 38% and 23% of patients."
+   },
+   "context": {
+    "text": "Among 146 patients (median age: 68 years; median [range] prior LoT: 4 [3-23]), median follow-up was 13 months (range: 1-48)."
+   }
+  },
+  {
+   "id": "p469-etentamig-infection-g34",
+   "cohort": "p469-etentamig-pooled",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "Adults with relapsed/refractory multiple myeloma, triple-class exposure and 3 or more prior lines of therapy, pooled etentamig phase 1 and phase 1b Arm A (n=146)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Etentamig",
+     "percent": 23,
+     "denominator": 146
+    }
+   ],
+   "assessment": "Adverse events in the pooled data, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038173/",
+    "text": "Pooled data suggest etentamig has a manageable safety profile, with Grade 3/4 neutropenia and infection occurring in 38% and 23% of patients."
+   },
+   "context": {
+    "text": "Among 146 patients (median age: 68 years; median [range] prior LoT: 4 [3-23]), median follow-up was 13 months (range: 1-48)."
+   }
+  },
+  {
+   "id": "p469-etentamig-crs",
+   "cohort": "p469-etentamig-1b-arm-a",
+   "endpoint": "Cytokine release syndrome, any grade",
+   "endpointType": "safety",
+   "population": "Phase 1b Arm A of the etentamig study, relapsed/refractory multiple myeloma (n=23)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Etentamig with modified dexamethasone premedication and 1 step-up dose",
+     "percent": 30,
+     "denominator": 23
+    }
+   ],
+   "assessment": "Cytokine release syndrome, window not stated in the abstract",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43038173/",
+    "text": "In phase 1b Arm A (n=23), overall CRS incidence was 30% (26% Grade 1; 4% Grade 2) with modified dexamethasone premedication and 1 SUD"
+   }
+  }
+ ],
+ "42731759": [
+  {
+   "id": "p469-open-longitudinal-shift",
+   "cohort": "p469-open-trial",
+   "endpoint": "Inter-fraction setup shift in the longitudinal axis",
+   "endpointType": "clinical",
+   "population": "Non-claustrophobic patients receiving radical head and neck radiotherapy, randomised to closed 5-point mask without SGRT, SGRT-supported open 3-point mask or SGRT-supported open 5-point mask",
+   "groupBasis": "assigned-treatment",
+   "kind": "comparison-test",
+   "groups": [
+    "Closed 5-point mask without SGRT (Arm A)",
+    "Open 3-point mask with SGRT (Arm B)",
+    "Open 5-point mask with SGRT (Arm C)"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "direction": "Arm A had larger shifts than both open-mask arms",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42731759/",
+    "text": "Significant differences in inter‑fraction motion were observed only in the longitudinal axis, where the closed‑mask cohort (Arm A) demonstrated larger shifts compared with both open‑mask arms (P < 0.001)."
+   },
+   "context": {
+    "text": "Two hundred and thirty patients were randomised from January 2024 to May 2025."
+   }
+  },
+  {
+   "id": "p469-open-patient-experience",
+   "cohort": "p469-open-trial",
+   "endpoint": "Patient experience metrics at treatment completion, including tolerability, overall experience and distress",
+   "endpointType": "patient-reported",
+   "population": "Non-claustrophobic patients receiving radical head and neck radiotherapy, randomised to closed 5-point mask without SGRT, SGRT-supported open 3-point mask or SGRT-supported open 5-point mask",
+   "groupBasis": "assigned-treatment",
+   "kind": "comparison-test",
+   "groups": [
+    "Open 3-point mask with SGRT (Arm B)",
+    "Open 5-point mask with SGRT (Arm C)",
+    "Closed 5-point mask without SGRT (Arm A)"
+   ],
+   "referenceGroup": "Closed 5-point mask without SGRT (Arm A)",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than"
+   },
+   "direction": "Both open-mask arms were more favourable than closed masks",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42731759/",
+    "text": "At treatment completion patient experience metrics, including tolerability, overall experience and distress, were significantly more favourable for both open-mask cohorts compared to closed masks (p < 0.01)."
+   },
+   "context": {
+    "text": "Two hundred and thirty patients were randomised from January 2024 to May 2025."
+   }
+  }
+ ],
+ "42727044": [
+  {
+   "id": "p469-tb-pfs-hr",
+   "cohort": "p469-tb-t-dm1",
+   "endpoint": "Progression-free survival by blinded independent central review",
+   "endpointType": "clinical",
+   "population": "Adults with HER2-positive unresectable or metastatic breast cancer who had received prior trastuzumab and a taxane, randomised 1:1 to trastuzumab botidotin or trastuzumab emtansine (n=365)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trastuzumab botidotin",
+   "referenceGroup": "Trastuzumab emtansine",
+   "estimate": 0.39,
+   "nAnalysed": 365,
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 14.9,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42727044/",
+    "text": "At data cutoff (median follow-up, 14.9 months), trastuzumab botidotin resulted in longer PFS than trastuzumab emtansine (median, 11.1 v 4.4 months; hazard ratio [HR], 0.39 [95% CI, 0.30 to 0.51]; nominal P < .0001)."
+   },
+   "context": {
+    "text": "Between July 18, 2023, and April 26, 2024, 365 patients were randomly assigned to trastuzumab botidotin (n = 182) or trastuzumab emtansine (n = 183)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.51
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-tb-pfs-medians",
+   "cohort": "p469-tb-t-dm1",
+   "endpoint": "Progression-free survival by blinded independent central review",
+   "endpointType": "clinical",
+   "population": "Adults with HER2-positive unresectable or metastatic breast cancer who had received prior trastuzumab and a taxane, randomised 1:1 to trastuzumab botidotin or trastuzumab emtansine (n=365)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab botidotin",
+     "median": 11.1,
+     "n": 182
+    },
+    {
+     "group": "Trastuzumab emtansine",
+     "median": 4.4,
+     "n": 183
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 14.9,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42727044/",
+    "text": "At data cutoff (median follow-up, 14.9 months), trastuzumab botidotin resulted in longer PFS than trastuzumab emtansine (median, 11.1 v 4.4 months; hazard ratio [HR], 0.39 [95% CI, 0.30 to 0.51]; nominal P < .0001)."
+   },
+   "context": {
+    "text": "Between July 18, 2023, and April 26, 2024, 365 patients were randomly assigned to trastuzumab botidotin (n = 182) or trastuzumab emtansine (n = 183)."
+   }
+  },
+  {
+   "id": "p469-tb-orr",
+   "cohort": "p469-tb-t-dm1",
+   "endpoint": "Objective response rate",
+   "endpointType": "clinical",
+   "population": "Adults with HER2-positive unresectable or metastatic breast cancer who had received prior trastuzumab and a taxane, randomised 1:1 to trastuzumab botidotin or trastuzumab emtansine (n=365)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Trastuzumab botidotin",
+     "percent": 76.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.1,
+      "upper": 82.8
+     }
+    },
+    {
+     "group": "Trastuzumab emtansine",
+     "percent": 53.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45.5,
+      "upper": 60.4
+     }
+    }
+   ],
+   "assessment": "Objective response at the final analysis data cutoff, response criteria not stated in the abstract",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42727044/",
+    "text": "The objective response rate was 76.9% (95% CI, 70.1 to 82.8) with trastuzumab botidotin and 53.0% (95% CI, 45.5 to 60.4) with trastuzumab emtansine."
+   },
+   "context": {
+    "text": "Between July 18, 2023, and April 26, 2024, 365 patients were randomly assigned to trastuzumab botidotin (n = 182) or trastuzumab emtansine (n = 183)."
+   }
+  },
+  {
+   "id": "p469-tb-os-hr",
+   "cohort": "p469-tb-t-dm1",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Adults with HER2-positive unresectable or metastatic breast cancer who had received prior trastuzumab and a taxane, randomised 1:1 to trastuzumab botidotin or trastuzumab emtansine (n=365)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Trastuzumab botidotin",
+   "referenceGroup": "Trastuzumab emtansine",
+   "estimate": 0.62,
+   "nAnalysed": 365,
+   "maturity": {
+    "final": false,
+    "note": "The abstract calls the overall survival data immature, with medians not reached in either group."
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42727044/",
+    "text": "Overall survival data were immature (medians not reached in either group; HR, 0.62 [95% CI, 0.38 to 1.03])."
+   },
+   "context": {
+    "text": "Between July 18, 2023, and April 26, 2024, 365 patients were randomly assigned to trastuzumab botidotin (n = 182) or trastuzumab emtansine (n = 183)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 1.03
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-tb-teae-g3",
+   "cohort": "p469-tb-t-dm1",
+   "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+   "endpointType": "safety",
+   "population": "Adults with HER2-positive unresectable or metastatic breast cancer who had received prior trastuzumab and a taxane, randomised 1:1 to trastuzumab botidotin or trastuzumab emtansine (n=365)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Trastuzumab botidotin",
+     "numerator": 127,
+     "percent": 69.8
+    },
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 116,
+     "percent": 63.7
+    }
+   ],
+   "assessment": "Treatment-emergent adverse events, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42727044/",
+    "text": "Grade ≥3 treatment-emergent adverse events occurred in 127 (69.8%) and 116 (63.7%) patients in each group, respectively."
+   },
+   "context": {
+    "text": "Between July 18, 2023, and April 26, 2024, 365 patients were randomly assigned to trastuzumab botidotin (n = 182) or trastuzumab emtansine (n = 183)."
+   }
+  }
+ ],
+ "42636833": [
+  {
+   "id": "p469-harmoni-pfs-hr",
+   "cohort": "p469-harmoni",
+   "endpoint": "Progression-free survival by blinded independent radiology review committee",
+   "endpointType": "clinical",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ivonescimab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.52,
+   "nAnalysed": 345,
+   "nEvents": 275,
+   "analysis": "co-primary",
+   "followUp": {
+    "statistic": "median",
+    "value": 22.3,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 21.5,
+     "upper": 23.0
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "Median progression-free survival was 6·8 months (95% CI 5·7-7·1) in the ivonescimab plus chemotherapy group versus 4·4 months (4·1-5·5) in the placebo plus chemotherapy group (hazard ratio [HR] 0·52; 95% CI 0·41-0·66; p<0·0001)."
+   },
+   "context": {
+    "text": "At a median follow-up of 22·3 months (95% CI 21·5-23·0), 275 progression or death events had occurred in 345 patients (129 events among 172 patients in the ivonescimab plus chemotherapy group and 146 events among 173 patients in the placebo plus chemotherapy group)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.66
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-harmoni-pfs-medians",
+   "cohort": "p469-harmoni",
+   "endpoint": "Progression-free survival by blinded independent radiology review committee",
+   "endpointType": "clinical",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "median": 6.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.7,
+      "upper": 7.1
+     },
+     "n": 172
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 4.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 5.5
+     },
+     "n": 173
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "co-primary",
+   "nEvents": 275,
+   "followUp": {
+    "statistic": "median",
+    "value": 22.3,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 21.5,
+     "upper": 23.0
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "Median progression-free survival was 6·8 months (95% CI 5·7-7·1) in the ivonescimab plus chemotherapy group versus 4·4 months (4·1-5·5) in the placebo plus chemotherapy group (hazard ratio [HR] 0·52; 95% CI 0·41-0·66; p<0·0001)."
+   },
+   "context": {
+    "text": "At a median follow-up of 22·3 months (95% CI 21·5-23·0), 275 progression or death events had occurred in 345 patients (129 events among 172 patients in the ivonescimab plus chemotherapy group and 146 events among 173 patients in the placebo plus chemotherapy group)."
+   }
+  },
+  {
+   "id": "p469-harmoni-os-hr",
+   "cohort": "p469-harmoni",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ivonescimab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.79,
+   "nAnalysed": 438,
+   "nEvents": 262,
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 29.7,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 27.7,
+     "upper": 31.0
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "Median overall survival was 16·8 months (14·3-19·0) in the ivonescimab plus chemotherapy group versus 14·0 months (12·8-15·7) in the placebo plus chemotherapy group (HR 0·79; 0·62-1·01)."
+   },
+   "context": {
+    "text": "At a median follow-up of 29·7 months (95% CI 27·7-31·0), 262 deaths occurred in 438 patients (122 in the ivonescimab plus chemotherapy group and 140 in the placebo plus chemotherapy group)."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 1.01
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-harmoni-os-medians",
+   "cohort": "p469-harmoni",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "median": 16.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.3,
+      "upper": 19.0
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 14.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.8,
+      "upper": 15.7
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "co-primary",
+   "nEvents": 262,
+   "followUp": {
+    "statistic": "median",
+    "value": 29.7,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 27.7,
+     "upper": 31.0
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "Median overall survival was 16·8 months (14·3-19·0) in the ivonescimab plus chemotherapy group versus 14·0 months (12·8-15·7) in the placebo plus chemotherapy group (HR 0·79; 0·62-1·01)."
+   },
+   "context": {
+    "text": "At a median follow-up of 29·7 months (95% CI 27·7-31·0), 262 deaths occurred in 438 patients (122 in the ivonescimab plus chemotherapy group and 140 in the placebo plus chemotherapy group)."
+   }
+  },
+  {
+   "id": "p469-harmoni-neutrophil-g34",
+   "cohort": "p469-harmoni",
+   "endpoint": "Grade 3 or 4 decreased neutrophil count, treatment-related",
+   "endpointType": "safety",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 42,
+     "denominator": 218,
+     "percent": 19
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 36,
+     "denominator": 218,
+     "percent": 17
+    }
+   ],
+   "assessment": "Grade 3 to 4 treatment-related adverse events in patients who received at least one dose",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "The most common grade 3-4 treatment-related adverse events in the ivonescimab plus chemotherapy versus the placebo plus chemotherapy group were decreased neutrophil count (42 [19%] of 218 vs 36 [17%] of 218), decreased white blood cell count (28 [13%] vs 24 [11%]), decreased platelet count (27 [12%] vs 14 [6%]), and anaemia (22 [10%] vs 27 [12%])."
+   }
+  },
+  {
+   "id": "p469-harmoni-wbc-g34",
+   "cohort": "p469-harmoni",
+   "endpoint": "Grade 3 or 4 decreased white blood cell count, treatment-related",
+   "endpointType": "safety",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 28,
+     "percent": 13
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 24,
+     "percent": 11
+    }
+   ],
+   "assessment": "Grade 3 to 4 treatment-related adverse events in patients who received at least one dose",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "The most common grade 3-4 treatment-related adverse events in the ivonescimab plus chemotherapy versus the placebo plus chemotherapy group were decreased neutrophil count (42 [19%] of 218 vs 36 [17%] of 218), decreased white blood cell count (28 [13%] vs 24 [11%]), decreased platelet count (27 [12%] vs 14 [6%]), and anaemia (22 [10%] vs 27 [12%])."
+   }
+  },
+  {
+   "id": "p469-harmoni-platelet-g34",
+   "cohort": "p469-harmoni",
+   "endpoint": "Grade 3 or 4 decreased platelet count, treatment-related",
+   "endpointType": "safety",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 27,
+     "percent": 12
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 14,
+     "percent": 6
+    }
+   ],
+   "assessment": "Grade 3 to 4 treatment-related adverse events in patients who received at least one dose",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "The most common grade 3-4 treatment-related adverse events in the ivonescimab plus chemotherapy versus the placebo plus chemotherapy group were decreased neutrophil count (42 [19%] of 218 vs 36 [17%] of 218), decreased white blood cell count (28 [13%] vs 24 [11%]), decreased platelet count (27 [12%] vs 14 [6%]), and anaemia (22 [10%] vs 27 [12%])."
+   }
+  },
+  {
+   "id": "p469-harmoni-anaemia-g34",
+   "cohort": "p469-harmoni",
+   "endpoint": "Grade 3 or 4 anaemia, treatment-related",
+   "endpointType": "safety",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 22,
+     "percent": 10
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 27,
+     "percent": 12
+    }
+   ],
+   "assessment": "Grade 3 to 4 treatment-related adverse events in patients who received at least one dose",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "The most common grade 3-4 treatment-related adverse events in the ivonescimab plus chemotherapy versus the placebo plus chemotherapy group were decreased neutrophil count (42 [19%] of 218 vs 36 [17%] of 218), decreased white blood cell count (28 [13%] vs 24 [11%]), decreased platelet count (27 [12%] vs 14 [6%]), and anaemia (22 [10%] vs 27 [12%])."
+   }
+  },
+  {
+   "id": "p469-harmoni-serious-trae",
+   "cohort": "p469-harmoni",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 61,
+     "percent": 28
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 33,
+     "percent": 15
+    }
+   ],
+   "assessment": "Serious treatment-related adverse events in patients who received at least one dose",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "Serious treatment-related adverse events occurred in 61 (28%) patients in the ivonescimab plus chemotherapy group and 33 (15%) patients in the placebo plus chemotherapy group."
+   }
+  }
+ ],
+ "42612509": [
+  {
+   "id": "p469-ocean2-corr-main",
+   "cohort": "p469-ocean2",
+   "endpoint": "Confirmed objective response rate by independent central review, main analysis",
+   "endpointType": "clinical",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "percent": 59,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45,
+      "upper": 72
+     }
+    }
+   ],
+   "assessment": "Confirmed response by independent central review, main analysis of the pivotal part",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "In the main analysis, cORR-ICRwas59% (95%CI 45-72)."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-corr-adhoc",
+   "cohort": "p469-ocean2",
+   "endpoint": "Confirmed objective response rate by independent central review, later ad hoc analysis",
+   "endpointType": "clinical",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 47,
+      "upper": 74
+     }
+    }
+   ],
+   "assessment": "Confirmed response by independent central review, later ad hoc analysis",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "At a later ad hoc analysis, cORR-ICR was 61% (95%CI 47-74), disease control rate 87% (95%CI 75-95)."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-dcr-adhoc",
+   "cohort": "p469-ocean2",
+   "endpoint": "Disease control rate, later ad hoc analysis",
+   "endpointType": "clinical",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "percent": 87,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75,
+      "upper": 95
+     }
+    }
+   ],
+   "assessment": "Disease control, later ad hoc analysis, criteria not stated in the abstract",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "At a later ad hoc analysis, cORR-ICR was 61% (95%CI 47-74), disease control rate 87% (95%CI 75-95)."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-pfs",
+   "cohort": "p469-ocean2",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "median": 13.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.5,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "Medians (95%CI) were, time-to-response 1.8 months, duration of response 17.5 months, progression-free survival 13.8 months (7.5-not estimable), overall survival 27.9 months (14.7-30.0)."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-os",
+   "cohort": "p469-ocean2",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "median": 27.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.7,
+      "upper": 30.0
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "Medians (95%CI) were, time-to-response 1.8 months, duration of response 17.5 months, progression-free survival 13.8 months (7.5-not estimable), overall survival 27.9 months (14.7-30.0)."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-teae-g3",
+   "cohort": "p469-ocean2",
+   "endpoint": "Any grade 3 or higher treatment-emergent adverse event",
+   "endpointType": "safety",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "percent": 55.6
+    }
+   ],
+   "assessment": "Treatment-emergent adverse events, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "98.4% of participants experienced ≥1 treatment-related TEAE, and 55.6% had any Grade ≥3 TEAE."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-discontinuation",
+   "cohort": "p469-ocean2",
+   "endpoint": "Discontinuation of any drug because of adverse events",
+   "endpointType": "safety",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "numerator": 9,
+     "denominator": 63,
+     "percent": 14.3
+    }
+   ],
+   "assessment": "Discontinuation of any drug because of adverse events, window not stated in the abstract",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "Nine (14.3%) participants discontinued any drug due to adverse events."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  }
+ ],
+ "42587052": [
+  {
+   "id": "p469-ivo-tnbc-orr",
+   "cohort": "p469-ivo-tnbc",
+   "endpoint": "Objective response rate per RECIST v.1.1, investigator-assessed",
+   "endpointType": "clinical",
+   "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "percent": 80.0,
+     "denominator": 35,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 63.1,
+      "upper": 91.6
+     }
+    }
+   ],
+   "assessment": "Investigator-assessed response per RECIST v.1.1 in patients evaluable for efficacy",
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
+    "text": "Of the 35 patients evaluable for treatment efficacy, the objective response rate was 80.0% (95% confidence interval: 63.1-91.6), including 2 (5.7%) complete responses and 26 (74.3%) partial responses."
+   }
+  },
+  {
+   "id": "p469-ivo-tnbc-cr",
+   "cohort": "p469-ivo-tnbc",
+   "endpoint": "Complete response",
+   "endpointType": "clinical",
+   "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 2,
+     "denominator": 35,
+     "percent": 5.7
+    }
+   ],
+   "assessment": "Investigator-assessed response per RECIST v.1.1 in patients evaluable for efficacy",
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
+    "text": "Of the 35 patients evaluable for treatment efficacy, the objective response rate was 80.0% (95% confidence interval: 63.1-91.6), including 2 (5.7%) complete responses and 26 (74.3%) partial responses."
+   }
+  },
+  {
+   "id": "p469-ivo-tnbc-pr",
+   "cohort": "p469-ivo-tnbc",
+   "endpoint": "Partial response",
+   "endpointType": "clinical",
+   "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 26,
+     "denominator": 35,
+     "percent": 74.3
+    }
+   ],
+   "assessment": "Investigator-assessed response per RECIST v.1.1 in patients evaluable for efficacy",
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
+    "text": "Of the 35 patients evaluable for treatment efficacy, the objective response rate was 80.0% (95% confidence interval: 63.1-91.6), including 2 (5.7%) complete responses and 26 (74.3%) partial responses."
+   }
+  },
+  {
+   "id": "p469-ivo-tnbc-trae-g3",
+   "cohort": "p469-ivo-tnbc",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 21,
+     "denominator": 36,
+     "percent": 58.3
+    }
+   ],
+   "assessment": "Treatment-related adverse events, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
+    "text": "Grade ≥3 treatment-related adverse events were reported in 21 (58.3%) patients."
+   },
+   "context": {
+    "text": "A total of 36 patients were enrolled."
+   }
+  },
+  {
+   "id": "p469-ivo-tnbc-irae",
+   "cohort": "p469-ivo-tnbc",
+   "endpoint": "Immune-related adverse events, any grade",
+   "endpointType": "safety",
+   "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 15,
+     "denominator": 36,
+     "percent": 41.7
+    }
+   ],
+   "assessment": "Immune-related adverse events, window not stated in the abstract",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
+    "text": "Immune-related adverse events occurred in 15 (41.7%) patients, with grade ≥3 events in 4 (11.1%) patients."
+   },
+   "context": {
+    "text": "A total of 36 patients were enrolled."
+   }
+  },
+  {
+   "id": "p469-ivo-tnbc-irae-g3",
+   "cohort": "p469-ivo-tnbc",
+   "endpoint": "Grade 3 or higher immune-related adverse events",
+   "endpointType": "safety",
+   "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 4,
+     "denominator": 36,
+     "percent": 11.1
+    }
+   ],
+   "assessment": "Immune-related adverse events, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
+    "text": "Immune-related adverse events occurred in 15 (41.7%) patients, with grade ≥3 events in 4 (11.1%) patients."
+   },
+   "context": {
+    "text": "A total of 36 patients were enrolled."
+   }
+  }
+ ],
+ "42586872": [
+  {
+   "id": "p469-aranote-rpfs-high-volume",
+   "cohort": "p469-aranote",
+   "endpoint": "Radiologic progression-free survival, high-volume disease (CHAARTED criteria)",
+   "endpointType": "clinical",
+   "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, high-volume disease (CHAARTED criteria)",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Darolutamide plus ADT",
+   "referenceGroup": "Placebo plus ADT",
+   "estimate": 0.6,
+   "nAnalysed": 472,
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "high-volume disease (CHAARTED criteria)",
+    "basis": "measured-characteristic",
+    "containedIn": "p469-aranote"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586872/",
+    "text": "Darolutamide consistently reduced the rPFS (HV: 40% [hazard ratio, 0.60; 95% confidence interval, 0.44 to 0.80]; LV: 70% [0.30; 0.15 to 0.60]; HR: 39% [0.61; 0.44 to 0.86]; LR: 60% [0.40; 0.25 to 0.62])"
+   },
+   "context": {
+    "text": "Of 669 patients, 472 had HV disease, 197 had low-volume (LV) disease, 400 had HR disease, and 269 had low-risk (LR) disease; baseline characteristics were generally balanced."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.8
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-aranote-rpfs-low-volume",
+   "cohort": "p469-aranote",
+   "endpoint": "Radiologic progression-free survival, low-volume disease (CHAARTED criteria)",
+   "endpointType": "clinical",
+   "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, low-volume disease (CHAARTED criteria)",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Darolutamide plus ADT",
+   "referenceGroup": "Placebo plus ADT",
+   "estimate": 0.3,
+   "nAnalysed": 197,
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "low-volume disease (CHAARTED criteria)",
+    "basis": "measured-characteristic",
+    "containedIn": "p469-aranote"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586872/",
+    "text": "Darolutamide consistently reduced the rPFS (HV: 40% [hazard ratio, 0.60; 95% confidence interval, 0.44 to 0.80]; LV: 70% [0.30; 0.15 to 0.60]; HR: 39% [0.61; 0.44 to 0.86]; LR: 60% [0.40; 0.25 to 0.62])"
+   },
+   "context": {
+    "text": "Of 669 patients, 472 had HV disease, 197 had low-volume (LV) disease, 400 had HR disease, and 269 had low-risk (LR) disease; baseline characteristics were generally balanced."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.6
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-aranote-rpfs-high-risk",
+   "cohort": "p469-aranote",
+   "endpoint": "Radiologic progression-free survival, high-risk disease (LATITUDE criteria)",
+   "endpointType": "clinical",
+   "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, high-risk disease (LATITUDE criteria)",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Darolutamide plus ADT",
+   "referenceGroup": "Placebo plus ADT",
+   "estimate": 0.61,
+   "nAnalysed": 400,
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "high-risk disease (LATITUDE criteria)",
+    "basis": "measured-characteristic",
+    "containedIn": "p469-aranote"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586872/",
+    "text": "Darolutamide consistently reduced the rPFS (HV: 40% [hazard ratio, 0.60; 95% confidence interval, 0.44 to 0.80]; LV: 70% [0.30; 0.15 to 0.60]; HR: 39% [0.61; 0.44 to 0.86]; LR: 60% [0.40; 0.25 to 0.62])"
+   },
+   "context": {
+    "text": "Of 669 patients, 472 had HV disease, 197 had low-volume (LV) disease, 400 had HR disease, and 269 had low-risk (LR) disease; baseline characteristics were generally balanced."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.86
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-aranote-rpfs-low-risk",
+   "cohort": "p469-aranote",
+   "endpoint": "Radiologic progression-free survival, low-risk disease (LATITUDE criteria)",
+   "endpointType": "clinical",
+   "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, low-risk disease (LATITUDE criteria)",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Darolutamide plus ADT",
+   "referenceGroup": "Placebo plus ADT",
+   "estimate": 0.4,
+   "nAnalysed": 269,
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "low-risk disease (LATITUDE criteria)",
+    "basis": "measured-characteristic",
+    "containedIn": "p469-aranote"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586872/",
+    "text": "Darolutamide consistently reduced the rPFS (HV: 40% [hazard ratio, 0.60; 95% confidence interval, 0.44 to 0.80]; LV: 70% [0.30; 0.15 to 0.60]; HR: 39% [0.61; 0.44 to 0.86]; LR: 60% [0.40; 0.25 to 0.62])"
+   },
+   "context": {
+    "text": "Of 669 patients, 472 had HV disease, 197 had low-volume (LV) disease, 400 had HR disease, and 269 had low-risk (LR) disease; baseline characteristics were generally balanced."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.25,
+    "upper": 0.62
+   },
+   "timeOrigin": "not-stated"
+  }
+ ],
+ "42586114": [
+  {
+   "id": "p469-ls011-pfs-hr",
+   "cohort": "p469-litespark011",
+   "endpoint": "Progression-free survival by masked independent central review",
+   "endpointType": "clinical",
+   "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Belzutifan plus lenvatinib",
+   "referenceGroup": "Cabozantinib",
+   "estimate": 0.7,
+   "nAnalysed": 747,
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 29.0,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 23.7,
+     "upper": 34.9
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
+    "text": "progression-free survival was significantly longer in the belzutifan-lenvatinib group compared with the cabozantinib group (median 14·8 months [95% CI 11·2-16·6] vs 10·7 months [9·2-11·1]; hazard ratio [HR] 0·70 [95% CI 0·59-0·84]; one-sided p<0·0001)"
+   },
+   "context": {
+    "text": "Between March 5, 2021, and Sept 1, 2023, 955 individuals were screened for eligibility, 747 of whom were randomly assigned to belzutifan-lenvatinib (n=371) or cabozantinib (n=376). 565 (76%) participants were male and 182 (24%) were female; 651 (87%) were White (table 1). At second interim analysis (data cutoff April 9, 2025; median follow-up 29·0 months [IQR 23·7-34·9])"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 0.84
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-ls011-pfs-medians",
+   "cohort": "p469-litespark011",
+   "endpoint": "Progression-free survival by masked independent central review",
+   "endpointType": "clinical",
+   "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Belzutifan plus lenvatinib",
+     "median": 14.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.2,
+      "upper": 16.6
+     },
+     "n": 371
+    },
+    {
+     "group": "Cabozantinib",
+     "median": 10.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.2,
+      "upper": 11.1
+     },
+     "n": 376
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 29.0,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 23.7,
+     "upper": 34.9
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
+    "text": "progression-free survival was significantly longer in the belzutifan-lenvatinib group compared with the cabozantinib group (median 14·8 months [95% CI 11·2-16·6] vs 10·7 months [9·2-11·1]; hazard ratio [HR] 0·70 [95% CI 0·59-0·84]; one-sided p<0·0001)"
+   },
+   "context": {
+    "text": "Between March 5, 2021, and Sept 1, 2023, 955 individuals were screened for eligibility, 747 of whom were randomly assigned to belzutifan-lenvatinib (n=371) or cabozantinib (n=376). 565 (76%) participants were male and 182 (24%) were female; 651 (87%) were White (table 1). At second interim analysis (data cutoff April 9, 2025; median follow-up 29·0 months [IQR 23·7-34·9])"
+   }
+  },
+  {
+   "id": "p469-ls011-os-hr",
+   "cohort": "p469-litespark011",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Belzutifan plus lenvatinib",
+   "referenceGroup": "Cabozantinib",
+   "estimate": 0.85,
+   "nAnalysed": 747,
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 29.0,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 23.7,
+     "upper": 34.9
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
+    "text": "Overall survival was not significantly different between the groups (median 34·9 months [95% CI 27·5-not reached] vs 27·6 months [24·0-31·4]; HR 0·85 [95% CI 0·68-1·05]; one-sided p=0·061)."
+   },
+   "context": {
+    "text": "Between March 5, 2021, and Sept 1, 2023, 955 individuals were screened for eligibility, 747 of whom were randomly assigned to belzutifan-lenvatinib (n=371) or cabozantinib (n=376). 565 (76%) participants were male and 182 (24%) were female; 651 (87%) were White (table 1). At second interim analysis (data cutoff April 9, 2025; median follow-up 29·0 months [IQR 23·7-34·9])"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.68,
+    "upper": 1.05
+   },
+   "hypothesisTest": {
+    "pValue": 0.061,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-ls011-os-medians",
+   "cohort": "p469-litespark011",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Belzutifan plus lenvatinib",
+     "median": 34.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27.5,
+      "upper": "not-reached"
+     },
+     "n": 371
+    },
+    {
+     "group": "Cabozantinib",
+     "median": 27.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 24.0,
+      "upper": 31.4
+     },
+     "n": 376
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 29.0,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 23.7,
+     "upper": 34.9
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
+    "text": "Overall survival was not significantly different between the groups (median 34·9 months [95% CI 27·5-not reached] vs 27·6 months [24·0-31·4]; HR 0·85 [95% CI 0·68-1·05]; one-sided p=0·061)."
+   },
+   "context": {
+    "text": "Between March 5, 2021, and Sept 1, 2023, 955 individuals were screened for eligibility, 747 of whom were randomly assigned to belzutifan-lenvatinib (n=371) or cabozantinib (n=376). 565 (76%) participants were male and 182 (24%) were female; 651 (87%) were White (table 1). At second interim analysis (data cutoff April 9, 2025; median follow-up 29·0 months [IQR 23·7-34·9])"
+   }
+  },
+  {
+   "id": "p469-ls011-teae-g3",
+   "cohort": "p469-litespark011",
+   "endpoint": "Grade 3 or worse treatment-emergent adverse events",
+   "endpointType": "safety",
+   "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belzutifan plus lenvatinib",
+     "numerator": 311,
+     "denominator": 370,
+     "percent": 84
+    },
+    {
+     "group": "Cabozantinib",
+     "numerator": 307,
+     "denominator": 371,
+     "percent": 83
+    }
+   ],
+   "assessment": "Treatment-emergent adverse events in participants who received at least one dose",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
+    "text": "Grade 3 or worse treatment-emergent adverse events occurred in 311 (84%) of 370 participants in the belzutifan-lenvatinib group and 307 (83%) of 371 participants in the cabozantinib group, most commonly hypertension in both groups (114 [31%] participants in the belzutifan-lenvatinib group and 107 [29%] in the cabozantinib group)."
+   }
+  },
+  {
+   "id": "p469-ls011-hypertension-g3",
+   "cohort": "p469-litespark011",
+   "endpoint": "Grade 3 or worse hypertension",
+   "endpointType": "safety",
+   "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belzutifan plus lenvatinib",
+     "numerator": 114,
+     "percent": 31
+    },
+    {
+     "group": "Cabozantinib",
+     "numerator": 107,
+     "percent": 29
+    }
+   ],
+   "assessment": "Treatment-emergent adverse events in participants who received at least one dose",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
+    "text": "Grade 3 or worse treatment-emergent adverse events occurred in 311 (84%) of 370 participants in the belzutifan-lenvatinib group and 307 (83%) of 371 participants in the cabozantinib group, most commonly hypertension in both groups (114 [31%] participants in the belzutifan-lenvatinib group and 107 [29%] in the cabozantinib group)."
+   }
+  }
+ ],
+ "42561994": [
+  {
+   "id": "p469-psmaddition-rpfs-hr",
+   "cohort": "p469-psmaddition",
+   "endpoint": "Radiographic progression-free survival, centrally assessed",
+   "endpointType": "clinical",
+   "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "177Lu-PSMA-617 with ADT plus ARPI",
+   "referenceGroup": "ADT plus ARPI",
+   "estimate": 0.72,
+   "nAnalysed": 1144,
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 19.6,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 14.0,
+     "upper": 24.1
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42561994/",
+    "text": "Radiographic progression-free survival was significantly improved in the 177Lu-PSMA-617 arm versus the control arm, with a 28% reduction in the relative risk of radiographic progression or death (HR 0·72 [95% CI 0·58-0·90]; p=0·0021; median radiographic progression-free survival not reached in either arm)."
+   },
+   "context": {
+    "text": "From June 15, 2021, to July 25, 2023, 1529 patients were screened and 1144 were randomly assigned (n=572 per arm; 1144 [100%] male, 572 [50%] with de novo metastatic APMN/S prostate cancer, 779 [68%] with high-volume disease; median age 68·0 years [IQR 62·0-73·0]). Baseline characteristics were balanced between arms. At second interim analysis for radiographic progression-free survival (median time from randomisation to data cutoff 23·6 months [IQR 20·3-29·2]; median radiographic progression-free survival follow-up time 19·6 months [IQR 14·0-24·1])"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 0.9
+   },
+   "hypothesisTest": {
+    "pValue": 0.0021,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-psmaddition-rpfs-medians",
+   "cohort": "p469-psmaddition",
+   "endpoint": "Radiographic progression-free survival, centrally assessed",
+   "endpointType": "clinical",
+   "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 with ADT plus ARPI",
+     "median": "not-reached",
+     "n": 572
+    },
+    {
+     "group": "ADT plus ARPI",
+     "median": "not-reached",
+     "n": 572
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 19.6,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 14.0,
+     "upper": 24.1
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42561994/",
+    "text": "Radiographic progression-free survival was significantly improved in the 177Lu-PSMA-617 arm versus the control arm, with a 28% reduction in the relative risk of radiographic progression or death (HR 0·72 [95% CI 0·58-0·90]; p=0·0021; median radiographic progression-free survival not reached in either arm)."
+   },
+   "context": {
+    "text": "From June 15, 2021, to July 25, 2023, 1529 patients were screened and 1144 were randomly assigned (n=572 per arm; 1144 [100%] male, 572 [50%] with de novo metastatic APMN/S prostate cancer, 779 [68%] with high-volume disease; median age 68·0 years [IQR 62·0-73·0]). Baseline characteristics were balanced between arms. At second interim analysis for radiographic progression-free survival (median time from randomisation to data cutoff 23·6 months [IQR 20·3-29·2]; median radiographic progression-free survival follow-up time 19·6 months [IQR 14·0-24·1])"
+   }
+  },
+  {
+   "id": "p469-psmaddition-rpfs-events",
+   "cohort": "p469-psmaddition",
+   "endpoint": "Radiographic disease progression or death",
+   "endpointType": "clinical",
+   "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 with ADT plus ARPI",
+     "numerator": 139,
+     "denominator": 572,
+     "percent": 24
+    },
+    {
+     "group": "ADT plus ARPI",
+     "numerator": 172,
+     "denominator": 572,
+     "percent": 30
+    }
+   ],
+   "assessment": "Radiographic progression or death at the second interim analysis",
+   "analysis": "interim",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42561994/",
+    "text": "139 (24%) of 572 participants in the 177Lu-PSMA-617 arm and 172 (30%) of 572 participants in the control arm had radiographic disease progression or death."
+   },
+   "context": {
+    "text": "From June 15, 2021, to July 25, 2023, 1529 patients were screened and 1144 were randomly assigned (n=572 per arm; 1144 [100%] male, 572 [50%] with de novo metastatic APMN/S prostate cancer, 779 [68%] with high-volume disease; median age 68·0 years [IQR 62·0-73·0]). Baseline characteristics were balanced between arms. At second interim analysis for radiographic progression-free survival (median time from randomisation to data cutoff 23·6 months [IQR 20·3-29·2]; median radiographic progression-free survival follow-up time 19·6 months [IQR 14·0-24·1])"
+   }
+  },
+  {
+   "id": "p469-psmaddition-ae-g3",
+   "cohort": "p469-psmaddition",
+   "endpoint": "Grade 3 or worse adverse events",
+   "endpointType": "safety",
+   "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 with ADT plus ARPI",
+     "numerator": 286,
+     "denominator": 564,
+     "percent": 51
+    },
+    {
+     "group": "ADT plus ARPI",
+     "numerator": 243,
+     "denominator": 565,
+     "percent": 43
+    }
+   ],
+   "assessment": "Adverse events in patients who received at least one dose of study treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42561994/",
+    "text": "Grade 3 or worse adverse events occurred in 286 (51%) of 564 patients in the 177Lu-PSMA-617 arm and 243 (43%) of 565 patients in the control arm."
+   }
+  },
+  {
+   "id": "p469-psmaddition-sae",
+   "cohort": "p469-psmaddition",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 with ADT plus ARPI",
+     "numerator": 180,
+     "denominator": 564,
+     "percent": 32
+    },
+    {
+     "group": "ADT plus ARPI",
+     "numerator": 162,
+     "denominator": 565,
+     "percent": 29
+    }
+   ],
+   "assessment": "Adverse events in patients who received at least one dose of study treatment",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42561994/",
+    "text": "Serious adverse events occurred in 180 (32%) of 564 patients in the 177Lu-PSMA-617 arm and 162 (29%) of 565 in the control arm"
+   }
+  },
+  {
+   "id": "p469-psmaddition-dry-mouth",
+   "cohort": "p469-psmaddition",
+   "endpoint": "Dry mouth, all grade 1 or 2",
+   "endpointType": "safety",
+   "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "177Lu-PSMA-617 with ADT plus ARPI",
+     "numerator": 258,
+     "percent": 46
+    },
+    {
+     "group": "ADT plus ARPI",
+     "numerator": 21,
+     "percent": 4
+    }
+   ],
+   "assessment": "Adverse events in patients who received at least one dose of study treatment",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42561994/",
+    "text": "The most common adverse event was dry mouth, in 258 (46%) patients in the 177Lu-PSMA-617 arm and 21 (4%) patients in the control arm; all were grade 1 or 2 and none were serious."
+   }
+  }
+ ],
+ "42480250": [
+  {
+   "id": "p469-dl05-orr",
+   "cohort": "p469-destiny-lung05",
+   "endpoint": "Confirmed objective response rate per RECIST 1.1 by independent central review",
+   "endpointType": "clinical",
+   "population": "DESTINY-Lung05, patients from China with previously treated HER2-mutant metastatic non-small cell lung cancer given trastuzumab deruxtecan 5.4 mg/kg (72 patients)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan 5.4 mg/kg",
+     "percent": 56.9,
+     "denominator": 72,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44.7,
+      "upper": 68.6
+     }
+    }
+   ],
+   "assessment": "Confirmed response per RECIST 1.1 by independent central review",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42480250/",
+    "text": "Confirmed ORR (ICR) was 56.9% (95% confidence interval [CI] 44.7-68.6)."
+   },
+   "context": {
+    "text": "As of November 4, 2024, 72 patients with HER2m NSCLC had received T-DXd 5.4 mg/kg; the median duration of follow-up was 20.2 months (range, 2-27)."
+   }
+  },
+  {
+   "id": "p469-dl05-pfs",
+   "cohort": "p469-destiny-lung05",
+   "endpoint": "Progression-free survival by independent central review",
+   "endpointType": "clinical",
+   "population": "DESTINY-Lung05, patients from China with previously treated HER2-mutant metastatic non-small cell lung cancer given trastuzumab deruxtecan 5.4 mg/kg (72 patients)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan 5.4 mg/kg",
+     "median": 9.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.1,
+      "upper": 16.5
+     },
+     "n": 72
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 20.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 2,
+     "upper": 27
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42480250/",
+    "text": "Median PFS (ICR) and OS were 9.9 months (95% CI 7.1-16.5) and 21.0 months (95% CI 17.5-not calculable), respectively."
+   },
+   "context": {
+    "text": "As of November 4, 2024, 72 patients with HER2m NSCLC had received T-DXd 5.4 mg/kg; the median duration of follow-up was 20.2 months (range, 2-27)."
+   }
+  },
+  {
+   "id": "p469-dl05-os",
+   "cohort": "p469-destiny-lung05",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "DESTINY-Lung05, patients from China with previously treated HER2-mutant metastatic non-small cell lung cancer given trastuzumab deruxtecan 5.4 mg/kg (72 patients)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan 5.4 mg/kg",
+     "median": 21.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.5,
+      "upper": "not-estimable"
+     },
+     "n": 72
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 20.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 2,
+     "upper": 27
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42480250/",
+    "text": "Median PFS (ICR) and OS were 9.9 months (95% CI 7.1-16.5) and 21.0 months (95% CI 17.5-not calculable), respectively."
+   },
+   "context": {
+    "text": "As of November 4, 2024, 72 patients with HER2m NSCLC had received T-DXd 5.4 mg/kg; the median duration of follow-up was 20.2 months (range, 2-27)."
+   }
+  },
+  {
+   "id": "p469-dl05-drae-g3",
+   "cohort": "p469-destiny-lung05",
+   "endpoint": "Grade 3 or higher drug-related adverse events",
+   "endpointType": "safety",
+   "population": "DESTINY-Lung05, patients from China with previously treated HER2-mutant metastatic non-small cell lung cancer given trastuzumab deruxtecan 5.4 mg/kg (72 patients)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan 5.4 mg/kg",
+     "numerator": 40,
+     "denominator": 72,
+     "percent": 55.6
+    }
+   ],
+   "assessment": "Drug-related adverse events, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42480250/",
+    "text": "Grade ≥ 3 drug-related adverse events occurred in 40 (55.6%) patients."
+   },
+   "context": {
+    "text": "As of November 4, 2024, 72 patients with HER2m NSCLC had received T-DXd 5.4 mg/kg; the median duration of follow-up was 20.2 months (range, 2-27)."
+   }
+  },
+  {
+   "id": "p469-dl05-ild",
+   "cohort": "p469-destiny-lung05",
+   "endpoint": "Adjudicated drug-related interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "population": "DESTINY-Lung05, patients from China with previously treated HER2-mutant metastatic non-small cell lung cancer given trastuzumab deruxtecan 5.4 mg/kg (72 patients)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan 5.4 mg/kg",
+     "numerator": 9,
+     "denominator": 72,
+     "percent": 12.5
+    }
+   ],
+   "assessment": "Adjudicated drug-related events, window not stated in the abstract",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42480250/",
+    "text": "Adjudicated drug-related interstitial lung disease/pneumonitis events were observed in 9 (12.5%) patients (n = 8 grade 1/2; n = 1 grade 3)."
+   },
+   "context": {
+    "text": "As of November 4, 2024, 72 patients with HER2m NSCLC had received T-DXd 5.4 mg/kg; the median duration of follow-up was 20.2 months (range, 2-27)."
+   }
+  }
+ ],
+ "42442380": [
+  {
+   "id": "p469-serena6-pfs-hr",
+   "cohort": "p469-serena6",
+   "endpoint": "Progression-free survival, investigator-assessed per RECIST 1.1, updated analysis",
+   "endpointType": "clinical",
+   "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Camizestrant plus CDK4/6 inhibitor",
+   "referenceGroup": "Aromatase inhibitor plus CDK4/6 inhibitor",
+   "estimate": 0.45,
+   "nAnalysed": 315,
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 23.5,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 17.9,
+     "upper": 32.1
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "median progression-free survival was 16·8 months (95% CI 14·7-19·4) with camizestrant plus CDK4/6 inhibitor versus 9·2 months (7·2-9·7) with aromatase inhibitor plus CDK4/6 inhibitor (hazard ratio [HR] 0·45 [95% CI 0·34-0·59]; nominal p<0·0001)"
+   },
+   "context": {
+    "text": "315 patients (312 [99%] female; 199 [63%] White, 73 [23%] Asian, six [2%] Black or African American, 37 [12%] other, not reported, or with missing race data) were randomly assigned: 157 to camizestrant plus CDK4/6 inhibitor and 158 to aromatase inhibitor plus CDK4/6 inhibitor. After a median follow-up of 23·5 months (IQR 17·9-32·1; data cutoff Jan 2, 2026)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.59
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p469-serena6-pfs-medians",
+   "cohort": "p469-serena6",
+   "endpoint": "Progression-free survival, investigator-assessed per RECIST 1.1, updated analysis",
+   "endpointType": "clinical",
+   "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Camizestrant plus CDK4/6 inhibitor",
+     "median": 16.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.7,
+      "upper": 19.4
+     },
+     "n": 157
+    },
+    {
+     "group": "Aromatase inhibitor plus CDK4/6 inhibitor",
+     "median": 9.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.2,
+      "upper": 9.7
+     },
+     "n": 158
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 23.5,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 17.9,
+     "upper": 32.1
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "median progression-free survival was 16·8 months (95% CI 14·7-19·4) with camizestrant plus CDK4/6 inhibitor versus 9·2 months (7·2-9·7) with aromatase inhibitor plus CDK4/6 inhibitor (hazard ratio [HR] 0·45 [95% CI 0·34-0·59]; nominal p<0·0001)"
+   },
+   "context": {
+    "text": "315 patients (312 [99%] female; 199 [63%] White, 73 [23%] Asian, six [2%] Black or African American, 37 [12%] other, not reported, or with missing race data) were randomly assigned: 157 to camizestrant plus CDK4/6 inhibitor and 158 to aromatase inhibitor plus CDK4/6 inhibitor. After a median follow-up of 23·5 months (IQR 17·9-32·1; data cutoff Jan 2, 2026)"
+   }
+  },
+  {
+   "id": "p469-serena6-pfs2-hr",
+   "cohort": "p469-serena6",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Camizestrant plus CDK4/6 inhibitor",
+   "referenceGroup": "Aromatase inhibitor plus CDK4/6 inhibitor",
+   "estimate": 0.63,
+   "nAnalysed": 315,
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 23.5,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 17.9,
+     "upper": 32.1
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "Median second progression-free survival was 25·7 months (95% CI 20·4-30·3) with camizestrant plus CDK4/6 inhibitor versus 19·1 months (16·8-21·0) with aromatase inhibitor plus CDK4/6 inhibitor; HR 0·63 (0·46-0·86; p=0·0037)."
+   },
+   "context": {
+    "text": "315 patients (312 [99%] female; 199 [63%] White, 73 [23%] Asian, six [2%] Black or African American, 37 [12%] other, not reported, or with missing race data) were randomly assigned: 157 to camizestrant plus CDK4/6 inhibitor and 158 to aromatase inhibitor plus CDK4/6 inhibitor. After a median follow-up of 23·5 months (IQR 17·9-32·1; data cutoff Jan 2, 2026)"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.86
+   },
+   "hypothesisTest": {
+    "pValue": 0.0037,
+    "relation": "equal"
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "id": "p469-serena6-pfs2-medians",
+   "cohort": "p469-serena6",
+   "endpoint": "Second progression-free survival",
+   "endpointType": "clinical",
+   "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Camizestrant plus CDK4/6 inhibitor",
+     "median": 25.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.4,
+      "upper": 30.3
+     },
+     "n": 157
+    },
+    {
+     "group": "Aromatase inhibitor plus CDK4/6 inhibitor",
+     "median": 19.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.8,
+      "upper": 21.0
+     },
+     "n": 158
+    }
+   ],
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 23.5,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 17.9,
+     "upper": 32.1
+    },
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "Median second progression-free survival was 25·7 months (95% CI 20·4-30·3) with camizestrant plus CDK4/6 inhibitor versus 19·1 months (16·8-21·0) with aromatase inhibitor plus CDK4/6 inhibitor; HR 0·63 (0·46-0·86; p=0·0037)."
+   },
+   "context": {
+    "text": "315 patients (312 [99%] female; 199 [63%] White, 73 [23%] Asian, six [2%] Black or African American, 37 [12%] other, not reported, or with missing race data) were randomly assigned: 157 to camizestrant plus CDK4/6 inhibitor and 158 to aromatase inhibitor plus CDK4/6 inhibitor. After a median follow-up of 23·5 months (IQR 17·9-32·1; data cutoff Jan 2, 2026)"
+   }
+  },
+  {
+   "id": "p469-serena6-neutropenia-g34",
+   "cohort": "p469-serena6",
+   "endpoint": "Grade 3 or 4 neutropenia",
+   "endpointType": "safety",
+   "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Camizestrant plus CDK4/6 inhibitor",
+     "numerator": 42,
+     "percent": 27
+    },
+    {
+     "group": "Aromatase inhibitor plus CDK4/6 inhibitor",
+     "numerator": 27,
+     "percent": 17
+    }
+   ],
+   "assessment": "Adverse events during the trial, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "The most common grade 3-4 adverse events were neutropenia (42 [27%] patients in the camizestrant plus CDK4/6 inhibitor group vs 27 [17%] patients in the aromatase inhibitor plus CDK4/6 inhibitor group) and neutrophil count decreased (35 [23%] vs 30 [19%] patients), while serious adverse events were reported in 24 (15%) versus 29 (19%) patients."
+   }
+  },
+  {
+   "id": "p469-serena6-neutrophil-decreased-g34",
+   "cohort": "p469-serena6",
+   "endpoint": "Grade 3 or 4 neutrophil count decreased",
+   "endpointType": "safety",
+   "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Camizestrant plus CDK4/6 inhibitor",
+     "numerator": 35,
+     "percent": 23
+    },
+    {
+     "group": "Aromatase inhibitor plus CDK4/6 inhibitor",
+     "numerator": 30,
+     "percent": 19
+    }
+   ],
+   "assessment": "Adverse events during the trial, window not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "The most common grade 3-4 adverse events were neutropenia (42 [27%] patients in the camizestrant plus CDK4/6 inhibitor group vs 27 [17%] patients in the aromatase inhibitor plus CDK4/6 inhibitor group) and neutrophil count decreased (35 [23%] vs 30 [19%] patients), while serious adverse events were reported in 24 (15%) versus 29 (19%) patients."
+   }
+  },
+  {
+   "id": "p469-serena6-sae",
+   "cohort": "p469-serena6",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Camizestrant plus CDK4/6 inhibitor",
+     "numerator": 24,
+     "percent": 15
+    },
+    {
+     "group": "Aromatase inhibitor plus CDK4/6 inhibitor",
+     "numerator": 29,
+     "percent": 19
+    }
+   ],
+   "assessment": "Adverse events during the trial, window not stated in the abstract",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "The most common grade 3-4 adverse events were neutropenia (42 [27%] patients in the camizestrant plus CDK4/6 inhibitor group vs 27 [17%] patients in the aromatase inhibitor plus CDK4/6 inhibitor group) and neutrophil count decreased (35 [23%] vs 30 [19%] patients), while serious adverse events were reported in 24 (15%) versus 29 (19%) patients."
+   }
+  },
+  {
+   "id": "p469-serena6-esr1-surveillance",
+   "cohort": "p469-serena6-surveillance",
+   "endpoint": "Positive ESR1 mutation test during ctDNA surveillance",
+   "endpointType": "clinical",
+   "population": "Patients tested for ESR1 mutation in ctDNA during first-line aromatase inhibitor plus CDK4/6 inhibitor in the SERENA-6 screening phase",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Patients tested at least once",
+     "numerator": 548,
+     "denominator": 3256
+    }
+   ],
+   "assessment": "At least one ESR1 mutation test during first-line therapy, positive by the time of screening closure",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42442380/",
+    "text": "3256 patients received at least one ESR1 mutation test during first-line therapy and 548 patients had a positive ESR1 mutation test by the time of screening closure"
+   }
+  }
+ ]
+}

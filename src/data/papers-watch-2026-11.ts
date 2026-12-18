@@ -94,7 +94,7 @@ export const papersWatch202611: PaperInput[] = [
       "The cumulative incidence of second primary malignancies was 6 percent.",
     ],
     whatItMeans: "For people with newly diagnosed myeloma who are fit for a stem cell transplant, this is long follow-up of a trial that used carfilzomib where most regimens use bortezomib. It supports two things. First, the transplant still added something: the same three drugs held the disease for a median of 98 months with a transplant and 70 months without. Second, adding two years of carfilzomib to lenalidomide maintenance lengthened remission, though it has not lengthened life so far. None of the trial's regimens included a CD38 antibody such as daratumumab, which is part of today's standard first treatment, so the trial does not tell us how these approaches compare with current four-drug care.",
-    caveats: [
+    caveats: ["The full text of this paper was not available to us. The result figures recorded for it come from its abstract alone, and anything the abstract leaves out is not recorded here.", 
       "FORTE is a phase 2 trial; its registered primary outcome was the rate of at least a very good partial response, and the abstract does not say which of the long-term comparisons were prespecified.",
       "The abstract gives no patient numbers per arm and no confidence intervals; the registry records 477 participants enrolled.",
       "No arm contained a CD38 antibody, so the results do not show how carfilzomib-based treatment compares with daratumumab-containing quadruplets.",
@@ -204,7 +204,7 @@ export const papersWatch202611: PaperInput[] = [
       "In phase 1b Arm A (23 patients, one step-up dose, modified dexamethasone premedication), cytokine release syndrome occurred in 30 percent: 26 percent grade 1 and 4 percent grade 2, with median onset at 22.3 hours (range 5.5 to 29.6) and resolution in 20.7 hours (range 1.8 to 131.7).",
     ],
     whatItMeans: "Etentamig belongs to a class of antibodies that bring a patient's own T cells to myeloma cells, a class whose known risks include an immune reaction called cytokine release syndrome. It is designed to be given every four weeks after one starter dose. These early results in heavily treated patients show that about two in three responded, and in the small group given the newest dosing plan the immune reactions were mild or moderate. The results come from early trials without a comparison group; a randomised phase 3 trial against standard treatments is under way and will show whether etentamig improves on what patients can already receive.",
-    caveats: [
+    caveats: ["The full text of this paper was not available to us. The result figures recorded for it come from its abstract alone, and anything the abstract leaves out is not recorded here.", 
       "Pooled, single-arm, early-phase data with no comparison group; the abstract gives no confidence intervals.",
       "Median follow-up was 13 months, and the medians for duration of response and progression-free survival had not been reached.",
       "The cytokine release syndrome figures come from 23 patients in one arm of the phase 1b study, not from the whole pooled population.",

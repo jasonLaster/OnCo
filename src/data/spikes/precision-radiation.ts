@@ -183,7 +183,7 @@ const papers: PaperInput[] = [
     authors: "Nicholson J, Ryan S, Malone C, et al.", paperType: "rct", participants: 230,
     findings: ["230 patients randomised to a closed mask without surface guidance or one of two open masks with it.", "Set-up accuracy equivalent; the only difference was larger longitudinal shifts with the closed mask (P < 0.001).", "Tolerability, overall experience and distress significantly better with both open masks (p < 0.01)."],
     whatItMeans: "Surface guidance allowed the face mask to be opened without losing set-up accuracy, and patients tolerated the open masks better. It is a gain in patient experience made possible by precision, rather than a gain in cancer control.",
-    caveats: ["Claustrophobic patients were excluded, so the people who would gain most were not studied.", "Cancer control and late side effects are not reported in the abstract."],
+    caveats: ["The full text of this paper was not available to us. The result figures recorded for it come from its abstract alone, and anything the abstract leaves out is not recorded here.", "Claustrophobic patients were excluded, so the people who would gain most were not studied.", "Cancer control and late side effects are not reported in the abstract."],
     cancers: ["head-and-neck"], technologies: ["surface-guided-radiotherapy", "patient-positioning-surface-guidance-systems"], journals: ["radiotherapy-and-oncology"],
     links: [doi("10.1016/j.radonc.2026.111779", "Radiotherapy and Oncology 2026"), pubmed("42731759"), doi("10.1016/j.radonc.2025.110941", "OPEN interim analysis of intrafraction motion (Radiotherapy and Oncology 2025)")] }),
 ];

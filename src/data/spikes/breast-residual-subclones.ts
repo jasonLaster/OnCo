@@ -467,7 +467,7 @@ const papers: PaperInput[] = [
     journal: "The Lancet Oncology", year: 2026, doi: "10.1016/S1470-2045(26)00287-1", pmid: "42442380", authors: "Turner NC, Mayer EL, Park YH, et al.", paperType: "rct", participants: 315,
     findings: ["3,256 tested; 548 ESR1-positive; 315 randomised.", "Updated PFS 16.8 vs 9.2 months, HR 0.45 (0.34 to 0.59).", "Second PFS 25.7 vs 19.1 months, HR 0.63 (0.46 to 0.86), p = 0.0037."],
     whatItMeans: "Acting on a resistant subclone found in blood keeps its benefit into the next line of treatment. It works where the clone carries a mutation that both marks it and chooses the drug.",
-    caveats: ["Advanced disease, hotspot genotyping rather than residual disease testing.", "The abstract gives no overall survival result; the full text could not be read on 18 November 2026."],
+    caveats: ["The full text of this paper was not available to us. The result figures recorded for it come from its abstract alone, and anything the abstract leaves out is not recorded here.", "Advanced disease, hotspot genotyping rather than residual disease testing.", "The abstract gives no overall survival result; the full text could not be read on 18 November 2026."],
     trials: ["serena-6"], drugs: ["camizestrant", "guardant360-cdx"], cancers: ["breast-hr-positive"], targets: ["estrogen-receptor"], technologies: ["liquid-biopsy"], terms: ["esr1-mutation", "ctdna"], companies: ["astrazeneca"], journals: ["lancet-oncology"], sections: ["diagnostics"],
     links: ref("Turner et al., Lancet Oncol 2026 (SERENA-6 extended analysis)", "10.1016/S1470-2045(26)00287-1", "42442380") }),
 

@@ -96,7 +96,7 @@ export const trialsSocWave: TrialInput[] = [
       { endpoint: "Relapse-free survival, MRD detectable before or after transplant (prespecified subgroup, 50.5% of participants)", arms: [{ name: "Gilteritinib maintenance" }, { name: "Placebo" }], hr: 0.515, ci: [0.316, 0.838], p: "0.0065", source: doi("10.1200/jco.23.02474") },
       { endpoint: "Relapse-free survival, MRD not detectable", arms: [{ name: "Gilteritinib maintenance" }, { name: "Placebo" }], hr: 1.213, ci: [0.616, 2.387], p: "0.575", source: doi("10.1200/jco.23.02474") },
     ],
-    drugs: ["gilteritinib"], cancers: ["aml-flt3", "aml", "leukaemia"], companies: ["astellas"], keyPapers: ["paper-morpho-gilteritinib-levis-jco-2024"], links: [ct("NCT02997202")] }),
+    drugs: ["gilteritinib"], cancers: ["aml-flt3", "aml", "leukaemia"], companies: ["astellas"], keyPapers: ["paper-morpho-gilteritinib-levis-jco-2024", "paper-morpho-regions"], links: [ct("NCT02997202")] }),
 
   t({ id: "aaml1031", name: "AAML1031", aka: ["COG AAML1031"], nct: "NCT01371981", phase: "3", status: "mixed", yearReported: 2020, sponsor: "National Cancer Institute (NCI)", enrolled: 1645,
     technologies: ["cytotoxic-chemotherapy", "kinase-inhibitors"],

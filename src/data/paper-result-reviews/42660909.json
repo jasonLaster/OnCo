@@ -1,0 +1,53 @@
+{
+  "pmid": "42660909",
+  "reviewedBy": "Codex",
+  "groups": {
+    "EGFR exon 19 deletion": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR",
+      "evidence": "All patients had sensitizing EGFR mutations (Ex19del or L858R) and had undergone complete surgical resection (R0) followed by four cycles of platinum-based adjuvant chemotherapy."
+    },
+    "EGFR L858R": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR",
+      "evidence": "All patients had sensitizing EGFR mutations (Ex19del or L858R) and had undergone complete surgical resection (R0) followed by four cycles of platinum-based adjuvant chemotherapy."
+    }
+  },
+  "endpoints": {
+    "Deaths by data cutoff": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "In the FAS, death occurred in 24.2% (16/66) and 23.2% (16/69) of patients in the icotinib group and the placebo group, respectively."
+    },
+    "Lung recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "According to the IRC assessment, the lung and brain were the most common sites of recurrence: lung recurrence occurred in 16.7% (11/66) of patients in the icotinib group and 23.2% (16/69) in the placebo group. Brain recurrence occurred in 21.2% (14/66) of patients in the icotinib group and 11.6% (8/69) in the placebo group (Supplementary Table S1)."
+    },
+    "Brain recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "According to the IRC assessment, the lung and brain were the most common sites of recurrence: lung recurrence occurred in 16.7% (11/66) of patients in the icotinib group and 23.2% (16/69) in the placebo group. Brain recurrence occurred in 21.2% (14/66) of patients in the icotinib group and 11.6% (8/69) in the placebo group (Supplementary Table S1)."
+    },
+    "Treatment-related rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TEAEs were rash (30.3% [20/66] in the icotinib group vs. 11.6% [8/69] in the placebo group) and diarrhea (21.2% [14/66] in the icotinib group vs. 11.6% [8/69] in the placebo group)."
+    },
+    "Treatment-related diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TEAEs were rash (30.3% [20/66] in the icotinib group vs. 11.6% [8/69] in the placebo group) and diarrhea (21.2% [14/66] in the icotinib group vs. 11.6% [8/69] in the placebo group)."
+    },
+    "Treatment-related deaths": {
+      "decision": "none",
+      "note": "Deaths attributed to treatment only"
+    },
+    "Treatment-related dose adjustments": {
+      "decision": "none",
+      "note": "Dose adjustments include more than reductions"
+    }
+  }
+}

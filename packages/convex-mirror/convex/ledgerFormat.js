@@ -8,12 +8,12 @@ export function canonical(value) {
 }
 
 const fields = {
-  assign: "at wave pool pmids base requested briefHash sources leaseUntil",
-  run: "at pool branch commit base pmids resultsAdded resultsChanged filesChanged verification gateJobs firstBatchPassed firstBatchFailures usage modalRuns modalSeconds kind sinks trajectory",
-  merge: "at pool commit dropped noCancerResults",
+  assign: "at wave pool pmids base requested briefHash sources leaseUntil reconstructed",
+  run: "at pool branch commit base pmids resultsAdded resultsChanged filesChanged verification gateJobs firstBatchPassed firstBatchFailures usage modalRuns modalSeconds kind sinks trajectory reconstructed",
+  merge: "at pool commit dropped noCancerResults reconstructed",
   improve: "at hypothesis change metric",
   trajectory: "pool commit trajectory",
-  disposition: "at pool pmids reason failedAttempt",
+  disposition: "at pool pmids reason failedAttempt reconstructed",
   "brief-replay": "pool briefHash renderedHash",
 };
 

@@ -6,6 +6,16 @@ import { definePool, type PoolDesign } from "./ingestion-pool";
 // control, partial response, very good partial response or better and duration of
 // MRD negativity. FORTE reports sHR without a definition. PFS2 uses the PFS family
 // with the second progression explicit, as in the MONARCH 2 readings.
+//
+// The following time origins use the registered outcome definitions. The abstracts
+// supply the estimates and quotations. No follow-up duration implies an origin.
+// ARANOTE rPFS, https://clinicaltrials.gov/study/NCT04736199#outcome-measures
+// LITESPARK-011 PFS and OS, https://clinicaltrials.gov/study/NCT04586231#outcome-measures
+// PSMAddition rPFS, https://clinicaltrials.gov/study/NCT04720157#outcome-measures
+// SERENA-6 PFS, https://clinicaltrials.gov/study/NCT04964934#outcome-measures
+// Trastuzumab botidotin PFS and OS, https://clinicaltrials.gov/study/NCT06968585#outcome-measures
+// All five count from randomisation. DESTINY-Lung05 PFS and OS count from
+// enrolment, https://clinicaltrials.gov/study/NCT05246514#outcome-measures
 const harmoni = "In HARMONi, after advanced EGFR-mutated non-squamous non-small cell lung cancer progressed on a third-generation EGFR inhibitor, patients received ivonescimab or placebo with pemetrexed and carboplatin";
 const lite = "In LITESPARK-011, patients with advanced clear cell kidney cancer that progressed after checkpoint immunotherapy received belzutifan plus lenvatinib or cabozantinib";
 const psma = "In PSMAddition, men with PSMA-positive metastatic hormone-sensitive prostate cancer received androgen deprivation and an androgen receptor pathway inhibitor with or without lutetium PSMA therapy";
@@ -155,7 +165,7 @@ export const pool469 = definePool({
     second: "This secondary outcome includes progression after the next therapy or death. It does not establish an overall survival difference.",
     serenaSafety: "The abstract does not give safety denominators. It lists neutropenia and decreased neutrophil count separately and does not say how often they overlapped.",
     screening: "Testing preceded randomisation. A positive test alone did not establish eligibility for the switch. This proportion cannot measure whether switching helped.",
-    forte: "The abstract gives neither arm sizes nor confidence intervals. These results concern patients eligible for transplant.",
+    forte: "The abstract gives neither arm sizes nor confidence intervals. It specifies when follow-up started but does not define the survival time origins.",
     pfs2: "The abstract labels this outcome PFS2 without defining the event or time origin. It gives no arm sizes or confidence intervals.",
     maintenance: "Only eligible patients entered the second randomisation. The difference varied over time and the authors reported no overall survival difference.",
     mrd: "The abstract does not state when residual disease was assessed or whether these subgroups were planned. It gives no subgroup sizes, confidence intervals or interaction test.",
@@ -165,7 +175,7 @@ export const pool469 = definePool({
     immature: "Overall survival was immature. Neither median had been reached and the interval crosses no effect.",
     zhangSafety: "The abstract omits the safety denominators. Events starting during treatment need not have been caused by it.",
     ara: "These analyses were post hoc. Risk and volume describe overlapping groups. No interaction test is reported, so the estimates cannot establish a difference between subgroups.",
-    lung: "The study was open label and enrolled patients in China with an activating HER2 mutation after prior treatment. The abstract does not report a survival time origin.",
+    lung: "The study was open label and enrolled patients in China with an activating HER2 mutation after prior treatment. The registry defines survival from enrolment. The abstract does not specify the starting point.",
     lungSafety: "The study included a small treated group in China. The abstract does not give the safety observation window.",
     ocean: "The study included untreated and previously treated patients. The abstract does not give the analysis denominator or the start of follow-up for the medians.",
     adHoc: "This later ad hoc analysis updates the same study. Its denominator is unclear and it cannot independently confirm the main result.",

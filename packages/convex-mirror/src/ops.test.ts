@@ -159,7 +159,10 @@ test("modal prices, UTC dates, interrupted runs, unique repeated jobs and idempo
   trace("running", "/tmp/active", "modal", process.pid);
   const row = { job: "private", cpu: 1, memory_mb: 1024, user_s: 18, sys_s: 2, max_rss_mb: 2048, where: "modal", exit: 1, wall_s: 10 };
   atomicJson(join(path, "summary.json"), { jobs: [row, { ...row, est_usd: 0.5 }] });
+  writeFileSync(join(path, "events.jsonl"), encode({phase: "command", event: "start", job: "private", at: "2026-12-12T04:10:00Z"}));
   const data = modalRows(since, root);
+  expect(data.run[0].hour).toBe("2026-12-12T03:00:00.000Z");
+  expect(data.job[0].hour).toBe("2026-12-12T04:00:00.000Z");
   expect(data.run.filter(r => r.interrupted)).toHaveLength(1);
   expect(data.run).toHaveLength(2);
   const [a, b] = data.job;
@@ -192,7 +195,7 @@ test("ledger revision, trajectory replay, dropped results and mixed models", () 
   const path = join(root, "ledger");
   writeFileSync(path, rows.map(encode).join("\n"));
   const [pool, fix] = tokenRows(since, path).usage;
-  expect(pool).toMatchObject({ model: "mixed", requests: 2, resultsAdded: 6, uncached: 60, cacheRead: 40, verifiedResults: 2 });
+  expect(pool).toMatchObject({ hour: "2026-12-12T00:00:00.000Z", verifiedKnown: true, model: "mixed", requests: 2, resultsAdded: 6, uncached: 60, cacheRead: 40, verifiedResults: 2 });
   expect(fix).toMatchObject({ taskKind: "fix", provider: "unknown", model: "unknown" });
   expect(encode([pool, fix])).not.toContain("private");
   expect(tokenRows("2026-12-13", path).usage).toEqual([]);
@@ -417,6 +420,18 @@ function fakeConvex() {
       },
     }),
     insert: async (table: string, doc: Dict) => { rows(table).push({ _id: table + ++n, ...doc }); },
+    replace: async (id: string, doc: Dict) => {
+      for (const list of tables.values()) {
+        const index = list.findIndex(r => r._id === id);
+        if (index >= 0) list[index] = { ...doc, _id: id };
+      }
+    },
+    delete: async (id: string) => {
+      for (const list of tables.values()) {
+        const index = list.findIndex(r => r._id === id);
+        if (index >= 0) list.splice(index, 1);
+      }
+    },
     patch: async (id: string, doc: Dict) => {
       for (const list of tables.values()) for (const row of list) if (row._id === id) Object.assign(row, doc);
     },
@@ -477,4 +492,23 @@ test("the ops token opens the ops operations and nothing else on the mirror rout
       else process.env[key] = value;
     }
   }
+});
+
+test("backfill preserves daily counts and reverses hour and Pacific day corrections", async () => {
+  const { tables, ctx } = fakeConvex();
+  const handler = (convexOps.ingest as unknown as { _handler: (ctx: unknown, args: unknown) => Promise<number> })._handler;
+  const run = { runId: "a", day: "2026-12-18", interrupted: true };
+  const put = (row: Dict) => handler(ctx, { batch: { type: "run", rows: [row] } });
+  expect(await put(run)).toBe(1);
+  expect(tables("opsHourly")).toHaveLength(0);
+  const first = { ...run, hour: "2026-12-18T07:00:00.000Z", fullSuite: true };
+  expect(await put(first)).toBe(1);
+  expect(await put(first)).toBe(0);
+  expect(await put(run)).toBe(0);
+  expect(tables("opsPacificDaily")[0]).toMatchObject({start: "2026-12-17", fullSuiteRuns: 1});
+  expect(await put({ ...first, hour: "2026-12-18T08:00:00.000Z" })).toBe(1);
+  expect(tables("opsHourly").map(r => r.start)).toEqual(["2026-12-18T08:00:00.000Z"]);
+  expect(tables("opsPacificDaily").map(r => r.start)).toEqual(["2026-12-18"]);
+  expect(tables("opsDaily")[0].interruptedRuns).toBe(1);
+  await expect(put({ ...first, hour: "2026-12-18T08:01:00.000Z" })).rejects.toThrow("hour");
 });

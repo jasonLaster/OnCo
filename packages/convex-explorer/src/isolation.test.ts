@@ -83,7 +83,12 @@ describe("Convex isolation", () => {
             );
             if (fn === "useQuery" || fn === "usePaginatedQuery") {
               const ref = node.arguments[0]?.getText(file);
-              if (name === "Research.tsx") {
+              if (name === "Ops.tsx") {
+                expect(fn).toBe("useQuery");
+                expect(ref).toBe("dashboard");
+                expect(source).toContain('("ops:dashboard")');
+                expect(node.arguments[1]?.getText(file)).toBe("{ curves: true, refreshHour }");
+              } else if (name === "Research.tsx") {
                 expect(fn).toBe("useQuery");
                 expect(ref).toBe("researchBoard");
                 expect(source).toContain('("researchBoard:current")');

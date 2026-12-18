@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildHash, buildUrl, isAppPath, parseHash, parseUrl, type Page } from "./router";
 
 describe("URL routing", () => {
-  it.each(["", "catalog", "claims", "conflicts", "slices", "ingest", "editions", "evals", "research"] as Page[])("round-trips /%s", page => {
+  it.each(["", "catalog", "claims", "conflicts", "slices", "ingest", "editions", "ops", "evals", "research"] as Page[])("round-trips /%s", page => {
     const url = buildUrl(page);
     expect(url).toBe(page ? "/" + page : "/");
     const route = parseUrl(url);

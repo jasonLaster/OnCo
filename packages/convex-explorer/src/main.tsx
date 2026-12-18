@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "
 import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useConvexConnectionState, useQuery } from "convex/react";
 import {
+  Activity,
   BookOpen,
   ChartNoAxesCombined,
   CircleAlert,
@@ -36,6 +37,7 @@ import { Design } from "./Design";
 
 const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const evalUrl = import.meta.env.VITE_EVAL_CONVEX_URL || url;
+const Ops = lazy(() => import("./Ops"));
 const Research = lazy(() => import("./Research"));
 const tabs = [
   ["", "Overview", LayoutGrid],
@@ -47,6 +49,7 @@ const tabs = [
   ["conflicts", "Conflicts", CircleAlert],
   ["ingest", "Ingest", Workflow],
   ["editions", "Editions", Layers3],
+  ["ops", "Ops", Activity],
   ["evals", "Evals", ChartNoAxesCombined],
 ] as const;
 
@@ -108,7 +111,7 @@ function focusSearch() {
 function DataView({ route }: { route: Route }) {
   const isEval = route.page === "evals";
   const activeUrl = isEval ? evalUrl : url;
-  const data = useQuery(api.overview, isEval || route.page === "research" || route.page === "design" ? "skip" : {});
+  const data = useQuery(api.overview, isEval || route.page === "ops" || route.page === "research" || route.page === "design" ? "skip" : {});
   const { isWebSocketConnected: connected } = useConvexConnectionState();
   const [waiting, setWaiting] = useState(false);
   useEffect(() => {
@@ -138,7 +141,9 @@ function DataView({ route }: { route: Route }) {
           {data ? "Displayed data may be stale." : "Check the backend and VITE_CONVEX_URL."}
         </div>
       )}
-      {page === "design" ? (
+      {page === "ops" ? (
+        <Suspense fallback={<Skeleton />}><Ops /></Suspense>
+      ) : page === "design" ? (
         <Design />
       ) : page === "research" ? (
         <Suspense fallback={<Skeleton />}><Research id={id} params={params} /></Suspense>

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import policy from "../packages/convex-mirror/convex/opsPrivacy.json";
 import {
-  assertPublic, branchIds, chart, check, computeDays, computeWaves, CPU_USD_S, gaps, MEM_USD_S, mergeSeries, opportunities,
+  assertPublic, branchIds, chart, check, checkHours, computeHours, hourlyChart, ptLabel, computeDays, computeWaves, CPU_USD_S, gaps, MEM_USD_S, mergeSeries, opportunities,
   readModal, readTestReports, type Day, type Inputs,
 } from "./ops-trends";
 
@@ -211,5 +211,33 @@ describe("ops trends after the runner checks known failures and keeps a heartbea
     expect(opps.find(o => o.title === "Close sandboxes when a run is interrupted")!.evidence).toContain("1 of 1 interrupted runs had a heartbeat");
     expect(() => assertPublic(opps, clean)).not.toThrow();
     expect(chart(days, [])).not.toContain("NaN");
+  });
+});
+
+describe("hourly loop", () => {
+  it("checks only the last complete hour against the preceding 24, including idle spend", () => {
+    const now = Date.parse("2026-12-18T19:31:00Z");
+    const job = (ago: number, estUsd: number) => ({
+      hour: new Date(now - 31 * 60000 - ago * 3600000).toISOString(), estUsd,
+      failed: true, usedCoreS: 6, wallS: 10, cpu: 2, memoryMb: 100, maxRssMb: 101,
+    });
+    const rows = computeHours({
+      job: [job(0, 99), job(1, 2), job(2, 1), job(26, 22)],
+      run: [{hour: job(1, 0).hour, fullSuite: true}],
+      usage: [{hour: job(1, 0).hour, verifiedKnown: true, uncached: 10, cacheRead: 15, output: 5, verifiedResults: 2}],
+    }, 25, now);
+    expect(rows.at(-1)).toMatchObject({estUsd: 2, failedUsd: 2, cpuUtilPct: 30, memOverPct: 100,
+      meanWallS: 10, fullSuiteRuns: 1, tokensPerVerified: 15});
+    expect(checkHours(rows)[0]).toMatchObject({recent: 2, median24: 0, samples: 24, status: "regressed"});
+    expect(checkHours(rows)[5].status).toBe("insufficient");
+    expect(hourlyChart(rows)).toContain("Fri 18 Dec 10:00 AM PT");
+    expect(hourlyChart(rows)).not.toContain("NaN");
+  });
+
+  it("keeps the two Pacific fall-back hours distinct and skips the spring gap", () => {
+    const rows = computeHours({}, 2, Date.parse("2026-11-01T10:15:00Z"));
+    expect(rows[0].start).not.toBe(rows[1].start);
+    expect(rows.map(r => ptLabel(r.start))).toEqual(["Sun 1 Nov 1:00 AM PT", "Sun 1 Nov 1:00 AM PT"]);
+    expect(ptLabel("2026-03-08T10:00:00Z")).toContain("3:00 AM PT");
   });
 });

@@ -4,7 +4,8 @@
  *
  *   bun run scripts/ops-trends.ts                          print the days, the waves and the top five opportunities
  *   bun run scripts/ops-trends.ts --write                  also update the series and redraw the chart
- *   bun run scripts/ops-trends.ts --check                  exit 1 if a metric's trailing 3 days regress on its 7-day median
+ *   bun run scripts/ops-trends.ts --hours 24 --check       last full hour vs previous 24 (default for --check)
+ *   bun run scripts/ops-trends.ts --daily --check          trailing 3 days vs 7-day median
  *   options: --since 2026-12-11  --window 3  --margin 25  --billing FILE | --no-billing  --json  --markdown
  *
  * Bun, because the privacy filter, token rows and billing rows come from packages/convex-mirror/src/ops.ts, which
@@ -17,6 +18,7 @@
  * time, so grouping by directory name moves eight hours of work onto the wrong day: that, not missing traces, is why
  * 14 December once looked untraced and 16 December looked half-priced.
  */
+import { accumulate, figures, HOUR, hourOf, totals } from "../packages/convex-mirror/convex/opsMetrics.js";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -600,8 +602,8 @@ function panelSvg(p: Panel, x0: number, y0: number, w: number, h: number) {
       `<text x="${x0 + left - 6}" y="${Y(t) + 3}" class="a" text-anchor="end">${fmt(t)}${p.unit}</text>`);
   }
   if (p.reference !== undefined) parts.push(`<line x1="${x0 + left}" x2="${x0 + left + pw}" y1="${Y(p.reference)}" y2="${Y(p.reference)}" class="r"/>`);
-  const every = Math.max(1, Math.ceil(n / 6));
-  p.xLabels.forEach((l, i) => { if (i % every === 0 || i === n - 1) parts.push(`<text x="${X(i)}" y="${y0 + h - 6}" class="a" text-anchor="middle">${esc(l)}</text>`); });
+  const every = Math.max(1, Math.ceil(n / 5));
+  p.xLabels.forEach((l, i) => { if ((i % every === 0 && n - 1 - i >= every / 2) || i === n - 1) parts.push(`<text x="${X(i)}" y="${y0 + h - 6}" class="a" text-anchor="middle">${esc(l)}</text>`); });
   const ends: { y: number; name: string; slot: number }[] = [];
   for (const s of p.series) {
     const ok = (v: number | null): v is number => v !== null && (!p.log || v > 0);
@@ -623,7 +625,7 @@ export function chart(days: Day[], waves: Wave[]) {
   // Every calendar day from the first with activity, so a quiet day keeps its place on the axis.
   const first = days.findIndex(d => d.modal.jobs || d.modal.billedUsd);
   const active = first < 0 ? [] : days.slice(first);
-  const labels = active.map(d => d.day.slice(5));
+  const labels = active.map(d => datePT.format(Date.parse(d.day)).split(", ").at(-1)!);
   const pts = (f: (d: Day) => number | null) => active.map((d, i) => [i, f(d)] as [number, number | null]);
   const tw = waves.filter(w => w.uncachedPerVerified !== null).slice(-20);
   const panels: Panel[] = [
@@ -646,8 +648,12 @@ export function chart(days: Day[], waves: Wave[]) {
   const W = 960, cols = 2, pw = W / cols, ph = 190;
   const H = Math.ceil(panels.length / cols) * ph + 30;
   const body = panels.map((p, i) => panelSvg(p, (i % cols) * pw, 24 + Math.floor(i / cols) * ph, pw, ph)).join("\n");
-  const through = days.at(-1)?.day ?? "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="What building OnCo costs, by UTC day and by wave, through ${through}">
+  const through = days.length ? ptLabel(days.at(-1)!.day) : "—";
+  return svgFrame(body, H, "OnCo costs · Billing periods by PT start, through " + through);
+}
+
+function svgFrame(body: string, H: number, title: string) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ${H}" width="960" height="${H}" role="img" aria-label="${title}">
 <style>
 svg{--bg:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e6e6e6;--c1:#257de0;--c2:#f47230;--c3:#00b894}
 @media (prefers-color-scheme:dark){svg{--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#333333;--c1:#338ced;--c2:#e76624;--c3:#00a888}}
@@ -657,8 +663,8 @@ svg{--bg:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e6e6e6;--c1:#257de0;--c2:#
 .s1,.s2,.s3{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.s1{stroke:var(--c1)}.s2{stroke:var(--c2)}.s3{stroke:var(--c3)}
 .d1,.d2,.d3{stroke:var(--bg);stroke-width:2}.d1{fill:var(--c1)}.d2{fill:var(--c2)}.d3{fill:var(--c3)}
 </style>
-<rect class="bg" width="${W}" height="${H}"/>
-<text x="12" y="20" class="h">What building OnCo costs, UTC days through ${through}</text>
+<rect class="bg" width="960" height="${H}"/>
+<text x="12" y="20" class="h">${title}</text>
 ${body}
 </svg>
 `;
@@ -670,14 +676,14 @@ export function markdown(days: Day[], opps: Opportunity[]) {
   const n = (v: number | null | undefined, d = 2) => (v === null || v === undefined ? "—" : String(Number(v.toFixed(d))));
   const rows = days.filter(d => d.modal.jobs || d.modal.billedUsd || d.tokens).map(d => {
     const m = d.modal;
-    return `| ${d.day} | ${n(m.billedUsd)} | ${n(m.estUsd)} | ${n(m.unfinishedFloorUsd)} | ${n(m.billedOverAccounted)} | ${m.jobs} | ${n(m.failedUsd)} | ${n(m.knownFailureUsd, 3)} | ${n(m.cpuUtilPct, 0)}% | ${n(m.memUtilPct, 0)}% | ${n(m.memOver90Pct, 0)}% | ${n(d.wall.typecheck?.p90S, 0)} | ${n(d.tokens?.uncachedPerVerified, 0)} | ${n(d.tokens?.outputPerVerified, 0)} | ${n(d.tokens?.failedCommandPct, 1)} |`;
+    return `| ${ptLabel(d.day)} | ${n(m.billedUsd)} | ${n(m.estUsd)} | ${n(m.unfinishedFloorUsd)} | ${n(m.billedOverAccounted)} | ${m.jobs} | ${n(m.failedUsd)} | ${n(m.knownFailureUsd, 3)} | ${n(m.cpuUtilPct, 0)}% | ${n(m.memUtilPct, 0)}% | ${n(m.memOver90Pct, 0)}% | ${n(d.wall.typecheck?.p90S, 0)} | ${n(d.tokens?.uncachedPerVerified, 0)} | ${n(d.tokens?.outputPerVerified, 0)} | ${n(d.tokens?.failedCommandPct, 1)} |`;
   });
   return [
-    "| UTC day | Billed $ | Traced $ | Interrupted $ (floor) | Billed ÷ accounted | Jobs | Failed $ | Known-failure $ | CPU used | Memory used | Jobs >90% memory | Typecheck p90 s | Uncached tokens per verified | Output tokens per verified | Failed commands % |",
+    "| Billing period starting (PT) | Billed $ | Traced $ | Interrupted $ (floor) | Billed ÷ accounted | Jobs | Failed $ | Known-failure $ | CPU used | Memory used | Jobs >90% memory | Typecheck p90 s | Uncached tokens per verified | Output tokens per verified | Failed commands % |",
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...rows, "",
     "| # | Opportunity | Saving a week | Share | Evidence |", "| --- | --- | ---: | ---: | --- |",
-    ...opps.map((o, i) => `| ${i + 1} | ${o.title} | ${o.basis === "dollars" ? "$" + o.perWeek.toFixed(2) : o.basis === "hours" ? o.perWeek.toFixed(1) + " job hours" : Math.round(o.perWeek).toLocaleString("en-GB") + " uncached tokens"} | ${o.sharePct}% of ${o.basis === "tokens" ? "uncached tokens" : o.basis} | ${o.evidence} |`),
+    ...opps.map((o, i) => `| ${i + 1} | ${o.title} | ${o.basis === "dollars" ? "$" + o.perWeek.toFixed(2) : o.basis === "hours" ? o.perWeek.toFixed(1) + " job hours" : Math.round(o.perWeek).toLocaleString("en-GB") + " uncached tokens"} | ${o.sharePct}% of ${o.basis === "tokens" ? "uncached tokens" : o.basis} | ${humanDays(o.evidence)} |`),
   ].join("\n");
 }
 
@@ -701,15 +707,91 @@ export function mergeSeries(prev: SeriesFile | null, days: Day[], waves: Wave[],
   };
 }
 
+const zone = "America/Los_Angeles";
+const datePT = new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short", day: "numeric", month: "short" });
+const clockPT = new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "2-digit" });
+export function ptLabel(start: string) {
+  const ms = Date.parse(start);
+  return datePT.format(ms).replace(",", "") + " " + clockPT.format(ms) + " PT";
+}
+// Daily billing cannot be split between Pacific days. Show its actual start in PT.
+const humanDays = (s: string) => s.replace(/\b\d{4}-\d\d-\d\d\b/g, ptLabel);
+
+type SourceRows = Record<string, Dict[]>;
+type Hour = { start: string } & ReturnType<typeof figures>;
+const hourlyMetrics = [
+  ["estUsd", "Estimated Modal $"], ["failedUsd", "Failed jobs $"], ["cpuUtilPct", "CPU used %"],
+  ["memOverPct", "Jobs over memory request %"], ["meanWallS", "Mean job wall seconds"],
+  ["tokensPerVerified", "Tokens per verified result"], ["fullSuiteRuns", "Full-suite runs"],
+] as const;
+
+export function computeHours(data: SourceRows, count: number, now = Date.now()): Hour[] {
+  const buckets = new Map(Array.from({ length: count }, (_, i) => [hourOf(now - (count - i) * HOUR), totals()] as const));
+  for (const [type, rows] of Object.entries(data)) for (const row of rows) {
+    const bucket = buckets.get(row.hour as string);
+    if (bucket) accumulate(bucket, type, row);
+  }
+  return [...buckets].map(([start, t]) => ({ start, ...figures(t) }));
+}
+
+export function checkHours(hours: Hour[], margin = 25) {
+  return hourlyMetrics.map(([key, label]) => {
+    const recent = hours.at(-1)?.[key] ?? null;
+    const base = hours.slice(-25, -1).map(row => row[key]).filter((v): v is number => v !== null);
+    const m = median(base), median24 = m === null ? null : round(m, 9);
+    const worse = key === "cpuUtilPct" ? -1 : 1;
+    const status = hours.length < 25 || recent === null || median24 === null ? "insufficient"
+      : (recent - median24) * worse > median24 * margin / 100 ? "regressed" : "ok";
+    return { key, label, recent, median24, samples: base.length, status };
+  });
+}
+
+export function hourlyChart(hours: Hour[]) {
+  const panels = hourlyMetrics.map(([key, title], i) => panelSvg({
+    title, unit: "", xLabels: hours.map(h => clockPT.format(Date.parse(h.start)).replace(":00", "")),
+    series: [{ name: "", slot: 1, points: hours.map((h, j) => [j, h[key]]) }],
+  }, (i % 2) * 480, 24 + Math.floor(i / 2) * 190, 480, 190)).join("\n");
+  return svgFrame(panels, 790, "Complete hours through " + ptLabel(hours.at(-1)!.start) + " · Billing is daily only");
+}
+
+function hourly(ops: OpsModule, root: string, count: number, margin: number, options: {json?: boolean; write?: boolean; check?: boolean}) {
+  if (!Number.isInteger(count) || count < 1 || count > 168) throw Error("Expected --hours 1 to 168");
+  const now = Date.now(), size = Math.max(count, 25), since = dayOf(now - size * HOUR);
+  const all = computeHours({ ...ops.modalRows(since, root), ...ops.tokenRows(since) }, size, now);
+  const hours = all.slice(-count), verdicts = checkHours(all, margin);
+  const note = "Completed hours PT. Modal estimates from traces. Billing is daily only. Missing ratios are excluded from medians.";
+  const result = { note, hours, check: verdicts };
+  if (options.write) {
+    mkdirSync(dirname(CHART), { recursive: true });
+    // ISO timestamps are generated by hourOf. Validate the numeric projection and all its keys.
+    assertPublic(hours.map(({start, ...metrics}) => ({start: Date.parse(start), ...metrics})), ops.clean);
+    writeFileSync(join(dirname(CHART), "hours.json"), JSON.stringify({ hours }, null, 2) + "\n");
+    writeFileSync(CHART, hourlyChart(hours));
+  }
+  if (options.json) console.log(JSON.stringify(result));
+  else {
+    const line = (cells: (number | string | null)[]) => "| " + cells.map(v => v ?? "—").join(" | ") + " |";
+    console.log(note + "\n");
+    console.log(line(["Hour starting", ...hourlyMetrics.map(([, label]) => label)]));
+    console.log(line(["---", ...hourlyMetrics.map(() => "---:")]));
+    for (const row of hours) console.log(line([ptLabel(row.start), ...hourlyMetrics.map(([key]) => row[key])]));
+    console.log("\nLast full hour against the previous 24 hours (median, margin " + margin + "%)\n");
+    for (const v of verdicts) console.log(`- ${v.status} · ${v.label} · ${v.recent ?? "—"} against ${v.median24 ?? "—"} (${v.samples} samples)`);
+  }
+  if (options.check && verdicts.some(v => v.status === "regressed")) process.exitCode = 1;
+}
+
 type OpsModule = {
+  modalRows(since: string, root: string): SourceRows;
   clean(text: string): string;
   jobKind(text: string): string;
-  tokenRows(since: string): { usage: unknown[] };
+  tokenRows(since: string): { usage: Dict[] };
   billingRows(since: string, report?: (args: string[], cwd: string) => string): { billing: BillingRow[] };
 };
 
 async function main() {
   const { values } = parseArgs({ options: {
+    hours: { type: "string" }, daily: { type: "boolean" },
     since: { type: "string", default: "2026-12-11" }, window: { type: "string", default: "3" }, margin: { type: "string", default: "25" },
     billing: { type: "string" }, "no-billing": { type: "boolean" }, write: { type: "boolean" }, check: { type: "boolean" },
     json: { type: "boolean" }, markdown: { type: "boolean" }, traces: { type: "string" },
@@ -720,6 +802,9 @@ async function main() {
   // types: a computed specifier is not followed by tsc, so OpsModule states the part of ops.ts this script uses.
   const ops: OpsModule = await import(new URL("../packages/convex-mirror/src/ops.ts", import.meta.url).href);
   const root = values.traces ?? join(homedir(), ".onco-modal/traces");
+  if (values.hours !== undefined && values.daily) throw Error("Choose --hours or --daily");
+  if (values.hours !== undefined || (values.check && !values.daily))
+    return hourly(ops, root, Number(values.hours ?? 24), Number(values.margin), values);
   const through = dayOf(Date.now() - DAY_MS); // the last complete UTC day
   const alive = (pid: number) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch (e) { return (e as NodeJS.ErrnoException).code === "EPERM"; } };
   let billing: BillingRow[] | null = null;
@@ -767,7 +852,7 @@ async function main() {
   else if (values.markdown) console.log(markdown(days, opps));
   else {
     console.log(markdown(days, opps));
-    console.log("\nGaps:\n" + notes.map(n => "- " + n).join("\n"));
+    console.log("\nGaps:\n" + notes.map(n => "- " + humanDays(n)).join("\n"));
     console.log("\nCheck (trailing 3 days against the 7-day median, margin " + values.margin + "%):");
     for (const v of verdicts) console.log(`  ${v.status.padEnd(12)} ${v.label}: ${v.recent ?? "—"} against ${v.median7 ?? "—"}`);
     if (values.write) console.log(`\nWrote ${SERIES.slice(REPO.length + 1)} and ${CHART.slice(REPO.length + 1)}`);

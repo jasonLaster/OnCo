@@ -166,13 +166,22 @@ had already been removed, and its 2 jobs had been copied first.
 
 ## Cost curves
 
-The loop's tracked series of what building OnCo costs, one row per UTC day and one per wave, lives in
-[`trends/series.json`](trends/series.json) and is drawn in [`trends/curves.svg`](trends/curves.svg).
+The [Explorer operations page](https://onco.jlast.io/ops) shows the partial current hour beside the
+median of the previous 24 hours and charts the last 14 Pacific days. The CLI checks the last **complete**
+hour. Both use runner command start times (run start when unavailable) and ledger record times.
+Failed dollars count nonzero exits. Memory shows the share of sized jobs above their request, wall time
+is the mean per job, and each sharded Vitest suite counts once per runner invocation. Idle hours count
+zero traced dollars and suites. Ratios without denominators are missing. Billing is daily only.
+
+Hourly writes save [the latest complete hours](trends/hours.json) and redraw [the chart](trends/curves.svg).
+Daily writes update [the billing-day and wave history](trends/series.json) and redraw the same chart.
+The billing periods retain their original boundaries and display their Pacific start times.
 
 ```sh
 bun run scripts/ops-trends.ts            # days, waves, gaps and the top five opportunities
 bun run scripts/ops-trends.ts --write    # also update the series and redraw the chart
-bun run scripts/ops-trends.ts --check    # exit 1 if a metric's trailing 3 days regress on its 7-day median
+bun run scripts/ops-trends.ts --hours 24 --check  # exit 1 on an hourly regression
+bun run scripts/ops-trends.ts --daily --check     # retain the daily regression check
 ```
 
 `npm run ops:trends` is the same command. Options: `--since` (default 2026-12-11), `--window` days for
@@ -199,7 +208,7 @@ opportunities (default 3), `--margin` percent for `--check` (default 25), `--bil
   test run at its first failure, and marks each failed job that repeated a recorded failure. Per day the series
   carries `knownFailureJobs`, `knownFailureUsd` (the table's Known-failure $), `knownFailureSharePct` of the dollars
   the runner checked, and `refusedReruns`, the reruns it refused before starting a sandbox. Days before the check are
-  `null`, never 0, so `--check` reads the known-failure share as insufficient until three checked days exist. The
+  `null`, never 0, so `--daily --check` reads the known-failure share as insufficient until three checked days exist. The
   failed-share panel draws it as a second series. A run's sandboxes now end themselves a few minutes after its runner
   stops (`heartbeat_s` in the trace), and an interrupted run's ceiling uses each job's own sized timeout. Before
   (15 to 17 December): failed jobs 44.05% of dollars against a 25.5% median, interrupted runs at least $0.38 a day,
@@ -211,7 +220,7 @@ opportunities (default 3), `--margin` percent for `--check` (default 25), `--bil
 - **Opportunities** are ranked by the share of the resource they would save (Modal dollars, job hours or uncached
   input tokens)
   over the window, scaled to a week. Each is an upper bound and says what it assumes.
-- **`--check`** compares the mean of the last 3 UTC days with the median of the last 7, over days with a figure, and
+- **`--daily --check`** compares the mean of the last 3 UTC days with the median of the last 7, over days with a figure, and
   flags a metric only when it is worse by more than the margin and by more than a per-metric minimum (for example
   $1 a day, 5 percentage points, 15 seconds). The requests were resized on 15 December, so until 22 December the
   7-day median straddles two regimes: the jobs-above-90%-of-memory share is flagged for that reason, not because

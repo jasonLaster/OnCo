@@ -1,0 +1,310 @@
+{
+  "pmid": "41087530",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Longest first-line treatment duration": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "To evaluate the impact of 1st-line treatment, a tertile split was applied to divide patients into three approximately equally sized cohorts based on TTF1 (low, medium, and high). Comparative analyses were performed by contrasting the TTF1 low and TTF1 high cohorts."
+    },
+    "Shortest first-line treatment duration": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "To evaluate the impact of 1st-line treatment, a tertile split was applied to divide patients into three approximately equally sized cohorts based on TTF1 (low, medium, and high). Comparative analyses were performed by contrasting the TTF1 low and TTF1 high cohorts."
+    },
+    "CA 19-9 at least 100": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CA 19-9\t<100 U/ml (N=36)\t5.95 (2.10-7.06)\t0.005\t9.26 (6.08-11.89)\t0.037\n\t≥100 U/ml (N=104)\t2.86 (2.17-3.91)\t\t7.13 (5.45-8.18)",
+      "biomarker": "CA 19-9"
+    },
+    "CA 19-9 below 100": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CA 19-9\t<100 U/ml (N=36)\t5.95 (2.10-7.06)\t0.005\t9.26 (6.08-11.89)\t0.037\n\t≥100 U/ml (N=104)\t2.86 (2.17-3.91)\t\t7.13 (5.45-8.18)",
+      "biomarker": "CA 19-9"
+    },
+    "C-reactive protein above 10 mg/l": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CRP levels (≤10 vs. >10 mg/l: TTF2 5.22 vs. 2.63 months, p = 0.003; OS 9.33 vs. 4.40 months, p < 0.001).",
+      "biomarker": "C-reactive protein"
+    },
+    "C-reactive protein at most 10 mg/l": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CRP levels (≤10 vs. >10 mg/l: TTF2 5.22 vs. 2.63 months, p = 0.003; OS 9.33 vs. 4.40 months, p < 0.001).",
+      "biomarker": "C-reactive protein"
+    },
+    "ECOG score at least one": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "ECOG PS (0 vs ≥1: TTF2 4.76 vs. 2.43 months, p = 0.029; OS 10.28 vs. 6.08 months, p < 0.001)"
+    },
+    "ECOG score zero": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "ECOG PS (0 vs ≥1: TTF2 4.76 vs. 2.43 months, p = 0.029; OS 10.28 vs. 6.08 months, p < 0.001)"
+    },
+    "Neutrophils outside the normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Neutrophils \tinside normal range (N=113)\t4.01 (2.83-4.86)\t0.003\t8.18 (7.13-9.99)\t0.015\n\toutside normal range (N=32)\t2.14 (1.38-2.99)\t\t3.75 (2.43-8.61)",
+      "biomarker": "Neutrophil count"
+    },
+    "Normal neutrophil count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Neutrophils \tinside normal range (N=113)\t4.01 (2.83-4.86)\t0.003\t8.18 (7.13-9.99)\t0.015\n\toutside normal range (N=32)\t2.14 (1.38-2.99)\t\t3.75 (2.43-8.61)",
+      "biomarker": "Neutrophil count"
+    },
+    "White cells outside the normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "leucocyte counts (normal vs. outside normal: TTF2 4.07 vs. 2.14 months, p < 0.001; OS 8.84 vs. 4.40 months, p < 0.001)",
+      "biomarker": "Leucocyte count"
+    },
+    "Normal white cell count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "leucocyte counts (normal vs. outside normal: TTF2 4.07 vs. 2.14 months, p < 0.001; OS 8.84 vs. 4.40 months, p < 0.001)",
+      "biomarker": "Leucocyte count"
+    },
+    "Liver metastases": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "presence of liver metastases at progression from 1st-line treatment (yes vs. no: TTF2 2.79 vs. 4.40 months, p = 0.047; OS 6.67 vs. 10.12 months, p = 0.042)"
+    },
+    "No liver metastases": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "presence of liver metastases at progression from 1st-line treatment (yes vs. no: TTF2 2.79 vs. 4.40 months, p = 0.047; OS 6.67 vs. 10.12 months, p = 0.042)"
+    },
+    "CA 19-9 <100 U/ml": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CA 19-9\t<100 U/ml (N=36)\t5.95 (2.10-7.06)\t0.005\t9.26 (6.08-11.89)\t0.037\n\t≥100 U/ml (N=104)\t2.86 (2.17-3.91)\t\t7.13 (5.45-8.18)",
+      "biomarker": "CA 19-9"
+    },
+    "CA 19-9 ≥100 U/ml": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CA 19-9\t<100 U/ml (N=36)\t5.95 (2.10-7.06)\t0.005\t9.26 (6.08-11.89)\t0.037\n\t≥100 U/ml (N=104)\t2.86 (2.17-3.91)\t\t7.13 (5.45-8.18)",
+      "biomarker": "CA 19-9"
+    },
+    "BMI <22 kg/m2": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "BMI (<22 vs. ≥22 kg/m2: TTF2 3.22 vs. 3.81 months, p = 0.414; OS 6.24 vs. 8.61 months, p = 0.381)"
+    },
+    "BMI ≥22 kg/m2": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "BMI (<22 vs. ≥22 kg/m2: TTF2 3.22 vs. 3.81 months, p = 0.414; OS 6.24 vs. 8.61 months, p = 0.381)"
+    },
+    "ECOG 0": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "ECOG PS (0 vs ≥1: TTF2 4.76 vs. 2.43 months, p = 0.029; OS 10.28 vs. 6.08 months, p < 0.001)"
+    },
+    "ECOG ≥1": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "ECOG PS (0 vs ≥1: TTF2 4.76 vs. 2.43 months, p = 0.029; OS 10.28 vs. 6.08 months, p < 0.001)"
+    },
+    "Sex female": {
+      "decision": "characteristic",
+      "characteristic": "sex",
+      "evidence": "sex (female vs. male: TTF2 3.84 vs. 2.99 months, p = 0.595; OS 7.98 vs. 7.56 months, p = 0.400)"
+    },
+    "Sex male": {
+      "decision": "characteristic",
+      "characteristic": "sex",
+      "evidence": "sex (female vs. male: TTF2 3.84 vs. 2.99 months, p = 0.595; OS 7.98 vs. 7.56 months, p = 0.400)"
+    },
+    "Age 18 to 64 years": {
+      "decision": "characteristic",
+      "characteristic": "age",
+      "evidence": "age (18–64 vs. 65–74 vs. ≥75 years: TTF2 2.84 vs. 4.86 vs. 2.30 months, p = 0.100; OS 8.18 vs. 6.67 vs. 8.08 months, p = 0.916)"
+    },
+    "Age 65 to 74 years": {
+      "decision": "characteristic",
+      "characteristic": "age",
+      "evidence": "age (18–64 vs. 65–74 vs. ≥75 years: TTF2 2.84 vs. 4.86 vs. 2.30 months, p = 0.100; OS 8.18 vs. 6.67 vs. 8.08 months, p = 0.916)"
+    },
+    "Age ≥75 years": {
+      "decision": "characteristic",
+      "characteristic": "age",
+      "evidence": "age (18–64 vs. 65–74 vs. ≥75 years: TTF2 2.84 vs. 4.86 vs. 2.30 months, p = 0.100; OS 8.18 vs. 6.67 vs. 8.08 months, p = 0.916)"
+    },
+    "Albumin level normal": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Albumin levels were significantly associated with OS (normal vs. outside normal: OS 8.97 vs 6.08 months, p = 0.030) with a trend for TTF2 (normal vs. outside normal: TTF2 4.07 vs. 2.43 months, p = 0.182).",
+      "biomarker": "Albumin"
+    },
+    "Albumin level abnormal": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Albumin levels were significantly associated with OS (normal vs. outside normal: OS 8.97 vs 6.08 months, p = 0.030) with a trend for TTF2 (normal vs. outside normal: TTF2 4.07 vs. 2.43 months, p = 0.182).",
+      "biomarker": "Albumin"
+    },
+    "Leucocytes inside normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "leucocyte counts (normal vs. outside normal: TTF2 4.07 vs. 2.14 months, p < 0.001; OS 8.84 vs. 4.40 months, p < 0.001)",
+      "biomarker": "Leucocyte count"
+    },
+    "Leucocytes outside normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "leucocyte counts (normal vs. outside normal: TTF2 4.07 vs. 2.14 months, p < 0.001; OS 8.84 vs. 4.40 months, p < 0.001)",
+      "biomarker": "Leucocyte count"
+    },
+    "Neutrophils inside normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Neutrophils \tinside normal range (N=113)\t4.01 (2.83-4.86)\t0.003\t8.18 (7.13-9.99)\t0.015\n\toutside normal range (N=32)\t2.14 (1.38-2.99)\t\t3.75 (2.43-8.61)",
+      "biomarker": "Neutrophil count"
+    },
+    "Neutrophils outside normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Neutrophils \tinside normal range (N=113)\t4.01 (2.83-4.86)\t0.003\t8.18 (7.13-9.99)\t0.015\n\toutside normal range (N=32)\t2.14 (1.38-2.99)\t\t3.75 (2.43-8.61)",
+      "biomarker": "Neutrophil count"
+    },
+    "LDH level Inside normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "LDH (normal vs. outside normal: TTF2 3.93 vs. 2.86 months, p = 0.207; OS 8.61 vs. 6.67 months, p = 0.059)",
+      "biomarker": "Lactate dehydrogenase"
+    },
+    "LDH level outside normal range": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "LDH (normal vs. outside normal: TTF2 3.93 vs. 2.86 months, p = 0.207; OS 8.61 vs. 6.67 months, p = 0.059)",
+      "biomarker": "Lactate dehydrogenase"
+    },
+    "Liver metastases at progression on 1st-line treatment yes": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "presence of liver metastases at progression from 1st-line treatment (yes vs. no: TTF2 2.79 vs. 4.40 months, p = 0.047; OS 6.67 vs. 10.12 months, p = 0.042)"
+    },
+    "Liver metastases at progression on 1st-line treatment no": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "presence of liver metastases at progression from 1st-line treatment (yes vs. no: TTF2 2.79 vs. 4.40 months, p = 0.047; OS 6.67 vs. 10.12 months, p = 0.042)"
+    },
+    "C-reactive protein ≤10 mg/l": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CRP levels (≤10 vs. >10 mg/l: TTF2 5.22 vs. 2.63 months, p = 0.003; OS 9.33 vs. 4.40 months, p < 0.001).",
+      "biomarker": "C-reactive protein"
+    },
+    "C-reactive protein >10 mg/l": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "CRP levels (≤10 vs. >10 mg/l: TTF2 5.22 vs. 2.63 months, p = 0.003; OS 9.33 vs. 4.40 months, p < 0.001).",
+      "biomarker": "C-reactive protein"
+    }
+  },
+  "endpoints": {
+    "Time to second-line treatment failure": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Discontinuation due to progressive disease": {
+      "decision": "none",
+      "note": "The paper counts stops attributed to this specific reason. The registry has separate labels for stopping for any reason and stopping for toxicity.",
+      "evidence": "The main reasons to discontinue 2nd-line treatment were progressive disease (51.1% vs. 57.4% in the TTF1 high vs. TTF1 low cohort, respectively), followed by death (8.9% vs. 6.4%), ‘unrelated medical condition or complication’ (6.7% vs. 8.5%) and ‘investigator’s decision’ (11.1% vs. 4.3%)."
+    },
+    "Discontinuation due to death": {
+      "decision": "none",
+      "note": "The paper counts stops attributed to this specific reason. The registry has separate labels for stopping for any reason and stopping for toxicity.",
+      "evidence": "The main reasons to discontinue 2nd-line treatment were progressive disease (51.1% vs. 57.4% in the TTF1 high vs. TTF1 low cohort, respectively), followed by death (8.9% vs. 6.4%), ‘unrelated medical condition or complication’ (6.7% vs. 8.5%) and ‘investigator’s decision’ (11.1% vs. 4.3%)."
+    },
+    "Discontinuation due to unrelated medical condition or complication": {
+      "decision": "none",
+      "note": "The paper counts stops attributed to this specific reason. The registry has separate labels for stopping for any reason and stopping for toxicity.",
+      "evidence": "The main reasons to discontinue 2nd-line treatment were progressive disease (51.1% vs. 57.4% in the TTF1 high vs. TTF1 low cohort, respectively), followed by death (8.9% vs. 6.4%), ‘unrelated medical condition or complication’ (6.7% vs. 8.5%) and ‘investigator’s decision’ (11.1% vs. 4.3%)."
+    },
+    "Discontinuation due to investigator decision": {
+      "decision": "none",
+      "note": "The paper counts stops attributed to this specific reason. The registry has separate labels for stopping for any reason and stopping for toxicity.",
+      "evidence": "The main reasons to discontinue 2nd-line treatment were progressive disease (51.1% vs. 57.4% in the TTF1 high vs. TTF1 low cohort, respectively), followed by death (8.9% vs. 6.4%), ‘unrelated medical condition or complication’ (6.7% vs. 8.5%) and ‘investigator’s decision’ (11.1% vs. 4.3%)."
+    },
+    "Discontinuation due to adverse events / toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinued intervention, n=146\nDeath, n=13\nProgressive disease, n=81\nWithdrawal of informed consent / patient wish, n=4\nAdverse events / toxicity, n=8",
+      "note": "Supplemental Figure 1 lists the reasons for stopping treatment."
+    },
+    "Time to second-line treatment failure by CA 19-9": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by BMI": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by ECOG": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by Sex": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by Age": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by Albumin level": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by Leucocytes": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by Neutrophils": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by LDH level": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by Liver metastases at progression on 1st-line treatment": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure by C-reactive protein": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "The corresponding primary endpoint was TTF2, defined as time from date of signed informed consent (IC) until permanent treatment discontinuation due to progressive disease, unacceptable toxicity, protocol violations, non-compliance, investigator decision, medical conditions or complications, death, withdrawal of informed consent, extended delay of study treatment, or not further specified other reason."
+    },
+    "Time to second-line treatment failure after CA 19-9 assessment": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "End of respective time period after ICF signature was used as starting time-point for TTF2",
+      "note": "Supplemental Table 4 starts the second-line failure clock at the end of the marker assessment period."
+    },
+    "Growth modulation index": {
+      "decision": "none",
+      "note": "The index divides time to progression on the second treatment by that on the first.",
+      "evidence": "The growth modulation index (GMI) was defined as the ratio of time to progression with the nth-line of therapy (TTPn) to the (n-1)th-line (TTPn-1)."
+    }
+  }
+}

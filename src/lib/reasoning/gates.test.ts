@@ -1098,6 +1098,7 @@ describe("statement completeness, sample-size and design ratchets", () => {
     "post-treatment": /\b(?:post[- ]?treatment|end of treatment|completion|last dose)\b/i,
     "first-response": /\b(?:first|initial|documented|confirmed) (?:\w+ ){0,3}response\b/i,
     "index-ultrasound": /\bultrasound\b/i,
+    "pet-after-two-cycles": /\bPET(?:[- ]?2|(?: scan)? after (?:two|2) cycles)\b/i,
     birth: /\bbirth\b/i,
     sequencing: /\bsequencing\b/i,
   };
@@ -1107,6 +1108,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
     expect(clockWords.randomization.test("A randomized trial with 12 months of follow-up")).toBe(false);
     expect(clockWords["start-of-treatment"].test("PFS from rucaparib initiation")).toBe(true);
     expect(clockWords.diagnosis.test("Median survival was 15 months from surgery")).toBe(false);
+    expect(clockWords["pet-after-two-cycles"].test("Landmark Cox models starting at PET-2")).toBe(true);
+    expect(clockWords["pet-after-two-cycles"].test("Baseline PET scan before two cycles")).toBe(false);
   });
 
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {

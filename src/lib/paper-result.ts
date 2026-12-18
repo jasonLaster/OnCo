@@ -416,6 +416,8 @@ export const TIME_ORIGINS = [
   "first-response",
   // Gallbladder polyp follow-up starts with the scan, before any cancer diagnosis.
   "index-ultrasound",
+  // HD18/HD21 (PMID 42379221) start the PFS landmark models at PET-2.
+  "pet-after-two-cycles",
   // Population risk starting at age zero and post-sequencing survival use distinct clocks.
   // An age cutoff alone does not identify the lower bound of a conditional risk.
   "birth", "sequencing",

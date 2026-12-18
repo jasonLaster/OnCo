@@ -261,7 +261,12 @@ describe("source recovery", () => {
       metrics: [{ value: 2, target: 0 }, { value: 42, total: 42 }, { value: 4 }], cases: 0 });
     expect(JSON.stringify(result)).not.toContain("example.json");
     expect(jobResults(a, archive(line))).toEqual(result);
-    expect(jobResults(a, archive(line + "\n.github/actions/eval-receipts")).runs).toEqual([]);
+    const transition = archive([line, at + "  ❯ src/lib/reasoning/lineage.test.ts (23 tests | 2 failed) 42ms",
+      at + "  ✓ " + file + " (3 tests) 4ms", ".github/actions/eval-receipts"].join("\n"));
+    expect(jobResults(a, transition, () => false)).toEqual({ runs: [], checks: [] });
+    const prior = jobResults(a, transition, () => true);
+    expect(prior.runs).toEqual(result.runs);
+    expect(prior.checks.map(c => [c.suite, c.failed])).toEqual([["trace-lineage", 2]]);
     expect(lineageFooter(footer.replace("2 broken", "0 broken"))?.score.gate).toBe(true);
     expect(lineageFooter(footer.replace("42/42", "42/41"))).toBeUndefined();
     expect(lineageFooter(footer + " extra")).toBeUndefined();

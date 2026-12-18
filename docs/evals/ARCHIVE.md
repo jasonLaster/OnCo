@@ -117,8 +117,8 @@ attempt and parses the consolidated job log in memory. It keeps the timestamps a
 test files, freshness measurements and static API lineage audits. A build can report freshness
 without enforcing the limit. Only a printed freshness check invocation gets that gate result.
 GitHub timestamps are when output was logged. A workflow using native capture supplies its own
-receipts. For the short interval between the uploader and the static lineage integration, recovery
-requires Git to confirm the uninstrumented version of the exporter at the job’s commit.
+receipts. For the short interval between the uploader and the lineage integration, recovery of
+the export and its two test files requires Git to confirm the original exporter at the job’s commit.
 
 The static export checks all links, including options and tool cards. Every claim can reach at
 least one source while other links remain broken. A printed lineage summary preserves the two

@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { unzipSync } from "fflate";
-import { parseChecks, type FileCheck } from "./checks";
+import { parseChecks, testOwners, type FileCheck } from "./checks";
 import { lineageBuild, lineageVariant } from "./catalog";
 import { lineageFooter } from "./logs";
 import { bundle, count, digest, metric, root, type Bundle } from "./model";
@@ -28,7 +28,7 @@ function legacyExporter(commit: string) {
   } catch { return false; }
 }
 
-export function jobResults(a: Attempt, zip: Uint8Array): Evidence {
+export function jobResults(a: Attempt, zip: Uint8Array, legacy = legacyExporter): Evidence {
   const checks: FileCheck[] = [], runs: Bundle[] = [];
   const entries = unzipSync(zip, { filter: file => /^\d+_(?:gates|build|check)\.txt$/.test(file.name) && file.originalSize <= 3000000 });
   for (const [path, bytes] of Object.entries(entries)) {
@@ -36,7 +36,9 @@ export function jobResults(a: Attempt, zip: Uint8Array): Evidence {
     const log = new TextDecoder().decode(bytes).replace(/\u001b\[[\d;]*m/g, "");
     // Once the workflow has native capture, its receipts supersede the printed output.
     const native = log.includes(".github/actions/eval-receipts") || log.includes("onco-eval-results");
-    if (native && !(log.includes("lineage api: ") && legacyExporter(a.commit))) continue;
+    // The two test modules started sending receipts with the exporter. All
+    // other suites already had native delivery during this transition.
+    if (native && !(/lineage api: |(?:lineage|slices-36-38-redteam)\.test\.ts \(/.test(log) && legacy(a.commit))) continue;
     const job = { id: origin(a), name, commit: a.commit };
     const workflow = a.repo + " · " + a.id + "/" + a.attempt + " · " + name;
     let checked = false, ordinal = 0, builds = 0;
@@ -51,14 +53,15 @@ export function jobResults(a: Attempt, zip: Uint8Array): Evidence {
           status: "complete", commit: a.commit, variant: lineageVariant, reference: workflow },
         exportAudit.score, { workflow, timestamp, ...exportAudit.data }));
       }
-      if (native) continue;
       if (/^\s*(?:##\[group\]Run )?npx tsx scripts\/freshness\.ts --check\s*$/.test(text)) checked = true;
       if (text.includes(".test.ts (")) {
         for (const row of parseChecks(text, { ...job, at: new Date(timestamp).toISOString() })) {
+          if (native && row.suite !== "trace-lineage") continue;
           checks.push({ ...row, key: digest(row.key + "\n" + timestamp), source: "github",
             jobTime: undefined, trace: undefined, workflow });
         }
       }
+      if (native) continue;
       const result = deadline.exec(text);
       if (!result) continue;
       const [stale, past, total, critical, limit] = result.slice(1).map(Number);
@@ -87,6 +90,7 @@ export function* ciHistory(repo: string, since: string, checks: FileCheck[], cac
   if (!/^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/.test(repo)) throw Error("Supply a public GitHub owner/repository");
   const base = "repos/" + repo + "/actions";
   const dir = cache && destination(cache);
+  const format = digest(JSON.stringify(["lineage-v2", [...testOwners]]));
   const totals = { attempts: 0, fetched: 0, cached: 0, expired: 0, unavailable: 0, measurements: 0, tests: 0 };
   const visited = new Set<number>();
   for (let page = 1; ; page++) {
@@ -101,7 +105,7 @@ export function* ciHistory(repo: string, since: string, checks: FileCheck[], cac
         const a = { repo, id: row.id, attempt, commit: row.head_sha };
         // The first cache retained freshness and file checks only. Re-read the
         // source logs when adding a measurement instead of trusting partial data.
-        const path = dir && join(dir, digest("v2\n" + origin(a)) + ".json");
+        const path = dir && join(dir, digest(format + "\n" + origin(a)) + ".json");
         let evidence: Evidence;
         if (totals.attempts && totals.attempts % 50 === 0) console.log("CI progress", JSON.stringify(totals));
         totals.attempts++;

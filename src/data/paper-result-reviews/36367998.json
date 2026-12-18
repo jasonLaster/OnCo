@@ -17,48 +17,43 @@
     "SRT Plus Enzalutamide": {
       "decision": "same-as",
       "sameAs": "Enzalutamide plus salvage radiotherapy",
-      "evidence": "Number of Participants With Local Recurrence\n2 years from end of radiation therapy\nGroup | Participants | Participants with local recurrence\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 0"
+      "evidence": "study of SRT plus ENZA or placebo"
     },
     "SRT Plus Placebo": {
       "decision": "same-as",
       "sameAs": "Placebo plus salvage radiotherapy",
-      "evidence": "Number of Participants With Local Recurrence\n2 years from end of radiation therapy\nGroup | Participants | Participants with local recurrence\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 0"
+      "evidence": "study of SRT plus ENZA or placebo"
     }
   },
   "endpoints": {
     "Freedom from PSA progression": {
       "decision": "unsure",
-      "note": "The article measures a confirmed PSA rise. The available passage does not establish a canonical clinical progression or recurrence endpoint.",
-      "evidence": "This translated into a 58% relative improvement in FFPP with the addition of enzalutamide to SRT (HR, 0.42; 95% CI, 0.19 to 0.92; P = .031), on the basis of the analysis stratified by surgical margin status, Gleason sum, and baseline PSA (Fig 2)."
+      "note": "The article measures a confirmed PSA rise. The available passage does not establish a canonical clinical progression or recurrence endpoint."
     },
     "Participants with a PSA progression event": {
-      "decision": "none",
-      "evidence": "At the time of study closure, 10 patients on the enzalutamide arm experienced PSA progression at 9-39 months after random assignment. On the placebo arm, 18 patients experienced PSA progression, from 4-33 months after random assignment."
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Participants with a PSA progression event” from the available abstract."
     },
     "Grade 1 or 2 breast/nipple pain/tenderness": {
-      "decision": "canonical",
-      "canonical": "adverse-event-term",
-      "evidence": "Breast/nipple pain/tenderness | 9 (20.9) | — | 2 (4.7) | — | .001"
+      "decision": "unsure",
+      "note": "The abstract describes the secondary end points. I could not verify this event category from the available text."
     },
     "Grade 1 or 2 nausea": {
-      "decision": "canonical",
-      "canonical": "adverse-event-term",
-      "evidence": "Nausea | 6 (14.0) | — | 2 (4.7) | — | .01"
+      "decision": "unsure",
+      "note": "The abstract describes the secondary end points. I could not verify this event category from the available text."
     },
     "Patients reporting grade 3 adverse events": {
-      "decision": "canonical",
-      "canonical": "adverse-events",
-      "evidence": "In the placebo arm, seven patients reported grade 3 AEs: erectile dysfunction, fall, humerus fracture, hypertension (two patients), nocturia, and back pain."
+      "decision": "unsure",
+      "note": "I could not confirm the definition of “Patients reporting grade 3 adverse events” in the available abstract."
     },
     "Participants with local recurrence": {
       "decision": "canonical",
       "canonical": "local-recurrence",
-      "evidence": "Number of Participants With Local Recurrence\n2 years from end of radiation therapy\nGroup | Participants | Participants with local recurrence\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 0"
+      "evidence": "Secondary end points were time to local recurrence within the radiation field, metastasis-free survival"
     },
     "Participants with a metastasis event": {
-      "decision": "canonical",
-      "canonical": "distant-metastasis",
-      "evidence": "Metastatic Free Survival Rate\n2 years from the time of registration\nGroup | Participants | participants\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 1"
+      "decision": "unsure",
+      "note": "The abstract describes the secondary end points. I could not verify this event category from the available text."
     }
   }
 }

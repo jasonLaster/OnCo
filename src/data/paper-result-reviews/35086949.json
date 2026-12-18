@@ -4,12 +4,12 @@
   "groups": {
     "Early-stage breast cancer": {
       "decision": "characteristic",
-      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45^{+} ESBC: 2.2×10^{9} cells/L, vs mTNBC: 1.2×10^{9} cells/L, p<0.001)",
+      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45+ ESBC: 2.2×109 cells/L, vs mTNBC: 1.2×109 cells/L, p<0.001) (figure 1A).",
       "characteristic": "stage"
     },
     "Metastatic TNBC": {
       "decision": "characteristic",
-      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45^{+} ESBC: 2.2×10^{9} cells/L, vs mTNBC: 1.2×10^{9} cells/L, p<0.001)",
+      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45+ ESBC: 2.2×109 cells/L, vs mTNBC: 1.2×109 cells/L, p<0.001) (figure 1A).",
       "characteristic": "stage"
     },
     "Tumor-enriched clones": {
@@ -38,23 +38,23 @@
     },
     "Detection of T-cell clones that were undetectable at baseline (novel clone emergence)": {
       "decision": "none",
-      "evidence": "|  P-Cape (reference ddAC) | 0.292 | 0.286 - 0.299  |"
+      "evidence": "the OR of the emergence/detection of T-cell clones that were undetectable before starting treatment relative to a reference treatment."
     },
     "Share of tumor clones detected in peripheral blood, by direction of change in tumor": {
       "decision": "none",
-      "evidence": "Expanding T-cell clones were more likely to be detected in the peripheral blood, when compared with those that contracted (expanding:  $80\\%$ ; contracting:  $43\\%$ )."
+      "evidence": "Expanding T-cell clones were more likely to be detected in the peripheral blood, when compared with those that contracted (expanding: 80%; contracting: 43%)."
     },
     "Change in circulating CD3+ T cells during treatment": {
       "decision": "none",
-      "evidence": "We observed similar declines in CD3^{+} T cells over time whether patients received pembrolizumab with capecitabine or paclitaxel (average CD3^{+} T-cell fold change capecitabine: -0.42, paclitaxel: -0.56, p=0.80, t-test)."
+      "evidence": "We observed similar declines in CD3+ T cells over time whether patients received pembrolizumab with capecitabine or paclitaxel (average CD3+ T-cell fold change capecitabine: −0.42, paclitaxel: −0.56, p=0.80, t-test)."
     },
     "Change in circulating CD3+ T cells during dose-dense doxorubicin and cyclophosphamide": {
       "decision": "none",
-      "evidence": "By comparison, patients in the ESBC cohort treated with ddAC experienced a greater loss of CD3^{+} T cells (average fold change: -1.21)."
+      "evidence": "By comparison, patients in the ESBC cohort treated with ddAC experienced a greater loss of CD3+ T cells (average fold change: −1.21)."
     },
     "Baseline CD45+ lymphocyte count": {
       "decision": "none",
-      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45^{+} ESBC: 2.2×10^{9} cells/L, vs mTNBC: 1.2×10^{9} cells/L, p<0.001)"
+      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45+ ESBC: 2.2×109 cells/L, vs mTNBC: 1.2×109 cells/L, p<0.001) (figure 1A)."
     },
     "Baseline T-cell richness": {
       "decision": "none",
@@ -66,7 +66,7 @@
     },
     "Tumor-enriched T-cell clones among tumor-present clones": {
       "decision": "none",
-      "evidence": "We identified 1914 tumor-enriched clones among the 19 patients (average per patient: 101, range: 0-469) out of 145,534 tumor-present T-cell clones"
+      "evidence": "We identified 1914 tumor-enriched clones among the 19 patients (average per patient: 101, range: 0–469) out of 145,534 tumor-present T-cell clones"
     },
     "Blood abundance of T-cell clones by tumor status": {
       "decision": "none",
@@ -83,7 +83,7 @@
     },
     "Best response by RECIST 1.1, pembrolizumab with paclitaxel": {
       "decision": "canonical",
-      "evidence": "in the paclitaxel arm, ORR was  $29\\%$ $(\\mathrm{CR} = 2$ $\\mathrm{PR} = 2$ $\\mathrm{SD} = 1$ $\\mathrm{PD} = 8)$  with one patient not evaluable at the cut-off but later assessed as a PR",
+      "evidence": "in the paclitaxel arm, ORR was 29% (CR=2, PR=2, SD=1, PD=8) with one patient not evaluable at the cut-off but later assessed as a PR",
       "canonical": "bor"
     }
   }

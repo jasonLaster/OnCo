@@ -5,42 +5,42 @@
     "Primary tumor sample": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+      "evidence": "Cancer/Immune mixing score stratified by response status across timepoints: primary (N=51, 7 Yes / 44 No), baseline (N=50, 10 Yes / 40 No), pre nivo (N=39, 7 Yes / 32 No), on nivo (N=37, 7 Yes / 30 No)."
     },
     "Baseline metastatic sample": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+      "evidence": "Cancer/Immune mixing score stratified by response status across timepoints: primary (N=51, 7 Yes / 44 No), baseline (N=50, 10 Yes / 40 No), pre nivo (N=39, 7 Yes / 32 No), on nivo (N=37, 7 Yes / 30 No)."
     },
     "Pre-nivolumab sample": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+      "evidence": "Cancer/Immune mixing score stratified by response status across timepoints: primary (N=51, 7 Yes / 44 No), baseline (N=50, 10 Yes / 40 No), pre nivo (N=39, 7 Yes / 32 No), on nivo (N=37, 7 Yes / 30 No)."
     },
     "On-nivolumab sample": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "(primary n = 59 , 9 yes and 50 no; baseline n = 76 , 12 yes and 64 no; pre-nivo n = 66 , 12 yes and 54 no; on-nivo n = 57 , 7 yes and 50 no)"
+      "evidence": "Cancer/Immune mixing score stratified by response status across timepoints: primary (N=51, 7 Yes / 44 No), baseline (N=50, 10 Yes / 40 No), pre nivo (N=39, 7 Yes / 32 No), on nivo (N=37, 7 Yes / 30 No)."
     },
     "Responders": {
       "decision": "characteristic",
       "characteristic": "response",
-      "evidence": "with PDL1+CD68+ macrophages enriched in responders (unpaired t-test, P = 0.002, t statistic = 3.2; Fig. 3f)"
+      "evidence": "PD-L1+ CD68+ macrophages enriched in responders"
     },
     "Nonresponders": {
       "decision": "characteristic",
       "characteristic": "response",
-      "evidence": "with PDL1+CD68+ macrophages enriched in responders (unpaired t-test, P = 0.002, t statistic = 3.2; Fig. 3f)"
+      "evidence": "PD-L1+ CD68+ macrophages enriched in responders"
     },
     "Cell ratio features": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "Ratios also scored higher than their component densities (unpaired t-test, P < 0.0001, t statistic = -4.4; Fig. 3b)"
+      "evidence": "Ratios also scored higher than their component densities"
     },
     "Their component cell density features": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "Ratios also scored higher than their component densities (unpaired t-test, P < 0.0001, t statistic = -4.4; Fig. 3b)"
+      "evidence": "Ratios also scored higher than their component densities"
     }
   },
   "endpoints": {
@@ -57,23 +57,23 @@
     },
     "PDL1+CD68+ macrophage abundance by response": {
       "decision": "none",
-      "evidence": "with PDL1+CD68+ macrophages enriched in responders (unpaired t-test, P = 0.002, t statistic = 3.2; Fig. 3f)"
+      "evidence": "PD-L1+ CD68+ macrophages enriched in responders"
     },
     "Importance score for predicting response": {
       "decision": "none",
-      "evidence": "Ratios also scored higher than their component densities (unpaired t-test, P < 0.0001, t statistic = -4.4; Fig. 3b)"
+      "evidence": "Ratios also scored higher than their component densities"
     },
     "SpaceCat spatial features varying by tumour compartment": {
       "decision": "none",
-      "evidence": "In total, $28\\%$ of features varied by compartment (Extended Data Fig. 4c), mainly between tumor and stroma (Extended Data Fig. 4b), highlighting the importance of spatial context."
+      "evidence": "In total, 28% of features varied by compartment (Extended Data Fig. 4c), mainly between tumor and stroma (Extended Data Fig. 4b), highlighting the importance of spatial context."
     },
     "Association with outcome at only one time point": {
-      "decision": "none",
-      "evidence": "92 of the top 100 features were associated with outcome at only one time point (Extended Data Fig. 7f) and most (n = 80) came from the on-nivo samples (Fig. 4a,b and Extended Data Fig. 7g)."
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Association with outcome at only one time point” from the available article text."
     },
     "Association at the on-nivolumab time point": {
-      "decision": "none",
-      "evidence": "92 of the top 100 features were associated with outcome at only one time point (Extended Data Fig. 7f) and most (n = 80) came from the on-nivo samples (Fig. 4a,b and Extended Data Fig. 7g)."
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Association at the on-nivolumab time point” from the available article text."
     },
     "Response to nivolumab": {
       "decision": "canonical",

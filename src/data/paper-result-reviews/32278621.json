@@ -3,42 +3,38 @@
   "reviewedBy": "gpt-6.2-sol",
   "groups": {
     "Platinum (cohorts B to F)": {
-      "decision": "not-an-arm",
-      "evidence": "in patients who received platinum (cohorts B–F)"
+      "decision": "unsure",
+      "note": "I could not tell from the available abstract whether “Platinum (cohorts B to F)” was a separate study arm."
     },
     "With platinum": {
       "decision": "not-an-arm",
-      "evidence": "in patients who received platinum (cohorts B–F)"
+      "evidence": "All cohorts received a pembrolizumab 200-mg run-in dose (cycle 1), then eight cycles of pembrolizumab in combination with a taxane with or without carboplatin for 12 weeks, and then doxorubicin and cyclophosphamide for an additional 12 weeks before surgery."
     },
     "No platinum (cohort A)": {
-      "decision": "arm",
-      "evidence": "in patients who did not (cohort A)",
-      "record": "nct02622074",
-      "arm": "Cohort A"
+      "decision": "unsure",
+      "note": "I could not confirm the assignment of “No platinum (cohort A)” to a treatment arm from the available abstract."
     },
     "Without platinum": {
       "decision": "arm",
-      "evidence": "in patients who did not (cohort A)",
+      "evidence": "All cohorts received a pembrolizumab 200-mg run-in dose (cycle 1), then eight cycles of pembrolizumab in combination with a taxane with or without carboplatin for 12 weeks, and then doxorubicin and cyclophosphamide for an additional 12 weeks before surgery.",
       "record": "nct02622074",
       "arm": "Cohort A"
     },
     "Platinum every 3 weeks": {
-      "decision": "not-an-arm",
-      "evidence": "patients who received platinum every 3 weeks compared with weekly"
+      "decision": "unsure",
+      "note": "I could not tell from the available abstract whether “Platinum every 3 weeks” was a separate study arm."
     },
     "Platinum weekly": {
-      "decision": "not-an-arm",
-      "evidence": "patients who received platinum every 3 weeks compared with weekly"
+      "decision": "unsure",
+      "note": "I could not tell from the available abstract whether “Platinum weekly” was a separate study arm."
     },
     "Complete or partial response on MRI": {
-      "decision": "characteristic",
-      "evidence": "ORR (complete or partial response per RECIST, version 1.1) by site radiology review",
-      "characteristic": "response"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Complete or partial response on MRI” from the available abstract."
     },
     "Non-responders on MRI": {
-      "decision": "characteristic",
-      "evidence": "ORR (complete or partial response per RECIST, version 1.1) by site radiology review",
-      "characteristic": "response"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Non-responders on MRI” from the available abstract."
     }
   },
   "endpoints": {
@@ -48,20 +44,20 @@
       "canonical": "adverse-event-term"
     },
     "Pre-treatment PD-L1 combined positive score by pCR (ypT0/Tis ypN0)": {
-      "decision": "none",
-      "evidence": "(30% [interquartile range (IQR) 5-69] versus 5% [IQR 2-38])"
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Pre-treatment PD-L1 combined positive score by pCR (ypT0/Tis ypN0)” from the available abstract."
     },
     "Pre-treatment stromal TILs by pCR (ypT0/Tis ypN0)": {
-      "decision": "none",
-      "evidence": "[42% (IQR 10-74) versus  $10\\%$  (IQR 5-25)]"
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Pre-treatment stromal TILs by pCR (ypT0/Tis ypN0)” from the available abstract."
     },
     "On-treatment stromal TILs by pCR (ypT0/Tis ypN0)": {
-      "decision": "none",
-      "evidence": "[65% (IQR 5-89) versus 25% (IQR 2-48)]"
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “On-treatment stromal TILs by pCR (ypT0/Tis ypN0)” from the available abstract."
     },
     "Change in stromal TILs after one dose of single-agent pembrolizumab": {
-      "decision": "none",
-      "evidence": "The administration of one dose of single-agent pembrolizumab led to a mean increase of the absolute number of sTILs by 11%."
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Change in stromal TILs after one dose of single-agent pembrolizumab” from the available abstract."
     }
   }
 }

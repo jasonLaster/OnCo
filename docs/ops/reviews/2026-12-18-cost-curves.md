@@ -218,3 +218,26 @@ The owner allows prod updates without asking, so the hosted Convex redeploy, the
 ship went to the coordinator, not to the owner list. A product-class diff still waits for the owner. The biggest
 opportunity has not changed: failed jobs, up to $12 a week, mostly from full-suite Vitest. Closed: the integration
 split and the Wave 78 ledger recording.
+
+## Delta, 18 December 03:42 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no new full day | flat |
+| Runs since the last review | 18 in 23 minutes, 2 failed | 7 in 26 minutes, $0.14, 4 failed ($0.10) | failure share up |
+| Full-suite runs | 0 | 0 | at target |
+| `--check` regressions | 4 | the same 4 | fourth run |
+| Hosted aiSearch fallbacks | 6 of 15 | 0 of 15, no rcb filter (coordinator, 03:09Z) | down, fixed |
+| Hosted ledger events | 0 | 1,074, parity identical | fixed |
+| Commits on one line only | 11 and 0 | 0 and 0 | equal |
+| `onco.cc/build-id.txt` | 404 | 404 | waits on the owner |
+
+**Prod updates done, ship waits on the owner.** The coordinator redeployed hosted Convex from `88ea9be7f` and
+imported the ledger. It stopped before shipping the site: `origin/main..fork/main` classes as 240 product files.
+The build-id fix `0e1a597c4` alone classes as neither, so it can ship on its own if the owner wants that route.
+
+**The tracker's four opportunities are now dispatched.** Failed jobs (up to $12 a week) and sandboxes outliving their
+run (about $2.60 a week) went to one runner thread, since both change the same file. The five slowest test files
+(3.98 job hours a week; nested-anchors alone has a median of 1,063 seconds) went to a second thread. The pool prompt
+cache item (1,911 uncached tokens per verified result against a 1,223 median) went to the Ingestion Queue Manager.
+Failed jobs are still the biggest opportunity.

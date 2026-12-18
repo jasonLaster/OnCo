@@ -99,7 +99,7 @@ const pooled = [
   mixed("41325560-st-seizure", "adverse-event", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 6 of 169 people on eflornithine plus lomustine and 2 of 150 people on lomustine alone experienced grade three or four seizure.", "brainSafety", "start-of-treatment"),
   mixed("41325560-st-serious", "adverse-event", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 32 of 169 people on eflornithine plus lomustine and 12 of 150 people on lomustine alone experienced serious adverse events.", "brainSafety", "start-of-treatment"),
   mixed("41325560-st-lomustine-serious", "adverse-event", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 6 of 169 people on eflornithine plus lomustine and 4 of 150 people on lomustine alone experienced serious lomustine-related events.", "brainSafety", "start-of-treatment"),
-  mixed("41325560-st-stopped", "treatment-discontinuation", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 154 of 169 people on eflornithine plus lomustine and 106 of 150 people on lomustine alone stopped study treatment for any reason.", "conduct", "start-of-treatment"),
+  mixed("41325560-st-stopped", "treatment-discontinuation", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 154 of 169 people on eflornithine plus lomustine and 106 of 150 people on lomustine alone stopped study treatment for any reason.", "conduct", undefined),
   mixed("41325560-st-fatal", "adverse-event", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 0 of 169 people on eflornithine plus lomustine and 0 of 150 people on lomustine alone experienced fatal treatment-emergent adverse events.", "brainSafety", "start-of-treatment"),
   mixed("41325560-st-related", "adverse-event", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 158 of 169 people on eflornithine plus lomustine experienced eflornithine-related adverse events.", "attributed", "start-of-treatment"),
   mixed("41325560-st-related-severe", "adverse-event", "In STELLAR for recurrent anaplastic astrocytoma under the original criteria, 86 of 169 people on eflornithine plus lomustine experienced grade three or four eflornithine-related events.", "attributed", "start-of-treatment"),
@@ -107,7 +107,8 @@ const pooled = [
 ];
 
 // The final Japanese DFS estimate includes the narrower stage and PD-L1
-// groups. Their intervals reach or cross the null, limiting extrapolation.
+// groups. Their hazard ratios point the same way as the whole cohort, so they
+// are imprecise supporting lines and not disputing ones.
 const japanDfs = "41416818-jp-dfs-hr";
 const japanClaim = "p481-japan-dfs";
 const japanArms = { intervention: [...supportive.intervention], comparator: [...supportive.comparator] };
@@ -145,11 +146,12 @@ const additions = {
       evidence: [
         { result: japanDfs, direction: "supports", inference: "randomized-subgroup", applicability: japanNotes },
         ...["41416818-ii-dfs-hr", "41416818-pos-dfs-hr", "41416818-lo-dfs-hr", "41416818-hi-dfs-hr"].map(result => ({
-          result, direction: "disputes" as const, inference: "randomized-subgroup" as const,
+          result, direction: "supports" as const, inference: "randomized-subgroup" as const,
           overlapNote: result === "41416818-ii-dfs-hr"
             ? "The stage II to IIIA group is part of the Japanese cohort. Its confidence interval reaches no effect."
             : "This PD-L1 group is part of the Japanese cohort. Its confidence interval crosses no effect.",
-          applicability: japanNotes,
+          // The stage II to IIIA interval ends at 1.00, which the engine does not read as crossing no effect.
+          applicability: result === "41416818-ii-dfs-hr" ? japanNotes : { ...japanNotes, imprecise: "The confidence interval crosses no effect." },
         })),
       ],
     }],

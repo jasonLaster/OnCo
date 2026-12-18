@@ -21,6 +21,8 @@ const additions = {
       { id: "p482-ar-safe-prior", description: "Treated patients with prior local therapy", containedIn: "p482-ar-prior", n: 638 },
     ],
     // The groups are disjoint. Only the interaction compares the treatment effects.
+    // Its coefficient is a ratio of hazard ratios and not a darolutamide effect, so
+    // it supports the limit below and is not an evidence line of the effect claim.
     bindings: [
       { ...aramisSurvival, result: "41450200-os-prior" },
       { ...aramisSurvival, result: "41450200-os-none" },
@@ -30,7 +32,7 @@ const additions = {
       id: "p482-aramis-survival-by-local-therapy", kind: "effect", situation: aramisSurvival.population,
       intervention: ["darolutamide"], comparator: [], regimen: aramisSurvival.regimen,
       outcome: { endpoint: "overall-survival", timeOrigin: "not-stated" },
-      statement: "In ARAMIS, men with non-metastatic castration-resistant prostate cancer continued hormone therapy. For darolutamide versus placebo, the hazard ratio for death was 0.80 (95% confidence interval 0.50 to 1.30) after prior prostatectomy or radiotherapy and 0.67 (0.50 to 0.90) without either. The interaction estimate of 1.19 (0.69 to 2.08) leaves it unclear whether previous local treatment changed the effect.",
+      statement: "In ARAMIS, men with non-metastatic castration-resistant prostate cancer continued hormone therapy. For darolutamide versus placebo, the hazard ratio for death was 0.80 (95% confidence interval 0.50 to 1.30) after prior prostatectomy or radiotherapy and 0.67 (0.50 to 0.90) without either. The trial did not show that previous local treatment changed the effect.",
       evidence: [
         {
           result: "41450200-os-prior", direction: "supports", inference: "randomized-subgroup",
@@ -40,17 +42,12 @@ const additions = {
           result: "41450200-os-none", direction: "supports", inference: "randomized-subgroup",
           applicability: { subgroup: "These men had neither local treatment before trial entry.", analysis: postHoc },
         },
-        {
-          result: "41450200-os-interaction", direction: "supports", inference: "randomized-subgroup",
-          applicability: { analysis: postHoc, imprecise: "The interaction interval crosses no effect and allows differences in either direction." },
-          overlapNote: "The interaction reuses both groups to test whether their treatment effects differ.",
-        },
       ],
     }],
     defeaters: [{
       id: "p482-aramis-survival-by-local-therapy-limit", target: { claim: "p482-aramis-survival-by-local-therapy" },
       kind: "undermining", status: "residual", basis: { result: "41450200-os-interaction" },
-      statement: "Earlier local therapy was not randomised. The post hoc comparison cannot establish that the effects are the same in both groups.",
+      statement: "Earlier local therapy was not randomised. The interaction estimate was 1.19 (95% confidence interval 0.69 to 2.08), which allows a difference in either direction. The post hoc comparison cannot establish that the effects are the same in both groups.",
     }],
   },
   "oesophageal-treatment": {

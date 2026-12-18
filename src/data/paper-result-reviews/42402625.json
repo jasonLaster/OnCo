@@ -1,0 +1,89 @@
+{
+  "pmid": "42402625",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Orelabrutinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Orelabrutinib",
+      "evidence": "Patients were randomly assigned in a 1:1 ratio via an Interactive Web Response System (IWRS) to receive orelabrutinib or chlorambucil plus rituximab.",
+      "drugIds": [
+        "orelabrutinib"
+      ]
+    },
+    "Chlorambucil plus rituximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Chlorambucil plus rituximab",
+      "evidence": "Patients were randomly assigned in a 1:1 ratio via an Interactive Web Response System (IWRS) to receive orelabrutinib or chlorambucil plus rituximab.",
+      "drugIds": [
+        "chlorambucil",
+        "rituximab"
+      ]
+    }
+  },
+  "endpoints": {
+    "Partial response by independent review": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Partial response by investigator": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Partial response with lymphocytosis by independent review": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Partial response with lymphocytosis by investigator": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Stable disease by independent review": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Stable disease by investigator": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Progressive disease by independent review": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Progressive disease by investigator": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Response not assessed by independent review": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Response not assessed by investigator": {
+      "decision": "none",
+      "note": "This is a single category of best response or assessment status. There is no exact canonical category."
+    },
+    "Treatment-emergent events of special interest": {
+      "decision": "none",
+      "note": "A composite of selected infections, viral reactivation and bleeding has no exact endpoint here."
+    },
+    "Treatment-related events of special interest": {
+      "decision": "none",
+      "note": "A composite of selected infections, viral reactivation and bleeding has no exact endpoint here."
+    },
+    "Grade 3 or worse infection regardless of cause": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "common TEAEs of special interest were grade ≥ 3 infection (34.1% vs. 21.4%) in both groups."
+    },
+    "Difference in change from baseline in EORTC QLQ-C30 global health status score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-global-health",
+      "evidence": "EORTC QLQ-C30–global health status/quality of life (GHS/QoL) scale and EQ-5D-3L visual analogue scale (VAS) were maintained or improved from baseline in both groups across most visits (supplementary Fig. 6a, b)."
+    },
+    "Difference in change from baseline in EQ-5D-3L visual analogue scale": {
+      "decision": "none",
+      "note": "The visual analogue scale has no matching instrument in the list."
+    }
+  }
+}

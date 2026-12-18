@@ -38,6 +38,11 @@
       "context": {
         "location": "Table 1, training controls and cases, then validation controls and cases",
         "text": "Sample size | Count, n | 506 | 334 | 125 | 85"
+      },
+      "sourceConflict": {
+        "location": "Supplementary Table 1, 41467_2024_53851_MOESM1_ESM.pdf (PDF page 1)",
+        "text": "Orion  0.97 (0.95-0.99)  0.87 (0.81-0.93)  0.93 (0.87-0.98)  0.88 (0.83-0.93)  Validation set",
+        "note": "Both supplementary tables give 93% sensitivity for the held-out set, one point below the abstract."
       }
     },
     {
@@ -1883,6 +1888,7 @@
       "referenceStandard": "Clinical diagnosis supported by tumour pathology versus healthy donor status",
       "population": "Best study, lung assessment, healthy donors and people with primary or metastatic disease",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -1903,6 +1909,7 @@
       "referenceStandard": "Known primary or metastatic involvement of the organ",
       "population": "Best study, lung assessment, correctly detected cancers",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -1926,6 +1933,7 @@
       "referenceStandard": "Known primary site",
       "population": "Best study, lung assessment, correctly classified metastases",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -1949,6 +1957,7 @@
       "referenceStandard": "Molecular marker status in tumour tissue",
       "population": "Best study, lung assessment, molecular tests reaching the marker step, allowing repeat tests per sample",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -1972,6 +1981,7 @@
       "referenceStandard": "Clinical diagnosis supported by tumour pathology versus healthy donor status",
       "population": "Best study, brain assessment, healthy donors and people with primary or metastatic disease",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -1997,6 +2007,7 @@
       "referenceStandard": "Known primary or metastatic involvement of the organ",
       "population": "Best study, brain assessment, correctly detected cancers",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -2020,6 +2031,7 @@
       "referenceStandard": "Known primary site",
       "population": "Best study, brain assessment, correctly classified metastases",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -2043,6 +2055,7 @@
       "referenceStandard": "Molecular marker status in tumour tissue",
       "population": "Best study, brain assessment, molecular tests reaching the marker step, allowing repeat tests per sample",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -2066,6 +2079,7 @@
       "referenceStandard": "Clinical diagnosis supported by tumour pathology versus healthy donor status",
       "population": "Best study, liver assessment, healthy donors and people with primary or metastatic disease",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -2086,6 +2100,7 @@
       "referenceStandard": "Known primary or metastatic involvement of the organ",
       "population": "Best study, liver assessment, correctly detected cancers",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -2109,6 +2124,7 @@
       "referenceStandard": "Known primary site",
       "population": "Best study, liver assessment, correctly classified metastases",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",
@@ -2132,6 +2148,7 @@
       "referenceStandard": "Molecular marker status in tumour tissue",
       "population": "Best study, liver assessment, molecular tests reaching the marker step, allowing repeat tests per sample",
       "analysisUnit": "specimens",
+      "validation": "cross-validated",
       "measures": [
         {
           "measure": "accuracy",

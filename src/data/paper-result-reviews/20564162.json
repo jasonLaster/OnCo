@@ -1,0 +1,70 @@
+{
+  "pmid": "20564162",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "PTX",
+      "evidence": "Patients with advanced HIV-associated KS were randomly assigned to receive PTX (100 mg/m2) IV every 2 weeks, or PLD 20 mg/m2 IV every 3 weeks."
+    },
+    "Pegylated liposomal doxorubicin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "PLD",
+      "evidence": "Patients with advanced HIV-associated KS were randomly assigned to receive PTX (100 mg/m2) IV every 2 weeks, or PLD 20 mg/m2 IV every 3 weeks."
+    }
+  },
+  "endpoints": {
+    "Response rate": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Comparing the PTX and PLD arms revealed comparable response rates (56% vs."
+    },
+    "Survival at 2 years": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "12.2 months; p=0.66), and 2-year survival (79% vs."
+    },
+    "Grade 3 or greater neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Grade 1–2 alopecia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "alopecia"
+    },
+    "Grade 1–2 sensory neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "sensory neuropathy"
+    },
+    "Infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "infection"
+    },
+    "Grade 3 low CD4 count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "low CD4 counts"
+    },
+    "Grade 4 low CD4 count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "low CD4 counts"
+    },
+    "Grade 3 leucopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "leucopenia"
+    },
+    "Grade 4 leucopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "leucopenia"
+    }
+  }
+}

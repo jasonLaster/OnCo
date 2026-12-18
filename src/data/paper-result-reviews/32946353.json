@@ -1,0 +1,73 @@
+{
+  "pmid": "32946353",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Pembrolizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pembrolizumab",
+      "evidence": "(without in-transit metastasis) cutaneous melanoma were randomly assigned to receive pembrolizumab at a flat dose of 200 mg (n = 514) or placebo (n = 505) every 3 weeks for 1 year or until"
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "(without in-transit metastasis) cutaneous melanoma were randomly assigned to receive pembrolizumab at a flat dose of 200 mg (n = 514) or placebo (n = 505) every 3 weeks for 1 year or until"
+    }
+  },
+  "endpoints": {
+    "Stopped treatment because of an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of 509 patients who started pembrolizumab, 72 (14.1%) discontinued treatment because of an adverse event (AE)."
+    },
+    "First recurrence involving distant metastasis": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "The cumulative incidence of the appearance of a distant metastasis as the first RFS event was estimated by the Aalen-Johansen method, and the treatment comparison was performed using the Fine and Gray model stratified by stage at random assignment."
+    },
+    "Pembrolizumab-related death from myositis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There was one pembrolizumab-related death as a result of myositis."
+    },
+    "Colitis, immune-related grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "colitis"
+    },
+    "Hypophysitis or hypopituitarism, immune-related grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hypophysitis/hypopituitarism"
+    },
+    "Type 1 diabetes mellitus, immune-related grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "type 1 diabetes mellitus"
+    },
+    "Endocrine disorders": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "endocrine disorders"
+    },
+    "Hypothyroidism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hypothyroidism"
+    },
+    "Hyperthyroidism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hyperthyroidism"
+    },
+    "Sarcoidosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "sarcoidosis"
+    },
+    "Recurrence or death": {
+      "decision": "none"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "pmid": "27093365",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "MCPyV positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MCPyV"
+    },
+    "MCPyV negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MCPyV"
+    },
+    "All patients": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Tumour cell PD-L1 positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Tumour cell PD-L1"
+    },
+    "Tumour cell PD-L1 negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Tumour cell PD-L1"
+    },
+    "Immune cell PD-L1 positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Immune cell PD-L1"
+    },
+    "Immune cell PD-L1 negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Immune cell PD-L1"
+    },
+    "Response": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "No response": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    }
+  },
+  "endpoints": {
+    "Lower bounds of reported response durations": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "Duration of response was defined as the time interval between the date of first response and the date of disease progression or death."
+    },
+    "Kaplan-Meier progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "progression-free survival"
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Treatment-related adverse events of any grade occurred in 77% of the patients."
+    },
+    "Grade 4 myocarditis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Two patients had a grade 4 adverse event; one had myocarditis after having received one dose of pembrolizumab and another had elevated levels of alanine aminotransferase and aspartate aminotransferase after having received two doses of pembrolizumab."
+    },
+    "Grade 4 elevations in both liver enzymes ALT and AST": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Two patients had a grade 4 adverse event; one had myocarditis after having received one dose of pembrolizumab and another had elevated levels of alanine aminotransferase and aspartate aminotransferase after having received two doses of pembrolizumab."
+    },
+    "Discontinuation in the two grade 4 cases": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Both patients had a reduction in the adverse events after discontinuation of pembrolizumab and initiation of glucocorticoid treatment."
+    },
+    "At least one tumour assessment during treatment": {
+      "decision": "none"
+    },
+    "Confirmed partial response": {
+      "decision": "none"
+    },
+    "Unconfirmed partial response still on treatment": {
+      "decision": "none"
+    },
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Progressive disease": {
+      "decision": "none"
+    },
+    "Confirmed responses still ongoing": {
+      "decision": "none"
+    },
+    "Later progression with new central nervous system metastases": {
+      "decision": "none"
+    },
+    "Progression in pre-existing target lesions only": {
+      "decision": "none"
+    },
+    "Progression in new metastatic sites only": {
+      "decision": "none"
+    },
+    "Progression in both pre-existing target lesions and new metastatic sites": {
+      "decision": "none"
+    },
+    "Still receiving treatment": {
+      "decision": "none"
+    },
+    "Follow-up": {
+      "decision": "none"
+    },
+    "Female at study entry by virus status": {
+      "decision": "none"
+    },
+    "Male at study entry by virus status": {
+      "decision": "none"
+    },
+    "Stage IIIB at study entry by virus status": {
+      "decision": "none"
+    },
+    "Stage IV at study entry by virus status": {
+      "decision": "none"
+    },
+    "Age at enrolment by virus status, mean": {
+      "decision": "none"
+    },
+    "Age at enrolment by virus status, median": {
+      "decision": "none"
+    },
+    "Previous duration of disease by virus status, mean": {
+      "decision": "none"
+    },
+    "Previous duration of disease by virus status, median": {
+      "decision": "none"
+    },
+    "Baseline extent of disease by virus status, mean": {
+      "decision": "none"
+    },
+    "Baseline extent of disease by virus status, median": {
+      "decision": "none"
+    }
+  }
+}

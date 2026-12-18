@@ -1,0 +1,30 @@
+{
+  "pmid": "9469358",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Bleomycin and vincristine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "combination of bleomycin 15 IU/m2 and vincristine 2 mg",
+      "evidence": "randomized study that compared PLD 20 mg/m2 with a combination of bleomycin 15 IU/m2 and vincristine 2 mg"
+    },
+    "Pegylated liposomal doxorubicin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "PLD",
+      "evidence": "randomized study that compared PLD 20 mg/m2 with a combination of bleomycin 15 IU/m2 and vincristine 2 mg"
+    }
+  },
+  "endpoints": {
+    "Response rate": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The response to PLD was superior"
+    },
+    "Treatment ended early because of an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "terminate treatment early because of an adverse event"
+    }
+  }
+}

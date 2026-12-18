@@ -1,0 +1,88 @@
+{
+  "pmid": "34862247",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "With HIV": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without HIV": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Response with HIV": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "For the phase II component of the study, the objective was to determine the overall response rate (ORR, comprising CRs and PRs) for all participants treated with pomalidomide at 5 mg 21/28 days."
+    },
+    "Response without HIV": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "For the phase II component of the study, the objective was to determine the overall response rate (ORR, comprising CRs and PRs) for all participants treated with pomalidomide at 5 mg 21/28 days."
+    },
+    "Grade 3 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Grade 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Complete or clinical complete response": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "clinical CR (cCR)"
+    },
+    "Clinical complete response without HIV": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "clinical CR (cCR)"
+    },
+    "Stable disease as best response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Best response"
+    },
+    "Progressive disease as best response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Best response"
+    },
+    "Grade 3 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "febrile neutropenia"
+    },
+    "Grade 3 low white cell count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Low White Cell Count"
+    },
+    "Stopping pomalidomide for vasculitis": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "A skin biopsy confirmed leukocytoclastic vasculitis and pomalidomide was discontinued."
+    },
+    "Treatment discontinuation for neuropsychiatric effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Two participants elected to stop study therapy due to neuropsychiatric effects (one with an exacerbation of pre-existing anxiety and another due to his perception of memory impairment)."
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Time to response among responders": {
+      "decision": "none"
+    },
+    "Additional chemotherapy for progressive Kaposi sarcoma": {
+      "decision": "none"
+    },
+    "Partial response to retreatment": {
+      "decision": "none"
+    }
+  }
+}

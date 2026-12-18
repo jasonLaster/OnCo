@@ -291,3 +291,4 @@ import { pool462 } from "./ingestion-backfill-pool462-rna-diagnostics-2026-12"; 
 import { pool460 } from "./ingestion-backfill-pool460-w83-2026-12"; ingestionPools.push(pool460);
 import { pool463 } from "./ingestion-backfill-pool463-genomics-2026-12"; ingestionPools.push(pool463);
 import { pool466 } from "./ingestion-backfill-pool466-bwel-2026-12"; ingestionPools.push(pool466);
+import { pool467 } from "./ingestion-backfill-pool467-trials-2026-12"; ingestionPools.push(pool467);

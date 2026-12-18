@@ -505,6 +505,22 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "ARTEMIS-008 is a multicentre, open-label, randomised phase 3 trial at 57 hospitals in 20 provinces or municipalities in China. Adults with small-cell lung cancer that had progressed or relapsed after first-line platinum-based therapy were assigned 1:1 to intravenous risvutatug rezetecan, a B7-H3-directed antibody-drug conjugate, 8.0 mg/kg every 3 weeks, or intravenous topotecan 1.2 mg/m² on days 1 to 5 of each 3-week cycle. The primary endpoint was overall survival in the intention-to-treat population. This paper reports the prespecified interim analysis (data cutoff 6 June 2026).\n\nBetween 4 July 2024 and 30 November 2025, 461 patients were randomised, 230 to risvutatug rezetecan and 231 to topotecan. Median follow-up was 12.2 months, median age 62 years, 83 percent were male, 69 percent were current or former smokers and 87 percent had extensive-stage disease at entry. By the cutoff, 77 of 230 patients (33 percent) on risvutatug rezetecan and 121 of 231 (52 percent) on topotecan had died. Median overall survival was 18.5 months (95% CI 14.3 to not estimable) against 10.3 months (95% CI 8.6 to 12.2), a hazard ratio of 0.46 (95% CI 0.35 to 0.62; p<0.0001).\n\nGrade 3 or worse treatment-related adverse events occurred in 140 of 230 patients (61 percent) on risvutatug rezetecan and 169 of 216 (78 percent) on topotecan. Treatment-related adverse events led to dose reduction in 47 (20 percent) and 82 (38 percent), and to stopping treatment in 21 (9 percent) and nine (4 percent). Interstitial lung disease occurred in 27 patients (12 percent) on risvutatug rezetecan and four (2 percent) on topotecan, including grade 3 events in nine (4 percent) and two (1 percent); no grade 4 or 5 events were reported.",
     journal: "The Lancet", year: 2026, doi: "10.1016/s0140-6736(26)02194-x", pmid: "43112883",
     authors: "Wang L, Duan J, Liu H, et al.", paperType: "rct", changedPractice: false, participants: 461,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT06498479", url: "https://clinicaltrials.gov/study/NCT06498479", relation: "primary-study", statedIn: "abstract" },
+    ],
+    analysisTiming: { medianFollowUpMonths: 12.2, dataCutoff: "2026-06-06" },
+    analysisStatus: { interim: true, prespecified: true },
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", masking: "open-label", sites: 57, country: "China" },
+      arms: [
+        { name: "Risvutatug rezetecan", role: "experimental", n: 230 },
+        { name: "Topotecan", role: "active-comparator", n: 231 },
+      ],
+    },
+    endpoints: [
+      { name: "Overall survival in all randomised patients", role: "primary", endpointType: "clinical" },
+    ],
     findings: [
       "Median overall survival 18.5 months (95% CI 14.3 to not estimable) with risvutatug rezetecan against 10.3 months (95% CI 8.6 to 12.2) with topotecan; hazard ratio 0.46 (95% CI 0.35 to 0.62; p<0.0001).",
       "Deaths by the data cutoff: 77 of 230 (33 percent) against 121 of 231 (52 percent), at a median follow-up of 12.2 months.",
@@ -514,6 +530,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "When small-cell lung cancer comes back after first platinum chemotherapy, the authors note that treatment options are limited; topotecan is the comparator used here. In this trial people given risvutatug rezetecan lived longer than those given topotecan, and fewer had severe treatment-related side effects or needed a dose reduction. More stopped treatment because of side effects, and inflammation of the lung tissue (interstitial lung disease) was more common, so it needs watching. The authors call it a new treatment option in this setting. The trial ran only in China and this is an early, planned analysis.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. Safety counts cover treated patients. The survival analysis includes everyone randomised.",
       "This is a prespecified interim analysis at a median follow-up of 12.2 months; the upper limit of the confidence interval for median survival with risvutatug rezetecan could not yet be estimated.",
       "The trial was open label and ran only in China.",
       "Interstitial lung disease occurred in 12 percent on risvutatug rezetecan against 2 percent on topotecan.",
@@ -530,6 +547,26 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "SYNSTAR01 is an open-label, randomised phase 3 trial at 65 hospitals in China in patients aged 18 to 75 with locally advanced or metastatic non-small-cell lung cancer carrying EGFR mutations whose disease had progressed after EGFR tyrosine kinase inhibitor therapy. Patients were assigned 1:1 to SYS6010, an EGFR-targeting antibody-drug conjugate, 4.8 mg/kg, or to pemetrexed with carboplatin or cisplatin for 4 to 6 cycles followed by pemetrexed maintenance, all every 3 weeks. Randomisation was stratified by brain metastases and previous third-generation EGFR inhibitor. The primary endpoint was progression-free survival by blinded independent review. This paper reports the prespecified interim analysis.\n\nBetween 17 April 2025 and 10 February 2026, 399 patients were randomised, 199 to SYS6010 and 200 to chemotherapy; 389 received treatment. 61 percent were female. At a median follow-up of 8.3 months, median progression-free survival was 10.1 months (95% CI 8.6 to 12.3) with SYS6010 and 5.7 months (95% CI 5.3 to 6.7) with chemotherapy, a hazard ratio of 0.36 (95% CI 0.27 to 0.48; p<0.0001), meeting the prespecified boundary (p=0.011).\n\nTreatment-related adverse events of grade 3 or worse occurred in 129 of 197 patients (65 percent) on SYS6010 and 66 of 192 (34 percent) on chemotherapy, most commonly neutropenia (39 against 12 percent), leukopenia (32 against 9 percent) and thrombocytopenia (29 against 10 percent). One treatment-related death occurred in the chemotherapy group and none was attributed to SYS6010.",
     journal: "The Lancet", year: 2026, doi: "10.1016/s0140-6736(26)02337-8", pmid: "43139048",
     authors: "Li Z, Huang Z, Liu Y, et al.", paperType: "rct", changedPractice: false, participants: 399,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT06927986", url: "https://clinicaltrials.gov/study/NCT06927986", relation: "primary-study", statedIn: "abstract" },
+    ],
+    analysisTiming: { medianFollowUpMonths: 8.3 },
+    analysisStatus: { interim: true, prespecified: true },
+    sampleFlow: [
+      { stage: "Randomised", n: 399 },
+      { stage: "Treated and included in safety analyses", n: 389 },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", masking: "open-label", country: "China", sites: 65, stratifiedBy: ["Brain metastases", "Previous third-generation EGFR inhibitor"] },
+      arms: [
+        { name: "SYS6010", role: "experimental", n: 199 },
+        { name: "Pemetrexed with carboplatin or cisplatin followed by pemetrexed", role: "active-comparator", n: 200 },
+      ],
+    },
+    endpoints: [
+      { name: "Progression-free survival by blinded independent review", role: "primary", endpointType: "clinical" },
+    ],
     findings: [
       "Median progression-free survival by blinded independent review: 10.1 months (95% CI 8.6 to 12.3) with SYS6010 against 5.7 months (95% CI 5.3 to 6.7) with chemotherapy; hazard ratio 0.36 (95% CI 0.27 to 0.48; p<0.0001), at a median follow-up of 8.3 months.",
       "Grade 3 or worse treatment-related adverse events: 129 of 197 (65 percent) with SYS6010 against 66 of 192 (34 percent) with chemotherapy.",
@@ -538,6 +575,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "This trial compared SYS6010 with platinum-based chemotherapy in people whose EGFR-mutated lung cancer had grown despite EGFR-blocking pills. The cancer was held back for about twice as long with SYS6010 at this early look. Severe falls in blood counts were about twice as common, so blood monitoring matters. The analysis says nothing yet about whether people live longer, because it reports progression-free survival only.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The number of progression or death events is missing.",
       "This is an interim analysis at a median follow-up of 8.3 months; the abstract reports no overall survival.",
       "The trial was open label and ran only in China, in patients aged 18 to 75.",
       "Grade 3 or worse treatment-related adverse events were about twice as frequent with SYS6010 (65 against 34 percent).",
@@ -554,7 +592,28 @@ export const papersLandmark202612: PaperInput[] = [
     tldr: "ASKB589 is an experimental antibody against the protein claudin 18.2. In two early trials it was given with chemotherapy, with or without an immunotherapy drug, as first treatment for advanced stomach cancer. In people with moderate to high claudin 18.2 given all three, tumours shrank in 75.5 percent. The abstract reports no randomised comparison.",
     summary: "ASKB589 is an afucosylated immunoglobulin G1 antibody against claudin 18.2, engineered for enhanced antibody-dependent cellular cytotoxicity. Two sequential phase 1/2 trials (NCT04632108, 102 patients, and NCT05632939, 62 patients) tested it as first-line therapy for advanced gastric or gastro-oesophageal junction cancer, with dose-escalation (3 + 3 design) and dose-expansion phases. Claudin 18.2 was assessed centrally by immunohistochemistry. ASKB589 was given intravenously every 3 weeks at 3, 6, 10 or 15 mg/kg with capecitabine and oxaliplatin (dual-modality therapy), or at 6 or 10 mg/kg with capecitabine, oxaliplatin and an anti-PD-1 antibody (triple-modality therapy). The primary objective was safety.\n\nNo dose-limiting toxicities occurred. Adverse events were mostly grade 1 or 2, most commonly gastrointestinal toxicity and low albumin. The recommended phase 2 dose was 6 mg/kg every 3 weeks. In dose expansion, among patients with moderate-to-high claudin 18.2 expression treated at that dose, the confirmed objective response rate was 75.5 percent with triple-modality therapy and 64.9 percent with dual-modality therapy. With triple-modality therapy the median duration of response was 13.9 months (95% CI 6.9 to not estimable) and the median progression-free survival 10.9 months (95% CI 7.9 to 19.6). The authors conclude the results support phase 3 development at 6 mg/kg every 3 weeks.",
     journal: "Journal of Clinical Oncology", year: 2026, doi: "10.1200/jco-25-03131", pmid: "43118374",
-    authors: "Peng Z, Gong J, Wang J, et al.", paperType: "observational", changedPractice: false, participants: 164,
+    authors: "Peng Z, Gong J, Wang J, et al.", paperType: "nonrandomized-trial", changedPractice: false, participants: 164,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT04632108", url: "https://clinicaltrials.gov/study/NCT04632108", relation: "primary-study", statedIn: "abstract" },
+      { registry: "ClinicalTrials.gov", id: "NCT05632939", url: "https://clinicaltrials.gov/study/NCT05632939", relation: "primary-study", statedIn: "abstract" },
+    ],
+    cohorts: [
+      { name: "NCT04632108", role: "study-cohort", n: 102 },
+      { name: "NCT05632939", role: "study-cohort", n: 62 },
+    ],
+    studyDesign: {
+      sampleSize: { design: "Two sequential trials with 3 + 3 dose escalation and expansion" },
+      arms: [
+        { name: "ASKB589 plus capecitabine and oxaliplatin", role: "experimental" },
+        { name: "ASKB589 plus capecitabine and oxaliplatin with PD-1 blockade", role: "experimental" },
+      ],
+    },
+    endpoints: [
+      { name: "Safety", role: "primary", endpointType: "safety" },
+      { name: "Preliminary antitumour activity", role: "secondary", endpointType: "clinical" },
+      { name: "Pharmacokinetics and immunogenicity", role: "secondary", endpointType: "biomarker" },
+    ],
     findings: [
       "No dose-limiting toxicities; adverse events mostly grade 1 or 2, most commonly gastrointestinal toxicity and hypoalbuminaemia.",
       "Recommended phase 2 dose: 6 mg/kg every 3 weeks.",
@@ -563,6 +622,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "This report is an early step for an antibody against claudin 18.2, a protein whose level in each tumour was measured centrally. It found a dose to take forward and saw tumours shrink in most people with moderate to high levels of the protein when it was added to chemotherapy and immunotherapy. Early trials like these cannot show that it works better than standard treatment; the authors say the results support a phase 3 trial.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract does not specify which group the reported median durations describe or how many people were assessed for dose-limiting toxicity.",
       "Phase 1/2 trials designed mainly to test safety; the response rates come from dose-expansion groups, and the abstract reports no randomised comparison between dual- and triple-modality therapy.",
       "The abstract does not give the number of patients behind each response rate or name the anti-PD-1 antibody used.",
       "The abstract does not report overall survival.",
@@ -579,6 +639,27 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "TALAPRO-3 is a randomised, double-blind, placebo-controlled phase 3 trial at 266 hospitals and cancer centres in 27 countries in men with metastatic castration-sensitive prostate cancer and homologous recombination repair gene alterations who were receiving androgen deprivation therapy and had not received docetaxel. Patients were assigned 1:1 to talazoparib 0.5 mg or placebo once daily, each with enzalutamide 160 mg once daily. The primary endpoint, investigator-assessed radiographic progression-free survival, was reported previously and favoured talazoparib. This paper reports the secondary patient-reported outcomes: the EORTC QLQ-C30, worst pain on the Brief Pain Inventory, the EQ-5D-5L, and urinary symptoms on the QLQ-PR25.\n\nBetween 22 June 2021 and 11 May 2023, 599 men were randomised (300 to talazoparib, 299 to placebo). By the data cutoff (18 February 2026), 240 (80 percent) and 234 (78 percent) had a baseline and at least one later assessment. Of these 474, 53 percent were White, 42 percent Asian and 1 percent Black or African American.\n\nThere were no clinically meaningful differences (5-point threshold) in the estimated overall mean change from baseline in global health status and quality of life, functioning or symptom scales, except appetite loss, which was higher with talazoparib (mean difference 5.2, 95% CI 2.5 to 8.0). Median time to definitive deterioration in global health status was 38.0 months with talazoparib and 46.0 months with placebo (hazard ratio 1.16, 95% CI 0.85 to 1.58). Time to definitive deterioration in urinary symptoms (hazard ratio 0.94, 95% CI 0.61 to 1.44) and time to deterioration in worst pain (hazard ratio 0.82, 95% CI 0.61 to 1.11) were similar between groups.",
     journal: "The Lancet Oncology", year: 2026, doi: "10.1016/s1470-2045(26)00583-8", pmid: "43139050",
     authors: "Azad AA, Saad F, Mateo J, et al.", paperType: "rct", changedPractice: false, participants: 599,
+    asOf: "2026-12-18", studyRole: "secondary-analysis",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT04821622", url: "https://clinicaltrials.gov/study/NCT04821622", relation: "parent-trial", statedIn: "abstract" },
+    ],
+    sampleFlow: [
+      { stage: "Assessed for eligibility", n: 3201 },
+      { stage: "Randomised", n: 599 },
+      { stage: "Baseline and follow-up questionnaires", n: 474 },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", masking: "double-blind", sites: 266, assignmentNote: "Enzalutamide was open label. Allocation to talazoparib or placebo was masked." },
+      arms: [
+        { name: "Talazoparib plus enzalutamide", role: "experimental", n: 300 },
+        { name: "Placebo plus enzalutamide", role: "placebo-comparator", n: 299 },
+      ],
+    },
+    endpoints: [
+      { name: "Investigator-assessed radiographic progression-free survival, previously reported", role: "primary", endpointType: "clinical" },
+      { name: "Changes in quality of life, function, symptoms, worst pain and general health", role: "secondary", endpointType: "patient-reported" },
+      { name: "Time to definitive deterioration in global health or urinary symptoms and time to worsening of worst pain", role: "secondary", endpointType: "patient-reported" },
+    ],
     findings: [
       "No clinically meaningful differences (5-point threshold) in overall mean change from baseline in global health status and quality of life, functioning and symptoms, except appetite loss (mean difference 5.2, 95% CI 2.5 to 8.0, worse with talazoparib).",
       "Time to definitive deterioration in global health status: median 38.0 months with talazoparib against 46.0 months with placebo; hazard ratio 1.16 (95% CI 0.85 to 1.58).",
@@ -588,6 +669,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "In this trial, men taking talazoparib with enzalutamide reported much the same quality of life, pain and urinary symptoms as men taking enzalutamide with a placebo, apart from more loss of appetite. The authors say this can inform the weighing of benefits and harms when choosing the combination.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract does not give separate patient counts for each questionnaire.",
       "Patient-reported outcomes were secondary endpoints, and about one in five randomised men had no follow-up questionnaire and were not included.",
       "Only 1 percent of men analysed were Black or African American.",
       "The abstract does not restate the primary progression-free survival result or report overall survival.",
@@ -605,6 +687,27 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "PERSEUS (115 centres in Europe and Australia) enrolled patients aged 18 to 70 with newly diagnosed multiple myeloma intended for high-dose therapy and autologous stem-cell transplantation, randomised to daratumumab, bortezomib, lenalidomide and dexamethasone followed by daratumumab and lenalidomide, or to bortezomib, lenalidomide and dexamethasone followed by lenalidomide. CEPHEUS (98 centres across five continents) enrolled patients aged 18 to under 80 not having a transplant as initial treatment, randomised to the same four-drug or three-drug regimen. Patient-reported outcomes were secondary endpoints, measured with the EORTC QLQ-C30, the myeloma module QLQ-MY20 and the EQ-5D-5L; this is a post-hoc analysis. Changes of 10 points on EORTC scales and 7 points on the EQ-5D-5L were considered clinically meaningful.\n\nPERSEUS randomised 709 patients (median follow-up 47.5 months) and CEPHEUS 395 (median follow-up 58.7 months). Questionnaire compliance stayed above 75 percent. In PERSEUS, global health status improved after transplant (cycle 5: +5.0 with daratumumab against +5.1 without) and through maintenance cycle 34 (+7.0 against +4.9; nominal p=0.30). Fewer patients had clinically meaningful worsening at cycle 34 with daratumumab for global health status (16 against 25 percent) and the EQ-5D-5L visual analogue scale (16 against 27 percent).\n\nIn CEPHEUS, global health status improved after bortezomib was stopped (cycle 9: +4.7 against +4.9) and through maintenance cycle 36 (+8.2 against +8.5; p=0.89), with no significant differences between groups in the EQ-5D-5L visual analogue scale (p=0.42) or myeloma symptoms (p=0.79). The authors conclude that adding daratumumab brings no detriment to quality of life and that the data support the four-drug regimen as frontline standard of care.",
     journal: "The Lancet Haematology", year: 2026, doi: "10.1016/s2352-3026(26)00254-1", pmid: "43132067",
     authors: "Sonneveld P, Venner CP, Dimopoulos MA, et al.", paperType: "rct", changedPractice: false, participants: 1104,
+    asOf: "2026-12-18", studyRole: "secondary-analysis",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT03710603", url: "https://clinicaltrials.gov/study/NCT03710603", relation: "parent-trial", statedIn: "abstract" },
+      { registry: "ClinicalTrials.gov", id: "NCT03652064", url: "https://clinicaltrials.gov/study/NCT03652064", relation: "parent-trial", statedIn: "abstract" },
+    ],
+    cohorts: [
+      { name: "PERSEUS", role: "reanalysis", n: 709 },
+      { name: "CEPHEUS", role: "reanalysis", n: 395 },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", masking: "open-label", assignmentNote: "Separate randomisations in PERSEUS and CEPHEUS. The authors analysed secondary outcomes after the fact." },
+      arms: [
+        { name: "PERSEUS, DVRd then daratumumab and lenalidomide", role: "experimental", n: 355 },
+        { name: "PERSEUS, VRd then lenalidomide", role: "active-comparator", n: 354 },
+        { name: "CEPHEUS, DVRd", role: "experimental", n: 197 },
+        { name: "CEPHEUS, VRd", role: "active-comparator", n: 198 },
+      ],
+    },
+    endpoints: [
+      { name: "Patient-reported health and symptoms", role: "secondary", endpointType: "patient-reported" },
+    ],
     findings: [
       "PERSEUS, global health status change from baseline at maintenance cycle 34: +7.0 (95% CI 4.4 to 9.6) with daratumumab against +4.9 (95% CI 1.8 to 8.1) without; nominal p=0.30.",
       "PERSEUS, clinically meaningful worsening at cycle 34: global health status 16 against 25 percent; EQ-5D-5L visual analogue scale 16 against 27 percent.",
@@ -614,6 +717,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "This analysis asked whether adding daratumumab changes quality of life. In these two trials, one in people having a stem cell transplant and one in people not having one, quality of life got better over the course of treatment, and it got better by about the same amount whether or not daratumumab was added. The authors read this as showing that daratumumab adds no burden to quality of life, which supports the four-drug treatment as a standard first treatment.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract does not give response counts by questionnaire and cycle.",
       "This is a post-hoc analysis of secondary endpoints, and the PERSEUS p value is nominal.",
       "Both trials were open label, so patients knew which treatment they had when answering questionnaires.",
       "Most patients were White (93 and 91 percent in PERSEUS; 82 and 79 percent in CEPHEUS).",
@@ -631,6 +735,22 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "BANQUISE was an open-label, multicentre randomised trial in France, run from December 2014 to March 2019, in patients with early breast cancer receiving 3 cycles of (neo)adjuvant docetaxel (100 mg/m²) after 3 cycles of fluorouracil, epirubicin and cyclophosphamide. After the first three cycles, participants were randomised to cryotherapy (frozen gloves and socks applied 15 minutes before and removed 15 minutes after each docetaxel infusion) or standard care without cryotherapy. The primary endpoint was grade 2 or higher nail toxic effects (CTCAE version 4.0) from the first dose to 8 weeks after the last. Secondary endpoints included dermatologist-assessed nail toxicity scores at weeks 8 and 24 and the EORTC QLQ-C30 and BR23 questionnaires.\n\n280 women (median age 54) were randomised, 141 to cryotherapy and 139 to control. Mean cumulative docetaxel doses were similar (471 against 467 mg), and 119 (84 percent) wore frozen gloves in all 3 cycles. In the efficacy population, grade 2 or higher nail toxic effects at week 8 occurred in 26 (18 percent) with cryotherapy and 49 (37 percent) with standard care (p<0.001). Dermatologist-assessed scores were lower with cryotherapy at week 8 (29.4 against 54.9; p<0.001) and week 24 (9.5 against 22.8; p=0.03).\n\nSevere discomfort (reported by 41 to 43 percent) and pain (35 to 42 percent) were reported by those using frozen gloves and socks, and overall quality of life at weeks 8 and 24 did not differ significantly between arms. The authors note that discomfort and pain remain a barrier to wider use.",
     journal: "JAMA Oncology", year: 2026, doi: "10.1001/jamaoncol.2026.5003", pmid: "43131051",
     authors: "Mathiot L, Poiraud C, Dimet J, et al.", paperType: "rct", changedPractice: false, participants: 280,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT02283983", url: "https://clinicaltrials.gov/study/NCT02283983", relation: "primary-study", statedIn: "abstract" },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", masking: "open-label", country: "France" },
+      arms: [
+        { name: "Frozen gloves and socks during docetaxel", role: "experimental", n: 141 },
+        { name: "Standard care without cooling", role: "active-comparator", n: 139 },
+      ],
+    },
+    endpoints: [
+      { name: "Grade 2 or worse nail toxicity from first dose through eight weeks after last dose", role: "primary", endpointType: "safety" },
+      { name: "Dermatology scores at weeks 8 and 24", role: "secondary", endpointType: "safety" },
+      { name: "Patient-reported outcomes", role: "secondary", endpointType: "patient-reported" },
+    ],
     findings: [
       "Grade 2 or higher nail toxic effects at week 8: 26 (18 percent) with frozen gloves and socks against 49 (37 percent) with standard care (p<0.001).",
       "Dermatologist-assessed nail toxicity scores: 29.4 against 54.9 at week 8 (p<0.001) and 9.5 against 22.8 at week 24 (p=0.03).",
@@ -640,6 +760,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "Nail damage from docetaxel can affect quality of life and delay treatment. Cooling the hands and feet during the infusion was already known to reduce it; this trial shows it also works at the lower total docetaxel dose used after three cycles of another regimen, roughly halving moderate or worse nail damage. The cost is the cold itself: four in ten found it severely uncomfortable. Whether to use it is a trade between those two.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract gives no arm sizes for the efficacy analysis.",
       "The trial was open label, and the primary result is from the efficacy population, not all randomised women.",
       "It tested one regimen: three cycles of docetaxel after three cycles of fluorouracil, epirubicin and cyclophosphamide.",
       "The trial ran from 2014 to 2019 and was analysed in 2023.",
@@ -656,6 +777,25 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "FRUSICA-2 is an open-label, randomised phase 3 trial at 47 hospitals in China in adults aged 18 to 75 with locally advanced or metastatic renal cell carcinoma of predominantly clear cell histology whose disease had progressed on, or who could not tolerate, first-line VEGFR tyrosine kinase inhibitor therapy. Patients were assigned 1:1 to oral fruquintinib 5 mg once daily (2 weeks on, 1 week off) with intravenous sintilimab 200 mg every 3 weeks, or to physician's choice of axitinib 5 mg twice daily or everolimus 10 mg once daily, stratified by performance status and IMDC risk group. The primary endpoint was progression-free survival by blinded independent review.\n\nBetween 14 October 2022 and 4 December 2023, 234 patients were randomised: 119 to fruquintinib with sintilimab and 115 to axitinib (101) or everolimus (14). All were Asian, 79 percent were male and the median age was 59. At the data cutoff (17 February 2025), after a median follow-up of 16.6 months, median progression-free survival was 22.2 months (95% CI 16.6 to not estimable) with the combination against 6.9 months (95% CI 5.6 to 8.3), a hazard ratio of 0.37 (95% CI 0.26 to 0.54; p<0.0001).\n\nThe most common grade 3 or worse treatment-emergent adverse events were hypertension (15 against 14 percent), hypertriglyceridaemia (10 percent in each group) and proteinuria (8 against 11 percent). Serious adverse events occurred in 58 of 119 (49 percent) against 34 of 114 (30 percent). Five patients in each group had fatal adverse events; three treatment-related deaths occurred with the combination (acute coronary syndrome, immune-mediated myocarditis and pneumonia) and none with axitinib or everolimus.",
     journal: "The Lancet Oncology", year: 2026, doi: "10.1016/s1470-2045(26)00377-3", pmid: "43112885",
     authors: "Qu Y, Yang K, Zhang X, et al.", paperType: "rct", changedPractice: false, participants: 234,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT05522231", url: "https://clinicaltrials.gov/study/NCT05522231", relation: "primary-study", statedIn: "abstract" },
+    ],
+    analysisTiming: { medianFollowUpMonths: 16.6, dataCutoff: "2025-02-17" },
+    sampleFlow: [
+      { stage: "Screened", n: 332 },
+      { stage: "Randomised", n: 234 },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", masking: "open-label", sites: 47, country: "China", stratifiedBy: ["Performance status", "Kidney cancer risk category"] },
+      arms: [
+        { name: "Fruquintinib plus sintilimab", role: "experimental", n: 119 },
+        { name: "Choice of axitinib or everolimus", role: "active-comparator", n: 115 },
+      ],
+    },
+    endpoints: [
+      { name: "Progression-free survival by blinded independent review", role: "primary", endpointType: "clinical" },
+    ],
     findings: [
       "Median progression-free survival by blinded independent review: 22.2 months (95% CI 16.6 to not estimable) with fruquintinib plus sintilimab against 6.9 months (95% CI 5.6 to 8.3) with axitinib or everolimus; hazard ratio 0.37 (95% CI 0.26 to 0.54; p<0.0001).",
       "Grade 3 or worse hypertension 15 against 14 percent; hypertriglyceridaemia 10 against 10 percent; proteinuria 8 against 11 percent.",
@@ -664,6 +804,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "This trial was in people whose advanced kidney cancer had grown after a first targeted pill, and the comparison was a second pill on its own. Combining a different targeted pill, fruquintinib, with an immunotherapy drug held the cancer back for much longer. It also brought more serious side effects, including three deaths judged to be treatment related. The authors suggest the combination could be a new second-line option. The comparison group got a single pill, not an immunotherapy, and the abstract does not say whether people lived longer.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract does not report how many patients progressed or died in the primary analysis.",
       "The abstract reports no overall survival.",
       "The trial was open label, ran only in China, and every patient was Asian.",
       "Most comparison patients received axitinib (101 of 115) and few received everolimus (14).",
@@ -775,7 +916,23 @@ export const papersLandmark202612: PaperInput[] = [
     tldr: "In this US trial, 30 women whose HER2-positive breast cancer had spread to the membranes around the brain and spinal cord had radiotherapy and then trastuzumab and pertuzumab given into the fluid around the brain. At 12 months, 79 percent were alive; the trial was designed against a figure of 15 percent from past patients. There was no comparison group.",
     summary: "INSPIRE-LM is a single-arm, open-label phase 2 trial at three centres in the USA in adults with HER2-positive breast cancer and leptomeningeal metastasis, a life expectancy above 8 weeks and Karnofsky performance status of at least 60 percent. Treatment began with radiotherapy, followed by intrathecal trastuzumab and pertuzumab, each fixed at 80 mg, through an Ommaya reservoir, in 4-week cycles: twice weekly in cycle 1, weekly in cycle 2, then every 2 weeks. The primary endpoint was 12-month overall survival; the trial was designed to detect an improvement from 15 percent (historical control) to 29 percent.\n\nBetween 11 November 2022 and 4 May 2026, 30 patients were enrolled; all were female, the median age was 48, half had a baseline Karnofsky performance status of 70 percent or less, and the median number of previous systemic therapies was 3. 29 (97 percent) received whole-brain radiotherapy or craniospinal irradiation during screening or before entry. At a median follow-up of 26.0 months, 12-month overall survival was 79 percent (95% CI 64 to 97), 6-month overall survival 96 percent (95% CI 90 to 100) and median overall survival 36.2 months (95% CI 19.4 to not reached).\n\nThe most common grade 2 or worse adverse events attributed to intrathecal treatment were nausea or vomiting (3 of 30, 10 percent), fatigue (2, 7 percent) and headache (2, 7 percent); there were no treatment-related deaths. The authors state that this is the longest median overall survival reported to date in this condition and that intrathecal trastuzumab and pertuzumab should be considered.",
     journal: "The Lancet Oncology", year: 2026, doi: "10.1016/s1470-2045(26)00559-0", pmid: "43112884",
-    authors: "Ahmed KA, Pina Y, Malani R, et al.", paperType: "observational", changedPractice: false, participants: 30,
+    authors: "Ahmed KA, Pina Y, Malani R, et al.", paperType: "nonrandomized-trial", changedPractice: false, participants: 30,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT04588545", url: "https://clinicaltrials.gov/study/NCT04588545", relation: "primary-study", statedIn: "abstract" },
+    ],
+    analysisTiming: { medianFollowUpMonths: 26, dataCutoff: "2026-05-08" },
+    studyDesign: {
+      allocation: { method: "non-randomized", masking: "open-label", designType: "single-arm", sites: 3, country: "USA" },
+      sampleSize: { assumption: "Overall survival at twelve months", nullRatePercent: 15, alternativeRatePercent: 29 },
+      arms: [
+        { name: "Radiotherapy followed by intrathecal trastuzumab and pertuzumab", role: "single-arm", n: 30 },
+      ],
+    },
+    endpoints: [
+      { name: "Overall survival at twelve months", role: "primary", endpointType: "clinical" },
+      { name: "Six-month and median overall survival", role: "secondary", endpointType: "clinical" },
+    ],
     findings: [
       "12-month overall survival 79 percent (95% CI 64 to 97), against a design assumption of 15 percent for historical controls.",
       "6-month overall survival 96 percent (95% CI 90 to 100); median overall survival 36.2 months (95% CI 19.4 to not reached); median follow-up 26.0 months.",
@@ -784,6 +941,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "This trial treated breast cancer that had reached the thin membranes around the brain and spinal cord by giving two HER2-targeted antibodies directly into the fluid there, after radiotherapy. Most women were alive a year later, far above the historical figure the trial was designed against, and side effects from the injections were mostly mild. The authors say the treatment should be considered. With 30 women and no comparison group, the gain cannot be measured exactly, and comparisons with past patients can mislead.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract gives no survival time origin or death count.",
       "Single-arm trial of 30 patients; the comparison is with a historical figure, not a randomised control group.",
       "The claim of the longest median survival reported to date is the authors' own.",
       "Patients needed a life expectancy above 8 weeks and Karnofsky performance status of at least 60 percent, so the results apply to people well enough for this treatment.",
@@ -801,6 +959,22 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "Alveltamig is a trispecific T-cell engager targeting DLL3 and CD3. In this randomised phase 2 trial in China in relapsed or refractory small cell lung cancer, 60 patients received 10 mg or 30 mg every 2 weeks after a 1 mg priming dose.\n\nAt a median follow-up of 9 months, confirmed objective response rates were 53.3 percent at 10 mg and 56.7 percent at 30 mg, and median progression-free survival was 7.0 and 5.6 months. The common treatment-related adverse events, pyrexia, cytokine release syndrome and anaemia, were described as manageable and reversible. The authors report antitumour activity at both doses across DLL3 expression levels and support further development in heavily pretreated small cell lung cancer.",
     journal: "Cancer Discovery", year: 2026, doi: "10.1158/2159-8290.cd-26-1151", pmid: "43130438",
     authors: "Ai X, Yu Y, Li M, et al.", paperType: "rct", changedPractice: false, participants: 60,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    analysisTiming: { medianFollowUpMonths: 9 },
+    sampleFlow: [
+      { stage: "Received alveltamig", n: 60 },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized" },
+      arms: [
+        { name: "Alveltamig 10 mg every two weeks after priming", role: "experimental" },
+        { name: "Alveltamig 30 mg every two weeks after priming", role: "experimental" },
+      ],
+    },
+    endpoints: [
+      { name: "Confirmed objective response", endpointType: "clinical" },
+      { name: "Progression-free survival", endpointType: "clinical" },
+    ],
     findings: [
       "Confirmed objective response rate 53.3 percent at 10 mg and 56.7 percent at 30 mg, at a median follow-up of 9 months.",
       "Median progression-free survival 7.0 months at 10 mg and 5.6 months at 30 mg.",
@@ -809,6 +983,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "Alveltamig steers T cells to cancer cells carrying DLL3. This trial compared two doses of it in small-cell lung cancer that had come back and found tumours shrank in about half of people at either dose. Because both groups received alveltamig, it cannot say how the drug compares with chemotherapy or with other DLL3-targeted treatments.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract does not identify a primary endpoint, arm sizes or results by expression level.",
       "The randomisation was between two doses; there was no standard-treatment comparison group.",
       "The abstract is short: it gives no confidence intervals, rates of individual side effects or details of previous treatment.",
       "The abstract gives no registry number or company code for alveltamig; several authors are affiliated with Suzhou Zelgen Biopharmaceuticals. OnCo has not linked this record to the ZG006 record because no source read here states that they are the same drug.",
@@ -824,6 +999,23 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "This open-label, randomised phase 2 trial of the Society of Pediatric Oncology Europe Neuroblastoma group (EudraCT 2009-018077-31) enrolled patients with high-risk neuroblastoma that had relapsed, was refractory, or had major deviations from frontline treatment. Patients received up to 5 cycles of dinutuximab beta, an anti-GD2 antibody, as a long-term infusion of 10 mg/m² daily on days 8 to 17, with or without subcutaneous interleukin-2 6 × 10⁶ IU/m² daily on days 1 to 5 and 8 to 12. All received oral isotretinoin 160 mg/m² a day on days 19 to 32. The primary endpoint was event-free survival.\n\n160 patients were randomised, 81 to dinutuximab beta alone and 79 to dinutuximab beta with interleukin-2; median follow-up was 8 years, and stage, age, MYCN amplification and disease status were balanced. Five-year event-free survival was 53 ± 6 percent in both arms (p=0.669), and overall survival 63 ± 5 against 65 ± 5 percent (p=0.679).\n\nPatients given interleukin-2 had higher levels of cytokines, soluble activation markers and immune checkpoints, except interferon-α2. Interferon-α2 on day 15 of cycle 1 was associated with better event-free survival and was an independent predictor of it in patients receiving dinutuximab beta alone (p=0.0157). All grade 3 and 4 adverse events that differed significantly between arms were less frequent with dinutuximab beta alone. The authors conclude that interleukin-2 gave no clinical benefit and increased toxicity.",
     journal: "Journal of Clinical Oncology", year: 2026, doi: "10.1200/jco-26-00828", pmid: "43118390",
     authors: "Lode HN, Troschke-Meurer S, Garaventa A, et al.", paperType: "rct", changedPractice: false, participants: 160,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "EudraCT", id: "2009-018077-31", relation: "primary-study", statedIn: "abstract" },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", masking: "open-label" },
+      arms: [
+        { name: "Dinutuximab beta and isotretinoin", role: "experimental", n: 81 },
+        { name: "Dinutuximab beta and isotretinoin plus subcutaneous interleukin-2", role: "active-comparator", n: 79 },
+      ],
+    },
+    endpoints: [
+      { name: "Event-free survival", role: "primary", endpointType: "clinical" },
+      { name: "Overall survival", role: "secondary", endpointType: "clinical" },
+      { name: "Safety", role: "secondary", endpointType: "safety" },
+      { name: "Immunologic parameters", role: "secondary", endpointType: "biomarker" },
+    ],
     findings: [
       "Five-year event-free survival 53 ± 6 percent with dinutuximab beta alone against 53 ± 6 percent with added interleukin-2 (p=0.669).",
       "Overall survival 63 ± 5 against 65 ± 5 percent (p=0.679), at a median follow-up of 8 years.",
@@ -832,6 +1024,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "This randomised trial, with eight years of follow-up, asked whether adding interleukin-2 to the anti-GD2 antibody dinutuximab beta helps patients whose high-risk neuroblastoma had come back or not responded. It did not improve outcomes, and it caused more severe side effects; the authors conclude it gave no clinical benefit. A blood marker, interferon-α2, may help predict who does well, but that needs confirming.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract names a time point for event-free survival but does not explicitly give one for overall survival.",
       "This is a negative trial for interleukin-2: event-free and overall survival did not differ.",
       "The abstract does not give patients' ages or the number with each grade 3 or 4 adverse event.",
       "The interferon-α2 finding is exploratory and needs testing in other patients.",
@@ -868,11 +1061,32 @@ export const papersLandmark202612: PaperInput[] = [
     name: "Transperineal vs Transrectal Prostate Biopsy",
     aka: ["PREVENT-2 randomised trial"],
     tldr: "Among 961 men having a repeat prostate biopsy at 17 US centres, a biopsy through the skin between the scrotum and anus, done without routine antibiotics, caused no infections, against 2 after a biopsy through the rectum with antibiotics, a difference too small to be sure of. It found more significant cancers and fewer low-grade ones, and was slightly more painful.",
-    summary: "PREVENT-2 was an open-label randomised trial at 17 academic centres in the USA, enrolling men undergoing active surveillance or a repeat biopsy after a previous negative biopsy, from June 2021 to October 2025, with 7-day follow-up. Participants were assigned to office-based transperineal biopsy without routine antibiotic prophylaxis or to transrectal biopsy with culture-guided prophylaxis. The primary outcome was centrally adjudicated biopsy-related infection within 7 days requiring intervention. Secondary outcomes included detection of grade group 2 or higher and grade group 1 cancer, urinary retention, bleeding and procedural pain. A secondary pooled analysis added individual participants from the earlier PREVENT trial of first-time biopsy.\n\nOf 1,040 randomised men, 961 had a qualifying biopsy (mean age 66.9; 752 on active surveillance, 209 after a previous negative biopsy). Infection occurred in 0 of 486 after transperineal assignment and 2 of 475 (0.4 percent) after transrectal assignment, a difference of 0.4 percentage points (95% CI 1.5 fewer to 0.4 more; p=0.24), which was not statistically significant. Grade group 2 or higher cancer was detected in 211 (43 percent) against 171 (36 percent), an adjusted difference of 7.4 percentage points (95% CI 1.2 to 13.0), and grade group 1 cancer in 132 (27 percent) against 176 (37 percent), 9.2 points fewer (95% CI 3.7 to 15.0 fewer). Procedural pain was higher after transperineal assignment (3.8 against 3.2 on a 0 to 10 scale; adjusted difference 0.6, 95% CI 0.3 to 0.9).\n\nThe pooled analysis of 1,716 participants found 0 against 8 infections (difference 0.9 percentage points, 95% CI 0.3 to 1.8; p=0.004); PREVENT contributed 755 participants (44 percent) and 6 of the 8 infections. The authors conclude the findings support broader adoption of office-based transperineal biopsy for repeat biopsy, with efforts to reduce procedural pain.",
+    summary: "PREVENT-2 was an open-label randomised trial at 17 academic centres in the USA, enrolling men undergoing active surveillance or a repeat biopsy after a previous negative biopsy, from June 2021 to October 2025, with 7-day follow-up. Participants were assigned to office-based transperineal biopsy without routine antibiotic prophylaxis or to transrectal biopsy with culture-guided prophylaxis. The primary outcome was centrally adjudicated biopsy-related infection within 7 days requiring intervention. Secondary outcomes included detection of grade group 2 or higher and grade group 1 cancer, urinary retention, bleeding and procedural pain. A secondary pooled analysis added individual participants from the earlier PREVENT trial of first-time biopsy.\n\nOf 1,040 randomised men, 961 had a qualifying biopsy (mean age 66.9; 752 on active surveillance, 209 after a previous negative biopsy). Infection occurred in 0 of 486 after transperineal assignment and 2 of 475 (0.4 percent) after transrectal assignment, a difference of −0.4 percentage points (95% CI 1.5 fewer to 0.4 more; p=0.24), which was not statistically significant. Grade group 2 or higher cancer was detected in 211 (43 percent) against 171 (36 percent), an adjusted difference of 7.4 percentage points (95% CI 1.2 to 13.0), and grade group 1 cancer in 132 (27 percent) against 176 (37 percent), 9.2 points fewer (95% CI 3.7 to 15.0 fewer). Procedural pain was higher after transperineal assignment (3.8 against 3.2 on a 0 to 10 scale; adjusted difference 0.6, 95% CI 0.3 to 0.9).\n\nThe pooled analysis of 1,716 participants found 0 against 8 infections (difference 0.9 percentage points, 95% CI 0.3 to 1.8; p=0.004); PREVENT contributed 755 participants (44 percent) and 6 of the 8 infections. The authors conclude the findings support broader adoption of office-based transperineal biopsy for repeat biopsy, with efforts to reduce procedural pain.",
     journal: "JAMA Oncology", year: 2026, doi: "10.1001/jamaoncol.2026.5015", pmid: "43131010",
     authors: "Hu JC, Assel M, Allaf ME, et al.", paperType: "rct", changedPractice: false, participants: 1040,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT04815876", url: "https://clinicaltrials.gov/study/NCT04815876", relation: "primary-study", statedIn: "abstract" },
+    ],
+    sampleFlow: [
+      { stage: "Randomised in PREVENT-2", n: 1040 },
+      { stage: "Qualifying repeat biopsy", n: 961 },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", masking: "open-label", sites: 17, country: "USA", assignmentNote: "The reported arm sizes are for qualifying biopsies. The separate pooled analysis also includes first biopsies." },
+      arms: [
+        { name: "Transperineal biopsy without routine antibiotic prophylaxis", role: "experimental" },
+        { name: "Transrectal biopsy with culture-guided prophylaxis", role: "active-comparator" },
+      ],
+    },
+    endpoints: [
+      { name: "Adjudicated biopsy-related infection requiring intervention with onset within seven days", role: "primary", endpointType: "safety" },
+      { name: "Grade group 2 or higher and grade group 1 cancer detection", role: "secondary", endpointType: "clinical" },
+      { name: "Urinary retention and bleeding", role: "secondary", endpointType: "safety" },
+      { name: "Procedural pain", role: "secondary", endpointType: "patient-reported" },
+    ],
     findings: [
-      "Biopsy-related infection within 7 days: 0 of 486 after transperineal assignment against 2 of 475 (0.4 percent) after transrectal assignment; difference 0.4 percentage points (95% CI 1.5 fewer to 0.4 more; p=0.24), not significant.",
+      "Biopsy-related infection within 7 days: 0 of 486 after transperineal assignment against 2 of 475 (0.4 percent) after transrectal assignment; difference −0.4 percentage points (95% CI 1.5 fewer to 0.4 more; p=0.24), not significant.",
       "Grade group 2 or higher cancer detected: 43 against 36 percent (adjusted difference 7.4 percentage points, 95% CI 1.2 to 13.0).",
       "Grade group 1 cancer detected: 27 against 37 percent (9.2 percentage points fewer, 95% CI 3.7 to 15.0 fewer).",
       "Procedural pain: 3.8 against 3.2 on a 0 to 10 scale (adjusted difference 0.6, 95% CI 0.3 to 0.9).",
@@ -880,6 +1094,7 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "A prostate biopsy through the rectum needs antibiotics because of the risk of infection. This trial tested a biopsy through the skin of the perineum done without routine antibiotics. In men having a repeat biopsy, mostly on active surveillance, it caused no infections, found more grade group 2 or higher cancers and found fewer grade group 1 cancers. Infections were rare either way, so this trial alone could not show a difference in infection; the pooled analysis with an earlier trial did. It was a little more painful, and the authors call for ways to reduce that.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The abstract omits results for retention and bleeding and arm sizes for the pooled analysis.",
       "The infection difference in PREVENT-2 itself was not statistically significant; the significant pooled result relies largely on the earlier PREVENT trial (6 of 8 infections).",
       "The trial was open label and run at academic centres, with 7-day follow-up.",
       "Men in the trial were having repeat biopsies, most on active surveillance, so the cancer-detection findings may not carry over to first biopsies.",
@@ -915,17 +1130,37 @@ export const papersLandmark202612: PaperInput[] = [
     name: "Frailty-adjusted dosing versus standard dosing of ixazomib, lenalidomide and dexamethasone induction therapy for patients with newly diagnosed multiple myeloma (UKMRA-Myeloma XIV [FiTNEss] trial): primary analysis of a multicentre, open-label, randomised, phase 3 trial",
     aka: ["FiTNEss trial", "UKMRA Myeloma XIV"],
     tldr: "In a UK trial of 535 people with newly diagnosed myeloma who were not having a transplant and were judged intermediate-fit or frail, starting at lower doses set by a frailty score did not reduce how many stopped all treatment within 60 days: 20 percent against 23 percent with standard doses adjusted as needed.",
-    summary: "UKMRA Myeloma XIV (FiTNEss) is a parallel, open-label, randomised phase 3 trial at 73 UK hospitals in adults with newly diagnosed multiple myeloma not suitable for autologous stem cell transplantation. Patients were assessed with the International Myeloma Working Group frailty score and randomised 1:1 to frailty-adjusted dosing of ixazomib, lenalidomide and dexamethasone (lenalidomide 25, 15 or 10 mg and weekly dexamethasone 40, 20 or 10 mg for fit, intermediate-fit and frail participants, with ixazomib 4 mg on days 1, 8 and 15) or to standard dosing (lenalidomide 25 mg and dexamethasone 40 mg on days 1, 8, 15 and 22) with reactive adjustment. The primary endpoint was early treatment cessation, stopping all trial treatment within 60 days of randomisation, in participants classified as intermediate-fit or frail.\n\nBetween 7 September 2020 and 20 February 2024, 733 participants were randomised; 535 were intermediate-fit or frail (270 frailty-adjusted, 265 standard). Median age was 77, 56 percent were male and 30 percent had an ECOG performance status of 2 or more. At a median follow-up of 17 months, early treatment cessation occurred in 54 (20 percent) with frailty-adjusted dosing and 61 (23 percent) with standard dosing (odds ratio 0.83, 95% CI 0.54 to 1.25; p=0.37), not meeting the prespecified boundary for significance.\n\nThe most common grade 3 or 4 adverse events were neutropenia (10 percent in each group), thrombocytopenia (10 percent standard against 9 percent adjusted) and anaemia (7 against 11 percent). Six deaths were due to adverse events (five lung infections, one in the standard group and four in the adjusted group, and one dyspnoea in the adjusted group); three deaths were treatment related. Serious adverse events occurred in 67 and 68 percent. The authors suggest further study of frailty-adapted strategies, particularly in frail patients, citing subgroup differences and no evidence of harm to survival.",
+    summary: "UKMRA Myeloma XIV (FiTNEss) is a parallel, open-label, randomised phase 3 trial at 73 UK hospitals in adults with newly diagnosed multiple myeloma not suitable for autologous stem cell transplantation. Patients were assessed with the International Myeloma Working Group frailty score and randomised 1:1 to frailty-adjusted dosing of ixazomib, lenalidomide and dexamethasone (lenalidomide 25, 15 or 10 mg and weekly dexamethasone 40, 20 or 10 mg for fit, intermediate-fit and frail participants, with ixazomib 4 mg on days 1, 8 and 15) or to standard dosing (lenalidomide 25 mg and dexamethasone 40 mg on days 1, 8, 15 and 22) with reactive adjustment. The primary endpoint was early treatment cessation, stopping all trial treatment within 60 days of randomisation, excluding transfers to a non-trial hospital, in participants classified as intermediate-fit or frail.\n\nBetween 7 September 2020 and 20 February 2024, 733 participants were randomised; 535 were intermediate-fit or frail (270 frailty-adjusted, 265 standard). Median age was 77, 56 percent were male and 30 percent had an ECOG performance status of 2 or more. At a median follow-up of 17 months, early treatment cessation occurred in 54 (20 percent) with frailty-adjusted dosing and 61 (23 percent) with standard dosing (odds ratio 0.83, 95% CI 0.54 to 1.25; p=0.37), not meeting the prespecified boundary for significance.\n\nThe most common grade 3 or 4 adverse events were neutropenia (10 percent in each group), thrombocytopenia (10 percent standard against 9 percent adjusted) and anaemia (7 against 11 percent). Six deaths were due to adverse events (five lung infections, one in the standard group and four in the adjusted group, and one dyspnoea in the adjusted group); three deaths were treatment related. The abstract gives conflicting figures for serious adverse events. The authors suggest further study of frailty-adapted strategies, particularly in frail patients, citing subgroup differences and no evidence of harm to survival.",
     journal: "The Lancet Haematology", year: 2026, doi: "10.1016/s2352-3026(26)00276-0", pmid: "43132066",
     authors: "Cook G, Pawlyn C, Royle KL, et al.", paperType: "rct", changedPractice: false, participants: 733,
+    asOf: "2026-12-18", studyRole: "primary-report",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT03720041", url: "https://clinicaltrials.gov/study/NCT03720041", relation: "primary-study", statedIn: "abstract" },
+    ],
+    analysisTiming: { medianFollowUpMonths: 17 },
+    sampleFlow: [
+      { stage: "Randomised", n: 733 },
+      { stage: "Intermediate-fit or frail at randomisation", n: 535 },
+    ],
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", masking: "open-label", designType: "parallel", sites: 73, country: "UK", assignmentNote: "Arm sizes refer to the primary analysis. Safety included intermediate-fit and frail participants who received treatment regardless of randomisation." },
+      arms: [
+        { name: "Frailty-adjusted triplet in intermediate-fit or frail patients", role: "experimental", n: 270 },
+        { name: "Standard triplet in intermediate-fit or frail patients", role: "active-comparator", n: 265 },
+      ],
+    },
+    endpoints: [
+      { name: "Stopping all trial treatment within 60 days of randomisation, excluding transfer to a non-trial hospital", role: "primary", endpointType: "clinical" },
+    ],
     findings: [
       "Early treatment cessation within 60 days: 54 of 270 (20 percent) with frailty-adjusted dosing against 61 of 265 (23 percent) with standard dosing; odds ratio 0.83 (95% CI 0.54 to 1.25; p=0.37), not significant.",
       "Grade 3 or 4 neutropenia 10 percent in each group; thrombocytopenia 10 against 9 percent; anaemia 7 against 11 percent (standard against adjusted).",
       "Six deaths due to adverse events (one in the standard group, five in the frailty-adjusted group); three treatment-related deaths.",
-      "Serious adverse events: 67 percent with standard dosing against 68 percent with frailty-adjusted dosing.",
+      "The authors report serious adverse events in 179 patients with standard dosing and 177 with frailty-adjusted dosing. The percentages need clarification.",
     ],
     whatItMeans: "This trial asked, in people with myeloma judged intermediate-fit or frail, whether starting at lower doses chosen by a frailty score, instead of starting at full dose and cutting back when problems arise, would keep more people on treatment. It did not make a significant difference over the first 60 days. The authors see enough in subgroups, and no sign of harm to survival, to keep studying the idea, especially for the frailest patients.",
     caveats: [
+      "We used the abstract only. The full text was not available to us. The counts and percentages for serious adverse events do not agree with the group sizes reported for neutropenia. The denominators for serious events remain unclear.",
       "The primary endpoint was not met.",
       "The trial was open label, and the subgroup differences the authors mention are not given in the abstract.",
       "Five of the six deaths from adverse events occurred in the frailty-adjusted group; the abstract does not comment on this.",

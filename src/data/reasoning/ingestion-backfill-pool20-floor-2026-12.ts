@@ -60,7 +60,7 @@ function compile(cohorts: SliceAddition["cohorts"], rows: Row[]): SliceAddition 
     slice.claims.push({
       id, kind, statement, situation: population, intervention, comparator, regimen, outcome: { endpoint },
       evidence: [{ result, direction: "supports", inference,
-        applicability: inference === "observational-comparison" ? { confounded: limit } : {} }],
+        applicability: kind === "effect" && inference === "observational-comparison" ? { confounded: limit } : {} }],
     });
     slice.defeaters.push({
       id: result + (single ? "-no-control" : "-limit"), target: { claim: id }, basis: { result },

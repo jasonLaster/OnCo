@@ -16,7 +16,6 @@ const line = (id: string, applicability: Record<string, string> = {}, overlapNot
 const imprecise = { imprecise: "The confidence interval includes no difference." };
 const exploratory = { analysis: "The paper labels this an exploratory analysis." };
 const sameCurves = "This estimate comes from the same participants and survival curves.";
-const older = { subgroup: "The estimate is for participants older than sixty-five years only." };
 const interim = { immature: "This is the protocol-specified interim efficacy analysis of progression-free survival." };
 
 const estimabl: Context = ["noAblation", estimabl2];
@@ -71,7 +70,7 @@ export const claims: ClaimInput[] = [
   claim("select-pfs", "effect", select, pfs,
     "In progressive radioiodine-refractory differentiated thyroid cancer, lenvatinib lengthened progression-free survival against placebo, with a median of 18.3 against 3.6 months.",
     [line("select-pfs-hr"), line("select-pfs-median", {}, sameCurves),
-      line("select-older-pfs", older, "A prespecified age subgroup of the same trial.", "randomized-subgroup")]),
+      line("select-older-pfs", {}, "A prespecified subgroup of the same trial, limited to people older than sixty-five.", "randomized-subgroup")]),
   claim("select-orr", "effect", select, orr,
     "Responses occurred in 64.8% with lenvatinib and 1.5% with placebo.", [line("select-orr")]),
   claim("select-os", "effect", select, os,
@@ -79,7 +78,7 @@ export const claims: ClaimInput[] = [
     [line("select-os-hr", imprecise, undefined, "randomized-comparison")]),
   claim("select-older-os", "effect", select, os,
     "In the prespecified subgroup of SELECT participants older than sixty-five years, overall survival was longer with lenvatinib than with placebo, with a hazard ratio of 0.53.",
-    [line("select-older-os", older, undefined, "randomized-subgroup")]),
+    [line("select-older-os", {}, undefined, "randomized-subgroup")]),
   safety("select-discontinuation", select,
     "Adverse effects led 14.2% of lenvatinib participants and 2.3% of placebo participants to stop the study drug.", ["select-discontinuation"], stop, "randomized-comparison"),
   safety("select-drug-deaths", select,

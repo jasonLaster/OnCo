@@ -271,7 +271,7 @@ const readings: Record<string, Reading> = {
   "scot-dfs-hr-itt-2026": ["disease-free-survival", "scot", "scot", ""],
   "scot-os-5y-itt-2026": ["overall-survival", "scot", "scotOriginal", "Five-year overall survival was 82.4% in both groups."],
   "scot-os-hr-itt-2026": ["overall-survival", "scot", "scot", ""],
-  "p82-scot-capox-os": ["overall-survival", "regimen", "scotCAPOX", "For CAPOX, overall survival was 82.5% with three months and 81.4% with six months."],
+  "p82-scot-capox-os": ["overall-survival", "regimen", "scotCAPOX", "In SCOT for patients treated with CAPOX, 5-year overall survival was 82.5% with 3 months and 81.4% with 6 months of adjuvant chemotherapy (hazard ratio 0.90, 95% CI 0.78 to 1.03)."],
   "p82-scot-capox-hr": ["overall-survival", "regimen", "scotCAPOX", "For CAPOX, the hazard ratio for death with three versus six months was 0.9 (95% CI 0.78 to 1.03)."],
   "p82-scot-folfox-os": ["overall-survival", "regimen", "scotFOLFOX", "For FOLFOX, overall survival was 82% with three months and 84.4% with six months."],
   "p82-scot-folfox-hr": ["overall-survival", "regimen", "scotFOLFOX", "For FOLFOX, the hazard ratio for death with three versus six months was 1.1 (95% CI 0.93 to 1.34)."],
@@ -414,7 +414,7 @@ const readings: Record<string, Reading> = {
   "p82-ap-abdominal-pain-3": ["adverse-event", "teae", "ap", "APOLLON recorded 0 of 55 patients with abdominal pain (grade 3)."],
   "p82-ap-abdominal-pain-4": ["adverse-event", "teae", "ap", "APOLLON recorded 0 of 55 patients with abdominal pain (grade 4)."],
   "p82-ap-deviation": ["adverse-event", "dose", "ap", "One participant with grade 3 neutrophil decline received growth factor support and was excluded from dose-limiting toxicity assessment."],
-  "p82-scot-low-capox": ["overall-survival", "stage", "low-capox", "For low-risk stage III colon cancer treated with CAPOX, three months met the noninferiority criterion for overall survival."],
+  "p82-scot-low-capox": ["overall-survival", "stage", "low-capox", "In SCOT for low-risk stage III colon cancer treated with CAPOX, 3 months of adjuvant chemotherapy met the non-inferiority criterion for overall survival."],
   "p82-scot-low-folfox": ["overall-survival", "stage", "low-folfox", "For low-risk stage III colon cancer treated with FOLFOX, three months did not meet the noninferiority criterion for overall survival."],
   "p82-scot-high-capox": ["overall-survival", "stage", "high-capox", "For high-risk stage III colon cancer treated with CAPOX, three months did not meet the noninferiority criterion for overall survival."],
   "p82-scot-high-folfox": ["overall-survival", "stage", "high-folfox", "For high-risk stage III colon cancer treated with FOLFOX, three months did not meet the noninferiority criterion for overall survival."],
@@ -444,7 +444,6 @@ function wire(slice: SliceAddition, row: Result, apollon: boolean) {
   const applicability: Record<string, string> = {};
   if (row.subgroup && !row.subgroup.prespecified) applicability.subgroup = limits[limit];
   if (row.analysis === "exploratory" || row.analysis === "post-hoc") applicability.analysis = limits[limit];
-  if (row.groupBasis === "received-treatment") applicability.confounded = limits[limit];
   if (row.confidenceInterval && row.confidenceInterval.lower < 1 && row.confidenceInterval.upper > 1) {
     applicability.imprecise = "The confidence interval includes no difference between groups.";
   }

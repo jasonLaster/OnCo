@@ -46,7 +46,7 @@ type Row = {
   groupBasis: string;
   endpointType?: string;
   analysis?: string;
-  subgroup?: { definition: string };
+  subgroup?: { definition: string; prespecified?: boolean };
   group?: string;
   referenceGroup?: string;
   groups?: (string | { group: string })[];
@@ -91,9 +91,8 @@ function register(name: string, situation: Situation, cohorts: SliceAddition["co
     const treated = row.groupBasis === "received-treatment";
     const { comparatorKind, ...arms } = contrastFor(row);
     const applicability: Record<string, string> = {};
-    if (row.subgroup) applicability.subgroup = limit;
+    if (row.subgroup && !row.subgroup.prespecified) applicability.subgroup = limit;
     if (row.analysis === "exploratory") applicability.analysis = limit;
-    if (!single) applicability.confounded = limit;
     const id = result + "-claim";
     data.bindings.push({ result, population: situation, endpoint, comparatorKind, ...arms });
     data.claims.push({

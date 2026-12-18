@@ -1,7 +1,7 @@
 import type { Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool436-w76-2026-12.json";
-import { definePool, intervalSpansOne, type PoolDesign } from "./ingestion-pool";
+import { definePool, type PoolDesign } from "./ingestion-pool";
 
 // Pool 436 (wave 2026-12-w76):
 // - PMID 33389409 (Polley, Breast Cancer Res Treat 2021, Mayo Clinic TNBC calculator): a Cox-model calculator trained
@@ -141,12 +141,7 @@ export const pool436 = definePool({
     ["fuscc-stage1-os-hr-ki67", "ki67Stage1", os, "stage1", "In the Fudan University Shanghai Cancer Center cohort of 523 women with stage I triple-negative breast cancer, a high Ki-67 (above the study's own high-versus-low cutoff) carried a univariate hazard ratio for death of 42.152 (95% CI 0.316 to 5628.069; p=0.134), an interval so wide that it crosses no effect and supports no conclusion."],
   ],
   rules: {
-    applicability(r, { limit }) {
-      const notes: Record<string, string> = {};
-      if (r.kind !== "landmark-rate") notes.confounded = limit;
-      if (intervalSpansOne(r)) notes.imprecise = limit;
-      return notes;
-    },
+    applicability: () => ({}),
     kind: r => (r.kind === "landmark-rate" ? "rate" : "prognosis"),
     inference: r => (r.kind === "landmark-rate" ? "observational-rate" : "prognostic-association"),
   },

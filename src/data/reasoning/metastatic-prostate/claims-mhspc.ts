@@ -18,9 +18,7 @@ export const mhspcClaims: ClaimInput[] = [
   {
     id: "mprost-stopcap-arpi-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), ...stopcap,
     statement: "In STOPCAP, adding an androgen receptor pathway inhibitor to standard care improved overall survival (pooled hazard ratio 0.66). This estimate combines trials of different drugs and cannot rank them.",
-    evidence: [assigned("stopcap-arpi-os", {
-      analysis: "Individual participant data were available for only part of the eligible population. The pooled analysis includes trials also reported separately.",
-    })],
+    evidence: [assigned("stopcap-arpi-os")],
   },
   {
     id: "mprost-chaarted-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
@@ -92,7 +90,7 @@ export const mhspcClaims: ClaimInput[] = [
   },
   {
     id: "mprost-peace1-harms", kind: "safety", situation: DE_NOVO, outcome: { endpoint: "adverse-event" }, ...peace,
-    statement: "With ADT and docetaxel, grade 3 or worse adverse events occurred in 63% given abiraterone and 52% not given it; hypertension showed the largest difference (22% versus 13%).",
+    statement: "In PEACE-1 with ADT and docetaxel, grade 3 or worse adverse events occurred in 63% (217 of 347) given abiraterone and 52% (181 of 350) not given it; hypertension showed the largest difference (22% versus 13%).",
     evidence: [assigned("peace1-grade3-ae-docetaxel")],
   },
   {

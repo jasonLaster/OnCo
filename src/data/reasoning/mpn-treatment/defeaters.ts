@@ -10,6 +10,9 @@ function doubt(id: string, claim: string, status: "open" | "residual", statement
 const from = (result: string): Basis => ({ result: "mpn-" + result });
 
 export const defeaters: Defeater[] = [
+  { id: "mpn-comfort1-zoster-5y-context", kind: "undercutting", status: "residual",
+    target: { claim: "mpn-comfort1-zoster", result: "mpn-comfort1-zoster-5y" }, basis: { result: "mpn-comfort1-zoster-5y" },
+    statement: "Rates are per year of exposure; people stayed on ruxolitinib far longer than on placebo." },
   doubt("comfort-durability", "comfort-spleen", "residual",
     "The follow-up on how long spleen shrinkage lasted included only people who responded to ruxolitinib. It cannot compare duration with placebo.",
     from("comfort1-svr-durability-48w")),

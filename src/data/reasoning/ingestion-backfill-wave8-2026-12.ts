@@ -130,7 +130,7 @@ const metastaticTnbc: SliceAddition = {
         { result: "embraca-os-hr-interim-2018", direction: "supports", inference: "randomized-comparison", applicability: {
           receptorStatus: RECEPTORS, clinicalStage: EMBRACA_STAGE, imprecise: IMPRECISE, immature: "An interim analysis the authors call immature.", superseded: "The final overall survival analysis replaces this estimate." } },
         { result: "embraca-os-median-interim-2018", direction: "supports", inference: "randomized-comparison", applicability: {
-          receptorStatus: RECEPTORS, clinicalStage: EMBRACA_STAGE, immature: "An interim analysis the authors call immature.", superseded: "The final overall survival analysis replaces this estimate." },
+          receptorStatus: RECEPTORS, clinicalStage: EMBRACA_STAGE, immature: "The authors call the interim analysis immature. The final report gives longer follow-up." },
           overlapNote: "The medians behind the same hazard ratio." },
       ],
     },
@@ -138,7 +138,7 @@ const metastaticTnbc: SliceAddition = {
       id: "mtnbc-embraca-subgroups", kind: "effect", situation: brca, intervention: talazoparib, outcome: { endpoint: "progression-free-survival" },
       statement: "In EMBRACA the authors report that all clinically relevant subgroups had a reduction in the risk of progression with talazoparib, with prior platinum use the only subgroup whose interval upper bound exceeded 1.0; the report gives no test of interaction in its text.",
       evidence: [{ result: "embraca-pfs-subgroups-2018", direction: "supports", inference: "randomized-subgroup", applicability: {
-        receptorStatus: RECEPTORS, clinicalStage: EMBRACA_STAGE, subgroup: "The subgroup estimates are in a figure; the text states only that they were consistent.", analysis: "Subgroup analyses are described in the supplementary appendix." } }],
+        receptorStatus: RECEPTORS, clinicalStage: EMBRACA_STAGE, subgroup: "The subgroup estimates are in a figure; the text states only that they were consistent. The supplementary appendix describes the analyses." } }],
     },
     {
       id: "mtnbc-embraca-quality-of-life", kind: "effect", situation: brca, intervention: talazoparib, outcome: { endpoint: "quality-of-life" },
@@ -192,8 +192,8 @@ const metastaticTnbc: SliceAddition = {
       id: "mtnbc-keynote-355-asia-safety", kind: "safety", situation: first, intervention: pembrolizumab, outcome: { endpoint: "adverse-event" },
       statement: "Among KEYNOTE-355 patients enrolled in Asia, grade 3 or 4 treatment-related adverse events occurred in 77.9% given pembrolizumab with chemotherapy and 78.7% given placebo with chemotherapy.",
       evidence: [
-        { result: "kn355-asia-grade3-4-trae-2024", direction: "supports", inference: "randomized-comparison", applicability: { clinicalStage: KN355_STAGE, subgroup: ASIA } },
-        { result: "kn355-asia-immune-mediated-ae-2024", direction: "supports", inference: "rate-description", applicability: { clinicalStage: KN355_STAGE, subgroup: ASIA },
+        { result: "kn355-asia-grade3-4-trae-2024", direction: "supports", inference: "randomized-comparison", applicability: { clinicalStage: KN355_STAGE + " " + ASIA } },
+        { result: "kn355-asia-immune-mediated-ae-2024", direction: "supports", inference: "rate-description", applicability: { clinicalStage: KN355_STAGE + " " + ASIA },
           overlapNote: "The same patients, the immune-mediated subset of adverse events." },
       ],
     },
@@ -256,38 +256,53 @@ const melanoma: SliceAddition = {
       id: "mel-nivo-ipi-pfs-vs-ipi", kind: "effect", situation: MEL_ADVANCED_FIRST, intervention: IPI_NIVO, comparator: ipilimumab, outcome: { endpoint: "progression-free-survival" },
       statement: "In untreated unresectable stage III or IV melanoma, nivolumab plus ipilimumab lengthened progression-free survival against ipilimumab at CheckMate-067's first analysis (median 11.5 versus 2.9 months; hazard ratio 0.42, 99.5% CI 0.31 to 0.57).",
       evidence: [
-        { result: "checkmate-067-pfs-hr-nivo-ipi-vs-ipi-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY, immature: CM067_FIRST } },
-        { result: "checkmate-067-pfs-median-2015", direction: "supports", inference: "rate-description", applicability: { melanomaPrimary: CM067_PRIMARY, immature: CM067_FIRST },
+        { result: "checkmate-067-pfs-hr-nivo-ipi-vs-ipi-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY } },
+        { result: "checkmate-067-pfs-median-2015", direction: "supports", inference: "rate-description", applicability: { melanomaPrimary: CM067_PRIMARY },
           overlapNote: "The medians behind the same hazard ratio, for all three groups." },
       ],
     },
     {
       id: "mel-nivo-pfs-vs-ipi", kind: "effect", situation: MEL_ADVANCED_FIRST, intervention: nivolumab, comparator: ipilimumab, outcome: { endpoint: "progression-free-survival" },
       statement: "In the same trial, nivolumab alone also lengthened progression-free survival against ipilimumab (hazard ratio 0.57, 99.5% CI 0.43 to 0.76).",
-      evidence: [{ result: "checkmate-067-pfs-hr-nivo-vs-ipi-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY, immature: CM067_FIRST } }],
+      evidence: [{ result: "checkmate-067-pfs-hr-nivo-vs-ipi-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY } }],
     },
     {
       id: "mel-nivo-ipi-pfs-vs-nivo", kind: "effect", situation: MEL_ADVANCED_FIRST, intervention: IPI_NIVO, comparator: nivolumab, outcome: { endpoint: "progression-free-survival" },
       statement: "Against nivolumab alone, nivolumab plus ipilimumab had a progression-free survival hazard ratio of 0.74 (95% CI 0.60 to 0.92) at the first analysis, a comparison the study was not designed to test; the authors suggest the benefit of the combination may be greatest in PD-L1-negative tumours.",
       evidence: [
-        { result: "checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY, immature: CM067_FIRST, analysis: NOT_DESIGNED } },
+        { result: "checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY, analysis: NOT_DESIGNED } },
         { result: "checkmate-067-pdl1-combination-benefit-2015", direction: "supports", inference: "randomized-subgroup", applicability: {
-          melanomaPrimary: CM067_PRIMARY, immature: CM067_FIRST, analysis: NOT_DESIGNED, subgroup: "PD-L1 status was a stratification factor, so the arms are randomized within it; the estimates by stratum are medians read from a figure with no test of interaction." },
-          overlapNote: "The authors' reading of the medians within PD-L1 strata, the same randomized patients." },
+          melanomaPrimary: CM067_PRIMARY },
+          overlapNote: "The authors read the medians from a figure for the same patients, grouped by PD-L1 at randomisation. They reported no interaction test." },
       ],
     },
     {
       id: "mel-nivo-ipi-response", kind: "effect", situation: MEL_ADVANCED_FIRST, intervention: IPI_NIVO, comparator: ipilimumab, outcome: { endpoint: "objective-response" },
       statement: "Investigator-assessed objective response rates at CheckMate-067's first analysis were 57.6% with nivolumab plus ipilimumab, 43.7% with nivolumab and 19.0% with ipilimumab.",
-      evidence: [{ result: "checkmate-067-orr-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY, immature: CM067_FIRST } }],
+      evidence: [{ result: "checkmate-067-orr-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY } }],
     },
     {
       id: "mel-nivo-ipi-discontinuation", kind: "safety", situation: MEL_ADVANCED_FIRST, intervention: IPI_NIVO, comparator: nivolumab, outcome: { endpoint: "treatment-discontinuation" },
       statement: "Treatment-related adverse events of any grade led to discontinuation in 36.4% given nivolumab plus ipilimumab, 7.7% given nivolumab and 14.8% given ipilimumab.",
-      evidence: [{ result: "checkmate-067-trae-discontinuation-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY, immature: CM067_FIRST } }],
+      evidence: [{ result: "checkmate-067-trae-discontinuation-2015", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: CM067_PRIMARY } }],
     },
   ],
   defeaters: [
+  { id: "mel-nivo-ipi-pfs-vs-ipi-context-checkmate-067-pfs-hr-nivo-ipi-vs-ipi-2015", kind: "undercutting", status: "residual",
+    target: { claim: "mel-nivo-ipi-pfs-vs-ipi", result: "checkmate-067-pfs-hr-nivo-ipi-vs-ipi-2015" }, basis: { result: "checkmate-067-pfs-hr-nivo-ipi-vs-ipi-2015" },
+    statement: CM067_FIRST },
+  { id: "mel-nivo-pfs-vs-ipi-context-checkmate-067-pfs-hr-nivo-vs-ipi-2015", kind: "undercutting", status: "residual",
+    target: { claim: "mel-nivo-pfs-vs-ipi", result: "checkmate-067-pfs-hr-nivo-vs-ipi-2015" }, basis: { result: "checkmate-067-pfs-hr-nivo-vs-ipi-2015" },
+    statement: CM067_FIRST },
+  { id: "mel-nivo-ipi-pfs-vs-nivo-context-checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015", kind: "undercutting", status: "residual",
+    target: { claim: "mel-nivo-ipi-pfs-vs-nivo", result: "checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015" }, basis: { result: "checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015" },
+    statement: CM067_FIRST },
+  { id: "mel-nivo-ipi-response-context-checkmate-067-orr-2015", kind: "undercutting", status: "residual",
+    target: { claim: "mel-nivo-ipi-response", result: "checkmate-067-orr-2015" }, basis: { result: "checkmate-067-orr-2015" },
+    statement: CM067_FIRST },
+  { id: "mel-nivo-ipi-discontinuation-context-checkmate-067-trae-discontinuation-2015", kind: "undercutting", status: "residual",
+    target: { claim: "mel-nivo-ipi-discontinuation", result: "checkmate-067-trae-discontinuation-2015" }, basis: { result: "checkmate-067-trae-discontinuation-2015" },
+    statement: CM067_FIRST },
     {
       id: "mel-nivo-ipi-vs-nivo-pdl1-descriptive", kind: "undercutting", status: "residual",
       target: { claim: "mel-nivo-ipi-pfs-vs-nivo" }, basis: { result: "checkmate-067-pdl1-combination-benefit-2015" },
@@ -320,7 +335,7 @@ const metastaticHer2: SliceAddition = {
       id: "mher2-thp-pfs-subgroups", kind: "effect", situation: firstClear, ...cleo, outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
       statement: "In CLEOPATRA the authors report that the progression-free survival benefit of adding pertuzumab was seen across all predefined subgroups, including patients with prior adjuvant or neoadjuvant chemotherapy with trastuzumab (hazard ratio 0.62, 95% CI 0.35 to 1.07) and without it (0.60, 95% CI 0.43 to 0.83).",
       evidence: [
-        { result: "cleopatra-pfs-subgroups-2012", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: "The per-subgroup estimates are in a figure; the text states only that the benefit was consistent." } },
+        { result: "cleopatra-pfs-subgroups-2012", direction: "supports", inference: "randomized-subgroup" },
         { result: "cleopatra-pfs-hr-prior-trastuzumab-2012", direction: "supports", inference: "randomized-subgroup", applicability: { imprecise: IMPRECISE, subgroup: "Patients with prior adjuvant or neoadjuvant trastuzumab: 88 of 808, a small stratum." },
           overlapNote: "A stated subgroup estimate within the same randomized patients; the interval includes no difference." },
         { result: "cleopatra-pfs-hr-prior-chemotherapy-no-trastuzumab-2012", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: "Patients with prior adjuvant or neoadjuvant chemotherapy without trastuzumab: 288 of 808." },
@@ -330,7 +345,7 @@ const metastaticHer2: SliceAddition = {
     {
       id: "mher2-thp-response", kind: "effect", situation: firstClear, ...cleo, outcome: { endpoint: "objective-response" },
       statement: "In CLEOPATRA the objective response rate was 80.2% with pertuzumab and 69.3% with placebo, a difference of 10.8 percentage points (95% CI 4.2 to 17.5), which the authors deem exploratory.",
-      evidence: [{ result: "cleopatra-orr-2012", direction: "supports", inference: "randomized-comparison", applicability: { immature: CLEO_FIRST, analysis: "The response test followed a fixed-sequence hierarchy after overall survival; overall survival did not cross its boundary, so the authors deem the response test exploratory." } }],
+      evidence: [{ result: "cleopatra-orr-2012", direction: "supports", inference: "randomized-comparison", applicability: { analysis: CLEO_FIRST + " The response test followed a fixed-sequence hierarchy after overall survival; overall survival did not cross its boundary, so the authors deem the response test exploratory." } }],
     },
     {
       id: "mher2-thp-cardiac-safety", kind: "safety", situation: firstClear, ...cleo, outcome: { endpoint: "cardiac-event" },
@@ -350,6 +365,9 @@ const metastaticHer2: SliceAddition = {
     },
   ],
   defeaters: [
+  { id: "mher2-thp-pfs-subgroups-context-cleopatra-pfs-subgroups-2012", kind: "undercutting", status: "residual",
+    target: { claim: "mher2-thp-pfs-subgroups", result: "cleopatra-pfs-subgroups-2012" }, basis: { result: "cleopatra-pfs-subgroups-2012" },
+    statement: "The per-subgroup estimates are in a figure; the text states only that the benefit was consistent." },
     {
       id: "mher2-thp-response-exploratory", kind: "undercutting", status: "residual",
       target: { claim: "mher2-thp-response" }, basis: { result: "cleopatra-orr-2012" },
@@ -437,7 +455,7 @@ const metastaticNsclc: SliceAddition = {
     {
       id: "mnsclc-flaura-os-early", kind: "effect", situation: EGFR_NON_SQUAMOUS, intervention: flaura.intervention, comparator: flaura.comparator, regimen: flaura.regimen, outcome: { endpoint: "overall-survival" },
       statement: "At FLAURA's first report, when overall survival data were 25% mature, 18-month survival was 83% with osimertinib and 71% with gefitinib or erlotinib.",
-      evidence: [{ result: "flaura-os-18m-2018", direction: "supports", inference: "rate-description", applicability: { clinicalStage: FLAURA_STAGE, immature: "An interim analysis at 25% maturity that the abstract calls nonsignificant at that look.", superseded: "The final overall survival analysis replaces this early estimate." } }],
+      evidence: [{ result: "flaura-os-18m-2018", direction: "supports", inference: "rate-description", applicability: { clinicalStage: FLAURA_STAGE, immature: "An interim analysis at 25% maturity that the abstract calls nonsignificant at that look. The final report gives longer follow-up." } }],
     },
     {
       id: "mnsclc-flaura-harms", kind: "safety", situation: EGFR_NON_SQUAMOUS, intervention: flaura.intervention, comparator: flaura.comparator, regimen: flaura.regimen, outcome: { endpoint: "adverse-event" },

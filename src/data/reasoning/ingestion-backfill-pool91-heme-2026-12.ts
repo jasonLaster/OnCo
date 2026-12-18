@@ -1,3 +1,5 @@
+import { prespecifiedResults } from "./subgroup-metadata";
+import batch from "../paper-results-fulltext-pool91-heme-2026-12.json";
 import type { Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
@@ -5,6 +7,8 @@ import { arms } from "./cll-treatment/bindings";
 import { olderFirst, olderIntactFirst, olderTp53First, olderUnmutatedFirst, relapsedBtkNaive, relapsedBtkNaiveTp53 } from "./cll-treatment/situations";
 import { cilta, ide } from "./myeloma-treatment/bindings";
 import { bcmaNaive, relapse } from "./myeloma-treatment/situations";
+
+const prespecified = prespecifiedResults(batch);
 
 // SHA-256 of Europe PMC fullTextXML responses.
 // PMC12824692 4d673e6fd8d21f558d419c47bf900e288fdc9d043073c251868e22ac05d42c6c
@@ -92,7 +96,7 @@ const limits = {
 };
 
 type Mode = "rate" | "single" | "effect" | "subgroup" | "prognosis" | "indirect";
-type Note = "analysis" | "confounded" | "subgroup" | "imprecise";
+type Note = "analysis" | "subgroup" | "imprecise";
 type Treatment = { intervention: string[]; comparator: string[] };
 const alone = (intervention: string[]): Treatment => ({ intervention, comparator: [] });
 const threeArms = "Acalabrutinib with obinutuzumab, acalabrutinib alone and chlorambucil with obinutuzumab";
@@ -105,7 +109,10 @@ function report(slice: SliceAddition, population: Situation, treatment: Treatmen
     const safety = ["adverse-event", "cardiac-event", "second-primary", "treatment-discontinuation"].includes(endpoint);
     const note = limits[limit];
     const applicability: Record<string, string> = {};
-    for (const key of notes) applicability[key] = key === "imprecise" ? "The interval includes no difference." : note;
+    for (const key of notes) {
+      if ((key === "subgroup" && prespecified.has(id)) || (key === "imprecise" && !effect)) continue;
+      applicability[key] = key === "imprecise" ? "The interval includes no difference." : note;
+    }
     const comparatorKind = treatment.comparator.length ? "active" : "none";
     slice.bindings.push({ result: id, population, endpoint, ...treatment, comparatorKind, regimen });
     const isCohort = population.cancer === "smouldering-myeloma";
@@ -134,7 +141,8 @@ function report(slice: SliceAddition, population: Situation, treatment: Treatmen
     });
     slice.defeaters.push({
       id: id + (single || limit === "seq" ? "-no-control" : "-limit"), target: { claim: id }, basis: { result: id },
-      kind: "undercutting", status: "open", statement: single || limit === "seq" ? "There is no treatment control for this estimate. " + note : note,
+      kind: "undercutting", status: "open", statement: (single || limit === "seq" ? "There is no treatment control for this estimate. " : "") + note
+        + (!effect && notes.includes("imprecise") ? " The interval includes no difference." : ""),
     });
   };
 }
@@ -189,9 +197,9 @@ three("p91-et-os-median", "overall-survival", "rate", "os",
 ao("p91-et-os-ao", "overall-survival", "effect", "os",
   "Acalabrutinib plus obinutuzumab versus chlorambucil plus obinutuzumab had an overall survival hazard ratio of 0.62.", "analysis");
 mono("p91-et-os-mono", "overall-survival", "effect", "os",
-  "Acalabrutinib versus chlorambucil plus obinutuzumab had an overall survival hazard ratio of 0.89.", "analysis", "imprecise");
+  "In ELEVATE-TN, acalabrutinib alone versus chlorambucil plus obinutuzumab had an overall survival hazard ratio of 0.89 (95% CI 0.58 to 1.35, P = 0.5868).", "analysis", "imprecise");
 combo("p91-et-os-combo", "overall-survival", "effect", "os",
-  "Acalabrutinib plus obinutuzumab versus acalabrutinib had an overall survival hazard ratio of 0.69.", "analysis", "imprecise");
+  "In ELEVATE-TN, acalabrutinib plus obinutuzumab versus acalabrutinib alone had an overall survival hazard ratio of 0.69 (95% CI 0.44 to 1.09, P = 0.122).", "analysis", "imprecise");
 ighv("p91-et-os-ighv", "overall-survival", "rate", "sub",
   "Unmutated IGHV was associated with 72-month survival of 83.6%, 76.4%, 74.3% with combination acalabrutinib, acalabrutinib alone and chemoimmunotherapy respectively.", "subgroup", "analysis");
 tp("p91-et-os-tp", "overall-survival", "rate", "sub",
@@ -209,75 +217,75 @@ three("p91-et-cr", "complete-response", "rate", "postResponse",
 three("p91-et-mrd", "mrd-negativity", "rate", "mrd",
   "Among complete responders, blood residual disease was undetectable in 40.9% with combination acalabrutinib, 8.8% with monotherapy and 8.3% with chemoimmunotherapy.", "subgroup", "analysis");
 pooled("p91-et-model-26-age", "progression-free-survival", "prognosis", "predict",
-  "In the acalabrutinib arms, age at least 70 had an adjusted hazard ratio of 1.64 for progression or death.", "analysis", "confounded");
+  "In the acalabrutinib arms, age at least 70 had an adjusted hazard ratio of 1.64 for progression or death.", "analysis");
 pooled("p91-et-model-26-ecog", "progression-free-survival", "prognosis", "predict",
-  "In the acalabrutinib arms, ecog performance status at least 2 had an adjusted hazard ratio of 2.87 for progression or death.", "analysis", "confounded");
+  "In the acalabrutinib arms, ecog performance status at least 2 had an adjusted hazard ratio of 2.87 for progression or death.", "analysis");
 pooled("p91-et-model-31-age", "overall-survival", "prognosis", "predict",
-  "In the acalabrutinib arms, age at least 70 had an adjusted hazard ratio of 2.54 for death.", "analysis", "confounded");
+  "In the acalabrutinib arms, age at least 70 had an adjusted hazard ratio of 2.54 for death.", "analysis");
 pooled("p91-et-model-31-ecog", "overall-survival", "prognosis", "predict",
-  "In the acalabrutinib arms, ecog performance status at least 2 had an adjusted hazard ratio of 2.68 for death.", "analysis", "confounded");
+  "In the acalabrutinib arms, ecog performance status at least 2 had an adjusted hazard ratio of 2.68 for death.", "analysis");
 onlyAO("p91-et-response-hr-2", "progression-free-survival", "prognosis", "response",
-  "Acalabrutinib plus obinutuzumab had a progression-free survival hazard ratio of 0.29 for complete responders compared with others.", "analysis", "confounded");
+  "Acalabrutinib plus obinutuzumab had a progression-free survival hazard ratio of 0.29 for complete responders compared with others.", "analysis");
 onlyAO("p91-et-response-2-1", "overall-survival", "prognosis", "response",
-  "Death occurred in 4.5% of complete responders and 16.8% of others with acalabrutinib plus obinutuzumab.", "analysis", "confounded");
+  "Death occurred in 4.5% of complete responders and 16.8% of others with acalabrutinib plus obinutuzumab.", "analysis");
 onlyAO("p91-et-response-2-2", "clinical-progression", "prognosis", "response",
-  "Disease progression occurred in 6.1% of complete responders and 13.3% of others with acalabrutinib plus obinutuzumab.", "analysis", "confounded");
+  "Disease progression occurred in 6.1% of complete responders and 13.3% of others with acalabrutinib plus obinutuzumab.", "analysis");
 onlyAO("p91-et-response-2-3", "progression-free-survival", "prognosis", "response",
-  "Progression or death occurred in 10.6% of complete responders and 30.1% of others with acalabrutinib plus obinutuzumab.", "analysis", "confounded");
+  "Progression or death occurred in 10.6% of complete responders and 30.1% of others with acalabrutinib plus obinutuzumab.", "analysis");
 onlyA("p91-et-response-hr-6", "progression-free-survival", "prognosis", "response",
-  "Acalabrutinib had a progression-free survival hazard ratio of 0.2 for complete responders compared with others.", "analysis", "confounded");
+  "Acalabrutinib had a progression-free survival hazard ratio of 0.2 for complete responders compared with others.", "analysis");
 onlyA("p91-et-response-6-1", "overall-survival", "prognosis", "response",
-  "Death occurred in 5.9% of complete responders and 17.9% of others with acalabrutinib.", "analysis", "confounded");
+  "Death occurred in 5.9% of complete responders and 17.9% of others with acalabrutinib.", "analysis");
 onlyA("p91-et-response-6-2", "clinical-progression", "prognosis", "response",
-  "Disease progression occurred in 5.9% of complete responders and 23.4% of others with acalabrutinib.", "analysis", "confounded");
+  "Disease progression occurred in 5.9% of complete responders and 23.4% of others with acalabrutinib.", "analysis");
 onlyA("p91-et-response-6-3", "progression-free-survival", "prognosis", "response",
-  "Progression or death occurred in 11.8% of complete responders and 41.4% of others with acalabrutinib.", "analysis", "confounded");
+  "Progression or death occurred in 11.8% of complete responders and 41.4% of others with acalabrutinib.", "analysis");
 pooled("p91-et-response-hr-10", "progression-free-survival", "prognosis", "response",
-  "Pooled acalabrutinib had a progression-free survival hazard ratio of 0.23 for complete responders compared with others.", "analysis", "confounded");
+  "Pooled acalabrutinib had a progression-free survival hazard ratio of 0.23 for complete responders compared with others.", "analysis");
 pooled("p91-et-response-10-1", "overall-survival", "prognosis", "response",
-  "Death occurred in 5% of complete responders and 17.4% of others with pooled acalabrutinib.", "analysis", "confounded");
+  "Death occurred in 5% of complete responders and 17.4% of others with pooled acalabrutinib.", "analysis");
 pooled("p91-et-response-10-2", "clinical-progression", "prognosis", "response",
-  "Disease progression occurred in 6% of complete responders and 19% of others with pooled acalabrutinib.", "analysis", "confounded");
+  "Disease progression occurred in 6% of complete responders and 19% of others with pooled acalabrutinib.", "analysis");
 pooled("p91-et-response-10-3", "progression-free-survival", "prognosis", "response",
-  "Progression or death occurred in 11% of complete responders and 36.4% of others with pooled acalabrutinib.", "analysis", "confounded");
+  "Progression or death occurred in 11% of complete responders and 36.4% of others with pooled acalabrutinib.", "analysis");
 onlyO("p91-et-response-hr-14", "progression-free-survival", "prognosis", "response",
-  "Chlorambucil plus obinutuzumab had a progression-free survival hazard ratio of 0.34 for complete responders compared with others.", "analysis", "confounded");
+  "Chlorambucil plus obinutuzumab had a progression-free survival hazard ratio of 0.34 for complete responders compared with others.", "analysis");
 onlyO("p91-et-response-14-1", "overall-survival", "prognosis", "response",
-  "Death occurred in 8.3% of complete responders and 7.2% of others with chlorambucil plus obinutuzumab.", "analysis", "confounded");
+  "Death occurred in 8.3% of complete responders and 7.2% of others with chlorambucil plus obinutuzumab.", "analysis");
 onlyO("p91-et-response-14-2", "clinical-progression", "prognosis", "response",
-  "Disease progression occurred in 41.7% of complete responders and 67.3% of others with chlorambucil plus obinutuzumab.", "analysis", "confounded");
+  "Disease progression occurred in 41.7% of complete responders and 67.3% of others with chlorambucil plus obinutuzumab.", "analysis");
 onlyO("p91-et-response-14-3", "progression-free-survival", "prognosis", "response",
-  "Progression or death occurred in 50% of complete responders and 74.5% of others with chlorambucil plus obinutuzumab.", "analysis", "confounded");
+  "Progression or death occurred in 50% of complete responders and 74.5% of others with chlorambucil plus obinutuzumab.", "analysis");
 onlyA("p91-et-cross-median", "progression-free-survival", "single", "cross",
   "Median time to second progression or death was unreached after crossover.", "analysis");
 onlyA("p91-et-cross-rate", "progression-free-survival", "single", "cross",
   "In the crossover group, 53.6% were free of second progression or death at 72 months.", "analysis");
 three("p91-et-grade-2", "adverse-event", "rate", "treated",
-  "Grade 3 or worse Diarrhea was reported in 6.2% with acalabrutinib plus obinutuzumab, 0.6% with acalabrutinib alone and 1.8% with chemoimmunotherapy.", "confounded");
+  "Grade 3 or worse Diarrhea was reported in 6.2% with acalabrutinib plus obinutuzumab, 0.6% with acalabrutinib alone and 1.8% with chemoimmunotherapy.");
 three("p91-et-grade-3", "adverse-event", "rate", "treated",
-  "Grade 3 or worse Neutropenia was reported in 30.9% with acalabrutinib plus obinutuzumab, 11.7% with acalabrutinib alone and 42% with chemoimmunotherapy.", "confounded");
+  "Grade 3 or worse Neutropenia was reported in 30.9% with acalabrutinib plus obinutuzumab, 11.7% with acalabrutinib alone and 42% with chemoimmunotherapy.");
 three("p91-et-grade-4", "adverse-event", "rate", "treated",
-  "Grade 3 or worse COVID-19 was reported in 9% with acalabrutinib plus obinutuzumab, 7.3% with acalabrutinib alone and 0% with chemoimmunotherapy.", "confounded");
+  "Grade 3 or worse COVID-19 was reported in 9% with acalabrutinib plus obinutuzumab, 7.3% with acalabrutinib alone and 0% with chemoimmunotherapy.");
 three("p91-et-grade-5", "adverse-event", "rate", "treated",
-  "Grade 3 or worse Anemia was reported in 7.3% with acalabrutinib plus obinutuzumab, 8.9% with acalabrutinib alone and 7.7% with chemoimmunotherapy.", "confounded");
+  "Grade 3 or worse Anemia was reported in 7.3% with acalabrutinib plus obinutuzumab, 8.9% with acalabrutinib alone and 7.7% with chemoimmunotherapy.");
 three("p91-et-grade-6", "adverse-event", "rate", "treated",
-  "Grade 3 or worse Thrombocytopenia was reported in 8.4% with acalabrutinib plus obinutuzumab, 3.4% with acalabrutinib alone and 11.2% with chemoimmunotherapy.", "confounded");
+  "Grade 3 or worse Thrombocytopenia was reported in 8.4% with acalabrutinib plus obinutuzumab, 3.4% with acalabrutinib alone and 11.2% with chemoimmunotherapy.");
 three("p91-et-grade-7", "adverse-event", "rate", "treated",
-  "Grade 3 or worse Pneumonia was reported in 7.3% with acalabrutinib plus obinutuzumab, 6.1% with acalabrutinib alone and 1.8% with chemoimmunotherapy.", "confounded");
+  "Grade 3 or worse Pneumonia was reported in 7.3% with acalabrutinib plus obinutuzumab, 6.1% with acalabrutinib alone and 1.8% with chemoimmunotherapy.");
 three("p91-et-grade-8", "adverse-event", "rate", "treated",
-  "Grade 3 or worse Syncope was reported in 5.1% with acalabrutinib plus obinutuzumab, 2.2% with acalabrutinib alone and 0.6% with chemoimmunotherapy.", "confounded");
+  "Grade 3 or worse Syncope was reported in 5.1% with acalabrutinib plus obinutuzumab, 2.2% with acalabrutinib alone and 0.6% with chemoimmunotherapy.");
 combo("p91-et-high", "adverse-event", "rate", "treated",
-  "Grade 3 or worse adverse events were reported in 84.3% with acalabrutinib plus obinutuzumab, 70.4% with acalabrutinib alone.", "confounded");
+  "Grade 3 or worse adverse events were reported in 84.3% with acalabrutinib plus obinutuzumab, 70.4% with acalabrutinib alone.");
 combo("p91-et-af", "cardiac-event", "rate", "treated",
-  "Grade 3 or worse atrial fibrillation was reported in 1.7% with acalabrutinib plus obinutuzumab, 1.7% with acalabrutinib alone.", "confounded");
+  "Grade 3 or worse atrial fibrillation was reported in 1.7% with acalabrutinib plus obinutuzumab, 1.7% with acalabrutinib alone.");
 combo("p91-et-bp", "adverse-event", "rate", "treated",
-  "Grade 3 or worse hypertension was reported in 4.5% with acalabrutinib plus obinutuzumab, 5% with acalabrutinib alone.", "confounded");
+  "Grade 3 or worse hypertension was reported in 4.5% with acalabrutinib plus obinutuzumab, 5% with acalabrutinib alone.");
 combo("p91-et-bleed", "adverse-event", "rate", "treated",
-  "Grade 3 or worse major haemorrhage was reported in 6.7% with acalabrutinib plus obinutuzumab, 4.5% with acalabrutinib alone.", "confounded");
+  "Grade 3 or worse major haemorrhage was reported in 6.7% with acalabrutinib plus obinutuzumab, 4.5% with acalabrutinib alone.");
 combo("p91-et-spm", "second-primary", "rate", "treated",
-  "Grade 3 or worse second primary cancer was reported in 9.6% with acalabrutinib plus obinutuzumab, 5% with acalabrutinib alone.", "confounded");
+  "Grade 3 or worse second primary cancer was reported in 9.6% with acalabrutinib plus obinutuzumab, 5% with acalabrutinib alone.");
 combo("p91-et-spm-ex", "second-primary", "rate", "treated",
-  "Grade 3 or worse second cancer excluding nonmelanoma skin cancer was reported in 7.3% with acalabrutinib plus obinutuzumab, 3.9% with acalabrutinib alone.", "confounded");
+  "Grade 3 or worse second cancer excluding nonmelanoma skin cancer was reported in 7.3% with acalabrutinib plus obinutuzumab, 3.9% with acalabrutinib alone.");
 combo("p91-et-study", "treatment-discontinuation", "rate", "stop",
   "Study discontinuation of acalabrutinib was reported in 45.8% with acalabrutinib plus obinutuzumab, 53.1% with acalabrutinib alone.");
 combo("p91-et-tox", "treatment-discontinuation", "rate", "stop",
@@ -287,17 +295,17 @@ combo("p91-et-pd", "treatment-discontinuation", "rate", "stop",
 combo("p91-et-death", "treatment-discontinuation", "rate", "stop",
   "Discontinuation owing to death was reported in 2.2% with acalabrutinib plus obinutuzumab, 8.9% with acalabrutinib alone.");
 combo("p91-et-permanent", "treatment-discontinuation", "rate", "stop",
-  "Permanent discontinuation of acalabrutinib was reported in 44.4% with acalabrutinib plus obinutuzumab, 53.1% with acalabrutinib alone.", "confounded");
+  "Permanent discontinuation of acalabrutinib was reported in 44.4% with acalabrutinib plus obinutuzumab, 53.1% with acalabrutinib alone.");
 combo("p91-et-reduction", "adverse-event", "rate", "treated",
-  "Permanent dose reduction of acalabrutinib was reported in 3.9% with acalabrutinib plus obinutuzumab, 1.7% with acalabrutinib alone.", "confounded");
+  "Permanent dose reduction of acalabrutinib was reported in 3.9% with acalabrutinib plus obinutuzumab, 1.7% with acalabrutinib alone.");
 combo("p91-et-stop", "treatment-discontinuation", "rate", "stop",
-  "Discontinuation of acalabrutinib for adverse events in the safety analysis was reported in 21.2% with acalabrutinib plus obinutuzumab, 17.9% with acalabrutinib alone.", "confounded");
+  "Discontinuation of acalabrutinib for adverse events in the safety analysis was reported in 21.2% with acalabrutinib plus obinutuzumab, 17.9% with acalabrutinib alone.");
 three("p91-et-all-deaths", "overall-survival", "rate", "treated",
-  "Death from any cause including crossover was reported in 18% with acalabrutinib plus obinutuzumab, 24.6% with acalabrutinib alone and 25.4% with chemoimmunotherapy.", "confounded");
+  "Death from any cause including crossover was reported in 18% with acalabrutinib plus obinutuzumab, 24.6% with acalabrutinib alone and 25.4% with chemoimmunotherapy.");
 three("p91-et-pd-deaths", "disease-specific-survival", "rate", "treated",
-  "Death from progression including crossover was reported in 2.8% with acalabrutinib plus obinutuzumab, 2.2% with acalabrutinib alone and 2.4% with chemoimmunotherapy.", "confounded");
+  "Death from progression including crossover was reported in 2.8% with acalabrutinib plus obinutuzumab, 2.2% with acalabrutinib alone and 2.4% with chemoimmunotherapy.");
 three("p91-et-early", "adverse-event", "rate", "treated",
-  "Death within 30 days of last dose was reported in 7.9% with acalabrutinib plus obinutuzumab, 10.1% with acalabrutinib alone and 5.3% with chemoimmunotherapy.", "confounded");
+  "Death within 30 days of last dose was reported in 7.9% with acalabrutinib plus obinutuzumab, 10.1% with acalabrutinib alone and 5.3% with chemoimmunotherapy.");
 onlyAO("p91-et-obi", "treatment-discontinuation", "single", "treated",
   "Obinutuzumab discontinuation for adverse events were reported in 5.6% with acalabrutinib plus obinutuzumab.");
 onlyA("p91-et-cross-spm", "second-primary", "single", "cross",
@@ -309,9 +317,9 @@ onlyO("p91-et-pre", "overall-survival", "single", "treated",
 onlyO("p91-et-pre-early", "adverse-event", "single", "treated",
   "Death within 30 days excluding crossover was reported in 1.2% with chlorambucil plus obinutuzumab.");
 combo("p91-et-infection", "treatment-discontinuation", "rate", "treated",
-  "Infections accounted for 3 of 4 deaths leading to discontinuation with the combination and 5 of 16 with monotherapy.", "subgroup", "confounded");
+  "Infections accounted for 3 of 4 deaths leading to discontinuation with the combination and 5 of 16 with monotherapy.", "subgroup");
 combo("p91-et-covid-stop", "treatment-discontinuation", "rate", "treated",
-  "COVID-19 led to 3 discontinuations with combination treatment and 5 with monotherapy.", "confounded");
+  "COVID-19 led to 3 discontinuations with combination treatment and 5 with monotherapy.");
 three("p91-et-high-risk", "progression-free-survival", "subgroup", "sub",
   "For patients with high-risk genomic features, the authors reported higher progression-free survival at 72 months in both acalabrutinib arms than with chemoimmunotherapy.", "subgroup", "analysis");
 combo("p91-et-high-risk-combo", "progression-free-survival", "subgroup", "sub",
@@ -339,11 +347,11 @@ seq("p91-zan-pfs-covid", "progression-free-survival", "single", "covid",
 seq("p91-zan-os-covid", "overall-survival", "single", "covid",
   "In the high-risk subgroup of SEQUOIA, overall survival censoring COVID deaths at 60 months was 84.7% with zanubrutinib.", "subgroup", "analysis");
 seq("p91-zan-pfs-ighv", "progression-free-survival", "single", "seq",
-  "In the high-risk subgroup of SEQUOIA, progression-free survival by IGHV status at 60 months was reported as follows (Mutated IGHV 76.3%, Unmutated IGHV 67.1%).", "subgroup", "analysis", "confounded");
+  "In the high-risk subgroup of SEQUOIA, progression-free survival by IGHV status at 60 months was reported as follows (Mutated IGHV 76.3%, Unmutated IGHV 67.1%).", "subgroup", "analysis");
 seq("p91-zan-seq-ck", "progression-free-survival", "single", "ck",
-  "In the high-risk subgroup of SEQUOIA, progression-free survival by complex karyotype at 60 months was reported as follows (Complex karyotype 68.5%, Without complex karyotype 72.2%).", "subgroup", "analysis", "confounded");
+  "In the high-risk subgroup of SEQUOIA, progression-free survival by complex karyotype at 60 months was reported as follows (Complex karyotype 68.5%, Without complex karyotype 72.2%).", "subgroup", "analysis");
 bothAl("p91-zan-al-ck", "progression-free-survival", "prognosis", "ck",
-  "In the high-risk subgroup of ALPINE, progression-free survival by complex karyotype at 36 months was reported as follows (Complex karyotype 42.9%, Without complex karyotype 68.5%).", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, progression-free survival by complex karyotype at 36 months was reported as follows (Complex karyotype 42.9%, Without complex karyotype 68.5%).", "subgroup");
 al("p91-zan-al-covid", "progression-free-survival", "rate", "covid",
   "In the high-risk subgroup of ALPINE, investigator-assessed progression-free survival censoring COVID deaths at 36 months was 62.5% with zanubrutinib and 39.9% with ibrutinib.", "subgroup");
 al("p91-zan-al-first", "progression-free-survival", "rate", "split",
@@ -431,77 +439,77 @@ au("p91-zan-au-cr", "complete-response", "single", "au",
 seq("p91-zan-seq-safety-2-0", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, a treatment-emergent adverse event was reported in 97.6% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-2-0", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, a treatment-emergent adverse event was reported in 97.3% with zanubrutinib and 100% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, a treatment-emergent adverse event was reported in 97.3% with zanubrutinib and 100% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-2-1", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, a grade 3 or worse adverse event was reported in 66.9% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-2-1", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, a grade 3 or worse adverse event was reported in 78.4% with zanubrutinib and 84% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, a grade 3 or worse adverse event was reported in 78.4% with zanubrutinib and 84% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-2-2", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, a serious adverse event was reported in 55.9% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-2-2", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, a serious adverse event was reported in 52.7% with zanubrutinib and 61.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, a serious adverse event was reported in 52.7% with zanubrutinib and 61.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-2-3", "treatment-discontinuation", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, discontinuation due to an adverse event was 19.7% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-2-3", "treatment-discontinuation", "rate", "als",
-  "In the high-risk subgroup of ALPINE, discontinuation due to an adverse event was 23% with zanubrutinib and 33.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, discontinuation due to an adverse event was 23% with zanubrutinib and 33.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-2-4", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, dose interruption due to an adverse event was 68.5% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-2-4", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, dose interruption due to an adverse event was 54.1% with zanubrutinib and 60% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, dose interruption due to an adverse event was 54.1% with zanubrutinib and 60% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-2-5", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, dose reduction due to an adverse event was 11% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-2-5", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, dose reduction due to an adverse event was 10.8% with zanubrutinib and 17.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, dose reduction due to an adverse event was 10.8% with zanubrutinib and 17.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-2-6", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, a fatal adverse event was reported in 7.1% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-2-6", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, a fatal adverse event was reported in 17.6% with zanubrutinib and 18.7% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, a fatal adverse event was reported in 17.6% with zanubrutinib and 18.7% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-0", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse anaemia was 0.8% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-0", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse anaemia was 6.8% with zanubrutinib and 2.7% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse anaemia was 6.8% with zanubrutinib and 2.7% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-1", "cardiac-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse atrial fibrillation or flutter was 3.9% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-1", "cardiac-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse atrial fibrillation or flutter was 1.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse atrial fibrillation or flutter was 1.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-2", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse haemorrhage was 7.1% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-2", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse haemorrhage was 5.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse haemorrhage was 5.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-3", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse major haemorrhage was 7.1% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-3", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse major haemorrhage was 5.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse major haemorrhage was 5.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-4", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse hypertension was 7.9% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-4", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse hypertension was 17.6% with zanubrutinib and 10.7% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse hypertension was 17.6% with zanubrutinib and 10.7% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-5", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse infection was 31.5% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-5", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse infection was 35.1% with zanubrutinib and 36% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse infection was 35.1% with zanubrutinib and 36% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-6", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse opportunistic infection was 0.8% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-6", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse opportunistic infection was 2.7% with zanubrutinib and 1.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse opportunistic infection was 2.7% with zanubrutinib and 1.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-7", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse neutropenia was 15.7% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-7", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse neutropenia was 23% with zanubrutinib and 30.7% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse neutropenia was 23% with zanubrutinib and 30.7% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-8", "second-primary", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse second primary cancer was 7.9% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-8", "second-primary", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse second primary cancer was 6.8% with zanubrutinib and 2.7% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse second primary cancer was 6.8% with zanubrutinib and 2.7% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-9", "second-primary", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse skin cancer was 1.6% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-9", "second-primary", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse skin cancer was 1.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse skin cancer was 1.4% with zanubrutinib and 1.3% with ibrutinib.", "subgroup");
 seq("p91-zan-seq-safety-3-10", "adverse-event", "single", "seq",
   "In the high-risk subgroup of SEQUOIA, grade 3 or worse thrombocytopenia was 1.6% with zanubrutinib.", "subgroup", "analysis");
 al("p91-zan-al-safety-3-10", "adverse-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, grade 3 or worse thrombocytopenia was 5.4% with zanubrutinib and 2.7% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, grade 3 or worse thrombocytopenia was 5.4% with zanubrutinib and 2.7% with ibrutinib.", "subgroup");
 al("p91-zan-af", "cardiac-event", "rate", "als",
-  "In the high-risk subgroup of ALPINE, atrial fibrillation of any grade was 4.1% with zanubrutinib and 16% with ibrutinib.", "subgroup", "confounded");
+  "In the high-risk subgroup of ALPINE, atrial fibrillation of any grade was 4.1% with zanubrutinib and 16% with ibrutinib.", "subgroup");
 al("p91-zan-consistency-lines", "progression-free-survival", "subgroup", "split",
   "The ALPINE authors describe a trend toward longer progression-free survival with zanubrutinib than ibrutinib across prior treatment groups.", "subgroup");
 al("p91-zan-consistency-ighv", "progression-free-survival", "subgroup", "split",
@@ -525,91 +533,91 @@ smm("p91-smm-os-5", "overall-survival", "single", "smm",
 smm("p91-smm-os-10", "overall-survival", "single", "smm",
   "Overall survival at 10 years from diagnosis was 88.3%.");
 smm("p91-smm-protein", "clinical-progression", "prognosis", "model",
-  "Serum M-protein above 2 g/dL was associated with a progression hazard ratio of 2.07.", "subgroup", "confounded");
+  "Serum M-protein above 2 g/dL was associated with a progression hazard ratio of 2.07.", "subgroup");
 smm("p91-smm-flc", "clinical-progression", "prognosis", "model",
-  "Involved to uninvolved free light chain ratio above 20 was associated with a progression hazard ratio of 2.66.", "subgroup", "confounded");
+  "Involved to uninvolved free light chain ratio above 20 was associated with a progression hazard ratio of 2.66.", "subgroup");
 smm("p91-smm-marrow", "clinical-progression", "prognosis", "model",
-  "A bone marrow plasma cell percentage above 20% was associated with a progression hazard ratio of 2.39.", "subgroup", "confounded");
+  "A bone marrow plasma cell percentage above 20% was associated with a progression hazard ratio of 2.39.", "subgroup");
 smm("p91-smm-risk-16", "clinical-progression", "prognosis", "model",
-  "Clinical model progression risks at 2 years were 6%, 18%, 44% in ascending risk groups.", "subgroup", "confounded");
+  "Clinical model progression risks at 2 years were 6%, 18%, 44% in ascending risk groups.", "subgroup");
 smm("p91-smm-hr-16-0", "clinical-progression", "prognosis", "model",
-  "Clinical model progression hazard ratio for one factor versus no factors was 2.99.", "subgroup", "confounded");
+  "Clinical model progression hazard ratio for one factor versus no factors was 2.99.", "subgroup");
 smm("p91-smm-hr-16-1", "clinical-progression", "prognosis", "model",
-  "Clinical model progression hazard ratio for two or three factors versus no factors was 9.02.", "subgroup", "confounded");
+  "Clinical model progression hazard ratio for two or three factors versus no factors was 9.02.", "subgroup");
 smm("p91-smm-risk-17", "clinical-progression", "prognosis", "score",
-  "Cytogenetic model progression risks at 2 years were 6%, 23%, 46%, 63% in ascending risk groups.", "subgroup", "confounded");
+  "Cytogenetic model progression risks at 2 years were 6%, 23%, 46%, 63% in ascending risk groups.", "subgroup");
 smm("p91-smm-hr-17-0", "clinical-progression", "prognosis", "score",
-  "Cytogenetic model progression hazard ratio for one factor versus no factors was 4.16.", "subgroup", "confounded");
+  "Cytogenetic model progression hazard ratio for one factor versus no factors was 4.16.", "subgroup");
 smm("p91-smm-hr-17-1", "clinical-progression", "prognosis", "score",
-  "Cytogenetic model progression hazard ratio for two factors versus no factors was 9.82.", "subgroup", "confounded");
+  "Cytogenetic model progression hazard ratio for two factors versus no factors was 9.82.", "subgroup");
 smm("p91-smm-hr-17-2", "clinical-progression", "prognosis", "score",
-  "Cytogenetic model progression hazard ratio for at least three factors versus no factors was 15.5.", "subgroup", "confounded");
+  "Cytogenetic model progression hazard ratio for at least three factors versus no factors was 15.5.", "subgroup");
 smm("p91-smm-risk-18", "clinical-progression", "prognosis", "score",
-  "Weighted score progression risks at 2 years were 3.8%, 26%, 51%, 73% in ascending risk groups.", "subgroup", "confounded");
+  "Weighted score progression risks at 2 years were 3.8%, 26%, 51%, 73% in ascending risk groups.", "subgroup");
 smm("p91-smm-hr-18-0", "clinical-progression", "prognosis", "score",
-  "Weighted score progression hazard ratio for score 5 to 8 versus score 0 to 4 was 7.56.", "subgroup", "confounded");
+  "Weighted score progression hazard ratio for score 5 to 8 versus score 0 to 4 was 7.56.", "subgroup");
 smm("p91-smm-hr-18-1", "clinical-progression", "prognosis", "score",
-  "Weighted score progression hazard ratio for score 9 to 12 versus score 0 to 4 was 17.3.", "subgroup", "confounded");
+  "Weighted score progression hazard ratio for score 9 to 12 versus score 0 to 4 was 17.3.", "subgroup");
 smm("p91-smm-hr-18-2", "clinical-progression", "prognosis", "score",
-  "Weighted score progression hazard ratio for score above 12 versus score 0 to 4 was 31.9.", "subgroup", "confounded");
+  "Weighted score progression hazard ratio for score above 12 versus score 0 to 4 was 31.9.", "subgroup");
 smm("p91-smm-univariate-1", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for age (per 10 years) was 1.09.", "confounded");
+  "The unadjusted progression hazard ratio for age (per 10 years) was 1.09.");
 smm("p91-smm-univariate-2", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for female sex was 0.93.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for female sex was 0.93.", "imprecise");
 smm("p91-smm-univariate-3", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for hemoglobin (g/dL) was 0.87.", "confounded");
+  "The unadjusted progression hazard ratio for hemoglobin (g/dL) was 0.87.");
 smm("p91-smm-univariate-4", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for creatinine (mg/dL) was 1.2.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for creatinine (mg/dL) was 1.2.", "imprecise");
 smm("p91-smm-univariate-5", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for calcium (mg/dL) was 0.98.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for calcium (mg/dL) was 0.98.", "imprecise");
 smm("p91-smm-univariate-6", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for albumin (g/dL) was 0.84.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for albumin (g/dL) was 0.84.", "imprecise");
 smm("p91-smm-univariate-7", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for serum M-protein (g/dL) was 1.09.", "confounded");
+  "The unadjusted progression hazard ratio for serum M-protein (g/dL) was 1.09.");
 smm("p91-smm-univariate-8", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for beta-2 microglobulin (mg/dL) was 1.21.", "confounded");
+  "The unadjusted progression hazard ratio for beta-2 microglobulin (mg/dL) was 1.21.");
 smm("p91-smm-univariate-9", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for absolute difference Kappa–Lambda (mg/dL), per 100 was 1.03.", "confounded");
+  "The unadjusted progression hazard ratio for absolute difference Kappa–Lambda (mg/dL), per 100 was 1.03.");
 smm("p91-smm-univariate-10", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for involved to uninvolved sFLC ratio, per 100 was 1.1.", "confounded");
+  "The unadjusted progression hazard ratio for involved to uninvolved sFLC ratio, per 100 was 1.1.");
 smm("p91-smm-univariate-11", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for heavy-chain type (IgG versus IgM) was 0.92.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for heavy-chain type (IgG versus IgM) was 0.92.", "imprecise");
 smm("p91-smm-univariate-12", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for heavy-chain type (IgG versus IgA) was 0.92.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for heavy-chain type (IgG versus IgA) was 0.92.", "imprecise");
 smm("p91-smm-univariate-13", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for light-chain type (Kappa versus Lambda) was 0.83.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for light-chain type (Kappa versus Lambda) was 0.83.", "imprecise");
 smm("p91-smm-univariate-15", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for immunoparesis was 1.53.", "confounded");
+  "The unadjusted progression hazard ratio for immunoparesis was 1.53.");
 smm("p91-smm-univariate-16", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for urine M-spike (mg/24 h), per 1000 was 1.05.", "confounded", "imprecise");
+  "The unadjusted progression hazard ratio for urine M-spike (mg/24 h), per 1000 was 1.05.", "imprecise");
 smm("p91-smm-univariate-17", "clinical-progression", "prognosis", "model",
-  "The unadjusted progression hazard ratio for marrow plasma cells per 10 percentage points was 1.44.", "confounded");
+  "The unadjusted progression hazard ratio for marrow plasma cells per 10 percentage points was 1.44.");
 smm("p91-smm-score-3", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for free light chain ratio >10–25 was 1.99.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for free light chain ratio >10–25 was 1.99.", "subgroup");
 smm("p91-smm-score-4", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for free light chain ratio >25–40 was 2.61.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for free light chain ratio >25–40 was 2.61.", "subgroup");
 smm("p91-smm-score-5", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for free light chain ratio >40 was 4.73.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for free light chain ratio >40 was 4.73.", "subgroup");
 smm("p91-smm-score-8", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for serum M-protein >1.5–3 was 2.59.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for serum M-protein >1.5–3 was 2.59.", "subgroup");
 smm("p91-smm-score-9", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for serum M-protein >3 was 3.65.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for serum M-protein >3 was 3.65.", "subgroup");
 smm("p91-smm-score-12", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for marrow plasma cells >15–20 was 1.77.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for marrow plasma cells >15–20 was 1.77.", "subgroup");
 smm("p91-smm-score-13", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for marrow plasma cells >20–30 was 2.74.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for marrow plasma cells >20–30 was 2.74.", "subgroup");
 smm("p91-smm-score-14", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for marrow plasma cells >30–40 was 4.82.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for marrow plasma cells >30–40 was 4.82.", "subgroup");
 smm("p91-smm-score-15", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for marrow plasma cells >40 was 7.42.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for marrow plasma cells >40 was 7.42.", "subgroup");
 smm("p91-smm-score-16", "clinical-progression", "prognosis", "score",
-  "The adjusted progression odds ratio for FISH abnormality was 2.28.", "subgroup", "confounded");
+  "The adjusted progression odds ratio for FISH abnormality was 2.28.", "subgroup");
 smm("p91-smm-actual", "clinical-progression", "prognosis", "score",
-  "Observed progression ranged from 1.3% in the lowest score group to 88.9% in the highest.", "subgroup", "confounded");
+  "Observed progression ranged from 1.3% in the lowest score group to 88.9% in the highest.", "subgroup");
 smm("p91-smm-predicted-points", "clinical-progression", "prognosis", "score",
-  "Risk score predictions for progression at 2 years ranged from 3.2% to 89.2%.", "subgroup", "confounded");
+  "Risk score predictions for progression at 2 years ranged from 3.2% to 89.2%.", "subgroup");
 smm("p91-smm-predicted-regression", "clinical-progression", "prognosis", "score",
-  "Full regression model predictions for progression at 2 years ranged from 3.3% to 86.2%.", "subgroup", "confounded");
+  "Full regression model predictions for progression at 2 years ranged from 3.3% to 86.2%.", "subgroup");
 
 // Narrative review of CAR T-cell cohorts. These are secondary reports of single-arm studies.
 legend("p91-legend-orr", "objective-response", "single", "review",
@@ -663,9 +671,9 @@ kar("p91-kar-mrd", "mrd-negativity", "single", "review",
 kar("p91-kar-cr-mrd", "mrd-negativity", "single", "review",
   "The review reports residual disease negativity among complete responders for KarMMa (79%).", "subgroup");
 legend("p91-legend-emd-orr", "objective-response", "single", "emd",
-  "The review reports response by extramedullary disease for LEGEND-2 (Extramedullary disease 82.4% and No extramedullary disease 90%).", "confounded");
+  "The review reports response by extramedullary disease for LEGEND-2 (Extramedullary disease 82.4% and No extramedullary disease 90%).");
 legend("p91-legend-emd-pfs", "progression-free-survival", "single", "emd",
-  "The review reports median progression-free survival by extramedullary disease for LEGEND-2 (Extramedullary disease 8.1 months and No extramedullary disease 25 months).", "confounded");
+  "The review reports median progression-free survival by extramedullary disease for LEGEND-2 (Extramedullary disease 8.1 months and No extramedullary disease 25 months).");
 legend("p91-legend-emd-os", "overall-survival", "single", "emd",
   "The review reports median overall survival with extramedullary disease for LEGEND-2 (13.9 months).", "subgroup");
 legend("p91-legend-pfs", "progression-free-survival", "single", "review",
@@ -771,12 +779,12 @@ cartB("p91-cart-b-deaths", "overall-survival", "single", "disagree",
 kar("p91-kar-crs", "adverse-event", "single", "tox",
   "The review reports grade 3 or worse cytokine release syndrome for KarMMa (5%).");
 maic("p91-maic-orr", "objective-response", "indirect", "maic",
-  "The review describes a 1.3-fold likelihood of response with cilta-cel versus ide-cel in an indirect comparison.", "confounded");
+  "The review describes a 1.3-fold likelihood of response with cilta-cel versus ide-cel in an indirect comparison.");
 maic("p91-maic-cr", "complete-response-or-better", "indirect", "maic",
-  "The review describes 2.2 times the odds of complete response or better with cilta-cel versus ide-cel in an indirect comparison.", "confounded");
+  "The review describes 2.2 times the odds of complete response or better with cilta-cel versus ide-cel in an indirect comparison.");
 maic("p91-maic-dor", "objective-response", "indirect", "maic",
-  "The review describes a longer response duration with cilta-cel than ide-cel in an indirect comparison.", "confounded");
+  "The review describes a longer response duration with cilta-cel than ide-cel in an indirect comparison.");
 maic("p91-maic-pfs", "progression-free-survival", "indirect", "maic",
-  "The review describes longer progression-free survival with cilta-cel than ide-cel in an indirect comparison.", "confounded");
+  "The review describes longer progression-free survival with cilta-cel than ide-cel in an indirect comparison.");
 maic("p91-maic-os", "overall-survival", "indirect", "maic",
-  "The review describes longer overall survival with cilta-cel than ide-cel in an indirect comparison.", "confounded");
+  "The review describes longer overall survival with cilta-cel than ide-cel in an indirect comparison.");

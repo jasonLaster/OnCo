@@ -214,7 +214,6 @@ export function appendPool96(name: string, slice: { [K in keyof SliceAddition]: 
         && (endpoint === "overall-survival" || endpoint === "progression-free-survival");
       const applicability: Record<string, string> = {};
       if (row.subgroup) applicability.subgroup = limits[limit];
-      if (limit === "wide") applicability.imprecise = limits.wide;
       extra.bindings.push({ result, population: situation, ...contrast, comparatorKind: "none", endpoint });
       extra.claims.push({
         id, statement, situation, ...contrast, outcome: { endpoint, timeOrigin: row.timeOrigin },

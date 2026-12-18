@@ -71,9 +71,9 @@ export const claims: ClaimInput[] = [
 
   claim("effect", "pcv-codeleted-os", s.grade3("oligodendroglioma"), "pcvAnaplastic", "overall-survival",
     "In codeleted grade 3 oligodendroglioma, adding PCV to radiotherapy was followed by longer survival: median 13.2 against 7.3 years in RTOG 9402 and 14.2 against 9.3 years in EORTC 26951.",
-    [line("r9402-codel-os-final", "randomized-subgroup", posthoc), line("r9402-codel-os-median", "randomized-subgroup", posthoc, same),
-      line("e26951-codel-os-final", "randomized-subgroup", { ...posthoc, imprecise: "The EORTC 26951 interval on its own includes no difference." }),
-      line("e26951-codel-os-median", "randomized-subgroup", posthoc, same)]),
+    [line("r9402-codel-os-final", "randomized-subgroup", { subgroup: posthoc.subgroup }), line("r9402-codel-os-median", "randomized-subgroup", { subgroup: posthoc.subgroup }, same),
+      line("e26951-codel-os-final", "randomized-subgroup", { subgroup: posthoc.subgroup, imprecise: "The EORTC 26951 interval on its own includes no difference." }),
+      line("e26951-codel-os-median", "randomized-subgroup", { subgroup: posthoc.subgroup }, same)]),
   claim("effect", "codel-tmz-alone-pfs", s.grade3("oligodendroglioma"), "codel", "progression-free-survival",
     "In codeleted grade 3 oligodendroglioma, temozolomide alone gave shorter progression-free survival than treatment that included radiotherapy.",
     [line("codel-tmz-pfs-hr", "randomized-comparison")]),

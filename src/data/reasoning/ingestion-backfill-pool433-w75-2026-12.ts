@@ -1,7 +1,7 @@
 import type { Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool433-w75-2026-12.json";
-import { definePool, intervalSpansOne, type PoolDesign } from "./ingestion-pool";
+import { definePool, type PoolDesign } from "./ingestion-pool";
 import { RESIDUAL_WITHOUT_IO, STAGE_II_III_TNBC } from "./tnbc-residual/situations";
 
 // Pool 433 (wave 2026-12-w75):
@@ -103,11 +103,7 @@ export const pool433 = definePool({
     ],
   ],
   rules: {
-    applicability(r, { limit }) {
-      const notes: Record<string, string> = { confounded: limit };
-      if (intervalSpansOne(r)) notes.imprecise = limit;
-      return notes;
-    },
+    applicability: () => ({}),
     kind: () => "prognosis",
     inference: () => "prognostic-association",
   },

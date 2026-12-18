@@ -281,7 +281,6 @@ for (const [pmid, rows] of Object.entries(results)) {
     const applicability: Record<string, string> = {};
     if ("subgroup" in row) applicability.subgroup = limits[limit];
     const markerComparison = row.kind === "relative-effect";
-    if (markerComparison) applicability.imprecise = "The confidence interval includes both a higher and a lower hazard of death.";
     const id = result + "-claim";
     const claim: ClaimInput = {
       id, statement, situation, intervention, comparator: [], assay,

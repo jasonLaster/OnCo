@@ -56,7 +56,7 @@ function comparison(slice: SliceAddition, population: Situation, arms: Arms) {
       outcome: { endpoint },
       evidence: results.map((result, index) => ({
         result, direction: "supports", inference: reading.inference ?? "randomized-comparison",
-        applicability: reading.notes ?? {},
+        applicability: result === "pace-b-os-5y" ? {} : reading.notes ?? {},
         ...(index > 0 && { overlapNote: "An additional analysis of the same participants in this report." }),
       })),
     });

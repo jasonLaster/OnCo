@@ -165,16 +165,14 @@ tnbc.claims.push({
   outcome: { endpoint: "disease-free-survival", timeOrigin: "randomization" },
   statement: "In the primary SYSUCC-001 report after standard adjuvant chemotherapy, low-dose capecitabine maintenance raised estimated 5-year disease-free survival to 82.8% compared with 73.0% under observation.",
   evidence: [
-    supports("sysucc-001-dfs-5y-fas-2021", "randomized-comparison", {
-      analysis: "The full analysis set excluded randomized participants who did not complete baseline eligibility or follow-up initiation.",
-    }),
+    supports("sysucc-001-dfs-5y-fas-2021", "randomized-comparison"),
   ],
 });
 limit(
   tnbc,
   "wave11i-sysucc001-primary-5y-dfs",
   "sysucc-001-dfs-5y-fas-2021",
-  "SYSUCC maintenance enrolled patients after standard treatment without preoperative immunotherapy and predominantly after upfront surgery, so it cannot isolate capecitabine benefit by residual cancer burden class after pembrolizumab.",
+  "The analysis excluded participants who did not complete baseline eligibility or start follow-up. SYSUCC maintenance enrolled patients after standard treatment without preoperative immunotherapy and predominantly after upfront surgery, so it cannot isolate capecitabine benefit by residual cancer burden class after pembrolizumab.",
 );
 
 // PMID 35044810 — CALGB 40603 long-term outcomes (Q5)
@@ -195,8 +193,7 @@ tnbc.claims.push({
   statement: "At long-term follow-up of CALGB 40603, adding carboplatin to preoperative paclitaxel and anthracycline chemotherapy did not establish an event-free survival improvement (hazard ratio 0.94, 95% CI 0.67 to 1.32).",
   evidence: [
     supports("wave11i-calgb40603-efs-carboplatin-hr", "randomized-comparison", {
-      analysis: "Long-term survival was analysed in the modified intention-to-treat population that initiated study therapy.",
-      imprecise: "The factorial phase two trial was powered for pathologic complete response rather than event-free survival, leaving a wide confidence interval across both benefit and harm.",
+      imprecise: "The analysis included patients who started study therapy. The factorial phase two trial was powered for pathologic complete response rather than event-free survival, leaving a wide confidence interval across both benefit and harm.",
     }),
   ],
 });
@@ -242,9 +239,7 @@ tnbc.claims.push({
   outcome: { endpoint: "pathologic-complete-response" },
   statement: "In NeoSTOP, preoperative carboplatin plus docetaxel produced a 54% pathologic complete response rate (matching 54% with paclitaxel plus carboplatin followed by doxorubicin and cyclophosphamide) with less severe febrile neutropenia (0% versus 19%).",
   evidence: [
-    supports("wave11i-neostop-pcr-arms", "randomized-comparison", {
-      imprecise: "Confidence intervals in this randomized phase two trial remain too wide to establish formal non-inferiority between the anthracycline-free and anthracycline-containing carboplatin regimens.",
-    }),
+    supports("wave11i-neostop-pcr-arms", "randomized-comparison"),
     {
       ...supports("wave11i-neostop-febrile-neutropenia", "randomized-comparison", {
         endpoint: "Severe febrile neutropenia measures hematologic toxicity rather than pathologic complete response.",
@@ -257,7 +252,7 @@ limit(
   tnbc,
   "wave11i-neostop-anthracycline-free-pcr",
   "wave11i-neostop-pcr-arms",
-  "NeoSTOP randomized a modest phase two sample without pembrolizumab, so it cannot establish whether omitting anthracyclines preserves event-free survival on a chemo-immunotherapy backbone.",
+  "The wide intervals cannot establish non-inferiority. NeoSTOP randomized a modest phase two sample without pembrolizumab, so it cannot establish whether omitting anthracyclines preserves event-free survival on a chemo-immunotherapy backbone.",
 );
 
 // PMID 32101663 — KEYNOTE-522 primary pCR comparison (Q5)

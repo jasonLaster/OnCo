@@ -1,6 +1,6 @@
 import batch from "../paper-results-fulltext-pool199-prostate-2026-12.json";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
-import { definePool, type PoolDesign, type PoolReading } from "./ingestion-pool";
+import { DEFAULT_RULES, definePool, type PoolDesign, type PoolReading } from "./ingestion-pool";
 import { AFTER_ARPI } from "./metastatic-prostate/situations";
 import { PROSTATE } from "./prostate-localised/situations";
 
@@ -109,6 +109,12 @@ const readings: PoolReading<keyof typeof designs, keyof typeof limits>[] = [
 export const pool199 = definePool({
   pool: 199, prefix: "p199-", results: batch, additions, designs, limits, readings, complete: true,
   rules: {
+    applicability(r, c) {
+      const notes = DEFAULT_RULES.applicability(r, c);
+      // These are prognostic associations. The limitation already describes the interval.
+      delete notes.imprecise;
+      return notes;
+    },
     kind: r => r.groupBasis === "measured-characteristic" ? "prognosis" : r.endpointType === "safety" ? "safety" : "rate",
     inference: r => r.groupBasis === "measured-characteristic" ? "prognostic-association" : "single-arm",
     uncontrolled: {

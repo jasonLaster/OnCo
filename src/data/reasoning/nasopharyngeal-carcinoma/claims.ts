@@ -16,7 +16,8 @@ function claim(id: string, statement: string, inference: Line["inference"] = "ra
   const kind = endpoint === "adverse-event" || endpoint === "treatment-discontinuation" ? "safety"
     : inference === "single-arm" ? "rate" : "effect";
   const evidence: Line[] = [{ result, direction: "supports", inference, applicability }];
-  for (const companion of companions) evidence.push({ result: npcId(companion), direction: "supports", inference, applicability,
+  for (const companion of companions) evidence.push({ result: npcId(companion), direction: "supports", inference,
+    applicability: Object.fromEntries(Object.entries(applicability ?? {}).filter(([key]) => key !== "imprecise")),
     overlapNote: "Both results describe the same patients, so together they count once." });
   return { id: result, kind, situation: population, intervention, comparator, outcome: { endpoint }, statement, evidence };
 }

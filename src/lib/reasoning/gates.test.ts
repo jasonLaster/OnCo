@@ -769,6 +769,18 @@ describe("wave 2 engine", () => {
 
   it("finds uncited null strata under a positive effect claim", () => {
     const rows = g.citeClosure();
+    // Reviewed in docs/REASONING-CLOSURE.md. The join also finds sibling populations,
+    // other endpoints and duplicate estimates. Never cite them just to lower this bound.
+    expect(rows.length).toBeLessThanOrEqual(169);
+    const decisionClaims = new Set(decisionModels.flatMap(m => m.options.flatMap(o =>
+      [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim),
+    )));
+    const decisions = rows.filter(r => decisionClaims.has(r.claim));
+    expect(decisions.length, decisions.map(r => `${r.claim}/${r.stratum}`).join(", ")).toBeLessThanOrEqual(4);
+    expect(g.claims.get("report-keynote-522-efs-hr-itt-2022")!.evidence).toContainEqual(expect.objectContaining({
+      result: "keynote-522-efs-hr-rcb3", direction: "disputes", inference: "randomized-subgroup",
+      applicability: expect.objectContaining({ "post-randomization": expect.any(String) }),
+    }));
     // Drop the L858R null stratum from ADAURA OS in memory so the check stays non-vacuous once the real claim cites it.
     const dropped = mutate(d => {
       d.claims = d.claims.map(c =>
@@ -785,10 +797,20 @@ describe("wave 2 engine", () => {
     }
   });
 
+  it("pairs decision surrogates with available survival evidence from the same comparison", () => {
+    expect(g.surrogateClosure(decisionModels)).toEqual([]);
+  });
+
   it("reports applicability notes that name neither a live gap nor a live doubt", () => {
-    for (const r of g.staleNotes()) {
+    const stale = g.staleNotes();
+    expect(stale.length, JSON.stringify(stale.slice(0, 5))).toBeLessThanOrEqual(15);
+    for (const r of stale) {
       const c = g.claims.get(r.claim)!;
       const l = c.evidence.find(x => (x.result ?? x.quote?.label) === r.line)!;
+      // The single-arm biopsy associations retain an explicit design warning (reasoner.test.ts).
+      expect([c.id, c.kind, l.inference, r.key]).toEqual([
+        expect.stringMatching(/^p88-cnp-/), "prognosis", "single-arm", "confounded",
+      ]);
       expect(g.lineGaps(c, l).some(x => x.key === r.key)).toBe(false);
     }
   });
@@ -994,8 +1016,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
       .filter(c => c && c.kind !== "absence" && c.kind !== "practice" && c.evidence.some(l => l.result));
     const zeroDigits = decisionNumeric.filter(c => !/\d/.test(c.statement));
     const missingStudy = decisionNumeric.filter(c => !hasStudyOrTrialToken(c));
-    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(251);
-    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(375);
+    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(145);
+    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(236);
   });
 
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {

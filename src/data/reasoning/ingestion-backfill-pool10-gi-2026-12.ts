@@ -22,7 +22,7 @@ function report(data: SliceAddition, situation: Situation, comparison: Compariso
     data.claims.push({
       id, kind, situation, intervention, comparator, regimen, statement, outcome: { endpoint },
       evidence: results.map((result, i) => ({
-        result, direction: "supports", inference, applicability,
+        result, direction: "supports", inference, applicability: result === "p10-gi-col-orr" ? {} : applicability,
         ...(i > 0 && { overlapNote: "These figures come from the same trial and are not independent confirmation." }),
       })),
     });
@@ -43,8 +43,8 @@ const subset: Notes = {
   subgroup: "The report does not establish that this subgroup comparison was prespecified.",
 };
 const postHoc: Notes = { analysis: "The authors added this sensitivity analysis after the fact." };
-const selected: Notes = { ...subset, "post-randomization": "Receipt of later treatment was determined after randomisation." };
-const marker: Notes = { ...subset, "post-randomization": "The marker change was measured after treatment began." };
+const selected: Notes = { ...subset, analysis: "This exploratory analysis grouped people according to treatment received after randomisation." };
+const marker: Notes = { ...subset, analysis: "This exploratory analysis grouped people by marker changes after treatment began." };
 
 // COLUMBIA-1. Keep the safety lead-in apart from the randomised comparison.
 const colorectal = slice();

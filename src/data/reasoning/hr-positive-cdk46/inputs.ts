@@ -90,8 +90,5 @@ export const inputs: ModelInputInput[] = [
     label: "Relative efficacy of abemaciclib against ribociclib in overlapping node-positive high-risk disease",
     values: [], basis: "judgment",
     note: "No randomized head-to-head trial exists (claim hrpos-no-cdk46-head-to-head). Comparing the two in node-positive patients relies on separate trials against endocrine therapy alone with different eligibility, endocrine partners, schedules and durations." },
-  { id: "hrpos-input-cdk46-after-olaparib-gbrca", use: model("choice-and-sequencing"),
-    label: "Combined or sequential effect of a CDK4/6 inhibitor with olaparib in germline BRCA carriers",
-    values: [], basis: "judgment",
-    note: "No randomized trial tests sequencing or combining a CDK4/6 inhibitor with olaparib (claim hrpos-no-cdk46-after-olaparib-gbrca); treating OlympiA and monarchE hazard ratios as additive is an explicit translation assumption (claim hrpos-cdk46-after-olaparib-gbrca)." },
+  // hrpos-input-cdk46-after-olaparib-gbrca is now wired as a verified two-modifier ModelInput.composition in ./compositions.ts.
 ];

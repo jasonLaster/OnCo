@@ -59,7 +59,7 @@ function paper(paperResults: Results, slice: string, pmid: string, pmcid: string
     const applicability: Record<string, string> = {};
     if (row.subgroup && !row.subgroup.prespecified) applicability.subgroup = limit;
     if (row.analysis === "exploratory" || row.analysis === "post-hoc") applicability.analysis = limit;
-    if (row.kind === "relative-effect" && row.confidenceInterval && row.confidenceInterval.lower < 1 &&
+    if (!descriptive && !observational && row.kind === "relative-effect" && row.confidenceInterval && row.confidenceInterval.lower < 1 &&
       row.confidenceInterval.upper > 1) applicability.imprecise = limit;
     extra.bindings.push({ result, population, endpoint, ...arms, comparatorKind: "active" });
     extra.claims.push({

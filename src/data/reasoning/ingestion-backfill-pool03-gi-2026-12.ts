@@ -54,7 +54,7 @@ metastatic.cohorts.push(
 );
 const { population: bwEligible, ...bwTreatments } = comparisons.breakwater;
 const bwArms: Arms = { ...bwTreatments, comparatorKind: "active" };
-const bw = (spec: Omit<Spec, "situation" | "bound" | "arms">) => claim(metastatic, { situation: breakwater, bound: bwEligible, arms: bwArms, ...spec });
+const bw = (spec: Omit<Spec, "situation" | "bound" | "arms">) => claim(metastatic, { situation: breakwater, bound: bwEligible, arms: bwArms, ...spec, limit: spec.limit + " " + firstCut.superseded });
 const firstCut: Notes = { superseded: "A later report of the same trial follows people for longer." };
 const openLabelDoses = "Doctors and patients knew the treatment, and people on the combination stayed on treatment longer, which gives more time for side effects to be recorded.";
 
@@ -68,40 +68,39 @@ bw({
   lines: ["mcrc-bw1-dor", "mcrc-bw1-ttr", "mcrc-bw1-dor-6m", "mcrc-bw1-dor-12m"],
   statement: "Among people whose cancer responded, the median response lasted 13.9 months with the targeted combination and chemotherapy and 11.1 months with standard care. Responses lasted at least 6 months in 46 of 67 and 15 of 44.",
   limit: "Only people who responded are counted, so the two groups are no longer protected by randomisation.",
-  notes: { "post-randomization": "Response happened after randomisation." },
 });
 bw({
   endpoint: "overall-survival", kind: "rate", inference: "rate-description", timeOrigin: "randomization",
-  lines: ["mcrc-bw1-os-hr", "mcrc-bw1-os-median", "mcrc-bw1-os-6m", "mcrc-bw1-os-12m"], notes: firstCut,
+  lines: [["mcrc-bw1-os-hr", firstCut], "mcrc-bw1-os-median", "mcrc-bw1-os-6m", "mcrc-bw1-os-12m"],
   statement: "At the first interim survival analysis the hazard ratio for death was 0.47 with the targeted combination and chemotherapy, with 79.5% and 66.1% alive at 12 months. The result had not reached the trial's planned significance boundary.",
   limit: "Few people had died in either group at this analysis.",
 });
 bw({
   endpoint: "adverse-event", kind: "safety", inference: "rate-description",
-  lines: ["mcrc-bw1-grade34", "mcrc-bw1-grade34-related", "mcrc-bw1-sae", "mcrc-bw1-sae-related"], notes: firstCut,
+  lines: ["mcrc-bw1-grade34", "mcrc-bw1-grade34-related", "mcrc-bw1-sae", "mcrc-bw1-sae-related"],
   statement: "Grade 3 or 4 adverse events affected 74.0% with encorafenib, cetuximab and chemotherapy and 61.0% with standard care. Serious adverse events affected 37.7% and 34.6%.",
   limit: openLabelDoses,
 });
 bw({
   endpoint: "adverse-event", kind: "safety", inference: "rate-description",
-  lines: ["mcrc-bw1-grade5", "mcrc-bw1-grade5-related", "mcrc-bw1-deaths-safety"], notes: firstCut,
+  lines: ["mcrc-bw1-grade5", "mcrc-bw1-grade5-related", "mcrc-bw1-deaths-safety"],
   statement: "Fatal adverse events occurred in 4.3% with the targeted combination and chemotherapy and 4.4% with standard care; those attributed to treatment occurred in none and 0.4%.",
   limit: "Most deaths were from the cancer, and attribution was judged by investigators who knew the treatment.",
 });
 bw({
   endpoint: "adverse-event", kind: "safety", inference: "rate-description",
-  lines: ["mcrc-bw1-anaemia-g3", "mcrc-bw1-neutrophil-g3", "mcrc-bw1-neutropenia-g3", "mcrc-bw1-neuropathy-g3", "mcrc-bw1-lipase-g3"], notes: firstCut,
+  lines: ["mcrc-bw1-anaemia-g3", "mcrc-bw1-neutrophil-g3", "mcrc-bw1-neutropenia-g3", "mcrc-bw1-neuropathy-g3", "mcrc-bw1-lipase-g3"],
   statement: "Grade 3 or worse anaemia affected 25 of 231 people on the combination and 8 of 228 on standard care, and raised lipase 34 of 231 and 12 of 228.",
   limit: openLabelDoses,
 });
 bw({
   endpoint: "treatment-discontinuation", kind: "safety", inference: "rate-description",
-  lines: ["mcrc-bw1-discontinuation", "mcrc-bw1-chemo-discontinuation"], notes: firstCut,
+  lines: ["mcrc-bw1-discontinuation", "mcrc-bw1-chemo-discontinuation"],
   statement: "Adverse events led to permanent discontinuation of any part of treatment in 20.8% with the combination and 14.9% with standard care; for chemotherapy the figures were 15.6% and 14.9%.",
   limit: "The combination arm had more drugs that could be stopped.",
 });
 bw({
-  endpoint: "treatment-received", kind: "rate", inference: "rate-description", lines: ["mcrc-bw1-dose-reduction"], notes: firstCut,
+  endpoint: "treatment-received", kind: "rate", inference: "rate-description", lines: ["mcrc-bw1-dose-reduction"],
   statement: "Adverse events led to a dose reduction in 61.0% with the targeted combination and chemotherapy and 47.8% with standard care.",
   limit: openLabelDoses,
 });
@@ -140,7 +139,7 @@ phocus({
 });
 phocus({
   endpoint: "objective-response", kind: "effect", inference: "randomized-comparison",
-  lines: [["hcc-phocus-orr", imprecise], ["hcc-phocus-dcr", imprecise], "hcc-phocus-dcr-recist"],
+  lines: ["hcc-phocus-orr", "hcc-phocus-dcr", "hcc-phocus-dcr-recist"],
   statement: "Tumours shrank by the response criteria in 45 of 234 people given pexa-vec then sorafenib and 47 of 225 given sorafenib. Disease control by RECIST was lower with the virus, 107 of 234 versus 131 of 225.",
   limit: "Disease control includes stable disease and does not show that people live longer.",
 });
@@ -175,9 +174,9 @@ const timingArms: Arms = { intervention: [], comparator: [], comparatorKind: "ac
 const noArms: Arms = { intervention: [], comparator: [], comparatorKind: "none" };
 const timing: Notes = {
   gallbladderT: "The timing analysis was not restricted to the aid's T1b through T3 categories.",
-  confounded: "The interval before reoperation was not assigned and may reflect referral and how the disease behaved.",
 };
-const retrospective = "A retrospective study of people who reached a second operation cannot show that choosing the date changes survival.";
+const timingLimit = "The interval before reoperation was not assigned and may reflect referral and how the disease behaved.";
+const retrospective = timingLimit + " A retrospective study of people who reached a second operation cannot show that choosing the date changes survival.";
 
 claim(gallbladder, {
   situation: INVASIVE, bound: IGBC, endpoint: "overall-survival", kind: "prognosis", inference: "prognostic-association", timeOrigin: "surgery",
@@ -189,7 +188,7 @@ claim(gallbladder, {
 claim(gallbladder, {
   situation: INVASIVE, bound: IGBC, endpoint: "overall-survival", kind: "prognosis", inference: "prognostic-association", timeOrigin: "surgery",
   arms: noArms, notes: { gallbladderT: timing.gallbladderT },
-  lines: ["igbc-ethun-hr-r2", "igbc-ethun-hr-t3t4", ["igbc-ethun-hr-residual", { imprecise: "The interval includes no difference." }], ["igbc-ethun-hr-nodes", { imprecise: "The interval includes no difference." }]],
+  lines: ["igbc-ethun-hr-r2", "igbc-ethun-hr-t3t4", "igbc-ethun-hr-residual", "igbc-ethun-hr-nodes"],
   statement: "In the same adjusted model, an R2 resection (hazard ratio 2.69) and T3 or T4 depth (1.85) went with a higher risk of death. Residual disease (1.51) and positive nodes (1.56) were not clearly associated.",
   limit: "These are associations with how long people lived, not evidence about which operation to choose.",
 });
@@ -212,7 +211,7 @@ claim(gallbladder, {
   situation: INVASIVE, bound: IGBC, endpoint: "adverse-event", kind: "safety", inference: "rate-description",
   arms: timingArms, notes: timing, lines: ["igbc-ethun-major-complication"],
   statement: "Major complications after reoperation were recorded in 13% under 4 weeks, 9% at 4 to 8 weeks and 18% over 8 weeks, a difference that was not clear (P = 0.24).",
-  limit: "Few complications occurred, and the denominators available for each group are not printed.",
+  limit: timingLimit + " Few complications occurred, and the denominators available for each group are not printed.",
 });
 
 // ---------------------------------------------------------------- Cho T1b meta-analysis
@@ -225,7 +224,7 @@ const allT1b: Notes = {
 claim(gallbladder, {
   situation: T1B, bound: t1b, endpoint: "recurrence-free-survival", kind: "effect", inference: "observational-comparison",
   arms: extentArms, notes: allT1b,
-  lines: [["igbc-cho-recurrence", { imprecise: "The interval reaches no difference in recurrence." }]],
+  lines: ["igbc-cho-recurrence"],
   statement: "Across pooled T1b cohorts, 5-year recurrence did not clearly differ between extended and simple cholecystectomy (risk ratio 0.75, 95% confidence interval 0.57 to 1.00).",
   limit: "Recurrence was compared as a yes or no outcome because time-to-event data were missing.",
 });

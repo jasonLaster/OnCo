@@ -3,6 +3,9 @@ import type { Defeater } from "@/lib/reasoning/argument";
 const checkedOn = "2026-12-11";
 
 export const defeaters: Defeater[] = [
+  { id: "stopcap-arpi-os-context", kind: "undercutting", status: "residual",
+    target: { claim: "mprost-stopcap-arpi-os", result: "stopcap-arpi-os" }, basis: { result: "stopcap-arpi-os" },
+    statement: "Individual participant data were available for only part of the eligible population. The pooled analysis includes trials also reported separately." },
   {
     id: "mprost-stopcap-availability", target: { claim: "mprost-stopcap-arpi-os" }, kind: "undermining", status: "residual",
     statement: "Some eligible trials did not contribute participant data. The pooled estimate may not represent all trials, particularly those testing receptor inhibitors.",

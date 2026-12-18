@@ -76,7 +76,7 @@ export const claims: ClaimInput[] = [
     statement: "In the five-year follow-up, shingles occurred at 3.5 per 100 patient-years in people first given ruxolitinib and 1.0 on placebo.",
     evidence: [
       { direction: "supports", inference: "rate-description", applicability: {}, quote: { label: "COMFORT-I five-year report, full text", url: "https://pubmed.ncbi.nlm.nih.gov/28228106/", checkedOn, text: "Herpes zoster infections occurred at higher rates in patients treated with ruxolitinib compared with placebo (Table 3). All herpes zoster events in the ruxolitinib-randomized group were grade 1 or 2, occurring in three or four patients each year." } },
-      line("comfort1-zoster-5y", { analysis: "Rates are per year of exposure; people stayed on ruxolitinib far longer than on placebo." }, undefined, "rate-description"),
+      line("comfort1-zoster-5y", {}, undefined, "rate-description"),
     ],
   },
 

@@ -30,7 +30,9 @@ function readout(slice: string, paper: string, population: Situation, comparison
       outcome: { endpoint }, statement,
       evidence: [...results.map((result, index): Evidence => ({
         result, direction: "supports", inference: options.inference ?? (index === 0 ? "randomized-comparison" : "rate-description"),
-        applicability: options.applicability ?? {},
+        applicability: index === 0 ? options.applicability ?? {} : Object.fromEntries(
+          Object.entries(options.applicability ?? {}).filter(([key]) => key !== "imprecise"),
+        ),
         ...(index > 0 && { overlapNote: "A companion result from the same trial report, with participants shared across the estimates." }),
       })), ...(options.contrary ? (Array.isArray(options.contrary) ? options.contrary : [options.contrary]) : [])],
     });
@@ -83,10 +85,10 @@ const laura = readout("nsclc-resected", "laura", { ...unresectable, driverAltera
 laura(pfs, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy in LAURA, median progression-free survival was 39.1 months with osimertinib and 5.6 months with placebo.",
   ["pfs-hr", "pfs-median", "pfs-12m"]);
 const lauraImmature = "Few of the planned deaths had occurred at the interim analysis. The confidence interval was wide, and the abstract could not establish a survival benefit.";
-laura(os, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy, the interim LAURA analysis did not establish that osimertinib extended overall survival.", ["os-hr", "os-36m"], {
+laura(os, "For unresectable stage III EGFR-mutated disease without progression after chemoradiotherapy, the interim LAURA analysis (20% maturity) did not establish an overall survival benefit with osimertinib versus placebo (36-month overall survival 84% versus 74%; hazard ratio 0.81, 95% CI 0.42 to 1.56, P = 0.53).", ["os-hr", "os-36m"], {
   applicability: { immature: lauraImmature, imprecise: lauraImmature }, limit: lauraImmature,
 });
-laura(ae, "After chemoradiotherapy without progression in unresectable stage III EGFR-mutated disease, severe adverse events and radiation pneumonitis were more frequent with osimertinib than with placebo in LAURA.",
+laura(ae, "In LAURA after chemoradiotherapy for unresectable stage III EGFR-mutated disease, grade 3 or higher adverse events (35% versus 12%) and radiation pneumonitis (48% versus 38%) were more frequent with osimertinib than with placebo.",
   ["grade3", "pneumonitis"], safety);
 
 const chemo = { kind: "strategy", id: "platinum-doublet-chemotherapy" } as const;
@@ -123,9 +125,9 @@ const histologyLimit = "The abstract reports separate estimates by histology and
 const squamousUncertainty: Evidence = {
   result: prefix("poseidon", "squamous-os"), direction: "disputes", inference: "randomized-subgroup",
   applicability: {
-    subgroup: histologyLimit, imprecise: "The interval for squamous disease includes no effect.",
+    subgroup: histologyLimit,
   },
-  overlapNote: "A histology subgroup in the same trial. The five-year report did not restrict this estimate to the blood-evaluable population.",
+  overlapNote: "The squamous subgroup interval includes no effect. The five-year report did not restrict this estimate to the blood-evaluable population.",
 };
 const tmbLimit = "Tumor mutational burden strata were measured. The abstract reports descriptive differences and gives no interaction test that establishes a threshold for choosing treatment.";
 const poseidonTissueUncertainties: Evidence[] = [
@@ -133,7 +135,7 @@ const poseidonTissueUncertainties: Evidence[] = [
 ].map(result => ({
   result, direction: "disputes" as const, inference: "randomized-subgroup" as const,
   applicability: {
-    subgroup: tmbLimit, imprecise: "The tissue mutational burden subgroup interval includes no effect.",
+    subgroup: tmbLimit,
   },
   overlapNote: "A tissue mutational burden subgroup in POSEIDON whose confidence interval crosses or touches 1.0.",
 }));
@@ -159,7 +161,7 @@ const tmbDoublet = readout("metastatic-nsclc", "poseidon-tmb", wildType, doublet
 // distinct from both the five-year ITT estimate and a test of interaction.
 const bloodLimit = "Only participants with evaluable blood tumour mutational burden contributed. This comparison cannot establish a predictive threshold.";
 tmbTriplet(os, "Among POSEIDON participants with evaluable blood tumour mutational burden, the overall survival hazard ratio for tremelimumab and durvalumab with chemotherapy versus chemotherapy alone was 0.73 (95% CI 0.61 to 0.89).",
-  ["blood-evaluable-os"], { applicability: { subgroup: bloodLimit }, limit: bloodLimit, contrary: poseidonContrary });
+  ["blood-evaluable-os"], { limit: bloodLimit, contrary: poseidonContrary });
 tmbTriplet(os, "The POSEIDON biomarker analysis described a larger apparent survival benefit with dual immunotherapy plus chemotherapy in tumors with higher mutational burden.",
   ["triplet-os"], { ...description, applicability: { analysis: tmbLimit }, limit: tmbLimit });
 tmbDoublet(os, "The POSEIDON biomarker analysis described similar survival-effect estimates across mutational-burden strata when durvalumab alone was added to chemotherapy.",

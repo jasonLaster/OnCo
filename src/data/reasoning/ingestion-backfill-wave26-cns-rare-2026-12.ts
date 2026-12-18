@@ -44,7 +44,7 @@ function report(slice: SliceAddition, prefix: string, population: Situation, con
     slice.bindings.push({ ...contrast, result, population, endpoint });
     slice.claims.push({
       id: result, statement, situation: population, intervention, comparator, regimen, assay, outcome: { endpoint },
-      kind: safety ? "safety" : reading.interprets ? "translation" : inference.startsWith("randomized") ? "effect" : "rate",
+      kind: safety ? "safety" : reading.interprets && reading.assumptions ? "translation" : inference.startsWith("randomized") ? "effect" : "rate",
       premises: reading.interprets ? [reading.interprets] : [],
       ...(reading.assumptions ? { assumptions: reading.assumptions } : {}),
       evidence: [{ result, direction: "supports", inference, applicability: reading.applicability }],

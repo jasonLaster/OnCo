@@ -406,8 +406,8 @@ describe("worked example 2: a composed estimate for RCB-II after pembrolizumab, 
 });
 
 describe("ratchet: translations still stated as an untyped sentence", () => {
-  it("does not grow (98 before typed assumptions; 22 left on 17 December 2026)", () => {
-    expect(legacyTranslationClaims(g).length).toBeLessThanOrEqual(22);
+  it("does not grow (98 before typed assumptions; 2 left on 17 December 2026)", () => {
+    expect(legacyTranslationClaims(g).length).toBeLessThanOrEqual(2);
     expect(legacyTranslationClaims(g)).not.toContain(CARRIES);
   });
 });

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { atDate, dayFor, matches, scoreReason, standings, type Question, type Statement } from "./researchModel";
+
+// The standalone Explorer install supplies Convex. The root checkout can still test the reader model.
+const convex = await import("convex/server").catch(() => null);
 
 const source = { url: "https://publisher.example/article", publisher: "Library", date: "2025-02-01", access: "full-primary" };
 const statement: Statement = {
@@ -31,6 +36,21 @@ const card: Question = {
 };
 
 describe("research reader", () => {
+  it.skipIf(!convex)("uses the public query, links the original, and names the date buttons by their visible text", async () => {
+    const { Board, researchBoard } = await import("./Research");
+    expect(convex!.getFunctionName(researchBoard)).toBe("researchBoard:current");
+    const html = renderToStaticMarkup(createElement(Board, {
+      edition: { hash: "test", asOf: "2025-05-01", cards: [card] }, id: card.id, params: new URLSearchParams("on=2025-02-08"),
+    }));
+    expect(html).toContain('href="' + source.url + '"');
+    expect(html).toContain(statement.summary);
+    expect(html).not.toContain(later.author);
+    expect(html).toContain("Later retracted");
+    for (const text of ["Earlier", "Later"]) {
+      const btn = html.match(new RegExp('<button aria-label="' + text + ' date"[^>]*>(.*?)</button>'))?.[1];
+      expect(btn?.replace(/<[^>]+>/g, "").trim()).toBe(text);
+    }
+  });
   it("reconstructs the right speakers, claim links and revisions for a given date", () => {
     const early = atDate(card, "2025-02-08");
     expect(early.statements).toHaveLength(1);

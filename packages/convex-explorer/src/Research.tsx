@@ -202,8 +202,8 @@ export function Board({ edition, id, params }: { edition: Edition; id: string; p
         <div className="rb-line">
           <span className="rb-kicker">{selected.kind === "bet" ? "Editorial bet" : "Hypothesis"} · {selected.topic}</span>
           <div className="rb-replay">
-            <button aria-label="Previous date" disabled={!before} onClick={() => at(before)}><ChevronLeft size={15} /> Earlier</button>
-            <button aria-label="Next date" disabled={!after} onClick={() => at(after)}>Later <ChevronRight size={15} /></button>
+            <button aria-label="Earlier date" disabled={!before} onClick={() => at(before)}><ChevronLeft size={15} /> Earlier</button>
+            <button aria-label="Later date" disabled={!after} onClick={() => at(after)}>Later <ChevronRight size={15} /></button>
           </div>
         </div>
         <h2>{selected.question}</h2><p className="rb-scope">{selected.scope}</p>

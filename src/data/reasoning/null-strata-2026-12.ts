@@ -333,6 +333,12 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   // oesophageal-treatment
+  ["p489-ji-os-claim", "p489-ji-os", [
+    stratum("p489-ji-lower", "Patients with lower thoracic tumours", { subgroup }, "The study did not establish that tumour location changed the effect of adding S-1."),
+  ]],
+  ["p489-ji-os-adjusted-claim", "p489-ji-os-adjusted", [
+    stratum("p489-ji-lower", "Patients with lower thoracic tumours", { subgroup }, "The paper does not give a separately adjusted estimate for this subgroup."),
+  ]],
   ["oes-key-os", "oes-key-os", [
     stratum("p75-k-highadeno-os-hr", "EAC PD-L1 CPS ≥10", { subgroup, analysis: postHoc }),
     stratum("p75-k-adlow-os-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),

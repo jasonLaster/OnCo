@@ -1,0 +1,4774 @@
+{
+  "41890705": [
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "OS after clofarabine was significantly inferior compared with standard therapy in the primary weighted analysis (median, 10.4 vs 12.4 months [standard]; HR, 1.22; 95% CI, 1.10-1.47; P = .04; Figure 2)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "lower": 1.1,
+        "upper": 1.47,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "endpointDefinition": "Time from randomisation to death from any cause, weighted for the maintenance study",
+      "nAnalysed": 727,
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Abstract; Methods, Study end points and statistical analysis",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months. … The null hypothesis is that the hazard ratio (HR) for clofarabine/standard is ≥1.12, and the alternative HR for clofarabine/standard is ≤0.86."
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.12,
+        "marginScale": "hazard-ratio",
+        "test": "Weighted Cox non-inferiority design. The Results report P = .04 for inferior survival without identifying it as the non-inferiority test."
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-weighted-test",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "OS after clofarabine was significantly inferior compared with standard therapy in the primary weighted analysis (median, 10.4 vs 12.4 months [standard]; HR, 1.22; 95% CI, 1.10-1.47; P = .04; Figure 2)."
+      },
+      "groups": [
+        "Clofarabine",
+        "Daunorubicin and cytarabine"
+      ],
+      "nAnalysed": 727,
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months."
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Reported comparison of weighted overall survival, distinct from the design margin"
+      },
+      "direction": "Shorter survival with clofarabine in the weighted comparison."
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "OS after clofarabine was significantly inferior compared with standard therapy in the primary weighted analysis (median, 10.4 vs 12.4 months [standard]; HR, 1.22; 95% CI, 1.10-1.47; P = .04; Figure 2)."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "median": 10.4,
+          "n": 364
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "median": 12.4,
+          "n": 363
+        }
+      ],
+      "unit": "months",
+      "analysis": "primary",
+      "nAnalysed": 727,
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months."
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-1",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "With a median follow-up of 58.6 months among living patients, OS following standard therapy (vs clofarabine) at 1, 2, and 5 years was 51.4% (vs 44.7%), 33.5% (vs 21.9%), and 16.1% (vs 11.9%), respectively."
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 44.7,
+          "n": 364
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 51.4,
+          "n": 363
+        }
+      ],
+      "nAnalysed": 727,
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months."
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-2",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "With a median follow-up of 58.6 months among living patients, OS following standard therapy (vs clofarabine) at 1, 2, and 5 years was 51.4% (vs 44.7%), 33.5% (vs 21.9%), and 16.1% (vs 11.9%), respectively."
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 21.9,
+          "n": 364
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 33.5,
+          "n": 363
+        }
+      ],
+      "nAnalysed": 727,
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months."
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-5",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "With a median follow-up of 58.6 months among living patients, OS following standard therapy (vs clofarabine) at 1, 2, and 5 years was 51.4% (vs 44.7%), 33.5% (vs 21.9%), and 16.1% (vs 11.9%), respectively."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 11.9,
+          "n": 364
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 16.1,
+          "n": 363
+        }
+      ],
+      "nAnalysed": 727,
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months."
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-age",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "Among predesignated patient subgroups, clofarabine OS was significantly inferior among patients aged 60 to 69 years (HR, 1.27; 95% CI, 1.0-1.63; P = .05), in those with de novo AML (HR, 1.27; 95% CI, 1.0-1.6; P = .05), and in patients with intermediate-risk cytogenetics (HR, 1.4; 95% CI, 1.1-1.8; P = .01; Figure 3)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 1.27,
+      "confidenceInterval": {
+        "lower": 1,
+        "upper": 1.63,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "60 to 69 years",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "nAnalysed": 449,
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Results, AML therapy and survival; Table 1",
+        "text": "With a median follow-up of 58.6 months among living patients, … 60-69 | 221 | 60.9 | 228 | 62.6 | 449 | 61.8"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-denovo",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "Among predesignated patient subgroups, clofarabine OS was significantly inferior among patients aged 60 to 69 years (HR, 1.27; 95% CI, 1.0-1.63; P = .05), in those with de novo AML (HR, 1.27; 95% CI, 1.0-1.6; P = .05), and in patients with intermediate-risk cytogenetics (HR, 1.4; 95% CI, 1.1-1.8; P = .01; Figure 3)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 1.27,
+      "confidenceInterval": {
+        "lower": 1,
+        "upper": 1.6,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "de novo AML",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Results, AML therapy and survival",
+        "text": "With a median follow-up of 58.6 months among living patients,"
+      },
+      "missingData": "The report gives no separate de novo sample size."
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-int",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "Among predesignated patient subgroups, clofarabine OS was significantly inferior among patients aged 60 to 69 years (HR, 1.27; 95% CI, 1.0-1.63; P = .05), in those with de novo AML (HR, 1.27; 95% CI, 1.0-1.6; P = .05), and in patients with intermediate-risk cytogenetics (HR, 1.4; 95% CI, 1.1-1.8; P = .01; Figure 3)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 1.4,
+      "confidenceInterval": {
+        "lower": 1.1,
+        "upper": 1.8,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "intermediate-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "nAnalysed": 415,
+      "followUp": {
+        "statistic": "median",
+        "value": 58.6,
+        "unit": "months",
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "Results, AML therapy and survival; Table 1",
+        "text": "With a median follow-up of 58.6 months among living patients, … Intermediate | 216 | 59.5 | 199 | 54.7 | 415 | 57.1"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-older",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "However, there was no significant difference in OS for patients aged ≥70 years, those with tAML, or those with adverse-risk cytogenetics. Treatment did not favor either arm for FLT3-ITD patients."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine"
+        },
+        {
+          "group": "Daunorubicin and cytarabine"
+        }
+      ],
+      "direction": "There was no significant survival difference.",
+      "subgroup": {
+        "definition": "Age 70 or older",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "nAnalysed": 278,
+      "context": {
+        "location": "Table 1",
+        "text": "≥70 | 142 | 39.1 | 136 | 37.4 | 278 | 38.2"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-taml",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "However, there was no significant difference in OS for patients aged ≥70 years, those with tAML, or those with adverse-risk cytogenetics. Treatment did not favor either arm for FLT3-ITD patients."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine"
+        },
+        {
+          "group": "Daunorubicin and cytarabine"
+        }
+      ],
+      "direction": "There was no significant survival difference.",
+      "subgroup": {
+        "definition": "Therapy-related AML",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "nAnalysed": 81,
+      "context": {
+        "location": "Table 1",
+        "text": "Yes | 42 | 11.6 | 39 | 10.7 | 81 | 11.1"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-adverse",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "However, there was no significant difference in OS for patients aged ≥70 years, those with tAML, or those with adverse-risk cytogenetics. Treatment did not favor either arm for FLT3-ITD patients."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine"
+        },
+        {
+          "group": "Daunorubicin and cytarabine"
+        }
+      ],
+      "direction": "There was no significant survival difference.",
+      "subgroup": {
+        "definition": "Adverse-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "nAnalysed": 207,
+      "context": {
+        "location": "Table 1",
+        "text": "Unfavorable/adverse | 100 | 27.5 | 107 | 29.4 | 207 | 28.5"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-flt",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "However, there was no significant difference in OS for patients aged ≥70 years, those with tAML, or those with adverse-risk cytogenetics. Treatment did not favor either arm for FLT3-ITD patients."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine"
+        },
+        {
+          "group": "Daunorubicin and cytarabine"
+        }
+      ],
+      "direction": "Neither treatment was favoured.",
+      "subgroup": {
+        "definition": "FLT3-ITD",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "nAnalysed": 74,
+      "context": {
+        "location": "Table 1",
+        "text": "Mutated | 35 | 9.6 | 39 | 10.7 | 74 | 10.2"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-adjusted",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "After adjusting for other risk factors, clofarabine vs standard therapy was no longer significant on multivariate analysis for OS (HR, 1.11; 95% CI, 0.92-1.35; P = .28), with only cytogenetic risk grouping retained significance (P < .0001)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "lower": 0.92,
+        "upper": 1.35,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal"
+      },
+      "missingData": "The fitted sample size was not stated."
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-os-hct",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 3, induction treatment",
+        "text": "Induction treatment, clofarabine vs standard | 1.077 | 0.901 | 1.288 | .4153"
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 1.077,
+      "confidenceInterval": {
+        "lower": 0.901,
+        "upper": 1.288,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.4153,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, AML therapy and survival",
+        "text": "To further evaluate this finding, we performed a sensitivity analysis adding allo-HCT in first remission to the model as a time-varying covariate."
+      },
+      "missingData": "The sensitivity model includes transplantation as a time-varying covariate. Its fitted sample size was not given."
+    },
+    {
+      "cohort": "p489-e2906-remission",
+      "population": "E2906 patients reaching complete remission, remission with incomplete platelet recovery or a morphologic leukaemia-free state",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-dfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "Median DFS was 9.3 months with standard therapy vs 6.6 months with clofarabine (P = .06), and DFS rates (vs clofarabine) at 1, 2, and 5 years were 45.5% (vs 33.4%), 32.2% (vs 22.3%), and 19.0% (vs 11.4%), respectively."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "median": 6.6
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "median": 9.3
+        }
+      ],
+      "unit": "months",
+      "endpointDefinition": "Time from response to relapse or death",
+      "missingData": "The analysis denominator was not printed separately.",
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      }
+    },
+    {
+      "cohort": "p489-e2906-remission",
+      "population": "E2906 patients reaching complete remission, remission with incomplete platelet recovery or a morphologic leukaemia-free state",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-dfs-1",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "Median DFS was 9.3 months with standard therapy vs 6.6 months with clofarabine (P = .06), and DFS rates (vs clofarabine) at 1, 2, and 5 years were 45.5% (vs 33.4%), 32.2% (vs 22.3%), and 19.0% (vs 11.4%), respectively."
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 33.4
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 45.5
+        }
+      ],
+      "endpointDefinition": "Time from response to relapse or death",
+      "missingData": "The analysis denominator was not printed separately."
+    },
+    {
+      "cohort": "p489-e2906-remission",
+      "population": "E2906 patients reaching complete remission, remission with incomplete platelet recovery or a morphologic leukaemia-free state",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-dfs-2",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "Median DFS was 9.3 months with standard therapy vs 6.6 months with clofarabine (P = .06), and DFS rates (vs clofarabine) at 1, 2, and 5 years were 45.5% (vs 33.4%), 32.2% (vs 22.3%), and 19.0% (vs 11.4%), respectively."
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 22.3
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 32.2
+        }
+      ],
+      "endpointDefinition": "Time from response to relapse or death",
+      "missingData": "The analysis denominator was not printed separately."
+    },
+    {
+      "cohort": "p489-e2906-remission",
+      "population": "E2906 patients reaching complete remission, remission with incomplete platelet recovery or a morphologic leukaemia-free state",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-dfs-5",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, AML therapy and survival",
+        "text": "Median DFS was 9.3 months with standard therapy vs 6.6 months with clofarabine (P = .06), and DFS rates (vs clofarabine) at 1, 2, and 5 years were 45.5% (vs 33.4%), 32.2% (vs 22.3%), and 19.0% (vs 11.4%), respectively."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 11.4
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 19
+        }
+      ],
+      "endpointDefinition": "Time from response to relapse or death",
+      "missingData": "The analysis denominator was not printed separately."
+    },
+    {
+      "cohort": "p489-e2906-remission",
+      "population": "E2906 patients reaching complete remission, remission with incomplete platelet recovery or a morphologic leukaemia-free state",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-dfs-adjusted",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 4, induction treatment",
+        "text": "Induction treatment, clofarabine vs standard | 1.178 | 0.876 | 1.583 | .2787"
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 1.178,
+      "confidenceInterval": {
+        "lower": 0.876,
+        "upper": 1.583,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.2787,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Time from response to relapse or death",
+      "missingData": "The analysis denominator was not printed separately."
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cr",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, Response to induction therapy",
+        "text": "There was no difference in CR rates (45%) between treatment arms (standard, n = 162 [44.6%]; clofarabine, n = 165 [45.3%])."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 45.3,
+          "numerator": 165,
+          "denominator": 364
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 44.6,
+          "numerator": 162,
+          "denominator": 363
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Abstract",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months."
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-reinduction",
+      "kind": "reported-percentage",
+      "endpoint": "Second induction cycle",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, Response to induction therapy",
+        "text": "There was no difference in time to achieve CR/CRi (median, 39 days [standard] vs 42 days [clofarabine]; P = .43), although patients randomized to clofarabine more frequently received a second induction cycle (41.1% vs 30.3% on standard arm; P = .003)."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 41.1
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 30.3
+        }
+      ],
+      "assessment": "During induction",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-im",
+      "kind": "reported-percentage",
+      "endpoint": "30-day induction mortality",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "The overall 30-day IM rate was 8.5% in both standard and clofarabine arms."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 8.5
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 8.5
+        }
+      ],
+      "assessment": "Within 30 days of induction",
+      "context": {
+        "location": "Abstract",
+        "text": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates. The median follow-up was 58.6 months."
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-im-older",
+      "kind": "reported-percentage",
+      "endpoint": "30-day induction mortality",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "The 30-day IM rates were higher among patients aged ≥70 years (10.1%) but differences between treatment arms (standard, 12.0%; clofarabine, 8.1%; P = .32) and among patients aged <70 years (P = .27) were not statistically significant."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 8.1
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 12
+        }
+      ],
+      "assessment": "Within 30 days of induction",
+      "subgroup": {
+        "definition": "Age 70 or older",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "≥70 | 142 | 39.1 | 136 | 37.4 | 278 | 38.2"
+      },
+      "nAnalysed": 278
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-im-younger",
+      "kind": "comparison-test",
+      "endpoint": "30-day induction mortality",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "The 30-day IM rates were higher among patients aged ≥70 years (10.1%) but differences between treatment arms (standard, 12.0%; clofarabine, 8.1%; P = .32) and among patients aged <70 years (P = .27) were not statistically significant."
+      },
+      "groups": [
+        "Clofarabine",
+        "Daunorubicin and cytarabine"
+      ],
+      "subgroup": {
+        "definition": "Age below 70",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.27,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "60-69 | 221 | 60.9 | 228 | 62.6 | 449 | 61.8"
+      },
+      "nAnalysed": 449
+    },
+    {
+      "cohort": "p489-ae-ind",
+      "population": "E2906, patients assessed for toxicity during induction",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-ae-ind",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 4 to 5 non-haematological toxicity",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "Patients receiving clofarabine experienced significantly lower grade 4 to 5 nonhematologic toxicity during induction therapy (standard, 27% vs clofarabine, 18%; P = .01) and consolidation (21% vs 7%; P < .001)."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 18,
+          "denominator": 360
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 27,
+          "denominator": 356
+        }
+      ],
+      "assessment": "Induction",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "analysisSet": "safety",
+      "context": {
+        "location": "Supplementary appendix, BNEO_NEO-2025-000900-mmc1.pdf, PDF page 11, Supplementary Table 2a",
+        "text": "A (n=356) B (n=360) Toxicity Type Grade Grade 3 4 5 3 4 5"
+      }
+    },
+    {
+      "cohort": "p489-ae-con",
+      "population": "E2906, patients assessed for toxicity during consolidation",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-ae-con",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 4 to 5 non-haematological toxicity",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "Patients receiving clofarabine experienced significantly lower grade 4 to 5 nonhematologic toxicity during induction therapy (standard, 27% vs clofarabine, 18%; P = .01) and consolidation (21% vs 7%; P < .001)."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 7,
+          "denominator": 148
+        },
+        {
+          "group": "High-dose cytarabine",
+          "percent": 21,
+          "denominator": 170
+        }
+      ],
+      "assessment": "Consolidation",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysisSet": "safety",
+      "context": {
+        "location": "Supplementary appendix, BNEO_NEO-2025-000900-mmc1.pdf, PDF page 16, Supplementary Table 2b",
+        "text": "C (n=170) D (n=148) Toxicity Type Grade Grade 3 4 5 3 4 5"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cardiac",
+      "kind": "reported-percentage",
+      "endpoint": "Cardiac toxicity",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "There was no difference in cardiac toxicity (standard, 8.7% vs clofarabine, 6.1%; P = .2), but gastrointestinal toxicity was more frequent with standard therapy (15.7% vs clofarabine, 10.3%; P = .03), with the exception of transient grade 3/4 elevation in serum transaminases, which was an expected and reversible toxicity that occurred more commonly after clofarabine (32.2% vs 13.2% [standard]; P < .001)."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 6.1
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 8.7
+        }
+      ],
+      "assessment": "During therapy, no separate window specified in the text",
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-gi",
+      "kind": "reported-percentage",
+      "endpoint": "Gastrointestinal toxicity",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "There was no difference in cardiac toxicity (standard, 8.7% vs clofarabine, 6.1%; P = .2), but gastrointestinal toxicity was more frequent with standard therapy (15.7% vs clofarabine, 10.3%; P = .03), with the exception of transient grade 3/4 elevation in serum transaminases, which was an expected and reversible toxicity that occurred more commonly after clofarabine (32.2% vs 13.2% [standard]; P < .001)."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 10.3
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 15.7
+        }
+      ],
+      "assessment": "During therapy, no separate window specified in the text",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-liver",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 transaminase elevation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "There was no difference in cardiac toxicity (standard, 8.7% vs clofarabine, 6.1%; P = .2), but gastrointestinal toxicity was more frequent with standard therapy (15.7% vs clofarabine, 10.3%; P = .03), with the exception of transient grade 3/4 elevation in serum transaminases, which was an expected and reversible toxicity that occurred more commonly after clofarabine (32.2% vs 13.2% [standard]; P < .001)."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 32.2
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 13.2
+        }
+      ],
+      "assessment": "During therapy, no separate window specified in the text",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-neut",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 4 neutropenia",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "Hematologic toxicity was ubiquitous, and rates of grade 4 neutropenia (95% and 92%) and thrombocytopenia (96% and 94%) were similar between the 7+3 and clofarabine arms, respectively."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 92
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 95
+        }
+      ],
+      "assessment": "During therapy, no separate window specified in the text"
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-plt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 4 thrombocytopenia",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, IM and treatment toxicity",
+        "text": "Hematologic toxicity was ubiquitous, and rates of grade 4 neutropenia (95% and 92%) and thrombocytopenia (96% and 94%) were similar between the 7+3 and clofarabine arms, respectively."
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 94
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 96
+        }
+      ],
+      "assessment": "During therapy, no separate window specified in the text"
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "E2906, induction safety population",
+      "analysisSet": "safety",
+      "attribution": "treatment-related",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Daunorubicin and cytarabine",
+          "denominator": 356
+        },
+        {
+          "group": "Clofarabine",
+          "denominator": 360
+        }
+      ],
+      "events": [
+        {
+          "term": "Worst non-haematological toxicity during induction",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "Daunorubicin and cytarabine",
+              "percent": 60
+            },
+            {
+              "group": "Clofarabine",
+              "percent": 60
+            }
+          ]
+        },
+        {
+          "term": "Worst non-haematological toxicity during induction",
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Daunorubicin and cytarabine",
+              "percent": 18
+            },
+            {
+              "group": "Clofarabine",
+              "percent": 12
+            }
+          ]
+        },
+        {
+          "term": "Worst non-haematological toxicity during induction",
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Daunorubicin and cytarabine",
+              "percent": 9
+            },
+            {
+              "group": "Clofarabine",
+              "percent": 6
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Supplementary appendix, BNEO_NEO-2025-000900-mmc1.pdf, PDF page 15, Supplementary Table 2a",
+        "text": "WORST DEGREE (NON-HEMATOLOGIC) 60 18 9 60 12 6"
+      },
+      "context": {
+        "location": "Supplementary appendix, BNEO_NEO-2025-000900-mmc1.pdf, PDF page 11, Supplementary Table 2a",
+        "text": "A (n=356) B (n=360) Toxicity Type Grade Grade 3 4 5 3 4 5"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "E2906, consolidation safety population",
+      "analysisSet": "safety",
+      "attribution": "treatment-related",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "High-dose cytarabine",
+          "denominator": 170
+        },
+        {
+          "group": "Clofarabine",
+          "denominator": 148
+        }
+      ],
+      "events": [
+        {
+          "term": "Worst non-haematological toxicity during consolidation",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "High-dose cytarabine",
+              "percent": 43
+            },
+            {
+              "group": "Clofarabine",
+              "percent": 35
+            }
+          ]
+        },
+        {
+          "term": "Worst non-haematological toxicity during consolidation",
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "High-dose cytarabine",
+              "percent": 19
+            },
+            {
+              "group": "Clofarabine",
+              "percent": 6
+            }
+          ]
+        },
+        {
+          "term": "Worst non-haematological toxicity during consolidation",
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "High-dose cytarabine",
+              "percent": 2
+            },
+            {
+              "group": "Clofarabine",
+              "percent": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Supplementary appendix, BNEO_NEO-2025-000900-mmc1.pdf, PDF page 18, Supplementary Table 2b",
+        "text": "WORST DEGREE (NON-HEMATOLOGIC) 43 19 2 35 6 1"
+      },
+      "context": {
+        "location": "Supplementary appendix, BNEO_NEO-2025-000900-mmc1.pdf, PDF page 16, Supplementary Table 2b",
+        "text": "C (n=170) D (n=148) Toxicity Type Grade Grade 3 4 5 3 4 5"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-4",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, Age, 60-69 y",
+        "text": "Standard | 221 | 100 | 101 | 45.7 | 120 | 54.3 | .51"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 50.9,
+          "numerator": 116,
+          "denominator": 228
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 54.3,
+          "numerator": 120,
+          "denominator": 221
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, Age, 60-69 y",
+        "text": "Clofarabine | 228 | 100 | 112 | 49.1 | 116 | 50.9"
+      },
+      "subgroup": {
+        "definition": "Age, 60-69 y",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.51,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-7",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, Age, ≥70 y",
+        "text": "Standard | 142 | 100 | 80 | 56.3 | 62 | 43.7 | .40"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 49.3,
+          "numerator": 67,
+          "denominator": 136
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 43.7,
+          "numerator": 62,
+          "denominator": 142
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, Age, ≥70 y",
+        "text": "Clofarabine | 136 | 100 | 69 | 50.7 | 67 | 49.3"
+      },
+      "subgroup": {
+        "definition": "Age, ≥70 y",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.4,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-10",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, Favorable-risk cytogenetics",
+        "text": "Standard | 9 | 100 | 2 | 22.2 | 7 | 77.8 | 1.00"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 68.8,
+          "numerator": 11,
+          "denominator": 16
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 77.8,
+          "numerator": 7,
+          "denominator": 9
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, Favorable-risk cytogenetics",
+        "text": "Clofarabine | 16 | 100 | 5 | 31.3 | 11 | 68.8"
+      },
+      "subgroup": {
+        "definition": "Favorable-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 1.0,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-13",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, Intermediate-risk cytogenetics",
+        "text": "Standard | 216 | 100 | 83 | 38.4 | 133 | 61.6 | .11"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 53.8,
+          "numerator": 107,
+          "denominator": 199
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 61.6,
+          "numerator": 133,
+          "denominator": 216
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, Intermediate-risk cytogenetics",
+        "text": "Clofarabine | 199 | 100 | 92 | 46.2 | 107 | 53.8"
+      },
+      "subgroup": {
+        "definition": "Intermediate-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-16",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, Adverse-/unfavorable-risk cytogenetics",
+        "text": "Standard | 100 | 100 | 69 | 69.0 | 31 | 31.0 | .06"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 43.9,
+          "numerator": 47,
+          "denominator": 107
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 31.0,
+          "numerator": 31,
+          "denominator": 100
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, Adverse-/unfavorable-risk cytogenetics",
+        "text": "Clofarabine | 107 | 100 | 60 | 56.1 | 47 | 43.9"
+      },
+      "subgroup": {
+        "definition": "Adverse-/unfavorable-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-19",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, No tAML",
+        "text": "Standard | 321 | 100 | 158 | 49.2 | 163 | 50.8 | .94"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 50.5,
+          "numerator": 164,
+          "denominator": 325
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 50.8,
+          "numerator": 163,
+          "denominator": 321
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, No tAML",
+        "text": "Clofarabine | 325 | 100 | 161 | 49.5 | 164 | 50.5"
+      },
+      "subgroup": {
+        "definition": "No tAML",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.94,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-22",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, tAML",
+        "text": "Standard | 42 | 100 | 23 | 54.8 | 19 | 45.2 | .83"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 48.7,
+          "numerator": 19,
+          "denominator": 39
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 45.2,
+          "numerator": 19,
+          "denominator": 42
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, tAML",
+        "text": "Clofarabine | 39 | 100 | 20 | 51.3 | 19 | 48.7"
+      },
+      "subgroup": {
+        "definition": "tAML",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.83,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-25",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, No AHD",
+        "text": "Standard | 305 | 100 | 142 | 46.6 | 163 | 53.4 | 1.00"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 53.2,
+          "numerator": 159,
+          "denominator": 299
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 53.4,
+          "numerator": 163,
+          "denominator": 305
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, No AHD",
+        "text": "Clofarabine | 299 | 100 | 140 | 46.8 | 159 | 53.2"
+      },
+      "subgroup": {
+        "definition": "No AHD",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 1.0,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-28",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, AHD",
+        "text": "Standard | 58 | 100 | 39 | 67.2 | 19 | 32.8 | .71"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 36.9,
+          "numerator": 24,
+          "denominator": 65
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 32.8,
+          "numerator": 19,
+          "denominator": 58
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, AHD",
+        "text": "Clofarabine | 65 | 100 | 41 | 63.1 | 24 | 36.9"
+      },
+      "subgroup": {
+        "definition": "AHD",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.71,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-31",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, FLT3-ITD wild-type",
+        "text": "Standard | 249 | 100 | 126 | 50.6 | 123 | 49.4 | .86"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 50.4,
+          "numerator": 116,
+          "denominator": 230
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 49.4,
+          "numerator": 123,
+          "denominator": 249
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, FLT3-ITD wild-type",
+        "text": "Clofarabine | 230 | 100 | 114 | 49.6 | 116 | 50.4"
+      },
+      "subgroup": {
+        "definition": "FLT3-ITD wild-type",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.86,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-34",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, FLT3-ITD mutated",
+        "text": "Standard | 35 | 100 | 10 | 28.6 | 25 | 71.4 | .02"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 43.6,
+          "numerator": 17,
+          "denominator": 39
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 71.4,
+          "numerator": 25,
+          "denominator": 35
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, FLT3-ITD mutated",
+        "text": "Clofarabine | 39 | 100 | 22 | 56.4 | 17 | 43.6"
+      },
+      "subgroup": {
+        "definition": "FLT3-ITD mutated",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "timeOrigin": "randomization",
+      "id": "p489-aml-cri-37",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without incomplete platelet recovery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Table 2, Total",
+        "text": "Standard | 363 | 100 | 181 | 49.9 | 182 | 50.1 | 1.00"
+      },
+      "groups": [
+        {
+          "group": "Clofarabine",
+          "percent": 50.3,
+          "numerator": 183,
+          "denominator": 364
+        },
+        {
+          "group": "Daunorubicin and cytarabine",
+          "percent": 50.1,
+          "numerator": 182,
+          "denominator": 363
+        }
+      ],
+      "assessment": "After induction",
+      "context": {
+        "location": "Table 2, Total",
+        "text": "Clofarabine | 364 | 100 | 181 | 49.7 | 183 | 50.3"
+      },
+      "hypothesisTest": {
+        "pValue": 1.0,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-os-1",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "For MRD-negative patients, OS rates at 1, 2, and 5 years were 75.3% (vs MRD-positive, 64.9%), 60.3% (vs 39.3%), and 48.8% (vs 12.2%), respectively, irrespective of treatment arm (HR, 2.35; 95% CI, 1.37-4.05; P = .002)."
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "MRD negative",
+          "percent": 75.3
+        },
+        {
+          "group": "MRD positive",
+          "percent": 64.9
+        }
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-os-2",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "For MRD-negative patients, OS rates at 1, 2, and 5 years were 75.3% (vs MRD-positive, 64.9%), 60.3% (vs 39.3%), and 48.8% (vs 12.2%), respectively, irrespective of treatment arm (HR, 2.35; 95% CI, 1.37-4.05; P = .002)."
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "MRD negative",
+          "percent": 60.3
+        },
+        {
+          "group": "MRD positive",
+          "percent": 39.3
+        }
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-os-5",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "For MRD-negative patients, OS rates at 1, 2, and 5 years were 75.3% (vs MRD-positive, 64.9%), 60.3% (vs 39.3%), and 48.8% (vs 12.2%), respectively, irrespective of treatment arm (HR, 2.35; 95% CI, 1.37-4.05; P = .002)."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "MRD negative",
+          "percent": 48.8
+        },
+        {
+          "group": "MRD positive",
+          "percent": 12.2
+        }
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-os-test",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "For MRD-negative patients, OS rates at 1, 2, and 5 years were 75.3% (vs MRD-positive, 64.9%), 60.3% (vs 39.3%), and 48.8% (vs 12.2%), respectively, irrespective of treatment arm (HR, 2.35; 95% CI, 1.37-4.05; P = .002)."
+      },
+      "groups": [
+        "MRD negative",
+        "MRD positive"
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161,
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "MRD-negative remission was achieved in 41% of patients and strongly associated with 5-year OS irrespective of treatment (MRD-positive, 48.8% vs 12.2%; P = .003).",
+        "note": "The abstract labels the five-year comparison ambiguously and reports P = .003. Results assign 48.8% to negative status and give P = .002 for overall survival and P = .003 for disease-free survival."
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "direction": "Survival was higher in the MRD-negative group. The reference for the hazard ratio is not explicit."
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-dfs-1",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "Similarly, the DFS rates for MRD-negative patients at 1, 2, and 5 years were 66.4% (vs MRD-positive, 42.9%), 53.1% (vs 33.4%), and 36.5% (vs 10.1%), respectively, also irrespective of treatment (HR, 2.14; 95% CI, 1.22-3.76; P = .003)."
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "MRD negative",
+          "percent": 66.4
+        },
+        {
+          "group": "MRD positive",
+          "percent": 42.9
+        }
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-dfs-2",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "Similarly, the DFS rates for MRD-negative patients at 1, 2, and 5 years were 66.4% (vs MRD-positive, 42.9%), 53.1% (vs 33.4%), and 36.5% (vs 10.1%), respectively, also irrespective of treatment (HR, 2.14; 95% CI, 1.22-3.76; P = .003)."
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "MRD negative",
+          "percent": 53.1
+        },
+        {
+          "group": "MRD positive",
+          "percent": 33.4
+        }
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-dfs-5",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "Similarly, the DFS rates for MRD-negative patients at 1, 2, and 5 years were 66.4% (vs MRD-positive, 42.9%), 53.1% (vs 33.4%), and 36.5% (vs 10.1%), respectively, also irrespective of treatment (HR, 2.14; 95% CI, 1.22-3.76; P = .003)."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "MRD negative",
+          "percent": 36.5
+        },
+        {
+          "group": "MRD positive",
+          "percent": 10.1
+        }
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, patients in remission with evaluable residual disease testing",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-dfs-test",
+      "kind": "comparison-test",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "Similarly, the DFS rates for MRD-negative patients at 1, 2, and 5 years were 66.4% (vs MRD-positive, 42.9%), 53.1% (vs 33.4%), and 36.5% (vs 10.1%), respectively, also irrespective of treatment (HR, 2.14; 95% CI, 1.22-3.76; P = .003)."
+      },
+      "groups": [
+        "MRD negative",
+        "MRD positive"
+      ],
+      "analysisSet": "evaluable",
+      "context": {
+        "location": "Results, MRD",
+        "text": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+      },
+      "nAnalysed": 161,
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "direction": "Survival was higher in the MRD-negative group. The reference for the hazard ratio is not explicit."
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-neg-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "There was no association of treatment regimen with long-term survival for MRD-negative patients (clofarabine vs standard 7+3: HR, 0.89; 95% CI, 0.33-2.44; P = .82)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "Daunorubicin and cytarabine",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "lower": 0.33,
+        "upper": 2.44,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.82,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "MRD-negative remission",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "missingData": "The group size within the tested remission subset is not printed."
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-pos-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "In contrast, OS was significantly worse for patients in MRD-positive remission assigned to clofarabine vs standard cytarabine consolidation therapy (HR, 1.99, 95% CI, 1.07-3.71; P = .03), although the difference in DFS was not significant (HR, 1.67; 95% CI, 0.91-3.05; P = .10; Figure 5)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "High-dose cytarabine",
+      "estimate": 1.99,
+      "confidenceInterval": {
+        "lower": 1.07,
+        "upper": 3.71,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "MRD-positive remission",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "missingData": "The group size within the tested remission subset is not printed."
+    },
+    {
+      "cohort": "p489-e2906-mrd",
+      "population": "E2906, fit adults aged 60 or older with newly diagnosed acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "first-response",
+      "id": "p489-aml-mrd-pos-dfs",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014643/",
+        "location": "Results, MRD and long-term survival",
+        "text": "In contrast, OS was significantly worse for patients in MRD-positive remission assigned to clofarabine vs standard cytarabine consolidation therapy (HR, 1.99, 95% CI, 1.07-3.71; P = .03), although the difference in DFS was not significant (HR, 1.67; 95% CI, 0.91-3.05; P = .10; Figure 5)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Clofarabine",
+      "referenceGroup": "High-dose cytarabine",
+      "estimate": 1.67,
+      "confidenceInterval": {
+        "lower": 0.91,
+        "upper": 3.05,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "MRD-positive remission",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "missingData": "The group size within the tested remission subset is not printed."
+    }
+  ],
+  "41893843": [
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "A total of 229 OS events occurred: 107 in the CCRT group and 122 in the RT group. The median OS was 24.7 (95% CI, 21.2-37.6) months in the CCRT group and 15.1 (95% CI, 12.4-18.6) months in the RT group, with an HR of 0.69 (95% CI, 0.53-0.90; P = .005)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "nEvents": 229
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-os-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "A total of 229 OS events occurred: 107 in the CCRT group and 122 in the RT group. The median OS was 24.7 (95% CI, 21.2-37.6) months in the CCRT group and 15.1 (95% CI, 12.4-18.6) months in the RT group, with an HR of 0.69 (95% CI, 0.53-0.90; P = .005)."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "median": 24.7,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 21.2,
+            "upper": 37.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "median": 15.1,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 12.4,
+            "upper": 18.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "nEvents": 229
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-os-5",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "A total of 229 OS events occurred: 107 in the CCRT group and 122 in the RT group. The median OS was 24.7 (95% CI, 21.2-37.6) months in the CCRT group and 15.1 (95% CI, 12.4-18.6) months in the RT group, with an HR of 0.69 (95% CI, 0.53-0.90; P = .005). OS rates in the CCRT and RT groups were 33.5% (95% CI, 26.7%-42.1%) and 24.4% (95% CI, 18.3%-32.4%) at 5 years and 26.2% (95% CI, 19.7%-34.8%) and 16.1% (95% CI, 0.7%-24.3%) at 8 years (Figure 2)."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 33.5,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 26.7,
+            "upper": 42.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 24.4,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 18.3,
+            "upper": 32.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "nEvents": 229
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-os-8",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "A total of 229 OS events occurred: 107 in the CCRT group and 122 in the RT group. The median OS was 24.7 (95% CI, 21.2-37.6) months in the CCRT group and 15.1 (95% CI, 12.4-18.6) months in the RT group, with an HR of 0.69 (95% CI, 0.53-0.90; P = .005). OS rates in the CCRT and RT groups were 33.5% (95% CI, 26.7%-42.1%) and 24.4% (95% CI, 18.3%-32.4%) at 5 years and 26.2% (95% CI, 19.7%-34.8%) and 16.1% (95% CI, 0.7%-24.3%) at 8 years (Figure 2)."
+      },
+      "landmark": {
+        "value": 8,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 26.2,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 19.7,
+            "upper": 34.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 16.1,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 0.7,
+            "upper": 24.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "nEvents": 229
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-os-adjusted",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Supplementary appendix, jamanetwopen-e263541-s002.pdf, PDF page 2, eTable 1, treatment arm",
+        "text": "Treatment arm RT vs CCRT 0.68 (0.52-0.88) 0.004 0.69 (0.53-0.90) 0.006"
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "lower": 0.52,
+        "upper": 0.88,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "context": {
+        "location": "Supplementary appendix, jamanetwopen-e263541-s002.pdf, PDF page 2, eTable 1",
+        "text": "Overall Survival and Progression-Free Survival in 298 Patients: Multivariate Cox Proportional Analysis"
+      },
+      "endpointDefinition": "Multivariable Cox analysis. The table codes the second listed level as the group at risk relative to the first."
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-pfs",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "The median PFS was 18.7 (95% CI, 13.1-25.8) months in the CCRT group and 9.2 (95% CI, 7.9-12.7) months in the RT group (HR, 0.69; 95% CI, 0.54-0.90; P = .005)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "lower": 0.54,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-pfs-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "The median PFS was 18.7 (95% CI, 13.1-25.8) months in the CCRT group and 9.2 (95% CI, 7.9-12.7) months in the RT group (HR, 0.69; 95% CI, 0.54-0.90; P = .005)."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "median": 18.7,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 13.1,
+            "upper": 25.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "median": 9.2,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 7.9,
+            "upper": 12.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-pfs-5",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "PFS rates in the CCRT and RT groups were 30.5% (95% CI, 23.9%-38.9%) and 23.4% (95% CI, 17.5%-31.3%) at 5 years and 23.9% (95% CI, 17.6%-32.3%) and 15.3% (95% CI, 10.0%-23.4%) at 8 years (Figure 2)."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 30.5,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 23.9,
+            "upper": 38.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 23.4,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 17.5,
+            "upper": 31.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-pfs-8",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "PFS rates in the CCRT and RT groups were 30.5% (95% CI, 23.9%-38.9%) and 23.4% (95% CI, 17.5%-31.3%) at 5 years and 23.9% (95% CI, 17.6%-32.3%) and 15.3% (95% CI, 10.0%-23.4%) at 8 years (Figure 2)."
+      },
+      "landmark": {
+        "value": 8,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 23.9,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 17.6,
+            "upper": 32.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 15.3,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 10,
+            "upper": 23.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-pfs-adjusted",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Supplementary appendix, jamanetwopen-e263541-s002.pdf, PDF page 2, eTable 1, treatment arm",
+        "text": "Treatment arm RT vs CCRT 0.68 (0.52-0.88) 0.004 0.69 (0.53-0.90) 0.006"
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "context": {
+        "location": "Supplementary appendix, jamanetwopen-e263541-s002.pdf, PDF page 2, eTable 1",
+        "text": "Overall Survival and Progression-Free Survival in 298 Patients: Multivariate Cox Proportional Analysis"
+      },
+      "endpointDefinition": "Multivariable Cox analysis. The table codes the second listed level as the group at risk relative to the first."
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-lower",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Survival Analysis",
+        "text": "OS benefited the CCRT group vs the RT group across all subgroups, except for patients with a lower thoracic tumor location (HR, 1.13; 95% CI, 0.49-2.62)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "lower": 0.49,
+        "upper": 2.62,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "Lower thoracic tumour location",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table, tumour location",
+        "text": "Lower thoracic | 14 (9.4) | 15 (10.1)"
+      },
+      "missingData": "Baseline counts were 14 and 15. The figure does not supply a machine-readable model denominator."
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-css",
+      "kind": "relative-effect",
+      "endpoint": "Cancer-specific survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Cause-Specific Mortality",
+        "text": "With an HR of 0.64 (95% CI, 0.48-0.85; P = .002), the median cancer-specific OS was 33.7 (95% CI, 23.7-53.7) months in the CCRT group and 17.1 (95% CI, 14.2-21.5) months in the RT group (eFigure 3 in Supplement 2)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "lower": 0.48,
+        "upper": 0.85,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-css-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Cancer-specific survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Cause-Specific Mortality",
+        "text": "With an HR of 0.64 (95% CI, 0.48-0.85; P = .002), the median cancer-specific OS was 33.7 (95% CI, 23.7-53.7) months in the CCRT group and 17.1 (95% CI, 14.2-21.5) months in the RT group (eFigure 3 in Supplement 2)."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "median": 33.7,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 23.7,
+            "upper": 53.7,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "median": 17.1,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 14.2,
+            "upper": 21.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-ec",
+      "kind": "relative-effect",
+      "endpoint": "Death from oesophageal cancer",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Cause-Specific Mortality",
+        "text": "Patients in the CCRT group were at a lower risk of dying from EC than patients in the RT group (HR, 0.67; 95% CI, 0.50-0.89; P = .005), with 8-year absolute risks of 58.5% (95% CI, 50.0%-66.0%) vs 72.9% (95% CI, 64.1%-79.9%)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "endpointDefinition": "Fine and Gray competing risk analysis. Deaths of unknown cause count as other causes."
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-ec-8",
+      "kind": "landmark-rate",
+      "endpoint": "Death from oesophageal cancer",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Cause-Specific Mortality",
+        "text": "Patients in the CCRT group were at a lower risk of dying from EC than patients in the RT group (HR, 0.67; 95% CI, 0.50-0.89; P = .005), with 8-year absolute risks of 58.5% (95% CI, 50.0%-66.0%) vs 72.9% (95% CI, 64.1%-79.9%)."
+      },
+      "landmark": {
+        "value": 8,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 58.5,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 50,
+            "upper": 66,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 72.9,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 64.1,
+            "upper": 79.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Death from the alternative cause"
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-other",
+      "kind": "relative-effect",
+      "endpoint": "Death from other causes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Cause-Specific Mortality",
+        "text": "Death from other causes was comparable between the CCRT and RT groups (HR, 1.11; 95% CI, 0.81-1.53; P = .51), with 8-year absolute risks of 15.4% (95% CI, 9.8%-22.2%) vs 11.0% (95% CI, 6.5%-16.7%) (Figure 3)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "lower": 0.81,
+        "upper": 1.53,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.51,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "endpointDefinition": "Fine and Gray competing risk analysis. Deaths of unknown cause count as other causes."
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-other-8",
+      "kind": "landmark-rate",
+      "endpoint": "Death from other causes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Cause-Specific Mortality",
+        "text": "Death from other causes was comparable between the CCRT and RT groups (HR, 1.11; 95% CI, 0.81-1.53; P = .51), with 8-year absolute risks of 15.4% (95% CI, 9.8%-22.2%) vs 11.0% (95% CI, 6.5%-16.7%) (Figure 3)."
+      },
+      "landmark": {
+        "value": 8,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 15.4,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 9.8,
+            "upper": 22.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 11,
+          "n": 149,
+          "confidenceInterval": {
+            "lower": 6.5,
+            "upper": 16.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Death from the alternative cause"
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-local",
+      "kind": "relative-effect",
+      "endpoint": "Isolated locoregional recurrence",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Recurrence",
+        "text": "In the CCRT group, 48 of 149 patients (32.2%) had isolated locoregional recurrence compared with 70 of 149 patients (47.0%) in the RT group (HR, 0.52; 95% CI, 0.36-0.75; P < .001)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "lower": 0.36,
+        "upper": 0.75,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "endpointDefinition": "First progression site, Fine and Gray competing risk analysis"
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-local-count",
+      "kind": "reported-percentage",
+      "endpoint": "Isolated locoregional recurrence",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Recurrence",
+        "text": "In the CCRT group, 48 of 149 patients (32.2%) had isolated locoregional recurrence compared with 70 of 149 patients (47.0%) in the RT group (HR, 0.52; 95% CI, 0.36-0.75; P < .001)."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 32.2,
+          "numerator": 48,
+          "denominator": 149
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 47,
+          "numerator": 70,
+          "denominator": 149
+        }
+      ],
+      "assessment": "First progression through the data cutoff",
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-distant",
+      "kind": "relative-effect",
+      "endpoint": "Isolated distant metastasis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Recurrence",
+        "text": "Isolated distant metastasis developed in 29 of the 149 patients (19.5%) in the CCRT group and in 22 of the 149 patients (14.8%) in the RT group (HR, 1.00; 95% CI, 0.57-1.73; P = .99)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 1,
+      "confidenceInterval": {
+        "lower": 0.57,
+        "upper": 1.73,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "endpointDefinition": "First progression site, Fine and Gray competing risk analysis"
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-distant-count",
+      "kind": "reported-percentage",
+      "endpoint": "Isolated distant metastasis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Recurrence",
+        "text": "Isolated distant metastasis developed in 29 of the 149 patients (19.5%) in the CCRT group and in 22 of the 149 patients (14.8%) in the RT group (HR, 1.00; 95% CI, 0.57-1.73; P = .99)."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 19.5,
+          "numerator": 29,
+          "denominator": 149
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 14.8,
+          "numerator": 22,
+          "denominator": 149
+        }
+      ],
+      "assessment": "First progression through the data cutoff",
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-both",
+      "kind": "relative-effect",
+      "endpoint": "Synchronous locoregional recurrence and distant metastasis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Recurrence",
+        "text": "Synchronous locoregional recurrence and distant metastasis developed in 14 of 149 patients (9.4%) in the CCRT group and in 15 of 149 patients (10.1%) in the RT group (HR, 0.78; 95% CI, 0.38-1.63; P = .51)."
+      },
+      "measure": "hazard-ratio",
+      "group": "S-1 with radiotherapy",
+      "referenceGroup": "Radiotherapy alone",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "lower": 0.38,
+        "upper": 1.63,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.51,
+        "relation": "equal"
+      },
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      },
+      "endpointDefinition": "First progression site, Fine and Gray competing risk analysis"
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-both-count",
+      "kind": "reported-percentage",
+      "endpoint": "Synchronous locoregional recurrence and distant metastasis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Recurrence",
+        "text": "Synchronous locoregional recurrence and distant metastasis developed in 14 of 149 patients (9.4%) in the CCRT group and in 15 of 149 patients (10.1%) in the RT group (HR, 0.78; 95% CI, 0.38-1.63; P = .51)."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 9.4,
+          "numerator": 14,
+          "denominator": 149
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 10.1,
+          "numerator": 15,
+          "denominator": 149
+        }
+      ],
+      "assessment": "First progression through the data cutoff",
+      "nAnalysed": 298,
+      "followUp": {
+        "statistic": "median",
+        "value": 87,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 85,
+          "upper": 92
+        }
+      },
+      "context": {
+        "location": "Abstract, Results; Results, Patients and Treatment",
+        "text": "With a median (IQR) follow-up of 87 (85-92) months, … The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-tox",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related death",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Patients and Treatment",
+        "text": "Treatment-related deaths were observed in 3 patients (2.0%) in the CCRT group and 4 patients (2.7%) in the RT group."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 2,
+          "numerator": 3,
+          "denominator": 149
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 2.7,
+          "numerator": 4,
+          "denominator": 149
+        }
+      ],
+      "assessment": "Reported at long-term follow-up",
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    },
+    {
+      "cohort": "p489-ji",
+      "population": "Ji and colleagues, patients aged 70 to 85 with stage IB to IVB oesophageal cancer and good performance status in China",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-ji-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Completion of prescribed radiotherapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032157/",
+        "location": "Results, Patients and Treatment",
+        "text": "In brief, 133 patients (89.3%) completed the prescribed RT and 115 patients (77.2%) completed oral chemotherapy with S-1 in the CCRT group. In the RT group, 134 patients (89.9%) completed the prescribed RT."
+      },
+      "groups": [
+        {
+          "group": "S-1 with radiotherapy",
+          "percent": 89.3,
+          "numerator": 133,
+          "denominator": 149
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 89.9,
+          "numerator": 134,
+          "denominator": 149
+        }
+      ],
+      "assessment": "End of prescribed treatment",
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "The trial enrolled 298 patients with EC who were randomly assigned to receive either CCRT with S-1 (n = 149) or RT alone (n = 149) (Figure 1)."
+      }
+    }
+  ],
+  "41894648": [
+    {
+      "cohort": "arches-itt",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-arches-rpd",
+      "kind": "reported-percentage",
+      "endpoint": "Radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 13.8,
+          "numerator": 79,
+          "denominator": 574
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 32.6,
+          "numerator": 188,
+          "denominator": 576
+        }
+      ],
+      "assessment": "Central review by the study cutoff",
+      "nAnalysed": 1150,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Overall, there was no PSA rise from baseline/nadir in 3.5% of patients (20/574) who received enzalutamide plus ADT and 2.4% of patients (14/576) who received ADT alone at rPD (Fig 2A)."
+      }
+    },
+    {
+      "cohort": "arches-itt",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-arches-no-rise",
+      "kind": "reported-percentage",
+      "endpoint": "Radiographic progression with no rise in PSA from baseline or nadir",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, ARCHES",
+        "text": "Overall, there was no PSA rise from baseline/nadir in 3.5% of patients (20/574) who received enzalutamide plus ADT and 2.4% of patients (14/576) who received ADT alone at rPD (Fig 2A)."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 3.5,
+          "numerator": 20,
+          "denominator": 574
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 2.4,
+          "numerator": 14,
+          "denominator": 576
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "nAnalysed": 1150,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-rpd-no-rise",
+      "kind": "reported-percentage",
+      "endpoint": "No rise in PSA from baseline or nadir among patients with radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, ARCHES",
+        "text": "Of patients with rPD who received enzalutamide plus ADT, 25.3% (20/79) had no PSA rise compared with 7.4% of patients (14/188) who received ADT alone."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 25.3,
+          "numerator": 20,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 7.4,
+          "numerator": 14,
+          "denominator": 188
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "arches-itt",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-arches-no-prog",
+      "kind": "reported-percentage",
+      "endpoint": "Radiographic progression with no PSA progression by PCWG criteria",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, ARCHES",
+        "text": "Overall, rPD without PSA progression occurred for 8.5% of patients (49/574) who received enzalutamide plus ADT and 12.5% of patients (72/576) who received ADT alone (Fig 2A; Data Supplement, Fig S1A, online only). Of patients with rPD, 62% (49/79) who received enzalutamide plus ADT and 38% of patients (72/188) who received ADT alone did not meet PSA progression criteria."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 8.5,
+          "numerator": 49,
+          "denominator": 574
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 12.5,
+          "numerator": 72,
+          "denominator": 576
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "nAnalysed": 1150,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-rpd-no-prog",
+      "kind": "reported-percentage",
+      "endpoint": "No PSA progression by PCWG criteria among patients with radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, ARCHES",
+        "text": "Overall, rPD without PSA progression occurred for 8.5% of patients (49/574) who received enzalutamide plus ADT and 12.5% of patients (72/576) who received ADT alone (Fig 2A; Data Supplement, Fig S1A, online only). Of patients with rPD, 62% (49/79) who received enzalutamide plus ADT and 38% of patients (72/188) who received ADT alone did not meet PSA progression criteria."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 62,
+          "numerator": 49,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 38,
+          "numerator": 72,
+          "denominator": 188
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-undet",
+      "kind": "reported-percentage",
+      "endpoint": "Undetectable PSA at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, ARCHES",
+        "text": "At rPD, 21.5% of patients (17/79) treated with enzalutamide plus ADT had undetectable PSA (<0.2 ng/mL) compared with 4.8% (9/188) for ADT alone (Fig 2A, Table 1)."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 21.5,
+          "numerator": 17,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 4.8,
+          "numerator": 9,
+          "denominator": 188
+        }
+      ],
+      "assessment": "Closest PSA to progression within 90 days",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-psa",
+      "kind": "continuous-summary",
+      "endpoint": "PSA at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 1, median PSA at radiographic progression, ARCHES",
+        "text": "Median PSA at rPD, ng/mL c | 8.9 | 22.3 | .0005 | 0.05 | 2.2 | .028 | 3.5 | 17.8 | <.0001 | 15.2 | 47.5 | <.0001 | 1.2 | 19.5 | .001 | 11.2 | 46.3 | <.0001"
+      },
+      "measure": "Prostate-specific antigen",
+      "measureUnit": "ng/mL",
+      "timepoint": "Closest measurement within 90 days of radiographic progression",
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "n": 79,
+          "summary": {
+            "statistic": "median",
+            "value": 3.5
+          }
+        },
+        {
+          "group": "Placebo plus ADT",
+          "n": 188,
+          "summary": {
+            "statistic": "median",
+            "value": 17.8
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Wilcoxon rank-sum test"
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-site-3",
+      "kind": "reported-percentage",
+      "endpoint": "Any visceral metastases at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, ARCHES, Any visceral metastases",
+        "text": "Any visceral metastases | 13 (16.5) | 9 (4.8) |  | 13 (7.0) | 11 (4.9) |"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 16.5,
+          "numerator": 13,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 4.8,
+          "numerator": 9,
+          "denominator": 188
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-site-12",
+      "kind": "reported-percentage",
+      "endpoint": "Liver metastases at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, ARCHES, Liver metastases",
+        "text": "Liver | 9 (11.4) | 4 (2.1) |  | 10 (5.3) | 2 (0.9) |"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 11.4,
+          "numerator": 9,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 2.1,
+          "numerator": 4,
+          "denominator": 188
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-site-21",
+      "kind": "reported-percentage",
+      "endpoint": "Bone only at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, ARCHES, Bone only",
+        "text": "Bone only | 31 (39.2) | 114 (60.6) | .002 | 52 (27.8) | 62 (27.7) | 1.000"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 39.2,
+          "numerator": 31,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 60.6,
+          "numerator": 114,
+          "denominator": 188
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-site-24",
+      "kind": "reported-percentage",
+      "endpoint": "Bone and lymph nodes at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, ARCHES, Bone and lymph nodes",
+        "text": "Bone + LN | 3 (3.8) | 6 (3.2) | .727 | 12 (6.4) | 17 (7.6) | .702"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 3.8,
+          "numerator": 3,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 3.2,
+          "numerator": 6,
+          "denominator": 188
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.727,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-arches-rpd",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-site-27",
+      "kind": "reported-percentage",
+      "endpoint": "Lymph nodes only at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, ARCHES, Lymph nodes only",
+        "text": "LN only | 31 (39.2) | 59 (31.4) | .257 | 83 (44.4) | 115 (51.3) | .167"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 39.2,
+          "numerator": 31,
+          "denominator": 79
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 31.4,
+          "numerator": 59,
+          "denominator": 188
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 267,
+      "context": {
+        "location": "RESULTS, ARCHES",
+        "text": "Of the overall ARCHES population (N = 1,150), 267 patients (23.2%) developed rPD (Fig 1A; enzalutamide plus ADT, n = 79 [13.8%]; ADT alone, n = 188 [32.6%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.257,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-prosper",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-prosper-rpd",
+      "kind": "reported-percentage",
+      "endpoint": "Radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 20,
+          "numerator": 187,
+          "denominator": 933
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 47.9,
+          "numerator": 224,
+          "denominator": 468
+        }
+      ],
+      "assessment": "Central review by the study cutoff",
+      "nAnalysed": 1401,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Overall, no PSA rise occurred from baseline/nadir in 4.4% of patients (41/933) who received enzalutamide and 1.7% of patients (8/468) who received placebo at rPD (Fig 2B)."
+      }
+    },
+    {
+      "cohort": "p489-prosper",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-prosper-no-rise",
+      "kind": "reported-percentage",
+      "endpoint": "Radiographic progression with no rise in PSA from baseline or nadir",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, PROSPER",
+        "text": "Overall, no PSA rise occurred from baseline/nadir in 4.4% of patients (41/933) who received enzalutamide and 1.7% of patients (8/468) who received placebo at rPD (Fig 2B)."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 4.4,
+          "numerator": 41,
+          "denominator": 933
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 1.7,
+          "numerator": 8,
+          "denominator": 468
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "nAnalysed": 1401,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-rpd-no-rise",
+      "kind": "reported-percentage",
+      "endpoint": "No rise in PSA from baseline or nadir among patients with radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, PROSPER",
+        "text": "Of patients with rPD who received enzalutamide, 21.9% (41/187) had no PSA rise compared with 3.6% of patients (8/224) with placebo."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 21.9,
+          "numerator": 41,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 3.6,
+          "numerator": 8,
+          "denominator": 224
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-prosper",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "id": "p489-prosper-no-prog",
+      "kind": "reported-percentage",
+      "endpoint": "Radiographic progression with no PSA progression by PCWG criteria",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, PROSPER",
+        "text": "Overall, no PSA progression occurred for 10.3% of patients (96/933) who received enzalutamide and 9.0% of patients (42/468) who received placebo (Fig 2B; Data Supplement, Fig S1B); of patients with rPD, 51.3% (96/187) versus 18.8% (42/224) of patients treated with enzalutamide or placebo, respectively, did not meet PSA progression criteria."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 10.3,
+          "numerator": 96,
+          "denominator": 933
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 9,
+          "numerator": 42,
+          "denominator": 468
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "nAnalysed": 1401,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-rpd-no-prog",
+      "kind": "reported-percentage",
+      "endpoint": "No PSA progression by PCWG criteria among patients with radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, PROSPER",
+        "text": "Overall, no PSA progression occurred for 10.3% of patients (96/933) who received enzalutamide and 9.0% of patients (42/468) who received placebo (Fig 2B; Data Supplement, Fig S1B); of patients with rPD, 51.3% (96/187) versus 18.8% (42/224) of patients treated with enzalutamide or placebo, respectively, did not meet PSA progression criteria."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 51.3,
+          "numerator": 96,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 18.8,
+          "numerator": 42,
+          "denominator": 224
+        }
+      ],
+      "assessment": "From treatment start through 90 days after radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-undet",
+      "kind": "reported-percentage",
+      "endpoint": "Undetectable PSA at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, PROSPER",
+        "text": "At rPD, 5.9% of patients (11/187) treated with enzalutamide had undetectable PSA (<0.2 ng/mL) compared with 0% for placebo (Fig 2B, Table 1)."
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 5.9,
+          "numerator": 11,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 224
+        }
+      ],
+      "assessment": "Closest PSA to progression within 90 days",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-psa",
+      "kind": "continuous-summary",
+      "endpoint": "PSA at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 1, median PSA at radiographic progression, PROSPER",
+        "text": "Median PSA at rPD, ng/mL c | 8.9 | 22.3 | .0005 | 0.05 | 2.2 | .028 | 3.5 | 17.8 | <.0001 | 15.2 | 47.5 | <.0001 | 1.2 | 19.5 | .001 | 11.2 | 46.3 | <.0001"
+      },
+      "measure": "Prostate-specific antigen",
+      "measureUnit": "ng/mL",
+      "timepoint": "Closest measurement within 90 days of radiographic progression",
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "n": 187,
+          "summary": {
+            "statistic": "median",
+            "value": 11.2
+          }
+        },
+        {
+          "group": "Placebo plus ADT",
+          "n": 224,
+          "summary": {
+            "statistic": "median",
+            "value": 46.3
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Wilcoxon rank-sum test"
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-site-3",
+      "kind": "reported-percentage",
+      "endpoint": "Any visceral metastases at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, PROSPER, Any visceral metastases",
+        "text": "Any visceral metastases | 13 (16.5) | 9 (4.8) |  | 13 (7.0) | 11 (4.9) |"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 7.0,
+          "numerator": 13,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 4.9,
+          "numerator": 11,
+          "denominator": 224
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-site-12",
+      "kind": "reported-percentage",
+      "endpoint": "Liver metastases at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, PROSPER, Liver metastases",
+        "text": "Liver | 9 (11.4) | 4 (2.1) |  | 10 (5.3) | 2 (0.9) |"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 5.3,
+          "numerator": 10,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 0.9,
+          "numerator": 2,
+          "denominator": 224
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-site-21",
+      "kind": "reported-percentage",
+      "endpoint": "Bone only at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, PROSPER, Bone only",
+        "text": "Bone only | 31 (39.2) | 114 (60.6) | .002 | 52 (27.8) | 62 (27.7) | 1.000"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 27.8,
+          "numerator": 52,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 27.7,
+          "numerator": 62,
+          "denominator": 224
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 1.0,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-site-24",
+      "kind": "reported-percentage",
+      "endpoint": "Bone and lymph nodes at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, PROSPER, Bone and lymph nodes",
+        "text": "Bone + LN | 3 (3.8) | 6 (3.2) | .727 | 12 (6.4) | 17 (7.6) | .702"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 6.4,
+          "numerator": 12,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 7.6,
+          "numerator": 17,
+          "denominator": 224
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.702,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-site-27",
+      "kind": "reported-percentage",
+      "endpoint": "Lymph nodes only at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, PROSPER, Lymph nodes only",
+        "text": "LN only | 31 (39.2) | 59 (31.4) | .257 | 83 (44.4) | 115 (51.3) | .167"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 44.4,
+          "numerator": 83,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 51.3,
+          "numerator": 115,
+          "denominator": 224
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.167,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-prosper-rpd",
+      "population": "PROSPER, non-metastatic castration-resistant prostate cancer on androgen deprivation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-site-30",
+      "kind": "reported-percentage",
+      "endpoint": "Other sites at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "Table 3, PROSPER, Other sites",
+        "text": "Other metastases e | 0 | 0 |  | 19 (10.2) | 12 (5.4) | .090"
+      },
+      "groups": [
+        {
+          "group": "Enzalutamide plus ADT",
+          "percent": 10.2,
+          "numerator": 19,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus ADT",
+          "percent": 5.4,
+          "numerator": 12,
+          "denominator": 224
+        }
+      ],
+      "assessment": "At radiographic progression",
+      "subgroup": {
+        "definition": "Centrally confirmed radiographic progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "nAnalysed": 411,
+      "context": {
+        "location": "RESULTS, PROSPER",
+        "text": "Of the overall PROSPER study population (N = 1,401), 411 patients (29.3%) developed rPD (Fig 1B; enzalutamide, n = 187 [20.0%]; placebo, n = 224 [47.9%]) by the data cutoff."
+      },
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      }
+    },
+    {
+      "cohort": "p489-prosper-landmark",
+      "population": "PROSPER, enzalutamide recipients with non-metastatic castration-resistant prostate cancer at the twelve-month landmark",
+      "groupBasis": "observed-outcome",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-os-rise",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, OS Outcomes: Landmark Analyses",
+        "text": "In PROSPER, patients treated with enzalutamide who had rPD with (HR, 2.72 [95% CI, 1.78 to 4.15]; P < .0001) but not without (HR, 1.79 [95% CI, 0.77 to 4.19]; P = .1726) any PSA rise had significantly worse OS versus patients without rPD (reference; Fig 4A)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Radiographic progression with a PSA rise",
+      "referenceGroup": "No radiographic progression",
+      "estimate": 2.72,
+      "confidenceInterval": {
+        "lower": 1.78,
+        "upper": 4.15,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Methods, Statistical Analyses",
+        "text": "A landmark analysis was conducted using 9 months as the landmark for ARCHES and 12 months as the landmark for PROSPER. These time points correspond to when each patient had completed the third imaging assessment."
+      },
+      "endpointDefinition": "Time from randomisation to death from any cause, grouped at the twelve-month scan landmark.",
+      "missingData": "The report gives no text-verifiable landmark sample size."
+    },
+    {
+      "cohort": "p489-prosper-landmark",
+      "population": "PROSPER, enzalutamide recipients with non-metastatic castration-resistant prostate cancer at the twelve-month landmark",
+      "groupBasis": "observed-outcome",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-os-stable",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, OS Outcomes: Landmark Analyses",
+        "text": "In PROSPER, patients treated with enzalutamide who had rPD with (HR, 2.72 [95% CI, 1.78 to 4.15]; P < .0001) but not without (HR, 1.79 [95% CI, 0.77 to 4.19]; P = .1726) any PSA rise had significantly worse OS versus patients without rPD (reference; Fig 4A)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Radiographic progression without a PSA rise",
+      "referenceGroup": "No radiographic progression",
+      "estimate": 1.79,
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 4.19,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.1726,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Statistical Analyses",
+        "text": "A landmark analysis was conducted using 9 months as the landmark for ARCHES and 12 months as the landmark for PROSPER. These time points correspond to when each patient had completed the third imaging assessment."
+      },
+      "endpointDefinition": "Time from randomisation to death from any cause, grouped at the twelve-month scan landmark.",
+      "missingData": "The report gives no text-verifiable landmark sample size."
+    },
+    {
+      "cohort": "p489-prosper-control-landmark",
+      "population": "PROSPER placebo recipients at the twelve-month landmark",
+      "groupBasis": "observed-outcome",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-os-placebo",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, OS Outcomes: Landmark Analyses",
+        "text": "By contrast, patients treated with placebo who had rPD with or without any PSA rise had comparable OS to patients without rPD (reference; Fig 4B)."
+      },
+      "groups": [
+        {
+          "group": "Radiographic progression with or without a PSA rise"
+        },
+        {
+          "group": "No radiographic progression"
+        }
+      ],
+      "direction": "Survival was comparable.",
+      "context": {
+        "location": "Methods, Statistical Analyses",
+        "text": "A landmark analysis was conducted using 9 months as the landmark for ARCHES and 12 months as the landmark for PROSPER. These time points correspond to when each patient had completed the third imaging assessment."
+      }
+    },
+    {
+      "cohort": "p489-prosper-early",
+      "population": "PROSPER enzalutamide recipients at the eight-month sensitivity landmark",
+      "groupBasis": "observed-outcome",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prosper-os-sensitivity",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, OS Outcomes: Landmark Analyses",
+        "text": "In PROSPER, using 8 months as the landmark, compared with no rPD, enzalutamide-treated patients had significantly shorter OS with rPD, both with and without PSA progression, and with and without PSA rise."
+      },
+      "groups": [
+        {
+          "group": "Radiographic progression with or without a PSA rise"
+        },
+        {
+          "group": "No radiographic progression"
+        }
+      ],
+      "direction": "Survival was shorter with radiographic progression irrespective of PSA rise."
+    },
+    {
+      "cohort": "p489-arches-landmark",
+      "population": "ARCHES, metastatic hormone-sensitive prostate cancer at the nine-month landmark, both arms analysed separately",
+      "groupBasis": "observed-outcome",
+      "endpointType": "clinical",
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-arches-os-landmark",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, OS Outcomes: Landmark Analyses",
+        "text": "In ARCHES, patients who had rPD with any PSA rise or no PSA rise had worse OS in both treatment groups versus patients without rPD (reference; Fig 3)."
+      },
+      "groups": [
+        {
+          "group": "Radiographic progression with or without a PSA rise"
+        },
+        {
+          "group": "No radiographic progression"
+        }
+      ],
+      "direction": "Survival was worse with radiographic progression in both arms.",
+      "context": {
+        "location": "Methods, Statistical Analyses",
+        "text": "A landmark analysis was conducted using 9 months as the landmark for ARCHES and 12 months as the landmark for PROSPER. These time points correspond to when each patient had completed the third imaging assessment."
+      }
+    },
+    {
+      "cohort": "p489-pain",
+      "population": "ARCHES and PROSPER, patients with radiographic progression and a pain assessment",
+      "groupBasis": "observed-outcome",
+      "endpointType": "patient-reported",
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "id": "p489-prostate-pain",
+      "kind": "stated-comparison",
+      "endpoint": "Change in pain score at radiographic progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13166072/",
+        "location": "RESULTS, Patient-Reported Outcomes",
+        "text": "Most of the rPD events in both trials occurred without symptoms, and there was no significant difference in the median pain score or the proportion of patients with significantly worse pain at rPD with or without PSA progression or rise (Data Supplement, Tables S5 and S6)."
+      },
+      "groups": [
+        {
+          "group": "PSA rise"
+        },
+        {
+          "group": "No PSA rise"
+        }
+      ],
+      "direction": "No significant difference in median pain score was reported."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 /** Offline join of fetch-trial-registry.py's complete projection to the current Git graph.
  * Run on Modal. Only the generated shard files come back. See docs/TRIAL-REGISTRY.md. */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { graph } from "../src/lib/graph";
 import { norm } from "../src/lib/completeness";
@@ -8,6 +8,7 @@ import { isNotAProductKey } from "./drug-key-guard";
 import { acceptedCrossReferences, assertNoContacts, ownRegistryIds, unexpectedSharedRegistrations,
   type ParticipationStudy } from "./trial-participation";
 import { registryTable, type Measure } from "./registry-measures";
+import { STORE, readShard, shard, shardPath, writeShard } from "./trial-registry-store";
 import type { CtgovStudy } from "./wave6-shared";
 
 type Study = ParticipationStudy & CtgovStudy & {
@@ -15,9 +16,6 @@ type Study = ParticipationStudy & CtgovStudy & {
 };
 type Capture = { study: Study; checkedOn: string };
 type Input = { phaseIds?: string[]; scope: string; ids: string[]; withdrawn: string[]; records: Capture[] };
-const dir = "src/data/trial-registry";
-export const shard = (nct: string) => String(Math.min(31, Math.floor(Number(nct.slice(3)) / 250000)));
-const file = (key: string) => `${dir}/${key.padStart(2, "0")}.jsonl`;
 
 /** A search alias can denote a broader disease, a drug class or a past acquisition.
  * Use only whole canonical names. Shared keys stay ambiguous after a third occurrence. */
@@ -88,9 +86,6 @@ export function project({ study, checkedOn }: Capture, index: ReturnType<typeof 
 }
 
 export type RegistryRow = ReturnType<typeof project>;
-export function readRows(path: string): RegistryRow[] {
-  return readFileSync(path, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line));
-}
 
 export function assemble(input: Input, index: ReturnType<typeof catalogue>) {
   const pilot = input.scope === "pilot";
@@ -111,7 +106,7 @@ export function assemble(input: Input, index: ReturnType<typeof catalogue>) {
   for (const [key, rows] of byShard) {
     rows.sort((a, b) => a.nct.localeCompare(b.nct));
     const included = new Set(rows.map(r => r.nct));
-    if (existsSync(file(key))) for (const old of readRows(file(key))) {
+    if (existsSync(shardPath(STORE, key))) for (const old of readShard(STORE, key)) {
       if (!included.has(old.nct) && !withdrawn.has(old.nct))
         throw new Error(`Registry scope lost ${old.nct}, review before replacing shard ${key}`);
     }
@@ -123,9 +118,7 @@ if (require.main === module) {
   const input: Input = JSON.parse(gunzipSync(readFileSync("scripts/registry-input.json.gz")).toString());
   const index = catalogue();
   const byShard = assemble(input, index);
-  mkdirSync("registry-output", { recursive: true });
-  for (const [key, rows] of byShard)
-    writeFileSync(file(key).replace(dir, "registry-output"), rows.map(r => JSON.stringify(r) + "\n").join(""));
+  for (const [key, rows] of byShard) writeShard("registry-output", key, rows);
   const rows = [...byShard.values()].flat();
   console.log({ registered: index.owners.size, phase3Owned: input.phaseIds?.filter(id => index.owners.has(id)).length, selected: input.ids.length, written: rows.length,
     supplements: rows.filter(r => r.supplements).length, outcomes: rows.filter(r => r.outcomes).length });

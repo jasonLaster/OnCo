@@ -19,6 +19,14 @@ export function writeReceipt(dir: string, receipt: Bundle) {
 function settings(suite: Suite) {
   const args = process.argv.slice(2);
   const arg = (key: string) => args.includes(key) ? args[args.indexOf(key) + 1] : args.find(a => a.startsWith(key + "="))?.slice(key.length + 1);
+  if (suite.id === "agent-ablation" && arg("--set") === "decisions") {
+    const armNames = new Set(arg("--arms")?.split(","));
+    const partial = !!(args.includes("--limit") || arg("--limit") || arg("--case") || process.env.ONCO_EVAL_SAMPLE === "1" ||
+      (armNames.size && !["bare", "paper-rag", "entities", "full-graph"].every(arm => armNames.has(arm))));
+    const model = arg("--model") ?? "haiku";
+    return { mode: partial ? "Decision scenarios · sample" : "Decision scenarios",
+      variant: ["haiku", "sonnet", "opus"].includes(model) ? model[0].toUpperCase() + model.slice(1) : undefined };
+  }
   const mode = ["strict", "check", "strict-all-fields", "bounds", "preflight", "verify-gold", "no-supplement"]
     .filter(k => args.includes("--" + k)).join(", ");
   const filter = process.env.ONCO_EVAL_SAMPLE === "1" || arg("--case") || arg("--only") || arg("--tool") || (suite.id === "mobile-audit" && process.env.ONLY) ||

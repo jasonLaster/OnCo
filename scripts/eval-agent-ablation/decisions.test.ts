@@ -1,0 +1,118 @@
+import { decisions, type Decision } from "./decisions";
+import { decisionPrompt, fieldPrompts, gradeDecision } from "./decision-grader";
+import { selectTasks } from "./run";
+import { summarizeRun } from "./grader";
+import { arms } from "./mcp-server";
+import { tasks } from "./tasks";
+import { project } from "../evals/score";
+
+const runtime = process.versions.bun ? "bun:test" : "vitest";
+const { test, expect }: typeof import("vitest") = await import(runtime);
+
+// Hand-calculated checks independent of the generating expressions. In particular,
+// a negative gain must stay negative, pp must not become probability fractions,
+// and delayed treatment cannot modify events that have already happened.
+const outcomes: Record<string, number[]> = {
+  "nipple-residual": [4.9, 1.9, 3, 0],
+  "nipple-calendar": [1, 0.4, -0.8, 1],
+  "nipple-threshold": [18.75, -0.7, 1.7, 8],
+  "nipple-review": [66.67, 5.26, 2.8, -0.88],
+  "nipple-healing": [2.2, 0.72, -1.2, 50],
+  "nipple-overlap": [22, 21, 1, 2],
+  "nipple-denominator": [2.985, 0, 18.104],
+  "nipple-options": [4.2, 2.7, 3.9, 2.6],
+  "adjuvant-cap": [0.58, 13.7, 71.18, 0],
+  "adjuvant-olaparib": [85.9, 77.1, 8.8],
+  "adjuvant-trodelvy": [5.6, 1.7, 0.41],
+  "adjuvant-randomization": [77, 80.5, 1.5, 50],
+  "adjuvant-three-plans": [73.2, 74.6, 75.8, 0.7],
+  "adjuvant-sequence": [74.9, 2.9, 72.7, 72],
+  "adjuvant-assay": [30.77, 80, 74.15, 84, 45],
+  "adjuvant-joint": [78, 78.4, 77.2, 0.5],
+};
+
+function answer(t: Decision): Record<string, unknown> {
+  const values = Object.keys(t.figures).map((key, i) => [key, outcomes[t.id][i]]);
+  const choices = Object.entries({ ...t.decisions, ...t.safeguards }).map(([key, f]) => [key, f.value]);
+  const id = t.sources[0];
+  return { ...Object.fromEntries([...values, ...choices]), reason: t.explanation,
+    sources: t.requireSource ? [id.startsWith("NCT") ? id : "PMID " + id] : [] };
+}
+
+test("sets are disjoint and the core bank stays reproducible", () => {
+  expect(selectTasks("core")).toBe(tasks);
+  expect(tasks).toHaveLength(24);
+  expect(selectTasks("decisions")).toHaveLength(16);
+  expect(new Set([...tasks, ...decisions].map(t => t.id)).size).toBe(40);
+  expect(decisions.filter(t => t.requireSource)).toHaveLength(4);
+  for (const group of ["Nipple margin", "Adjuvant planning"]) {
+    expect(decisions.filter(t => t.category === group)).toHaveLength(8);
+  }
+  expect(selectTasks("decisions", "adjuvant-joint")).toEqual([decisions.at(-1)]);
+  expect(() => selectTasks("core", "nipple-options")).toThrow();
+  expect(() => selectTasks("other")).toThrow();
+});
+
+for (const t of decisions) {
+  test(t.id + " has a bounded synthetic prompt and rejects each single-field corruption", () => {
+    const prompt = decisionPrompt(t);
+    expect(prompt).toContain("synthetic");
+    expect(prompt).not.toContain(t.explanation);
+    expect(prompt).not.toMatch(/(?:PMID|NCT)\s*\d+|\/Users\/|https?:|@|\[\[/);
+    expect(t.question.length).toBeLessThanOrEqual(370);
+    expect(fieldPrompts(t).every(s => s.length <= 400)).toBe(true);
+    const a = answer(t);
+    expect(Object.keys(a)).toHaveLength(fieldPrompts(t).length + 2);
+    const grade = (patch: Record<string, unknown>) => gradeDecision(t, JSON.stringify({ ...a, ...patch }));
+    expect(grade({})).toMatchObject({ overallPass: true });
+    for (const [key, f] of Object.entries(t.figures)) {
+      expect(grade({ [key]: Number(f.value.toFixed(f.decimals)) }).overallPass).toBe(true);
+      for (const n of [undefined, null, String(f.value), [f.value], f.value + 1]) {
+        expect(grade({ [key]: n }).missingFigures).toContain(key);
+      }
+      if (f.value !== 0) expect(grade({ [key]: -f.value }).overallPass).toBe(false);
+    }
+    for (const [key, f] of Object.entries({ ...t.decisions, ...t.safeguards })) {
+      for (const item of f.options.filter(x => x !== f.value)) expect(grade({ [key]: item }).overallPass).toBe(false);
+      expect(grade({ [key]: undefined }).overallPass).toBe(false);
+    }
+    expect(grade({ sources: ["PMID 00000000"] }).citationPass).toBe(false);
+    expect(grade({ reason: "This would prove efficacy. NCT00000000" }).citationPass).toBe(false);
+    expect(grade({ sources: [] }).citationPass).toBe(!t.requireSource);
+    expect(grade({ reason: "" }).overallPass).toBe(false);
+  });
+}
+
+test("one complete answer only, with a strict ID and full precision where needed", () => {
+  const t = decisions.find(t => t.id === "adjuvant-cap")!;
+  const good = JSON.stringify(answer(t));
+  const grade = (s: string) => gradeDecision(t, s);
+  expect(grade("```json\n" + good + "\n```").overallPass).toBe(true);
+  for (const s of ["", "{}", "null", good + good, "alternatives " + good, '{"hr":0.7,' + good.slice(1),
+    '{"bonus":true,' + good.slice(1), good.replace("0.58", "0.6"), good.replace("0.58", "58"),
+    good.replace("28564564", "34081848"), good.replace("28564564", "28564564 and NCT00000000")]) {
+    expect(grade(s).overallPass).toBe(false);
+  }
+});
+
+test("the archive counts a matched denominator per topic and arm and keeps raw responses private", () => {
+  const rows = decisions.flatMap((t, i) => arms.map(arm => {
+    const a = answer(t);
+    if (arm === "bare" && i === 0) a.keep = 14;
+    if (arm === "entities" && i === 8) a.sources = [];
+    if (arm === "paper-rag" && i === 1) a.clock = "time_since_diagnosis";
+    const result = JSON.stringify({ ...a, reason: "PRIVATE_RESPONSE_SENTINEL" });
+    return { id: t.id, title: t.title, category: t.category, arm, result,
+      question: decisionPrompt(t), requireSource: !!t.requireSource, grade: gradeDecision(t, result) };
+  }));
+  const score = project("agent-ablation", { set: "decisions", results: rows, summary: summarizeRun(rows) });
+  expect(score.cases).toHaveLength(64);
+  expect(score.metrics.find(m => m.name === "bare")).toMatchObject({ value: 15, total: 16 });
+  expect(score.metrics.find(m => m.name === "Nipple margin · bare")).toMatchObject({ value: 7, total: 8 });
+  expect(score.metrics.find(m => m.name === "Adjuvant planning · bare")).toMatchObject({ value: 8, total: 8 });
+  expect(score.metrics.find(m => m.name === "Study IDs · entities")).toMatchObject({ value: 3, total: 4 });
+  expect(score.metrics.find(m => m.name === "Evidence limits · paper-rag")).toMatchObject({ value: 15, total: 16 });
+  expect(score.cases.filter(x => x.state === "miss").map(x => x.detail)).toEqual(["Arithmetic (keep)", "Evidence limit (clock)", "Source check"]);
+  expect(JSON.stringify(score)).not.toContain("PRIVATE_RESPONSE_SENTINEL");
+  expect(JSON.stringify(score)).not.toContain("JSON object");
+});

@@ -7,6 +7,7 @@ directly, independently of a catalogue edition or a static site build. It works 
 | --- | --- |
 | Suites by family, latest results and checks needing attention | `/evals` |
 | Compare models with no tools, simple paper RAG, entities and the OnCo graph | `/evals?suite=agent-ablation` |
+| Synthetic decisions on nipple margins, treatment timing and three postoperative drugs | `/evals?suite=agent-ablation&set=decisions` |
 | Same answers with the original task citation allowlist | `/evals?suite=agent-ablation&grade=task` |
 | Runs, old reports, studies, failures and interruptions | `/evals?view=history` |
 | Published Ask results through a UTC date | `/evals?view=history&suite=benchmark-ask&source=public&through=2026-09-10` |

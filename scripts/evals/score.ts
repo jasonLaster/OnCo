@@ -282,16 +282,46 @@ export function project(id: string, data: unknown): Score {
     if (Array.isArray(r.papers)) a.push(metric("Papers", r.papers.length));
     score.gate = bool(r.accepted);
   } else if (id === "agent-ablation") {
+    const decisions = r.set === "decisions";
     for (const arm of list(s.table)) {
       pair(a, (r.citationPolicy === "task-allowlist" ? "Task allowlist · " : "") + arm.arm, arm.passed, arm.total);
       value(a, arm.arm + " errors", arm.errors);
       value(a, arm.arm + " calls", arm.calls);
+      if (decisions) {
+        value(a, arm.arm + " tool errors", arm.toolErrors);
+        pair(a, "Arithmetic · " + arm.arm, arm.figurePass, arm.total);
+        pair(a, "Decisions · " + arm.arm, arm.caveatPass, arm.total);
+        pair(a, "Evidence limits · " + arm.arm, arm.trapAvoided, arm.total);
+        const studies = list(r.results).filter(x => x.arm === arm.arm && x.requireSource === true);
+        if (studies.length) pair(a, "Study IDs · " + arm.arm,
+          studies.filter(x => !x.error && obj(x.grade).citationPass === true).length, studies.length);
+      }
+    }
+    if (decisions) for (const group of list(s.categories)) {
+      if (group.category !== "Nipple margin" && group.category !== "Adjuvant planning") continue;
+      for (const arm of list(group.table)) pair(a, group.category + " · " + arm.arm, arm.passed, arm.total);
     }
     for (const x of list(r.results)) {
       const grade = obj(x.grade);
       const metrics: Metric[] = [];
       value(metrics, "Tool calls", x.toolCalls);
       if (numeric(x.duration_ms)) metrics.push(metric("Time", x.duration_ms, "ms"));
+      if (decisions) {
+        // These names are fixed by the rubric. Never publish generated explanations,
+        // identifiers from the response, or raw tool output in the public case list.
+        const missed = (key: string) => Array.isArray(grade[key]) ? grade[key].filter(n =>
+          typeof n === "string" && /^[a-zA-Z]{1,32}$/.test(n)).join(", ") : "";
+        const fields = [
+          grade.figurePass === false && "Arithmetic (" + missed("missingFigures") + ")",
+          grade.caveatPass === false && "Decision (" + missed("missingCaveats") + ")",
+          grade.trapAvoided === false && "Evidence limit (" + missed("traps") + ")",
+          grade.citationPass === false && "Source check",
+        ].filter(Boolean);
+        const detail = x.error ? "Invocation failed" : !grade.formatPass ? "Incomplete or malformed response" : fields.join(" · ");
+        const group = [safe(x.category), safe(x.arm)].join(" · ");
+        add({ id: String(x.id), title: safe(x.title), group, state: state(!x.error && !!grade.overallPass), metrics, detail: safe(detail) });
+        continue;
+      }
       add({ id: String(x.id), title: safe(x.question), group: safe(x.arm), state: state(!x.error && !!grade.overallPass), metrics,
         detail: safe(x.error ? "Invocation failed" : Object.keys(grade).filter(k => grade[k] === false && k !== "overallPass").join(" · ")) });
     }

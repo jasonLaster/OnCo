@@ -11,10 +11,25 @@ bun run scripts/eval-agent-ablation/run.ts --limit 1 --model haiku --arms bare,f
 bun run scripts/eval-agent-ablation/run.ts --model sonnet --arms bare,paper-rag,entities,full-graph --concurrency 3
 ```
 
-Choose haiku, sonnet or opus. The default run uses Haiku and all 24 questions
+Choose haiku, sonnet or opus. The default run uses Haiku and the original 24 questions
 in each of the four arms, for 96 independent invocations. A limit takes the
 first N questions in file order. Reduce concurrency on memory-constrained machines.
 The CLI needs the restricted mode and strict MCP flags available in Claude Code 2.1.346.
+
+## Decision scenarios
+
+```sh
+bun run scripts/eval-agent-ablation/run.ts --set decisions --model haiku --concurrency 1
+bun run scripts/eval-agent-ablation/run.ts --set decisions --model sonnet --concurrency 1
+bun run scripts/eval-agent-ablation/run.ts --set decisions --case nipple-calendar --arms bare,full-graph --concurrency 1
+```
+
+Use `--set decisions` for 16 synthetic cases per arm. `--set core` (the default) preserves the original benchmark.
+Run both models at the same clean commit for a paired comparison. A case, limit or arm subset marks a decision
+run as a sample. Each invocation gets a separate Convex record. The [design and sources](../../docs/evals/DECISIONS.md)
+explain the assumptions, scoring and limits. Each complete decision run uses 64 calls to the local Claude CLI.
+
+## Evidence available to each arm
 
 | Arm | Information available |
 | --- | --- |
@@ -36,7 +51,7 @@ and failed patterns. Per-invocation JSONL files record tool calls, including
 rejected requests. A zero call count can mean the model skipped retrieval.
 Check the audit before attributing a difference to an evidence source.
 
-Scores count a pass only when every required figure and caveat is present,
+On the original benchmark, scores count a pass only when every required figure and caveat is present,
 no forbidden pattern appears and any explicit PMIDs and NCTs are on the task's
 corpus-verified allowlist. Unlisted citations fail even if real. Tasks grounded
 only in decision-engine probes have no allowed paper or trial IDs. Run the tests

@@ -5,6 +5,8 @@ import ts from "typescript";
 import { askEval, askEvalNew } from "../../src/data/ask-eval";
 import { benchmark } from "../../src/data/benchmark";
 import { tasks } from "../eval-agent-ablation/tasks";
+import { decisions } from "../eval-agent-ablation/decisions";
+import { fieldPrompts } from "../eval-agent-ablation/decision-grader";
 import { CHECKS } from "../mobile-audit";
 import { questions } from "./claim-search";
 import { unpack, type BlobData, type CatalogEntry } from "./model";
@@ -75,7 +77,12 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
     case "benchmark-ask": case "ask-retrieval-diag":
       return [...questionsFor("Open benchmark", benchmark), ...questionsFor("Natural", askEval), ...questionsFor("Natural · new", askEvalNew)];
     case "agent-ablation":
-      return tasks.map(t => ({ id: t.id, group: t.category, title: t.question, records: t.checks.allowedCitations }));
+      return [
+        ...tasks.map(t => ({ id: t.id, group: t.category, title: t.question, records: t.checks.allowedCitations })),
+        ...decisions.map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
+          records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
+          rubric: fieldPrompts(t).map(field => [field]) })),
+      ];
     case "claim-search":
       return questions.map((title, i) => ({ id: "q" + (i + 1), group: "Queries", title }));
     case "clinical-ask": case "observational-ask": case "safety-ask":

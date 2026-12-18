@@ -1,4 +1,5 @@
 import type { Task, Category } from "./tasks";
+import type { Decision } from "./decisions";
 import { arms, type Arm } from "./mcp-server";
 
 // Verify cited PMIDs and NCTs against either the task allowlist or the full verified corpus registry
@@ -31,7 +32,7 @@ export function gradeAnswer(task: Task, answer: string, verifiedCorpusIds?: Read
 }
 
 export type Result = {
-  arm: Arm; id: string; category: Category; grade: ReturnType<typeof gradeAnswer>; error?: string; toolCalls?: number; toolErrors?: number;
+  arm: Arm; id: string; category: Category | Decision["category"]; grade: ReturnType<typeof gradeAnswer>; error?: string; toolCalls?: number; toolErrors?: number;
 };
 const metrics = ["figurePass", "caveatPass", "trapAvoided", "citationPass", "overallPass"] as const;
 
@@ -79,6 +80,8 @@ export function report(results: Result[], model: string) {
     "## Checks passed",
     md([["Arm", "Tasks", ...metrics, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
       [t.arm, t.total, ...metrics.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
-    "Checks are deterministic text matches against a fixed corpus snapshot. They do not certify clinical correctness.",
+    results.some(r => r.category === "Nipple margin" || r.category === "Adjuvant planning")
+      ? "Synthetic decision scenarios. Checks cover calculations, choices, evidence limits and required identifiers. Explanations need human review. Scores do not validate a treatment plan."
+      : "Checks are deterministic text matches against a fixed corpus snapshot. They do not certify clinical correctness.",
   ].join("\n\n") + "\n";
 }

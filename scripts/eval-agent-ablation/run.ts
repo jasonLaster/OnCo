@@ -8,6 +8,8 @@ import { parseArgs, promisify } from "node:util";
 import { z } from "zod";
 import { arms, type Arm } from "./mcp-server";
 import { tasks, type Task } from "./tasks";
+import { decisions, type Decision } from "./decisions";
+import { decisionPrompt, gradeDecision } from "./decision-grader";
 import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 
 const prompt = "Answer the research question concisely in English. Use the provided evidence tools if available to verify your answer. Distinguish evidence from inference and state uncertainty. Cite only identifiers you can verify. Use PMID or NCT prefixes. Never guess.";
@@ -29,51 +31,67 @@ const response = z.object({
   usage: z.record(z.string(), z.unknown()), num_turns: z.number(), duration_ms: z.number(),
 });
 
-async function runOne(task: Task, arm: Arm, model: string, root: string, out: string) {
+export function selectTasks(set: string, only?: string): (Task | Decision)[] {
+  const bank = set === "decisions" ? decisions : set === "core" ? tasks : undefined;
+  if (!bank) throw Error("Choose --set core or --set decisions");
+  if (only === undefined) return bank;
+  const selected = bank.filter(t => t.id === only);
+  if (!selected.length) throw Error("Unknown case in this question set");
+  return selected;
+}
+
+async function runOne(task: Task | Decision, arm: Arm, model: string, root: string, out: string) {
   const key = arm + "-" + task.id;
   const cwd = join(root, "sandbox", key);
   mkdirSync(cwd, { recursive: true, mode: 0o700 });
   const log = join(out, key + ".jsonl");
-  const base = { id: task.id, category: task.category, arm, model, question: task.question };
+  const question = "figures" in task ? decisionPrompt(task) : task.question;
+  const grade = (answer: string) => "figures" in task ? gradeDecision(task, answer) : gradeAnswer(task, answer);
+  const base = { id: task.id, category: task.category, arm, model, question,
+    title: "figures" in task ? task.title : undefined, requireSource: "figures" in task ? !!task.requireSource : undefined };
   // Local Claude login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
     .map(k => [k, process.env[k]])) as NodeJS.ProcessEnv;
   try {
-    const { stdout } = await execute("claude", cliArgs(arm, model, log, task.question), {
+    const { stdout } = await execute("claude", cliArgs(arm, model, log, question), {
       cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
     });
     const parsed = response.safeParse(JSON.parse(stdout));
     if (!parsed.success) throw new Error("Invalid Claude response");
     const data = parsed.data;
     const audit = existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").map(row => JSON.parse(row)) : [];
-    return { ...base, error: undefined, ...data, grade: gradeAnswer(task, data.result), toolCalls: audit.length,
+    return { ...base, error: undefined, ...data, grade: grade(data.result), toolCalls: audit.length,
       toolErrors: audit.filter(r => r.isError).length, audit: audit.length ? log : null };
   } catch (e) {
     // ChildProcess errors include the full command. Do not copy environment or stderr into reports.
     const code = e && typeof e === "object" && "code" in e ? String(e.code) : "invalid output";
-    return { ...base, toolCalls: undefined, error: "Claude invocation failed (" + code + ")", grade: gradeAnswer(task, "") };
+    return { ...base, toolCalls: undefined, error: "Claude invocation failed (" + code + ")", grade: grade("") };
   }
 }
 
 async function main() {
   const { values: v } = parseArgs({ options: {
+    set: { type: "string", default: "core" }, case: { type: "string" },
     model: { type: "string", default: "haiku" }, arms: { type: "string", default: arms.join(",") },
     limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
   } });
   const model = z.enum(["haiku", "sonnet", "opus"]).parse(v.model);
   const selected = [...new Set(v.arms!.split(",").map(a => z.enum(arms).parse(a)))];
-  const limit = z.coerce.number().int().positive().parse(v.limit ?? tasks.length);
+  const bank = selectTasks(v.set!, v.case);
+  const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);
   const root = mkdtempSync("/tmp/onco-ablation-run-" + Date.now() + "-");
   const out = v.out ? resolve(v.out) : join(root, "output");
   mkdirSync(out, { recursive: true, mode: 0o700 });
-  const jobs = tasks.slice(0, limit).flatMap(task => selected.map(arm => ({ task, arm })));
+  const jobs = bank.slice(0, limit).flatMap(task => selected.map(arm => ({ task, arm })));
   for (const file of ["results.json", "REPORT.md", ...jobs.map(j => j.arm + "-" + j.task.id + ".jsonl")]) {
     if (existsSync(join(out, file))) throw new Error("Output already exists. Choose a fresh --out directory.");
   }
   const { stdout: revision } = await execute("git", ["rev-parse", "HEAD"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
+  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length,
+    citationPolicy: v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
   async function worker() {
     while (next < jobs.length) {
@@ -82,14 +100,14 @@ async function main() {
       const r = results[index] = await runOne(task, arm, model, root, out);
       console.log(arm, task.id, r.error ?? (r.grade.overallPass ? "PASS" : "FAIL"), r.toolCalls ?? 0, "calls");
       const done: Result[] = results.filter(Boolean);
-      writeFileSync(join(out, "results.json"), JSON.stringify({ revision: revision.trim(), model, results: done, summary: summarizeRun(done) }, null, 2) + "\n");
+      const summary = summarizeRun(done);
+      writeFileSync(join(out, "results.json"), JSON.stringify({ ...meta, results: done, summary }, null, 2) + "\n");
       writeFileSync(join(out, "REPORT.md"), report(done, model));
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));
   // Keep sandbox paths out of Convex. The benchmark statements and graded responses are synthetic.
-  recordEval({ revision: revision.trim(), model, results: results.map(r => ({ ...r, audit: undefined })),
-    summary: summarizeRun(results), citationPolicy: "task-allowlist" });
+  recordEval({ ...meta, results: results.map(r => ({ ...r, audit: undefined })), summary: summarizeRun(results) });
   if (results.some(r => r.error)) process.exitCode = 1;
 }
 

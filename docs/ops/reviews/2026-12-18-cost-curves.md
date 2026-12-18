@@ -360,3 +360,27 @@ been made.
 
 **Biggest open opportunity:** unchanged, failed-job dollars (28.8% of the week) and the reasoning evaluation's graph
 copies behind them, which wait on the owner's choice. No new threads were launched.
+
+## Delta, 18 December 12:40 UTC
+
+| Curve | 08:40 run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Hosted Convex calls that succeed (overview, entity search, claim search) | 10 of 10 claim-search calls at 07:40 UTC | 0 of 13 | down: outage |
+| `onco.jlast.io` shell and `/build-id.txt` | 200 | 200, `2b21bf950`, 3 data commits behind `main` | flat |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no traced jobs since 09:20 UTC | flat |
+| `--check` regressions | 4 | the same 4, same values | flat |
+| Full-suite runs | 0 | 0 | at target |
+| Open ops feedback | 2 open, 3 in progress | the same, plus 1 queued offline | up |
+
+**The live Explorer has no data.** The hosted deployment `expert-gazelle-103` answers every public call with a bare
+"Server Error". That includes the overview, entity search, claim search, a function that does not exist and a
+module that does not exist, so the failure is deployment-wide rather than in one function. Its HTTP site answers
+500, and Convex's status page shows no incident. The ops store was last reached at 11:07 UTC, so the outage began
+between 11:07 and 12:08 UTC. The 12:08 run missed it, because `feedback list` quietly falls back to its cached
+copy. No commit landed on `main` and no thread was running in that window. Sent to the coordinator to diagnose and
+restore. It is also in the owner's list in case the deployment needs the owner's account. The feedback item
+(`fb-5b80f777`) is queued until the store answers again.
+
+**Biggest open opportunity:** for now, restoring the hosted deployment, which is every reader's content. After that,
+failed-job dollars (28.8% of the week). The two-hourly live check should call `explorer:overview` as well as fetching
+the build id; that is the proposal in the feedback item. No new threads were launched.

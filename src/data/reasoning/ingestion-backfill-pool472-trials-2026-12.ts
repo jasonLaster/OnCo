@@ -259,6 +259,6 @@ export const pool472 = definePool({
     ["40749900-nausea", "dl", "adverse-event", "dlae",
       `${dl}, nausea of any grade affected 67.3% (68 of 101) at 5.4 mg per kg and 82.0% (41 of 50) at 6.4 mg per kg.`],
     ["40749900-ild", "dl", "adverse-event", "dlae",
-      `${dl}, adjudicated drug-related interstitial lung disease of any grade affected 14.9% (15 of 101) at 5.4 mg per kg and 32.0% (16 of 50) at 6.4 mg per kg.`],
+      `${dl}, adjudicated drug-related interstitial lung disease of any grade affected 14.9% (15 of 101) at 5.4 mg per kg and 32.0% (16 of 50) at 6.4 mg per kg. Most cases were grade 1 or 2. One person at each dose had a fatal case.`],
   ],
 });

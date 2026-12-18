@@ -408,7 +408,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   ["41130252-os-hr-claim", "41130252-os-hr", [
-    stratum("41130252-os-noliver-hr", "Without liver metastases, a co-primary group in STELLAR-303", { subgroup, immature }, "The abstract reports this co-primary estimate from an interim analysis."),
+    stratum("41130252-os-noliver-hr", "Without liver metastases, a co-primary group in STELLAR-303", { immature }, "The abstract reports this co-primary estimate from an interim analysis."),
   ]],
 
   // sclc-treatment

@@ -1428,18 +1428,20 @@ export const parpSelectiveReview: EntityInput[] = [
     "journal": "Journal of Clinical Oncology",
     "year": 2026,
     "authors": "Tung NM, Robson ME, Li T, et al.",
-    "paperType": "translational",
+    "paperType": "nonrandomized-trial",
+    "studyRole": "primary-report",
     "doi": "10.1200/JCO-25-02075",
     "pmid": "41604601",
     "participants": 54,
     "tldr": "Olaparib shrank some metastatic breast cancers with tumour-only BRCA mutations. This does not establish benefit in preventing recurrence after surgery.",
     "summary": "Phase 2 expansion with 24 germline PALB2 and 30 somatic BRCA1/2 participants. The overall population comprised 42 ER-positive/HER2-negative, seven TNBC and five HER2-positive cancers. Participants received single-agent olaparib until progression. Somatic-BRCA activity was clinically meaningful but missed the prespecified response target.",
     "findings": [
-      "Somatic BRCA1/2: 11/30 responses, ORR 36.7% (80% CI 24.7 to 50.0), median PFS 5.5 months (90% CI 2.8 to 8.3), median response duration 11.2 months (90% CI 4.4 to not reached).",
+      "Somatic BRCA1/2: ORR 36.7% (80% CI 24.7 to 50.0), median PFS 5.5 months (90% CI 2.8 to 8.3), median response duration 11.2 months (90% CI 4.4 to not reached).",
       "Germline PALB2: ORR 75% (80% CI 60.2 to 86.3), median PFS 9.4 months (90% CI 8.3 to 13.1)."
     ],
     "whatItMeans": "Metastatic single-arm evidence does not supply a somatic-only adjuvant indication or a personal response probability.",
     "caveats": [
+      "We reviewed the abstract only. The full text was not available to us.",
       "Metastatic single-arm evidence does not supply a somatic-only adjuvant indication or a personal response probability.",
       "Only seven participants overall had TNBC; somatic cohort mixed BRCA1 and BRCA2, 15 each."
     ],

@@ -1,0 +1,3422 @@
+{
+  "41980234": [
+    {
+      "id": "41980234-ndu-os",
+      "cohort": "p471-ndu",
+      "population": "Newly diagnosed unmethylated glioblastoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "endpoint": "Overall survival, median hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "measure": "Hazard ratio for death, regorafenib versus Temozolomide plus radiotherapy",
+      "groups": [
+        {
+          "group": "Regorafenib versus Temozolomide plus radiotherapy",
+          "summary": {
+            "statistic": "median",
+            "value": 1.05
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "Newly diagnosed unmethylated glioblastoma",
+        "containedIn": "p471-agile",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The final analysis did not demonstrate OS improvement in the regorafenib arm in RD nor NDU glioblastoma. Median HRs were 1.05 (NDU), 1.07 (RD), and 1.07 (all) with final probabilities of benefit (HR <1.00) of 0.421 (NDU), 0.312 (RD), and 0.296 (all).",
+        "url": "https://europepmc.org/article/MED/41980234"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Prospective defined sets of subtypes, or arm signatures, were NDU, RD, and all (NDU + RD). As the first investigational arm in GBM AGILE, regorafenib was equally randomized to the control arm. Treatment in the control arm is temozolomide + radiotherapy (in newly diagnosed) or lomustine (in RD). Efficacy was assessed by OS hazard ratio (HR), arm/control, and demonstrated when the Bayesian probability of benefit (HR <1.00) was ≥98%."
+      }
+    },
+    {
+      "id": "41980234-rd-os",
+      "cohort": "p471-rd",
+      "population": "Recurrent glioblastoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "endpoint": "Overall survival, median hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "measure": "Hazard ratio for death, regorafenib versus Lomustine",
+      "groups": [
+        {
+          "group": "Regorafenib versus Lomustine",
+          "summary": {
+            "statistic": "median",
+            "value": 1.07
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "Recurrent glioblastoma",
+        "containedIn": "p471-agile",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The final analysis did not demonstrate OS improvement in the regorafenib arm in RD nor NDU glioblastoma. Median HRs were 1.05 (NDU), 1.07 (RD), and 1.07 (all) with final probabilities of benefit (HR <1.00) of 0.421 (NDU), 0.312 (RD), and 0.296 (all).",
+        "url": "https://europepmc.org/article/MED/41980234"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Prospective defined sets of subtypes, or arm signatures, were NDU, RD, and all (NDU + RD). As the first investigational arm in GBM AGILE, regorafenib was equally randomized to the control arm. Treatment in the control arm is temozolomide + radiotherapy (in newly diagnosed) or lomustine (in RD). Efficacy was assessed by OS hazard ratio (HR), arm/control, and demonstrated when the Bayesian probability of benefit (HR <1.00) was ≥98%."
+      }
+    },
+    {
+      "id": "41980234-agile-os",
+      "cohort": "p471-agile",
+      "population": "GBM AGILE, newly diagnosed unmethylated or recurrent glioblastoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "endpoint": "Overall survival, median hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "measure": "Hazard ratio for death, regorafenib versus Temozolomide with radiotherapy or lomustine according to setting",
+      "groups": [
+        {
+          "group": "Regorafenib versus Temozolomide with radiotherapy or lomustine according to setting",
+          "summary": {
+            "statistic": "median",
+            "value": 1.07
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The final analysis did not demonstrate OS improvement in the regorafenib arm in RD nor NDU glioblastoma. Median HRs were 1.05 (NDU), 1.07 (RD), and 1.07 (all) with final probabilities of benefit (HR <1.00) of 0.421 (NDU), 0.312 (RD), and 0.296 (all).",
+        "url": "https://europepmc.org/article/MED/41980234"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Prospective defined sets of subtypes, or arm signatures, were NDU, RD, and all (NDU + RD). As the first investigational arm in GBM AGILE, regorafenib was equally randomized to the control arm. Treatment in the control arm is temozolomide + radiotherapy (in newly diagnosed) or lomustine (in RD). Efficacy was assessed by OS hazard ratio (HR), arm/control, and demonstrated when the Bayesian probability of benefit (HR <1.00) was ≥98%."
+      }
+    },
+    {
+      "id": "41980234-toxicity",
+      "cohort": "p471-agile",
+      "population": "GBM AGILE, newly diagnosed unmethylated or recurrent glioblastoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "stated-comparison",
+      "endpoint": "Toxicity",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Regorafenib"
+        },
+        {
+          "group": "Temozolomide with radiotherapy or lomustine according to setting"
+        }
+      ],
+      "direction": "Higher with regorafenib",
+      "source": {
+        "section": "abstract",
+        "text": "Regorafenib was associated with increased toxicity relative to control. GBM AGILE did not show superiority of regorafenib over control in RD (lomustine) or NDU (temozolomide + radiotherapy) glioblastoma, yet caused increased toxicities.",
+        "url": "https://europepmc.org/article/MED/41980234"
+      }
+    }
+  ],
+  "41950998": [
+    {
+      "id": "41950998-progression-free-survival-hr",
+      "cohort": "p471-sky",
+      "population": "SKYSCRAPER-02C primary analysis in China, untreated extensive-stage small cell lung cancer without current or previous brain metastases",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "measure": "hazard-ratio",
+      "group": "Tiragolumab with atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo with atezolizumab, carboplatin and etoposide",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.7,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median PFS was 5.6 months (experimental) and 5.4 months (control; unstratified hazard ratio = 0.65, 95% confidence interval: 0.43‒0.97; median follow-up 26.7 months); median OS was 18.7 and 13.5 months, respectively (unstratified hazard ratio 0.89, 95% confidence interval: 0.56‒1.40).",
+        "url": "https://europepmc.org/article/MED/41950998"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Primary end points were investigator-assessed progression-free survival (PFS) and overall survival (OS) in patients without history or presence of brain metastases at baseline (primary analysis set). The primary analysis set comprised 54 patients in the experimental arm and 56 in the control arm."
+      }
+    },
+    {
+      "id": "41950998-progression-free-survival-median",
+      "cohort": "p471-sky",
+      "population": "SKYSCRAPER-02C primary analysis in China, untreated extensive-stage small cell lung cancer without current or previous brain metastases",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Tiragolumab with atezolizumab, carboplatin and etoposide",
+          "median": 5.6,
+          "n": 54
+        },
+        {
+          "group": "Placebo with atezolizumab, carboplatin and etoposide",
+          "median": 5.4,
+          "n": 56
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 26.7,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median PFS was 5.6 months (experimental) and 5.4 months (control; unstratified hazard ratio = 0.65, 95% confidence interval: 0.43‒0.97; median follow-up 26.7 months); median OS was 18.7 and 13.5 months, respectively (unstratified hazard ratio 0.89, 95% confidence interval: 0.56‒1.40).",
+        "url": "https://europepmc.org/article/MED/41950998"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Primary end points were investigator-assessed progression-free survival (PFS) and overall survival (OS) in patients without history or presence of brain metastases at baseline (primary analysis set). The primary analysis set comprised 54 patients in the experimental arm and 56 in the control arm."
+      }
+    },
+    {
+      "id": "41950998-overall-survival-hr",
+      "cohort": "p471-sky",
+      "population": "SKYSCRAPER-02C primary analysis in China, untreated extensive-stage small cell lung cancer without current or previous brain metastases",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "measure": "hazard-ratio",
+      "group": "Tiragolumab with atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo with atezolizumab, carboplatin and etoposide",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "lower": 0.56,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Median PFS was 5.6 months (experimental) and 5.4 months (control; unstratified hazard ratio = 0.65, 95% confidence interval: 0.43‒0.97; median follow-up 26.7 months); median OS was 18.7 and 13.5 months, respectively (unstratified hazard ratio 0.89, 95% confidence interval: 0.56‒1.40).",
+        "url": "https://europepmc.org/article/MED/41950998"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Primary end points were investigator-assessed progression-free survival (PFS) and overall survival (OS) in patients without history or presence of brain metastases at baseline (primary analysis set). The primary analysis set comprised 54 patients in the experimental arm and 56 in the control arm."
+      }
+    },
+    {
+      "id": "41950998-overall-survival-median",
+      "cohort": "p471-sky",
+      "population": "SKYSCRAPER-02C primary analysis in China, untreated extensive-stage small cell lung cancer without current or previous brain metastases",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Tiragolumab with atezolizumab, carboplatin and etoposide",
+          "median": 18.7,
+          "n": 54
+        },
+        {
+          "group": "Placebo with atezolizumab, carboplatin and etoposide",
+          "median": 13.5,
+          "n": 56
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median PFS was 5.6 months (experimental) and 5.4 months (control; unstratified hazard ratio = 0.65, 95% confidence interval: 0.43‒0.97; median follow-up 26.7 months); median OS was 18.7 and 13.5 months, respectively (unstratified hazard ratio 0.89, 95% confidence interval: 0.56‒1.40).",
+        "url": "https://europepmc.org/article/MED/41950998"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Primary end points were investigator-assessed progression-free survival (PFS) and overall survival (OS) in patients without history or presence of brain metastases at baseline (primary analysis set). The primary analysis set comprised 54 patients in the experimental arm and 56 in the control arm."
+      }
+    }
+  ],
+  "41740031": [
+    {
+      "id": "41740031-any",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "At least one adverse event",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 99,
+          "numerator": 76,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "During the treatment period, 76 patients (99%) had at least one adverse event and 29 (38%) had an adverse event of grade 1 or 2.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily. The maximum tolerated dose was 1500 mg twice daily. On the basis of safety, efficacy, and pharmacokinetic data, 2000 mg once daily with food was selected as the recommended phase 2 dose."
+      }
+    },
+    {
+      "id": "41740031-mild",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "A grade 1 or 2 event",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 38,
+          "numerator": 29,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "source": {
+        "section": "abstract",
+        "text": "During the treatment period, 76 patients (99%) had at least one adverse event and 29 (38%) had an adverse event of grade 1 or 2.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-nausea",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Nausea",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 58,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%).",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-vomiting",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Vomiting",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 44,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%).",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-creatinine",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Increased blood creatinine",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 39,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%).",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-fatigue",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Fatigue",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 39,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%).",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-anaemia",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Anaemia",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 36,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%).",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-related",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "A treatment-related event",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 87,
+          "numerator": 67,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events occurred in 67 patients (87%) and those of grade 1 or 2 in 48 (62%); 2 patients (3%) discontinued rezatapopt because of a treatment-related adverse event.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-related-mild",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "A grade 1 or 2 treatment-related event",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 62,
+          "numerator": 48,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events occurred in 67 patients (87%) and those of grade 1 or 2 in 48 (62%); 2 patients (3%) discontinued rezatapopt because of a treatment-related adverse event.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-stop",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation due to a treatment-related event",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 3,
+          "numerator": 2,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events occurred in 67 patients (87%) and those of grade 1 or 2 in 48 (62%); 2 patients (3%) discontinued rezatapopt because of a treatment-related adverse event.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-anaemia-severe",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher anaemia",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 16,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Anemia was the most common adverse event of grade 3 or higher during the treatment period, occurring in 16% of patients.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-orr",
+      "cohort": "p471-pyn",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 20,
+          "denominator": 77
+        }
+      ],
+      "assessment": "Complete or partial response",
+      "source": {
+        "section": "abstract",
+        "text": "The overall response (complete or partial response) was 20% among all patients and 30% among those who had a KRAS wild-type tumor and received a dose of at least 1150 mg once daily.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 77 patients received rezatapopt at one of eight escalating doses: 150 mg, 300 mg, 600 mg, 1150 mg, 1500 mg, 2000 mg, or 2500 mg once daily or 1500 mg twice daily."
+      }
+    },
+    {
+      "id": "41740031-orr-kras",
+      "cohort": "p471-pyn-kras",
+      "population": "PYNNACLE, heavily pretreated locally advanced or metastatic solid tumours with TP53 Y220C",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Rezatapopt",
+          "percent": 30
+        }
+      ],
+      "assessment": "Complete or partial response",
+      "subgroup": {
+        "definition": "Wild-type KRAS receiving at least 1150 mg once daily",
+        "containedIn": "p471-pyn",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The overall response (complete or partial response) was 20% among all patients and 30% among those who had a KRAS wild-type tumor and received a dose of at least 1150 mg once daily.",
+        "url": "https://europepmc.org/article/MED/41740031"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "All patients with a response had a solid tumor that harbored TP53 Y220C and wild-type KRAS."
+      }
+    }
+  ],
+  "41604601": [
+    {
+      "id": "41604601-orr-palb",
+      "cohort": "p471-palb",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 75,
+          "denominator": 24,
+          "confidenceInterval": {
+            "lower": 60.2,
+            "upper": 86.3,
+            "levelPercent": 80
+          }
+        }
+      ],
+      "assessment": "Complete or partial response",
+      "subgroup": {
+        "definition": "germline PALB2 mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with a gPALB2m, the overall response rate (ORR) was 75% (80% CI, 60.2 to 86.3), CBR was 83.3% (90% CI, 65.8 to 94.1), the median PFS was 9.4 months (90% CI, 8.3 to 13.1), and the median DOR was 7.0 months (90% CI, 5.6 to 10.4).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-cbr-palb",
+      "cohort": "p471-palb",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical benefit at 18 weeks",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 83.3,
+          "denominator": 24,
+          "confidenceInterval": {
+            "lower": 65.8,
+            "upper": 94.1,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "assessment": "Clinical benefit at 18 weeks",
+      "subgroup": {
+        "definition": "germline PALB2 mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with a gPALB2m, the overall response rate (ORR) was 75% (80% CI, 60.2 to 86.3), CBR was 83.3% (90% CI, 65.8 to 94.1), the median PFS was 9.4 months (90% CI, 8.3 to 13.1), and the median DOR was 7.0 months (90% CI, 5.6 to 10.4).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Secondary end points include clinical benefit rate (CBR) at 18 weeks, progression-free survival (PFS), duration of response (DOR), and whether among sBRCAm carriers the mutant allele frequency (MAF) is significantly higher in responders than in nonresponders. Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-pfs-palb",
+      "cohort": "p471-palb",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 9.4,
+          "n": 24,
+          "confidenceInterval": {
+            "lower": 8.3,
+            "upper": 13.1,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "germline PALB2 mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with a gPALB2m, the overall response rate (ORR) was 75% (80% CI, 60.2 to 86.3), CBR was 83.3% (90% CI, 65.8 to 94.1), the median PFS was 9.4 months (90% CI, 8.3 to 13.1), and the median DOR was 7.0 months (90% CI, 5.6 to 10.4).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-dor-palb",
+      "cohort": "p471-palb",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 7,
+          "confidenceInterval": {
+            "lower": 5.6,
+            "upper": 10.4,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "germline PALB2 mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with a gPALB2m, the overall response rate (ORR) was 75% (80% CI, 60.2 to 86.3), CBR was 83.3% (90% CI, 65.8 to 94.1), the median PFS was 9.4 months (90% CI, 8.3 to 13.1), and the median DOR was 7.0 months (90% CI, 5.6 to 10.4).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-orr-brca",
+      "cohort": "p471-brca",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 36.7,
+          "denominator": 30,
+          "confidenceInterval": {
+            "lower": 24.7,
+            "upper": 50,
+            "levelPercent": 80
+          }
+        }
+      ],
+      "assessment": "Complete or partial response",
+      "subgroup": {
+        "definition": "somatic BRCA mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with sBRCAm (15 sBRCA1 and 15 sBRCA2), the ORR was 36.7% (80% CI, 24.7 to 50), CBR was 53.3% (90% CI, 37 to 69.1), the median PFS was 5.5 months (90% CI, 2.8 to 8.3), and the median DOR was 11.2 months (90% CI, 4.4 to not reached).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-cbr-brca",
+      "cohort": "p471-brca",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical benefit at 18 weeks",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 53.3,
+          "denominator": 30,
+          "confidenceInterval": {
+            "lower": 37,
+            "upper": 69.1,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "assessment": "Clinical benefit at 18 weeks",
+      "subgroup": {
+        "definition": "somatic BRCA mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with sBRCAm (15 sBRCA1 and 15 sBRCA2), the ORR was 36.7% (80% CI, 24.7 to 50), CBR was 53.3% (90% CI, 37 to 69.1), the median PFS was 5.5 months (90% CI, 2.8 to 8.3), and the median DOR was 11.2 months (90% CI, 4.4 to not reached).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Secondary end points include clinical benefit rate (CBR) at 18 weeks, progression-free survival (PFS), duration of response (DOR), and whether among sBRCAm carriers the mutant allele frequency (MAF) is significantly higher in responders than in nonresponders. Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-pfs-brca",
+      "cohort": "p471-brca",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 5.5,
+          "n": 30,
+          "confidenceInterval": {
+            "lower": 2.8,
+            "upper": 8.3,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "somatic BRCA mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with sBRCAm (15 sBRCA1 and 15 sBRCA2), the ORR was 36.7% (80% CI, 24.7 to 50), CBR was 53.3% (90% CI, 37 to 69.1), the median PFS was 5.5 months (90% CI, 2.8 to 8.3), and the median DOR was 11.2 months (90% CI, 4.4 to not reached).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-dor-brca",
+      "cohort": "p471-brca",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 11.2,
+          "confidenceInterval": {
+            "lower": 4.4,
+            "upper": "not-reached",
+            "levelPercent": 90
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "somatic BRCA mutation",
+        "containedIn": "p471-tbcrc",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among pts with sBRCAm (15 sBRCA1 and 15 sBRCA2), the ORR was 36.7% (80% CI, 24.7 to 50), CBR was 53.3% (90% CI, 37 to 69.1), the median PFS was 5.5 months (90% CI, 2.8 to 8.3), and the median DOR was 11.2 months (90% CI, 4.4 to not reached).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Fifty-four pts with gPALB2m (N = 24) or sBRCAm (N = 30) were enrolled."
+      }
+    },
+    {
+      "id": "41604601-maf",
+      "cohort": "p471-brca",
+      "population": "TBCRC 048 expansion cohorts, measurable metastatic breast cancer of any subtype",
+      "groupBasis": "observed-outcome",
+      "kind": "continuous-summary",
+      "endpoint": "Mean mutant allele frequency by response in somatic BRCA carriers",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "measure": "Mutant allele frequency",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Responders",
+          "summary": {
+            "statistic": "mean",
+            "value": 46
+          }
+        },
+        {
+          "group": "Nonresponders",
+          "summary": {
+            "statistic": "mean",
+            "value": 39
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.7,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among sBRCAm carriers, the mean MAF did not differ significantly between responders (46%) and nonresponders (39%; P = .7).",
+        "url": "https://europepmc.org/article/MED/41604601"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Secondary end points include clinical benefit rate (CBR) at 18 weeks, progression-free survival (PFS), duration of response (DOR), and whether among sBRCAm carriers the mutant allele frequency (MAF) is significantly higher in responders than in nonresponders."
+      }
+    }
+  ],
+  "41539318": [
+    {
+      "id": "41539318-disease-free-survival-hr",
+      "cohort": "p471-arts-mitt",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China, stages II to IIIB",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Aumolertinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.17,
+      "confidenceInterval": {
+        "lower": 0.09,
+        "upper": 0.29,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "reader": "central",
+      "source": {
+        "section": "abstract",
+        "text": "The BICR-assessed disease-free survival was significantly improved in the aumolertinib group compared with the placebo group, with an HR of 0·17 (95% CI 0·09-0·29, p<0·0001).",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 30, 2021, and May 17, 2022, 399 individuals were screened for study eligibility; of these, 214 patients were randomly assigned to receive aumolertinib or placebo (107 in each group). 120 (56%) patients were female, 94 (44%) were male, median age was 59 years (IQR 54-66), and all patients were Chinese. 204 (95%) of 214 patients had received prior adjuvant chemotherapy. One patient in the aumolertinib group and three patients in the placebo group had stage I disease; therefore, 106 patients in the aumolertinib group and 104 in the placebo group were included in the mITT (primary analysis) population."
+      }
+    },
+    {
+      "id": "41539318-disease-free-survival-median",
+      "cohort": "p471-arts-mitt",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China, stages II to IIIB",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "median": "not-reached",
+          "n": 106,
+          "confidenceInterval": {
+            "lower": 29.14,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 19.42,
+          "n": 104,
+          "confidenceInterval": {
+            "lower": 11.24,
+            "upper": 26.22,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat",
+      "reader": "central",
+      "source": {
+        "section": "abstract",
+        "text": "The median disease-free survival per BICR in the aumolertinib group was not reached (95% CI 29·14 to not applicable), whereas it was 19·42 months (11·24-26·22) in the placebo group.",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 30, 2021, and May 17, 2022, 399 individuals were screened for study eligibility; of these, 214 patients were randomly assigned to receive aumolertinib or placebo (107 in each group). 120 (56%) patients were female, 94 (44%) were male, median age was 59 years (IQR 54-66), and all patients were Chinese. 204 (95%) of 214 patients had received prior adjuvant chemotherapy. One patient in the aumolertinib group and three patients in the placebo group had stage I disease; therefore, 106 patients in the aumolertinib group and 104 in the placebo group were included in the mITT (primary analysis) population."
+      }
+    },
+    {
+      "id": "41539318-cpk",
+      "cohort": "p471-arts-safe",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "event-count",
+      "endpoint": "grade 3 to 4 raised creatine phosphokinase",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "events": 7
+        },
+        {
+          "group": "Placebo",
+          "events": 0
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events in the aumolertinib group versus the placebo group were increased blood creatine phosphokinase (seven [7%] vs none), prolonged electrocardiogram QT interval (three [3%] vs three [3%]), hypertension (one [1%] vs five [5%]), and pneumonia (two [2%] vs three [3%]).",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Safety was assessed in all patients who received at least one dose of study treatment."
+      }
+    },
+    {
+      "id": "41539318-qt",
+      "cohort": "p471-arts-safe",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "grade 3 to 4 QT interval prolongation",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 3,
+          "numerator": 3
+        },
+        {
+          "group": "Placebo",
+          "percent": 3,
+          "numerator": 3
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events in the aumolertinib group versus the placebo group were increased blood creatine phosphokinase (seven [7%] vs none), prolonged electrocardiogram QT interval (three [3%] vs three [3%]), hypertension (one [1%] vs five [5%]), and pneumonia (two [2%] vs three [3%]).",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Safety was assessed in all patients who received at least one dose of study treatment."
+      }
+    },
+    {
+      "id": "41539318-ht",
+      "cohort": "p471-arts-safe",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "grade 3 to 4 hypertension",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 1,
+          "numerator": 1
+        },
+        {
+          "group": "Placebo",
+          "percent": 5,
+          "numerator": 5
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events in the aumolertinib group versus the placebo group were increased blood creatine phosphokinase (seven [7%] vs none), prolonged electrocardiogram QT interval (three [3%] vs three [3%]), hypertension (one [1%] vs five [5%]), and pneumonia (two [2%] vs three [3%]).",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Safety was assessed in all patients who received at least one dose of study treatment."
+      }
+    },
+    {
+      "id": "41539318-pneumonia",
+      "cohort": "p471-arts-safe",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "grade 3 to 4 pneumonia",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 2,
+          "numerator": 2
+        },
+        {
+          "group": "Placebo",
+          "percent": 3,
+          "numerator": 3
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events in the aumolertinib group versus the placebo group were increased blood creatine phosphokinase (seven [7%] vs none), prolonged electrocardiogram QT interval (three [3%] vs three [3%]), hypertension (one [1%] vs five [5%]), and pneumonia (two [2%] vs three [3%]).",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Safety was assessed in all patients who received at least one dose of study treatment."
+      }
+    },
+    {
+      "id": "41539318-serious",
+      "cohort": "p471-arts-safe",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "serious treatment-related adverse events",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 1,
+          "numerator": 1
+        },
+        {
+          "group": "Placebo",
+          "percent": 3,
+          "numerator": 3
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related serious adverse events occurred in one (1%) patient receiving aumolertinib and three (3%) patients receiving placebo.",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Safety was assessed in all patients who received at least one dose of study treatment."
+      }
+    },
+    {
+      "id": "41539318-deaths",
+      "cohort": "p471-arts-safe",
+      "population": "ARTS, completely resected EGFR-mutated non-small-cell lung cancer after standard adjuvant therapy in China",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Both arms",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "No treatment-related deaths occurred and no new safety signals were identified for aumolertinib.",
+        "url": "https://europepmc.org/article/MED/41539318"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Safety was assessed in all patients who received at least one dose of study treatment."
+      }
+    }
+  ],
+  "41422862": [
+    {
+      "id": "41422862-overall-survival-hr",
+      "cohort": "p471-cap",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "measure": "hazard-ratio",
+      "group": "Capivasertib with paclitaxel",
+      "referenceGroup": "Placebo with paclitaxel",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "lower": 0.78,
+        "upper": 1.08,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.3239,
+        "relation": "equal"
+      },
+      "nAnalysed": 812,
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At final analysis [data cut-off (DCO) 18 March 2024], the median OS for the overall population was 17.7 and 18.0 months with capivasertib-paclitaxel and placebo-paclitaxel, respectively [hazard ratio (HR) 0.92, 95% confidence interval (CI) 0.78-1.08, P = 0.3239] and for patients with PIK3CA/AKT1/PTEN-altered tumours, it was 20.4 months in both arms (HR 1.05, 95% CI 0.77-1.43, P = 0.7602).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-overall-survival-median",
+      "cohort": "p471-cap",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Capivasertib with paclitaxel",
+          "median": 17.7
+        },
+        {
+          "group": "Placebo with paclitaxel",
+          "median": 18
+        }
+      ],
+      "nAnalysed": 812,
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At final analysis [data cut-off (DCO) 18 March 2024], the median OS for the overall population was 17.7 and 18.0 months with capivasertib-paclitaxel and placebo-paclitaxel, respectively [hazard ratio (HR) 0.92, 95% confidence interval (CI) 0.78-1.08, P = 0.3239] and for patients with PIK3CA/AKT1/PTEN-altered tumours, it was 20.4 months in both arms (HR 1.05, 95% CI 0.77-1.43, P = 0.7602).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-progression-free-survival-hr",
+      "cohort": "p471-cap",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "Capivasertib with paclitaxel",
+      "referenceGroup": "Placebo with paclitaxel",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "lower": 0.61,
+        "upper": 0.84,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 812,
+      "source": {
+        "section": "abstract",
+        "text": "At PFS DCO (25 May 2022), the median PFS in the overall population numerically favoured capivasertib-paclitaxel (5.6 versus 5.1 months placebo-paclitaxel; HR 0.72, 95% CI 0.61-0.84); this was also the case in patients with PIK3CA/AKT1/PTEN-altered tumours (7.5 versus 5.6 months placebo-paclitaxel; HR 0.70, 95% CI 0.52-0.95).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-progression-free-survival-median",
+      "cohort": "p471-cap",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Capivasertib with paclitaxel",
+          "median": 5.6
+        },
+        {
+          "group": "Placebo with paclitaxel",
+          "median": 5.1
+        }
+      ],
+      "nAnalysed": 812,
+      "source": {
+        "section": "abstract",
+        "text": "At PFS DCO (25 May 2022), the median PFS in the overall population numerically favoured capivasertib-paclitaxel (5.6 versus 5.1 months placebo-paclitaxel; HR 0.72, 95% CI 0.61-0.84); this was also the case in patients with PIK3CA/AKT1/PTEN-altered tumours (7.5 versus 5.6 months placebo-paclitaxel; HR 0.70, 95% CI 0.52-0.95).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-overall-survival-hr-altered",
+      "cohort": "p471-cap-alt",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer with PIK3CA, AKT1 or PTEN alterations",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "measure": "hazard-ratio",
+      "group": "Capivasertib with paclitaxel",
+      "referenceGroup": "Placebo with paclitaxel",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 1.43,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.7602,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "PIK3CA/AKT1/PTEN-altered tumours",
+        "containedIn": "p471-cap",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At final analysis [data cut-off (DCO) 18 March 2024], the median OS for the overall population was 17.7 and 18.0 months with capivasertib-paclitaxel and placebo-paclitaxel, respectively [hazard ratio (HR) 0.92, 95% confidence interval (CI) 0.78-1.08, P = 0.3239] and for patients with PIK3CA/AKT1/PTEN-altered tumours, it was 20.4 months in both arms (HR 1.05, 95% CI 0.77-1.43, P = 0.7602).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-overall-survival-median-altered",
+      "cohort": "p471-cap-alt",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer with PIK3CA, AKT1 or PTEN alterations",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Capivasertib with paclitaxel",
+          "median": 20.4
+        },
+        {
+          "group": "Placebo with paclitaxel",
+          "median": 20.4
+        }
+      ],
+      "subgroup": {
+        "definition": "PIK3CA/AKT1/PTEN-altered tumours",
+        "containedIn": "p471-cap",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At final analysis [data cut-off (DCO) 18 March 2024], the median OS for the overall population was 17.7 and 18.0 months with capivasertib-paclitaxel and placebo-paclitaxel, respectively [hazard ratio (HR) 0.92, 95% confidence interval (CI) 0.78-1.08, P = 0.3239] and for patients with PIK3CA/AKT1/PTEN-altered tumours, it was 20.4 months in both arms (HR 1.05, 95% CI 0.77-1.43, P = 0.7602).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-progression-free-survival-hr-altered",
+      "cohort": "p471-cap-alt",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer with PIK3CA, AKT1 or PTEN alterations",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "Capivasertib with paclitaxel",
+      "referenceGroup": "Placebo with paclitaxel",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "lower": 0.52,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "PIK3CA/AKT1/PTEN-altered tumours",
+        "containedIn": "p471-cap",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At PFS DCO (25 May 2022), the median PFS in the overall population numerically favoured capivasertib-paclitaxel (5.6 versus 5.1 months placebo-paclitaxel; HR 0.72, 95% CI 0.61-0.84); this was also the case in patients with PIK3CA/AKT1/PTEN-altered tumours (7.5 versus 5.6 months placebo-paclitaxel; HR 0.70, 95% CI 0.52-0.95).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-progression-free-survival-median-altered",
+      "cohort": "p471-cap-alt",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer with PIK3CA, AKT1 or PTEN alterations",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Capivasertib with paclitaxel",
+          "median": 7.5
+        },
+        {
+          "group": "Placebo with paclitaxel",
+          "median": 5.6
+        }
+      ],
+      "subgroup": {
+        "definition": "PIK3CA/AKT1/PTEN-altered tumours",
+        "containedIn": "p471-cap",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At PFS DCO (25 May 2022), the median PFS in the overall population numerically favoured capivasertib-paclitaxel (5.6 versus 5.1 months placebo-paclitaxel; HR 0.72, 95% CI 0.61-0.84); this was also the case in patients with PIK3CA/AKT1/PTEN-altered tumours (7.5 versus 5.6 months placebo-paclitaxel; HR 0.70, 95% CI 0.52-0.95).",
+        "url": "https://europepmc.org/article/MED/41422862"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "PIK3CA/AKT1/PTEN alterations were analysed by retrospective central molecular testing. Dual primary endpoints were OS in the overall population and in patients with PIK3CA/AKT1/PTEN-altered tumours; investigator-assessed PFS was a key secondary endpoint. From July 2019 to February 2022, 812 patients were randomised; 30.7% of patients had PIK3CA/AKT1/PTEN tumour alterations."
+      }
+    },
+    {
+      "id": "41422862-diarrhoea",
+      "cohort": "p471-cap",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher diarrhoea",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Capivasertib with paclitaxel",
+          "percent": 12.7
+        },
+        {
+          "group": "Placebo with paclitaxel",
+          "percent": 0.7
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most frequent adverse event (AE) of grade ≥3 was diarrhoea [12.7% versus 0.7% placebo-paclitaxel (overall population)].",
+        "url": "https://europepmc.org/article/MED/41422862"
+      }
+    },
+    {
+      "id": "41422862-stop",
+      "cohort": "p471-cap",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation of capivasertib or placebo due to adverse events",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Capivasertib with paclitaxel",
+          "percent": 8.5
+        },
+        {
+          "group": "Placebo with paclitaxel",
+          "percent": 4.9
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "Capivasertib was discontinued due to AEs in 8.5% of patients (4.9% placebo-paclitaxel; overall population); AEs led to death in 4.2% of all patients.",
+        "url": "https://europepmc.org/article/MED/41422862"
+      }
+    },
+    {
+      "id": "41422862-deaths",
+      "cohort": "p471-cap",
+      "population": "CAPItello-290, previously untreated metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to death",
+      "endpointType": "safety",
+      "assessment": "All patients, both groups combined",
+      "groups": [
+        {
+          "group": "Both arms",
+          "percent": 4.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Capivasertib was discontinued due to AEs in 8.5% of patients (4.9% placebo-paclitaxel; overall population); AEs led to death in 4.2% of all patients.",
+        "url": "https://europepmc.org/article/MED/41422862"
+      }
+    }
+  ],
+  "41385349": [
+    {
+      "id": "41385349-iib-rates",
+      "cohort": "p471-wis",
+      "population": "WISDOM, women aged 40 to 74 without previous breast cancer, ductal carcinoma in situ or preventive bilateral mastectomy",
+      "groupBasis": "assigned-strategy",
+      "kind": "incidence-rate",
+      "endpoint": "Stage IIB or higher breast cancers",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Risk-based screening",
+          "rate": 30,
+          "confidenceInterval": {
+            "lower": 16.3,
+            "upper": 43.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Annual screening",
+          "rate": 48,
+          "confidenceInterval": {
+            "lower": 30.1,
+            "upper": 65.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.1,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The rate of stage ≥IIB cancers was noninferior in the risk-based compared with the annual group (risk-based: 30.0 [95% CI, 16.3-43.8] vs annual: 48.0 [95% CI, 30.1-65.5] per 100 000 person-years; rate difference, -18.0 per 100 000 person-years [95% CI, -40.2 to 4.1]).",
+        "url": "https://europepmc.org/article/MED/41385349"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Parallel-group, pragmatic, multicenter randomized clinical trial comparing risk-based (n = 14 212) with annual (n = 14 160) breast cancer screening. Women aged 40 to 74 years without prior diagnoses of breast cancer or ductal carcinoma in situ, or prophylactic bilateral mastectomy, were recruited from all 50 US states from September 2016 to February 2023, with follow-up through September 5, 2025 (median follow-up, 5.1 years)."
+      }
+    },
+    {
+      "id": "41385349-stage-diff",
+      "cohort": "p471-wis",
+      "population": "WISDOM, women aged 40 to 74 without previous breast cancer, ductal carcinoma in situ or preventive bilateral mastectomy",
+      "groupBasis": "assigned-strategy",
+      "kind": "continuous-summary",
+      "endpoint": "Stage IIB or higher cancers rate difference",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "measure": "Rate difference",
+      "measureUnit": "per 100,000 person-years",
+      "difference": {
+        "value": -18,
+        "comparison": "Risk-based minus annual screening",
+        "confidenceInterval": {
+          "lower": -40.2,
+          "upper": 4.1,
+          "levelPercent": 95
+        }
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 5.1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The rate of stage ≥IIB cancers was noninferior in the risk-based compared with the annual group (risk-based: 30.0 [95% CI, 16.3-43.8] vs annual: 48.0 [95% CI, 30.1-65.5] per 100 000 person-years; rate difference, -18.0 per 100 000 person-years [95% CI, -40.2 to 4.1]).",
+        "url": "https://europepmc.org/article/MED/41385349"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Parallel-group, pragmatic, multicenter randomized clinical trial comparing risk-based (n = 14 212) with annual (n = 14 160) breast cancer screening. Women aged 40 to 74 years without prior diagnoses of breast cancer or ductal carcinoma in situ, or prophylactic bilateral mastectomy, were recruited from all 50 US states from September 2016 to February 2023, with follow-up through September 5, 2025 (median follow-up, 5.1 years)."
+      }
+    },
+    {
+      "id": "41385349-breast-diff",
+      "cohort": "p471-wis",
+      "population": "WISDOM, women aged 40 to 74 without previous breast cancer, ductal carcinoma in situ or preventive bilateral mastectomy",
+      "groupBasis": "assigned-strategy",
+      "kind": "continuous-summary",
+      "endpoint": "Breast biopsies rate difference",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "measure": "Rate difference",
+      "measureUnit": "per 100,000 person-years",
+      "difference": {
+        "value": 98.7,
+        "comparison": "Risk-based minus annual screening",
+        "confidenceInterval": {
+          "lower": -17.9,
+          "upper": 215.3,
+          "levelPercent": 95
+        }
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 5.1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The rate of breast biopsies was not lower in the risk-based group (rate difference, 98.7 per 100 000 person-years [95% CI, -17.9 to 215.3]) despite fewer mammograms (rate difference, -3835.9 [95% CI, -4516.8 to -3154.9]).",
+        "url": "https://europepmc.org/article/MED/41385349"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Parallel-group, pragmatic, multicenter randomized clinical trial comparing risk-based (n = 14 212) with annual (n = 14 160) breast cancer screening. Women aged 40 to 74 years without prior diagnoses of breast cancer or ductal carcinoma in situ, or prophylactic bilateral mastectomy, were recruited from all 50 US states from September 2016 to February 2023, with follow-up through September 5, 2025 (median follow-up, 5.1 years)."
+      }
+    },
+    {
+      "id": "41385349-mammograms-diff",
+      "cohort": "p471-wis",
+      "population": "WISDOM, women aged 40 to 74 without previous breast cancer, ductal carcinoma in situ or preventive bilateral mastectomy",
+      "groupBasis": "assigned-strategy",
+      "kind": "continuous-summary",
+      "endpoint": "Mammograms rate difference",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "measure": "Rate difference",
+      "difference": {
+        "value": -3835.9,
+        "comparison": "Risk-based minus annual screening",
+        "confidenceInterval": {
+          "lower": -4516.8,
+          "upper": -3154.9,
+          "levelPercent": 95
+        }
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 5.1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The rate of breast biopsies was not lower in the risk-based group (rate difference, 98.7 per 100 000 person-years [95% CI, -17.9 to 215.3]) despite fewer mammograms (rate difference, -3835.9 [95% CI, -4516.8 to -3154.9]).",
+        "url": "https://europepmc.org/article/MED/41385349"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Parallel-group, pragmatic, multicenter randomized clinical trial comparing risk-based (n = 14 212) with annual (n = 14 160) breast cancer screening. Women aged 40 to 74 years without prior diagnoses of breast cancer or ductal carcinoma in situ, or prophylactic bilateral mastectomy, were recruited from all 50 US states from September 2016 to February 2023, with follow-up through September 5, 2025 (median follow-up, 5.1 years)."
+      }
+    },
+    {
+      "id": "41385349-preference",
+      "cohort": "p471-wis-obs",
+      "population": "WISDOM observational cohort who declined randomisation",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Preference for risk-based screening",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "assessment": "Choice of screening strategy",
+      "groups": [
+        {
+          "group": "Observational cohort",
+          "percent": 89,
+          "numerator": 15980,
+          "denominator": 18031
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "In the observational cohort, 89% of participants (15 980/18 031) chose risk based.",
+        "url": "https://europepmc.org/article/MED/41385349"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Women who declined randomization were enrolled in an observational cohort."
+      }
+    }
+  ],
+  "41360064": [
+    {
+      "id": "41360064-progression-free-survival-hr",
+      "cohort": "p471-mind",
+      "population": "inMIND, relapsed or refractory follicular lymphoma after at least one line of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Tafasitamab with lenalidomide and rituximab",
+      "referenceGroup": "Placebo with lenalidomide and rituximab",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "lower": 0.32,
+        "upper": 0.58,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 548,
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "The addition of tafasitamab to lenalidomide and rituximab resulted in significantly lower risk of progression, relapse, or death versus placebo (median progression-free survival by investigator 22·4 months [95% CI 19·2 to not evaluable] in the tafasitamab group vs 13·9 months [11·5-16·4] in the placebo group; hazard ratio 0·43 [95% CI 0·32-0·58]; p<0·0001) in the planned primary analysis.",
+        "url": "https://europepmc.org/article/MED/41360064"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275)."
+      }
+    },
+    {
+      "id": "41360064-progression-free-survival-median",
+      "cohort": "p471-mind",
+      "population": "inMIND, relapsed or refractory follicular lymphoma after at least one line of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Tafasitamab with lenalidomide and rituximab",
+          "median": 22.4,
+          "n": 273,
+          "confidenceInterval": {
+            "lower": 19.2,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "median": 13.9,
+          "n": 275,
+          "confidenceInterval": {
+            "lower": 11.5,
+            "upper": 16.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "The addition of tafasitamab to lenalidomide and rituximab resulted in significantly lower risk of progression, relapse, or death versus placebo (median progression-free survival by investigator 22·4 months [95% CI 19·2 to not evaluable] in the tafasitamab group vs 13·9 months [11·5-16·4] in the placebo group; hazard ratio 0·43 [95% CI 0·32-0·58]; p<0·0001) in the planned primary analysis.",
+        "url": "https://europepmc.org/article/MED/41360064"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275)."
+      }
+    },
+    {
+      "id": "41360064-any",
+      "cohort": "p471-mind-safe",
+      "population": "inMIND, relapsed or refractory follicular lymphoma after at least one line of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "At least one adverse event",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tafasitamab with lenalidomide and rituximab",
+          "percent": 99,
+          "numerator": 272,
+          "denominator": 274
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 99,
+          "numerator": 270,
+          "denominator": 272
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275).",
+        "note": "The abstract does not explain why the tafasitamab safety denominator exceeds the number assigned to that arm. These are descriptive rates."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events were reported in 272 (99%) of 274 patients in the tafasitamab group and 270 (99%) of 272 patients in the placebo group.",
+        "url": "https://europepmc.org/article/MED/41360064"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275)."
+      }
+    },
+    {
+      "id": "41360064-neutropenia",
+      "cohort": "p471-mind-safe",
+      "population": "inMIND, relapsed or refractory follicular lymphoma after at least one line of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Neutropenia",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tafasitamab with lenalidomide and rituximab",
+          "percent": 49,
+          "numerator": 133,
+          "denominator": 274
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 45,
+          "numerator": 123,
+          "denominator": 272
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275).",
+        "note": "The abstract does not explain why the tafasitamab safety denominator exceeds the number assigned to that arm. These are descriptive rates."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events were reported in 272 (99%) of 274 patients in the tafasitamab group and 270 (99%) of 272 patients in the placebo group. Most common adverse events occurring in either the tafasitamab group or placebo group were neutropenia (133 [49%] vs 123 [45%]) and diarrhoea (103 [38%] vs 77 [28%]).",
+        "url": "https://europepmc.org/article/MED/41360064"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275)."
+      }
+    },
+    {
+      "id": "41360064-diarrhoea",
+      "cohort": "p471-mind-safe",
+      "population": "inMIND, relapsed or refractory follicular lymphoma after at least one line of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Diarrhoea",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tafasitamab with lenalidomide and rituximab",
+          "percent": 38,
+          "numerator": 103,
+          "denominator": 274
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 28,
+          "numerator": 77,
+          "denominator": 272
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275).",
+        "note": "The abstract does not explain why the tafasitamab safety denominator exceeds the number assigned to that arm. These are descriptive rates."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events were reported in 272 (99%) of 274 patients in the tafasitamab group and 270 (99%) of 272 patients in the placebo group. Most common adverse events occurring in either the tafasitamab group or placebo group were neutropenia (133 [49%] vs 123 [45%]) and diarrhoea (103 [38%] vs 77 [28%]).",
+        "url": "https://europepmc.org/article/MED/41360064"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275)."
+      }
+    },
+    {
+      "id": "41360064-fatal",
+      "cohort": "p471-mind-safe",
+      "population": "inMIND, relapsed or refractory follicular lymphoma after at least one line of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "kind": "event-count",
+      "endpoint": "Fatal treatment-related adverse events",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tafasitamab with lenalidomide and rituximab",
+          "events": 0
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "events": 2
+        }
+      ],
+      "analysisSet": "safety",
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275).",
+        "note": "The abstract does not explain why the tafasitamab safety denominator exceeds the number assigned to that arm. These are descriptive rates."
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events were reported in 272 (99%) of 274 patients in the tafasitamab group and 270 (99%) of 272 patients in the placebo group. Most common adverse events occurring in either the tafasitamab group or placebo group were neutropenia (133 [49%] vs 123 [45%]) and diarrhoea (103 [38%] vs 77 [28%]). There were no deaths due to treatment-related adverse events in the tafasitamab group; two (1%) patients had fatal adverse events related to treatment in the placebo group.",
+        "url": "https://europepmc.org/article/MED/41360064"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between April 16, 2021, and Aug 10, 2023, a total of 817 patients were assessed for eligibility; 548 patients with relapsed or refractory follicular lymphoma were enrolled and randomly assigned to treatment with either tafasitamab (n=273) or placebo (n=275)."
+      }
+    }
+  ],
+  "41344593": [
+    {
+      "id": "41344593-overall-survival-hr",
+      "cohort": "p471-rat",
+      "population": "RATIONALE-315, resectable stage II to IIIA non-small-cell lung cancer in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "Perioperative tislelizumab with neoadjuvant chemotherapy",
+      "referenceGroup": "Perioperative placebo with neoadjuvant chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 0.93,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal"
+      },
+      "nAnalysed": 453,
+      "followUp": {
+        "statistic": "median",
+        "value": 38.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the final analysis (median study follow-up of 38.5 months), patients in the tislelizumab group experienced statistically significantly improved OS versus those in the placebo group {hazard ratio (HR) 0.65 [95% confidence interval (CI) 0.45-0.93]; P = 0.009}.",
+        "url": "https://europepmc.org/article/MED/41344593"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 453 patients were randomized (226 to tislelizumab and 227 to placebo)."
+      }
+    },
+    {
+      "id": "41344593-overall-survival-median",
+      "cohort": "p471-rat",
+      "population": "RATIONALE-315, resectable stage II to IIIA non-small-cell lung cancer in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Perioperative tislelizumab with neoadjuvant chemotherapy",
+          "median": "not-reached",
+          "n": 226
+        },
+        {
+          "group": "Perioperative placebo with neoadjuvant chemotherapy",
+          "median": "not-reached",
+          "n": 227
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 38.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median OS was not reached in either group.",
+        "url": "https://europepmc.org/article/MED/41344593"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 453 patients were randomized (226 to tislelizumab and 227 to placebo). At the final analysis (median study follow-up of 38.5 months), patients in the tislelizumab group experienced statistically significantly improved OS versus those in the placebo group {hazard ratio (HR) 0.65 [95% confidence interval (CI) 0.45-0.93]; P = 0.009}."
+      }
+    },
+    {
+      "id": "41344593-os-36",
+      "cohort": "p471-rat",
+      "population": "RATIONALE-315, resectable stage II to IIIA non-small-cell lung cancer in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 36 months",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Perioperative tislelizumab with neoadjuvant chemotherapy",
+          "n": 226,
+          "percent": 79.3
+        },
+        {
+          "group": "Perioperative placebo with neoadjuvant chemotherapy",
+          "n": 227,
+          "percent": 69.3
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 38.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The 36-month OS rate was 79.3% in the tislelizumab group versus 69.3% in the placebo group.",
+        "url": "https://europepmc.org/article/MED/41344593"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 453 patients were randomized (226 to tislelizumab and 227 to placebo). At the final analysis (median study follow-up of 38.5 months), patients in the tislelizumab group experienced statistically significantly improved OS versus those in the placebo group {hazard ratio (HR) 0.65 [95% confidence interval (CI) 0.45-0.93]; P = 0.009}."
+      }
+    },
+    {
+      "id": "41344593-event-free-survival-hr",
+      "cohort": "p471-rat",
+      "population": "RATIONALE-315, resectable stage II to IIIA non-small-cell lung cancer in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Event-free survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "measure": "hazard-ratio",
+      "group": "Perioperative tislelizumab with neoadjuvant chemotherapy",
+      "referenceGroup": "Perioperative placebo with neoadjuvant chemotherapy",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 0.79,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 453,
+      "followUp": {
+        "statistic": "median",
+        "value": 38.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median EFS was not reached in the tislelizumab group versus 30.6 months in the placebo group [HR 0.58 (95% CI 0.43-0.79)].",
+        "url": "https://europepmc.org/article/MED/41344593"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 453 patients were randomized (226 to tislelizumab and 227 to placebo). At the final analysis (median study follow-up of 38.5 months), patients in the tislelizumab group experienced statistically significantly improved OS versus those in the placebo group {hazard ratio (HR) 0.65 [95% confidence interval (CI) 0.45-0.93]; P = 0.009}."
+      }
+    },
+    {
+      "id": "41344593-event-free-survival-median",
+      "cohort": "p471-rat",
+      "population": "RATIONALE-315, resectable stage II to IIIA non-small-cell lung cancer in China",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Perioperative tislelizumab with neoadjuvant chemotherapy",
+          "median": "not-reached",
+          "n": 226
+        },
+        {
+          "group": "Perioperative placebo with neoadjuvant chemotherapy",
+          "median": 30.6,
+          "n": 227
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 38.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median EFS was not reached in the tislelizumab group versus 30.6 months in the placebo group [HR 0.58 (95% CI 0.43-0.79)].",
+        "url": "https://europepmc.org/article/MED/41344593"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 453 patients were randomized (226 to tislelizumab and 227 to placebo). At the final analysis (median study follow-up of 38.5 months), patients in the tislelizumab group experienced statistically significantly improved OS versus those in the placebo group {hazard ratio (HR) 0.65 [95% confidence interval (CI) 0.45-0.93]; P = 0.009}."
+      }
+    }
+  ],
+  "41325755": [
+    {
+      "id": "41325755-dlt",
+      "cohort": "p471-gle-one",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "endpoint": "Dose-limiting toxicity in phase 1, grade 3 pneumonitis",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Highest dose of glecirasib and sitneprotafib",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Phase 1 concluded with one dose-limiting toxicity (DLT; grade 3 pneumonitis) at the highest dose level (glecirasib 800 mg plus sitneprotafib 3 mg once daily, 1 week on and 1 week off); no DLTs were observed at other dose levels.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In phase 1, the primary endpoint was safety assessed by investigators according to the National Cancer Institute Common Terminology Criteria for Adverse Events (version 5.0) from first treatment dose to 30 days after the last dose of both agents."
+      }
+    },
+    {
+      "id": "41325755-all-stop",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation for any reason",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 62,
+          "numerator": 106,
+          "denominator": 171
+        }
+      ],
+      "assessment": "By the August 2024 cutoff",
+      "followUp": {
+        "statistic": "median",
+        "value": 14.5,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At data cutoff on Aug 20, 2024, the median follow-up duration was 14·5 months (IQR 11·9-17·1), and 106 (62%) patients had discontinued treatment.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-any",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "a treatment-related adverse event",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 98,
+          "numerator": 167,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Across phase 1 and 2a, 167 patients (98%) had at least one treatment-related adverse event, which were grade 3-4 in 78 (46%) patients.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-severe",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "a grade 3 to 4 treatment-related adverse event",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 46,
+          "numerator": 78,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Across phase 1 and 2a, 167 patients (98%) had at least one treatment-related adverse event, which were grade 3-4 in 78 (46%) patients.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-anaemia",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related anaemia",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 61,
+          "numerator": 105,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-tg",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related raised triglycerides",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 60,
+          "numerator": 103,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-ast",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related raised aspartate aminotransferase",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 56,
+          "numerator": 95,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-alt",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related raised alanine aminotransferase",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 49,
+          "numerator": 83,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-bilirubin",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related raised bilirubin",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 46,
+          "numerator": 78,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-oedema",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related oedema",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 36,
+          "numerator": 62,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-cpk",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related raised creatine phosphokinase",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 35,
+          "numerator": 60,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-neutropenia",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related neutropenia",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 32,
+          "numerator": 54,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-wbc",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related a decreased white blood cell count",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 29,
+          "numerator": 50,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-weight",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related weight gain",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 26,
+          "numerator": 44,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related adverse events (occurring in ≥20% of all 171 patients) were anaemia (105 [61%]), hypertriglyceridaemia (103 [60%]), increased aspartate aminotransferase (95 [56%]), increased alanine aminotransferase (83 [49%]), increased blood bilirubin (78 [46%]), oedema (62 [36%]), increased blood creatine phosphokinase (60 [35%]), neutropenia (54 [32%]), decreased white blood cell count (50 [29%]), and increased bodyweight (44 [26%]).",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-stop",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "treatment discontinuation due to a treatment-related adverse event",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 2,
+          "numerator": 3,
+          "denominator": 171
+        }
+      ],
+      "assessment": "Treatment-related events across both phases",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Three (2%) patients discontinued glecirasib and sitneprotafib due to treatment-related adverse events.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-fatal",
+      "cohort": "p471-gle",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "endpoint": "Grade 5 treatment-related events",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "events": 0
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 171,
+      "source": {
+        "section": "abstract",
+        "text": "No grade 5 treatment-related adverse event was reported.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between May 7, 2022, and Aug 20, 2024, a total of 194 patients with advanced solid tumours were enrolled, of whom 171 (88%) had NSCLC (50 [29%] in phase 1 and 121 [71%] in phase 2a)."
+      }
+    },
+    {
+      "id": "41325755-orr-naive",
+      "cohort": "p471-naive",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 71,
+          "numerator": 72,
+          "denominator": 102,
+          "confidenceInterval": {
+            "lower": 61,
+            "upper": 79,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Investigator assessment from baseline until progression or new anticancer therapy",
+      "reader": "local",
+      "subgroup": {
+        "definition": "previously untreated",
+        "containedIn": "p471-gle",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The ORR was 71% (72 patients [95% CI 61-79]) in the subgroup of 102 patients with previously untreated NSCLC; 49% (19 patients [32-65]) in the 39 patients previously treated with systemic therapy but naive to KRASG12C inhibitors; and 10% (three patients [2-27]) in the 30 patients previously treated with KRASG12C inhibitor therapy.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In phase 2a, the primary endpoint was objective response rate (ORR) between baseline and disease progression or initiation of anticancer therapy, whichever occurred first, based on the comprehensive assessment of all tumour evaluations by investigators following RECIST (version 1.1)."
+      }
+    },
+    {
+      "id": "41325755-orr-pre",
+      "cohort": "p471-pre",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 49,
+          "numerator": 19,
+          "denominator": 39,
+          "confidenceInterval": {
+            "lower": 32,
+            "upper": 65,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Investigator assessment from baseline until progression or new anticancer therapy",
+      "reader": "local",
+      "subgroup": {
+        "definition": "previously treated without a KRAS G12C inhibitor",
+        "containedIn": "p471-gle",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The ORR was 71% (72 patients [95% CI 61-79]) in the subgroup of 102 patients with previously untreated NSCLC; 49% (19 patients [32-65]) in the 39 patients previously treated with systemic therapy but naive to KRASG12C inhibitors; and 10% (three patients [2-27]) in the 30 patients previously treated with KRASG12C inhibitor therapy.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In phase 2a, the primary endpoint was objective response rate (ORR) between baseline and disease progression or initiation of anticancer therapy, whichever occurred first, based on the comprehensive assessment of all tumour evaluations by investigators following RECIST (version 1.1)."
+      }
+    },
+    {
+      "id": "41325755-orr-prior",
+      "cohort": "p471-prior",
+      "population": "Zhong and colleagues, advanced KRAS G12C non-small-cell lung cancer in China, both phases",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Glecirasib plus sitneprotafib",
+          "percent": 10,
+          "numerator": 3,
+          "denominator": 30,
+          "confidenceInterval": {
+            "lower": 2,
+            "upper": 27,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Investigator assessment from baseline until progression or new anticancer therapy",
+      "reader": "local",
+      "subgroup": {
+        "definition": "previously treated with a KRAS G12C inhibitor",
+        "containedIn": "p471-gle",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The ORR was 71% (72 patients [95% CI 61-79]) in the subgroup of 102 patients with previously untreated NSCLC; 49% (19 patients [32-65]) in the 39 patients previously treated with systemic therapy but naive to KRASG12C inhibitors; and 10% (three patients [2-27]) in the 30 patients previously treated with KRASG12C inhibitor therapy.",
+        "url": "https://europepmc.org/article/MED/41325755"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In phase 2a, the primary endpoint was objective response rate (ORR) between baseline and disease progression or initiation of anticancer therapy, whichever occurred first, based on the comprehensive assessment of all tumour evaluations by investigators following RECIST (version 1.1)."
+      }
+    }
+  ],
+  "41260264": [
+    {
+      "id": "41260264-progression-free-survival-hr",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival hazard ratio",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Tucatinib plus trastuzumab emtansine",
+      "referenceGroup": "Placebo plus trastuzumab emtansine",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "lower": 0.61,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0163,
+        "relation": "equal"
+      },
+      "nAnalysed": 463,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up duration of 24.4 months, the median progression-free survival (PFS) was 9.5 months in the tucatinib arm and 7.4 months in the control arm [hazard ratio (HR) 0.76, 95% confidence interval (CI) 0.61-0.95, P = 0.0163].",
+        "url": "https://europepmc.org/article/MED/41260264"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 463 patients were randomly assigned."
+      }
+    },
+    {
+      "id": "41260264-progression-free-survival-median",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab emtansine",
+          "median": 9.5
+        },
+        {
+          "group": "Placebo plus trastuzumab emtansine",
+          "median": 7.4
+        }
+      ],
+      "nAnalysed": 463,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up duration of 24.4 months, the median progression-free survival (PFS) was 9.5 months in the tucatinib arm and 7.4 months in the control arm [hazard ratio (HR) 0.76, 95% confidence interval (CI) 0.61-0.95, P = 0.0163].",
+        "url": "https://europepmc.org/article/MED/41260264"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 463 patients were randomly assigned."
+      }
+    },
+    {
+      "id": "41260264-subgroups",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "endpoint": "Progression-free survival across prespecified subgroups",
+      "endpointType": "clinical",
+      "contrast": "Tucatinib versus placebo with trastuzumab emtansine",
+      "modifier": "Prespecified subgroups including brain metastases",
+      "strata": [
+        "People with brain metastases",
+        "Other prespecified subgroups"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "A PFS benefit was observed across all prespecified subgroups, including in patients with BMs.",
+        "url": "https://europepmc.org/article/MED/41260264"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "After a median follow-up duration of 24.4 months, the median progression-free survival (PFS) was 9.5 months in the tucatinib arm and 7.4 months in the control arm [hazard ratio (HR) 0.76, 95% confidence interval (CI) 0.61-0.95, P = 0.0163]."
+      }
+    },
+    {
+      "id": "41260264-overall-survival-hr",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival hazard ratio",
+      "endpointType": "clinical",
+      "analysis": "interim",
+      "measure": "hazard-ratio",
+      "group": "Tucatinib plus trastuzumab emtansine",
+      "referenceGroup": "Placebo plus trastuzumab emtansine",
+      "estimate": 1.23,
+      "confidenceInterval": {
+        "lower": 0.87,
+        "upper": 1.74,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 463,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Immature interim overall survival analysis"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Interim overall survival analysis results were immature. The median OS was not reached in the tucatinib arm and was 38.0 months in the control arm (HR 1.23, 95% CI 0.87-1.74).",
+        "url": "https://europepmc.org/article/MED/41260264"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 463 patients were randomly assigned. After a median follow-up duration of 24.4 months, the median progression-free survival (PFS) was 9.5 months in the tucatinib arm and 7.4 months in the control arm [hazard ratio (HR) 0.76, 95% confidence interval (CI) 0.61-0.95, P = 0.0163]."
+      }
+    },
+    {
+      "id": "41260264-overall-survival-median",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "interim",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab emtansine",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo plus trastuzumab emtansine",
+          "median": 38
+        }
+      ],
+      "nAnalysed": 463,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Immature interim overall survival analysis"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Interim overall survival analysis results were immature. The median OS was not reached in the tucatinib arm and was 38.0 months in the control arm (HR 1.23, 95% CI 0.87-1.74).",
+        "url": "https://europepmc.org/article/MED/41260264"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In total, 463 patients were randomly assigned. After a median follow-up duration of 24.4 months, the median progression-free survival (PFS) was 9.5 months in the tucatinib arm and 7.4 months in the control arm [hazard ratio (HR) 0.76, 95% confidence interval (CI) 0.61-0.95, P = 0.0163]."
+      }
+    },
+    {
+      "id": "41260264-stop",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent events associated with stopping any treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab emtansine",
+          "percent": 22.1
+        },
+        {
+          "group": "Placebo plus trastuzumab emtansine",
+          "percent": 11.6
+        }
+      ],
+      "assessment": "Treatment-emergent events",
+      "source": {
+        "section": "abstract",
+        "text": "The incidences of treatment-emergent adverse events (TEAEs) associated with any treatment discontinuation and of grade ≥3 TEAEs were higher in the tucatinib arm than in the control arm (22.1% versus 11.6% and 68.8% versus 41.2%, respectively).",
+        "url": "https://europepmc.org/article/MED/41260264"
+      }
+    },
+    {
+      "id": "41260264-severe",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent events",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab emtansine",
+          "percent": 68.8
+        },
+        {
+          "group": "Placebo plus trastuzumab emtansine",
+          "percent": 41.2
+        }
+      ],
+      "assessment": "Treatment-emergent events",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The incidences of treatment-emergent adverse events (TEAEs) associated with any treatment discontinuation and of grade ≥3 TEAEs were higher in the tucatinib arm than in the control arm (22.1% versus 11.6% and 68.8% versus 41.2%, respectively).",
+        "url": "https://europepmc.org/article/MED/41260264"
+      }
+    },
+    {
+      "id": "41260264-alt",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher increases in alanine aminotransferase",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab emtansine",
+          "percent": 16.5
+        },
+        {
+          "group": "Placebo plus trastuzumab emtansine",
+          "percent": 2.6
+        }
+      ],
+      "assessment": "Treatment-emergent events",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade ≥3 TEAEs in the tucatinib arm were elevated alanine aminotransferase (16.5%) and aspartate aminotransferase levels (16.5%) (versus 2.6% for both in the control arm).",
+        "url": "https://europepmc.org/article/MED/41260264"
+      }
+    },
+    {
+      "id": "41260264-ast",
+      "cohort": "p471-her",
+      "population": "HER2CLIMB-02, locally advanced or metastatic HER2-positive breast cancer after trastuzumab and a taxane",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher increases in aspartate aminotransferase",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab emtansine",
+          "percent": 16.5
+        },
+        {
+          "group": "Placebo plus trastuzumab emtansine",
+          "percent": 2.6
+        }
+      ],
+      "assessment": "Treatment-emergent events",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade ≥3 TEAEs in the tucatinib arm were elevated alanine aminotransferase (16.5%) and aspartate aminotransferase levels (16.5%) (versus 2.6% for both in the control arm).",
+        "url": "https://europepmc.org/article/MED/41260264"
+      }
+    }
+  ],
+  "41248848": [
+    {
+      "id": "41248848-orr",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "percent": 42.7,
+          "confidenceInterval": {
+            "lower": 32.4,
+            "upper": 53,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Complete or partial response",
+      "endpointDefinition": "Confirmed objective response by independent review",
+      "source": {
+        "section": "abstract",
+        "text": "The confirmed ORR was 42.7% (95% confidence interval [CI], 32.4-53.0), with a disease control rate of 86.5% and a median duration of response of 8.7 months (95% CI, 5.65-11.96).",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In the phase 2, multicenter, single-arm KANNON study (NCT06015503), patients with locally advanced or metastatic NSCLC harboring EGFR ex20ins mutations who had progressed after platinum-based chemotherapy or immunotherapy received oral andamertinib 240 mg once daily in 28-day cycles. The primary end point was the confirmed objective response rate (ORR) assessed by independent review. A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    },
+    {
+      "id": "41248848-dcr",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Disease control",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "percent": 86.5
+        }
+      ],
+      "assessment": "Disease control",
+      "source": {
+        "section": "abstract",
+        "text": "The confirmed ORR was 42.7% (95% confidence interval [CI], 32.4-53.0), with a disease control rate of 86.5% and a median duration of response of 8.7 months (95% CI, 5.65-11.96).",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    },
+    {
+      "id": "41248848-dor",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "median": 8.7,
+          "confidenceInterval": {
+            "lower": 5.65,
+            "upper": 11.96,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 15.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The confirmed ORR was 42.7% (95% confidence interval [CI], 32.4-53.0), with a disease control rate of 86.5% and a median duration of response of 8.7 months (95% CI, 5.65-11.96).",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "As of September 6, 2025, with a median follow-up of 15.4 (range, 0.4-20.5) months, the median progression-free survival was 6.2 months (95% CI, 4.63-7.85) and median overall survival was not reached (95% CI, 13.93 mo to not estimable), with a 12-month survival rate of 70.5%."
+      }
+    },
+    {
+      "id": "41248848-progression-free-survival-median",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "median": 6.2,
+          "confidenceInterval": {
+            "lower": 4.63,
+            "upper": 7.85,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 15.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of September 6, 2025, with a median follow-up of 15.4 (range, 0.4-20.5) months, the median progression-free survival was 6.2 months (95% CI, 4.63-7.85) and median overall survival was not reached (95% CI, 13.93 mo to not estimable), with a 12-month survival rate of 70.5%.",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    },
+    {
+      "id": "41248848-overall-survival-median",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "lower": 13.93,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 15.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of September 6, 2025, with a median follow-up of 15.4 (range, 0.4-20.5) months, the median progression-free survival was 6.2 months (95% CI, 4.63-7.85) and median overall survival was not reached (95% CI, 13.93 mo to not estimable), with a 12-month survival rate of 70.5%.",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    },
+    {
+      "id": "41248848-os-12",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 12 months",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "percent": 70.5
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 15.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of September 6, 2025, with a median follow-up of 15.4 (range, 0.4-20.5) months, the median progression-free survival was 6.2 months (95% CI, 4.63-7.85) and median overall survival was not reached (95% CI, 13.93 mo to not estimable), with a 12-month survival rate of 70.5%.",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    },
+    {
+      "id": "41248848-brain",
+      "cohort": "p471-kan-brain",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "percent": 47.4,
+          "denominator": 38,
+          "confidenceInterval": {
+            "lower": 31.5,
+            "upper": 63.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "assessment": "Systemic confirmed response",
+      "subgroup": {
+        "definition": "Brain metastases",
+        "containedIn": "p471-kan",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Among 38 patients with brain metastasis, the systemic confirmed ORR was 47.4% (95% CI, 31.5-63.2).",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "In the phase 2, multicenter, single-arm KANNON study (NCT06015503), patients with locally advanced or metastatic NSCLC harboring EGFR ex20ins mutations who had progressed after platinum-based chemotherapy or immunotherapy received oral andamertinib 240 mg once daily in 28-day cycles."
+      }
+    },
+    {
+      "id": "41248848-severe",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "percent": 40.2,
+          "denominator": 92
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade more than or equal to 3 treatment-related adverse events occurred in 40.2% of patients, and the most frequent events were diarrhea (12.0%) and rash (7.6%).",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    },
+    {
+      "id": "41248848-diarrhoea",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Diarrhoea",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "percent": 12,
+          "denominator": 92
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "Grade more than or equal to 3 treatment-related adverse events occurred in 40.2% of patients, and the most frequent events were diarrhea (12.0%) and rash (7.6%).",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    },
+    {
+      "id": "41248848-rash",
+      "cohort": "p471-kan",
+      "population": "KANNON, advanced EGFR exon 20 insertion non-small-cell lung cancer after progression on platinum chemotherapy or immunotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "endpoint": "Rash",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Andamertinib",
+          "percent": 7.6,
+          "denominator": 92
+        }
+      ],
+      "assessment": "Trial safety assessment",
+      "source": {
+        "section": "abstract",
+        "text": "Grade more than or equal to 3 treatment-related adverse events occurred in 40.2% of patients, and the most frequent events were diarrhea (12.0%) and rash (7.6%).",
+        "url": "https://europepmc.org/article/MED/41248848"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 92 patients were enrolled and received daily 240 mg andamertinib, with nearly 30 different exon20ins subtypes included."
+      }
+    }
+  ]
+}

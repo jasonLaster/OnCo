@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { defineSchema } from "convex/server";
 import { ingestTables } from "../convex/ingestSchema.js";
 import * as queue from "../convex/ingestQueue.js";
+import { candidateRow, enqueue, type ListQueue } from "./trial-result-enqueue";
 import {
   buildRows,
   cancerHintFor,
@@ -102,6 +103,7 @@ test("priorities rank research library above trial reports above backlog above e
   expect(priorityFor("research-library", true)).toBe(100);
   expect(priorityFor("research-library", false)).toBe(80);
   expect(priorityFor("trial-report", false)).toBe(75);
+  expect(priorityFor("trial-result", false)).toBe(70);
   expect(priorityFor("corpus-backlog", true)).toBe(60);
   expect(priorityFor("corpus-backlog", false)).toBe(40);
   expect(priorityFor("extracted", true)).toBe(10);
@@ -226,6 +228,45 @@ test("upload sends bounded batches then the summary", async () => {
   expect(calls.map(c => c.n)).toEqual([100, 100, 50, undefined]);
   expect(calls.at(-1)!.op).toBe("ingestQueueSetSummary");
   expect(result.inserted).toBe(250);
+});
+
+test("trial-result candidates skip queued keys, pass row validation and recount the summary from the table", async () => {
+  const candidates = Array.from({ length: 150 }, (_, i) => ({
+    key: "pmid:" + (5000 + i), pmid: String(5000 + i), title: `Pembrolizumab in melanoma: phase III results ${i}`,
+    doi: "10.1000/ABC" + i, priority: 30 + (i % 60), ...(i % 2 ? { pmcid: "PMC" + i } : {}),
+  }));
+  const ops: { op: string; n?: number; summary?: unknown }[] = [];
+  const stored: { key: string; sourceBucket: string }[] = [{ key: "pmid:5000", sourceBucket: "trial-report" }];
+  const rpc = (async (op: string, args: { rows?: ReturnType<typeof candidateRow>[] }) => {
+    ops.push({ op, n: args.rows?.length, ...(op === "ingestQueueSetSummary" && { summary: args }) });
+    if (op === "ingestQueueUpsertBatch") {
+      for (const r of args.rows!) {
+        queue.validateRow(r);
+        stored.push({ key: r.key, sourceBucket: r.sourceBucket });
+      }
+      return { inserted: args.rows!.length, updated: 0, unchanged: 0 };
+    }
+    if (op === "ingestQueueStatus") {
+      const byBucket: Record<string, number> = {};
+      for (const r of stored) byBucket[r.sourceBucket] = (byBucket[r.sourceBucket] ?? 0) + 1;
+      return { rows: stored.length, byStatus: { pending: stored.length }, byBucket, fullText: 0, pdf: 0, pendingFullText: 0, isDone: true, continueCursor: "" };
+    }
+    return null;
+  }) as unknown as RpcClient;
+  // Two items per page, so paging is exercised.
+  const list: ListQueue = async ({ sourceBucket, cursor }) => {
+    const rows = stored.filter(r => !sourceBucket || r.sourceBucket === sourceBucket);
+    const at = Number(cursor ?? 0);
+    return { items: rows.slice(at, at + 2), hasMore: at + 2 < rows.length, nextCursor: at + 2 < rows.length ? String(at + 2) : null };
+  };
+  const result = await enqueue(rpc, list, candidates, 7, () => {});
+  expect(result.alreadyQueued).toEqual({ "trial-report": 1 });
+  expect(ops.filter(o => o.op === "ingestQueueUpsertBatch").map(o => o.n)).toEqual([100, 49]);
+  expect(result.trialResultRows).toBe(149);
+  expect(result.summary.byBucket).toEqual({ "trial-report": 1, "trial-result": 149 });
+  const row1 = candidateRow(candidates[1]!, 7);
+  expect(row1).toMatchObject({ sourceBucket: "trial-result", status: "pending", priority: 31, pmcid: "PMC1", doi: "10.1000/abc1", hasFullText: false, articleCached: false, cancerHint: "melanoma" });
+  expect(row1.searchText).toContain("pmc1");
 });
 
 test("metadata resolution batches 200 PMIDs per NCBI request and fills clean public fields", async () => {

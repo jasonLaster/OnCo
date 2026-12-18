@@ -22,7 +22,7 @@ import { inventory } from "./article-backfill";
 import { pmcHint } from "./article-sources";
 import { byteBatches, createRpcClient, loadConfig, REPO_ROOT, type RpcClient } from "./client";
 
-export type Bucket = "research-library" | "corpus-backlog" | "trial-report" | "extracted";
+export type Bucket = "research-library" | "corpus-backlog" | "trial-report" | "trial-result" | "extracted";
 export type QueueStatus = "pending" | "queued" | "in_progress" | "extracted" | "verified" | "skipped";
 
 export type QueueRow = {
@@ -187,6 +187,8 @@ export const isTrialReport = (title: string) => TRIAL_REPORT.test(title);
 export function priorityFor(bucket: Bucket, fullTextKnown: boolean): number {
   if (bucket === "research-library") return fullTextKnown ? 100 : 80;
   if (bucket === "trial-report") return 75;
+  // Rows of this bucket are built by scripts/trial-result-papers.ts, which ranks them by phase and recency.
+  if (bucket === "trial-result") return 70;
   if (bucket === "corpus-backlog") return fullTextKnown ? 60 : 40;
   return 10;
 }
@@ -560,6 +562,26 @@ export async function remoteStatus(rpc: RpcClient) {
   return { summary: summary ?? null, counted: totals, consistent: summary?.total === totals.rows };
 }
 
+/**
+ * Store the summary counted from the table itself. Buckets this sync does not build (trial-result rows come from
+ * scripts/trial-result-papers.ts) stay in the counts the Explorer shows instead of vanishing after each upload.
+ */
+export async function recountSummary(rpc: RpcClient, now = Date.now(), commit?: string) {
+  const { counted } = await remoteStatus(rpc);
+  const summary = {
+    total: counted.rows,
+    byStatus: counted.byStatus,
+    byBucket: counted.byBucket,
+    fullTextReady: counted.fullText,
+    pdfStored: counted.pdf,
+    pendingFullText: counted.pendingFullText,
+    updatedAt: now,
+    ...(commit && { commit }),
+  };
+  await rpc("ingestQueueSetSummary", summary);
+  return summary;
+}
+
 function commitSha(): string | undefined {
   try {
     const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();
@@ -623,7 +645,7 @@ async function main() {
     return;
   }
   const result = await upload(rpc, rows, summary);
-  console.log(JSON.stringify({ ...result, ...summary }));
+  console.log(JSON.stringify({ ...result, ...(await recountSummary(rpc, Date.now(), commitSha())) }));
 }
 
 if (import.meta.main)

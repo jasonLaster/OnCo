@@ -204,7 +204,9 @@
       "decision": "none"
     },
     "Reported chemotherapy receipt after recommendation": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Subsequently, a logistic regression was conducted to assess the likelihood of receiving chemotherapy treatment (binary outcome) based on patient‐related factors (predictors)."
     },
     "Greater difficulty paying for time away from home": {
       "decision": "none"

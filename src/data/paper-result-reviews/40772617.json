@@ -1,0 +1,136 @@
+{
+  "pmid": "40772617",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Conventional approach": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "conventional group",
+      "evidence": "360 patients with resectable or BR-PV PDAC were randomly assigned to the conventional group and mesenteric group"
+    },
+    "Mesenteric approach": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "mesenteric group",
+      "evidence": "360 patients with resectable or BR-PV PDAC were randomly assigned to the conventional group and mesenteric group"
+    }
+  },
+  "endpoints": {
+    "Operating time": {
+      "decision": "none",
+      "note": "Operative duration."
+    },
+    "Blood loss during surgery": {
+      "decision": "none",
+      "note": "Intraoperative blood loss volume."
+    },
+    "Lymph nodes removed": {
+      "decision": "none",
+      "note": "A count of harvested lymph nodes."
+    },
+    "Time to start adjuvant therapy": {
+      "decision": "none",
+      "note": "The interval to adjuvant therapy after surgery does not define a subsequent line of treatment."
+    },
+    "Postoperative complications of grade III or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The rate of postoperative complications ≥ grade III was comparable in the conventional and mesenteric groups, both in ITT and per-protocol analyses."
+    },
+    "Pancreatic fistula": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Postoperative pancreatic fistula (POPF),16 delayed gastric emptying (DGE),17 and intra-abdominal hemorrhage18 were defined and graded according to the International Study Group of Pancreatic Surgery."
+    },
+    "Delayed gastric emptying": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Postoperative pancreatic fistula (POPF),16 delayed gastric emptying (DGE),17 and intra-abdominal hemorrhage18 were defined and graded according to the International Study Group of Pancreatic Surgery."
+    },
+    "Intra-abdominal haemorrhage": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Postoperative pancreatic fistula (POPF),16 delayed gastric emptying (DGE),17 and intra-abdominal hemorrhage18 were defined and graded according to the International Study Group of Pancreatic Surgery."
+    },
+    "Grade 3 to 4 diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea ‡ , grade 3–4, (%)"
+    },
+    "Postoperative mortality": {
+      "decision": "unsure",
+      "evidence": "Mortality, (%)",
+      "note": "Table 2 gives mortality among postoperative outcomes without saying whether it includes deaths from all causes or only deaths attributed to surgery."
+    },
+    "Resection with clear margins": {
+      "decision": "none",
+      "note": "Margin status at resection."
+    },
+    "Started adjuvant therapy": {
+      "decision": "none",
+      "note": "Receipt of adjuvant therapy."
+    },
+    "Completed adjuvant therapy": {
+      "decision": "none",
+      "note": "Completion of adjuvant therapy."
+    },
+    "Postoperative recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Postoperative recurrence, (%)"
+    },
+    "Local or remnant pancreas recurrence only": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Local/remnant pancreas only, (%)",
+      "note": "Table 2 lists this pattern of postoperative recurrence."
+    },
+    "Systemic recurrence only": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Systemic only, (%)",
+      "note": "Table 2 lists this pattern of postoperative recurrence."
+    },
+    "Local and systemic recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Local and systemic, (%)",
+      "note": "Table 2 lists this pattern of postoperative recurrence."
+    },
+    "Liver recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Liver, (%)",
+      "note": "Table 2 lists this site of postoperative recurrence."
+    },
+    "Lung recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Lung, (%)",
+      "note": "Table 2 lists this site of postoperative recurrence."
+    },
+    "Peritoneal recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Peritoneum, (%)",
+      "note": "Table 2 lists this site of postoperative recurrence."
+    },
+    "Distant lymph node recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Distant lymph node, (%)",
+      "note": "Table 2 lists this site of postoperative recurrence."
+    },
+    "Bone recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Bone, (%)",
+      "note": "Table 2 lists this site of postoperative recurrence."
+    },
+    "Deaths during follow-up": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "During a median follow-up time of 39.3 months (IQR: 18.1 to not evaluable), 177 (49.2%) of 360 patients died: 91 (50.3%) of 181 patients in the conventional group and 86 (48.0%) of 179 patients in the mesenteric group."
+    }
+  }
+}

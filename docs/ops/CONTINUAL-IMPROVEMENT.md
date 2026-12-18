@@ -25,6 +25,18 @@ this order:
 A checkout's own `.convex/onco-local.json` is never used for ops. A worker's throwaway
 loopback backend must not take everyone's queue.
 
+The token for ops is `ONCO_OPS_TOKEN` on the deployment, not the mirror's own token. On `/mirror`
+it opens only `opsDashboard`, `opsList`, `submit`, `setStatus`, `ingest` and `restore`, and gets
+403 for anything else, so an agent that can file feedback cannot write the corpus, the ledger or
+the Explorer. Set it from a file so it never appears in a command line, and keep the same value in
+the credentials file you register:
+
+```sh
+cd packages/convex-mirror
+npx convex env set --deployment <deployment> --from-file <file holding ONCO_OPS_TOKEN=64 hex characters>
+bun run src/ops.ts register <ignored file holding {"site": "https://<deployment>.convex.site", "token": ...}>
+```
+
 | Queue directory | Holds | Drained by |
 | --- | --- | --- |
 | `record` | Submissions, status changes and telemetry for the store of record | The registered store, or a hosted site in the environment if none is registered |

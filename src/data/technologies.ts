@@ -698,7 +698,7 @@ export const technologies: TechnologyInput[] = [
 
   // ======================= SURGERY =======================
   {
-    id: "robotic-surgery", keyPapers: ["paper-lee-da-vinci-sp-robotic-nipple-sparing-mastectomy-sci-rep-2025"], machineFamily: "surgical", tags: ["precision"], related: ["surgical-robot-platforms"], kind: "technology", name: "Robotic & minimally invasive surgery", sections: ["surgery"], status: "standard-of-care", asOf, wikipedia: W("Robot-assisted_surgery"),
+    id: "robotic-surgery", keyPapers: ["paper-lee-da-vinci-sp-robotic-nipple-sparing-mastectomy-sci-rep-2025", "paper-moon-tumour-to-nipple-distance-robotic-nipple-sparing-mastectomy-discov-oncol-2025"], machineFamily: "surgical", tags: ["precision"], related: ["surgical-robot-platforms"], kind: "technology", name: "Robotic & minimally invasive surgery", sections: ["surgery"], status: "standard-of-care", asOf, wikipedia: W("Robot-assisted_surgery"),
     tldr: "Surgeons operate through small incisions using robotic arms with tremor-free precision and 3D vision.",
     summary: "Robotic prostatectomy, hysterectomy, colectomy, and increasingly lung and pancreatic resections. Oncologic equivalence to open surgery is established in most sites (with the notable exception of early cervical cancer, LACC trial). Faster recovery; cost is the trade-off. Intuitive dominates; Medtronic Hugo, CMR Versius, and single-port systems compete.",
     principle: "Tele-manipulated instruments move with wristed motion through laparoscopic ports.",
@@ -748,7 +748,7 @@ export const technologies: TechnologyInput[] = [
     cancers: ["hcc", "prostate", "pancreatic"], links: [{ label: "Wikipedia", url: W("High-intensity_focused_ultrasound") }],
   },
   {
-    id: "irreversible-electroporation", machineFamily: "ablation", trials: ["nct03899636"], companies: ["angiodynamics"], kind: "technology", name: "Irreversible electroporation (NanoKnife)", sections: ["surgery", "devices"], status: "established", asOf, wikipedia: W("Irreversible_electroporation"),
+    id: "irreversible-electroporation", keyPapers: ["paper-li-irreversible-electroporation-breast-animal-study-j-transl-med-2016"], machineFamily: "ablation", trials: ["nct03899636"], companies: ["angiodynamics"], kind: "technology", name: "Irreversible electroporation (NanoKnife)", sections: ["surgery", "devices"], status: "established", asOf, wikipedia: W("Irreversible_electroporation"),
     tldr: "Irreversible electroporation uses short high-voltage pulses that punch permanent holes in tumour cells while sparing nearby vessels and ducts.",
     summary: "Irreversible electroporation delivers microsecond high-voltage pulses between needle electrodes, permanently disrupting cell membranes while leaving collagenous structures such as vessels and ducts intact. This non-thermal mechanism is why it is used in locally advanced pancreatic cancer wrapped around vessels, where heat-based ablation would be unsafe, and in focal prostate therapy (FDA 2024 for prostate). The procedure requires general anaesthesia with muscle paralysis and cardiac synchronisation, because the pulses can trigger contractions and arrhythmia. Randomised data remain limited, so its survival benefit in pancreatic cancer is not yet established. The simple version is that electrical pulses punch permanent holes in tumour cells while sparing the pipes running through them.",
     principle: "Microsecond electrical pulses between needle electrodes disrupt membranes irreversibly.",

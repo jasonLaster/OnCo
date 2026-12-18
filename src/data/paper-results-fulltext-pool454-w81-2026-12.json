@@ -1,0 +1,1174 @@
+{
+ "40410638": [
+  {
+   "id": "p454-tnd-frozen-unadj",
+   "cohort": "p454-moon-robotic",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on intraoperative frozen section",
+   "endpointDefinition": "A frozen-section biopsy of the tissue under the areola was taken during every operation. If it showed malignancy the nipple was removed and the operation became a skin-sparing mastectomy.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "During surgery, on the intraoperative frozen section",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 8,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 9,
+     "denominator": 206
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Positive | 17 (6.4) | 8 (13.3) | 9 (4.4) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … Unadjusted | Intraoperative frozen biopsy |  |  |  | 0.030"
+   },
+   "sourceConflict": {
+    "text": " | Negative | 249 (96.6) | 52 (86.7) | 197 (95.6) | ",
+    "location": "Table 5",
+    "note": "The Total cell of the Negative row prints 96.6%. 249 of 266 is 93.6%, which is also what the Positive row's 6.4% implies."
+   }
+  },
+  {
+   "id": "p454-tnd-frozen-matched",
+   "cohort": "p454-moon-robotic-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on intraoperative frozen section",
+   "endpointDefinition": "A frozen-section biopsy of the tissue under the areola was taken during every operation. If it showed malignancy the nipple was removed and the operation became a skin-sparing mastectomy.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by tumour-to-nipple distance",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "During surgery, on the intraoperative frozen section",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 8,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 3,
+     "denominator": 60
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.204,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Positive | 11 (9.2) | 8 (13.3) | 3 (5.0) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … Adjusted | Intraoperative frozen biopsy |  |  |  | 0.204"
+   }
+  },
+  {
+   "id": "p454-tnd-permanent-unadj",
+   "cohort": "p454-moon-robotic",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on permanent pathology",
+   "endpointDefinition": "Final pathology of the subareolar resection margin.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "On permanent pathology after surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 7,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 10,
+     "denominator": 206
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.072,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Positive | 17 (6.4) | 7 (11.7) | 10 (4.8) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … | Permanent biopsy |  |  |  | 0.072"
+   }
+  },
+  {
+   "id": "p454-tnd-permanent-matched",
+   "cohort": "p454-moon-robotic-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on permanent pathology",
+   "endpointDefinition": "Final pathology of the subareolar resection margin.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by tumour-to-nipple distance",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "On permanent pathology after surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 7,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 4,
+     "denominator": 60
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.529,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Positive | 11 (9.2) | 7 (11.7) | 4 (6.7) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … | Permanent biopsy |  |  |  | 0.529"
+   },
+   "sourceConflict": {
+    "text": " | Negative | 109 (90.8) | 53 (83.3) | 56 (93.3) | ",
+    "location": "Table 5",
+    "note": "The Negative row prints 53 (83.3) for the group with a distance of 1 cm or less. 53 of 60 is 88.3%, which is also what the Positive row's 11.7% implies."
+   }
+  },
+  {
+   "id": "p454-tnd-ae-unadj",
+   "cohort": "p454-moon-robotic",
+   "kind": "observed-proportion",
+   "endpoint": "Any adverse event within 30 days of surgery",
+   "endpointDefinition": "Complications recorded from medical records within 30 days of surgery, including haematoma, seroma, infection, thermal damage, ischaemia and necrosis of the skin or the nipple-areolar complex.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 16,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 43,
+     "denominator": 206
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.342,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Yes | 59 (22.2) | 16 (26.7) | 43 (20.9) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … Unadjusted | Overall adverse events |  |  |  | 0.342"
+   }
+  },
+  {
+   "id": "p454-tnd-ae-matched",
+   "cohort": "p454-moon-robotic-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Any adverse event within 30 days of surgery",
+   "endpointDefinition": "Complications recorded from medical records within 30 days of surgery, including haematoma, seroma, infection, thermal damage, ischaemia and necrosis of the skin or the nipple-areolar complex.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by tumour-to-nipple distance",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 16,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 13,
+     "denominator": 60
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.522,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Yes | 29 (24.2) | 16 (26.7) | 13 (21.7) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … Adjusted | Overall adverse events |  |  |  | 0.522"
+   }
+  },
+  {
+   "id": "p454-tnd-nac-unadj",
+   "cohort": "p454-moon-robotic",
+   "kind": "observed-proportion",
+   "endpoint": "Nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications of the nipple-areolar complex recorded from medical records within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 0,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 4,
+     "denominator": 206
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.578,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Yes | 4 (1.5) | 0 (0.0) | 4 (1.9) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … | NAC-related complications |  |  |  | 0.578"
+   }
+  },
+  {
+   "id": "p454-tnd-nac-matched",
+   "cohort": "p454-moon-robotic-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications of the nipple-areolar complex recorded from medical records within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by tumour-to-nipple distance",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 0,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 3,
+     "denominator": 60
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.244,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Yes | 3 (2.5) | 0 (0.0) | 3 (5.0) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … | NAC-related complications |  |  |  | 0.244"
+   }
+  },
+  {
+   "id": "p454-tnd-other-unadj",
+   "cohort": "p454-moon-robotic",
+   "kind": "observed-proportion",
+   "endpoint": "Complication other than a nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications other than those of the nipple-areolar complex, such as bleeding, infection, seroma, haematoma and wound dehiscence, recorded within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 16,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 39,
+     "denominator": 206
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.193,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Yes | 55 (20.7) | 16 (26.7) | 39 (18.9) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … | Other complications* |  |  |  | 0.193"
+   }
+  },
+  {
+   "id": "p454-tnd-other-matched",
+   "cohort": "p454-moon-robotic-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Complication other than a nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications other than those of the nipple-areolar complex, such as bleeding, infection, seroma, haematoma and wound dehiscence, recorded within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer who had robotic nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by tumour-to-nipple distance",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Tumour-to-nipple distance of 1 cm or less",
+     "numerator": 16,
+     "denominator": 60
+    },
+    {
+     "group": "Tumour-to-nipple distance of more than 1 cm",
+     "numerator": 10,
+     "denominator": 60
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.268,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 5",
+    "text": " | Yes | 26 (21.7) | 16 (26.7) | 10 (16.7) | "
+   },
+   "contextHeader": {
+    "location": "Table 5",
+    "text": "N = 266, 120 | N = 60, 60 | N = 206, 60"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "TND ≤ 1 cm RNSM | TND > 1 cm RNSM | p value … | Other complications* |  |  |  | 0.268"
+   }
+  },
+  {
+   "id": "p454-approach-frozen-unadj",
+   "cohort": "p454-moon-close",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on intraoperative frozen section",
+   "endpointDefinition": "A frozen-section biopsy of the tissue under the areola was taken during every operation. If it showed malignancy the nipple was removed and the operation became a skin-sparing mastectomy.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "During surgery, on the intraoperative frozen section",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 8,
+     "denominator": 60
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 21,
+     "denominator": 264
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.188,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Positive | 29 (8.9) | 8 (13.3) | 21 (8.0) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … Unadjusted | Intraoperative frozen biopsy |  |  |  | 0.188"
+   }
+  },
+  {
+   "id": "p454-approach-frozen-matched",
+   "cohort": "p454-moon-close-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on intraoperative frozen section",
+   "endpointDefinition": "A frozen-section biopsy of the tissue under the areola was taken during every operation. If it showed malignancy the nipple was removed and the operation became a skin-sparing mastectomy.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by surgical approach",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "During surgery, on the intraoperative frozen section",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 7,
+     "denominator": 53
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 4,
+     "denominator": 53
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.339,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Positive | 11 (10.4) | 7 (13.2) | 4 (7.5) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … Adjusted | Intraoperative frozen biopsy |  |  |  | 0.339"
+   }
+  },
+  {
+   "id": "p454-approach-permanent-unadj",
+   "cohort": "p454-moon-close",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on permanent pathology",
+   "endpointDefinition": "Final pathology of the subareolar resection margin.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "On permanent pathology after surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 7,
+     "denominator": 60
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 21,
+     "denominator": 264
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.356,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Positive | 28 (8.6) | 7 (11.7) | 21 (8.0) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … | Permanent biopsy |  |  |  | 0.356"
+   }
+  },
+  {
+   "id": "p454-approach-permanent-matched",
+   "cohort": "p454-moon-close-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Positive subareolar margin on permanent pathology",
+   "endpointDefinition": "Final pathology of the subareolar resection margin.",
+   "endpointType": "surrogate",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by surgical approach",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "On permanent pathology after surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 7,
+     "denominator": 53
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 4,
+     "denominator": 53
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.339,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Positive | 11 (10.4) | 7 (13.2) | 4 (7.5) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … | Permanent biopsy |  |  |  | 0.339"
+   }
+  },
+  {
+   "id": "p454-approach-ae-unadj",
+   "cohort": "p454-moon-close",
+   "kind": "observed-proportion",
+   "endpoint": "Any adverse event within 30 days of surgery",
+   "endpointDefinition": "Complications recorded from medical records within 30 days of surgery, including haematoma, seroma, infection, thermal damage, ischaemia and necrosis of the skin or the nipple-areolar complex.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 16,
+     "denominator": 60
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 31,
+     "denominator": 264
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Yes | 47 (14.5) | 16 (26.7) | 31 (11.7) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … Unadjusted | Overall adverse events |  |  |  | 0.003"
+   },
+   "sourceConflict": {
+    "text": "Conversely, before PSM, the incidence of overall complications (26.86% vs. 11.74%, p = 0.003) and other complications (26.67% vs. 9.09%, p < 0.001) differed between the TND ≤ 1 cm, RNSM group and the TND ≤ 1 cm, CNSM group.",
+    "location": "Results, Incidence of adverse events and NAC necrosis",
+    "note": "The text gives 26.86% for the robotic group. Table 6 prints 16 (26.7), and 16 of 60 is 26.67%."
+   }
+  },
+  {
+   "id": "p454-approach-ae-matched",
+   "cohort": "p454-moon-close-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Any adverse event within 30 days of surgery",
+   "endpointDefinition": "Complications recorded from medical records within 30 days of surgery, including haematoma, seroma, infection, thermal damage, ischaemia and necrosis of the skin or the nipple-areolar complex.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by surgical approach",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 14,
+     "denominator": 53
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 7,
+     "denominator": 53
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.088,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Yes | 21 (19.8) | 14 (26.4) | 7 (13.2) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … Adjusted | Overall adverse events |  |  |  | 0.088"
+   }
+  },
+  {
+   "id": "p454-approach-nac-unadj",
+   "cohort": "p454-moon-close",
+   "kind": "observed-proportion",
+   "endpoint": "Nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications of the nipple-areolar complex recorded from medical records within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 0,
+     "denominator": 60
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 7,
+     "denominator": 264
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.356,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Yes | 7 (2.2) | 0 (0.0) | 7 (2.7) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … | NAC-related complications |  |  |  | 0.356"
+   }
+  },
+  {
+   "id": "p454-approach-nac-matched",
+   "cohort": "p454-moon-close-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications of the nipple-areolar complex recorded from medical records within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by surgical approach",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 0,
+     "denominator": 53
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 0,
+     "denominator": 53
+    }
+   ],
+   "missingData": "No event occurred in either matched group and the table prints a dash in place of a p-value.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Yes | 0 (0.0) | 0 (0.0) | 0 (0.0) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … | NAC-related complications |  |  |  | –"
+   }
+  },
+  {
+   "id": "p454-approach-other-unadj",
+   "cohort": "p454-moon-close",
+   "kind": "observed-proportion",
+   "endpoint": "Complication other than a nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications other than those of the nipple-areolar complex, such as bleeding, infection, seroma, haematoma and wound dehiscence, recorded within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, before propensity score matching",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 16,
+     "denominator": 60
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 24,
+     "denominator": 264
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided",
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Yes | 40 (12.3) | 16 (26.7) | 24 (9.1) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … | Other complications* |  |  |  | < 0.001"
+   }
+  },
+  {
+   "id": "p454-approach-other-matched",
+   "cohort": "p454-moon-close-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Complication other than a nipple-areolar complex complication within 30 days of surgery",
+   "endpointDefinition": "Complications other than those of the nipple-areolar complex, such as bleeding, infection, seroma, haematoma and wound dehiscence, recorded within 30 days of surgery.",
+   "endpointType": "safety",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by surgical approach",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Within 30 days of surgery",
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 14,
+     "denominator": 53
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 7,
+     "denominator": 53
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.088,
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 6",
+    "text": " | Yes | 21 (19.8) | 14 (26.4) | 7 (13.2) | "
+   },
+   "contextHeader": {
+    "location": "Table 6",
+    "text": "N = 324, 106 | N = 60, 53 | N = 264, 53"
+   },
+   "context": {
+    "location": "Table 6",
+    "text": "TND ≤ 1 cm RNSM | TND ≤ 1 cm CNSM | p value … | Other complications* |  |  |  | 0.088"
+   }
+  },
+  {
+   "id": "p454-approach-incision-matched",
+   "cohort": "p454-moon-close-matched",
+   "kind": "observed-proportion",
+   "endpoint": "Circum-areolar incision",
+   "endpointDefinition": "The article counts an incision as involving the nipple only when it was circum-areolar.",
+   "endpointType": "clinical",
+   "population": "Women with breast cancer and a tumour-to-nipple distance of 1 cm or less who had nipple-sparing mastectomy with immediate reconstruction at Asan Medical Center, after 1:1 propensity score matching by surgical approach",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "At surgery; a baseline characteristic compared after matching",
+   "groups": [
+    {
+     "group": "Robotic nipple-sparing mastectomy",
+     "numerator": 3,
+     "denominator": 53
+    },
+    {
+     "group": "Conventional nipple-sparing mastectomy",
+     "numerator": 25,
+     "denominator": 53
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Chi-square or Fisher's exact test; the article does not say which was used for each row",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/",
+    "location": "Table 4",
+    "text": "Nipple involved (+) | 28 (26.4) | 3 (5.7) | 25 (47.2) | "
+   },
+   "contextHeader": {
+    "location": "Table 4",
+    "text": "N = 106 | N = 53 | N = 53"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "TND ≤ 1 cm, RNSM | TND ≤ 1 cm, CNSM | p value … Incision location | < 0.001"
+   }
+  }
+ ],
+ "27495906": [
+  {
+   "id": "p454-ire-pig-3mm-suppuration",
+   "cohort": "p454-ire-pigs",
+   "kind": "observed-proportion",
+   "endpoint": "Suppurative skin foci after irreversible electroporation at a skin–electrode distance of 3 mm",
+   "endpointType": "safety",
+   "population": "Breasts of one Wuzhishan pig ablated with irreversible electroporation at a skin–electrode distance of 3 mm",
+   "analysisUnit": "regions",
+   "groupBasis": "single-group",
+   "assessment": "2 weeks after ablation",
+   "groups": [
+    {
+     "group": "Pig breasts ablated at 3 mm",
+     "numerator": 1,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Results, IRE ablation of pig breast",
+    "text": "After 2 weeks, there were small suppurative foci in one area of skin. Scabs formed 4 weeks later, and the skin then returned to normal. The remaining two breasts were normal."
+   },
+   "context": {
+    "location": "Methods, IRE ablation of pig breasts",
+    "text": "In the IRE group, the distance between the electrode and the skin was 3 mm for three breasts in one pig and between 5–8 mm in the remaining five pigs."
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "One small purulent skin lesion was detected several days after IRE.",
+    "note": "The abstract places the lesion several days after ablation. The Results place it after 2 weeks."
+   }
+  },
+  {
+   "id": "p454-ire-rabbit-1mm-purulent",
+   "cohort": "p454-ire-rabbits",
+   "kind": "observed-proportion",
+   "endpoint": "Purulent skin lesion after irreversible electroporation at a skin–electrode distance of 1 mm",
+   "endpointType": "safety",
+   "population": "Breast ablation zones in New Zealand rabbits without tumours, ablated at a skin–electrode distance of 1 mm",
+   "analysisUnit": "regions",
+   "groupBasis": "single-group",
+   "assessment": "Third day after ablation",
+   "groups": [
+    {
+     "group": "Rabbit ablation zones at 1 mm",
+     "numerator": 1,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Results, IRE ablation of rabbit breast and breast cancer",
+    "text": "When the skin–electrode distance was 1 mm, the skin became red after IRE (Fig. 2b, c), and one small purulent lesion appeared on the third postoperative day (Fig. 2d)."
+   },
+   "context": {
+    "location": "Methods, IRE ablation of rabbit breasts",
+    "text": "The electrodes were maintained parallel to the skin plane, and the distance was 1 mm in four ablation zones and 3 mm in another four ablation zones."
+   }
+  },
+  {
+   "kind": "qualitative-assay",
+   "marker": "Skin architecture damage or hair loss",
+   "assay": "Follow-up examination of the skin",
+   "scale": [
+    "absent",
+    "present"
+   ],
+   "population": "Breast ablation zones in New Zealand rabbits without tumours, ablated with irreversible electroporation at a skin–electrode distance of 3 mm",
+   "analysisUnit": "regions",
+   "groupBasis": "single-group",
+   "observations": [
+    {
+     "subject": "Four rabbit ablation zones at a skin–electrode distance of 3 mm",
+     "value": "absent"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Results, IRE ablation of rabbit breast and breast cancer",
+    "text": "When the skin–electrode distance was 3 mm, the skin color of four ablation zones transiently changed to red, without skin architecture damage or hair loss, and there was no scar or fibrosis formation in any of the rabbit breasts, which became swollen after IRE."
+   }
+  },
+  {
+   "id": "p454-ire-deaths",
+   "cohort": "p454-ire-animals",
+   "kind": "event-count",
+   "endpoint": "Death during irreversible electroporation",
+   "endpointType": "safety",
+   "population": "Pigs and rabbits treated with irreversible electroporation of the breast",
+   "analysisUnit": "animals",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Animals treated with irreversible electroporation",
+     "events": 0
+    }
+   ],
+   "missingData": "The sentence gives no denominator.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Discussion",
+    "text": "None of the animals died during IRE."
+   }
+  },
+  {
+   "id": "p454-ire-tract-infection",
+   "cohort": "p454-ire-animals",
+   "kind": "event-count",
+   "endpoint": "Skin infection in the electrode tract",
+   "endpointType": "safety",
+   "population": "Pigs and rabbits treated with irreversible electroporation of the breast",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Animals treated with irreversible electroporation",
+     "events": 2
+    }
+   ],
+   "missingData": "The sentence does not say which animals or skin–electrode distances the two cases belong to, and gives no denominator.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Discussion",
+    "text": "In this study, there were two cases of skin infection in the electrode tract, which might have resulted from mechanical injury and possible thermal damage [19] around the electrode ablation zone."
+   }
+  },
+  {
+   "id": "p454-ire-pig-apoptosis-day3",
+   "cohort": "p454-ire-pigs",
+   "kind": "reported-percentage",
+   "endpoint": "Cells undergoing apoptosis in the ablation zone, by TUNEL staining",
+   "endpointType": "biomarker",
+   "population": "Breasts of Wuzhishan pigs ablated with irreversible electroporation",
+   "analysisUnit": "cells",
+   "groupBasis": "single-group",
+   "assessment": "By the third day after ablation",
+   "groups": [
+    {
+     "group": "Pig breasts ablated with irreversible electroporation",
+     "percent": 100
+    }
+   ],
+   "missingData": "The article does not say how many cells, fields or breasts were counted.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Results, Apoptosis assays",
+    "text": "For the pigs in the IRE group, positive TUNEL staining was detected in the nuclei of acinar cells, ductal epithelial cells, adipocytes, stromal cells, vascular endothelial cells and vascular smooth muscle cells in the breast (Fig. 5c, d), and the number of positively stained cells gradually increased in a time-dependent manner, with 100 % of cells undergoing apoptosis by the third day."
+   },
+   "context": {
+    "location": "Results, Apoptosis assays",
+    "text": "No cell apoptosis was detected in the sham treatment group or the control group."
+   }
+  },
+  {
+   "kind": "qualitative-assay",
+   "marker": "Massive fibrosis or mass formation in the ablation zone",
+   "assay": "Haematoxylin and eosin staining",
+   "scale": [
+    "absent",
+    "present"
+   ],
+   "population": "Breasts of Wuzhishan pigs ablated with irreversible electroporation",
+   "analysisUnit": "regions",
+   "groupBasis": "single-group",
+   "observations": [
+    {
+     "subject": "Ablation zones in pig breasts",
+     "value": "absent"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Results, Hematoxylin-eosin staining",
+    "text": "Fourteen days after IRE, mammary gland regeneration and restoration of normal breast tissue architecture without ductal narrowing, dilatation or occlusion were observed in the pig breasts (Fig. 4g). There was no massive fibrosis or mass formation in any of the ablation zones."
+   },
+   "context": {
+    "location": "Results, IRE ablation of pig breast",
+    "text": "No fibrous mass formation was detected in the ablation zone during the 3 months following IRE."
+   }
+  },
+  {
+   "kind": "qualitative-assay",
+   "marker": "Skin ulceration, suppuration or hair loss",
+   "assay": "Follow-up examination of the skin",
+   "scale": [
+    "absent",
+    "present"
+   ],
+   "population": "New Zealand rabbits with implanted VX2 breast tumours, ablated with irreversible electroporation at a skin–electrode distance of 5 mm or more",
+   "analysisUnit": "tumours",
+   "groupBasis": "single-group",
+   "observations": [
+    {
+     "subject": "VX2 tumour ablations at a skin–electrode distance of 5 mm or more",
+     "value": "absent"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Results, IRE ablation of rabbit breast and breast cancer",
+    "text": "When the skin–electrode distance was ≥5 mm, there were no signs of skin ulceration, suppuration or trichomadesis (Fig. 3c), and the intact skin architecture was well preserved."
+   }
+  },
+  {
+   "kind": "qualitative-assay",
+   "marker": "Contrast enhancement in the ablation zone",
+   "assay": "Contrast-enhanced ultrasound",
+   "scale": [
+    "no contrast enhancement",
+    "contrast enhancement"
+   ],
+   "population": "VX2 breast tumours implanted in New Zealand rabbits and ablated with irreversible electroporation",
+   "analysisUnit": "tumours",
+   "groupBasis": "repeated-measurement",
+   "observations": [
+    {
+     "subject": "Ablated VX2 breast tumours",
+     "timepoint": "Immediately after ablation",
+     "value": "no contrast enhancement"
+    },
+    {
+     "subject": "Ablated VX2 breast tumours",
+     "timepoint": "Seven days after ablation",
+     "value": "no contrast enhancement"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975887/",
+    "location": "Results, Imaging",
+    "text": "Immediately after IRE ablation, ultrasound assessment indicated that the breast tumors in the rabbit model were hypoechoic without contrast enhancement in the ablation zones (Fig. 8a). Elastosonography showed that the tumor elasticity value had increased (Fig. 8b, c). Seven days after IRE, the tumors were still hypoechoic without contrast enhancement, and the elasticity value determined by elastosonography had decreased (Fig. 8d). All of the breast tumors treated with IRE exhibited complete responses, which were confirmed using contrast-enhanced ultrasound (Fig. 8e, f) and histopathology."
+   }
+  }
+ ]
+}

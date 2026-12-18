@@ -7,11 +7,11 @@ the graph already holds. Nothing here is on a page and nothing here ranks one tr
 ## 1. Can a standard error be rebuilt from a printed interval?
 
 The graph cites 3,453 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
-rebuilt from 3,285 of them and refused for 168.
+rebuilt from 3,307 of them and refused for 146.
 
 | Refused because | Intervals |
 | --- | --- |
-| The interval states no confidence level (`ci-level-missing`). 95% is never assumed | 27 |
+| The interval states no confidence level (`ci-level-missing`). 95% is never assumed | 5 |
 | The estimate is not the geometric centre of its bounds at the printed precision (`ci-log-asymmetry`) | 136 |
 | The three numbers are not an estimate inside a positive interval (`invalid-log-estimate`) | 5 |
 
@@ -81,7 +81,7 @@ refused or capped in Phase 2.
 | Comparison (anchor) | Legs | Indirect hazard ratio (95% interval) | From the bounds as printed | Reads as | What stands in the way |
 | --- | --- | --- | --- | --- | --- |
 | Nivolumab plus relatlimab against nivolumab plus ipilimumab, overall survival (nivolumab) | `relativity-047-os-hr-5y`, `checkmate-067-os-hr-nivo-ipi-vs-nivo-10y` | 0.92 (0.68 to 1.24) | 0.688 to 1.224 | not distinguished | Five years of follow-up against ten. Both overall-survival analyses are descriptive. |
-| Nivolumab plus cabozantinib against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk (sunitinib) | `cm9er-os-hr-ip-2024`, `cm214-os-hr-ip-2026` | 0.94 (0.70 to 1.27) | 0.705 to 1.260 | not distinguished | 44 months of follow-up against 9.3 years. CheckMate 214 excluded brain metastases. IMDC risk was a subgroup in CheckMate 9ER. |
+| Nivolumab plus cabozantinib against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk (sunitinib) | `cm9er-os-hr-ip-2024`, `cm214-os-hr-ip-2026` | 0.94 (0.70 to 1.27) | 0.705 to 1.260 | not distinguished | 44 months of follow-up against 9.3 years. CheckMate 214 excluded brain metastases. IMDC risk score was a stratification factor in both trials; in CheckMate 9ER the combined group is a prespecified subgroup analysed with an unstratified Cox model. |
 | Lenvatinib plus pembrolizumab against nivolumab plus ipilimumab, overall survival, IMDC intermediate or poor risk (sunitinib) | `clear-os-hr-ip-2024`, `cm214-os-hr-ip-2026` | 1.07 (0.78 to 1.47) | 0.791 to 1.455 | not distinguished | IMDC risk was a subgroup in CLEAR and not a stratification factor. Crossover differed between the trials. |
 | Abemaciclib against ribociclib, invasive disease-free survival, node-positive (endocrine therapy alone) | `monarche-idfs-hr-itt-2026`, `p46-nat-nodes` | 1.00 (0.82 to 1.21) | 0.823 to 1.205 | not distinguished | Neither result names its comparator in the graph. The endocrine backbones differ. NATALEE's node-positive result is a subgroup. |
 | Dabrafenib plus trametinib against pembrolizumab, recurrence-free survival (placebo) | `combi-ad-rfs-hr-final`, `keynote-054-rfs-hr-7y-2024` | 0.83 (0.63 to 1.08) | 0.641 to 1.064 | not distinguished | COMBI-AD enrolled BRAF V600-mutant disease only; KEYNOTE-054 enrolled any. The graph holds no BRAF-mutant result for KEYNOTE-054. |

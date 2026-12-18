@@ -1,0 +1,55 @@
+{
+  "pmid": "23153379",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Gastrectomy with heated intraperitoneal chemotherapy": {
+      "decision": "not-an-arm"
+    },
+    "Gastrectomy with heated intraperitoneal chemotherapy using fluorouracil": {
+      "decision": "not-an-arm"
+    },
+    "Gastrectomy with heated intraperitoneal chemotherapy using mitomycin": {
+      "decision": "not-an-arm"
+    },
+    "Gastrectomy without heated intraperitoneal chemotherapy": {
+      "decision": "not-an-arm"
+    }
+  },
+  "endpoints": {
+    "Peritoneal locoregional recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "peritoneal local-regional recurrence"
+    },
+    "Deaths due to peritoneal recurrence among deaths": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "the number of patients who died from peritoneal recurrence."
+    },
+    "Bone marrow suppression": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse events included bone marrow suppression, anastomotic leak, bowel fistula, adhesive ileus, and liver disfunction."
+    },
+    "Anastomotic leak": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse events included bone marrow suppression, anastomotic leak, bowel fistula, adhesive ileus, and liver disfunction."
+    },
+    "Bowel fistula": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse events included bone marrow suppression, anastomotic leak, bowel fistula, adhesive ileus, and liver disfunction."
+    },
+    "Adhesive ileus": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse events included bone marrow suppression, anastomotic leak, bowel fistula, adhesive ileus, and liver disfunction."
+    },
+    "Liver dysfunction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse events included bone marrow suppression, anastomotic leak, bowel fistula, adhesive ileus, and liver disfunction."
+    }
+  }
+}

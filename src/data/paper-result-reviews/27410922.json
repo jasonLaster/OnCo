@@ -1,0 +1,68 @@
+{
+  "pmid": "27410922",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Olanzapine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "olanzapine",
+      "evidence": "380 patients (192 assigned to olanzapine and 188 assigned to placebo) began the study."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "380 patients (192 assigned to olanzapine and 188 assigned to placebo) began the study."
+    }
+  },
+  "endpoints": {
+    "No emesis or rescue medication at 0–24 hours after chemotherapy": {
+      "decision": "none"
+    },
+    "Odds of emesis or rescue medication at 0–24 hours after chemotherapy": {
+      "decision": "none"
+    },
+    "No emesis or rescue medication at 25–120 hours after chemotherapy": {
+      "decision": "none"
+    },
+    "Odds of emesis or rescue medication at 25–120 hours after chemotherapy": {
+      "decision": "none"
+    },
+    "No emesis or rescue medication at 0–120 hours after chemotherapy": {
+      "decision": "none"
+    },
+    "Odds of emesis or rescue medication at 0–120 hours after chemotherapy": {
+      "decision": "none"
+    },
+    "Haematologic grade 4 events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were three grade 4 adverse events (two of which were hematologic) in the olanzapine group and no grade 4 adverse events in the placebo group."
+    },
+    "Severe patient-rated sedation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "patients rated undesired sedation and undesired increase in appetite on numerical scales"
+    },
+    "Change in sedation on day two": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "patients rated undesired sedation and undesired increase in appetite on numerical scales"
+    },
+    "Undesired increase in appetite": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "patients rated undesired sedation and undesired increase in appetite on numerical scales"
+    },
+    "Study discontinuation because of sedation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "No patient discontinued the study because of undesired sedation."
+    },
+    "Olanzapine discontinued because of toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "no patient discontinued olanzapine because of toxic effects."
+    }
+  }
+}

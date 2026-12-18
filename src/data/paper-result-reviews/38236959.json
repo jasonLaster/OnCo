@@ -1,0 +1,94 @@
+{
+  "pmid": "38236959",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "aST3 (0.5 to 8 mg/kg)": {
+      "decision": "not-an-arm"
+    },
+    "aST3 4.0 mg/kg vs IgG2a isotype control": {
+      "decision": "not-an-arm"
+    },
+    "SPE liposomes 100 mg/kg vs PBS": {
+      "decision": "not-an-arm"
+    },
+    "SPE liposomes 100 mg/kg vs PBS (high tumor burden)": {
+      "decision": "not-an-arm"
+    },
+    "SPE liposomes 300 mg/kg vs PBS": {
+      "decision": "not-an-arm"
+    },
+    "SPE liposomes (50 to 300 mg/kg) vs PBS": {
+      "decision": "not-an-arm"
+    },
+    "Week 1 (SPE liposomes 100 mg/kg vs PBS)": {
+      "decision": "not-an-arm"
+    },
+    "Week 2 (SPE liposomes 100 mg/kg vs PBS)": {
+      "decision": "not-an-arm"
+    },
+    "Week 3 (SPE liposomes 100 mg/kg vs PBS)": {
+      "decision": "not-an-arm"
+    },
+    "aST3 4.0 mg/kg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "4.0 mg/kg aST3",
+      "evidence": "independent replicate at 4.0 mg/kg aST3"
+    },
+    "Fc-mutant DNA-binding mAb aST3": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Fc-mutant aST3 DNA-binding antibody",
+      "evidence": "Concentration of W601 in plasma 60 min after coinjection of W601 with an unrelated IgG2a antibody or with the Fc-mutant aST3 DNA-binding antibody (n = 3 mice per group, N = 3)."
+    },
+    "IgG2a control mAb": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "unrelated IgG2a antibody",
+      "evidence": "Concentration of W601 in plasma 60 min after coinjection of W601 with an unrelated IgG2a antibody or with the Fc-mutant aST3 DNA-binding antibody (n = 3 mice per group, N = 3)."
+    },
+    "IgG2a isotype control (8 mg/kg)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "IgG2a Control at 8 mg/kg",
+      "evidence": "We tested our antibody priming agent at a range of doses (0.5 to 8 mg/kg aST3 versus IgG2a Control at 8 mg/kg) at a single time point (2 weeks) during tumor progression"
+    },
+    "IgG2a isotype control 8 mg/kg": {
+      "decision": "same-as",
+      "sameAs": "IgG2a isotype control (8 mg/kg)",
+      "evidence": "We tested our antibody priming agent at a range of doses (0.5 to 8 mg/kg aST3 versus IgG2a Control at 8 mg/kg) at a single time point (2 weeks) during tumor progression"
+    },
+    "PBS": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "PBS",
+      "evidence": "randomized into different treatment groups [100 mg/kg SPE liposomes (n = 12 mice) or PBS (n = 8 mice)]"
+    },
+    "SPE liposomes 100 mg/kg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "100 mg/kg SPE liposomes",
+      "evidence": "randomized into different treatment groups [100 mg/kg SPE liposomes (n = 12 mice) or PBS (n = 8 mice)]"
+    },
+    "W601 + mAb 35I9 + anti-FcγRI/II/III blockade": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "35I9 together with anti-FcγRI (20 μg), anti-Fc(γ)RII, and anti-Fc(γ)RIII (40 μg)",
+      "evidence": "Concentration of W601 in plasma 60 min after injection of W601 only, coinjection with an unrelated IgG2a antibody, with 40 μg of DNA-binding antibody 35I9, or with 40 μg of 35I9 together with anti-FcγRI (20 μg), anti-Fc(γ)RII, and anti-Fc(γ)RIII (40 μg)"
+    },
+    "W601 + mAb 35I9 without FcγR blockade": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "40 μg of DNA-binding antibody 35I9",
+      "evidence": "Concentration of W601 in plasma 60 min after injection of W601 only, coinjection with an unrelated IgG2a antibody, with 40 μg of DNA-binding antibody 35I9, or with 40 μg of 35I9 together with anti-FcγRI (20 μg), anti-Fc(γ)RII, and anti-Fc(γ)RIII (40 μg)"
+    }
+  },
+  "endpoints": {
+    "Luc-MC26 lung metastasis inoculation (low tumor burden < 1.5e7 photons/s by IVIS)": {
+      "decision": "none"
+    },
+    "Simulated 1/100,000 tumor fraction in 0.33-mL mouse plasma samples": {
+      "decision": "none"
+    }
+  }
+}

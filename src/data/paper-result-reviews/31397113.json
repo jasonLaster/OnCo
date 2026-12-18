@@ -1,11 +1,119 @@
 {
   "pmid": "31397113",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol and gpt-6.3-astra",
   "groups": {
     "Solid tumor cancer deaths": {
       "decision": "characteristic",
       "characteristic": "outcome",
       "evidence": "For solid tumors, 66.7% of cancer deaths were registered with metastases as a contributing cause."
+    },
+    "2005": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "2007": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "2010": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "2015": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "2016": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "All cancer, men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "All cancer, women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "All cancer, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Solid tumours, men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Solid tumours, women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Solid tumours, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Colon cancer, men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Colon cancer, women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Colon cancer, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Lung and trachea cancer, men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Lung and trachea cancer, women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Lung and trachea cancer, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Breast cancer, men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Breast cancer, women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Breast cancer, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Ovarian cancer, women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Ovarian cancer, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Prostate cancer, men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Prostate cancer, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Central nervous system cancer, men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Central nervous system cancer, women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Central nervous system cancer, both sexes": {
+      "decision": "characteristic",
+      "characteristic": "sex"
     }
   },
   "endpoints": {
@@ -13,6 +121,56 @@
       "decision": "canonical",
       "canonical": "cancer-mortality",
       "evidence": "For solid tumors, 66.7% of cancer deaths were registered with metastases as a contributing cause."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, all cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, solid tumours": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, colon cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, lung and trachea cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, breast cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, ovarian cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, prostate cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Cancer deaths registered with metastasis as a contributing cause, central nervous system cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
+    },
+    "Breast cancer deaths registered with metastasis as a contributing cause": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths caused by cancer, with and without metastases, were analyzed, by sex and tumor group."
     }
   }
 }

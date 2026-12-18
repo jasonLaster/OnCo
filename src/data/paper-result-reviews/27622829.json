@@ -1,0 +1,114 @@
+{
+  "pmid": "27622829",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Uridine triacetate": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Historical supportive care": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    }
+  },
+  "endpoints": {
+    "Survival after overdose with rescue versus historical supportive care": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "The overall primary endpoint was survival or the resumption of chemotherapy during the 30‐day monitoring period; all patients who resumed chemotherapy also survived beyond the 30‐day monitoring period."
+    },
+    "Loss to survival follow-up after overdose": {
+      "decision": "none"
+    },
+    "Survival and recovery after early severe toxicity with rescue within 96 hours": {
+      "decision": "none"
+    },
+    "Survival after early severe toxicity with rescue beyond 96 hours": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "The overall primary endpoint was survival or the resumption of chemotherapy during the 30‐day monitoring period; all patients who resumed chemotherapy also survived beyond the 30‐day monitoring period."
+    },
+    "Resumption of chemotherapy after overdose": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "treated with uridine triacetate resumed chemotherapy within the 30‐day observation period"
+    },
+    "Time to chemotherapy resumption": {
+      "decision": "none"
+    },
+    "Vomiting during emergency rescue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse reactions reported at a frequency ≥ 2% were vomiting (n = 14 or 8.1%), nausea (n = 8 or 4.6%) and diarrhea (n = 6 or 3.5%)."
+    },
+    "Nausea during emergency rescue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse reactions reported at a frequency ≥ 2% were vomiting (n = 14 or 8.1%), nausea (n = 8 or 4.6%) and diarrhea (n = 6 or 3.5%)."
+    },
+    "Diarrhea during emergency rescue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse reactions reported at a frequency ≥ 2% were vomiting (n = 14 or 8.1%), nausea (n = 8 or 4.6%) and diarrhea (n = 6 or 3.5%)."
+    },
+    "Grade 3 nausea and vomiting during rescue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "experienced grade 3 nausea and vomiting while receiving uridine triacetate."
+    },
+    "Deaths during monitoring": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Of the 10 deaths that occurred among the 173 patients in these studies"
+    },
+    "Late rescue among deaths": {
+      "decision": "none"
+    },
+    "Death attributed to acute respiratory distress syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "These deaths were attributed to sequelae of 5‐FU toxicities: acute respiratory distress syndrome (n = 1), multisystem organ failure secondary to sepsis (n = 1), and septic shock (n = 3)."
+    },
+    "Death attributed to multisystem organ failure secondary to sepsis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "These deaths were attributed to sequelae of 5‐FU toxicities: acute respiratory distress syndrome (n = 1), multisystem organ failure secondary to sepsis (n = 1), and septic shock (n = 3)."
+    },
+    "Death attributed to septic shock": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "These deaths were attributed to sequelae of 5‐FU toxicities: acute respiratory distress syndrome (n = 1), multisystem organ failure secondary to sepsis (n = 1), and septic shock (n = 3)."
+    },
+    "Death attributed to apparent tumour lysis syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "1 death was due to apparent tumor lysis syndrome."
+    },
+    "Serious central neurotoxicity at presentation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "10 patients presented with serious central neurotoxicity, and 2 presented with acute, life‐threatening cardiotoxicity."
+    },
+    "Acute life-threatening cardiotoxicity at presentation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "10 patients presented with serious central neurotoxicity, and 2 presented with acute, life‐threatening cardiotoxicity."
+    },
+    "Intentional capecitabine ingestion, survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "The overall primary endpoint was survival or the resumption of chemotherapy during the 30‐day monitoring period; all patients who resumed chemotherapy also survived beyond the 30‐day monitoring period."
+    },
+    "Accidental capecitabine ingestion, survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "The overall primary endpoint was survival or the resumption of chemotherapy during the 30‐day monitoring period; all patients who resumed chemotherapy also survived beyond the 30‐day monitoring period."
+    },
+    "Number of uridine triacetate doses received": {
+      "decision": "none"
+    },
+    "Rescue administered through a feeding tube": {
+      "decision": "none"
+    }
+  }
+}

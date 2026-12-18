@@ -23,8 +23,8 @@
  *
  * Polite by design: one request at a time to NCBI (at most three a second, no key), a short gap for Europe PMC, a
  * generic tool name and no contact address. Every raw answer is cached under the work directory, so a re-run is free.
- * Nothing is written to Convex: the queue's bucket list is closed (`packages/convex-mirror/convex/ingestSchema.js`),
- * so the output is a candidates file until a `trial-result` bucket exists there.
+ * Nothing is written to Convex here. `bun run packages/convex-mirror/src/trial-result-enqueue.ts` upserts the candidates
+ * file into the queue's `trial-result` bucket with the mirror token.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -466,7 +466,7 @@ async function stageBuild() {
     newByPhase: { "3": fresh.filter(c => c.phase === "3").length, "2": fresh.filter(c => c.phase === "2").length, other: fresh.filter(c => c.phase === "other").length },
     held: { papers: held.length, reason: "medium confidence and linked through PubMed only; listed under `held`, not enqueued" },
     enqueued: 0,
-    enqueueBlocked: "ingestSchema.js sourceBuckets has no trial-result, and the queue write needs the sync token; candidates only.",
+    enqueue: "bun run packages/convex-mirror/src/trial-result-enqueue.ts --allow-remote (needs the mirror token)",
   };
   const outPath = process.env.TRIAL_RESULT_OUT ?? join(homedir(), ".onco-modal", "ingestion-manager", "trial-result-candidates.json");
   mkdirSync(join(outPath, ".."), { recursive: true });

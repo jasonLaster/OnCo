@@ -5,7 +5,8 @@ import { v } from "convex/values";
 // bibliographic identifiers and counts only. Never a local file name, a path or a note.
 const literals = (...names) => v.union(...names.map(name => v.literal(name)));
 
-export const sourceBuckets = ["research-library", "corpus-backlog", "trial-report", "extracted"];
+// trial-result: a published result paper of a closed cancer trial, found from the registry (scripts/trial-result-papers.ts).
+export const sourceBuckets = ["research-library", "corpus-backlog", "trial-report", "trial-result", "extracted"];
 export const queueStatuses = ["pending", "queued", "in_progress", "extracted", "verified", "skipped"];
 
 // The row as a worker sends it. `upsertBatch` validates against this and the table stores exactly it.

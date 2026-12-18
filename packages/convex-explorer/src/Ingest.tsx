@@ -19,7 +19,7 @@ import { Heading, SearchBox, Skeleton } from "./ui";
 // The ingestion queue: every public article the corpus knows about, and how far each has got.
 // These two queries are the only functions this view reads. Both are bounded on the server.
 export type QueueStatus = "pending" | "queued" | "in_progress" | "extracted" | "verified" | "skipped";
-export type QueueBucket = "research-library" | "corpus-backlog" | "trial-report" | "extracted";
+export type QueueBucket = "research-library" | "corpus-backlog" | "trial-report" | "trial-result" | "extracted";
 export type QueueItem = {
   key: string;
   pmid?: string;
@@ -91,6 +91,7 @@ const BUCKET_FILTERS = [
   ["research-library", "Research library"],
   ["corpus-backlog", "Corpus backlog"],
   ["trial-report", "Trial reports"],
+  ["trial-result", "Trial results"],
 ] as const;
 type BucketFilter = (typeof BUCKET_FILTERS)[number][0];
 
@@ -106,6 +107,7 @@ const BUCKET_LABEL: Record<QueueBucket, string> = {
   "research-library": "Research library",
   "corpus-backlog": "Corpus backlog",
   "trial-report": "Trial report",
+  "trial-result": "Trial result",
   extracted: "Extracted",
 };
 
@@ -495,7 +497,7 @@ export const INGEST_CSS = `
 .ingest .ing-prio.mid{background:var(--tint);color:var(--blue)}
 .ingest .ing-pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--rail);color:var(--muted)}
 .ingest .ing-pill.research-library,.ingest .ing-pill.verified{background:var(--wash);color:var(--accent)}
-.ingest .ing-pill.trial-report,.ingest .ing-pill.in_progress,.ingest .ing-pill.queued,.ingest .ing-pill.extracted{background:var(--tint);color:var(--blue)}
+.ingest .ing-pill.trial-report,.ingest .ing-pill.trial-result,.ingest .ing-pill.in_progress,.ingest .ing-pill.queued,.ingest .ing-pill.extracted{background:var(--tint);color:var(--blue)}
 .ingest .ing-pill.skipped{background:var(--warning);color:var(--amber)}
 .ingest .ing-readiness{display:inline-flex;gap:10px}
 .ingest .ing-ready{color:var(--border);display:inline-flex}

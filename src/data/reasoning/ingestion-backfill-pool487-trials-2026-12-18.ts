@@ -183,11 +183,6 @@ export const pool487 = definePool({
     // stratum or interaction test only describes the reported comparison.
     kind: row => row.endpointType === "safety" ? "safety"
       : row.subgroup || row.kind === "interaction-test" || row.kind === "effect-modification-claim" ? "rate" : "effect",
-    applicability(row, context) {
-      const notes = DEFAULT_RULES.applicability(row, context);
-      if (row.subgroup?.formedAt === "after-randomization") notes["post-randomization"] = context.limit;
-      return notes;
-    },
     inference(row, context) {
       if (row.kind === "interaction-test" || row.kind === "effect-modification-claim") return "randomized-subgroup";
       if (row.subgroup?.formedAt === "after-randomization") return "rate-description";

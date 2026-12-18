@@ -90,7 +90,6 @@ export const pool485 = definePool({
       const notes: Record<string, string> = {};
       if (r.analysis === "exploratory") notes.analysis = limit;
       if (r.subgroup) notes.subgroup = limit;
-      if (r.subgroup?.formedAt === "after-randomization") notes["post-randomization"] = limit;
       if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower <= 1 && r.confidenceInterval.upper >= 1)
         notes.imprecise = "The confidence interval includes no difference.";
       return notes;

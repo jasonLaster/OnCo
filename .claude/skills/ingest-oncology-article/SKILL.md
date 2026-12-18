@@ -48,6 +48,11 @@ before merge. Keep the paper caveat explicit, including confirmed PMC manuscript
   with `sourceConflict` on the later one. Flag contradictions and withhold unsupported directions.
 - Quote `context.text` and `sourceConflict.text` as one verbatim span or join verbatim fragments
   with “…” to mark omissions. Never add a period where you stopped quoting or silently join non-adjacent sentences.
+- `--check` can print `match` for a figure caption that `--check-batch` then reports as `in-figure`. It is not a
+  verified quote: leave the result out and name the gap (pool 349).
+- A DOCX supplement is one "page" (`--supplement --page <file>.docx:1`), with tab-separated cells and uneven blanks.
+  Drop the empty cells, join the rest with `|`, and pass that row to `--supplement --check`. Count the cells before
+  assigning columns: a row for one sex can print fewer (pool 358, PMID 39043021).
 - Keep printed categories such as pN3 and stage labels as printed. Add a definition only if the paper gives it.
 - When log-rank and Cox results disagree for the same contrast, extract both and document the disagreement
   in `sourceConflict`.

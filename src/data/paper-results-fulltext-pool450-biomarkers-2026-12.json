@@ -1,0 +1,4985 @@
+{
+  "38306898": [
+    {
+      "id": "38306898-alpha-young",
+      "kind": "comparison-test",
+      "cohort": "p450-barot-young",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "endpoint": "Shannon diversity in tumour and paired adjacent tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        "Tumour",
+        "Adjacent non-malignant tissue"
+      ],
+      "direction": "Lower in tumour tissue",
+      "hypothesisTest": {
+        "pValue": 3.8e-05,
+        "relation": "equal",
+        "test": "ANOVA"
+      },
+      "nAnalysed": 136,
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Tumor microbial diversity",
+        "text": "Both yoCRC and aoCRC tumor specimens demonstrated significantly decreased α-diversity compared to paired adjacent non-malignant tissue (p = 3.8 × 10−5 and p = 0.016, respectively)."
+      }
+    },
+    {
+      "id": "38306898-alpha-older",
+      "kind": "comparison-test",
+      "cohort": "p450-barot-older",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "endpoint": "Shannon diversity in tumour and paired adjacent tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        "Tumour",
+        "Adjacent non-malignant tissue"
+      ],
+      "direction": "Lower in tumour tissue",
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "equal",
+        "test": "ANOVA"
+      },
+      "nAnalysed": 140,
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Tumor microbial diversity",
+        "text": "Both yoCRC and aoCRC tumor specimens demonstrated significantly decreased α-diversity compared to paired adjacent non-malignant tissue (p = 3.8 × 10−5 and p = 0.016, respectively)."
+      }
+    },
+    {
+      "id": "38306898-alpha-tumour",
+      "kind": "comparison-test",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Shannon diversity in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Diagnosed before age 50",
+        "Diagnosed after age 60"
+      ],
+      "direction": "Higher in the younger group",
+      "groupSizes": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 1.5e-05,
+        "relation": "equal",
+        "test": "ANOVA"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Tumor microbial diversity",
+        "text": "The tumor specimens of yoCRC patients demonstrated a markedly higher α-diversity as compared to aoCRC (p = 1.5 × 10−5) and a similar shift was observed with adjacent non-malignant tissue specimens as well (p = 2.1 × 10−7) (Fig. 1A)."
+      }
+    },
+    {
+      "id": "38306898-alpha-adjacent",
+      "kind": "comparison-test",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Shannon diversity in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Diagnosed before age 50",
+        "Diagnosed after age 60"
+      ],
+      "direction": "Higher in the younger group",
+      "groupSizes": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 2.1e-07,
+        "relation": "equal",
+        "test": "ANOVA"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Tumor microbial diversity",
+        "text": "The tumor specimens of yoCRC patients demonstrated a markedly higher α-diversity as compared to aoCRC (p = 1.5 × 10−5) and a similar shift was observed with adjacent non-malignant tissue specimens as well (p = 2.1 × 10−7) (Fig. 1A)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "variables": [
+        "Tissue and age group",
+        "Microbial community composition by Bray-Curtis dissimilarity"
+      ],
+      "coefficient": "r-squared",
+      "value": 0.31,
+      "hypothesisTest": {
+        "pValue": 0.013,
+        "relation": "equal",
+        "test": "PERMANOVA"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Tumor microbial diversity",
+        "text": "Beta (β) diversity, which evaluates the variability in the microbial composition (identity of taxa) among samples, was also found to be different between tumors and paired adjacent non-malignant tissue from the two cohorts (R2 = 0.31, p = 0.013, PERMANOVA)."
+      }
+    },
+    {
+      "id": "38306898-variants-tumour",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Distinct amplicon sequence variants in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Number of amplicon sequence variants",
+      "measureUnit": "variants",
+      "groups": [
+        {
+          "group": "Unique to young onset",
+          "summary": {
+            "statistic": "observed",
+            "value": 133
+          }
+        },
+        {
+          "group": "Unique to average onset",
+          "summary": {
+            "statistic": "observed",
+            "value": 286
+          }
+        },
+        {
+          "group": "Shared by both age groups",
+          "summary": {
+            "statistic": "observed",
+            "value": 273
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Tumor microbial diversity",
+        "text": "Of these, 133 ASVs were unique to yoCRC, and 286 ASVs were unique to aoCRC tumors. A total of 273 ASVs were common to both tumor cohorts."
+      }
+    },
+    {
+      "id": "38306898-variants-adjacent",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Distinct amplicon sequence variants in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Number of amplicon sequence variants",
+      "measureUnit": "variants",
+      "groups": [
+        {
+          "group": "Unique to young onset",
+          "summary": {
+            "statistic": "observed",
+            "value": 157
+          }
+        },
+        {
+          "group": "Unique to average onset",
+          "summary": {
+            "statistic": "observed",
+            "value": 246
+          }
+        },
+        {
+          "group": "Shared by both age groups",
+          "summary": {
+            "statistic": "observed",
+            "value": 359
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Tumor microbial diversity",
+        "text": "For the adjacent non-malignant specimens, 157 ASVs were unique to yoCRC, and 246 ASVs were unique to aoCRC cohorts. A total of 359 ASVs overlapped between the cohorts (Fig. 1C)."
+      }
+    },
+    {
+      "id": "38306898-tumour-staphylococcus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Staphylococcus relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 11.769
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 14.425
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.039,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Staphylococcus, tumour",
+        "text": "Staphylococcus | 11.769 | 14.425 | 3.90E-02 | 7.1 | 13.971 | 1.20E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-staphylococcus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Staphylococcus relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 7.1
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 13.971
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0012,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Staphylococcus, adjacent non-malignant tissue",
+        "text": "Staphylococcus | 11.769 | 14.425 | 3.90E-02 | 7.1 | 13.971 | 1.20E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-lactobacillus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Lactobacillus relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.0
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.058
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0089,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Lactobacillus, tumour",
+        "text": "Lactobacillus | 0 | 0.058 | 8.90E-03 | 1.223 | 0 | 1.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-lactobacillus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Lactobacillus relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.223
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.0
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Lactobacillus, adjacent non-malignant tissue",
+        "text": "Lactobacillus | 0 | 0.058 | 8.90E-03 | 1.223 | 0 | 1.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-bacillus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Bacillus relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 12.877
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 16.227
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Bacillus, tumour",
+        "text": "Bacillus | 12.877 | 16.227 | 2.90E-02 | 7.753 | 15.617 | 2.90E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-bacillus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Bacillus relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 7.753
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 15.617
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0029,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Bacillus, adjacent non-malignant tissue",
+        "text": "Bacillus | 12.877 | 16.227 | 2.90E-02 | 7.753 | 15.617 | 2.90E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-listeria",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Listeria relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 4.252
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 8.73
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0056,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Listeria, tumour",
+        "text": "Listeria | 4.252 | 8.73 | 5.60E-03 | 5.624 | 6.218 | 3.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-listeria",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Listeria relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 5.624
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 6.218
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Listeria, adjacent non-malignant tissue",
+        "text": "Listeria | 4.252 | 8.73 | 5.60E-03 | 5.624 | 6.218 | 3.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-akkermansia",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Akkermansia relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 9.146
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 2.296
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.041,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Akkermansia, tumour",
+        "text": "Akkermansia | 9.146 | 2.296 | 4.10E-02 | 5.39 | 8.637 | 6.90E-04",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-akkermansia",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Akkermansia relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 5.39
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 8.637
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00069,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Akkermansia, adjacent non-malignant tissue",
+        "text": "Akkermansia | 9.146 | 2.296 | 4.10E-02 | 5.39 | 8.637 | 6.90E-04",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-pseudomonas",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Pseudomonas relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 3.216
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 7.412
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0112,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Pseudomonas, tumour",
+        "text": "Pseudomonas | 3.216 | 7.412 | 1.12E-02 | 3.524 | 6.732 | 9.10E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-pseudomonas",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Pseudomonas relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 3.524
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 6.732
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0091,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Pseudomonas, adjacent non-malignant tissue",
+        "text": "Pseudomonas | 3.216 | 7.412 | 1.12E-02 | 3.524 | 6.732 | 9.10E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-enterococcus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Enterococcus relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 3.951
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 8.7293
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0012,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Enterococcus, tumour",
+        "text": "Enterococcus | 3.951 | 8.7293 | 1.20E-03 | 3.873 | 7.319 | 3.70E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-enterococcus",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Enterococcus relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 3.873
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 7.319
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Enterococcus, adjacent non-malignant tissue",
+        "text": "Enterococcus | 3.951 | 8.7293 | 1.20E-03 | 3.873 | 7.319 | 3.70E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-alistripes",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Alistripes relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.343
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.4
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Alistripes, tumour",
+        "text": "Alistripes | 1.343 | 1.4 | 1.70E-02 | 1.214 | 1.629 | 2.10E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-alistripes",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Alistripes relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.214
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.629
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0021,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Alistripes, adjacent non-malignant tissue",
+        "text": "Alistripes | 1.343 | 1.4 | 1.70E-02 | 1.214 | 1.629 | 2.10E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-escherichia-shigella",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Escherichia/Shigella relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.887
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 3.04
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Escherichia/Shigella, tumour",
+        "text": "Escherichia/Shigella | 1.887 | 3.04 | 3.40E-02 | 1.543 | 2.084 | 1.70E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-escherichia-shigella",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Escherichia/Shigella relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.543
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 2.084
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Escherichia/Shigella, adjacent non-malignant tissue",
+        "text": "Escherichia/Shigella | 1.887 | 3.04 | 3.40E-02 | 1.543 | 2.084 | 1.70E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-fusobacterium",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Fusobacterium relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.64
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 4.331
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0079,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Fusobacterium, tumour",
+        "text": "Fusobacterium | 0.64 | 4.331 | 7.90E-03 | 0.674 | 0.863 | 3.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-fusobacterium",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Fusobacterium relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.674
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.863
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Fusobacterium, adjacent non-malignant tissue",
+        "text": "Fusobacterium | 0.64 | 4.331 | 7.90E-03 | 0.674 | 0.863 | 3.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-salmonella",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Salmonella relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.378
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 2.766
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0062,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Salmonella, tumour",
+        "text": "Salmonella | 1.378 | 2.766 | 6.20E-03 | 0.788 | 1.567 | 1.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-salmonella",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Salmonella relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.788
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.567
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Salmonella, adjacent non-malignant tissue",
+        "text": "Salmonella | 1.378 | 2.766 | 6.20E-03 | 0.788 | 1.567 | 1.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-parabacteroides",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Parabacteroides relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.546
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.644
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.015,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Parabacteroides, tumour",
+        "text": "Parabacteroides | 0.546 | 0.644 | 1.50E-02 | 1.116 | 0.633 | 4.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-parabacteroides",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Parabacteroides relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 1.116
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.633
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.041,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Parabacteroides, adjacent non-malignant tissue",
+        "text": "Parabacteroides | 0.546 | 0.644 | 1.50E-02 | 1.116 | 0.633 | 4.10E-02",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-tumour-bacteroides",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Bacteroides relative abundance in tumour",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 7.369
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 2.369
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.041,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Bacteroides, tumour",
+        "text": "Bacteroides | 7.369 | 2.369 | 4.10E-02 | 15.419 | 2.336 | 6.10E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-adjacent-bacteroides",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Bacteroides relative abundance in adjacent non-malignant tissue",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "measure": "Relative abundance",
+      "measureUnit": "percent",
+      "timepoint": "At surgical resection",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "observed",
+            "value": 15.419
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "observed",
+            "value": 2.336
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0061,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "The final study cohort was comprised of 276 cases. Patients diagnosed before the age of 50 years were included in the yoCRC cohort (n = 136), and those diagnosed above the age of 60 years were included in the aoCRC cohort (n = 140)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "Sex",
+            "Race",
+            "Smoking",
+            "Aspirin use",
+            "Tumour location",
+            "Stage",
+            "Neoadjuvant treatment"
+          ]
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 2, Bacteroides, adjacent non-malignant tissue",
+        "text": "Bacteroides | 7.369 | 2.369 | 4.10E-02 | 15.419 | 2.336 | 6.10E-03",
+        "tableHeader": "Genus | Tumor | p-value | Adjacent normal | p-value\nyoCRC | aoCRC | yoCRC | aoCRC"
+      }
+    },
+    {
+      "id": "38306898-baseline-age",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Age",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "measure": "Age",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "median",
+            "value": 43,
+            "spread": {
+              "type": "range",
+              "lower": 16,
+              "upper": 49
+            }
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "median",
+            "value": 73,
+            "spread": {
+              "type": "range",
+              "lower": 61,
+              "upper": 95
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Age",
+        "text": "Median (Range) | 43 years (16–49) | 73 years (61–95) | NA"
+      }
+    },
+    {
+      "id": "38306898-baseline-bmi",
+      "kind": "continuous-summary",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Body mass index",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "measure": "Body mass index",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "n": 136,
+          "summary": {
+            "statistic": "median",
+            "value": 26.97,
+            "spread": {
+              "type": "range",
+              "lower": 15.22,
+              "upper": 49.78
+            }
+          }
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "n": 140,
+          "summary": {
+            "statistic": "median",
+            "value": 26.96,
+            "spread": {
+              "type": "range",
+              "lower": 12.66,
+              "upper": 49.88
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Body mass index",
+        "text": "Median (Range) | 26.97 (15.22–49.78) | 26.96 (12.66–49.88) | "
+      }
+    },
+    {
+      "id": "38306898-baseline-smoking",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "History of smoking",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 51,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 81,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, History of smoking",
+        "text": "Smoking history | 51 (37.5%) | 81 (57.8%) | 0.0008"
+      }
+    },
+    {
+      "id": "38306898-baseline-alcohol",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Alcohol use",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 79,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 65,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0551,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Alcohol use",
+        "text": "Alcohol use | 79 (58%) | 65 (46.4%) | 0.0551"
+      }
+    },
+    {
+      "id": "38306898-baseline-aspirin",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Aspirin use",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 4,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 59,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "sourceConflict": {
+        "location": "Table 1, Aspirin use",
+        "text": "Aspirin use | 4 (2.9%) | 59 (42.1%) | 0.0001",
+        "note": "The printed two-sided Fisher test does not reproduce from the counts and cohort sizes. The recalculated probability is much smaller than the printed value."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Aspirin use",
+        "text": "Aspirin use | 4 (2.9%) | 59 (42.1%) | 0.0001"
+      }
+    },
+    {
+      "id": "38306898-baseline-family",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Family history of colorectal cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 30,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 29,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.8834,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Family history of colorectal cancer",
+        "text": "Family history of CRC | 30 (22%) | 29 (20.7%) | 0.8834"
+      }
+    },
+    {
+      "id": "38306898-baseline-left",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Left-sided tumour",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 99,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 76,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0017,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Left-sided tumour",
+        "text": "Left-sided | 99 (72.8%) | 76 (54.3%) | 0.0017"
+      }
+    },
+    {
+      "id": "38306898-baseline-rectal",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Rectal tumour",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 50,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 35,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0376,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Rectal tumour",
+        "text": "Rectal tumor | 50 (36.7%) | 35 (25%) | 0.0376"
+      }
+    },
+    {
+      "id": "38306898-baseline-stage",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Stage IV at diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 38,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 21,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0122,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Stage IV at diagnosis",
+        "text": "IV | 38 (28%) | 21 (15%) | 0.0122"
+      }
+    },
+    {
+      "id": "38306898-baseline-grade",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Well or moderately differentiated tumour",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 112,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 107,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.2376,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Well or moderately differentiated tumour",
+        "text": "Well/Moderate | 112 (82.3%) | 107 (76.4%) | 0.2376"
+      }
+    },
+    {
+      "id": "38306898-baseline-neoadjuvant",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Neoadjuvant treatment",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 39,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 20,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Left-sided tumors (p = 0.0017) and rectal cancers (p = 0.0376) were more common in the yoCRC cohort. yoCRC patients were also more likely to have an advanced stage at diagnosis (Stage IV: p = 0.0122) and receive neoadjuvant treatment (p = 0.005) and metastasectomy (p = 0.0003) in comparison to aoCRC."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Neoadjuvant treatment",
+        "text": "Total | 39 (28.7%) | 20 (14.3%) | "
+      }
+    },
+    {
+      "id": "38306898-baseline-metastasectomy",
+      "kind": "observed-proportion",
+      "cohort": "p450-barot",
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma",
+      "endpoint": "Metastasectomy",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical characteristics and treatment history recorded for the surgical cohort",
+      "groups": [
+        {
+          "group": "Diagnosed before age 50",
+          "numerator": 26,
+          "denominator": 136
+        },
+        {
+          "group": "Diagnosed after age 60",
+          "numerator": 7,
+          "denominator": 140
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | yoCRC (n = 136) | aoCRC (n = 140) | p-value"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0003,
+        "relation": "equal",
+        "test": "Fisher's exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Table 1, Metastasectomy",
+        "text": "Metastasectomy | 26 (19%) | 7 (5%) | 0.0003"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Tumour size"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0065,
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Correlation analysis",
+        "text": "Correlation analysis of specific microbes with clinical characteristics revealed that in the aoCRC cohort, Fusobacterium increased in abundance with increasing tumor size (R = 0.0065, p = 0.017) while the abundance of Akkermansia negatively correlated with tumor size (R = −0.047, p = 0.031)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Tumour size"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.047,
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Correlation analysis",
+        "text": "Correlation analysis of specific microbes with clinical characteristics revealed that in the aoCRC cohort, Fusobacterium increased in abundance with increasing tumor size (R = 0.0065, p = 0.017) while the abundance of Akkermansia negatively correlated with tumor size (R = −0.047, p = 0.031)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Overall survival"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "r-squared",
+      "value": 0.05,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Correlation analysis",
+        "text": "Correlation analysis also revealed that the presence of Akkermansia in yoCRC was associated with longer overall survival (OS) (R2 = 0.05, p = 0.001)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Overall survival"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "r-squared",
+      "value": -0.07,
+      "hypothesisTest": {
+        "pValue": 0.064,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Correlation analysis",
+        "text": "Correlation analysis also revealed that the presence of Akkermansia in yoCRC was associated with longer overall survival (OS) (R2 = 0.05, p = 0.001). However, this association was not observed in aoCRC (R2 = −0.07, p = 0.064)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Overall survival"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "r-squared",
+      "value": -0.23,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Correlation analysis",
+        "text": "Similarly, an abundance of Fusobacterium was linked to a shorter OS in yoCRC (R2 = −0.23, p = 0.001), but not in aoCRC (R2 = 0.19, p = 0.259)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Overall survival"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "r-squared",
+      "value": 0.19,
+      "hypothesisTest": {
+        "pValue": 0.259,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Results, Correlation analysis",
+        "text": "Similarly, an abundance of Fusobacterium was linked to a shorter OS in yoCRC (R2 = −0.23, p = 0.001), but not in aoCRC (R2 = 0.19, p = 0.259)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Tumor Sidedness"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0102,
+      "confidenceInterval": {
+        "lower": -0.0254,
+        "upper": 0.0048
+      },
+      "hypothesisTest": {
+        "pValue": 0.1814,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Tumor Sidedness",
+        "text": "Fusobacterium -0.0102 0.1814 -0.0254 to 0.0048"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Tumor Sidedness"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.005,
+      "confidenceInterval": {
+        "lower": -0.0036,
+        "upper": 0.0136
+      },
+      "hypothesisTest": {
+        "pValue": 0.2543,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Tumor Sidedness",
+        "text": "Akkermansia 0.0050 0.2543 -0.0036 to 0.0136"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Tumor Sidedness"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0003,
+      "confidenceInterval": {
+        "lower": -0.001,
+        "upper": 0.0002
+      },
+      "hypothesisTest": {
+        "pValue": 0.2706,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Tumor Sidedness",
+        "text": "Bacteroides -0.0003 0.2706 -0.0010 to 0.0002"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Disease Stage"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0083,
+      "confidenceInterval": {
+        "lower": -0.0083,
+        "upper": 0.0249
+      },
+      "hypothesisTest": {
+        "pValue": 0.3258,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Disease Stage",
+        "text": "Fusobacterium 0.0083 0.3258 -0.0083 to 0.0249"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Disease Stage"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0019,
+      "confidenceInterval": {
+        "lower": -0.0076,
+        "upper": 0.0114
+      },
+      "hypothesisTest": {
+        "pValue": 0.6891,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Disease Stage",
+        "text": "Akkermansia 0.0019 0.6891 -0.0076 to 0.0114"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Disease Stage"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0119,
+      "confidenceInterval": {
+        "lower": -0.0516,
+        "upper": 0.0277
+      },
+      "hypothesisTest": {
+        "pValue": 0.5545,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Disease Stage",
+        "text": "Bacteroides -0.0119 0.5545 -0.0516 to 0.0277"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Disease Recurrence"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0119,
+      "confidenceInterval": {
+        "lower": -0.0041,
+        "upper": 0.0279
+      },
+      "hypothesisTest": {
+        "pValue": 0.1445,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Disease Recurrence",
+        "text": "Fusobacterium 0.0119 0.1445 -0.0041 to 0.0279"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Disease Recurrence"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0088,
+      "confidenceInterval": {
+        "lower": -0.018,
+        "upper": 0.0002
+      },
+      "hypothesisTest": {
+        "pValue": 0.0561,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Disease Recurrence",
+        "text": "Akkermansia -0.0088 0.0561 -0.0180 to 0.0002"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Disease Recurrence"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -7.19e-05,
+      "confidenceInterval": {
+        "lower": -0.0007,
+        "upper": 0.0006
+      },
+      "hypothesisTest": {
+        "pValue": 0.8335,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Disease Recurrence",
+        "text": "Bacteroides -7.19E-05 0.8335 -0.0007 to 0.0006"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Rectal/Colon Tumors"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0214,
+      "confidenceInterval": {
+        "lower": 0.0067,
+        "upper": 0.0361
+      },
+      "hypothesisTest": {
+        "pValue": 0.0044,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Rectal/Colon Tumors",
+        "text": "Fusobacterium 0.0214 0.0044 0.0067 to 0.0361"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Rectal/Colon Tumors"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0147,
+      "confidenceInterval": {
+        "lower": -0.0231,
+        "upper": -0.0064
+      },
+      "hypothesisTest": {
+        "pValue": 0.0005,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Rectal/Colon Tumors",
+        "text": "Akkermansia -0.0147 0.0005 -0.0231 to -0.0064"
+      },
+      "sourceConflict": {
+        "location": "Results, Correlation analysis",
+        "text": "An abundance of Fusobacterium (p = 0.0044 and p = 0.0031) and Akkermansia (p = 0.0005 and p = 0.0041) correlated with a greater likelihood of rectal compared to colon tumors in both the yoCRC and aoCRC cohorts.",
+        "note": "The prose associates both genera with rectal tumours, but the coefficients have opposite signs and the site coding is unclear. No direction is inferred."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Rectal/Colon Tumors"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed before age 50",
+      "subgroup": {
+        "definition": "Diagnosed before age 50",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 6.94e-05,
+      "confidenceInterval": {
+        "lower": -0.0006,
+        "upper": 0.0007
+      },
+      "hypothesisTest": {
+        "pValue": 0.8273,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, yoCRC, Rectal/Colon Tumors",
+        "text": "Bacteroides 6.94E-05 0.8273 -0.0006 to 0.0007"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Tumor Sidedness"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0302,
+      "confidenceInterval": {
+        "lower": -0.0561,
+        "upper": 0.0061
+      },
+      "hypothesisTest": {
+        "pValue": 0.6167,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Tumor Sidedness",
+        "text": "Fusobacterium -0.0302 0.6167 -0.0561 to 0.0061"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Tumor Sidedness"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.007,
+      "confidenceInterval": {
+        "lower": -0.0079,
+        "upper": 0.0136
+      },
+      "hypothesisTest": {
+        "pValue": 0.9173,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Tumor Sidedness",
+        "text": "Akkermansia 0.0070 0.9173 -0.0079 to 0.0136"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Tumor Sidedness"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0009,
+      "confidenceInterval": {
+        "lower": -0.0009,
+        "upper": 0.0019
+      },
+      "hypothesisTest": {
+        "pValue": 0.8376,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Tumor Sidedness",
+        "text": "Bacteroides -0.0009 0.8376 -0.0009 to 0.0019"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Disease Stage"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0061,
+      "confidenceInterval": {
+        "lower": -0.0015,
+        "upper": 0.0416
+      },
+      "hypothesisTest": {
+        "pValue": 0.1893,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Stage",
+        "text": "Fusobacterium 0.0061 0.1893 -0.0015 to 0.0416"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Disease Stage"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0091,
+      "confidenceInterval": {
+        "lower": -0.0061,
+        "upper": 0.0221
+      },
+      "hypothesisTest": {
+        "pValue": 0.5146,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Stage",
+        "text": "Akkermansia 0.0091 0.5146 -0.0061 to 0.0221"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Disease Stage"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0614,
+      "confidenceInterval": {
+        "lower": -0.0137,
+        "upper": 0.0577
+      },
+      "hypothesisTest": {
+        "pValue": 0.7712,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Stage",
+        "text": "Bacteroides -0.0614 0.7712 -0.0137 to 0.0577"
+      },
+      "sourceConflict": {
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Stage",
+        "text": "Bacteroides -0.0614 0.7712 -0.0137 to 0.0577",
+        "note": "The printed coefficient falls outside its reported interval. Both are transcribed as printed and need clarification."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Disease Recurrence"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0241,
+      "confidenceInterval": {
+        "lower": -0.0069,
+        "upper": 0.0631
+      },
+      "hypothesisTest": {
+        "pValue": 0.1445,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Recurrence",
+        "text": "Fusobacterium 0.0241 0.1445 -0.0069 to 0.0631"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Disease Recurrence"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0016,
+      "confidenceInterval": {
+        "lower": -0.0236,
+        "upper": 0.0009
+      },
+      "hypothesisTest": {
+        "pValue": 0.0561,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Recurrence",
+        "text": "Akkermansia -0.0016 0.0561 -0.0236 to 0.0009"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Disease Recurrence"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0021,
+      "confidenceInterval": {
+        "lower": -0.0002,
+        "upper": 0.0001
+      },
+      "hypothesisTest": {
+        "pValue": 0.612,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Recurrence",
+        "text": "Bacteroides -2.10E-03 0.6120 -0.0002 to 0.0001"
+      },
+      "sourceConflict": {
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Disease Recurrence",
+        "text": "Bacteroides -2.10E-03 0.6120 -0.0002 to 0.0001",
+        "note": "The printed coefficient falls outside its reported interval. Both are transcribed as printed and need clarification."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Fusobacterium abundance in tumour tissue",
+        "Rectal/Colon Tumors"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0316,
+      "confidenceInterval": {
+        "lower": 0.0041,
+        "upper": 0.0261
+      },
+      "hypothesisTest": {
+        "pValue": 0.0031,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Rectal/Colon Tumors",
+        "text": "Fusobacterium 0.0316 0.0031 0.0041 to 0.0261"
+      },
+      "sourceConflict": {
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Rectal/Colon Tumors",
+        "text": "Fusobacterium 0.0316 0.0031 0.0041 to 0.0261",
+        "note": "The printed coefficient falls outside its reported interval. Both are transcribed as printed and need clarification."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Akkermansia abundance in tumour tissue",
+        "Rectal/Colon Tumors"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": -0.0276,
+      "confidenceInterval": {
+        "lower": -0.0613,
+        "upper": -0.0032
+      },
+      "hypothesisTest": {
+        "pValue": 0.0041,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Rectal/Colon Tumors",
+        "text": "Akkermansia -0.0276 0.0041 -0.0613 to -0.0032"
+      },
+      "sourceConflict": {
+        "location": "Results, Correlation analysis",
+        "text": "An abundance of Fusobacterium (p = 0.0044 and p = 0.0031) and Akkermansia (p = 0.0005 and p = 0.0041) correlated with a greater likelihood of rectal compared to colon tumors in both the yoCRC and aoCRC cohorts.",
+        "note": "The prose associates both genera with rectal tumours, but the coefficients have opposite signs and the site coding is unclear. No direction is inferred."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Bacteroides abundance in tumour tissue",
+        "Rectal/Colon Tumors"
+      ],
+      "population": "Cleveland Clinic patients with resected primary colorectal adenocarcinoma, diagnosed after age 60",
+      "subgroup": {
+        "definition": "Diagnosed after age 60",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-barot"
+      },
+      "coefficient": "not-stated",
+      "value": 0.0012,
+      "confidenceInterval": {
+        "lower": -0.0031,
+        "upper": 0.0005
+      },
+      "hypothesisTest": {
+        "pValue": 0.0827,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10850116/",
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Rectal/Colon Tumors",
+        "text": "Bacteroides 1.20E-03 0.0827 -0.0031 to 0.0005"
+      },
+      "sourceConflict": {
+        "location": "Supplemental Table 1, mmc1.docx, aoCRC, Rectal/Colon Tumors",
+        "text": "Bacteroides 1.20E-03 0.0827 -0.0031 to 0.0005",
+        "note": "The printed coefficient falls outside its reported interval. Both are transcribed as printed and need clarification."
+      }
+    }
+  ],
+  "37857634": [
+    {
+      "id": "37857634-tnbc-basal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-tnbc",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Triple-negative",
+      "endpoint": "Basal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 645,
+      "groups": [
+        {
+          "group": "Triple-negative",
+          "percent": 73.3,
+          "denominator": 645
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "TNBC—73.3% BasalNC, 15.4% HER2ENC, 3.4% LumANC, 0.8% LumBNC, and 7.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-tnbc-her2-enriched",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-tnbc",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Triple-negative",
+      "endpoint": "HER2-enriched subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 645,
+      "groups": [
+        {
+          "group": "Triple-negative",
+          "percent": 15.4,
+          "denominator": 645
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "TNBC—73.3% BasalNC, 15.4% HER2ENC, 3.4% LumANC, 0.8% LumBNC, and 7.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-tnbc-luminal-a",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-tnbc",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Triple-negative",
+      "endpoint": "Luminal A subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 645,
+      "groups": [
+        {
+          "group": "Triple-negative",
+          "percent": 3.4,
+          "denominator": 645
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "TNBC—73.3% BasalNC, 15.4% HER2ENC, 3.4% LumANC, 0.8% LumBNC, and 7.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-tnbc-luminal-b",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-tnbc",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Triple-negative",
+      "endpoint": "Luminal B subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 645,
+      "groups": [
+        {
+          "group": "Triple-negative",
+          "percent": 0.8,
+          "denominator": 645
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "TNBC—73.3% BasalNC, 15.4% HER2ENC, 3.4% LumANC, 0.8% LumBNC, and 7.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-tnbc-normal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-tnbc",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Triple-negative",
+      "endpoint": "Normal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 645,
+      "groups": [
+        {
+          "group": "Triple-negative",
+          "percent": 7.1,
+          "denominator": 645
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "TNBC—73.3% BasalNC, 15.4% HER2ENC, 3.4% LumANC, 0.8% LumBNC, and 7.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-neg-her2-pos-basal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-neg-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive",
+      "endpoint": "Basal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 254,
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive",
+          "percent": 13.0,
+          "denominator": 254
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERnHER2p—13.0% BasalNC, 77.2% HER2ENC, 2.8% LumANC, 0.8% LumBNC, and 6.3% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-neg-her2-pos-her2-enriched",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-neg-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive",
+      "endpoint": "HER2-enriched subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 254,
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive",
+          "percent": 77.2,
+          "denominator": 254
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERnHER2p—13.0% BasalNC, 77.2% HER2ENC, 2.8% LumANC, 0.8% LumBNC, and 6.3% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-neg-her2-pos-luminal-a",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-neg-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive",
+      "endpoint": "Luminal A subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 254,
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive",
+          "percent": 2.8,
+          "denominator": 254
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERnHER2p—13.0% BasalNC, 77.2% HER2ENC, 2.8% LumANC, 0.8% LumBNC, and 6.3% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-neg-her2-pos-luminal-b",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-neg-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive",
+      "endpoint": "Luminal B subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 254,
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive",
+          "percent": 0.8,
+          "denominator": 254
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERnHER2p—13.0% BasalNC, 77.2% HER2ENC, 2.8% LumANC, 0.8% LumBNC, and 6.3% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-neg-her2-pos-normal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-neg-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive",
+      "endpoint": "Normal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 254,
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive",
+          "percent": 6.3,
+          "denominator": 254
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERnHER2p—13.0% BasalNC, 77.2% HER2ENC, 2.8% LumANC, 0.8% LumBNC, and 6.3% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-pos-basal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-positive",
+      "endpoint": "Basal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 548,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-positive",
+          "percent": 1.5,
+          "denominator": 548
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2p—1.5% BasalNC, 35.2% HER2ENC, 24.3% LumANC, 34.0% LumBNC, and 5.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-pos-her2-enriched",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-positive",
+      "endpoint": "HER2-enriched subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 548,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-positive",
+          "percent": 35.2,
+          "denominator": 548
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2p—1.5% BasalNC, 35.2% HER2ENC, 24.3% LumANC, 34.0% LumBNC, and 5.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-pos-luminal-a",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-positive",
+      "endpoint": "Luminal A subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 548,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-positive",
+          "percent": 24.3,
+          "denominator": 548
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2p—1.5% BasalNC, 35.2% HER2ENC, 24.3% LumANC, 34.0% LumBNC, and 5.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-pos-luminal-b",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-positive",
+      "endpoint": "Luminal B subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 548,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-positive",
+          "percent": 34.0,
+          "denominator": 548
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2p—1.5% BasalNC, 35.2% HER2ENC, 24.3% LumANC, 34.0% LumBNC, and 5.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-pos-normal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-pos",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-positive",
+      "endpoint": "Normal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 548,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-positive",
+          "percent": 5.1,
+          "denominator": 548
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2p—1.5% BasalNC, 35.2% HER2ENC, 24.3% LumANC, 34.0% LumBNC, and 5.1% NormalNC"
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-neg-basal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-neg",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative",
+      "endpoint": "Basal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 4786,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative",
+          "percent": 1.5,
+          "denominator": 4786
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2n—1.5% BasalNC, 1.8% HER2ENC, 62.6% LumANC, 27.8% LumBNC, and 6.4% NormalNC."
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-neg-her2-enriched",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-neg",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative",
+      "endpoint": "HER2-enriched subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 4786,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative",
+          "percent": 1.8,
+          "denominator": 4786
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2n—1.5% BasalNC, 1.8% HER2ENC, 62.6% LumANC, 27.8% LumBNC, and 6.4% NormalNC."
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-neg-luminal-a",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-neg",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative",
+      "endpoint": "Luminal A subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 4786,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative",
+          "percent": 62.6,
+          "denominator": 4786
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2n—1.5% BasalNC, 1.8% HER2ENC, 62.6% LumANC, 27.8% LumBNC, and 6.4% NormalNC."
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-neg-luminal-b",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-neg",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative",
+      "endpoint": "Luminal B subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 4786,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative",
+          "percent": 27.8,
+          "denominator": 4786
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2n—1.5% BasalNC, 1.8% HER2ENC, 62.6% LumANC, 27.8% LumBNC, and 6.4% NormalNC."
+      }
+    },
+    {
+      "id": "37857634-er-pos-her2-neg-normal",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b-er-pos-her2-neg",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative",
+      "endpoint": "Normal subtype by PAM50",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "assessment": "Original nearest-centroid classification",
+      "analysisUnit": "tumours",
+      "nAnalysed": 4786,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative",
+          "percent": 6.4,
+          "denominator": 4786
+        }
+      ],
+      "context": {
+        "location": "Results, PAM50NC classification",
+        "text": "In the total cohort of 6233 tumors, 645 were TNBC (10.3%), 254 ERnHER2p (4.1%), 548 ERpHER2p (8.8%), and 4786 ERpHER2n (76.8%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, PAM50NC classification",
+        "text": "ERpHER2n—1.5% BasalNC, 1.8% HER2ENC, 62.6% LumANC, 27.8% LumBNC, and 6.4% NormalNC."
+      }
+    },
+    {
+      "id": "37857634-normal-steroid",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Normal",
+      "endpoint": "PAM50 subtype switch after excluding steroid response",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Normal",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "measure": "Share of tumours",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Normal",
+          "summary": {
+            "statistic": "observed",
+            "value": 40,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Overall impact",
+        "text": "The largest effects for the NormalNC subtype were observed when excluding gene set 2 (steroid response, ~40% switching) or gene set 3 (basal keratins, ~80% switching)."
+      }
+    },
+    {
+      "id": "37857634-normal-keratins",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Normal",
+      "endpoint": "PAM50 subtype switch after excluding basal keratins",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Normal",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "measure": "Share of tumours",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Normal",
+          "summary": {
+            "statistic": "observed",
+            "value": 80,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Overall impact",
+        "text": "The largest effects for the NormalNC subtype were observed when excluding gene set 2 (steroid response, ~40% switching) or gene set 3 (basal keratins, ~80% switching)."
+      }
+    },
+    {
+      "id": "37857634-lumb-proliferation",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Luminal B",
+      "endpoint": "PAM50 subtype switch after excluding proliferation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "measure": "Share of tumours",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Luminal B",
+          "summary": {
+            "statistic": "observed",
+            "value": 40,
+            "relation": "greater-than"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Overall impact",
+        "text": "For the LumBNC subtype, the largest effect was seen after the exclusion of gene set 1 (proliferation) or 3 (basal keratins), both causing >40% of tumors to switch subtype."
+      }
+    },
+    {
+      "id": "37857634-lumb-keratins",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Luminal B",
+      "endpoint": "PAM50 subtype switch after excluding basal keratins",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "measure": "Share of tumours",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Luminal B",
+          "summary": {
+            "statistic": "observed",
+            "value": 40,
+            "relation": "greater-than"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Overall impact",
+        "text": "For the LumBNC subtype, the largest effect was seen after the exclusion of gene set 1 (proliferation) or 3 (basal keratins), both causing >40% of tumors to switch subtype."
+      }
+    },
+    {
+      "id": "37857634-her2e-erbb2",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, HER2-enriched",
+      "endpoint": "PAM50 subtype switch after excluding ERBB2 and GRB7",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HER2-enriched",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "measure": "Share of tumours",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "HER2-enriched",
+          "summary": {
+            "statistic": "observed",
+            "value": 15,
+            "relation": "less-than"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Overall impact",
+        "text": "Interestingly, excluding gene set 4 (ERBB2/GRB7) caused only a moderate proportion (<15%) of all HER2ENC tumors to change subtype, less than excluding either gene sets 1 or 2."
+      }
+    },
+    {
+      "id": "37857634-erpos-her2pos-erbb2",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-positive, HER2-enriched",
+      "endpoint": "PAM50 subtype switch after excluding ERBB2 and GRB7",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-positive, HER2-enriched",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "assessment": "Reclassification after excluding ERBB2 and GRB7",
+      "groups": [
+        {
+          "group": "ER-positive, HER2-positive, HER2-enriched",
+          "percent": 25.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Impact of the leave-oneGeneCluster-out strategy",
+        "text": "The largest impact of excluding gene set 4 was seen in ERpHER2p tumors subtyped as HER2ENC, with 25.9% of tumors affected in the PAM50perturb classification (Supplementary Fig. 4)."
+      }
+    },
+    {
+      "id": "37857634-erneg-her2pos-erbb2",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive, HER2-enriched",
+      "endpoint": "PAM50 subtype switch after excluding ERBB2 and GRB7",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive, HER2-enriched",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "assessment": "Reclassification after excluding ERBB2 and GRB7",
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive, HER2-enriched",
+          "percent": 7.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Impact of the leave-oneGeneCluster-out strategy",
+        "text": "The largest impact of excluding gene set 4 was seen in ERpHER2p tumors subtyped as HER2ENC, with 25.9% of tumors affected in the PAM50perturb classification (Supplementary Fig. 4). In contrast, when gene set 4 and 7 was excluded in ERnHER2p, only 7.7% and 3.6%, respectively of HER2ENC tumors were affected (Supplementary Fig. 3)."
+      }
+    },
+    {
+      "id": "37857634-erneg-her2pos-fgfr4",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive, HER2-enriched",
+      "endpoint": "PAM50 subtype switch after excluding FGFR4",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive, HER2-enriched",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "assessment": "Reclassification after excluding FGFR4",
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive, HER2-enriched",
+          "percent": 3.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Impact of the leave-oneGeneCluster-out strategy",
+        "text": "The largest impact of excluding gene set 4 was seen in ERpHER2p tumors subtyped as HER2ENC, with 25.9% of tumors affected in the PAM50perturb classification (Supplementary Fig. 4). In contrast, when gene set 4 and 7 was excluded in ERnHER2p, only 7.7% and 3.6%, respectively of HER2ENC tumors were affected (Supplementary Fig. 3)."
+      }
+    },
+    {
+      "id": "37857634-erpos-her2neg-lumb",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative, Luminal B",
+      "endpoint": "PAM50 subtype switch after excluding proliferation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative, Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Discussion",
+        "text": "In the ERpHER2n group, LumANC and LumBNC tumors accounted for 90.4% of all tumors."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "assessment": "Reclassification after excluding proliferation",
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative, Luminal B",
+          "percent": 49.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Discussion",
+        "text": "Consistently, the exclusion of gene set 1 (proliferation) caused 49.5% of LumBNC tumors to have a different PAM50perturb subtype that was almost exclusively LumAperturb."
+      }
+    },
+    {
+      "id": "37857634-tnbc-basal-stable",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, Triple-negative, Basal",
+      "endpoint": "PAM50 subtype unchanged across all gene set exclusions",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Triple-negative, Basal",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "measure": "Share of tumours",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Triple-negative, Basal",
+          "summary": {
+            "statistic": "observed",
+            "value": 80,
+            "relation": "greater-than"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Impact of the leave-oneGeneCluster-out strategy",
+        "text": "As seen in Fig. 4e, the BasalNC subtype in TNBC and the HER2ENC subtype in ERnHER2p tumors were particularly stable in that >80% of tumors never switched subtype irrespective of perturbation."
+      }
+    },
+    {
+      "id": "37857634-erneg-her2pos-stable",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-negative, HER2-positive, HER2-enriched",
+      "endpoint": "PAM50 subtype unchanged across all gene set exclusions",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-negative, HER2-positive, HER2-enriched",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Methods, PAM50 reclassification",
+        "text": "A sample was called as having a subtype switch if the PAM50NC subtype was observed in ≤50% of the 100 PAM50perturb classifications and we used no minimum correlation cut-off for subtyping."
+      },
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "measure": "Share of tumours",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "ER-negative, HER2-positive, HER2-enriched",
+          "summary": {
+            "statistic": "observed",
+            "value": 80,
+            "relation": "greater-than"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Impact of the leave-oneGeneCluster-out strategy",
+        "text": "As seen in Fig. 4e, the BasalNC subtype in TNBC and the HER2ENC subtype in ERnHER2p tumors were particularly stable in that >80% of tumors never switched subtype irrespective of perturbation."
+      }
+    },
+    {
+      "id": "37857634-stable",
+      "kind": "observed-proportion",
+      "cohort": "p450-scan-b-er-pos-her2-neg",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative",
+      "endpoint": "PAM50 subtype unchanged across all gene set exclusions",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "nAnalysed": 4786,
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative",
+          "numerator": 1934,
+          "denominator": 4786
+        }
+      ],
+      "assessment": "After each gene set was excluded in turn",
+      "endpointDefinition": "A switch meant that the original subtype appeared in at most half of the classifications after excluding a gene set.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Samples that were stable",
+        "text": "To test this hypothesis, we focused on the largest clinical group, ERpHER2n tumors (n = 4786). As outlined in Fig. 6a, we first identified the 1934 ERpHER2n tumors that never switched subtype in any gene set perturbation (referred to as K0 tumors)."
+      }
+    },
+    {
+      "id": "37857634-luminal-second",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative, Luminal B",
+      "endpoint": "Luminal A as the second closest PAM50 subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Discussion",
+        "text": "In the ERpHER2n group, LumANC and LumBNC tumors accounted for 90.4% of all tumors."
+      },
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative, Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "analysisUnit": "tumours",
+      "assessment": "Original nearest-centroid classification",
+      "groups": [
+        {
+          "group": "Luminal B",
+          "percent": 69.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Discussion",
+        "text": "Consistently, the exclusion of gene set 1 (proliferation) caused 49.5% of LumBNC tumors to have a different PAM50perturb subtype that was almost exclusively LumAperturb. It might be noted that for these LumBNC tumors, LumA was their PAM50NC_2nd subtype in 69.4% of the cases."
+      }
+    },
+    {
+      "id": "37857634-os-a",
+      "kind": "stated-comparison",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A",
+      "endpoint": "Overall survival by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        {
+          "group": "Luminal B second"
+        },
+        {
+          "group": "Normal second"
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "direction": "Poorer survival with Luminal B second",
+      "numbersIn": "Figure 2a",
+      "testNamed": "Log-rank",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "Using overall survival as a clinical endpoint we observed that a LumANC – LumBNC_2nd phenotype showed a poorer prognosis compared to the LumANC – NormalNC_2nd group (Fig. 2a)."
+      }
+    },
+    {
+      "id": "37857634-drfi-a",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A",
+      "endpoint": "Distant recurrence-free interval by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal B second",
+        "Normal second"
+      ],
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "greater-than",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference. The authors report the same bound for both luminal comparisons.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "Using overall survival as a clinical endpoint we observed that a LumANC – LumBNC_2nd phenotype showed a poorer prognosis compared to the LumANC – NormalNC_2nd group (Fig. 2a). For PAM50NC tumors subtyped as LumBNC, we found that the LumBNC – LumANC_2nd patient group showed better prognosis compared to LumBNC – HER2ENC_2nd group (Fig. 2b). For distant recurrence-free interval as clinical endpoint there was, however, no statistical differences in prognosis for neither LumANC nor LumBNC tumors when stratified similarly (log-rank p > 0.05 for both comparisons)."
+      }
+    },
+    {
+      "id": "37857634-lobular-a",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A",
+      "endpoint": "Lobular histology by second closest PAM50 subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "assessment": "Histology of the primary tumour",
+      "groups": [
+        {
+          "group": "Luminal B second",
+          "percent": 11
+        },
+        {
+          "group": "Normal second",
+          "percent": 25
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Fisher’s exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "In the LumANC – NormalNC_2nd group, 25% of tumors were of lobular type compared to 11% in the LumANC – LumBNC_2nd group (Fisher’s exact test, p < 0.0001)."
+      }
+    },
+    {
+      "id": "37857634-size-a",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A",
+      "endpoint": "Tumour size by second closest PAM50 subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal B second",
+        "Normal second"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "test": "Wilcoxon",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "No statistical differences were observed in tumor size between the LumANC – LumBNC_2nd group and the LumANC – NormalNC_2nd group (Wilcoxon’s test p = 0.06), nor between the LumBNC – LumANC_2nd group and the LumBNC – HER2ENC_2nd group (Wilcoxon’s test p = 0.52) (Fig. 2c, d)."
+      }
+    },
+    {
+      "id": "37857634-proliferation-a",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A",
+      "endpoint": "Proliferation metagene score by second closest PAM50 subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal B second",
+        "Normal second"
+      ],
+      "hypothesisTest": {
+        "pValue": 3e-39,
+        "relation": "equal",
+        "test": "Wilcoxon",
+        "sidedness": "two-sided"
+      },
+      "direction": "Higher with Luminal B second",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "However, the ROR-score patterns were mimicked by comparisons of proliferation metagene scores (mitotic checkpoint), where LumANC – LumBNC_2nd showed significantly higher scores than LumANC – NormalNC_2nd tumors (Wilcoxon’s test p = 3e-39)."
+      }
+    },
+    {
+      "id": "37857634-os-b",
+      "kind": "stated-comparison",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal B",
+      "endpoint": "Overall survival by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        {
+          "group": "Luminal A second"
+        },
+        {
+          "group": "HER2-enriched second"
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "direction": "Better survival with Luminal A second",
+      "numbersIn": "Figure 2b",
+      "testNamed": "Log-rank",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "For PAM50NC tumors subtyped as LumBNC, we found that the LumBNC – LumANC_2nd patient group showed better prognosis compared to LumBNC – HER2ENC_2nd group (Fig. 2b)."
+      }
+    },
+    {
+      "id": "37857634-drfi-b",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal B",
+      "endpoint": "Distant recurrence-free interval by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal A second",
+        "HER2-enriched second"
+      ],
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "greater-than",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference. The authors report the same bound for both luminal comparisons.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "For PAM50NC tumors subtyped as LumBNC, we found that the LumBNC – LumANC_2nd patient group showed better prognosis compared to LumBNC – HER2ENC_2nd group (Fig. 2b). For distant recurrence-free interval as clinical endpoint there was, however, no statistical differences in prognosis for neither LumANC nor LumBNC tumors when stratified similarly (log-rank p > 0.05 for both comparisons)."
+      }
+    },
+    {
+      "id": "37857634-lobular-b",
+      "kind": "reported-percentage",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal B",
+      "endpoint": "Lobular histology by second closest PAM50 subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "assessment": "Histology of the primary tumour",
+      "groups": [
+        {
+          "group": "Luminal A second",
+          "percent": 10.4
+        },
+        {
+          "group": "HER2-enriched second",
+          "percent": 8.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "greater-than",
+        "test": "Fisher’s exact",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "For LumBNC – LumANC_2nd tumors and LumBNC – HER2ENC_2nd tumors lobular histology percentages were 10.4% and 8.4%, respectively (Fisher’s exact test p > 0.05)."
+      }
+    },
+    {
+      "id": "37857634-size-b",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal B",
+      "endpoint": "Tumour size by second closest PAM50 subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal A second",
+        "HER2-enriched second"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.52,
+        "relation": "equal",
+        "test": "Wilcoxon",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "No statistical differences were observed in tumor size between the LumANC – LumBNC_2nd group and the LumANC – NormalNC_2nd group (Wilcoxon’s test p = 0.06), nor between the LumBNC – LumANC_2nd group and the LumBNC – HER2ENC_2nd group (Wilcoxon’s test p = 0.52) (Fig. 2c, d)."
+      }
+    },
+    {
+      "id": "37857634-proliferation-b",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal B",
+      "endpoint": "Proliferation metagene score by second closest PAM50 subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal A second",
+        "HER2-enriched second"
+      ],
+      "hypothesisTest": {
+        "pValue": 4e-33,
+        "relation": "equal",
+        "test": "Wilcoxon",
+        "sidedness": "two-sided"
+      },
+      "direction": "Lower with Luminal A second",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "Consistent patterns for the proliferation metagene were also observed in LumBNC – LumANC_2nd (lower) versus LumBNC – HER2ENC_2nd (higher) tumors (Wilcoxon’s test p = 4e-33)."
+      }
+    },
+    {
+      "id": "37857634-ror-low",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A",
+      "endpoint": "Low risk of recurrence score category",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal B second",
+        "Normal second"
+      ],
+      "hypothesisTest": {
+        "pValue": 2e-117,
+        "relation": "equal",
+        "test": "Fisher’s exact",
+        "sidedness": "two-sided"
+      },
+      "direction": "More frequent with Normal second",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "Consistent with a better outcome, LumANC – NormalNC_2nd tumors showed lower ROR scores than LumANC – LumBNC_2nd tumors (Fig. 2c), and the former group was drastically enriched for ROR-low risk categorized tumors based on data from ref. 14 (Fisher’s exact p = 2e-117)."
+      }
+    },
+    {
+      "id": "37857634-age-b",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal B",
+      "endpoint": "Age at diagnosis by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal B",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal A second",
+        "HER2-enriched second"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.43,
+        "relation": "equal",
+        "test": "Wilcoxon",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "No difference was observed for patient age at diagnosis between the LumBNC – LumANC_2nd versus LumBNC – HER2ENC_2nd group (Wilcoxon’s test p = 0.43) (Fig. 2d)."
+      }
+    },
+    {
+      "id": "37857634-age-a",
+      "kind": "continuous-summary",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A",
+      "endpoint": "Age at diagnosis by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "measure": "Age at diagnosis",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Luminal B second",
+          "summary": {
+            "statistic": "median",
+            "value": 70
+          }
+        },
+        {
+          "group": "Normal second",
+          "summary": {
+            "statistic": "median",
+            "value": 70
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Wilcoxon",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "While there was a statistically significant difference in age at diagnosis between the LumANC – LumBNC_2nd versus LumANC – NormalNC_2nd group (Wilcoxon’s test p < 0.001) it should be noted that the two groups had similar median age (70 years) (Fig. 2c)."
+      }
+    },
+    {
+      "id": "37857634-os-low",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A, low risk of recurrence score",
+      "endpoint": "Overall survival by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A, low risk of recurrence score",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal B second",
+        "Normal second"
+      ],
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.17,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "In addition, we analyzed whether the LumANC – NormalNC_2nd vs LumANC – LumBNC_2nd phenotypes differed with respect to patient outcome within an ROR risk category (low, intermediate, high as determined in ref. 14 based on RNA sequencing data). While not reaching statistical significance, we did observe that in the ROR-low group of ERpHER2nLNn adjuvant endocrine-treated group of patients >50 years at diagnosis, patients with LumANC – NormalNC_2nd tumors showed a trend toward better overall survival (log-rank p = 0.17, Fig. 2e)."
+      }
+    },
+    {
+      "id": "37857634-os-high",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal B, high risk of recurrence score",
+      "endpoint": "Overall survival by second closest PAM50 subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal B, high risk of recurrence score",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14."
+      },
+      "groups": [
+        "Luminal A second",
+        "HER2-enriched second"
+      ],
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "In ROR-high tumors, patients with LumBNC – LumANC_2nd tumors showed a non-significant trend toward better overall survival compared to patients with tumors subtyped as LumBNC – HER2ENC_2nd (log-rank p = 0.12, Fig. 2f)."
+      }
+    },
+    {
+      "id": "37857634-os-second-b",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A, Luminal B second",
+      "endpoint": "Overall survival by risk of recurrence category",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A, Luminal B second",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14.…In addition, we analyzed whether the LumANC – NormalNC_2nd vs LumANC – LumBNC_2nd phenotypes differed with respect to patient outcome within an ROR risk category (low, intermediate, high as determined in ref. 14 based on RNA sequencing data)."
+      },
+      "groups": [
+        "Low risk",
+        "Intermediate risk",
+        "High risk"
+      ],
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.6,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "We also compared the inverse, whether ROR groups were associated with outcome within LumANC – LumBNC_2nd patients or within LumANC – NormalNC_2nd patients separately, however no such associations were observed (log-rank p = 0.6 and p = 0.98, respectively)."
+      }
+    },
+    {
+      "id": "37857634-os-second-normal",
+      "kind": "comparison-test",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B patients older than 50 at diagnosis with node-negative ER-positive, HER2-negative breast cancer treated with adjuvant endocrine therapy, Luminal A, Normal second",
+      "endpoint": "Overall survival by risk of recurrence category",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Luminal A, Normal second",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "context": {
+        "location": "Results, Evaluating the prognostic value",
+        "text": "To this end, we focused analyses on adjuvant endocrine-treated lymph node-negative ERpHER2n patients (ERpHER2nLNn) older than 50 years at diagnosis, similar to ref. 14.…In addition, we analyzed whether the LumANC – NormalNC_2nd vs LumANC – LumBNC_2nd phenotypes differed with respect to patient outcome within an ROR risk category (low, intermediate, high as determined in ref. 14 based on RNA sequencing data)."
+      },
+      "groups": [
+        "Low risk",
+        "Intermediate risk",
+        "High risk"
+      ],
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.98,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "direction": "No statistically significant difference",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Evaluating the prognostic value",
+        "text": "We also compared the inverse, whether ROR groups were associated with outcome within LumANC – LumBNC_2nd patients or within LumANC – NormalNC_2nd patients separately, however no such associations were observed (log-rank p = 0.6 and p = 0.98, respectively)."
+      }
+    },
+    {
+      "id": "37857634-refined-os",
+      "kind": "stated-comparison",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative, endocrine-treated, originally Luminal A",
+      "endpoint": "Overall survival after reclassification using stable tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative, endocrine-treated, originally Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "groups": [
+        {
+          "group": "Refined Luminal A"
+        },
+        {
+          "group": "Refined Luminal B"
+        }
+      ],
+      "direction": "The authors report a marked difference in survival between refined subtypes.",
+      "numbersIn": "Figure 6f",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Samples that were stable",
+        "text": "To challenge our hypothesis further, we next selected only the endocrine-treated ERpHER2n LumANC patients and stratified these by their PAM50K0 subtypes. While there was no statistical difference observed for LumAK0 versus LumBK0 using DRFI as clinical endpoint (Fig. 6e), we observed a marked difference in overall survival between the PAM50K0 subtypes in the LumANC cohort (Fig. 6f)."
+      }
+    },
+    {
+      "id": "37857634-refined-drfi",
+      "kind": "stated-comparison",
+      "cohort": "p450-scan-b",
+      "population": "SCAN-B primary invasive breast cancers with RNA sequencing data, ER-positive, HER2-negative, endocrine-treated, originally Luminal A",
+      "endpoint": "Distant recurrence-free interval after reclassification using stable tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "ER-positive, HER2-negative, endocrine-treated, originally Luminal A",
+        "basis": "measured-characteristic",
+        "containedIn": "p450-scan-b"
+      },
+      "groups": [
+        {
+          "group": "Refined Luminal A"
+        },
+        {
+          "group": "Refined Luminal B"
+        }
+      ],
+      "direction": "No statistically significant difference between refined subtypes.",
+      "numbersIn": "Figure 6e",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587090/",
+        "location": "Results, Samples that were stable",
+        "text": "To challenge our hypothesis further, we next selected only the endocrine-treated ERpHER2n LumANC patients and stratified these by their PAM50K0 subtypes. While there was no statistical difference observed for LumAK0 versus LumBK0 using DRFI as clinical endpoint (Fig. 6e), we observed a marked difference in overall survival between the PAM50K0 subtypes in the LumANC cohort (Fig. 6f)."
+      }
+    }
+  ]
+}

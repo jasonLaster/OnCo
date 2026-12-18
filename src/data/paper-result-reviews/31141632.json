@@ -1,0 +1,50 @@
+{
+  "pmid": "31141632",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "D-Rd": {
+      "decision": "same-as",
+      "sameAs": "Daratumumab plus lenalidomide and dexamethasone",
+      "evidence": "We randomly assigned 737 patients with newly diagnosed multiple myeloma who were ineligible for autologous stem-cell transplantation to receive daratumumab plus lenalidomide and dexamethasone (daratumumab group) or lenalidomide and dexamethasone alone (control group)."
+    },
+    "Daratumumab plus lenalidomide and dexamethasone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "daratumumab group",
+      "evidence": "We randomly assigned 737 patients with newly diagnosed multiple myeloma who were ineligible for autologous stem-cell transplantation to receive daratumumab plus lenalidomide and dexamethasone (daratumumab group) or lenalidomide and dexamethasone alone (control group)."
+    },
+    "Lenalidomide and dexamethasone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control group",
+      "evidence": "We randomly assigned 737 patients with newly diagnosed multiple myeloma who were ineligible for autologous stem-cell transplantation to receive daratumumab plus lenalidomide and dexamethasone (daratumumab group) or lenalidomide and dexamethasone alone (control group)."
+    },
+    "Rd": {
+      "decision": "same-as",
+      "sameAs": "Lenalidomide and dexamethasone",
+      "evidence": "We randomly assigned 737 patients with newly diagnosed multiple myeloma who were ineligible for autologous stem-cell transplantation to receive daratumumab plus lenalidomide and dexamethasone (daratumumab group) or lenalidomide and dexamethasone alone (control group)."
+    }
+  },
+  "endpoints": {
+    "Complete response or better": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "In the intention-to-treat population, the percentage of patients with a complete response or better was significantly higher in the daratumumab group than in the control group (47.6% vs. 24.9%), as was the percentage with very good partial response or better (79.3% vs. 53.1%) (P<0.001 for both comparisons) (Table 2)."
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events of grade 3 or 4 were neutropenia (50.0% in the daratumumab group and 35.3% in the control group), anemia (11.8% and 19.7%), lymphopenia (15.1% and 10.7%), pneumonia (13.7% and 7.9%), and leukopenia (11.0% and 4.9%)."
+    },
+    "Grade 3 or 4 pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events of grade 3 or 4 were neutropenia (50.0% in the daratumumab group and 35.3% in the control group), anemia (11.8% and 19.7%), lymphopenia (15.1% and 10.7%), pneumonia (13.7% and 7.9%), and leukopenia (11.0% and 4.9%)."
+    },
+    "Grade 3 or 4 infections": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of infections of any grade was 86.3% in the daratumumab group and 73.4% in the control group; the incidence of grade 3 or 4 infections was 32.1% in the daratumumab group and 23.3% in the control group."
+    }
+  }
+}

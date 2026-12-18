@@ -1,0 +1,764 @@
+{
+  "pmid": "34873347",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Absent at baseline": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Present at baseline": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Mutation present": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "S/A/R mutation"
+    },
+    "Mutation absent": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "S/A/R mutation"
+    }
+  },
+  "endpoints": {
+    "Grade four dose-limiting vomiting during escalation": {
+      "decision": "canonical",
+      "canonical": "dlt",
+      "evidence": "During part 1, one patient experienced dose-limiting toxicity (DLT) of grade 4 vomiting at 400 mg daily."
+    },
+    "Recommended dose for phase two": {
+      "decision": "none"
+    },
+    "Treatment discontinuation for disease progression": {
+      "decision": "none"
+    },
+    "Treatment discontinuation for related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "At data cutoff, 35 of 69 patients with AdvSM (51%) had discontinued treatment: 14 (20%) due to disease progression, 7 (10%) due to related AEs, 6 (9%) due to unrelated AEs, 3 (4%) due to consent withdrawal and 5 (7%) due to investigator decision or administrative causes."
+    },
+    "Treatment discontinuation for unrelated adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "At data cutoff, 35 of 69 patients with AdvSM (51%) had discontinued treatment: 14 (20%) due to disease progression, 7 (10%) due to related AEs, 6 (9%) due to unrelated AEs, 3 (4%) due to consent withdrawal and 5 (7%) due to investigator decision or administrative causes."
+    },
+    "Treatment discontinuation for consent withdrawal": {
+      "decision": "none"
+    },
+    "Treatment discontinuation for investigator decision or administrative causes": {
+      "decision": "none"
+    },
+    "Periorbital edema of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Periorbital edema"
+    },
+    "Periorbital edema of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Periorbital edema"
+    },
+    "Diarrhea of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea"
+    },
+    "Diarrhea of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea"
+    },
+    "Nausea of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea"
+    },
+    "Nausea of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea"
+    },
+    "Fatigue of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "Fatigue of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "Peripheral edema of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Peripheral edema"
+    },
+    "Peripheral edema of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Peripheral edema"
+    },
+    "Vomiting of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting"
+    },
+    "Vomiting of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting"
+    },
+    "Arthralgia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Arthralgia"
+    },
+    "Arthralgia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Arthralgia"
+    },
+    "Hair color changes of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hair color changes"
+    },
+    "Hair color changes of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hair color changes"
+    },
+    "Decreased appetite of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite"
+    },
+    "Decreased appetite of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite"
+    },
+    "Memory impairment of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Memory impairment"
+    },
+    "Memory impairment of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Memory impairment"
+    },
+    "Dizziness of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dizziness"
+    },
+    "Dizziness of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dizziness"
+    },
+    "Constipation of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Constipation of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Abdominal pain of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Abdominal pain"
+    },
+    "Abdominal pain of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Abdominal pain"
+    },
+    "Headache of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Headache"
+    },
+    "Headache of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Headache"
+    },
+    "Hypokalemia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypokalemia"
+    },
+    "Hypokalemia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypokalemia"
+    },
+    "Upper respiratory tract infection of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Upper respiratory tract infection"
+    },
+    "Upper respiratory tract infection of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Upper respiratory tract infection"
+    },
+    "Dysgeusia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dysgeusia"
+    },
+    "Dysgeusia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dysgeusia"
+    },
+    "Pruritus of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritus"
+    },
+    "Pruritus of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritus"
+    },
+    "Dyspnea of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dyspnea"
+    },
+    "Dyspnea of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dyspnea"
+    },
+    "Epistaxis of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Epistaxis"
+    },
+    "Epistaxis of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Epistaxis"
+    },
+    "Pain in extremity of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain in extremity"
+    },
+    "Pain in extremity of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain in extremity"
+    },
+    "Cough of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough"
+    },
+    "Cough of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough"
+    },
+    "Cognitive disorder of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cognitive disorder"
+    },
+    "Cognitive disorder of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cognitive disorder"
+    },
+    "Hypoesthesia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypoesthesia"
+    },
+    "Hypoesthesia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypoesthesia"
+    },
+    "Insomnia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Insomnia"
+    },
+    "Insomnia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Insomnia"
+    },
+    "Urinary tract infection of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary tract infection"
+    },
+    "Urinary tract infection of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary tract infection"
+    },
+    "Anemia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "Anemia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "Thrombocytopenia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Thrombocytopenia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Neutropenia of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "Neutropenia of grade three or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "Thrombocytopenia of grade three or higher by baseline status": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The risk of ≥grade 3 thrombocytopenia was 20% in the absence of baseline thrombocytopenia, but 70% where thrombocytopenia was present at baseline."
+    },
+    "Neutropenia of grade three or higher by baseline status": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia of ≥grade 3 occurred in 25% without, and 63% with baseline neutropenia."
+    },
+    "Leukopenia of grade three or higher by baseline status": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "For ≥grade 3 leukopenia, the risk ratios were 67% versus 19%, with or without any baseline leukopenia, respectively."
+    },
+    "Skin hypopigmentation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hair color changes, typically grade 1, occurred in 13 patients (19%), and grade 1 skin hypopigmentation was reported in two patients (3%), possibly consistent with inhibition of wild-type KIT."
+    },
+    "Cognitive effects": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cognitive effects (memory impairment, cognitive disorder, confusional state and encephalopathy) occurred in 21 patients (30%)."
+    },
+    "Grade one cognitive effects": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "These events were mostly grade 1 (20%) or grade 2 (7%; Extended Data Fig. 3)."
+    },
+    "Grade two cognitive effects": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "These events were mostly grade 1 (20%) or grade 2 (7%; Extended Data Fig. 3)."
+    },
+    "Grade three cognitive effects": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 cognitive effects occurred in two patients (3%), each in the setting of concomitant benzodiazepine and/or opioid treatment."
+    },
+    "Discontinuation due to cognitive effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Cognitive effects were less frequent with starting doses of ≤200 mg and rarely led to treatment discontinuation (two patients; 3%)."
+    },
+    "Intracranial bleeding": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Intracranial bleeding (ICB) was reported in nine patients with AdvSM (13%; Extended Data Fig. 3)."
+    },
+    "Intracranial bleeding without previous severe thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Only one (1%) patient experienced ICB in the absence of prior severe thrombocytopenia."
+    },
+    "Intracranial bleeding events of grade one": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Five of the events were asymptomatic (grade 1) and identified by prespecified imaging per protocol, two were grade 2, one was grade 3 and one was grade 5 (which was associated with head trauma)."
+    },
+    "Intracranial bleeding events of grade two": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Five of the events were asymptomatic (grade 1) and identified by prespecified imaging per protocol, two were grade 2, one was grade 3 and one was grade 5 (which was associated with head trauma)."
+    },
+    "Intracranial bleeding events of grade three": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Five of the events were asymptomatic (grade 1) and identified by prespecified imaging per protocol, two were grade 2, one was grade 3 and one was grade 5 (which was associated with head trauma)."
+    },
+    "Intracranial bleeding events of grade five": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Five of the events were asymptomatic (grade 1) and identified by prespecified imaging per protocol, two were grade 2, one was grade 3 and one was grade 5 (which was associated with head trauma)."
+    },
+    "Bleeding events preceded by severe thrombocytopenia": {
+      "decision": "none"
+    },
+    "Deaths due to adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were six deaths due to AEs (acute myeloid leukemia, gastric hemorrhage, ICB (considered treatment related; occurring in the setting of antecedent severe thrombocytopenia and a recent fall with head trauma), cardiac arrest, staphylococcal sepsis and septic shock)."
+    },
+    "Anaphylaxis considered unrelated to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There was one case of anaphylactic reaction (not considered treatment related)."
+    },
+    "Time to first dose reduction": {
+      "decision": "none"
+    },
+    "Daily avapritinib dose": {
+      "decision": "none"
+    },
+    "Partial remission": {
+      "decision": "none"
+    },
+    "Clinical improvement as best response": {
+      "decision": "none"
+    },
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Progressive disease": {
+      "decision": "none"
+    },
+    "Best response not evaluable": {
+      "decision": "none"
+    },
+    "Time to partial remission or better": {
+      "decision": "none"
+    },
+    "Time to complete remission with full or partial recovery": {
+      "decision": "none"
+    },
+    "Time to partial remission or better by starting dose": {
+      "decision": "none"
+    },
+    "Progression to acute myeloid leukaemia": {
+      "decision": "none"
+    },
+    "Marrow mast cell reduction of at least half": {
+      "decision": "none"
+    },
+    "Elimination of marrow mast cell aggregates": {
+      "decision": "none"
+    },
+    "Serum tryptase reduction of at least half": {
+      "decision": "none"
+    },
+    "Serum tryptase below twenty nanograms per millilitre": {
+      "decision": "none"
+    },
+    "Spleen volume reduction of at least thirty-five percent": {
+      "decision": "none"
+    },
+    "Marrow KIT D816V variant fraction reduction of at least half": {
+      "decision": "none"
+    },
+    "Undetectable marrow KIT D816V variant fraction": {
+      "decision": "none"
+    },
+    "Elimination of measurable marrow KIT D816V by best response": {
+      "decision": "none"
+    },
+    "Corticosteroids reduced or stopped": {
+      "decision": "none"
+    },
+    "Corticosteroids stopped": {
+      "decision": "none"
+    },
+    "Corticosteroids reduced only": {
+      "decision": "none"
+    },
+    "Ascites at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in ascites": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in ascites": {
+      "decision": "none"
+    },
+    "Pleural effusions at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in pleural effusions": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in pleural effusions": {
+      "decision": "none"
+    },
+    "Direct bilirubin >1.5 × ULN at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in direct bilirubin >1.5 × uln": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in direct bilirubin >1.5 × uln": {
+      "decision": "none"
+    },
+    "ALP >2.5 × ULN at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in alp >2.5 × uln": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in alp >2.5 × uln": {
+      "decision": "none"
+    },
+    "AST >3.0 × ULN at baseline": {
+      "decision": "none"
+    },
+    "ALT >3.0 × ULN at baseline": {
+      "decision": "none"
+    },
+    "Hypoalbuminemia at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in hypoalbuminemia": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in hypoalbuminemia": {
+      "decision": "none"
+    },
+    "Splenomegaly ≥5 cm at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in splenomegaly ≥5 cm": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in splenomegaly ≥5 cm": {
+      "decision": "none"
+    },
+    "Neutropenia at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in neutropenia": {
+      "decision": "none"
+    },
+    "Anaemia, transfusion independent at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in anaemia, transfusion independent": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in anaemia, transfusion independent": {
+      "decision": "none"
+    },
+    "Anaemia, transfusion dependent at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in anaemia, transfusion dependent": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in anaemia, transfusion dependent": {
+      "decision": "none"
+    },
+    "Thrombocytopenia, transfusion independent at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in thrombocytopenia, transfusion independent": {
+      "decision": "none"
+    },
+    "Time to clinical improvement in thrombocytopenia, transfusion independent": {
+      "decision": "none"
+    },
+    "Thrombocytopenia, transfusion dependent at baseline": {
+      "decision": "none"
+    },
+    "Clinical improvement in thrombocytopenia, transfusion dependent": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, any": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, midostaurin": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, cladribine": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, imatinib": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, interferon": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, hydroxycarbamide": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, azacitidine": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, brentuximab vedotin": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, ibrutinib": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, investigational antineoplastic drugs": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, ruxolitinib": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, chlorambucil": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, decitabine": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, obinutuzumab": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, peginterferon alfa-2a": {
+      "decision": "none"
+    },
+    "Prior antineoplastic therapy, rituximab": {
+      "decision": "none"
+    },
+    "Central diagnosis of ASM following local classification as ASM": {
+      "decision": "none"
+    },
+    "Central diagnosis of SM-AHN following local classification as ASM": {
+      "decision": "none"
+    },
+    "Central diagnosis of MCL following local classification as ASM": {
+      "decision": "none"
+    },
+    "Central diagnosis of ISM following local classification as ASM": {
+      "decision": "none"
+    },
+    "Central diagnosis of SSM following local classification as ASM": {
+      "decision": "none"
+    },
+    "Central diagnosis of Not SM following local classification as ASM": {
+      "decision": "none"
+    },
+    "Central diagnosis of ASM following local classification as SM-AHN": {
+      "decision": "none"
+    },
+    "Central diagnosis of SM-AHN following local classification as SM-AHN": {
+      "decision": "none"
+    },
+    "Central diagnosis of MCL following local classification as SM-AHN": {
+      "decision": "none"
+    },
+    "Central diagnosis of ISM following local classification as SM-AHN": {
+      "decision": "none"
+    },
+    "Central diagnosis of SSM following local classification as SM-AHN": {
+      "decision": "none"
+    },
+    "Central diagnosis of Not SM following local classification as SM-AHN": {
+      "decision": "none"
+    },
+    "Central diagnosis of ASM following local classification as MCL": {
+      "decision": "none"
+    },
+    "Central diagnosis of SM-AHN following local classification as MCL": {
+      "decision": "none"
+    },
+    "Central diagnosis of MCL following local classification as MCL": {
+      "decision": "none"
+    },
+    "Central diagnosis of ISM following local classification as MCL": {
+      "decision": "none"
+    },
+    "Central diagnosis of SSM following local classification as MCL": {
+      "decision": "none"
+    },
+    "Central diagnosis of Not SM following local classification as MCL": {
+      "decision": "none"
+    },
+    "Central diagnosis of ASM following local classification as SSM": {
+      "decision": "none"
+    },
+    "Central diagnosis of SM-AHN following local classification as SSM": {
+      "decision": "none"
+    },
+    "Central diagnosis of MCL following local classification as SSM": {
+      "decision": "none"
+    },
+    "Central diagnosis of ISM following local classification as SSM": {
+      "decision": "none"
+    },
+    "Central diagnosis of SSM following local classification as SSM": {
+      "decision": "none"
+    },
+    "Central diagnosis of Not SM following local classification as SSM": {
+      "decision": "none"
+    },
+    "Maximum plasma concentration": {
+      "decision": "none"
+    },
+    "Coefficient of variation for maximum plasma concentration": {
+      "decision": "none"
+    },
+    "Area under the concentration-time curve": {
+      "decision": "none"
+    },
+    "Coefficient of variation for area under the concentration-time curve": {
+      "decision": "none"
+    },
+    "Age": {
+      "decision": "none"
+    },
+    "Marrow mast cell burden": {
+      "decision": "none"
+    },
+    "Serum tryptase": {
+      "decision": "none"
+    },
+    "Spleen volume": {
+      "decision": "none"
+    },
+    "KIT D816V variant allele fraction": {
+      "decision": "none"
+    },
+    "Female": {
+      "decision": "none"
+    },
+    "Male": {
+      "decision": "none"
+    },
+    "Performance status zero or one": {
+      "decision": "none"
+    },
+    "Performance status two or three": {
+      "decision": "none"
+    },
+    "Skin involvement": {
+      "decision": "none"
+    },
+    "Starting dose of avapritinib": {
+      "decision": "none"
+    },
+    "Corticosteroid use": {
+      "decision": "none"
+    }
+  }
+}

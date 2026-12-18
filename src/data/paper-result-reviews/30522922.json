@@ -1,0 +1,35 @@
+{
+  "pmid": "30522922",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Brentuximab vedotin plus CHP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "A+CHP",
+      "evidence": "Eligible adults from 132 sites in 17 countries with previously untreated CD30-positive peripheral T-cell lymphomas (targeting 75% with systemic anaplastic large cell lymphoma) were randomly assigned 1:1 to receive either A+CHP or CHOP for six or eight 21-day cycles."
+    },
+    "CHOP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CHOP",
+      "evidence": "Eligible adults from 132 sites in 17 countries with previously untreated CD30-positive peripheral T-cell lymphomas (targeting 75% with systemic anaplastic large cell lymphoma) were randomly assigned 1:1 to receive either A+CHP or CHOP for six or eight 21-day cycles."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher infections": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or higher infections occurred in 42 subjects (19%) in the A+CHP arm and 31 subjects (14%) in the CHOP arm."
+    },
+    "Febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia was reported in 41 subjects (18%) in the A+CHP arm versus 33 subjects (15%) in the CHOP arm including one Grade 5 event in the CHOP arm."
+    },
+    "Treatment-emergent peripheral neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Treatment-emergent peripheral neuropathy events occurred in 117 subjects (52%) in the A+CHP arm and 124 subjects (55%) in the CHOP arm; the majority had a maximum severity of Grade 1 (75 of 117 subjects [64%] and 88 of 124 subjects [71%], respectively)."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pmid": "22375971",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "In this double-blind trial, we randomly assigned patients with intermediate-2 or high-risk myelofibrosis to twice-daily oral ruxolitinib (155 patients) or placebo (154 patients)."
+    },
+    "Ruxolitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ruxolitinib",
+      "evidence": "In this double-blind trial, we randomly assigned patients with intermediate-2 or high-risk myelofibrosis to twice-daily oral ruxolitinib (155 patients) or placebo (154 patients)."
+    }
+  },
+  "endpoints": {
+    "Spleen volume reduction of at least 35% at week 24": {
+      "decision": "none"
+    },
+    "Discontinuation of the study drug because of adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "The rate of discontinuation of the study drug because of adverse events was 11.0% in the ruxolitinib group and 10.6% in the placebo group."
+    },
+    "Spleen response lasting 48 weeks or more": {
+      "decision": "none"
+    },
+    "Mean change in spleen volume": {
+      "decision": "none"
+    },
+    "Grade 3 or 4 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemoglobin"
+    },
+    "Grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelets"
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutrophils"
+    }
+  }
+}

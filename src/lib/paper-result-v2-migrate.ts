@@ -1063,12 +1063,14 @@ const nameOf = (r: PaperResult): string | undefined => "id" in r ? r.id : undefi
  * equal a name in the same paper.
  */
 export function resultIds(results: PaperResult[]): string[] {
+  const names = results.map(nameOf);
+  for (const name of names) if (name !== undefined && isContentId(name)) throw new Error(`Result name ${name} looks like a content id`);
+  // A paper whose every result has a name needs no content ids, and hashing them is most of the cost.
+  if (names.every(name => name !== undefined)) return names as string[];
   const content = contentIds(results);
-  const names = new Set(results.map(nameOf).filter((n): n is string => n !== undefined));
-  return results.map((r, i) => {
-    const name = nameOf(r);
-    if (name !== undefined && isContentId(name)) throw new Error(`Result name ${name} looks like a content id`);
-    if (name === undefined && names.has(content[i])) throw new Error(`Content id ${content[i]} is also a result name`);
+  const named = new Set(names.filter((n): n is string => n !== undefined));
+  return names.map((name, i) => {
+    if (name === undefined && named.has(content[i])) throw new Error(`Content id ${content[i]} is also a result name`);
     return name ?? content[i];
   });
 }

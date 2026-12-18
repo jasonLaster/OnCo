@@ -2,9 +2,10 @@
  * The version 2 result layer (src/lib/paper-result-v2.ts) over every paper the site reads, converted once from
  * `paperResults` with each paper's record and review file (docs/proposals/paper-result-schema-v2-reconciled.md).
  * Version 1 stays the stored form; this is the typed layer derived from it, and readers move to it one at a time.
- * The first is `citableResults()` in src/data/reasoning/index.ts, which takes every result's id from here. Ids are
- * worked out for every paper at once; a paper's document only when it is first read, so the graph's cold start does
- * not pay for converting 69,500 results it does not read.
+ * The first is `citableResults()` in src/data/reasoning/index.ts, which takes every result's id from
+ * `paperResultIdsV2()` (src/data/paper-result-ids-v2.ts). Ids are worked out for every paper at once; a paper's
+ * document only when it is first read, so the graph's cold start neither converts the 70,000 results it does not read
+ * nor loads the review files.
  *
  * Review files come from the generated index beside them (scripts/build-paper-result-review-index.ts), not from the
  * file system, so a page bundle or the edition writer reads the same decisions as a script.
@@ -14,7 +15,10 @@ import * as reviewFiles from "@/data/paper-result-reviews";
 import { graph } from "@/lib/graph";
 import type { PaperResult } from "@/lib/paper-result";
 import { PaperReviewSchema, type PaperResultsV2, type PaperReview } from "@/lib/paper-result-v2";
-import { migratePaper, resultIds, type PaperContext } from "@/lib/paper-result-v2-migrate";
+import { migratePaper, type PaperContext } from "@/lib/paper-result-v2-migrate";
+import { paperResultIdsV2 } from "@/data/paper-result-ids-v2";
+
+export { paperResultIdsV2 };
 
 /** Every review file, keyed by PubMed id. A file's name and the pmid it holds must agree. */
 export function paperReviews(): Record<string, PaperReview> {
@@ -82,27 +86,6 @@ export function convertPaperResults(
 
 // `paperResults` is complete once its module has loaded, whether or not the reasoning graph has
 // (src/data/paper-results-import-order.test.ts), so everything below is worked out on first use and kept.
-
-let ids: Readonly<Record<string, readonly string[]>> | undefined;
-/**
- * Every paper's version 2 result ids, in the order of its version 1 results: a result's name when it has one, its
- * content id otherwise. Ids are a function of the version 1 results alone (`resultIds`), so they are known without
- * converting a paper, and they are the ids `paperResultsV2()` gives each paper's results.
- */
-export function paperResultIdsV2(): Readonly<Record<string, readonly string[]>> {
-  if (!ids) {
-    const out: Record<string, readonly string[]> = {};
-    for (const [pmid, rs] of Object.entries(paperResults)) {
-      try {
-        out[pmid] = resultIds(rs);
-      } catch (e) {
-        throw new Error(`Results of ${pmid} have no version 2 ids: ${(e as Error).message}`);
-      }
-    }
-    ids = out;
-  }
-  return ids;
-}
 
 let contexts: Record<string, PaperContext> | undefined;
 let docs: Readonly<Record<string, PaperResultsV2>> | undefined;

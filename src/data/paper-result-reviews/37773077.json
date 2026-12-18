@@ -1,0 +1,41 @@
+{
+  "pmid": "37773077",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Other subtype at diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Triple-negative at diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    }
+  },
+  "endpoints": {
+    "Grade 3 hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5). Sixty-nine patients reported ≥ 1 treatment-emergent AEs at any grade. Thirty-two patients reported ≥ 1 treatment-emergent grade 3 or above AEs. The most common clinically significant treatment-emergent grade 3 AEs were hypertension (14%) and anemia (13%; Fig. 4)."
+    },
+    "Grade 3 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5). Sixty-nine patients reported ≥ 1 treatment-emergent AEs at any grade. Thirty-two patients reported ≥ 1 treatment-emergent grade 3 or above AEs. The most common clinically significant treatment-emergent grade 3 AEs were hypertension (14%) and anemia (13%; Fig. 4)."
+    },
+    "Dose reduction of olaparib": {
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "Nineteen patients had a dose reduction in olaparib, and 14 patients had a dose reduction in ceralasertib. Six patients permanently discontinued treatment due to adverse effects; owing to diarrhoea, anemia requiring transfusion, chest pain, COVID-19, and fatigue (2 patients)."
+    },
+    "Dose reduction of ceralasertib": {
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "Nineteen patients had a dose reduction in olaparib, and 14 patients had a dose reduction in ceralasertib. Six patients permanently discontinued treatment due to adverse effects; owing to diarrhoea, anemia requiring transfusion, chest pain, COVID-19, and fatigue (2 patients)."
+    },
+    "Permanent discontinuation for adverse effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Nineteen patients had a dose reduction in olaparib, and 14 patients had a dose reduction in ceralasertib. Six patients permanently discontinued treatment due to adverse effects; owing to diarrhoea, anemia requiring transfusion, chest pain, COVID-19, and fatigue (2 patients)."
+    }
+  }
+}

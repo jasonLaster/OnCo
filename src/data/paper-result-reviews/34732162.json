@@ -1,0 +1,138 @@
+{
+  "pmid": "34732162",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Charlson score >= 1 (any comorbidity)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Charlson score 1": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Charlson score > 1": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Hypertension": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Diabetes mellitus": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Ischaemic heart disease": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Chronic obstructive pulmonary disease": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Early stage (Stage I and II)": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Advanced stage (Stage III and IV)": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Luminal A": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Triple negative": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Total cohort": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Mean age at breast cancer diagnosis": {
+      "decision": "none"
+    },
+    "Overweight or obesity prevalence at breast cancer diagnosis": {
+      "decision": "none"
+    },
+    "Post-menopausal status at breast cancer diagnosis": {
+      "decision": "none"
+    },
+    "Charlson Comorbidity Index burden at breast cancer diagnosis": {
+      "decision": "none"
+    },
+    "Documented medical comorbidities at breast cancer diagnosis": {
+      "decision": "none"
+    },
+    "Early versus advanced stage breast cancer at diagnosis": {
+      "decision": "none"
+    },
+    "Stage I breast cancer at diagnosis": {
+      "decision": "none"
+    },
+    "Stage II breast cancer at diagnosis": {
+      "decision": "none"
+    },
+    "Stage III breast cancer at diagnosis": {
+      "decision": "none"
+    },
+    "Stage IV (metastatic) breast cancer at diagnosis": {
+      "decision": "none"
+    },
+    "Mastectomy without reconstruction as primary breast surgery, by stage": {
+      "decision": "none"
+    },
+    "Mastectomy with reconstruction as primary breast surgery, by stage": {
+      "decision": "none"
+    },
+    "Wide local excision (breast-conserving surgery) as primary breast surgery, by stage": {
+      "decision": "none"
+    },
+    "No primary breast surgery, by stage": {
+      "decision": "none"
+    },
+    "Sentinel lymph node biopsy as axillary surgery, by stage": {
+      "decision": "none"
+    },
+    "Axillary lymph node clearance, by stage": {
+      "decision": "none"
+    },
+    "Receipt of neoadjuvant chemotherapy, by stage": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Twelve percent of women in our cohort received neoadjuvant chemotherapy (NACT), a larger percentage of which had advanced stage cancers (27%)."
+    },
+    "Receipt of adjuvant chemotherapy among evaluable patients": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Of this group, approximately two thirds (68%, n = 2882) received adjuvant chemotherapy, which was similarly distributed between early and advanced stage cancer groups."
+    },
+    "Receipt of adjuvant radiotherapy among evaluable patients": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Adjuvant radiotherapy"
+    },
+    "Receipt of adjuvant endocrine therapy among evaluable patients": {
+      "decision": "none"
+    },
+    "Guideline-concordant chemotherapy delivery in node-positive non-metastatic breast cancer": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "The rate of chemotherapy delivery was 91% for women with node positive disease while 77% of eligible women (i.e., after wide local excision or with > 3 positive lymph nodes) had received adjuvant radiotherapy."
+    },
+    "Guideline-concordant adjuvant radiotherapy delivery in eligible non-metastatic breast cancer": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "The rate of chemotherapy delivery was 91% for women with node positive disease while 77% of eligible women (i.e., after wide local excision or with > 3 positive lymph nodes) had received adjuvant radiotherapy."
+    },
+    "Guideline-concordant adjuvant endocrine therapy initiation in ER/PR-positive non-metastatic breast cancer": {
+      "decision": "none"
+    },
+    "Guideline-concordant adjuvant trastuzumab delivery in HER2-positive non-metastatic breast cancer": {
+      "decision": "none"
+    }
+  }
+}

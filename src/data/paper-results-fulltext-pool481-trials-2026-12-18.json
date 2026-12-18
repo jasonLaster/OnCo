@@ -2423,7 +2423,7 @@
       "cohort": "p481-sts",
       "kind": "reported-percentage",
       "population": "STELLAR, first recurrence of anaplastic astrocytoma after radiotherapy and temozolomide, all treated patients",
-      "endpoint": "Any lomustine-related event",
+      "endpoint": "Adverse events related to lomustine",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -2505,7 +2505,7 @@
       "cohort": "p481-sts",
       "kind": "reported-percentage",
       "population": "STELLAR, first recurrence of anaplastic astrocytoma after radiotherapy and temozolomide, all treated patients",
-      "endpoint": "Grade 3 or 4 lomustine-related events",
+      "endpoint": "Grade 3 or 4 adverse events related to lomustine",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -2546,7 +2546,7 @@
       "cohort": "p481-sts",
       "kind": "reported-percentage",
       "population": "STELLAR, first recurrence of anaplastic astrocytoma after radiotherapy and temozolomide, all treated patients",
-      "endpoint": "Selected grade 3 or 4 events",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events of relevance",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -2868,7 +2868,7 @@
       "cohort": "p481-sts",
       "kind": "reported-percentage",
       "population": "STELLAR, first recurrence of anaplastic astrocytoma after radiotherapy and temozolomide, all treated patients",
-      "endpoint": "Serious lomustine-related events",
+      "endpoint": "Serious adverse events related to lomustine",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -2931,8 +2931,7 @@
         }
       ],
       "assessment": "All reasons for stopping study treatment",
-      "analysisSet": "as-treated",
-      "timeOrigin": "start-of-treatment"
+      "analysisSet": "as-treated"
     },
     {
       "id": "41325560-st-fatal",
@@ -2973,7 +2972,7 @@
       "cohort": "p481-ste",
       "kind": "reported-percentage",
       "population": "STELLAR, first recurrence of anaplastic astrocytoma after radiotherapy and temozolomide, patients treated with eflornithine plus lomustine",
-      "endpoint": "Eflornithine-related adverse events",
+      "endpoint": "Adverse events related to eflornithine",
       "endpointType": "safety",
       "groupBasis": "single-group",
       "source": {
@@ -3004,7 +3003,7 @@
       "cohort": "p481-ste",
       "kind": "reported-percentage",
       "population": "STELLAR, first recurrence of anaplastic astrocytoma after radiotherapy and temozolomide, patients treated with eflornithine plus lomustine",
-      "endpoint": "Grade 3 or 4 eflornithine-related events",
+      "endpoint": "Grade 3 or 4 adverse events related to eflornithine",
       "endpointType": "safety",
       "groupBasis": "single-group",
       "source": {
@@ -3035,7 +3034,7 @@
       "cohort": "p481-ste",
       "kind": "reported-percentage",
       "population": "STELLAR, first recurrence of anaplastic astrocytoma after radiotherapy and temozolomide, patients treated with eflornithine plus lomustine",
-      "endpoint": "Serious eflornithine-related events",
+      "endpoint": "Serious adverse events related to eflornithine",
       "endpointType": "safety",
       "groupBasis": "single-group",
       "source": {
@@ -4289,7 +4288,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4331,7 +4329,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4371,7 +4368,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4411,7 +4407,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4423,7 +4418,7 @@
       "cohort": "p481-jps",
       "kind": "observed-proportion",
       "population": "IMpower010, patients in Japan after complete resection and platinum chemotherapy for non-small cell lung cancer, safety population",
-      "endpoint": "Grade 3 or 4 treatment-related events",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -4451,7 +4446,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4493,7 +4487,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4505,7 +4498,7 @@
       "cohort": "p481-jps",
       "kind": "observed-proportion",
       "population": "IMpower010, patients in Japan after complete resection and platinum chemotherapy for non-small cell lung cancer, safety population",
-      "endpoint": "Serious treatment-related events",
+      "endpoint": "Serious treatment-related adverse events",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -4533,7 +4526,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4569,7 +4561,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4605,7 +4596,6 @@
         "text": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported. Serious AEs occurred in 17.9% (n = 10) and 6.9% (n = 4) of patients in the atezolizumab and BSC arms, respectively. Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4647,7 +4637,6 @@
         "text": "All‐grade immune‐related AEs were reported in 55.4% of patients (n = 31) in the atezolizumab arm and 6.9% of patients (n = 4) in the BSC arm, with grade 3/4 immune‐mediated AEs occurring in 10.7% (n = 6) and 3.4% (n = 2) of patients in the atezolizumab and BSC arms, respectively (Table 2)."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4659,7 +4648,7 @@
       "cohort": "p481-jps",
       "kind": "reported-percentage",
       "population": "IMpower010, patients in Japan after complete resection and platinum chemotherapy for non-small cell lung cancer, safety population",
-      "endpoint": "Grade 3 or 4 immune-mediated events",
+      "endpoint": "Grade 3 or 4 immune-mediated adverse events",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -4689,7 +4678,6 @@
         "text": "All‐grade immune‐related AEs were reported in 55.4% of patients (n = 31) in the atezolizumab arm and 6.9% of patients (n = 4) in the BSC arm, with grade 3/4 immune‐mediated AEs occurring in 10.7% (n = 6) and 3.4% (n = 2) of patients in the atezolizumab and BSC arms, respectively (Table 2)."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 2",
         "text": "n (%) | Atezolizumab (n = 56) | BSC (n = 58)"
@@ -4733,7 +4721,6 @@
       },
       "assessment": "Immune-mediated events in the safety reporting period",
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "analysis": "exploratory"
     },
     {
@@ -4773,7 +4760,6 @@
       },
       "assessment": "Immune-mediated events in the safety reporting period",
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "analysis": "exploratory"
     },
     {
@@ -4813,7 +4799,6 @@
       },
       "assessment": "Immune-mediated events in the safety reporting period",
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "analysis": "exploratory"
     },
     {
@@ -4853,7 +4838,6 @@
       },
       "assessment": "Immune-mediated events in the safety reporting period",
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "analysis": "exploratory"
     },
     {
@@ -4893,7 +4877,6 @@
       },
       "assessment": "Immune-mediated events in the safety reporting period",
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "analysis": "exploratory"
     },
     {
@@ -4933,7 +4916,6 @@
       },
       "assessment": "Immune-mediated events in the safety reporting period",
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "analysis": "exploratory"
     },
     {
@@ -5836,7 +5818,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -5884,7 +5865,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -5932,7 +5912,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -5950,7 +5929,7 @@
       "cohort": "p481-asias",
       "kind": "reported-percentage",
       "population": "IPSOS, first-line treatment for advanced non-small cell lung cancer in people unable to receive platinum chemotherapy, treated in China or Vietnam",
-      "endpoint": "Grade 3 or 4 treatment-related events",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -5980,7 +5959,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6026,7 +6004,6 @@
         "text": "Grade 5 AEs occurred in 4.8% of the patients (n = 2) in the atezolizumab group and 0 in the chemotherapy group. Grade 5 AEs in the atezolizumab group were pneumonia and acute left ventricular failure, with the latter considered treatment-related. Serious AEs occurred in 57.1% of the patients (n = 24) in the atezolizumab group and 34.8% of the patients (n = 8) in the chemotherapy group. The difference was mainly driven by a greater incidence of pneumonia in the atezolizumab group (11.9% vs. 4.3%)."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6044,7 +6021,7 @@
       "cohort": "p481-asias",
       "kind": "observed-proportion",
       "population": "IPSOS, first-line treatment for advanced non-small cell lung cancer in people unable to receive platinum chemotherapy, treated in China or Vietnam",
-      "endpoint": "Fatal treatment-related events",
+      "endpoint": "Grade 5 treatment-related adverse events",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -6072,7 +6049,6 @@
         "text": "Grade 5 AEs occurred in 4.8% of the patients (n = 2) in the atezolizumab group and 0 in the chemotherapy group. Grade 5 AEs in the atezolizumab group were pneumonia and acute left ventricular failure, with the latter considered treatment-related. Serious AEs occurred in 57.1% of the patients (n = 24) in the atezolizumab group and 34.8% of the patients (n = 8) in the chemotherapy group. The difference was mainly driven by a greater incidence of pneumonia in the atezolizumab group (11.9% vs. 4.3%)."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6120,7 +6096,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6138,7 +6113,7 @@
       "cohort": "p481-asias",
       "kind": "reported-percentage",
       "population": "IPSOS, first-line treatment for advanced non-small cell lung cancer in people unable to receive platinum chemotherapy, treated in China or Vietnam",
-      "endpoint": "Serious treatment-related events",
+      "endpoint": "Serious treatment-related adverse events",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -6168,7 +6143,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6216,7 +6190,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6234,7 +6207,7 @@
       "cohort": "p481-asias",
       "kind": "reported-percentage",
       "population": "IPSOS, first-line treatment for advanced non-small cell lung cancer in people unable to receive platinum chemotherapy, treated in China or Vietnam",
-      "endpoint": "Grade 1 or 2 events of special interest",
+      "endpoint": "Grade 1 or 2 adverse events of special interest",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -6264,7 +6237,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6282,7 +6254,7 @@
       "cohort": "p481-asias",
       "kind": "reported-percentage",
       "population": "IPSOS, first-line treatment for advanced non-small cell lung cancer in people unable to receive platinum chemotherapy, treated in China or Vietnam",
-      "endpoint": "Grade 3 or 4 events of special interest",
+      "endpoint": "Grade 3 or 4 adverse events of special interest",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -6312,7 +6284,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6330,7 +6301,7 @@
       "cohort": "p481-asias",
       "kind": "observed-proportion",
       "population": "IPSOS, first-line treatment for advanced non-small cell lung cancer in people unable to receive platinum chemotherapy, treated in China or Vietnam",
-      "endpoint": "Fatal events of special interest",
+      "endpoint": "Grade 5 adverse events of special interest",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -6358,7 +6329,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6376,7 +6346,7 @@
       "cohort": "p481-asias",
       "kind": "reported-percentage",
       "population": "IPSOS, first-line treatment for advanced non-small cell lung cancer in people unable to receive platinum chemotherapy, treated in China or Vietnam",
-      "endpoint": "Events of special interest requiring corticosteroids",
+      "endpoint": "Adverse events of special interest requiring corticosteroids",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "source": {
@@ -6406,7 +6376,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6454,7 +6423,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"
@@ -6502,7 +6470,6 @@
         "text": "The safety population (n = 65) included 42 patients who received atezolizumab and 23 who received chemotherapy."
       },
       "analysisSet": "safety",
-      "timeOrigin": "start-of-treatment",
       "contextHeader": {
         "location": "Table 3",
         "text": "Items | Atezolizumab (N = 42) | Chemotherapy (N = 23)"

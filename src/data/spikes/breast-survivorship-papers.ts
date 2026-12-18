@@ -182,7 +182,7 @@ const spike: Spike = {
       "paper-poems-final", "paper-promise-gim6-recovery", "paper-promise-gim6-final", "paper-positive-five-year", "paper-pregnancy-brca-cohort",
     ] },
     { id: "paper-partridge-n-engl-j-med", related: ["paper-positive-five-year"], cancers: ["breast-cancer"] },
-    { id: "soft-text", keyPapers: ["paper-soft-text-eight-year", "paper-soft-text-twelve-year", "paper-soft-text-final"] },
+    { id: "soft-text", keyPapers: ["paper-soft-text-eight-year", "paper-soft-text-twelve-year", "paper-soft-text-final", "paper-soft-text-bci-minimal-risk"] },
     { id: "mammography", keyPapers: ["paper-asco-follow-up-2026", "paper-bcsc-surveillance-mri", "paper-givio-surveillance", "paper-del-turco-surveillance",
       "paper-palli-surveillance-update", "paper-follow-up-evidence-review", "paper-cochrane-breast-follow-up"] },
   ],

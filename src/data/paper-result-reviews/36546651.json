@@ -1,0 +1,40 @@
+{
+  "pmid": "36546651",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Progressive disease": {
+      "decision": "none"
+    },
+    "Time to objective response": {
+      "decision": "none"
+    },
+    "Stopped treatment for any reason": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "As of the data-cutoff date (November 1, 2021), 36 patients (95%) had discontinued treatment, with disease progression as the most common reason (in 32 patients [84%])."
+    },
+    "Fatal adverse event regardless of attribution": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A total of 14 patients (37%) had fatal events; none were considered by the investigators to be related to treatment."
+    },
+    "Fatal adverse event attributed to sotorasib": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A total of 14 patients (37%) had fatal events; none were considered by the investigators to be related to treatment."
+    },
+    "Grade 3 treatment-related diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 treatment-related adverse events were diarrhea and fatigue (in 2 patients [5%] each)."
+    },
+    "Grade 3 treatment-related fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 treatment-related adverse events were diarrhea and fatigue (in 2 patients [5%] each)."
+    }
+  }
+}

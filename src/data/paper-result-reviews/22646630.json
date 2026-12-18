@@ -1,0 +1,33 @@
+{
+  "pmid": "22646630",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Chemoradiotherapy then surgery": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chemoradiotherapy followed by surgery",
+      "evidence": "We compared chemoradiotherapy followed by surgery with surgery alone in this patient population."
+    },
+    "Surgery alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "surgery alone",
+      "evidence": "We compared chemoradiotherapy followed by surgery with surgery alone in this patient population."
+    },
+    "Adenocarcinoma": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Squamous cell carcinoma": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    }
+  },
+  "endpoints": {
+    "Grade 3 haematological toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common major hematologic toxic effects in the chemoradiotherapy-surgery group were leukopenia (6%) and neutropenia (2%); the most common major nonhematologic toxic effects were anorexia (5%) and fatigue (3%)."
+    }
+  }
+}

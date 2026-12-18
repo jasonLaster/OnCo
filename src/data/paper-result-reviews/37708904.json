@@ -1,0 +1,30 @@
+{
+  "pmid": "37708904",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Grade 3 or higher treatment-related events": {
+      "decision": "unsure",
+      "note": "The paper reports a group of events together. The label does not distinguish a named event from an aggregate of adverse events."
+    },
+    "Discontinuation after a treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Any TEAE leading to discontinuation"
+    },
+    "Discontinuation after a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Any treatment-related TEAE leading to discontinuation"
+    },
+    "Grade 3–4 diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3–4 treatment-emergent adverse events were neutropenia, diarrhoea, and hypokalaemia in the NALIRIFOX group and neutropenia, anaemia, and peripheral neuropathy in the nab-paclitaxel and gemcitabine group (table 3)."
+    },
+    "Grade 3–4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3–4 treatment-emergent adverse events were neutropenia, diarrhoea, and hypokalaemia in the NALIRIFOX group and neutropenia, anaemia, and peripheral neuropathy in the nab-paclitaxel and gemcitabine group (table 3)."
+    }
+  }
+}

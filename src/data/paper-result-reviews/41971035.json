@@ -1,0 +1,336 @@
+{
+  "pmid": "41971035",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Prospective": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Retrospective": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "At least six months": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Less than six months": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Hepatitis B diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without hepatitis b diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Hepatitis C diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without hepatitis c diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Age <41": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age 51 to 60": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age 41-50": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age 61-70": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age >70": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Alcohol use": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without alcohol use": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Hypertension": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without hypertension": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Steatotic liver": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without steatotic liver": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Diabetes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without diabetes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Obesity (BMI > 30)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without obesity (bmi > 30)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Autoimmune hepatitis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without autoimmune hepatitis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Other risk factor": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without other risk factor": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Excluded from the analysis": {
+      "decision": "none"
+    },
+    "Estimated fraction attributable to hepatitis B (including dual infection)": {
+      "decision": "none"
+    },
+    "Estimated fraction attributable to hepatitis C (including dual infection)": {
+      "decision": "none"
+    },
+    "Missing sex": {
+      "decision": "none"
+    },
+    "Missing region of residence": {
+      "decision": "none"
+    },
+    "Hepatitis B alone recorded": {
+      "decision": "none"
+    },
+    "Hepatitis C alone recorded": {
+      "decision": "none"
+    },
+    "Both hepatitis B and C recorded": {
+      "decision": "none"
+    },
+    "Hepatitis B DNA detected": {
+      "decision": "none"
+    },
+    "Hepatitis D antibodies detected": {
+      "decision": "none"
+    },
+    "Hepatitis D RNA detected": {
+      "decision": "none"
+    },
+    "Hepatitis C RNA detected": {
+      "decision": "none"
+    },
+    "Hepatitis B alone recorded by study period": {
+      "decision": "none"
+    },
+    "Hepatitis C alone recorded by study period": {
+      "decision": "none"
+    },
+    "Both hepatitis B and C recorded by study period": {
+      "decision": "none"
+    },
+    "Neither hepatitis B nor C recorded by study period": {
+      "decision": "none"
+    },
+    "Alcohol use": {
+      "decision": "none"
+    },
+    "Hepatitis B as the only recorded risk factor": {
+      "decision": "none"
+    },
+    "Hepatitis C as the only recorded risk factor": {
+      "decision": "none"
+    },
+    "Alcohol use as the only recorded risk factor": {
+      "decision": "none"
+    },
+    "No risk factor or hepatitis infection recorded": {
+      "decision": "none"
+    },
+    "Tenofovir for hepatitis B": {
+      "decision": "none"
+    },
+    "Entecavir for hepatitis B": {
+      "decision": "none"
+    },
+    "Interferon for hepatitis B": {
+      "decision": "none"
+    },
+    "Another regimen for hepatitis B": {
+      "decision": "none"
+    },
+    "Sofosbuvir + Velpatasvir for hepatitis C": {
+      "decision": "none"
+    },
+    "Sofosbuvir + Ledipasvir for hepatitis C": {
+      "decision": "none"
+    },
+    "Sofosbuvir + Daclatasvir for hepatitis C": {
+      "decision": "none"
+    },
+    "Another regimen for hepatitis C": {
+      "decision": "none"
+    },
+    "First diagnosis of cirrhosis": {
+      "decision": "none"
+    },
+    "Previously diagnosed cirrhosis": {
+      "decision": "none"
+    },
+    "First diagnosis status missing": {
+      "decision": "none"
+    },
+    "Active monitoring": {
+      "decision": "none"
+    },
+    "Liver transplant recorded": {
+      "decision": "none"
+    },
+    "Death recorded": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "For cirrhosis, we collected information if the disease was diagnosed for the first time, the cirrhosis stage by Child-Pugh-Score (Child A: 5–6 points, Child B: 7–9 points, Child C: 10–15 points), and the disease outcome (monitoring, transplantation, death)."
+    },
+    "Outcome missing": {
+      "decision": "none"
+    },
+    "Child-Pugh class A": {
+      "decision": "none"
+    },
+    "Child-Pugh class B": {
+      "decision": "none"
+    },
+    "Child-Pugh class C": {
+      "decision": "none"
+    },
+    "Child-Pugh class missing": {
+      "decision": "none"
+    },
+    "Age under 41 by study period": {
+      "decision": "none"
+    },
+    "Age 41 to 50 by study period": {
+      "decision": "none"
+    },
+    "Age 51 to 60 by study period": {
+      "decision": "none"
+    },
+    "Age 61 to 70 by study period": {
+      "decision": "none"
+    },
+    "Age over 70 by study period": {
+      "decision": "none"
+    },
+    "Male by study period": {
+      "decision": "none"
+    },
+    "Female by study period": {
+      "decision": "none"
+    },
+    "Bishkek National Hospital gastroenterology department by study period": {
+      "decision": "none"
+    },
+    "Bishkek National Centre for Oncology and Haematology by study period": {
+      "decision": "none"
+    },
+    "Osh Interregional United Clinical Hospital by study period": {
+      "decision": "none"
+    },
+    "Osh Interregional Oncology Centre by study period": {
+      "decision": "none"
+    },
+    "Jalalabad Regional Clinical Hospital therapy department by study period": {
+      "decision": "none"
+    },
+    "Jalalabad Regional Clinical Hospital oncology department by study period": {
+      "decision": "none"
+    },
+    "Sex missing by study period": {
+      "decision": "none"
+    },
+    "Hypertension": {
+      "decision": "none"
+    },
+    "Steatotic liver": {
+      "decision": "none"
+    },
+    "Hypertension and steatotic liver together": {
+      "decision": "none"
+    },
+    "First diagnosis of hepatocellular carcinoma": {
+      "decision": "none"
+    },
+    "Previously diagnosed hepatocellular carcinoma": {
+      "decision": "none"
+    },
+    "Stage I": {
+      "decision": "none"
+    },
+    "Stage II": {
+      "decision": "none"
+    },
+    "Stage III": {
+      "decision": "none"
+    },
+    "Stage IV": {
+      "decision": "none"
+    },
+    "Stage missing": {
+      "decision": "none"
+    },
+    "Clinical diagnosis": {
+      "decision": "none"
+    },
+    "Instrumental diagnosis": {
+      "decision": "none"
+    },
+    "Pathological diagnosis": {
+      "decision": "none"
+    },
+    "Treatment started at least six months before inclusion": {
+      "decision": "none"
+    },
+    "Hepatitis C RNA detected by time since treatment initiation": {
+      "decision": "none"
+    },
+    "Hepatocellular carcinoma with cirrhosis versus cirrhosis alone": {
+      "decision": "none"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "pmid": "42834033",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Placebo plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo plus chemotherapy",
+      "evidence": "RATIONALE-306 previously demonstrated improved overall survival (OS) in participants treated with tislelizumab plus chemotherapy versus those receiving placebo plus chemotherapy as first-line treatment for advanced/metastatic esophageal squamous cell carcinoma, with a minimum follow-up of approximately 15 months."
+    },
+    "Tislelizumab plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "tislelizumab plus chemotherapy",
+      "evidence": "RATIONALE-306 previously demonstrated improved overall survival (OS) in participants treated with tislelizumab plus chemotherapy versus those receiving placebo plus chemotherapy as first-line treatment for advanced/metastatic esophageal squamous cell carcinoma, with a minimum follow-up of approximately 15 months."
+    }
+  },
+  "endpoints": {
+    "Discontinuation of tislelizumab or placebo due to treatment-emergent events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinuation of study treatment (tislelizumab/placebo) due to TEAEs was reported in 13.3% (43/324) versus 6.5% (21/321) of patients in the tislelizumab plus chemotherapy arm versus the placebo plus chemotherapy arm."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "At least one treatment-emergent adverse event (TEAE) was reported in 99.7% (323/324) of patients in the tislelizumab plus chemotherapy arm and in 99.4% (319/321) of patients in the placebo plus chemotherapy arm."
+    },
+    "Grade 3 or higher events related to tislelizumab or placebo": {
+      "decision": "unsure",
+      "note": "The authors group several adverse events together. The shortened label does not name an individual event or explicitly identify the aggregate as adverse events."
+    },
+    "Dose modification of tislelizumab or placebo due to adverse events": {
+      "decision": "none"
+    },
+    "Grade 3 or higher treatment-related decrease in neutrophil count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥3 TRAEs were decreased neutrophil count (30.9% (100/324) in the tislelizumab plus chemotherapy arm versus 32.7% (105/321) in the placebo plus chemotherapy arm), anemia (14.8% (48/324) versus 12.8% (41/321)) and decreased white blood cell count (10.8% (35/324) versus 15.6% (50/321)) (Supplementary Table S7)."
+    },
+    "Grade 3 or higher treatment-related anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥3 TRAEs were decreased neutrophil count (30.9% (100/324) in the tislelizumab plus chemotherapy arm versus 32.7% (105/321) in the placebo plus chemotherapy arm), anemia (14.8% (48/324) versus 12.8% (41/321)) and decreased white blood cell count (10.8% (35/324) versus 15.6% (50/321)) (Supplementary Table S7)."
+    },
+    "Grade 3 or higher treatment-related decrease in white blood cell count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥3 TRAEs were decreased neutrophil count (30.9% (100/324) in the tislelizumab plus chemotherapy arm versus 32.7% (105/321) in the placebo plus chemotherapy arm), anemia (14.8% (48/324) versus 12.8% (41/321)) and decreased white blood cell count (10.8% (35/324) versus 15.6% (50/321)) (Supplementary Table S7)."
+    },
+    "Discontinuation due to immune-mediated adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Immune-mediated adverse events (imAEs) were reported in 21.6% (70/324) of patients in the tislelizumab plus chemotherapy arm compared with 5.9% (19/321) in the placebo plus chemotherapy arm. The most common imAEs were hypothyroidism (8.0%), skin adverse reactions (4.0%), and pneumonitis (2.8%). Grade ≥3 imAEs occurred in 8.6% (28/324) versus 1.6% (5/321) of patients, respectively. imAEs leading to treatment discontinuation occurred in 3.7% (12/324) versus 0.6% (2/321) of patients."
+    }
+  }
+}

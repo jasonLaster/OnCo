@@ -1,11 +1,247 @@
 {
   "pmid": "39039250",
   "reviewedBy": "gpt-6.2-sol",
-  "groups": {},
+  "groups": {
+    "Virchow": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "UNI": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Phikon": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "CTransPath": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Virchow pan-cancer detector": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Paige Breast": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Training cases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Tuning cases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Testing cases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "NatImg": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "PLIP": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "DINO patch size eight": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Paige Breast Lymph Node tile embedder": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
   "endpoints": {
     "Cancer detection on histopathology": {
       "decision": "none",
       "evidence": "achieving 0.95 specimen-level area under the (receiver operating characteristic) curve across nine common and seven rare cancers."
+    },
+    "Specimen diagnosis extracted from clinical reports": {
+      "decision": "none"
+    },
+    "Overall specimen-level cancer detection area under the ROC curve": {
+      "decision": "none"
+    },
+    "Rare cancer detection": {
+      "decision": "none"
+    },
+    "Cervical cancer detection": {
+      "decision": "none"
+    },
+    "Bone cancer detection": {
+      "decision": "none"
+    },
+    "Prostate cancer detection": {
+      "decision": "none"
+    },
+    "Invasive breast cancer detection": {
+      "decision": "none"
+    },
+    "Breast cancer metastasis detection": {
+      "decision": "none"
+    },
+    "Breast cancer macrometastasis detection": {
+      "decision": "none"
+    },
+    "Cancer detection area under the ROC curve for carcinoma with apocrine differentiation": {
+      "decision": "none"
+    },
+    "Cancer detection area under the ROC curve for metaplastic carcinoma with spindle cells": {
+      "decision": "none"
+    },
+    "Small tumour foci among false negatives": {
+      "decision": "none"
+    },
+    "Borderline malignant potential among false negatives": {
+      "decision": "none"
+    },
+    "Subtle features of malignancy among false negatives": {
+      "decision": "none"
+    },
+    "Unexplained misses with more than minimal cancer among false negatives": {
+      "decision": "none"
+    },
+    "Precursor lesions without invasive cancer among false positives": {
+      "decision": "none"
+    },
+    "Tissue artefacts among false positives": {
+      "decision": "none"
+    },
+    "Reactive stromal or lymphoid alterations among false positives": {
+      "decision": "none"
+    },
+    "Reactive non-neoplastic epithelial alterations among false positives": {
+      "decision": "none"
+    },
+    "Benign neoplasms among false positives": {
+      "decision": "none"
+    },
+    "Androgen receptor amplification": {
+      "decision": "none"
+    },
+    "High fraction of genome altered": {
+      "decision": "none"
+    },
+    "Accuracy on CRC with stain normalisation": {
+      "decision": "none"
+    },
+    "Balanced accuracy on CRC with stain normalisation": {
+      "decision": "none"
+    },
+    "Weighted F1 score on CRC with stain normalisation": {
+      "decision": "none"
+    },
+    "Accuracy on WILDS with a held-out hospital": {
+      "decision": "none"
+    },
+    "Balanced accuracy on WILDS with a held-out hospital": {
+      "decision": "none"
+    },
+    "Weighted F1 score on WILDS with a held-out hospital": {
+      "decision": "none"
+    },
+    "Accuracy on TCGA tumour-infiltrating lymphocytes": {
+      "decision": "none"
+    },
+    "Balanced accuracy on TCGA tumour-infiltrating lymphocytes": {
+      "decision": "none"
+    },
+    "Weighted F1 score on TCGA tumour-infiltrating lymphocytes": {
+      "decision": "none"
+    },
+    "Accuracy on PanMSK": {
+      "decision": "none"
+    },
+    "Balanced accuracy on PanMSK": {
+      "decision": "none"
+    },
+    "Weighted F1 score on PanMSK": {
+      "decision": "none"
+    },
+    "Accuracy on CRC without test stain normalisation": {
+      "decision": "none"
+    },
+    "Balanced accuracy on CRC without test stain normalisation": {
+      "decision": "none"
+    },
+    "Weighted F1 score on CRC without test stain normalisation": {
+      "decision": "none"
+    },
+    "Accuracy on PatchCamelyon": {
+      "decision": "none"
+    },
+    "Balanced accuracy on PatchCamelyon": {
+      "decision": "none"
+    },
+    "Weighted F1 score on PatchCamelyon": {
+      "decision": "none"
+    },
+    "Accuracy on MHIST": {
+      "decision": "none"
+    },
+    "Balanced accuracy on MHIST": {
+      "decision": "none"
+    },
+    "Weighted F1 score on MHIST": {
+      "decision": "none"
+    },
+    "Accuracy on MIDOG": {
+      "decision": "none"
+    },
+    "Balanced accuracy on MIDOG": {
+      "decision": "none"
+    },
+    "Weighted F1 score on MIDOG": {
+      "decision": "none"
+    },
+    "Accuracy on TCGA CRC-MSI with a validation split": {
+      "decision": "none"
+    },
+    "Balanced accuracy on TCGA CRC-MSI with a validation split": {
+      "decision": "none"
+    },
+    "Weighted F1 score on TCGA CRC-MSI with a validation split": {
+      "decision": "none"
+    },
+    "Accuracy on TCGA CRC-MSI without a validation split": {
+      "decision": "none"
+    },
+    "Balanced accuracy on TCGA CRC-MSI without a validation split": {
+      "decision": "none"
+    },
+    "Weighted F1 score on TCGA CRC-MSI without a validation split": {
+      "decision": "none"
+    },
+    "Accuracy on PCam in the specialist comparison": {
+      "decision": "none"
+    },
+    "Balanced accuracy on PCam in the specialist comparison": {
+      "decision": "none"
+    },
+    "Weighted F1 score on PCam in the specialist comparison": {
+      "decision": "none"
+    },
+    "Accuracy on WILDS in the specialist comparison": {
+      "decision": "none"
+    },
+    "Balanced accuracy on WILDS in the specialist comparison": {
+      "decision": "none"
+    },
+    "Weighted F1 score on WILDS in the specialist comparison": {
+      "decision": "none"
+    },
+    "Change in Virchow weighted F1 score without test stain normalisation": {
+      "decision": "none"
+    },
+    "Invasive and non-invasive labels in the evaluation set": {
+      "decision": "none"
+    },
+    "Largest tumour category on breast lymph node benchmark slides": {
+      "decision": "none"
     }
   }
 }

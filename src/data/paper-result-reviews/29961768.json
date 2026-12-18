@@ -1,0 +1,45 @@
+{
+  "pmid": "29961768",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Pathogenic or likely pathogenic germline variant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Germline variant"
+    },
+    "Non-carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Germline variant"
+    },
+    "Pathogenic or likely pathogenic germline double-strand DNA repair variant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Germline double-strand DNA repair variant"
+    }
+  },
+  "endpoints": {
+    "Median overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "This association appeared to be driven primarily by individuals carrying P/LP germline dsDDR gene variants, who had significantly longer OS compared to non-carriers (HR 0.54; 95% CI 0.30–0.99; P=0.05) with a median OS of 34.4 months versus 19.1 months for non-carriers, and a 2-year OS rate of 65.0% versus 39.5% for non-carriers."
+    },
+    "Median overall survival by subsequent oxaliplatin exposure": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Among the subset of 13 individuals with P/LP germline dsDDR gene variants who developed recurrent/metastatic disease, there was a non-significant trend towards improved OS among the 5 who received oxaliplatin-based chemotherapy versus the 8 who did not (median OS 20.9 months versus 14.4 months; HR 0.59; 95% CI 0.17–2.13); none received other platinum agents."
+    },
+    "Alive more than 90 months after resection": {
+      "decision": "none"
+    },
+    "Synchronous local and distant recurrence": {
+      "decision": "none"
+    },
+    "No known recurrence": {
+      "decision": "none"
+    },
+    "Distribution of first recurrence sites by germline status": {
+      "decision": "none"
+    }
+  }
+}

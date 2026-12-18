@@ -1,0 +1,32 @@
+{
+  "pmid": "41115959",
+  "reviewedBy": "Codex",
+  "groups": {
+    "ctDNA-guided management (de-escalated)": {
+      "decision": "not-an-arm"
+    },
+    "ctDNA-guided management (escalated)": {
+      "decision": "not-an-arm"
+    },
+    "ctDNA negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    },
+    "ctDNA positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    }
+  },
+  "endpoints": {
+    "Oxaliplatin use": {
+      "decision": "none"
+    },
+    "Treatment-related hospitalization": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In ctDNA-negative patients, de-escalation reduced oxaliplatin use (34.8% versus 88.6%) and hospitalizations (8.5% versus 13.2%) but yielded slightly lower RFS than standard management (85.3% versus 88.1%), not meeting the non-inferiority margin."
+    }
+  }
+}

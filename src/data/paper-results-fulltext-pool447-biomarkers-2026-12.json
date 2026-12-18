@@ -1,0 +1,4440 @@
+{
+  "36531232": [
+    {
+      "id": "p447-hl-loh-status",
+      "cohort": "p447-hl-cn425",
+      "kind": "categorical-distribution",
+      "endpoint": "HLA class I loss of heterozygosity status",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "biomarker": "HLA class I loss of heterozygosity",
+      "categories": [
+        "Negative",
+        "Low",
+        "High"
+      ],
+      "ordered": true,
+      "groups": [
+        {
+          "group": "All patients",
+          "denominator": 425,
+          "counts": [
+            {
+              "category": "Negative",
+              "n": 324,
+              "percent": 76.24
+            },
+            {
+              "category": "Low",
+              "n": 42,
+              "percent": 9.88
+            },
+            {
+              "category": "High",
+              "n": 59,
+              "percent": 13.88
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "Among 425 lung cancer patients, the proportions of HLA LOH negative, HLA LOH low and HLA LOH high were 76.24% (324/425), 9.88% (42/425) and 13.88% (59/425), respectively."
+      },
+      "context": {
+        "location": "Materials and methods, HLA typing and LOH analysis",
+        "text": "According to the proportion of LOH in HLA alleles, LOH status was further divided into three grades: negative (all HLA alleles had no LOH), low (LOH/HLA alleles are 1/6, 2/6, or 1/5), high (LOH/HLA alleles are 1/3, 1/4, ≥3/6 or ≥2/5)."
+      }
+    },
+    {
+      "id": "p447-hl-high-male",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "Male sex in the HLA LOH high group",
+      "endpointType": "clinical",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Clinical information recorded with the sequenced sample",
+      "groups": [
+        {
+          "group": "HLA LOH high",
+          "percent": 68
+        }
+      ],
+      "statedSignificance": "significant",
+      "missingData": "The text gives no test result and no sex split for the other two groups. Those values are in a supplementary spreadsheet that was not checked.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "Compared with the HLA LOH negative and HLA LOH low groups, there was a significant gender discrepancy in the HLA LOH high group [68% (Male) versus 32% (Female)] (Supplementary Table S2)."
+      }
+    },
+    {
+      "id": "p447-hl-bcl6-three-groups",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "BCL6 amplification by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH negative",
+          "percent": 4
+        },
+        {
+          "group": "HLA LOH low",
+          "percent": 17
+        },
+        {
+          "group": "HLA LOH high",
+          "percent": 15
+        }
+      ],
+      "missingData": "Counts and denominators are not printed.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "Interestingly, a high frequency of BCL6 amplification was found in the HLA LOH subgroup (the proportion in the HLA LOH negative, HLA LOH low and HLA LOH high groups were 4%, 17%, and 15%, respectively)."
+      }
+    },
+    {
+      "id": "p447-hl-tmb",
+      "cohort": "p447-hl-cn425",
+      "kind": "comparison-test",
+      "endpoint": "Tumour mutational burden by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HLA LOH high",
+        "HLA LOH low",
+        "HLA LOH negative"
+      ],
+      "direction": "Higher in the HLA LOH high group than in the other groups",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "missingData": "No group values are printed in the text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "It was found that TMB was significantly higher in the HLA LOH high group than in the other groups (p < 0.0001) (Figure 1E, Supplementary Table S2)."
+      }
+    },
+    {
+      "id": "p447-hl-tnb",
+      "cohort": "p447-hl-cn425",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour neoantigen burden by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "HLA LOH high"
+        },
+        {
+          "group": "HLA LOH low"
+        },
+        {
+          "group": "HLA LOH negative"
+        }
+      ],
+      "direction": "No significant difference among the groups",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "However, there was no significant difference in TNB among these groups (Figure 1F, Supplementary Table S2)."
+      }
+    },
+    {
+      "id": "p447-hl-cin",
+      "cohort": "p447-hl-cn425",
+      "kind": "comparison-test",
+      "endpoint": "Chromosomal instability score by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HLA LOH high",
+        "HLA LOH negative"
+      ],
+      "direction": "Significantly different between the two groups",
+      "hypothesisTest": {
+        "pValue": 0.0033,
+        "relation": "equal"
+      },
+      "missingData": "No group values are printed in the text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "In addition, the CIN score was significantly different between the HLA LOH high and HLA LOH negative groups (p = 0.0033; Figure 1G)."
+      }
+    },
+    {
+      "id": "p447-hl-pdl1",
+      "cohort": "p447-hl-cn425",
+      "kind": "comparison-test",
+      "endpoint": "PD-L1 expression by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HLA LOH high",
+        "HLA LOH low",
+        "HLA LOH negative"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.07642,
+        "relation": "equal"
+      },
+      "missingData": "No group values are printed in the text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "Consistent with the previous reports, the HLA LOH was related to PD-L1 expression among the three groups (p = 0.07642) (McGranahan et al., 2017; Montesion et al., 2021) (Figure 1H, Supplementary Table S2)."
+      },
+      "sourceConflict": {
+        "location": "Materials and methods, Statistical analysis",
+        "text": "p < 0.05 was considered significant.",
+        "note": "The Results call HLA LOH related to PD-L1 expression, but the printed p value is above the threshold the Methods set for significance."
+      }
+    },
+    {
+      "id": "p447-hl-gene-tp53",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 mutation, HLA LOH high versus negative",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH high",
+          "percent": 85.7
+        },
+        {
+          "group": "HLA LOH negative",
+          "percent": 50.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "missingData": "Counts and denominators are not printed, and the text does not name the test.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "TP53 mutations (85.7% versus 50.9%; p < 0.0001)"
+      },
+      "context": {
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "It was found that the mutation frequency of 25 genes was significantly higher in the HLA LOH high group than in the HLA LOH negative group (Figure 2A), such as the"
+      }
+    },
+    {
+      "id": "p447-hl-gene-fat1",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "FAT1 mutation, HLA LOH high versus negative",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH high",
+          "percent": 16.1
+        },
+        {
+          "group": "HLA LOH negative",
+          "percent": 6.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal"
+      },
+      "missingData": "Counts and denominators are not printed, and the text does not name the test.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "FAT1 mutations (16.1% versus 6.5%; p = 0.032)"
+      },
+      "context": {
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "It was found that the mutation frequency of 25 genes was significantly higher in the HLA LOH high group than in the HLA LOH negative group (Figure 2A), such as the"
+      }
+    },
+    {
+      "id": "p447-hl-gene-rb1",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "RB1 mutation, HLA LOH high versus negative",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH high",
+          "percent": 16.1
+        },
+        {
+          "group": "HLA LOH negative",
+          "percent": 5.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0098,
+        "relation": "equal"
+      },
+      "missingData": "Counts and denominators are not printed, and the text does not name the test.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "RB1 mutations (16.1% versus 5.2%; p = 0.0098)"
+      },
+      "context": {
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "It was found that the mutation frequency of 25 genes was significantly higher in the HLA LOH high group than in the HLA LOH negative group (Figure 2A), such as the"
+      }
+    },
+    {
+      "id": "p447-hl-gene-trrap",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "TRRAP mutation, HLA LOH high versus negative",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH high",
+          "percent": 14.3
+        },
+        {
+          "group": "HLA LOH negative",
+          "percent": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0026,
+        "relation": "equal"
+      },
+      "missingData": "Counts and denominators are not printed, and the text does not name the test.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "TRRAP mutations (14.3% versus 4%; p = 0.0026)"
+      },
+      "context": {
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "It was found that the mutation frequency of 25 genes was significantly higher in the HLA LOH high group than in the HLA LOH negative group (Figure 2A), such as the"
+      }
+    },
+    {
+      "id": "p447-hl-gene-erbb2",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "ERBB2 mutation, HLA LOH high versus negative",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH high",
+          "percent": 12.5
+        },
+        {
+          "group": "HLA LOH negative",
+          "percent": 4.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.019,
+        "relation": "equal"
+      },
+      "missingData": "Counts and denominators are not printed, and the text does not name the test.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "ERBB2 mutations (12.5% versus 4.9%; p = 0.019)"
+      },
+      "context": {
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "It was found that the mutation frequency of 25 genes was significantly higher in the HLA LOH high group than in the HLA LOH negative group (Figure 2A), such as the"
+      }
+    },
+    {
+      "id": "p447-hl-gene-bcl6",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "BCL6 amplification, HLA LOH high versus negative",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH high",
+          "percent": 12.5
+        },
+        {
+          "group": "HLA LOH negative",
+          "percent": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0026,
+        "relation": "equal"
+      },
+      "missingData": "Counts and denominators are not printed, and the text does not name the test.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "BCL6 amplification (12.5% versus 4%; p = 0.0026)"
+      },
+      "context": {
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "It was found that the mutation frequency of 25 genes was significantly higher in the HLA LOH high group than in the HLA LOH negative group (Figure 2A), such as the"
+      },
+      "sourceConflict": {
+        "location": "Results, Genomics characteristics of Chinese lung patients with different HLA LOH statuses",
+        "text": "the proportion in the HLA LOH negative, HLA LOH low and HLA LOH high groups were 4%, 17%, and 15%, respectively",
+        "note": "An earlier sentence gives 15% for BCL6 amplification in the HLA LOH high group. This comparison gives 12.5%."
+      }
+    },
+    {
+      "id": "p447-hl-gene-egfr",
+      "cohort": "p447-hl-cn425",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR mutation, HLA LOH negative versus high",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Targeted panel sequencing of tumour tissue",
+      "groups": [
+        {
+          "group": "HLA LOH negative",
+          "percent": 50.3
+        },
+        {
+          "group": "HLA LOH high",
+          "percent": 37.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0677,
+        "relation": "equal"
+      },
+      "missingData": "Counts and denominators are not printed, and the text does not name the test.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "Conversely, EGFR mutation was associated with HLA LOH negative group when compared with HLA LOH high group (50.3% versus 37.5%, p = 0.0677)."
+      },
+      "sourceConflict": {
+        "location": "Materials and methods, Statistical analysis",
+        "text": "p < 0.05 was considered significant.",
+        "note": "The Results call EGFR mutation associated with the HLA LOH negative group, but the printed p value is above the threshold the Methods set for significance."
+      }
+    },
+    {
+      "id": "p447-hl-gene-apc-kras-braf",
+      "cohort": "p447-hl-cn425",
+      "kind": "stated-comparison",
+      "endpoint": "APC, KRAS and BRAF alterations by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Chinese patients with lung cancer who had targeted panel sequencing and PD-L1 testing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "HLA LOH high"
+        },
+        {
+          "group": "HLA LOH negative"
+        }
+      ],
+      "direction": "No significant difference among the groups",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Association of HLA LOH status with individual genes and pathways alterations",
+        "text": "Other lung cancer-related genes, such as APC, KRAS, and BRAF, did not show significant differences among the groups (Figure 2B)."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "rna-seq",
+      "comparison": "HLA LOH versus HLA LOH negative",
+      "population": "Patients with NSCLC in The Cancer Genome Atlas",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "upregulated": 1081,
+      "downregulated": 497,
+      "thresholds": "|log2FoldChange| > 1 and a p-value < 0.05",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Pre-existing immune programs in HLA LOH negative patients",
+        "text": "There were 1081 genes significantly upregulated and 497 genes significantly downregulated in the HLA LOH groups when compared with HLA LOH negative groups (Figure 3A)."
+      },
+      "context": {
+        "location": "Results, Pre-existing immune programs in HLA LOH negative patients",
+        "text": "The HLA LOH was defined as the copy number of HLA class I or II-related genes less than 2."
+      }
+    },
+    {
+      "id": "p447-hl-tcga-cd8",
+      "cohort": "p447-hl-tcga",
+      "kind": "comparison-test",
+      "endpoint": "Estimated abundance of CD8+ T cells by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Patients with NSCLC in The Cancer Genome Atlas",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HLA LOH negative",
+        "HLA LOH"
+      ],
+      "direction": "Higher in HLA LOH negative tumours",
+      "hypothesisTest": {
+        "pValue": 0.00014,
+        "relation": "equal"
+      },
+      "missingData": "No group values are printed in the text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Discussion",
+        "text": "In addition, antitumor lymphocytic infiltrating cells, such as CD8+ T cells (p = 0.00014), M1 macrophages (p = 0.00038) and DC (p < 0.0001) were significantly higher in patients with HLA LOH negative, indicating a more active TME."
+      },
+      "context": {
+        "location": "Results, Pre-existing immune programs in HLA LOH negative patients",
+        "text": "The HLA LOH was defined as the copy number of HLA class I or II-related genes less than 2. … To further verify this phenomenon, abundance of immune cells was evaluated by xCell."
+      }
+    },
+    {
+      "id": "p447-hl-tcga-m1",
+      "cohort": "p447-hl-tcga",
+      "kind": "comparison-test",
+      "endpoint": "Estimated abundance of M1 macrophages by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Patients with NSCLC in The Cancer Genome Atlas",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HLA LOH negative",
+        "HLA LOH"
+      ],
+      "direction": "Higher in HLA LOH negative tumours",
+      "hypothesisTest": {
+        "pValue": 0.00038,
+        "relation": "equal"
+      },
+      "missingData": "No group values are printed in the text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Discussion",
+        "text": "In addition, antitumor lymphocytic infiltrating cells, such as CD8+ T cells (p = 0.00014), M1 macrophages (p = 0.00038) and DC (p < 0.0001) were significantly higher in patients with HLA LOH negative, indicating a more active TME."
+      },
+      "context": {
+        "location": "Results, Pre-existing immune programs in HLA LOH negative patients",
+        "text": "The HLA LOH was defined as the copy number of HLA class I or II-related genes less than 2. … To further verify this phenomenon, abundance of immune cells was evaluated by xCell."
+      }
+    },
+    {
+      "id": "p447-hl-tcga-dc",
+      "cohort": "p447-hl-tcga",
+      "kind": "comparison-test",
+      "endpoint": "Estimated abundance of dendritic cells by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Patients with NSCLC in The Cancer Genome Atlas",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HLA LOH negative",
+        "HLA LOH"
+      ],
+      "direction": "Higher in HLA LOH negative tumours",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "missingData": "No group values are printed in the text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Discussion",
+        "text": "In addition, antitumor lymphocytic infiltrating cells, such as CD8+ T cells (p = 0.00014), M1 macrophages (p = 0.00038) and DC (p < 0.0001) were significantly higher in patients with HLA LOH negative, indicating a more active TME."
+      },
+      "context": {
+        "location": "Results, Pre-existing immune programs in HLA LOH negative patients",
+        "text": "The HLA LOH was defined as the copy number of HLA class I or II-related genes less than 2. … To further verify this phenomenon, abundance of immune cells was evaluated by xCell."
+      }
+    },
+    {
+      "id": "p447-hl-tcga-scores",
+      "cohort": "p447-hl-tcga",
+      "kind": "stated-comparison",
+      "endpoint": "B cells, immune score and microenvironment score by HLA LOH status",
+      "endpointType": "biomarker",
+      "population": "Patients with NSCLC in The Cancer Genome Atlas",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "HLA LOH negative"
+        },
+        {
+          "group": "HLA LOH"
+        }
+      ],
+      "direction": "Higher in HLA LOH negative tumours",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, Pre-existing immune programs in HLA LOH negative patients",
+        "text": "It was found that the proportion of B cells, CD8+ T cells, DC and M1 macrophages as well as the immune score and microenvironment score were significantly higher in HLA LOH negative patients when compared with HLA LOH patients."
+      }
+    },
+    {
+      "id": "p447-hl-ici-os",
+      "cohort": "p447-hl-ici89",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival by HLA LOH status",
+      "endpointType": "clinical",
+      "population": "Patients with NSCLC treated with immune checkpoint inhibitors, a public dataset reanalysed",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 89,
+      "biomarker": "HLA class I loss of heterozygosity",
+      "groups": [
+        {
+          "group": "HLA LOH",
+          "median": 17
+        },
+        {
+          "group": "HLA LOH negative",
+          "median": "not-reached"
+        }
+      ],
+      "missingData": "The text gives no group sizes, event counts, confidence intervals, follow-up or test result for this comparison. The survival curves and their test appear only in the figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "As shown in Figures 4A,B, the median overall survival (mOS) and median progression-free survival (mPFS) of patients with HLA LOH were 17 and 3 months, respectively. For patients with HLA LOH negative, the mOS was not yet reached, and the mPFS was 11 months."
+      },
+      "context": {
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "To investigate the predictive efficacy of HLA LOH on the treatment of ICIs, genomic and clinical data of 89 NSCLC patients treated with ICIs were obtained (Supplementary Table S3)."
+      }
+    },
+    {
+      "id": "p447-hl-ici-pfs",
+      "cohort": "p447-hl-ici89",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival by HLA LOH status",
+      "endpointType": "surrogate",
+      "population": "Patients with NSCLC treated with immune checkpoint inhibitors, a public dataset reanalysed",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 89,
+      "biomarker": "HLA class I loss of heterozygosity",
+      "groups": [
+        {
+          "group": "HLA LOH",
+          "median": 3
+        },
+        {
+          "group": "HLA LOH negative",
+          "median": 11
+        }
+      ],
+      "missingData": "The text gives no group sizes, event counts, confidence intervals, follow-up or test result for this comparison. The survival curves and their test appear only in the figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "As shown in Figures 4A,B, the median overall survival (mOS) and median progression-free survival (mPFS) of patients with HLA LOH were 17 and 3 months, respectively. For patients with HLA LOH negative, the mOS was not yet reached, and the mPFS was 11 months."
+      },
+      "context": {
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "To investigate the predictive efficacy of HLA LOH on the treatment of ICIs, genomic and clinical data of 89 NSCLC patients treated with ICIs were obtained (Supplementary Table S3)."
+      }
+    },
+    {
+      "id": "p447-hl-ici-cox",
+      "cohort": "p447-hl-ici89",
+      "kind": "stated-comparison",
+      "endpoint": "Prognosis in multivariable Cox regression with HLA LOH, TMB, PD-L1 and CD8+ T cells",
+      "endpointType": "clinical",
+      "population": "Patients with NSCLC treated with immune checkpoint inhibitors, a public dataset reanalysed",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 89,
+      "groups": [
+        {
+          "group": "HLA LOH"
+        },
+        {
+          "group": "HLA LOH negative"
+        }
+      ],
+      "direction": "Only HLA LOH was significantly associated with prognosis",
+      "statedSignificance": "significant",
+      "missingData": "The text gives no hazard ratio, interval or p value and does not say which survival endpoint the model used. The estimates appear only in the figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "Furthermore, multivariate cox regression was analyzed. And the result showed that only HLA LOH was significantly associated with the prognosis (Figure 4C)."
+      },
+      "context": {
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "To investigate the predictive efficacy of HLA LOH on the treatment of ICIs, genomic and clinical data of 89 NSCLC patients treated with ICIs were obtained (Supplementary Table S3)."
+      }
+    },
+    {
+      "id": "p447-hl-ici-lusc",
+      "cohort": "p447-hl-ici89",
+      "kind": "stated-comparison",
+      "endpoint": "Survival by HLA LOH status in squamous cell carcinoma",
+      "endpointType": "clinical",
+      "population": "Patients with NSCLC treated with immune checkpoint inhibitors, a public dataset reanalysed",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Lung squamous cell carcinoma",
+        "basis": "measured-characteristic"
+      },
+      "groups": [
+        {
+          "group": "HLA LOH"
+        },
+        {
+          "group": "HLA LOH negative"
+        }
+      ],
+      "direction": "HLA LOH status was associated with survival",
+      "statedSignificance": "significant",
+      "missingData": "The text gives no subgroup size, median, hazard ratio or p value. The curves appear only in the figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "As shown in Figures 4H–K, HLA LOH was significantly correlated with the survival period in LUSC patients."
+      }
+    },
+    {
+      "id": "p447-hl-ici-luad",
+      "cohort": "p447-hl-ici89",
+      "kind": "stated-comparison",
+      "endpoint": "Survival by HLA LOH status in adenocarcinoma",
+      "endpointType": "clinical",
+      "population": "Patients with NSCLC treated with immune checkpoint inhibitors, a public dataset reanalysed",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Lung adenocarcinoma",
+        "basis": "measured-characteristic"
+      },
+      "groups": [
+        {
+          "group": "HLA LOH"
+        },
+        {
+          "group": "HLA LOH negative"
+        }
+      ],
+      "direction": "No significant difference in survival by HLA LOH status",
+      "statedSignificance": "not-significant",
+      "missingData": "The text gives no subgroup size, median, hazard ratio or p value. The curves appear only in the figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Discussion",
+        "text": "It was found there were significant differences in survival between different HLA LOH statuses in LUSC, but not in LUAD."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "HLA LOH status alone",
+      "predictionTask": "Response to immune checkpoint inhibitors, responders versus non-responders",
+      "evaluationPopulation": "Patients with NSCLC treated with immune checkpoint inhibitors, a public dataset reanalysed",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.42,
+      "n": 89,
+      "biomarker": "HLA class I loss of heterozygosity",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, The predictive efficacy of the constructed comprehensive predictive model was better than a single biomarker",
+        "text": "As shown in Figure 5A, the area under the curve (AUC) value of HLA LOH was 0.42, indicating that HLA LOH was insufficient to distinguish responders from non-responders who were subjected to immunotherapy."
+      },
+      "context": {
+        "location": "Results, The predictive value of HLA LOH for the treatment of immunotherapy",
+        "text": "To investigate the predictive efficacy of HLA LOH on the treatment of ICIs, genomic and clinical data of 89 NSCLC patients treated with ICIs were obtained (Supplementary Table S3)."
+      }
+    },
+    {
+      "id": "p447-hl-ici-model",
+      "cohort": "p447-hl-ici89",
+      "kind": "stated-comparison",
+      "endpoint": "Survival by response predicted from a decision tree of HLA LOH, TMB, PD-L1 and CD8+ T cells",
+      "endpointType": "clinical",
+      "population": "Patients with NSCLC treated with immune checkpoint inhibitors, a public dataset reanalysed",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Predicted responders"
+        },
+        {
+          "group": "Predicted non-responders"
+        }
+      ],
+      "direction": "Longer survival in predicted responders",
+      "statedSignificance": "significant",
+      "missingData": "The text gives no group sizes, medians or p values. The model was built and assessed in the same patients, and the authors say no other cohort was available to check it.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9751360/",
+        "location": "Results, The predictive efficacy of the constructed comprehensive predictive model was better than a single biomarker",
+        "text": "Furthermore, the responders predicted by the comprehensive predictive model (pDCB) had a significantly longer survival period than non-responders predicted by the comprehensive predictive model (pNDB) (Figures 5B,C), and the predictive ability was better than the single biomarker (Figures 4A,B, Supplementary Figures S1A–F)."
+      }
+    }
+  ],
+  "38429524": [
+    {
+      "id": "p447-gm-faecal-sample",
+      "cohort": "p447-gm-enrolled",
+      "kind": "observed-proportion",
+      "endpoint": "Pretreatment faecal sample collected",
+      "endpointType": "clinical",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab",
+      "groupBasis": "single-group",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Enrolled patients",
+          "numerator": 106,
+          "denominator": 120
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Clinical characteristics of the CA209-538 cohort",
+        "text": "Therefore, a pretreatment fecal sample was collected from most (n = 106) participants (Table 1)."
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of the CA209-538 cohort",
+        "text": "The CA209-538 clinical trial, titled ‘A phase 2 trial of ipilimumab and nivolumab for the treatment of rare cancers’, is a prospective, multicenter clinical trial (NCT02923934) that enrolled 120 patients with histologically confirmed advanced rare solid-organ cancers across five Australian hospital networks (Methods)."
+      }
+    },
+    {
+      "id": "p447-gm-prior-systemic",
+      "cohort": "p447-gm-enrolled",
+      "kind": "observed-proportion",
+      "endpoint": "Prior systemic anticancer therapy",
+      "endpointType": "clinical",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab",
+      "groupBasis": "single-group",
+      "assessment": "At enrolment",
+      "groups": [
+        {
+          "group": "Enrolled patients",
+          "numerator": 108,
+          "denominator": 120
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Clinical characteristics of the CA209-538 cohort",
+        "text": "Most patients (n = 108) had received prior systemic anticancer therapies (median of one line (range 0–6 lines))."
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of the CA209-538 cohort",
+        "text": "The CA209-538 clinical trial, titled ‘A phase 2 trial of ipilimumab and nivolumab for the treatment of rare cancers’, is a prospective, multicenter clinical trial (NCT02923934) that enrolled 120 patients with histologically confirmed advanced rare solid-organ cancers across five Australian hospital networks (Methods)."
+      }
+    },
+    {
+      "id": "p447-gm-orr-histology-range",
+      "cohort": "p447-gm-evaluable",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response across the three histology cohorts",
+      "endpointType": "surrogate",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1 best overall response of complete or partial response",
+      "groups": [
+        {
+          "group": "Histology cohorts, lowest to highest",
+          "percentRange": {
+            "lower": 24,
+            "upper": 25
+          }
+        }
+      ],
+      "missingData": "The text gives the range across cohorts, not each cohort's count. Efficacy by cohort was published in earlier reports.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Clinical characteristics of the CA209-538 cohort",
+        "text": "Notably, the percentage of patients with an objective response (complete response (CR) or partial response (PR)) was remarkably stable across histological cohorts (24–25%) (Fig. 1b), with the Response Evaluation Criteria in Solid Tumors (RECIST) 1.1 best overall response (BOR) being strongly associated with PFS and OS (Fig. 1c,d)."
+      }
+    },
+    {
+      "id": "p447-gm-os-by-histology",
+      "cohort": "p447-gm-evaluable",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival by histology cohort",
+      "endpointType": "clinical",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Upper gastrointestinal and biliary"
+        },
+        {
+          "group": "Neuroendocrine"
+        },
+        {
+          "group": "Gynaecological"
+        }
+      ],
+      "direction": "Overall survival differed by histology cohort",
+      "statedSignificance": "significant",
+      "missingData": "The text gives no medians or p value. They appear only in a figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Clinical characteristics of the CA209-538 cohort",
+        "text": "As expected, overall survival (OS) significantly differed by histology (Extended Data Fig. 1a); however, progression-free survival (PFS) was more consistent (Extended Data Fig. 1b)."
+      },
+      "context": {
+        "location": "Methods, CA209-538: clinical trial procedures",
+        "text": "PFS and OS were determined from the date of first treatment"
+      }
+    },
+    {
+      "id": "p447-gm-t1-histology-gyn",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Histology cohort, GYN",
+        "text": "GYN | 6 (28.6%) | 12 (40.0%) | 9 (31.0%) | 7 (31.8%) | 2 (50.0%) | 0.18"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Histology cohort: Gynaecological, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 6,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 12,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 9,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 7,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-histology-test",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Histology cohort, GYN",
+        "text": "GYN | 6 (28.6%) | 12 (40.0%) | 9 (31.0%) | 7 (31.8%) | 2 (50.0%) | 0.18"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "comparison-test",
+      "endpoint": "Histology cohort by best overall response, all categories",
+      "endpointType": "clinical",
+      "groups": [
+        "cPD",
+        "PD",
+        "SD",
+        "PR",
+        "CR"
+      ],
+      "groupSizes": [
+        {
+          "group": "cPD",
+          "n": 21
+        },
+        {
+          "group": "PD",
+          "n": 30
+        },
+        {
+          "group": "SD",
+          "n": 29
+        },
+        {
+          "group": "PR",
+          "n": 22
+        },
+        {
+          "group": "CR",
+          "n": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.18,
+        "relation": "equal",
+        "test": "chi-squared"
+      }
+    },
+    {
+      "id": "p447-gm-t1-histology-nen",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Histology cohort, NEN",
+        "text": "NEN | 5 (23.8%) | 5 (16.7%) | 14 (48.3%) | 6 (27.3%) | 2 (50.0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Histology cohort: Neuroendocrine, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 5,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 5,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 14,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 6,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-histology-ugb",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Histology cohort, UGB",
+        "text": "UGB | 10 (47.6%) | 13 (43.3%) | 6 (20.7%) | 9 (40.9%) | 0 (0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Histology cohort: Upper gastrointestinal and biliary, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 10,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 13,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 6,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 9,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-prior-lines-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, No. of prior systemic therapies, Mean (s.d.)",
+        "text": "Mean (s.d.) | 1.43 (0.811) | 1.60 (1.22) | 1.97 (1.61) | 2.00 (1.23) | 1.00 (0.82) | 0.32"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Number of prior systemic therapies at baseline by best overall response, mean",
+      "endpointType": "clinical",
+      "measure": "Number of prior systemic therapies",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.43,
+            "spread": {
+              "type": "sd",
+              "value": 0.811
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.6,
+            "spread": {
+              "type": "sd",
+              "value": 1.22
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.97,
+            "spread": {
+              "type": "sd",
+              "value": 1.61
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.0,
+            "spread": {
+              "type": "sd",
+              "value": 1.23
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.0,
+            "spread": {
+              "type": "sd",
+              "value": 0.82
+            }
+          }
+        }
+      ],
+      "measureUnit": "lines",
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-prior-lines-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, No. of prior systemic therapies, Median (min, max)",
+        "text": "Median (min, max) | 1 (0, 3) | 1 (0, 5) | 2 (0, 5) | 2 (1, 5) | 1 (0, 2) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Number of prior systemic therapies at baseline by best overall response, median",
+      "endpointType": "clinical",
+      "measure": "Number of prior systemic therapies",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 1.0,
+            "spread": {
+              "type": "range",
+              "lower": 0.0,
+              "upper": 3.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 1.0,
+            "spread": {
+              "type": "range",
+              "lower": 0.0,
+              "upper": 5.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 2.0,
+            "spread": {
+              "type": "range",
+              "lower": 0.0,
+              "upper": 5.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 2.0,
+            "spread": {
+              "type": "range",
+              "lower": 1.0,
+              "upper": 5.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 1.0,
+            "spread": {
+              "type": "range",
+              "lower": 0.0,
+              "upper": 2.0
+            }
+          }
+        }
+      ],
+      "measureUnit": "lines"
+    },
+    {
+      "id": "p447-gm-t1-tumour-size-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Measurable tumor (mm), Mean (s.d.)",
+        "text": "Mean (s.d.) | 115 (82.3) | 72.6 (48.4) | 84.1 (53.8) | 90.0 (78.2) | 70.0 (19.1) | 0.49"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Measurable tumour at baseline by best overall response, mean",
+      "endpointType": "clinical",
+      "measure": "Measurable tumour",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 115.0,
+            "spread": {
+              "type": "sd",
+              "value": 82.3
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 72.6,
+            "spread": {
+              "type": "sd",
+              "value": 48.4
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 84.1,
+            "spread": {
+              "type": "sd",
+              "value": 53.8
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 90.0,
+            "spread": {
+              "type": "sd",
+              "value": 78.2
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 70.0,
+            "spread": {
+              "type": "sd",
+              "value": 19.1
+            }
+          }
+        }
+      ],
+      "measureUnit": "mm",
+      "hypothesisTest": {
+        "pValue": 0.49,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-tumour-size-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Measurable tumor (mm), Median (min, max)",
+        "text": "Median (min, max) | 108 (17.0, 344) | 58.0 (24.0, 219) | 77.0 (17.0, 220) | 64.0 (11.0, 325) | 77.5 (42.0, 83.0) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Measurable tumour at baseline by best overall response, median",
+      "endpointType": "clinical",
+      "measure": "Measurable tumour",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 108.0,
+            "spread": {
+              "type": "range",
+              "lower": 17.0,
+              "upper": 344.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 58.0,
+            "spread": {
+              "type": "range",
+              "lower": 24.0,
+              "upper": 219.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 77.0,
+            "spread": {
+              "type": "range",
+              "lower": 17.0,
+              "upper": 220.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 64.0,
+            "spread": {
+              "type": "range",
+              "lower": 11.0,
+              "upper": 325.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 77.5,
+            "spread": {
+              "type": "range",
+              "lower": 42.0,
+              "upper": 83.0
+            }
+          }
+        }
+      ],
+      "measureUnit": "mm"
+    },
+    {
+      "id": "p447-gm-t1-age-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Age (years), Mean (s.d.)",
+        "text": "Mean (s.d.) | 59.1 (13.9) | 56.5 (15.1) | 59.9 (14.3) | 56.3 (12.5) | 65.3 (9.29) | 0.85"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Age at baseline by best overall response, mean",
+      "endpointType": "clinical",
+      "measure": "Age",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 59.1,
+            "spread": {
+              "type": "sd",
+              "value": 13.9
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 56.5,
+            "spread": {
+              "type": "sd",
+              "value": 15.1
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 59.9,
+            "spread": {
+              "type": "sd",
+              "value": 14.3
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 56.3,
+            "spread": {
+              "type": "sd",
+              "value": 12.5
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 65.3,
+            "spread": {
+              "type": "sd",
+              "value": 9.29
+            }
+          }
+        }
+      ],
+      "measureUnit": "years",
+      "hypothesisTest": {
+        "pValue": 0.85,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-age-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Age (years), Median (min, max)",
+        "text": "Median (min, max) | 65.0 (20.0, 75.0) | 62.5 (26.0, 75.0) | 60.0 (22.0, 82.0) | 53.5 (38.0, 74.0) | 64.0 (57.0, 76.0) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Age at baseline by best overall response, median",
+      "endpointType": "clinical",
+      "measure": "Age",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 65.0,
+            "spread": {
+              "type": "range",
+              "lower": 20.0,
+              "upper": 75.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 62.5,
+            "spread": {
+              "type": "range",
+              "lower": 26.0,
+              "upper": 75.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 60.0,
+            "spread": {
+              "type": "range",
+              "lower": 22.0,
+              "upper": 82.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 53.5,
+            "spread": {
+              "type": "range",
+              "lower": 38.0,
+              "upper": 74.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 64.0,
+            "spread": {
+              "type": "range",
+              "lower": 57.0,
+              "upper": 76.0
+            }
+          }
+        }
+      ],
+      "measureUnit": "years"
+    },
+    {
+      "id": "p447-gm-t1-sex-female",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Sex, Female",
+        "text": "Female | 9 (42.9%) | 22 (73.3%) | 17 (58.6%) | 17 (77.3%) | 4 (100%) | 0.048"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Sex: Female, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 9,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 22,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 17,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 17,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.048,
+        "relation": "equal",
+        "test": "chi-squared"
+      }
+    },
+    {
+      "id": "p447-gm-t1-site-aus",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Site, AUS",
+        "text": "AUS | 2 (9.5%) | 8 (26.7%) | 5 (17.2%) | 7 (31.8%) | 0 (0%) | 0.34"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Recruiting site: Austin Hospital, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 2,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 8,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 5,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 7,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-site-test",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Site, AUS",
+        "text": "AUS | 2 (9.5%) | 8 (26.7%) | 5 (17.2%) | 7 (31.8%) | 0 (0%) | 0.34"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "comparison-test",
+      "endpoint": "Recruiting site by best overall response, all categories",
+      "endpointType": "clinical",
+      "groups": [
+        "cPD",
+        "PD",
+        "SD",
+        "PR",
+        "CR"
+      ],
+      "groupSizes": [
+        {
+          "group": "cPD",
+          "n": 21
+        },
+        {
+          "group": "PD",
+          "n": 30
+        },
+        {
+          "group": "SD",
+          "n": 29
+        },
+        {
+          "group": "PR",
+          "n": 22
+        },
+        {
+          "group": "CR",
+          "n": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.34,
+        "relation": "equal",
+        "test": "chi-squared"
+      }
+    },
+    {
+      "id": "p447-gm-t1-site-bla",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Site, BLA",
+        "text": "BLA | 2 (9.5%) | 7 (23.3%) | 4 (13.8%) | 3 (13.6%) | 0 (0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Recruiting site: Blacktown Hospital, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 2,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 7,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 4,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 3,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-site-bmo",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Site, BMO",
+        "text": "BMO | 4 (19.0%) | 1 (3.3%) | 3 (10.3%) | 1 (4.5%) | 0 (0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Recruiting site: Border Medical Oncology, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 1,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 3,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 1,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-site-mon",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Site, MON",
+        "text": "MON | 8 (38.1%) | 6 (20.0%) | 11 (37.9%) | 3 (13.6%) | 2 (50.0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Recruiting site: Monash Hospital, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 8,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 6,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 11,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 3,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-site-pmc",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Site, PMC",
+        "text": "PMC | 5 (23.8%) | 8 (26.7%) | 6 (20.7%) | 8 (36.4%) | 2 (50.0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Recruiting site: Peter MacCallum Cancer Centre, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 5,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 8,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 6,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 8,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-season-autumn",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Season, Autumn",
+        "text": "Autumn | 9 (42.9%) | 13 (43.3%) | 12 (41.4%) | 11 (50.0%) | 1 (25.0%) | 0.8"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Season of sample collection: Autumn, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 9,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 13,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 12,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 11,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 1,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-season-test",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Season, Autumn",
+        "text": "Autumn | 9 (42.9%) | 13 (43.3%) | 12 (41.4%) | 11 (50.0%) | 1 (25.0%) | 0.8"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "comparison-test",
+      "endpoint": "Season of sample collection by best overall response, all categories",
+      "endpointType": "clinical",
+      "groups": [
+        "cPD",
+        "PD",
+        "SD",
+        "PR",
+        "CR"
+      ],
+      "groupSizes": [
+        {
+          "group": "cPD",
+          "n": 21
+        },
+        {
+          "group": "PD",
+          "n": 30
+        },
+        {
+          "group": "SD",
+          "n": 29
+        },
+        {
+          "group": "PR",
+          "n": 22
+        },
+        {
+          "group": "CR",
+          "n": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.8,
+        "relation": "equal",
+        "test": "chi-squared"
+      }
+    },
+    {
+      "id": "p447-gm-t1-season-spring",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Season, Spring",
+        "text": "Spring | 3 (14.3%) | 2 (6.7%) | 7 (24.1%) | 2 (9.1%) | 1 (25.0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Season of sample collection: Spring, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 2,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 7,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 2,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 1,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-season-summer",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Season, Summer",
+        "text": "Summer | 5 (23.8%) | 10 (33.3%) | 5 (17.2%) | 5 (22.7%) | 2 (50.0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Season of sample collection: Summer, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 5,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 10,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 5,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 5,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-season-winter",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Season, Winter",
+        "text": "Winter | 4 (19.0%) | 5 (16.7%) | 5 (17.2%) | 4 (18.2%) | 0 (0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Season of sample collection: Winter, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 5,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 5,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 4,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-bmi-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, BMI (kg m^−2), Mean (s.d.)",
+        "text": "Mean (s.d.) | 26.1 (5.74) | 27.2 (5.30) | 28.6 (6.23) | 25.7 (5.05) | 25.6 (3.49) | 0.97"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Body mass index at baseline by best overall response, mean",
+      "endpointType": "clinical",
+      "measure": "Body mass index",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 26.1,
+            "spread": {
+              "type": "sd",
+              "value": 5.74
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 27.2,
+            "spread": {
+              "type": "sd",
+              "value": 5.3
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 28.6,
+            "spread": {
+              "type": "sd",
+              "value": 6.23
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 25.7,
+            "spread": {
+              "type": "sd",
+              "value": 5.05
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 25.6,
+            "spread": {
+              "type": "sd",
+              "value": 3.49
+            }
+          }
+        }
+      ],
+      "measureUnit": "kg/m2",
+      "hypothesisTest": {
+        "pValue": 0.97,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-bmi-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, BMI (kg m^−2), Median (min, max)",
+        "text": "Median (min, max) | 25.1 (19.1, 38.2) | 28.2 (18.6, 37.0) | 28.2 (18.9, 48.2) | 25.0 (18.8, 35.3) | 24.6 (22.8, 30.5) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Body mass index at baseline by best overall response, median",
+      "endpointType": "clinical",
+      "measure": "Body mass index",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 25.1,
+            "spread": {
+              "type": "range",
+              "lower": 19.1,
+              "upper": 38.2
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 28.2,
+            "spread": {
+              "type": "range",
+              "lower": 18.6,
+              "upper": 37.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 28.2,
+            "spread": {
+              "type": "range",
+              "lower": 18.9,
+              "upper": 48.2
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 25.0,
+            "spread": {
+              "type": "range",
+              "lower": 18.8,
+              "upper": 35.3
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 24.6,
+            "spread": {
+              "type": "range",
+              "lower": 22.8,
+              "upper": 30.5
+            }
+          }
+        }
+      ],
+      "measureUnit": "kg/m2"
+    },
+    {
+      "id": "p447-gm-t1-ppi-yes",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, PPIs (<8 weeks), Yes",
+        "text": "Yes | 14 (66.7%) | 9 (30.0%) | 8 (27.6%) | 7 (31.8%) | 3 (75.0%) | 0.017"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Proton-pump inhibitor in the previous 8 weeks, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 14,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 9,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 8,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 7,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 3,
+          "denominator": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal",
+        "test": "chi-squared"
+      }
+    },
+    {
+      "id": "p447-gm-t1-antibiotics-yes",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Antibiotics (<8 weeks), Yes",
+        "text": "Yes | 3 (14.3%) | 1 (3.3%) | 3 (10.3%) | 2 (9.1%) | 0 (0%) | 0.65"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "observed-proportion",
+      "endpoint": "Antibiotics in the previous 8 weeks, by best overall response",
+      "endpointType": "clinical",
+      "assessment": "Baseline, share of each response category",
+      "groups": [
+        {
+          "group": "cPD",
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "PD",
+          "numerator": 1,
+          "denominator": 30
+        },
+        {
+          "group": "SD",
+          "numerator": 3,
+          "denominator": 29
+        },
+        {
+          "group": "PR",
+          "numerator": 2,
+          "denominator": 22
+        },
+        {
+          "group": "CR",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.65,
+        "relation": "equal",
+        "test": "chi-squared"
+      }
+    },
+    {
+      "id": "p447-gm-t1-platelets-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Platelets (×10^9 l^−1), Mean (s.d.)",
+        "text": "Mean (s.d.) | 297 (134) | 279 (81.1) | 224 (97.8) | 287 (118) | 283 (50.1) | 0.32"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Platelet count at baseline by best overall response, mean",
+      "endpointType": "biomarker",
+      "measure": "Platelet count",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 297.0,
+            "spread": {
+              "type": "sd",
+              "value": 134.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 279.0,
+            "spread": {
+              "type": "sd",
+              "value": 81.1
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 224.0,
+            "spread": {
+              "type": "sd",
+              "value": 97.8
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 287.0,
+            "spread": {
+              "type": "sd",
+              "value": 118.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 283.0,
+            "spread": {
+              "type": "sd",
+              "value": 50.1
+            }
+          }
+        }
+      ],
+      "measureUnit": "10^9/L",
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-platelets-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Platelets (×10^9 l^−1), Median (min, max)",
+        "text": "Median (min, max) | 302 (87.0, 603) | 273 (133, 575) | 189 (62.0, 431) | 276 (144, 559) | 300 (211, 321) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Platelet count at baseline by best overall response, median",
+      "endpointType": "biomarker",
+      "measure": "Platelet count",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 302.0,
+            "spread": {
+              "type": "range",
+              "lower": 87.0,
+              "upper": 603.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 273.0,
+            "spread": {
+              "type": "range",
+              "lower": 133.0,
+              "upper": 575.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 189.0,
+            "spread": {
+              "type": "range",
+              "lower": 62.0,
+              "upper": 431.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 276.0,
+            "spread": {
+              "type": "range",
+              "lower": 144.0,
+              "upper": 559.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 300.0,
+            "spread": {
+              "type": "range",
+              "lower": 211.0,
+              "upper": 321.0
+            }
+          }
+        }
+      ],
+      "measureUnit": "10^9/L"
+    },
+    {
+      "id": "p447-gm-t1-albumin-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Albumin (g l^−1), Mean (s.d.)",
+        "text": "Mean (s.d.) | 30.9 (5.66) | 35.0 (5.34) | 36.2 (4.34) | 35.7 (3.47) | 37.0 (2.16) | 0.0056"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Blood albumin at baseline by best overall response, mean",
+      "endpointType": "biomarker",
+      "measure": "Blood albumin",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 30.9,
+            "spread": {
+              "type": "sd",
+              "value": 5.66
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 35.0,
+            "spread": {
+              "type": "sd",
+              "value": 5.34
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 36.2,
+            "spread": {
+              "type": "sd",
+              "value": 4.34
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 35.7,
+            "spread": {
+              "type": "sd",
+              "value": 3.47
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 37.0,
+            "spread": {
+              "type": "sd",
+              "value": 2.16
+            }
+          }
+        }
+      ],
+      "measureUnit": "g/L",
+      "hypothesisTest": {
+        "pValue": 0.0056,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-albumin-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, Albumin (g l^−1), Median (min, max)",
+        "text": "Median (min, max) | 32.0 (20.0, 38.0) | 36.5 (20.0, 44.0) | 37.0 (24.0, 44.0) | 36.0 (29.0, 41.0) | 36.5 (35.0, 40.0) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Blood albumin at baseline by best overall response, median",
+      "endpointType": "biomarker",
+      "measure": "Blood albumin",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 32.0,
+            "spread": {
+              "type": "range",
+              "lower": 20.0,
+              "upper": 38.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 36.5,
+            "spread": {
+              "type": "range",
+              "lower": 20.0,
+              "upper": 44.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 37.0,
+            "spread": {
+              "type": "range",
+              "lower": 24.0,
+              "upper": 44.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 36.0,
+            "spread": {
+              "type": "range",
+              "lower": 29.0,
+              "upper": 41.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 36.5,
+            "spread": {
+              "type": "range",
+              "lower": 35.0,
+              "upper": 40.0
+            }
+          }
+        }
+      ],
+      "measureUnit": "g/L"
+    },
+    {
+      "id": "p447-gm-t1-nlr-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, NLR, Mean (s.d.)",
+        "text": "Mean (s.d.) | 10.7 (15.8) | 3.33 (1.99) | 3.24 (2.18) | 3.66 (2.57) | 2.74 (0.144) | 0.0033"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Neutrophil-to-lymphocyte ratio at baseline by best overall response, mean",
+      "endpointType": "biomarker",
+      "measure": "Neutrophil-to-lymphocyte ratio",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 10.7,
+            "spread": {
+              "type": "sd",
+              "value": 15.8
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 3.33,
+            "spread": {
+              "type": "sd",
+              "value": 1.99
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 3.24,
+            "spread": {
+              "type": "sd",
+              "value": 2.18
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 3.66,
+            "spread": {
+              "type": "sd",
+              "value": 2.57
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.74,
+            "spread": {
+              "type": "sd",
+              "value": 0.144
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0033,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-nlr-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, NLR, Median (min, max)",
+        "text": "Median (min, max) | 5.27 (2.22, 66.0) | 2.92 (0.970, 10.7) | 2.72 (1.00, 10.0) | 3.27 (0.960, 9.80) | 2.70 (2.62, 2.95) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Neutrophil-to-lymphocyte ratio at baseline by best overall response, median",
+      "endpointType": "biomarker",
+      "measure": "Neutrophil-to-lymphocyte ratio",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 5.27,
+            "spread": {
+              "type": "range",
+              "lower": 2.22,
+              "upper": 66.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 2.92,
+            "spread": {
+              "type": "range",
+              "lower": 0.97,
+              "upper": 10.7
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 2.72,
+            "spread": {
+              "type": "range",
+              "lower": 1.0,
+              "upper": 10.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 3.27,
+            "spread": {
+              "type": "range",
+              "lower": 0.96,
+              "upper": 9.8
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 2.7,
+            "spread": {
+              "type": "range",
+              "lower": 2.62,
+              "upper": 2.95
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p447-gm-t1-ldh-mean",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, LDH (U l^−1), Mean (s.d.)",
+        "text": "Mean (s.d.) | 380 (208) | 277 (155) | 264 (143) | 480 (696) | 283 (59.2) | 0.89"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Lactate dehydrogenase at baseline by best overall response, mean",
+      "endpointType": "biomarker",
+      "measure": "Lactate dehydrogenase",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "mean",
+            "value": 380.0,
+            "spread": {
+              "type": "sd",
+              "value": 208.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "mean",
+            "value": 277.0,
+            "spread": {
+              "type": "sd",
+              "value": 155.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "mean",
+            "value": 264.0,
+            "spread": {
+              "type": "sd",
+              "value": 143.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 480.0,
+            "spread": {
+              "type": "sd",
+              "value": 696.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 283.0,
+            "spread": {
+              "type": "sd",
+              "value": 59.2
+            }
+          }
+        }
+      ],
+      "measureUnit": "U/L",
+      "hypothesisTest": {
+        "pValue": 0.89,
+        "relation": "equal",
+        "test": "Kendall tau"
+      }
+    },
+    {
+      "id": "p447-gm-t1-ldh-median",
+      "cohort": "p447-gm-evaluable",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 1, LDH (U l^−1), Median (min, max)",
+        "text": "Median (min, max) | 296 (149, 945) | 215 (162, 898) | 219 (128, 912) | 302 (140, 3,440) | 295 (202, 339) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "cPD (n = 21) | PD (n = 30) | SD (n = 29) | PR (n = 22) | CR (n = 4)"
+      },
+      "context": {
+        "location": "Table 1, footnote",
+        "text": "Numerical metadata are summarized with both means and median values, and statistical associations with BOR (an ordinal variable increasing from cPD to CR) were computed using the Kendall τ test. Categorical metadata were analyzed using frequency tables, with statistical associations with BOR computed using the chi-squared test."
+      },
+      "kind": "continuous-summary",
+      "endpoint": "Lactate dehydrogenase at baseline by best overall response, median",
+      "endpointType": "biomarker",
+      "measure": "Lactate dehydrogenase",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "cPD",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 296.0,
+            "spread": {
+              "type": "range",
+              "lower": 149.0,
+              "upper": 945.0
+            }
+          }
+        },
+        {
+          "group": "PD",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 215.0,
+            "spread": {
+              "type": "range",
+              "lower": 162.0,
+              "upper": 898.0
+            }
+          }
+        },
+        {
+          "group": "SD",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 219.0,
+            "spread": {
+              "type": "range",
+              "lower": 128.0,
+              "upper": 912.0
+            }
+          }
+        },
+        {
+          "group": "PR",
+          "n": 22,
+          "summary": {
+            "statistic": "median",
+            "value": 302.0,
+            "spread": {
+              "type": "range",
+              "lower": 140.0,
+              "upper": 3440.0
+            }
+          }
+        },
+        {
+          "group": "CR",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 295.0,
+            "spread": {
+              "type": "range",
+              "lower": 202.0,
+              "upper": 339.0
+            }
+          }
+        }
+      ],
+      "measureUnit": "U/L"
+    },
+    {
+      "id": "p447-gm-shannon",
+      "cohort": "p447-gm-evaluable",
+      "kind": "stated-comparison",
+      "endpoint": "Faecal Shannon diversity index by best overall response",
+      "endpointType": "biomarker",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        {
+          "group": "cPD"
+        },
+        {
+          "group": "PD"
+        },
+        {
+          "group": "SD"
+        },
+        {
+          "group": "PR"
+        },
+        {
+          "group": "CR"
+        }
+      ],
+      "direction": "Positive monotonic association: diversity rose with better response category",
+      "missingData": "The text gives no coefficient or p value. They appear only in the figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbiome profiling of baseline fecal samples",
+        "text": "Notably, we found a positive monotonic association between BOR and the fecal Shannon diversity index, a common alpha diversity metric (Fig. 1e)."
+      }
+    },
+    {
+      "id": "p447-gm-permanova-bor",
+      "cohort": "p447-gm-evaluable",
+      "kind": "comparison-test",
+      "endpoint": "Gut microbial composition (Aitchison distance) by best overall response",
+      "endpointType": "biomarker",
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "cPD",
+        "PD",
+        "SD",
+        "PR",
+        "CR"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0319,
+        "relation": "equal",
+        "test": "PERMANOVA"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbiome profiling of baseline fecal samples",
+        "text": "We then assessed intersample beta diversity using the Aitchison distance and also found gross microbial compositional differences by BOR group (permutational multivariate analysis of variance (PERMANOVA) P = 0.0319) (Fig. 1f)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Random forest on pretreatment clinical factors",
+      "predictionTask": "Objective response versus progression on ipilimumab plus nivolumab",
+      "evaluationPopulation": "CA209-538 patients with a baseline faecal sample and a best response of complete response, partial response or progression",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.56,
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "Interestingly, we found that clinical factors alone were poorly predictive of RvsP (mean receiver operating characteristic (ROC) area under the curve (AUC) = 0.56) (Fig. 2b)."
+      },
+      "n": 77,
+      "context": {
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "We were particularly interested in assessing the concordance of strain–RvsP predictions from the entire cohort (n = 77 evaluable) with actual patient BOR outcomes."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Random forest on pretreatment clinical factors",
+      "predictionTask": "Progression-free survival at 12 months on ipilimumab plus nivolumab",
+      "evaluationPopulation": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.65,
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "In contrast, clinical factors were more predictive of PFS12 (AUC = 0.65; Extended Data Fig. 2b), inferring that these are more prognostic markers than predictors of antitumor activity."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Random forest on strain-level gut microbial abundances",
+      "predictionTask": "Objective response versus progression on ipilimumab plus nivolumab",
+      "evaluationPopulation": "CA209-538 patients with a baseline faecal sample and a best response of complete response, partial response or progression",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.73,
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "In particular, strain-resolved abundances provided the best predictive performance (AUC = 0.73 for RvsP, AUC = 0.70 for PFS12), significantly outperforming the more common species-level abundances."
+      },
+      "n": 77,
+      "context": {
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "We were particularly interested in assessing the concordance of strain–RvsP predictions from the entire cohort (n = 77 evaluable) with actual patient BOR outcomes."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Random forest on strain-level gut microbial abundances",
+      "predictionTask": "Progression-free survival at 12 months on ipilimumab plus nivolumab",
+      "evaluationPopulation": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.7,
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "In particular, strain-resolved abundances provided the best predictive performance (AUC = 0.73 for RvsP, AUC = 0.70 for PFS12), significantly outperforming the more common species-level abundances."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Random forest on strain-level gut microbial abundances, trained on two histology cohorts and tested on the third",
+      "predictionTask": "Objective response versus progression on ipilimumab plus nivolumab",
+      "evaluationPopulation": "CA209-538 patients with a baseline faecal sample and a best response of complete response, partial response or progression",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.75,
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "Notably, the mean AUC of the left-out group was consistently superior to that of a random model (overall mean AUC = 0.75) (Fig. 2c)."
+      },
+      "n": 77,
+      "context": {
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "We were particularly interested in assessing the concordance of strain–RvsP predictions from the entire cohort (n = 77 evaluable) with actual patient BOR outcomes."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CA209-538 strain-response signature",
+      "predictionTask": "Response versus progression on combined anti-PD-1 and anti-CTLA-4 treatment",
+      "evaluationPopulation": "Four external melanoma cohorts given combined anti-PD-1 and anti-CTLA-4 treatment, mean across cohorts",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.65,
+      "validation": "external",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbial signatures may be ICB regimen specific",
+        "text": "Notably, there was a marked difference in the performance of the CA209-538 strain–RvsP signature between these groups, with overall modest external generalizability to CICB cohorts (mean AUC = 0.65; Fig. 4b) but no generalizability to anti-PD-1 cohorts (mean AUC = 0.51; Fig. 4c)."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "Although the external performance of the CA209-538 strain–response signature fell short of what is required for clinical use, its performance was remarkably better in CICB (AUC = 0.67, 0.40, 0.78 and 0.75) than anti-PD-1 (AUC = 0.46, 0.44, 0.58 and 0.54) melanoma cohorts from other industrialized countries."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CA209-538 strain-response signature",
+      "predictionTask": "Response versus progression on anti-PD-1 treatment alone",
+      "evaluationPopulation": "Four external melanoma cohorts given anti-PD-1 treatment alone, mean across cohorts",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.51,
+      "validation": "external",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbial signatures may be ICB regimen specific",
+        "text": "Notably, there was a marked difference in the performance of the CA209-538 strain–RvsP signature between these groups, with overall modest external generalizability to CICB cohorts (mean AUC = 0.65; Fig. 4b) but no generalizability to anti-PD-1 cohorts (mean AUC = 0.51; Fig. 4c)."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "Although the external performance of the CA209-538 strain–response signature fell short of what is required for clinical use, its performance was remarkably better in CICB (AUC = 0.67, 0.40, 0.78 and 0.75) than anti-PD-1 (AUC = 0.46, 0.44, 0.58 and 0.54) melanoma cohorts from other industrialized countries."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "AUC score of microbiome-only classifiers for response versus progression",
+        "Taxonomic resolution, family to strain"
+      ],
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "coefficient": "kendall",
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 1.1e-11,
+        "relation": "equal",
+        "test": "Kendall tau"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "When microbiome features were used, there was a positive monotonic association between the mean AUC score and taxonomic resolution for both endpoints (increasing from family to strain level) (Kendall P = 1.1 × 10−11 for RvsP, P = 7.1 × 10−15 for PFS12)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "AUC score of microbiome-only classifiers for progression-free survival at 12 months",
+        "Taxonomic resolution, family to strain"
+      ],
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "coefficient": "kendall",
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 7.1e-15,
+        "relation": "equal",
+        "test": "Kendall tau"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "When microbiome features were used, there was a positive monotonic association between the mean AUC score and taxonomic resolution for both endpoints (increasing from family to strain level) (Kendall P = 1.1 × 10−11 for RvsP, P = 7.1 × 10−15 for PFS12)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Predicted probability of response from the strain-response classifier",
+        "Actual best overall response category"
+      ],
+      "population": "CA209-538, adults with advanced rare cancers given ipilimumab plus nivolumab, patients with a baseline faecal sample",
+      "coefficient": "kendall",
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 2.2e-16,
+        "relation": "less-than",
+        "test": "Kendall tau"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "Notably, despite being trained on binary RvsP, the predicted probabilities of patients were correctly ranked by their actual BOR category (Kendall P < 2.2 × 10−16), including (on average) central predictions for the SD group that were ‘unseen’ during model training (n = 29) (Extended Data Fig. 2c)."
+      }
+    },
+    {
+      "id": "p447-gm-sd-os-by-prediction",
+      "cohort": "p447-gm-sd",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival by strain-response prediction in patients with stable disease",
+      "endpointType": "clinical",
+      "population": "CA209-538 patients with a baseline faecal sample and a best response of stable disease",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 29,
+      "groups": [
+        "Above-median predicted response",
+        "Below-median predicted response"
+      ],
+      "direction": "Longer with an above-median prediction, not statistically significant",
+      "hypothesisTest": {
+        "pValue": 0.17,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "missingData": "The text gives no medians, event counts or follow-up for the two groups. The authors call the analysis likely underpowered.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Strain–response signatures are valid across cancer types",
+        "text": "Indeed, we found a nonsignificant improvement in the OS of patients with SD with an above-median RvsP prediction, although this analysis was likely underpowered (log-rank P = 0.17; Extended Data Fig. 2d)."
+      },
+      "context": {
+        "location": "Results and Methods",
+        "text": "In doing so, we excluded patients with a BOR of stable disease (SD) (n = 29), given its ambiguity in a pan-cancer cohort, in which it may represent disease control or simply indolent cancer behavior. … PFS and OS were determined from the date of first treatment"
+      }
+    },
+    {
+      "id": "p447-gm-strains-negative",
+      "cohort": "p447-gm-rvsp",
+      "kind": "observed-proportion",
+      "endpoint": "Top strains with a negative association with response",
+      "endpointType": "biomarker",
+      "population": "Top-ranked bacterial strains in the CA209-538 strain-response classifier",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "SHAP feature importance of the strain-response classifier",
+      "groups": [
+        {
+          "group": "Top strains",
+          "numerator": 15,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Faecalibacterium strains are positively implicated",
+        "text": "Conversely, 15 of the 22 strains appeared to have a negative association with response in our discovery cohort."
+      }
+    },
+    {
+      "id": "p447-gm-strains-gram-positive",
+      "cohort": "p447-gm-rvsp",
+      "kind": "observed-proportion",
+      "endpoint": "Top strains that were gram positive",
+      "endpointType": "biomarker",
+      "population": "Top-ranked bacterial strains in the CA209-538 strain-response classifier",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "SHAP feature importance of the strain-response classifier",
+      "groups": [
+        {
+          "group": "Top strains",
+          "numerator": 20,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Faecalibacterium strains are positively implicated",
+        "text": "This demonstrated that 20 of the 22 strains were gram positives, with most (18 of 20) belonging to the Firmicutes (Bacillota) phylum."
+      }
+    },
+    {
+      "id": "p447-gm-strains-firmicutes",
+      "cohort": "p447-gm-rvsp",
+      "kind": "observed-proportion",
+      "endpoint": "Gram-positive top strains in the Firmicutes phylum",
+      "endpointType": "biomarker",
+      "population": "Top-ranked bacterial strains in the CA209-538 strain-response classifier",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "SHAP feature importance of the strain-response classifier",
+      "groups": [
+        {
+          "group": "Top strains",
+          "numerator": 18,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Faecalibacterium strains are positively implicated",
+        "text": "This demonstrated that 20 of the 22 strains were gram positives, with most (18 of 20) belonging to the Firmicutes (Bacillota) phylum."
+      }
+    },
+    {
+      "id": "p447-gm-butyrate-pathway",
+      "cohort": "p447-gm-rvsp",
+      "kind": "observed-proportion",
+      "endpoint": "Complete acetyl-CoA butyrate pathway among top Ruminococcaceae strains",
+      "endpointType": "biomarker",
+      "population": "Top-ranked bacterial strains in the CA209-538 strain-response classifier",
+      "analysisUnit": "features",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Presence of pathway genes in each strain genome",
+      "groups": [
+        {
+          "group": "Positively associated strains",
+          "numerator": 5,
+          "denominator": 5
+        },
+        {
+          "group": "Negatively associated strains",
+          "numerator": 0,
+          "denominator": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Faecalibacterium strains are positively implicated",
+        "text": "Indeed, the acetyl-CoA butyrate pathway (which dominates among Firmicutes bacteria) was complete in all (five of five) positive but no negative (none of two) top 22 Ruminococacceae (Fig. 3b)."
+      }
+    },
+    {
+      "id": "p447-gm-butyrate-enzymes",
+      "cohort": "p447-gm-rvsp",
+      "kind": "stated-comparison",
+      "endpoint": "Abundance of butyrate terminal enzyme genes in faecal samples by response",
+      "endpointType": "biomarker",
+      "population": "CA209-538 patients with a baseline faecal sample and a best response of complete response, partial response or progression",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        {
+          "group": "Response"
+        },
+        {
+          "group": "Progression"
+        }
+      ],
+      "direction": "No significant enrichment in responders",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Faecalibacterium strains are positively implicated",
+        "text": "In contrast, taking a ‘strain-agnostic’ approach of quantifying the abundance of the acetyl-CoA butyrate terminal enzymes (but + buk) in metagenomic samples did not reveal a significant enrichment in responders (Fig. 3c), highlighting the need for strain-aware approaches to develop context-specific functional hypotheses."
+      }
+    },
+    {
+      "id": "p447-gm-meta-not-sd",
+      "cohort": "p447-gm-meta",
+      "kind": "observed-proportion",
+      "endpoint": "Patients left after excluding a best response of stable disease",
+      "endpointType": "clinical",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "single-group",
+      "assessment": "Best overall response in each study",
+      "groups": [
+        {
+          "group": "All seven studies",
+          "numerator": 383,
+          "denominator": 470
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbial signatures may be ICB regimen specific",
+        "text": "Including our discovery cohort (CA209-538 cohort), the seven studies recruited participants from 11 cities across five countries (United States, United Kingdom, Netherlands, Spain and Australia) (Fig. 4a) and represent n = 470 total patients (n = 383 after excluding patients with a BOR of SD)."
+      }
+    },
+    {
+      "id": "p447-gm-meta-orr-range",
+      "cohort": "p447-gm-meta",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate by study",
+      "endpointType": "surrogate",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "assessment": "RECIST 1.1 best overall response, or pathological response in one neoadjuvant study",
+      "groups": [
+        {
+          "group": "External melanoma studies, lowest to highest",
+          "percentRange": {
+            "lower": 38,
+            "upper": 84
+          }
+        },
+        {
+          "group": "CA209-538",
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbial signatures may be ICB regimen specific",
+        "text": "Given that all external studies evaluated patients with melanoma, known to be particularly amenable to ICB, it is not surprising that their objective response rates trended higher than those in our study that evaluated patients with diverse rare cancer types (38–84% versus 25%; Fig. 4a)."
+      }
+    },
+    {
+      "id": "p447-gm-meta-variance",
+      "cohort": "p447-gm-meta",
+      "kind": "reported-percentage",
+      "endpoint": "Microbial variance explained by a metadata variable",
+      "endpointType": "biomarker",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "PERMANOVA of individual metadata variables across the meta-cohort",
+      "groups": [
+        {
+          "group": "Study site (city)",
+          "percent": 9.3
+        },
+        {
+          "group": "DNA extraction kit",
+          "percent": 8.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbial signatures may be ICB regimen specific",
+        "text": "A PERMANOVA of individual metadata variables revealed that the leading sources of microbial variance across the meta-cohort were study site (city) (9.3%) and DNA extraction kit (8.0%) (Extended Data Fig. 4b)."
+      }
+    },
+    {
+      "id": "p447-gm-meta-concordant",
+      "cohort": "p447-gm-meta",
+      "kind": "comparison-test",
+      "endpoint": "Cross-study AUC of strain-response classifiers by regimen match between training and test cohorts",
+      "endpointType": "biomarker",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "analysisUnit": "studies",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Same regimen in training and test cohorts",
+        "Different regimens in training and test cohorts"
+      ],
+      "direction": "Higher when the training and test cohorts received the same regimen",
+      "hypothesisTest": {
+        "pValue": 2.8e-07,
+        "relation": "equal",
+        "test": "Mann-Whitney U"
+      },
+      "missingData": "The text gives no summary AUC for either group. The values appear only in a figure.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Results, Microbial signatures may be ICB regimen specific",
+        "text": "Taken together, the results showed a significant improvement in the cross-study strain–RvsP predictive performance in concordant rather than discordant regimen cohorts (Mann–Whitney U test P = 2.8 × 10−7)."
+      }
+    },
+    {
+      "id": "p447-gm-t2-cr",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "reported-percentage",
+      "endpoint": "Complete response by study",
+      "endpointType": "surrogate",
+      "assessment": "RECIST 1.1 best overall response",
+      "groups": [
+        {
+          "group": "CA209-538",
+          "percent": 3.8,
+          "denominator": 106
+        },
+        {
+          "group": "2021_McCulloch",
+          "percent": 5.4,
+          "denominator": 37
+        },
+        {
+          "group": "2022_Lee",
+          "percent": 13.0,
+          "denominator": 165
+        },
+        {
+          "group": "2021_Andrews",
+          "percent": 11.0,
+          "denominator": 46
+        },
+        {
+          "group": "2018_Matson",
+          "percent": 5.1,
+          "denominator": 39
+        },
+        {
+          "group": "2017_Frankel",
+          "percent": 13.0,
+          "denominator": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, Response, CR",
+        "text": "CR | 3.8% | PathR: 84% | 5.4% | 13% | 11% | 5.1% | 13%"
+      }
+    },
+    {
+      "id": "p447-gm-t2-pr",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "reported-percentage",
+      "endpoint": "Partial response by study",
+      "endpointType": "surrogate",
+      "assessment": "RECIST 1.1 best overall response",
+      "groups": [
+        {
+          "group": "CA209-538",
+          "percent": 21.0,
+          "denominator": 106
+        },
+        {
+          "group": "2021_McCulloch",
+          "percent": 51.0,
+          "denominator": 37
+        },
+        {
+          "group": "2022_Lee",
+          "percent": 26.0,
+          "denominator": 165
+        },
+        {
+          "group": "2021_Andrews",
+          "percent": 52.0,
+          "denominator": 46
+        },
+        {
+          "group": "2018_Matson",
+          "percent": 33.0,
+          "denominator": 39
+        },
+        {
+          "group": "2017_Frankel",
+          "percent": 36.0,
+          "denominator": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, Response, PR",
+        "text": "PR | 21% |  | 51% | 26% | 52% | 33% | 36%"
+      }
+    },
+    {
+      "id": "p447-gm-t2-sd",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "reported-percentage",
+      "endpoint": "Stable disease by study",
+      "endpointType": "surrogate",
+      "assessment": "RECIST 1.1 best overall response",
+      "groups": [
+        {
+          "group": "CA209-538",
+          "percent": 27.0,
+          "denominator": 106
+        },
+        {
+          "group": "2021_McCulloch",
+          "percent": 22.0,
+          "denominator": 37
+        },
+        {
+          "group": "2022_Lee",
+          "percent": 17.0,
+          "denominator": 165
+        },
+        {
+          "group": "2021_Andrews",
+          "percent": 11.0,
+          "denominator": 46
+        },
+        {
+          "group": "2018_Matson",
+          "percent": 31.0,
+          "denominator": 39
+        },
+        {
+          "group": "2017_Frankel",
+          "percent": 13.0,
+          "denominator": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, Response, SD",
+        "text": "SD | 27% |  | 22% | 17% | 11% | 31% | 13%"
+      }
+    },
+    {
+      "id": "p447-gm-t2-pd",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "reported-percentage",
+      "endpoint": "Progressive disease by study",
+      "endpointType": "surrogate",
+      "assessment": "RECIST 1.1 best overall response",
+      "groups": [
+        {
+          "group": "CA209-538",
+          "percent": 28.0,
+          "denominator": 106
+        },
+        {
+          "group": "2021_McCulloch",
+          "percent": 22.0,
+          "denominator": 37
+        },
+        {
+          "group": "2022_Lee",
+          "percent": 42.0,
+          "denominator": 165
+        },
+        {
+          "group": "2021_Andrews",
+          "percent": 26.0,
+          "denominator": 46
+        },
+        {
+          "group": "2018_Matson",
+          "percent": 31.0,
+          "denominator": 39
+        },
+        {
+          "group": "2017_Frankel",
+          "percent": 39.0,
+          "denominator": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, Response, PD",
+        "text": "PD | 28% | Non-pathR: 16% | 22% | 42% | 26% | 31% | 39%"
+      }
+    },
+    {
+      "id": "p447-gm-t2-cpd",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "reported-percentage",
+      "endpoint": "Clinical progression before restaging by study",
+      "endpointType": "surrogate",
+      "assessment": "RECIST 1.1 best overall response",
+      "groups": [
+        {
+          "group": "CA209-538",
+          "percent": 20.0,
+          "denominator": 106
+        },
+        {
+          "group": "2021_McCulloch",
+          "percent": 0.0,
+          "denominator": 37
+        },
+        {
+          "group": "2022_Lee",
+          "percent": 1.8,
+          "denominator": 165
+        },
+        {
+          "group": "2021_Andrews",
+          "percent": 0.0,
+          "denominator": 46
+        },
+        {
+          "group": "2018_Matson",
+          "percent": 0.0,
+          "denominator": 39
+        },
+        {
+          "group": "2017_Frankel",
+          "percent": 0.0,
+          "denominator": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, Response, cPD",
+        "text": "cPD | 20% |  | 0% | 1.8% | 0% | 0% | 0%"
+      }
+    },
+    {
+      "id": "p447-gm-t2-simpson-pathological",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "reported-percentage",
+      "endpoint": "Pathological response in the neoadjuvant melanoma study",
+      "endpointType": "surrogate",
+      "assessment": "International Neoadjuvant Melanoma Consortium criteria",
+      "groups": [
+        {
+          "group": "2022_Simpson",
+          "percent": 84,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, Response, CR",
+        "text": "CR | 3.8% | PathR: 84% | 5.4% | 13% | 11% | 5.1% | 13%"
+      }
+    },
+    {
+      "id": "p447-gm-t2-regimen",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "categorical-distribution",
+      "endpoint": "Immune checkpoint blockade regimen by study",
+      "endpointType": "clinical",
+      "categories": [
+        "CICB",
+        "Anti-PD-1",
+        "Anti-CTLA-4"
+      ],
+      "groups": [
+        {
+          "group": "CA209-538",
+          "denominator": 106,
+          "counts": [
+            {
+              "category": "CICB",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2022_Simpson",
+          "denominator": 38,
+          "counts": [
+            {
+              "category": "CICB",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2021_McCulloch",
+          "denominator": 37,
+          "counts": [
+            {
+              "category": "Anti-PD-1",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2022_Lee",
+          "denominator": 165,
+          "counts": [
+            {
+              "category": "CICB",
+              "percent": 33.0
+            },
+            {
+              "category": "Anti-PD-1",
+              "percent": 61.0
+            },
+            {
+              "category": "Anti-CTLA-4",
+              "percent": 7.0
+            }
+          ]
+        },
+        {
+          "group": "2021_Andrews",
+          "denominator": 46,
+          "counts": [
+            {
+              "category": "CICB",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2018_Matson",
+          "denominator": 39,
+          "counts": [
+            {
+              "category": "Anti-PD-1",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2017_Frankel",
+          "denominator": 39,
+          "counts": [
+            {
+              "category": "CICB",
+              "percent": 62.0
+            },
+            {
+              "category": "Anti-PD-1",
+              "percent": 36.0
+            },
+            {
+              "category": "Anti-CTLA-4",
+              "percent": 3.0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, ICB regimen (%)",
+        "text": "ICB regimen (%) | CICB (100%) | CICB (100%) | Anti-PD-1 (100%) | CICB (33%), anti-PD-1 (61%), anti-CTLA-4 (7%) | CICB (100%) | Anti-PD-1 (100%) | CICB (62%), anti-PD-1 (36%), anti-CTLA-4 (3%)"
+      }
+    },
+    {
+      "id": "p447-gm-t2-cancer-type",
+      "cohort": "p447-gm-meta",
+      "population": "Patients with cancer given immune checkpoint blockade in seven studies with baseline faecal metagenomes",
+      "groupBasis": "measured-characteristic",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CA209-538 (n = 106) | 2022_Simpson 43 (n = 38) | 2021_McCulloch 19 (n = 37) a | 2022_Lee 18 (n = 165) | 2021_Andrews 59 (n = 46) | 2018_Matson 37 (n = 39) | 2017_Frankel 60 (n = 39)"
+      },
+      "kind": "categorical-distribution",
+      "endpoint": "Cancer type by study",
+      "endpointType": "clinical",
+      "categories": [
+        "UGB",
+        "GYN",
+        "NEN",
+        "MEL"
+      ],
+      "groups": [
+        {
+          "group": "CA209-538",
+          "denominator": 106,
+          "counts": [
+            {
+              "category": "UGB",
+              "percent": 36.0
+            },
+            {
+              "category": "GYN",
+              "percent": 34.0
+            },
+            {
+              "category": "NEN",
+              "percent": 30.0
+            }
+          ]
+        },
+        {
+          "group": "2022_Simpson",
+          "denominator": 38,
+          "counts": [
+            {
+              "category": "MEL",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2021_McCulloch",
+          "denominator": 37,
+          "counts": [
+            {
+              "category": "MEL",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2022_Lee",
+          "denominator": 165,
+          "counts": [
+            {
+              "category": "MEL",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2021_Andrews",
+          "denominator": 46,
+          "counts": [
+            {
+              "category": "MEL",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2018_Matson",
+          "denominator": 39,
+          "counts": [
+            {
+              "category": "MEL",
+              "percent": 100.0
+            }
+          ]
+        },
+        {
+          "group": "2017_Frankel",
+          "denominator": 39,
+          "counts": [
+            {
+              "category": "MEL",
+              "percent": 100.0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957475/",
+        "location": "Table 2, Cancer type (%)",
+        "text": "Cancer type (%) | UGB (36%), GYN (34%), NEN (30%) | MEL (100%) | MEL (100%) | MEL (100%) | MEL (100%) | MEL (100%) | MEL (100%)"
+      }
+    }
+  ]
+}

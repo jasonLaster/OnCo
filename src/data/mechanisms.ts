@@ -97,6 +97,7 @@ const pathways: PathwayInput[] = [
 }),
   p({
     id: "antigen-presentation-immunoediting",
+    keyPapers: ["paper-zhang-hla-loh-lung-immunotherapy-2022"],
     related: ["binding-presentation-recognition", "immunopeptidome", "immunopeptidomics", "self-similarity-immune-recognition", "immunogenicity-versus-efficacy"], asOf: "2026-11-10", name: "Antigen presentation & immune editing", wikipedia: W("Immunoediting"),
     tldr: "Cells display protein fragments that immune cells can recognize. Tumors can escape by changing this display or suppressing immune responses. Recognition and target-cell killing are separate steps.",
     summary: "Proteasome-processed peptides are loaded on MHC class I (HLA-A/B/C, B2M) and presented to CD8 T cells; dendritic cells cross-present tumour antigens in lymph nodes. Immunoediting describes elimination, equilibrium and escape as possible, sometimes coexisting processes rather than a mandatory sequence. Examples of altered recognition or immune control include: loss of B2M or HLA, JAK1/2 or IFNGR mutations (blunting interferon-γ response), antigen loss, PD-L1 induction, and immunosuppressive niches. Candidate epitope selection considers presentation and immune recognition; these require evidence beyond mutation count or predicted binding. HLA genotype shapes which peptides can be displayed. Escape variants explain acquired resistance to checkpoint blockade and CAR-T (CD19 loss).",
@@ -973,7 +974,7 @@ const pathways: PathwayInput[] = [
     tags: ["mechanism"],
   }),
   p({
-    id: "microbiome-tumour", name: "Microbiome-tumour interactions", wikipedia: W("Microbiome"),
+    id: "microbiome-tumour", keyPapers: ["paper-gunjur-gut-microbial-signature-icb-2024"], name: "Microbiome-tumour interactions", wikipedia: W("Microbiome"),
     tldr: "The bacteria in the gut, and even inside tumours, influence whether cancer starts and whether immunotherapy works. Transplanting stool from responders has made some non-responders respond.",
     summary: "Gut microbiota modulate systemic immunity (Bifidobacterium, Akkermansia, Faecalibacterium associated with PD-1 response; antibiotics associated with worse outcomes); faecal microbiota transplant from responders converted a fraction of refractory melanoma patients to responders (2021, and 2023-25 follow-ups). Intratumoural bacteria (Fusobacterium nucleatum in colorectal cancer, Gammaproteobacteria degrading gemcitabine in pancreatic cancer) affect chemoresistance and inflammation; colibactin-producing pks+ E. coli leaves a mutational signature in CRC. 'Polymorphic microbiomes' is a 2022 hallmark. Defined consortia (VE800, SER-155) and diet interventions are in trials; causality beyond melanoma is not settled.",
     analogy: "Soil bacteria decide whether a garden thrives. Some feed the plants' defenders, some produce poisons, and some even eat the pesticide before it reaches the weeds.",

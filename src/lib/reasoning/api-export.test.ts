@@ -1,3 +1,4 @@
+import { CLAIM_INDEX_FILE, unpackClaims } from "./claim-index";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
@@ -24,8 +25,8 @@ describe("reasoning API export", () => {
 
   it("covers every claim and every decision model, each assigned to a slice", () => {
     expect(api.claims.count).toBe(g.claims.size);
-    expect(new Set(api.claims.claims.map(c => c.id)).size).toBe(g.claims.size);
-    expect(api.claims.claims.filter(c => c.slice === "unassigned").map(c => c.id)).toEqual([]);
+    expect(new Set(api.fullClaims.claims.map(c => c.id)).size).toBe(g.claims.size);
+    expect(api.fullClaims.claims.filter(c => c.slice === "unassigned").map(c => c.id)).toEqual([]);
     expect(api.decisions.map(d => d.id)).toEqual(decisionModels.map(m => m.id));
     expect(api.decisions.filter(d => d.slice === "unassigned").map(d => d.id)).toEqual([]);
     expect(api.index.counts.slices).toBe(api.index.slices.length);
@@ -33,19 +34,19 @@ describe("reasoning API export", () => {
   }, SLOW_MS);
 
   it("prints the engine's tier and downgrade ledger for every claim", () => {
-    for (const c of api.claims.claims) {
+    for (const c of api.fullClaims.claims) {
       const grade = gradeClaim(g, c.id);
       expect(c.tier).toBe(grade.tier);
       expect(c.downgrades.reduce((n, d) => n + d.steps, 0)).toBe(grade.ledger.reduce((n, e) => n + e.steps, 0));
       expect(c.statement).toBe(g.claims.get(c.id)!.statement);
     }
-    const tiers = Object.fromEntries(API_TIERS.map(t => [t, api.claims.claims.filter(c => c.tier === t).length]));
+    const tiers = Object.fromEntries(API_TIERS.map(t => [t, api.fullClaims.claims.filter(c => c.tier === t).length]));
     expect(api.index.tiers).toEqual(tiers);
   });
 
   it("names only PMIDs and trial ids the graph cites, in their own formats", () => {
     const pmids = new Set([...g.results.values()].map(r => r.pmid));
-    for (const c of api.claims.claims) {
+    for (const c of api.fullClaims.claims) {
       for (const p of c.citedPmids) expect(pmids.has(p)).toBe(true);
       for (const t of c.ongoingTrials) expect(t).toMatch(/^NCT\d{8}$/);
       for (const d of c.openDefeaters) expect(g.defeaters.find(x => x.id === d)?.status).toBe("open");
@@ -63,10 +64,12 @@ describe("reasoning API export", () => {
   }, SLOW_MS);
 
   it("keeps the claim index lean: about half a kilobyte a claim", () => {
-    // The index is fetched whole by the workbench and the WebMCP tools. It grows with the corpus (a slice adds 20 to
-    // 50 claims), so the budget is per claim; at 550 claims it is under 300 KB.
-    const bytes = Buffer.byteLength(JSON.stringify(api.claims));
+    // Measure the exact file both clients fetch, including its proof and attribution.
+    expect(reasoningApiFiles(api).find(f => f.path === CLAIM_INDEX_FILE)?.data).toBe(api.claims);
+    const json = JSON.stringify(api.claims);
+    const bytes = Buffer.byteLength(json);
     expect(bytes / api.claims.count).toBeLessThan(560);
+    expect(unpackClaims(JSON.parse(json))).toEqual(api.fullClaims);
   });
 
   it("compares each decision's options as the engine does, at the decision's own situation", () => {
@@ -160,12 +163,12 @@ describe("reasoning API timeline", () => {
   });
 
   it("names the claims that cite each end of a chain, as claims.json does", () => {
-    const rows = new Map(api.claims.claims.map(c => [c.id, c]));
+    const rows = new Map(api.fullClaims.claims.map(c => [c.id, c]));
     for (const c of t.supersessions) {
       for (const id of c.citingHead) expect(g.claims.get(id)!.evidence.some(l => l.result === c.head)).toBe(true);
       for (const id of c.citingEarlierOnly) expect(rows.get(id)!.supersededByCuts!.some(s => s.latest === c.head)).toBe(true);
     }
-    const stale = api.claims.claims.flatMap(r => (r.supersededByCuts ?? []).map(s => `${r.id}|${s.latest}`));
+    const stale = api.fullClaims.claims.flatMap(r => (r.supersededByCuts ?? []).map(s => `${r.id}|${s.latest}`));
     const listed = t.supersessions.flatMap(c => c.citingEarlierOnly.map(id => `${id}|${c.head}`));
     expect(new Set(listed)).toEqual(new Set(stale));
     for (const [id, slice] of Object.entries(t.claimSlices)) expect(rows.get(id)?.slice).toBe(slice);

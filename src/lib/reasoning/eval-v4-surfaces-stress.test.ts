@@ -1,7 +1,8 @@
+import { CLAIM_INDEX_FILE, packClaims, unpackClaims } from "./claim-index";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { createWebMCPTools } from "@/lib/webmcp-tools";
-import { buildReasoningApi, type ApiClaims, type ApiDecision, type ApiIndex } from "./api-export";
+import { buildReasoningApi, type ApiDecision, type ApiIndex } from "./api-export";
 import { runReasoningEval, type EvalReport } from "./eval";
 import { expectedDefeaters, replicate } from "./eval-v4-surfaces-stress";
 import { extractStatementNumbers } from "./number-parser";
@@ -43,7 +44,7 @@ describe("eval v4: surfaces and stress", () => {
 describe("WebMCP reasoning tools, end to end", () => {
   const g = argumentGraph();
   const api = buildReasoningApi(g, { audits: false });
-  const files = new Map<string, unknown>([["index.json", api.index], ["claims.json", api.claims], ...api.decisions.map((d) => [`decisions/${d.id}.json`, d] as const)]);
+  const files = new Map<string, unknown>([["index.json", api.index], [CLAIM_INDEX_FILE, api.claims], ...api.decisions.map((d) => [`decisions/${d.id}.json`, d] as const)]);
   const fetchMock = vi.fn(async (url: string) => {
     const file = files.get(url.replace("/api/v1/reasoning/", ""));
     return file === undefined ? new Response("", { status: 404 }) : new Response(JSON.stringify(file));
@@ -63,7 +64,7 @@ describe("WebMCP reasoning tools, end to end", () => {
     expect(decision.found).toBe(true);
     expect(decision.options.map((o) => o.id)).toEqual(d.options.map((o) => o.id));
     expect(decision.options.every((o) => Array.isArray(o.branches) && o.branches.length === o.appliesTo.length)).toBe(true);
-    const c = api.claims.claims[3]!;
+    const c = api.fullClaims.claims[3]!;
     const claim = data(await t.onco_grade_claim!.execute({ id: c.id })) as { found: boolean; claim: { tier: string; statement: string } };
     expect(claim.found).toBe(true);
     expect(claim.claim.tier).toBe(g.gradeClaim(c.id).tier);
@@ -106,15 +107,15 @@ describe("WebMCP reasoning tools, end to end", () => {
   });
 
   it("names the newer cut on a claim that rests on an earlier one", async () => {
-    const file = JSON.parse(JSON.stringify(api.claims)) as ApiClaims;
+    const file = unpackClaims(JSON.parse(JSON.stringify(api.claims)));
     const row = file.claims[0]!;
     row.supersededByCuts = [{ earlier: "trial-2022-cut", latest: "trial-2024-cut" }];
     row.supersededOnly = true;
-    files.set("claims.json", file);
+    files.set(CLAIM_INDEX_FILE, packClaims(file));
     try {
       const reply = data(await tools().onco_grade_claim!.execute({ id: row.id })) as { supersession?: string };
       expect(reply.supersession).toContain("trial-2024-cut");
-    } finally { files.set("claims.json", api.claims); }
+    } finally { files.set(CLAIM_INDEX_FILE, api.claims); }
   });
 });
 

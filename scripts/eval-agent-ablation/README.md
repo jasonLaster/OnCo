@@ -55,7 +55,16 @@ The runner prints the output directory under /tmp. Use --out DIR for a fresh
 persistent destination. Each completion updates results.json and REPORT.md.
 The JSON includes the checkout revision, questions, answers, Claude usage, grades
 and failed patterns. Per-invocation JSONL files record tool calls, including
-rejected requests. A zero call count can mean the model skipped retrieval.
+rejected requests.
+
+Large read responses used to exceed what the CLI would display, leaving the model a path it could
+not open. The three read tools now page the visible text at 12,000 UTF-16 units. Pass the returned
+`nextOffset` as `offset` to continue, or provide a literal `find` phrase. No local file reader is
+available. The tool server applies the existing projection before it cuts the page or searches.
+The restricted report keeps the returned byte count and, for windowed responses, the original byte
+count. A run with paging has a new input version. Compare it separately from older tool conditions.
+
+A zero call count can mean the model skipped retrieval.
 Check the audit before attributing a difference to an evidence source. The restricted report
 retains the names of the tools called. The public case row counts calls exclusive to the graph arm
 separately. It does not expose the tool arguments, raw responses or local paths.

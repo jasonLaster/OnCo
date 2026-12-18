@@ -16,6 +16,7 @@ const archived = z.object({
   results: z.array(z.object({
     model: z.string(), modelIds: z.array(z.string()).optional(), arm: z.enum(arms), id: z.string(), question: z.string(),
     result: z.string().min(1), error: z.undefined().optional(),
+    responseSizes: z.array(z.object({ resultBytes: z.number().int().nonnegative(), originalBytes: z.number().int().nonnegative().optional() })).optional(),
     toolNames: z.array(z.string()).optional(), graphCalls: z.number().int().nonnegative().optional(),
     toolCalls: z.number().int().nonnegative(), toolErrors: z.number().int().nonnegative(),
     duration_ms: z.number().nonnegative(),

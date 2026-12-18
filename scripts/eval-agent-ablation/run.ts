@@ -67,7 +67,8 @@ async function runOne(task: Task | Decision, arm: Arm, model: string, root: stri
     }
     const audit = existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").map(row => JSON.parse(row)) : [];
     const toolNames = audit.map(row => String(row.tool));
-    return { ...base, modelIds, toolNames, error: undefined, ...data, grade: grade(data.result), toolCalls: audit.length,
+    const responseSizes = audit.map(({ resultBytes, originalBytes }) => ({ resultBytes, originalBytes }));
+    return { ...base, modelIds, toolNames, responseSizes, error: undefined, ...data, grade: grade(data.result), toolCalls: audit.length,
       graphCalls: arm === "full-graph" ? toolNames.filter(graphOnly).length : undefined,
       toolErrors: audit.filter(r => r.isError).length, audit: audit.length ? log : null };
   } catch (e) {

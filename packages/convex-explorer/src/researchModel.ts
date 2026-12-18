@@ -1,15 +1,17 @@
 
 /** Public release only. The package cannot import a private journal or corpus module. */
-export type Citation = { url: string; publisher: string; date: string; access: string };
+import type { Analysis } from "./themeModel";
+export type Citation = { url: string; publisher: string; date: string; period?: string; access: string };
 export type Statement = {
   id: string; author: string; authorId: string; reportedBy?: string; source: Citation; summary: string;
   modality: string; form: string; scoring: string; test: string; watch: string;
-  claims: { id: string; role: string; text: string }[];
+  claims: { id: string; role: string; text: string; needs?: string[] }[];
   revisions: { source: Citation; summary: string; withdrawn: boolean }[];
 };
 export type Reading = {
   id: string; group: string; source: Citation; title: string; type: string; finding: string; limitation: string;
-  lines: { target: string; route?: string; relation: string; reason: string }[];
+  frame?: { kind: string; scope: string; comparison?: string; measure?: string; followUp?: string };
+  lines: { target: string; route?: string; relation: string; reason: string; bridge?: { gaps: string[]; warrant: string } }[];
   withdrawal?: Citation;
 };
 export type Question = {
@@ -17,9 +19,10 @@ export type Question = {
   statements: Statement[]; watch: string[]; evidence: Reading[]; related: string[];
   routes: { id: string; name: string }[];
   gates: { id: string; name: string; test: string }[];
+  sensitivity?: { group: string; changes: Record<string, string> }[];
   history: { date: string; status: Record<string, string>; forecasts: Record<string, string>; inactive: string[] }[];
 };
-export type Edition = { hash: string; asOf: string; cards: Question[] };
+export type Edition = { hash: string; asOf: string; cards: Question[]; analysis?: Analysis };
 
 export function dayFor(raw: string | null, latest: string) {
   if (!raw || raw > latest || !/^\d{4}-\d\d-\d\d$/.test(raw) || !Number.isFinite(Date.parse(raw))) return latest;

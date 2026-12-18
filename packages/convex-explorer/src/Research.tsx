@@ -2,31 +2,17 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "convex/react";
 import { makeFunctionReference } from "convex/server";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, CircleHelp, ListFilter, Search, Trophy, X } from "lucide-react";
+import { ArrowRight, ChartNoAxesColumn, Layers, BookOpen, ChevronLeft, ChevronRight, CircleHelp, ListFilter, Search, Trophy, X } from "lucide-react";
 import { buildUrl, navigate } from "./router";
 import { Empty, Skeleton } from "./ui";
-import { atDate, dayFor, matches, scoreReason, standings, type Citation, type Edition, type Viewed } from "./researchModel";
+import { atDate, dayFor, matches, scoreReason, standings, type Edition, type Viewed } from "./researchModel";
+import { dateLabel, SourceLink, sourceDate, Standing, words, labels } from "./ResearchSources";
+import { researchView, themeUrl } from "./themeModel";
+import { AuthorRecord, Themes } from "./ResearchThemes";
 import "./research.css";
+import "./themes.css";
 
 export const researchBoard = makeFunctionReference<"query", Record<string, never>, Edition | null>("researchBoard:current");
-const words = (value: string) => value.replaceAll("-", " ");
-const dateLabel = (day: string) => new Date(day).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "UTC" });
-const labels: Record<string, string> = {
-  supported: "Supported in scope", contradicted: "Evidence against", indirect: "Indirect evidence", contested: "Contested",
-  untested: "Untested", cleared: "Met in scope", open: "Open", stopped: "Stopped", varies: "Varies by product",
-  supports: "Supports", disputes: "Disputes", context: "Context", stop: "Safety stop",
-};
-
-function Standing({ value }: { value?: string }) {
-  return <span className={"rb-status rb-" + (value ?? "open")}><i />{labels[value ?? "open"]}</span>;
-}
-
-function SourceLink({ citation: c, label }: { citation: Citation; label?: string }) {
-  return <a href={c.url} target="_blank" rel="noopener noreferrer" className="rb-link">
-    {label || c.publisher} <ArrowUpRight size={14} aria-hidden="true" />
-  </a>;
-}
-
 function Authors({ people, day }: { people: ReturnType<typeof standings>; day?: string }) {
   if (!people.length) return <Empty>No attributed statements were available by this date.</Empty>;
   return <div className="rb-scores">
@@ -50,7 +36,7 @@ function Statements({ card, on }: { card: Viewed; on?: string }) {
     <div className="rb-byline">
       <a href={buildUrl("research", "", { author: s.authorId, on })}>{s.author}</a>
       {s.reportedBy && <span>via {s.reportedBy}</span>}
-      <time dateTime={s.source.date}>{dateLabel(s.source.date)}</time>
+      <time dateTime={s.source.date}>{sourceDate(s.source)}</time>
       <SourceLink citation={s.source} />
     </div>
     <p className="rb-summary">{s.summary}</p>
@@ -62,7 +48,8 @@ function Statements({ card, on }: { card: Viewed; on?: string }) {
     </div>)}
     <h3>Claims and tests</h3>
     {s.claims.map(c => <div key={c.id} className="rb-claim">
-      <div><span className="rb-kicker">{c.role === "attributed" ? "Author’s claim" : words(c.role)}</span><p>{c.text}</p></div>
+      <div><span className="rb-kicker">{c.role === "attributed" ? "Author’s claim" : words(c.role)}</span><p>{c.text}</p>
+        {c.needs?.map(key => <p key={key} className="rb-caption">Depends on “{s.claims.find(a => a.id === key)?.text}”</p>)}</div>
       <Standing value={card.step?.status[c.id]} />
     </div>)}
     <div className="rb-watch"><strong>How to check</strong><p>{s.test}</p><strong>What would change the assessment</strong><p>{s.watch}</p></div>
@@ -77,7 +64,7 @@ function Gates({ card }: { card: Viewed }) {
       <div className="rb-routes">{card.routes.map(r => <span key={r.id}>{r.name}
         <Standing value={card.step?.status[g.id + "-via-" + r.id]} /></span>)}</div>
     </div>)}
-    <div className="rb-watch"><strong>What to watch</strong>{card.watch.map(w => <p key={w}>{w}</p>)}</div>
+    <div className="rb-watch"><strong>Original tests to watch</strong>{card.watch.map(w => <p key={w}>{w}</p>)}</div>
   </section>;
 }
 
@@ -89,7 +76,7 @@ function Evidence({ card, day }: { card: Viewed; day: string }) {
       {card.studies} active {card.studies === 1 ? "source group" : "source groups"}</span></div>
     {!card.evidence.length && <p className="rb-note">No independent evidence is linked for this date. The question remains open.</p>}
     {card.evidence.map(e => <article key={e.id} className={e.inactive ? "rb-archived" : ""}>
-      <div className="rb-byline"><time dateTime={e.source.date}>{dateLabel(e.source.date)}</time>
+      <div className="rb-byline"><time dateTime={e.source.date}>{sourceDate(e.source)}</time>
         <span>{e.type}</span>{e.inactive && <strong>{e.withdrawal ? "Withdrawn" : "Superseded"}</strong>}</div>
       {e.withdrawal && <div className="rb-alert">
         {e.withdrawal.date > day ? "Later retracted" : "Retracted"} on {dateLabel(e.withdrawal.date)}. Excluded from current evidence.{" "}
@@ -101,6 +88,7 @@ function Evidence({ card, day }: { card: Viewed; day: string }) {
           <strong>{labels[l.relation]} · {targets.get(l.target)}</strong>
           {l.route && <span> · {card.routes.find(r => r.id === l.route)?.name}</span>}
           <p>{l.reason}</p>
+          {l.bridge && <p className="rb-caption"><strong>Where the comparison changes</strong> · {l.bridge.gaps.map(words).join(", ")}. {l.bridge.warrant}</p>}
         </div>)}
       </details>
       <div className="rb-source"><SourceLink citation={e.source} label={e.title} />
@@ -113,7 +101,8 @@ function Evidence({ card, day }: { card: Viewed; day: string }) {
 export function Board({ edition, id, params }: { edition: Edition; id: string; params: URLSearchParams }) {
   const day = dayFor(params.get("on"), edition.asOf);
   const on = day === edition.asOf ? undefined : day;
-  const ranking = params.get("view") === "authors";
+  const view = researchView(edition, id, params);
+  const ranking = view === "authors";
   const filters = {
     q: params.get("q") ?? "", author: params.get("author") ?? "",
     kind: params.get("kind") ?? "", topic: params.get("topic") ?? "",
@@ -133,9 +122,10 @@ export function Board({ edition, id, params }: { edition: Edition; id: string; p
     const visibleBottom = Math.min(bounds.bottom, window.innerHeight);
     if (row.bottom > visibleBottom || row.top < bounds.top) el.scrollTop += row.top - bounds.top - 6;
   }, [selected?.id, ranking, day, filters.author, filters.kind, filters.topic, filters.q]);
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
   const link = (id: string) => buildUrl("research", id, { ...filters, on });
   const change = (values: Partial<typeof filters>, replace = false) => navigate(
-    buildUrl("research", "", { ...filters, ...values, on }), replace,
+    buildUrl("research", "", { view: "questions", ...filters, ...values, on }), replace,
   );
   const at = (d?: string) => navigate(buildUrl("research", id, {
     ...Object.fromEntries(params), on: d && d < edition.asOf ? d : undefined,
@@ -145,21 +135,30 @@ export function Board({ edition, id, params }: { edition: Edition; id: string; p
   const before = events.filter(d => d < day).at(-1);
   const after = events.find(d => d > day) ?? (on && edition.asOf);
   const related = selected?.related.flatMap(key => cards.filter(c => c.id === key)) ?? [];
+  const theme = !on && selected ? edition.analysis?.themes.find(t => t.cases.includes(selected.id)) : undefined;
+  const questions = buildUrl("research", "", { view: "questions", on });
   return <div className="rb">
     <div className="rb-top"><div><h1>Bets &amp; hypotheses</h1>
-      <p>Track public predictions against new evidence. For research only.</p></div>
-      <div className="rb-switch">
-        <a aria-current={!ranking ? "page" : undefined} href={buildUrl("research", "", { on })}><BookOpen size={16} />Questions</a>
-        <a aria-current={ranking ? "page" : undefined} href={buildUrl("research", "", { view: "authors", on })}><Trophy size={16} />Leaderboard</a>
+      <p>Public arguments, evidence and uncertainty. For research only.</p></div>
+      <div className="rb-switch" role="navigation" aria-label="Research views">
+        {edition.analysis && <a aria-current={view === "themes" ? "page" : undefined} href={themeUrl()}><Layers size={16} />Themes</a>}
+        <a aria-current={view === "questions" ? "page" : undefined} href={questions}><BookOpen size={16} />Questions</a>
+        {edition.analysis && <a aria-current={view === "forecasts" ? "page" : undefined} href={buildUrl("research", "", { view: "forecasts" })}><ChartNoAxesColumn size={16} />Forecasts</a>}
+        <a aria-current={ranking ? "page" : undefined} href={buildUrl("research", "", { view: "authors", on })}><Trophy size={16} />{edition.analysis ? "Authors" : "Leaderboard"}</a>
       </div>
     </div>
+    {edition.analysis && (view === "themes" || view === "forecasts") ?
+      <Themes edition={edition} analysis={edition.analysis} id={id} params={params} showForecasts={view === "forecasts"} /> : <>
     <div className="rb-tools">
       <span>{cards.filter(c => c.kind === "bet").length} bets · {cards.filter(c => c.kind === "hypothesis").length} hypotheses · {people.length} authors</span>
       <div className="rb-date"><label>Sources as of <input type="date" value={day} max={edition.asOf}
         onChange={e => { if (e.target.value) at(e.target.value); }} /></label>
         <button disabled={!on} onClick={() => at()}>Latest</button></div>
     </div>
-    {ranking ? <Authors people={people} day={on} /> : <div className="rb-grid">
+    {ranking ? <>
+      {!on && edition.analysis && <AuthorRecord edition={edition} analysis={edition.analysis} author={filters.author} />}
+      <Authors people={people} day={on} />
+    </> : <div className="rb-grid">
       <aside aria-label="Find questions">
         <div className={"rb-filters" + (expanded ? " rb-expanded" : "")}>
           <button type="button" className="rb-mobile rb-toggle" aria-expanded={expanded} aria-controls="research-search"
@@ -184,7 +183,7 @@ export function Board({ edition, id, params }: { edition: Edition; id: string; p
             </select>
           </div>
           <div className="rb-line"><span className="rb-caption" role="status"><ListFilter size={14} /> {results.length} {results.length === 1 ? "question" : "questions"}</span>
-            {Object.values(filters).some(Boolean) && <a href={buildUrl("research", "", { on })}><X size={14} />Clear filters</a>}</div>
+            {Object.values(filters).some(Boolean) && <a href={questions}><X size={14} />Clear filters</a>}</div>
           <select className="rb-mobile rb-pick" aria-label="Choose a question" value={selected?.id ?? ""}
             onChange={e => { expand(false); navigate(link(e.target.value)); }}>
             {!selected && <option value="">Choose a question</option>}
@@ -207,6 +206,11 @@ export function Board({ edition, id, params }: { edition: Edition; id: string; p
           </div>
         </div>
         <h2>{selected.question}</h2><p className="rb-scope">{selected.scope}</p>
+        {theme && <div className="rt-related">
+          <a href={themeUrl(theme.id)}>Read the analysis · {theme.name} <ArrowRight size={14} /></a>
+          <a href={themeUrl(theme.id, "stress")}>Stress test</a>
+          <a href={themeUrl(theme.id, "forecasts")}>Next milestones</a>
+        </div>}
         <a className="rb-jump" href="#evidence" onClick={e => {
           e.preventDefault();
           document.getElementById("evidence")?.focus();
@@ -218,8 +222,8 @@ export function Board({ edition, id, params }: { edition: Edition; id: string; p
           {related.map(c => <a key={c.id} href={buildUrl("research", c.id, { on })}>{c.title} <ArrowRight size={14} /></a>)}
         </section>}
       </div> : <Empty><CircleHelp /><h2>{results.length ? "Question unavailable in this view" : "No matching questions"}</h2>
-        <p>Choose another question, change the date or clear the filters.</p><a href="/research">All questions at the latest date</a></Empty>}
-    </div>}
+        <p>Choose another question, change the date or clear the filters.</p><a href="/research?view=questions">All questions at the latest date</a></Empty>}
+    </div>}</>}
   </div>;
 }
 

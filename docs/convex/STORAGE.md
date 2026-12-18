@@ -172,6 +172,10 @@ The editorial and fictional books have separate sequences and source captures.
 The separate `researchReleases` table stores one reviewed public document at `by_slot("current")`.
 [The board query](../../packages/convex-mirror/convex/researchBoard.js) reads only this document.
 Only an internal mutation can replace or withdraw it. Production does not need either private book.
+The internal `researchForecasts` table pins each editorial forecast at `by_key(key)`. It records
+the canonical terms including the theme, the first publication timestamp and an optional
+subsequent decision. Withdrawing the current release leaves the pinned terms intact. This table
+has no public reader. The Explorer receives the reviewed forecasts inside the release.
 
 ## Access scopes
 

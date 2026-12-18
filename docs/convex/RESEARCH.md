@@ -1,10 +1,27 @@
 # Bets and hypotheses
 
 The [Explorer research board](https://onco.jlast.io/research) tracks editorial bets and attributed
-hypotheses. It shows named authors, paraphrases, original links, claims, evidence and limitations.
-Filter by author, topic or kind. Select a date to reconstruct what the sources showed then.
-Later retractions stay visible as warnings. The [leaderboard](https://onco.jlast.io/research?view=authors)
-shows how many statements each author made and ranks only independently resolved forecasts.
+hypotheses. The landing page groups related questions into themes. Each analysis explains
+the strongest case, an alternative explanation, what would change the assessment and the
+limits of the search. Its numbered references open source details and original links.
+
+- **Timeline** compares two dated events and reconstructs a question at selected publication
+  dates. The headline and annotations reflect the latest review. Later retractions stay flagged.
+- **Evidence** keeps reports of one study, transaction or dataset together. Open a report to
+  see which claim it addresses and why the comparison may be indirect. A registration can
+  establish the study design without establishing a treatment effect.
+- **Stress test** traces the effect of a failed assumption on the steps that require it.
+  Separately, withholding a source group replays all linked questions without any of that
+  group's readings, including updates that rely on the omitted evidence. Removing a group
+  can reduce the evidence without changing the category. Neither exercise edits the journal.
+- **Trial audit**, when present, counts distinct registry records under a stated definition.
+  A recruiting-only filter and a sponsor exclusion show how the denominator changes.
+- [Forecasts](https://onco.jlast.io/research?view=forecasts) lists OnCo’s estimates for
+  future public events. The [author histories](https://onco.jlast.io/research?view=authors)
+  compare evidence at publication with the latest review. Only a speaker’s own attributable
+  forecasts with independently reviewed outcomes can earn a leaderboard rank.
+- [Questions](https://onco.jlast.io/research?view=questions) retains the full set of bets and
+  hypotheses. Earlier links with a question, filter or date still open the question reader.
 
 Production Convex holds a reviewed release in its own table. A separate anonymous **local Convex**
 deployment holds the full editorial journal, original captures and a fictional practice book.
@@ -105,7 +122,22 @@ the public order. Select each author separately when several statements share on
 For each author's correction or withdrawal, put an approved paraphrase under that author's
 `revisions` map keyed by update ID. Preparation refuses to omit a correction or copy a review note.
 
-1. Run `bun run research prepare "$review_dir/selection.json" "$review_dir/release.json"`.
+To include an analysis, prepare a separate [analysis input](../../src/lib/reasoning/research-analysis.ts)
+outside Git. Each theme selects its question IDs and names the sources for its sections,
+comparisons, assumptions, author assessments, forecasts and milestones. References use
+the public observation or statement ID. Append `-revision-1`, `-revision-2` and so on for
+author updates, or `-withdrawal` for a publisher's notice. A claim of an author update
+requires that author's own revision. List prerequisites before the steps that use them.
+An early call requires later evidence. Readers can inspect the reasoning behind the label.
+
+For an optional trial roster, keep the pinned registry response and filing covers under
+`artifacts/<sha256>` next to the analysis input. [The roster check](../../packages/convex-mirror/src/research-roster.ts)
+verifies the referenced captures, distinct IDs, dates, status, actual start, lead sponsor,
+intervention and results postings. Editors check which indications and issuers belong,
+including the limits of name matching. Live links can change after review.
+
+1. Run `bun run research prepare "$review_dir/selection.json" "$review_dir/release.json" "$review_dir/analysis.json"`.
+   Omit the last argument for a questions-only release on a board without pinned forecasts.
    This verifies the journal before and after the read, then writes a new file containing a hash
    and canonical JSON. Inspect the complete payload, including every linked study, attribution,
    limitation and original URL. Check the public wording against original sources. The automatic
@@ -118,7 +150,8 @@ For each author's correction or withdrawal, put an approved paraphrase under tha
 3. Confirm the public query matches the reviewed JSON and digest, then check the Explorer's
    question, author, date and leaderboard links. Repeating the same publish should report no
    change. To withdraw the board, call the internal `researchBoard:unpublish` with the current
-   `expected` hash. To restore a previous release, republish the retained, reviewed file.
+   `expected` hash. To restore the board, republish a reviewed file consistent with the pinned
+   terms and decisions. Withdrawing the document leaves the forecast ledger intact.
 
 The [public query](../../packages/convex-mirror/convex/researchBoard.js) reads a single bounded
 document and accepts no filters or journal selectors. The [release schema](../../src/lib/reasoning/research-release.ts)
@@ -126,7 +159,23 @@ checks the allowed fields, source URL shape and dates. The [builder](../../packa
 replays each change date with the same rules as the private reader. The payload is capped at
 750,000 UTF-8 bytes. Clinical editions, catalogue sync and the fictional demo are separate.
 
-## What a score means
+## OnCo forecasts
+
+The first publication of an editorial forecast must fall on its issue date in UTC.
+The internal mutation records its theme, exact wording, evidence references, rationale,
+event probability, resolver, deadline and rules for yes, no and unresolved. Preserve those
+fields in later editions. The board cannot drop an issued forecast during a replacement.
+Publication is conditional on the current release hash. The forecast pins and the public
+document change in the same transaction.
+
+After the window closes, an editor can append one decision with a reason, review date and
+subsequent primary source. Check the source against the stated rules. A missing report can
+mean no or unresolved, depending on those rules. The decision becomes fixed at publication.
+The Brier score is the mean squared difference between the published probability as a fraction
+and the observed outcome (one for yes, zero for no). Unresolved and open calls are omitted.
+There is no scheduled source collection, evaluation, reforecasting or publication.
+
+## Author scoring
 
 A score requires an original, asserted prediction admitted before its explicit deadline. Phase 0
 accepts a narrow numeric contract with a quoted comparison, threshold and unit, an ISO day in the

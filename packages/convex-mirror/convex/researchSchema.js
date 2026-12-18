@@ -12,4 +12,8 @@ export const researchTables = {
   }).index("by_sequence", ["book", "seq"]),
   researchReleases: defineTable({ slot: v.literal("current"), hash: v.string(), json: v.string() })
     .index("by_slot", ["slot"]),
+  // Publication pins the first editorial terms, independently of the replaceable public view.
+  researchForecasts: defineTable({
+    key: v.string(), contract: v.string(), publishedAt: v.string(), decision: v.optional(v.string()),
+  }).index("by_key", ["key"]),
 };

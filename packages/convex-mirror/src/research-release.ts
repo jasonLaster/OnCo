@@ -1,8 +1,9 @@
 
 import { z } from "zod";
 import { checkResearchBook, validateResearch } from "../../../src/lib/reasoning/research-admission";
-import { researchAsOf, type ResearchView } from "../../../src/lib/reasoning/research";
+import { researchAsOf, type ResearchView, type Standing } from "../../../src/lib/reasoning/research";
 import { type ResearchRelease, ResearchReleaseSchema, releaseDay } from "../../../src/lib/reasoning/research-release";
+import { AnalysisSchema } from "../../../src/lib/reasoning/research-analysis";
 import { sourceOf, type Hypothesis, type Observation, type ResearchRow, type ResearchSource } from "../../../src/lib/reasoning/research-schema";
 
 const planSchema = z.record(z.string().startsWith("research:"), z.strictObject({
@@ -13,7 +14,9 @@ const planSchema = z.record(z.string().startsWith("research:"), z.strictObject({
 const short = (id: string) => id.replace(/^research:/, "");
 const dimensions = { technical: "Feasibility", "clinical-efficacy": "Clinical benefit", "clinical-safety": "Safety",
   "manufacturing-access": "Access & production", "commercial-adoption": "Commercial backing" };
-const cite = (s: ResearchSource) => ({ url: s.url, date: releaseDay(s.published), publisher: s.publisher, access: s.access });
+const cite = (s: ResearchSource) => ({ url: s.url, date: releaseDay(s.published), publisher: s.publisher, access: s.access,
+  ...(s.published && s.published.length < 10 && { period: s.published }),
+});
 type Card = ResearchRelease["cards"][number];
 
 function describe(o: Observation) {
@@ -23,6 +26,22 @@ function describe(o: Observation) {
   if (d.kind === "capital") return "Commercial agreement · " + d.status;
   if (d.kind === "search") return "Search coverage";
   return d.kind;
+}
+
+// Only these comparison fields belong to the public analysis. In particular, an
+// editor's literal search query and private source locators stay in the journal.
+function frame({ design: d }: Observation): NonNullable<Card["evidence"][number]["frame"]> {
+  switch (d.kind) {
+    case "clinical": return { kind: d.kind, scope: d.population, measure: d.endpoint, followUp: d.followUp,
+      ...(d.comparator && { comparison: d.comparator }) };
+    case "benchmark": return { kind: d.kind, scope: d.evaluation, comparison: d.comparator, measure: d.metric };
+    case "preclinical": return { kind: d.kind, scope: d.model, measure: d.readout };
+    case "inventory": return { kind: d.kind, scope: d.universe };
+    case "regulatory": return { kind: d.kind, scope: d.authority, measure: d.decision };
+    case "capital": return { kind: d.kind, scope: d.parties };
+    case "manufacturing": return { kind: d.kind, scope: d.population, measure: d.method };
+    case "search": return { kind: d.kind, scope: "Search coverage · " + d.coverage };
+  }
 }
 
 function paraphrase(h: Hypothesis, view: ResearchView, revisions: Record<string, string> = {}): Card["statements"][number] {
@@ -38,15 +57,17 @@ function paraphrase(h: Hypothesis, view: ResearchView, revisions: Record<string,
     id: short(h.id), author: speaker.name, authorId: speaker.id, ...(reportedBy && { reportedBy: reportedBy.name }),
     source: cite(source), summary: h.statement, modality: h.modality, form: h.speechAct,
     scoring: h.scorability, test: h.test, watch: h.trigger,
-    claims: h.claims.map(c => ({ id: short(c.id), role: c.role, text: c.statement })),
+    claims: h.claims.map(c => ({ id: short(c.id), role: c.role, text: c.statement,
+      ...(c.premises?.length && { needs: c.premises.map(short) }) })),
     revisions: updates,
   };
 }
 
 /** Include only explicitly selected roots and evidence connected to them. Related links in
  * the private plan use root IDs. A newly admitted statement never joins the release by default. */
-export function prepareRelease(rows: ResearchRow[], input: unknown, asOf: string): ResearchRelease {
+export function prepareRelease(rows: ResearchRow[], input: unknown, asOf: string, analysis?: unknown): ResearchRelease {
   const plan = planSchema.parse(input);
+  const included = new Set(analysis === undefined ? [] : AnalysisSchema.parse(analysis).themes.flatMap(t => t.cases));
   const nodes = validateResearch(rows);
   for (const node of nodes) checkResearchBook(node, "editorial");
   const latest = researchAsOf(rows, asOf, "public");
@@ -62,6 +83,21 @@ export function prepareRelease(rows: ResearchRow[], input: unknown, asOf: string
   function replay(day: string) {
     if (!history.has(day)) history.set(day, researchAsOf(rows, day, "public"));
     return history.get(day)!;
+  }
+  // Reuse the actual graph replay. Removing all readings of one study also removes
+  // objections based on them. A second report from the same cohort cannot rescue it.
+  const omissions = new Map<string, Map<string, Standing>>();
+  function without(family: string) {
+    let map = omissions.get(family);
+    if (!map) {
+      map = new Map();
+      const v = researchAsOf(rows.filter(r => r.node.kind !== "observation" || r.node.group !== family), asOf, "public");
+      for (const h of v.statements) for (const a of h.atoms) map.set(short(a.id), a.status);
+      for (const b of v.bets) for (const r of b.routes) for (const g of r.gates)
+        map.set(short(g.id) + "-via-" + short(r.id), g.status);
+      omissions.set(family, map);
+    }
+    return map;
   }
   const cards: Card[] = [];
   for (const key of new Set(selected.map(caseId))) {
@@ -80,12 +116,13 @@ export function prepareRelease(rows: ResearchRow[], input: unknown, asOf: string
     const evidence = latest.observations.flatMap(o => {
       const lines = o.lines.filter(l => targets.has(short(l.target))).map(l => ({
         target: short(l.target), ...(l.route && { route: short(l.route) }), relation: l.relation, reason: l.reason,
+        ...(analysis && l.bridge ? { bridge: { gaps: l.bridge.gaps, warrant: l.bridge.warrant } } : {}),
       }));
       if (!lines.length) return [];
       const withdrawal = withdrawals.get(o.source.artifactSha256);
       return [{ id: short(o.id), group: o.group, source: cite(o.source), title: o.source.title,
         finding: o.finding, limitation: o.limitation, type: describe(o), lines,
-        ...(withdrawal && { withdrawal: cite(withdrawal) }) }];
+        ...(included.has(short(key)) && { frame: frame(o) }), ...(withdrawal && { withdrawal: cite(withdrawal) }) }];
     });
     const dates = new Set([
       ...statements.flatMap(s => [s.source.date, ...s.revisions.map(r => r.source.date)]),
@@ -108,18 +145,36 @@ export function prepareRelease(rows: ResearchRow[], input: unknown, asOf: string
       step.inactive = evidence.filter(e => v.inactive.has("research:" + e.id)).map(e => e.id);
       if (steps.at(-1)?.date !== date) steps.push(step);
     }
+    const end = steps.at(-1)!;
+    const groups = new Set(evidence.filter(e => !end.inactive.includes(e.id) && e.type !== "Search coverage").map(e => e.group));
+    const sensitivity = analysis ? Array.from(groups, group => {
+      const alternative = without(group);
+      const changes: typeof end.status = {};
+      for (const [id, current] of Object.entries(end.status)) {
+        const status = alternative.get(id);
+        if (!status) throw Error("Missing replay target " + id);
+        if (status !== current) changes[id] = status;
+      }
+      return { group, changes };
+    }) : undefined;
     cards.push({ id: short(key), title: root.title, kind: root.kind, scope: scope ?? root.scope, topic, question, statements, gates, routes,
+      ...(sensitivity && { sensitivity }),
       watch: root.kind === "bet" ? root.watch : [], evidence, history: steps, related: (related ?? []).map(id => {
         const target = selected.find(r => r.id === id);
         if (!target) throw Error("Unreleased related question");
         return short(caseId(target));
       }) });
   }
-  const release = ResearchReleaseSchema.parse({ version: 1, asOf, cards });
+  const release = ResearchReleaseSchema.parse({ version: 1, asOf, cards, ...(analysis !== undefined && { analysis }) });
   // Protect against an accidental copy of a captured quotation into a public summary.
   const prose = release.cards.flatMap(c => [c.title, c.scope, c.question, ...c.watch,
     ...c.statements.flatMap(s => [s.summary, s.watch, s.test, ...s.claims.map(a => a.text), ...s.revisions.map(r => r.summary)]),
-    ...c.evidence.flatMap(e => [e.finding, e.limitation, ...e.lines.map(l => l.reason)])]);
+    ...c.evidence.flatMap(e => [e.finding, e.limitation, ...Object.values(e.frame ?? {}),
+      ...e.lines.flatMap(l => [l.reason, l.bridge?.warrant ?? ""])])]);
+  if (release.analysis) JSON.stringify(release.analysis, (_, value) => {
+    if (typeof value === "string") prose.push(value);
+    return value;
+  });
   for (const n of nodes) {
     const s = sourceOf(n);
     if (s && s.span.length >= 30 && prose.some(p => p.includes(s.span))) throw Error("Review verbatim overlap for " + n.id);

@@ -26,9 +26,12 @@ A standalone, read-only React + Vite client for the public Convex explorer queri
 
 ## Navigating
 
-Open **Research** at [`/research`](http://127.0.0.1:4173/research) to browse bets and hypotheses,
-check the original sources and replay the evidence by date. The [author leaderboard](http://127.0.0.1:4173/research?view=authors)
-lists unranked statements separately from scored outcomes. The board subscribes only to
+Open **Research** at [`/research`](http://127.0.0.1:4173/research) for the current themes.
+Compare dated results, open numbered sources, challenge a premise or remove a study and
+its follow-ups. [Questions](http://127.0.0.1:4173/research?view=questions) replays individual
+bets and hypotheses. [Forecasts](http://127.0.0.1:4173/research?view=forecasts) contains OnCo’s
+own estimates. [Authors](http://127.0.0.1:4173/research?view=authors) separates the history
+of each argument from the scores of eligible forecasts. The board subscribes only to
 `researchBoard:current` on `VITE_CONVEX_URL`. See [research publication](../../docs/convex/RESEARCH.md)
 for the public fields and private journal boundary.
 

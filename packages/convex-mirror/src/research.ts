@@ -103,7 +103,7 @@ async function ingest(book: Book, { rows, artifacts }: Awaited<ReturnType<typeof
 }
 
 async function main() {
-  const [action, file, catalogue] = process.argv.slice(2);
+  const [action, file, catalogue, analysis] = process.argv.slice(2);
   if (action === "sandbox") return ingest("sandbox", await sandbox(), false);
   if ((action === "check" || action === "import") && file && catalogue) {
     return ingest("editorial", await load(file, catalogue), action === "check");
@@ -117,11 +117,22 @@ async function main() {
     const rows = await read<ResearchRow[]>("read", "editorial");
     const after = await read<{ sha256: string }>("verify", "editorial");
     if (before.sha256 !== after.sha256) throw Error("Journal changed during review");
-    const edition = prepareRelease(rows, JSON.parse(readFileSync(file, "utf8")), new Date().toISOString().slice(0, 10));
+    if (analysis) outsideRepo(realpathSync(analysis));
+    const edition = prepareRelease(rows, JSON.parse(readFileSync(file, "utf8")), new Date().toISOString().slice(0, 10),
+      analysis ? JSON.parse(readFileSync(analysis, "utf8")) : undefined);
+    if (analysis) {
+      const { checkRoster } = await import("./research-roster");
+      await checkRoster(edition, rows, hash => {
+        const artifact = realpathSync(join(dirname(analysis), "artifacts", hash));
+        outsideRepo(artifact);
+        return readFileSync(artifact);
+      });
+    }
     const json = canonical(edition);
     const hash = await researchDigest(json);
     writeFileSync(catalogue, JSON.stringify({ hash, json }), { mode: 0o600, flag: "wx" });
-    return { questions: edition.cards.length, hash, bytes: Buffer.byteLength(json), journal: after.sha256 };
+    return { questions: edition.cards.length, themes: edition.analysis?.themes.length,
+      hash, bytes: Buffer.byteLength(json), journal: after.sha256 };
   }
   if (action === "report" && file?.endsWith(".html")) {
     outsideRepo(file);
@@ -130,7 +141,7 @@ async function main() {
     writeFileSync(file, result, { mode: 0o600, flag: "wx" });
     return { file, bytes: Buffer.byteLength(result) };
   }
-  throw Error("Usage: bun run research [check FILE REFS | import FILE REFS | sandbox | verify | report NEW.html | prepare PLAN NEW.json]");
+  throw Error("Usage: bun run research [check FILE REFS | import FILE REFS | sandbox | verify | report NEW.html | prepare PLAN NEW.json [ANALYSIS.json]]");
 }
 
 if (import.meta.main) console.log(JSON.stringify(await main(), null, 2));

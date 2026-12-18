@@ -12,19 +12,23 @@ const { outputFiles } = await build({
       export * as board from "./researchBoard.js";
       export { sandbox } from "../src/research-sandbox.ts";
       export { prepareRelease } from "../src/research-release.ts";
+      export { checkRoster } from "../src/research-roster.ts";
       export { canonical, sha256 } from "./lib/canonical.js";`,
     resolveDir: fileURLToPath(new URL("../convex", import.meta.url)),
   },
   bundle: true, format: "esm", platform: "neutral", mainFields: ["module", "main"], target: "es2022", write: false,
 });
-const { research, sandbox, board, prepareRelease, canonical, sha256 } = await import(
+const { research, sandbox, board, prepareRelease, checkRoster, canonical, sha256 } = await import(
   "data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"),
 );
 
 function memory() {
-  const tables = { researchJournal: [], researchArtifacts: [], researchReleases: [] };
+  const tables = { researchJournal: [], researchArtifacts: [], researchReleases: [], researchForecasts: [] };
   const db = {
     insert: (table, doc) => tables[table].push({ ...doc, _id: table + tables[table].length }),
+    patch(id, patch) {
+      Object.assign(tables.researchForecasts.find(row => row._id === id), patch);
+    },
     replace(id, doc) {
       assert.equal(id, tables.researchReleases[0]._id);
       tables.researchReleases[0] = { ...doc, _id: id };
@@ -35,7 +39,8 @@ function memory() {
     },
     query: table => ({
       withIndex(index, where) {
-        assert.equal(index, { researchJournal: "by_sequence", researchArtifacts: "by_hash", researchReleases: "by_slot" }[table]);
+        assert.equal(index, { researchJournal: "by_sequence", researchArtifacts: "by_hash",
+          researchReleases: "by_slot", researchForecasts: "by_key" }[table]);
         let matches = tables[table];
         const q = { eq(k, v) { matches = matches.filter(row => row[k] === v); return q; } };
         where(q);
@@ -177,4 +182,152 @@ test("a later author qualification needs a separately approved paraphrase", () =
   const release = prepareRelease(rows, { [id]: choice }, "2026-02-02");
   assert.equal(release.cards[0].statements[0].revisions[0].summary, "Scope clarified");
   assert.doesNotMatch(JSON.stringify(release), /Private review note|Revised forecast/);
+});
+
+function analysis() {
+  const [c] = edition().cards;
+  const author = c.statements[0].id;
+  const item = c.evidence[0].id;
+  const refs = [item];
+  return { themes: [{
+    id: "books", name: "Fictional library", cases: [c.id], stance: "mixed",
+    headline: "More books", lead: "A larger collection is possible.",
+    caseFor: { text: "Count of books", refs }, rival: { text: "Count of readers", refs },
+    search: { text: "Checked for loans", refs }, verdict: { text: "More books alone do not settle this", refs },
+    authors: [{ statement: author, reading: "early", before: "Past release", after: "Next release", refs }],
+    events: [{ ref: author, kind: "voice", change: "A prediction" }, { ref: item, kind: "for", change: "A release" }],
+    comparison: { earlier: { ref: author, text: "Expected growth" }, later: { ref: item, text: "More books" },
+      conclusion: { text: "Growth confirmed", refs } },
+    assumptions: [
+      { id: "supply", name: "Supply", status: "supported", needs: [], why: "Register", consequence: "Fewer books", refs },
+      { id: "loans", name: "Loans", status: "open", needs: ["supply"], why: "Books", consequence: "Less circulation", refs },
+    ],
+    forecasts: [{ id: "books-call", question: "Will loans rise?", why: "More books", probability: 65,
+      issued: "2026-02-02", by: "2026-03-05", resolver: "Library report", url: "https://library.example.org/loans",
+      refs, yes: "More loans", no: "Same or fewer loans", unresolved: "Report unavailable" }],
+    milestones: [{ event: "Spring loans", ref: item, up: "More", down: "Fewer" }],
+  }] };
+}
+const prepare = (input = analysis(), date = "2026-02-02") => prepareRelease(fixtures, selected, date, input);
+
+test("source removal recalculates the selected claims and keeps author and editorial predictions separate", () => {
+  const release = prepare();
+  const [c] = release.cards;
+  const claim = c.statements[0].claims[0].id;
+  assert.equal(c.history.at(-1).status[claim], "supported");
+  assert.deepEqual(c.sensitivity, [{ group: c.evidence[0].group, changes: { [claim]: "untested" } }]);
+  assert.deepEqual(c.evidence[0].frame, { kind: "inventory", scope: "Library" });
+  assert.equal(edition().cards[0].evidence[0].frame, undefined);
+  assert.deepEqual(c.history.at(-1).forecasts, { [c.statements[0].id]: "met" });
+  assert.doesNotMatch(JSON.stringify(release), /Kestrel|Heron|exact source span|spanSha256|artifactSha256|knownAt|verifier/);
+});
+
+test("only reviewed sources can support an analysis, author update, forecast or timeline event", () => {
+  function reject(edit, match) {
+    const input = analysis();
+    edit(input.themes[0]);
+    assert.throws(() => prepare(input), match);
+  }
+  reject(t => t.verdict.refs = ["hidden"], /outside selected/);
+  reject(t => t.authors[0].reading = "updated", /own revision/);
+  reject(t => t.authors[0].refs = [t.authors[0].statement], /subsequent/);
+  reject(t => t.events[0].kind = "for", /mislabels/);
+  reject(t => t.comparison.later.ref = t.comparison.earlier.ref, /ordered timeline/);
+  reject(t => t.comparison.conclusion.refs = ["private"], /selected sources/);
+  reject(t => t.authors[0].statement = "unknown", /Unknown author/);
+  reject(t => t.events.push(t.events[0]), /Duplicate timeline/);
+  reject(t => t.assumptions[0].needs = ["loans"], /forward assumption/);
+  reject(t => t.forecasts.push(t.forecasts[0]), /Duplicate editorial/);
+  reject(t => t.forecasts[0].issued = "2026-01-20", /hindsight/);
+  reject(t => t.forecasts[0].probability = 100, /100|99/);
+  reject(t => t.forecasts[0].by = t.forecasts[0].issued, /invalid dates/);
+  reject(t => t.forecasts[0].unresolved = t.forecasts[0].no, /distinct/);
+  reject(t => t.caseFor.span = "private", /span/);
+  reject(t => t.lead = fixtures[0].node.attribution.source.span, /verbatim/);
+  for (const url of ["https://library.example.org/?%74oken=private", "https://library.local", "https://127.0.0.1",
+    "https://library.example.org/#access_token=secret", "not a URL"]) {
+    reject(t => t.forecasts[0].url = url, /Invalid/);
+  }
+});
+
+test("a later edition may append a dated decision but cannot drop or rewrite the issued terms", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-02-02T18:00:00Z") });
+  const ctx = memory();
+  const publish = async (release, expected = null) => {
+    const json = canonical(release);
+    return board.publish._handler(ctx, { json, hash: await sha256(json), expected });
+  };
+  const base = prepare();
+  const past = structuredClone(base);
+  past.analysis.themes[0].forecasts[0].issued = "2026-02-01";
+  await assert.rejects(publish(past), /today/);
+  const first = await publish(base);
+  assert.equal((await publish(base)).changed, false);
+  assert.equal(ctx.tables.researchForecasts.length, 1);
+  await assert.rejects(publish(edition(), first.hash), /disappear/);
+  for (const edit of [{ probability: 66 }, { by: "2026-04-01" }, { why: "Rewritten" }, { yes: "Any loans" }]) {
+    const changed = structuredClone(base);
+    Object.assign(changed.analysis.themes[0].forecasts[0], edit);
+    await assert.rejects(publish(changed, first.hash), /immutable/);
+  }
+  const outcome = analysis();
+  const f = outcome.themes[0].forecasts[0];
+  const source = { url: f.url, publisher: "Library", access: "full-primary", date: "2026-03-06" };
+  f.decision = { source, reviewed: "2026-03-08", reason: "Loans rose", result: "yes" };
+  assert.throws(() => prepare(outcome), /Decision/);
+  for (const bad of [{ reviewed: "2026-03-04" }, { source: { ...source, date: "2026-01-01" } },
+    { source: { ...source, access: "preview-excerpt" } }, { source: { ...source, date: "2026-03-09" } }]) {
+    const invalid = structuredClone(outcome);
+    Object.assign(invalid.themes[0].forecasts[0].decision, bad);
+    assert.throws(() => prepare(invalid, "2026-03-10"), /Decision/);
+  }
+  t.mock.timers.setTime(Date.parse("2026-03-10T17:00:00Z"));
+  const resolved = prepare(outcome, "2026-03-10");
+  const second = await publish(resolved, first.hash);
+  assert.deepEqual(JSON.parse(ctx.tables.researchForecasts[0].decision), f.decision);
+  assert.equal((await board.current._handler(ctx, {})).hash, second.hash);
+  await assert.rejects(publish(base, second.hash), /backdate/);
+  f.decision.result = "no";
+  await assert.rejects(publish(prepare(outcome, "2026-03-10"), second.hash), /immutable/);
+  await board.unpublish._handler(ctx, { expected: second.hash });
+  await assert.rejects(publish(base), /immutable/);
+  assert.equal((await publish(resolved)).hash, second.hash);
+});
+
+test("registry rows have to match the frozen registry entry, issuer evidence and pinned bytes", async () => {
+  const day = "2026-01-03";
+  const nct = "NCT00000001";
+  const trial = { identificationModule: { nctId: nct },
+    statusModule: { overallStatus: "RECRUITING", studyFirstPostDateStruct: { date: day }, lastUpdatePostDateStruct: { date: day },
+      startDateStruct: { date: day, type: "ACTUAL" }, completionDateStruct: { date: "2027-01" } },
+    sponsorCollaboratorsModule: { leadSponsor: { name: "Test Co" } }, designModule: { studyType: "INTERVENTIONAL" },
+    conditionsModule: { conditions: ["Test"] }, armsInterventionsModule: { interventions: [{ name: "Product" }] } };
+  const record = { nct, date: day, sponsor: "test", product: "Product", enrolling: true };
+  const roster = { theme: "books", asOf: "2026-01-08", ref: "snapshot",
+    issuers: [{ id: "test", name: "Test", lead: "Test Co", filing: "listing" }], rows: [record] };
+  const release = { analysis: { roster } };
+  async function captures(count = 1, cover = "TEST on NASDAQ") {
+    const store = new Map();
+    const inputs = [];
+    for (const [id, span] of [["snapshot", JSON.stringify({ totalCount: count, studies: [{ protocolSection: trial }] })],
+      ["listing", cover]]) {
+      const hash = await sha256(span);
+      store.set(hash, new TextEncoder().encode(span));
+      inputs.push({ node: { id: "research:" + id, kind: "observation", source: { url: "https://registry.example.org/" + id,
+        artifactSha256: hash, spanSha256: hash, method: "verbatim", span } } });
+    }
+    return () => checkRoster(release, inputs, hash => store.get(hash));
+  }
+  const check = await captures();
+  await check();
+  for (const change of [{ product: "Other" }, { nct: "NCT00000002" }, { date: "2026-01-04" }, { enrolling: false },
+    { sponsor: "other" }, { firstResult: day }]) {
+    roster.rows = [{ ...record, ...change }];
+    await assert.rejects(check(), /Unverified trial/);
+  }
+  roster.rows = [record];
+  await assert.rejects((await captures(2))(), /Incomplete registry/);
+  await assert.rejects((await captures(1, "TEST"))(), /Listing mismatch/);
+  trial.statusModule.startDateStruct.type = "ESTIMATED";
+  await assert.rejects((await captures())(), /Unverified trial/);
 });

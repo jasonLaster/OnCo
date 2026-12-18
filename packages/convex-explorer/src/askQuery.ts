@@ -1,6 +1,6 @@
 import type { ClaimDecision, ClaimRow, ClaimSearchArgs } from "./api";
 import { object, text } from "./format";
-import type { ParsedClaimFilters } from "./SmartClaimSearch";
+import type { ParsedClaimFilters } from "./smartSearchParams";
 
 /**
  * Pure helpers for the Ask page: a plain-English question goes through `aiSearch:parseClaimQuery`, and these turn

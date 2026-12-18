@@ -1,0 +1,30 @@
+{
+  "pmid": "42561994",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "177Lu-PSMA-617 with ADT plus ARPI": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "177Lu-PSMA-617 arm",
+      "evidence": "Patients were randomly assigned 1:1 to open-label, intravenous 177Lu-PSMA-617 (7·4 GBq [200 mCi] ±10% every 6 weeks for up to six cycles) with ADT plus ARPI (177Lu-PSMA-617 arm) or ADT plus ARPI (control arm)."
+    },
+    "ADT plus ARPI": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control arm",
+      "evidence": "Patients were randomly assigned 1:1 to open-label, intravenous 177Lu-PSMA-617 (7·4 GBq [200 mCi] ±10% every 6 weeks for up to six cycles) with ADT plus ARPI (177Lu-PSMA-617 arm) or ADT plus ARPI (control arm)."
+    }
+  },
+  "endpoints": {
+    "Radiographic disease progression or death": {
+      "decision": "canonical",
+      "canonical": "rpfs",
+      "evidence": "The primary endpoint was radiographic progression-free survival (centrally assessed per Prostate Cancer Clinical Trials Working Group 3-modified RECIST 1.1 or death); secondary endpoints included safety and tolerability."
+    },
+    "Dry mouth, all grade 1 or 2": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse event was dry mouth, in 258 (46%) patients in the 177Lu-PSMA-617 arm and 21 (4%) patients in the control arm; all were grade 1 or 2 and none were serious."
+    }
+  }
+}

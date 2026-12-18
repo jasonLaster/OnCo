@@ -1,0 +1,39 @@
+{
+  "pmid": "42385760",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Trastuzumab rezetecan": {
+      "decision": "arm",
+      "record": "paper",
+      "arm": "Trastuzumab rezetecan 4.8 mg/kg",
+      "evidence": "Patients were randomly assigned (1:1; stratified by hormone receptor status and previous lines of chemotherapy for metastatic disease), using permuted blocks to intravenous trastuzumab rezetecan (4·8 mg/kg) on day 1 of each 21-day cycle"
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher treatment-related low neutrophil counts": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common (grade ≥3) treatment-related adverse events were decreased neutrophil count (77 [54%] with trastuzumab rezetecan vs 13 [9%] with the control), decreased white blood cell count (29 [20%] vs four [3%]), and decreased platelet count (15 [11%] vs two [1%]); whereas treatment-related serious adverse events occurred in 19 (13%) versus 17 (12%)."
+    },
+    "Grade 3 or higher treatment-related low white blood cell counts": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common (grade ≥3) treatment-related adverse events were decreased neutrophil count (77 [54%] with trastuzumab rezetecan vs 13 [9%] with the control), decreased white blood cell count (29 [20%] vs four [3%]), and decreased platelet count (15 [11%] vs two [1%]); whereas treatment-related serious adverse events occurred in 19 (13%) versus 17 (12%)."
+    },
+    "Grade 3 or higher treatment-related low platelet counts": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common (grade ≥3) treatment-related adverse events were decreased neutrophil count (77 [54%] with trastuzumab rezetecan vs 13 [9%] with the control), decreased white blood cell count (29 [20%] vs four [3%]), and decreased platelet count (15 [11%] vs two [1%]); whereas treatment-related serious adverse events occurred in 19 (13%) versus 17 (12%)."
+    },
+    "Fatal adverse events regardless of cause": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Two adverse events led to death (one [1%] septic shock unrelated to trastuzumab rezetecan treatment and one [1%] unknown reason related to pyrotinib plus capecitabine treatment)."
+    },
+    "Interstitial lung disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Interstitial lung disease occurred in four (3%) patients in the trastuzumab rezetecan group."
+    }
+  }
+}

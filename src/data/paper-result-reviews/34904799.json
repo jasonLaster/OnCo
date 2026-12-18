@@ -1,0 +1,40 @@
+{
+  "pmid": "34904799",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Pola-R-CHP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pola-R-CHP",
+      "evidence": "Patients 18 to 80 years of age were randomly assigned in a 1:1 ratio to receive six cycles of either pola-R-CHP or R-CHOP, plus two cycles of rituximab alone."
+    },
+    "R-CHOP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "R-CHOP",
+      "evidence": "Patients 18 to 80 years of age were randomly assigned in a 1:1 ratio to receive six cycles of either pola-R-CHP or R-CHOP, plus two cycles of rituximab alone."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "common Grade ≥3 adverse events were neutropenia (28.3% vs. 30.8%), febrile neutropenia (13.8% vs. 8.0%), and anemia (12.0% vs. 8.4%)"
+    },
+    "Grade 3 or higher febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "common Grade ≥3 adverse events were neutropenia (28.3% vs. 30.8%), febrile neutropenia (13.8% vs. 8.0%), and anemia (12.0% vs. 8.4%)"
+    },
+    "Grade 3 or higher anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "common Grade ≥3 adverse events were neutropenia (28.3% vs. 30.8%), febrile neutropenia (13.8% vs. 8.0%), and anemia (12.0% vs. 8.4%)"
+    },
+    "Grade 3 or higher infections": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "the rates of Grade ≥3 infections were comparable (15.2% vs. 12.6%)"
+    }
+  }
+}

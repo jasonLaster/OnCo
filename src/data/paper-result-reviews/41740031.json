@@ -1,0 +1,58 @@
+{
+  "pmid": "41740031",
+  "reviewedBy": "gpt-6.3-astra",
+  "endpoints": {
+    "At least one adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "During the treatment period, 76 patients (99%) had at least one adverse event and 29 (38%) had an adverse event of grade 1 or 2."
+    },
+    "A grade 1 or 2 event": {
+      "decision": "unsure",
+      "note": "The abstract counts adverse events across terms. The shorter label omits “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "A treatment-related event": {
+      "decision": "unsure",
+      "note": "The abstract counts adverse events across terms. The shorter label omits “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "A grade 1 or 2 treatment-related event": {
+      "decision": "unsure",
+      "note": "The abstract counts adverse events across terms. The shorter label omits “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "Nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%)."
+    },
+    "Vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%)."
+    },
+    "Increased blood creatinine": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%)."
+    },
+    "Fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%)."
+    },
+    "Anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events were nausea (in 58% of patients), vomiting (in 44%), an increased blood creatinine level (in 39%), fatigue (in 39%), and anemia (in 36%)."
+    },
+    "Discontinuation due to a treatment-related event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment-related adverse events occurred in 67 patients (87%) and those of grade 1 or 2 in 48 (62%); 2 patients (3%) discontinued rezatapopt because of a treatment-related adverse event."
+    },
+    "Grade 3 or higher anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia was the most common adverse event of grade 3 or higher during the treatment period, occurring in 16% of patients."
+    }
+  }
+}

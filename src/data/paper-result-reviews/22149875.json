@@ -1,0 +1,40 @@
+{
+  "pmid": "22149875",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Pertuzumab plus trastuzumab and docetaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pertuzumab group",
+      "evidence": "We randomly assigned 808 patients with HER2-positive metastatic breast cancer to receive placebo plus trastuzumab plus docetaxel (control group) or pertuzumab plus trastuzumab plus docetaxel (pertuzumab group)"
+    },
+    "Placebo plus trastuzumab and docetaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control group",
+      "evidence": "We randomly assigned 808 patients with HER2-positive metastatic breast cancer to receive placebo plus trastuzumab plus docetaxel (control group) or pertuzumab plus trastuzumab plus docetaxel (pertuzumab group)"
+    }
+  },
+  "endpoints": {
+    "Left ventricular systolic dysfunction of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Left ventricular systolic dysfunction of grade 3 or higher"
+    },
+    "Left ventricular systolic dysfunction of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Left ventricular systolic dysfunction (any grade)"
+    },
+    "Febrile neutropenia of grade 3 or higher among patients from Asia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of febrile neutropenia of grade 3 or higher among patients from Asia"
+    },
+    "Deaths due to adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "a similar number of patients died as a result of adverse events (10 [2.5%] in the control group and 8 [2.0%] in the pertuzumab group)"
+    }
+  }
+}

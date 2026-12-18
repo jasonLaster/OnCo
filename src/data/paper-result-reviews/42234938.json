@@ -1,0 +1,25 @@
+{
+  "pmid": "42234938",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Subcutaneous first": {
+      "decision": "arm",
+      "record": "paper",
+      "arm": "Subcutaneous pembrolizumab first, then intravenous",
+      "evidence": "were randomly assigned 1:1 to pembrolizumab SC 395 mg (arm A) or pembrolizumab IV 200 mg (arm B) once every 3 weeks for three cycles before crossover to the other administration route for three cycles."
+    },
+    "Intravenous first": {
+      "decision": "arm",
+      "record": "paper",
+      "arm": "Intravenous pembrolizumab first, then subcutaneous",
+      "evidence": "were randomly assigned 1:1 to pembrolizumab SC 395 mg (arm A) or pembrolizumab IV 200 mg (arm B) once every 3 weeks for three cycles before crossover to the other administration route for three cycles."
+    }
+  },
+  "endpoints": {
+    "Injection-site adverse events during subcutaneous dosing by sequence": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Injection-site AEs during SC administration cycles of the crossover period occurred in nine (13%; arm A) and 11 (16%; arm B) participants (mostly grade 1)."
+    }
+  }
+}

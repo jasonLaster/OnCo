@@ -1,0 +1,30 @@
+{
+  "pmid": "30110579",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Physician's choice of chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "standard single-agent therapy of the physician's choice",
+      "evidence": "were assigned, in a 2:1 ratio, to receive talazoparib (1 mg once daily) or standard single-agent therapy of the physician's choice (capecitabine, eribulin, gemcitabine, or vinorelbine in continuous 21-day cycles)."
+    },
+    "Talazoparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "talazoparib",
+      "evidence": "were assigned, in a 2:1 ratio, to receive talazoparib (1 mg once daily) or standard single-agent therapy of the physician's choice (capecitabine, eribulin, gemcitabine, or vinorelbine in continuous 21-day cycles)."
+    }
+  },
+  "endpoints": {
+    "Hematologic adverse events of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hematologic grade 3-4 adverse events (primarily anemia) occurred in 55% of the patients who received talazoparib and in 38% of the patients who received standard therapy; nonhematologic grade 3 adverse events occurred in 32% and 38% of the patients, respectively."
+    },
+    "Nonhematologic adverse events of grade 3": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hematologic grade 3-4 adverse events (primarily anemia) occurred in 55% of the patients who received talazoparib and in 38% of the patients who received standard therapy; nonhematologic grade 3 adverse events occurred in 32% and 38% of the patients, respectively."
+    }
+  }
+}

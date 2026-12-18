@@ -1,0 +1,38 @@
+{
+  "pmid": "42031067",
+  "reviewedBy": "gpt-6.3-astra",
+  "endpoints": {
+    "Intracranial objective response": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Among patients with measurable central nervous system (CNS) metastases (n = 43), the intracranial ORR was 55.8% (95% CI, 39.9-70.9)."
+    },
+    "Dose interruption": {
+      "decision": "unsure",
+      "note": "The abstract gives dose modification rates without specifying whether all modifications were due to adverse events."
+    },
+    "Dose reduction": {
+      "decision": "unsure",
+      "note": "The abstract gives dose modification rates without specifying whether all modifications were due to adverse events."
+    },
+    "Permanent discontinuation": {
+      "decision": "unsure",
+      "note": "The abstract gives dose modification rates without specifying whether all modifications were due to adverse events."
+    },
+    "Treatment-related central nervous system events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of CNS-related treatment-related adverse events was 12.9%, with no patients interrupting or discontinuing treatment owing to CNS toxicity."
+    },
+    "Treatment interruption due to central nervous system toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "The incidence of CNS-related treatment-related adverse events was 12.9%, with no patients interrupting or discontinuing treatment owing to CNS toxicity."
+    },
+    "Treatment discontinuation due to central nervous system toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "The incidence of CNS-related treatment-related adverse events was 12.9%, with no patients interrupting or discontinuing treatment owing to CNS toxicity."
+    }
+  }
+}

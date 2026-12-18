@@ -1,0 +1,31 @@
+{
+  "pmid": "25495490",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Tamoxifen alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "oral tamoxifen at a dose of 20 mg daily",
+      "evidence": "Women were randomly assigned to receive oral tamoxifen at a dose of 20 mg daily, tamoxifen plus ovarian suppression"
+    },
+    "Tamoxifen with ovarian suppression": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "tamoxifen plus ovarian suppression",
+      "evidence": "Women were randomly assigned to receive oral tamoxifen at a dose of 20 mg daily, tamoxifen plus ovarian suppression"
+    }
+  },
+  "endpoints": {
+    "Targeted adverse events of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Targeted adverse events of grade 3 or higher were reported"
+    },
+    "Breast cancer-free interval": {
+      "decision": "none"
+    },
+    "Early discontinuation of tamoxifen with or without switching endocrine therapy": {
+      "decision": "none"
+    }
+  }
+}

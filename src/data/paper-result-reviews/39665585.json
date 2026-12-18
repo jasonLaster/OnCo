@@ -1,0 +1,36 @@
+{
+  "pmid": "39665585",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Active monitoring": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "active monitoring",
+      "evidence": "Participants were randomized to receive active monitoring (follow-up every 6 months with breast imaging and physical examination; n = 484) or guideline-concordant care (surgery with or without radiation therapy; n = 473)."
+    },
+    "Guideline-concordant care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "guideline-concordant care",
+      "evidence": "Participants were randomized to receive active monitoring (follow-up every 6 months with breast imaging and physical examination; n = 484) or guideline-concordant care (surgery with or without radiation therapy; n = 473)."
+    }
+  },
+  "endpoints": {
+    "Cumulative risk of ipsilateral invasive breast cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The primary outcome was 2-year cumulative risk of ipsilateral invasive cancer diagnosis"
+    },
+    "Invasive cancer diagnoses": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The primary outcome was 2-year cumulative risk of ipsilateral invasive cancer diagnosis"
+    },
+    "Surgery for ductal carcinoma in situ": {
+      "decision": "none"
+    },
+    "Invasive tumour characteristics": {
+      "decision": "none"
+    }
+  }
+}

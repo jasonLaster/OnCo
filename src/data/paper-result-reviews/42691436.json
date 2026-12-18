@@ -1,0 +1,54 @@
+{
+  "pmid": "42691436",
+  "reviewedBy": "gpt-6.3-astra",
+  "endpoints": {
+    "An adverse event with a fatal outcome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Total no. of patients (%) with ≥1 AE with fatal outcome"
+    },
+    "A treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Total no. of patients (%) with ≥1 treatment-related AE"
+    },
+    "Treatment withdrawal due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Total no. of patients (%) with ≥1 AE leading to withdrawal from treatment"
+    },
+    "Treatment withdrawal due to a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Total no. of patients (%) with ≥1 treatment-related AE leading to withdrawal from treatment"
+    },
+    "A grade 3 to 5 adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Total no. of patients (%) with ≥1 grade 3–5 AE"
+    },
+    "A grade 3 to 5 treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Total no. of patients (%) with ≥1 treatment-related grade 3-5 AE"
+    },
+    "A serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Total no. of patients (%) with ≥1 serious AE"
+    },
+    "Treatment withdrawal due to a serious adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Total no. of patients (%) with ≥1 serious AE leading to withdrawal from treatment"
+    },
+    "A treatment-related serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Total no. of patients (%) with ≥1 treatment-related serious AE"
+    },
+    "Study withdrawal due to an adverse event": {
+      "decision": "none"
+    }
+  }
+}

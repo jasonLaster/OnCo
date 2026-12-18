@@ -1,0 +1,255 @@
+{
+  "pmid": "34876409",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "FoundationOne TMB ≥16 mut/Mb": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "FoundationOne TMB ≥10 and <16 mut/Mb": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "FoundationOne TMB ≥16 mut/Mb in MSI-stable or low disease": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "FoundationOne TMB ≥10 and <16 mut/Mb in MSI-stable or low disease": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "FoundationOne TMB ≥16 mut/Mb without proofreading mutations": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "FoundationOne TMB ≥10 and <16 mut/Mb without proofreading mutations": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "FoundationOne TMB ≥16 mut/Mb with proofreading mutations": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "FoundationOne TMB below 16 mut/Mb": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "Locally high TMB but below 16 mut/Mb on FoundationOne": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "Below 10 mut/Mb on FoundationOne retesting": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB"
+    },
+    "Any nonsynonymous POLE/POLD1 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "POLE/POLD1"
+    },
+    "No such mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "POLE/POLD1"
+    },
+    "Mutation detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "POLE/POLD1"
+    },
+    "Mutation not detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "POLE/POLD1"
+    }
+  },
+  "endpoints": {
+    "Median response duration": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "duration of response (DOR)"
+    },
+    "Duration of individual complete response": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "duration of response (DOR)"
+    },
+    "Median progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "progression-free survival (PFS)"
+    },
+    "Hazard of progression or death by tumour mutation burden": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "progression-free survival (PFS)"
+    },
+    "Median progression-free survival by POLE/POLD1 status": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "progression-free survival (PFS)"
+    },
+    "Median progression-free survival by tumour type": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "progression-free survival (PFS)"
+    },
+    "Median overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "overall survival (OS)"
+    },
+    "Hazard of death by tumour mutation burden": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "overall survival (OS)"
+    },
+    "Absolute difference in confirmed response by FoundationOne TMB": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Response adjusted for gender and prior lines": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Change in log odds of response per unit increase in the TMB cutoff": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Confirmed response by assay or protocol": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Absence of confirmed responses after downward TMB reclassification": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Confirmed response by PD-L1 expression": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Confirmed response by POLE/POLD1 exonuclease domain mutation status": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Responses by microsatellite status and POLE/POLD1 exonuclease domain mutation": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Confirmed response by tumour type across qualifying assays": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The preplanned primary endpoint was objective response rate (ORR) in patients with TMB ≥16 mut/Mb tumors by FoundationOne TMB testing [F1(CDx)]."
+    },
+    "Immune-modified objective response": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "An exploratory analysis showed immune-modified ORR was 21.4% (6/28) in this population"
+    },
+    "Response under the earlier immune-modified RECIST protocol": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "An exploratory analysis showed immune-modified ORR was 21.4% (6/28) in this population"
+    },
+    "Any treatment-emergent event": {
+      "decision": "unsure",
+      "note": "The article counts TEAEs across terms. These labels omit “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "Grade 3 to 5 treatment-emergent event": {
+      "decision": "unsure",
+      "note": "The article counts TEAEs across terms. These labels omit “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "Serious treatment-emergent event": {
+      "decision": "unsure",
+      "note": "The article counts TEAEs across terms. These labels omit “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "Treatment-related event": {
+      "decision": "unsure",
+      "note": "The article counts TEAEs across terms. These labels omit “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "Grade 3 or 4 related event": {
+      "decision": "unsure",
+      "note": "The article counts TEAEs across terms. These labels omit “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "Serious related event": {
+      "decision": "unsure",
+      "note": "The article counts TEAEs across terms. These labels omit “adverse”, so the checker rejects the aggregate adverse-events link."
+    },
+    "Grade 3 or 4 related hyponatraemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3–4 related TEAEs were observed in 12.4% (15/121) of patients, most commonly hyponatremia and decreased lymphocyte count (each in 2.5% of patients)"
+    },
+    "Grade 3 or 4 related decrease in lymphocyte count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3–4 related TEAEs were observed in 12.4% (15/121) of patients, most commonly hyponatremia and decreased lymphocyte count (each in 2.5% of patients)"
+    },
+    "Interruption after an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "TEAEs led to study drug interruption in 19.0% (23/121) of patients, withdrawal from study drug in 5.0% (6/121), and death in 4.1% (5/121; none related to the study drug)."
+    },
+    "Withdrawal due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TEAEs led to study drug interruption in 19.0% (23/121) of patients, withdrawal from study drug in 5.0% (6/121), and death in 4.1% (5/121; none related to the study drug)."
+    },
+    "Fatal treatment-emergent event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TEAEs led to study drug interruption in 19.0% (23/121) of patients, withdrawal from study drug in 5.0% (6/121), and death in 4.1% (5/121; none related to the study drug)."
+    },
+    "Still on treatment": {
+      "decision": "none"
+    },
+    "Still on treatment with high FoundationOne TMB": {
+      "decision": "none"
+    },
+    "Still on treatment in the lower FoundationOne band": {
+      "decision": "none"
+    },
+    "Left the study": {
+      "decision": "none"
+    },
+    "Stopped treatment but continued follow-up": {
+      "decision": "none"
+    },
+    "Progression as reason for stopping": {
+      "decision": "none"
+    },
+    "Treatment duration in months": {
+      "decision": "none"
+    },
+    "Treatment duration in cycles": {
+      "decision": "none"
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Median follow-up from first treatment": {
+      "decision": "none"
+    },
+    "Response, progression-free survival and overall survival by any nonsynonymous POLE/POLD1 mutation": {
+      "decision": "none"
+    }
+  }
+}

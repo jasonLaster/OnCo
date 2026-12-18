@@ -2,9 +2,12 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { getFunctionName } from "convex/server";
 import { describe, expect, it } from "vitest";
-import { api } from "./api";
+
+// `convex` is installed by this package, not by the repository root, whose Vitest run also collects this file.
+// The source scan below needs neither; only the function-name check does, so it is skipped when they are absent.
+const convex = await import("convex/server").catch(() => null);
+const explorerApi = convex ? (await import("./api")).api : null;
 
 const root = fileURLToPath(new URL("./", import.meta.url));
 const files = readdirSync(root, { recursive: true, withFileTypes: true })
@@ -37,10 +40,13 @@ const imports = new Set([
 ]);
 
 describe("Convex isolation", () => {
-  it("references only public explorer queries and the read-only article action", () => {
+  it.skipIf(!convex)("references only public explorer queries and the read-only article action", () => {
+    const api = explorerApi!;
     expect(Object.keys(api).sort()).toEqual([...expected, "getArticle"].sort());
     for (const ref of Object.keys(api) as (keyof typeof api)[])
-      expect(getFunctionName(api[ref])).toBe(ref === "getArticle" ? "articles:getArticle" : "explorer:" + ref);
+      expect(convex!.getFunctionName(api[ref])).toBe(
+        ref === "getArticle" ? "articles:getArticle" : "explorer:" + ref,
+      );
   });
   it("keeps every source file inside the package and free of corpus imports", () => {
     const subscriptions = new Set<string>();

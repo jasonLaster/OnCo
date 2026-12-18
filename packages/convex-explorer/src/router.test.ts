@@ -68,7 +68,14 @@ describe("URL routing", () => {
     expect(isAppPath("/claims")).toBe(true);
     expect(isAppPath("/entity/paper-123")).toBe(true);
     expect(isAppPath("/ingest")).toBe(true);
+    expect(isAppPath("/ask")).toBe(true);
     expect(isAppPath("/assets/index.js")).toBe(false);
+  });
+  it("routes a question to the Ask page and back", () => {
+    const route = parseUrl("/ask?q=Olaparib+or+capecitabine%3F");
+    expect(route.page).toBe("ask");
+    expect(route.params.get("q")).toBe("Olaparib or capecitabine?");
+    expect(buildUrl("ask", "", { q: "Olaparib or capecitabine?" })).toBe("/ask?q=Olaparib+or+capecitabine%3F");
   });
   it("decodes only once", () => expect(parseUrl("/entity/%252F").id).toBe("%2F"));
   it("survives a damaged escape", () => expect(parseUrl("/entity/bad%2").id).toBe("bad%2"));

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { EXAMPLE_QUERIES, SMART_SEARCH_CSS, filtersToUrlParams, sourceBadge } from "./SmartClaimSearch";
+import { EXAMPLE_QUERIES, SMART_SEARCH_CSS, filtersToUrlParams, sourceBadge } from "./smartSearchParams";
+
+// The component needs `convex/react`, which only this package installs; the repository's root Vitest run does
+// not, so that one check is skipped there and runs in the package's own `bun run test`.
+const component = await import("./SmartClaimSearch").catch(() => null);
 
 describe("filtersToUrlParams", () => {
   it("maps every filter to the Claims page's URL params", () => {
@@ -99,8 +103,9 @@ describe("component constants", () => {
   it("keeps the injected CSS free of url() and @import", () => {
     expect(SMART_SEARCH_CSS).not.toMatch(/@import|url\s*\(/);
   });
-  it("exports the component", async () => {
-    const mod = await import("./SmartClaimSearch");
-    expect(mod.SmartClaimSearch).toBeTypeOf("function");
+  it.skipIf(!component)("exports the component and re-exports the pure helpers", () => {
+    expect(component!.SmartClaimSearch).toBeTypeOf("function");
+    expect(component!.useClaimQueryParser).toBeTypeOf("function");
+    expect(component!.filtersToUrlParams).toBe(filtersToUrlParams);
   });
 });

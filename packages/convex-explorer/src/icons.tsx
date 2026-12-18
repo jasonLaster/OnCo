@@ -87,6 +87,26 @@ export const PresetPairIcon = () => (
   </Icon>
 );
 
+export const TransferIcon = () => (
+  <Icon>
+    <circle cx="5" cy="12" r="2.5" />
+    <circle cx="19" cy="12" r="2.5" />
+    <path d="M7.5 12c2.5-4 6.5-4 9 0" />
+    <path d="M14.5 9.2l2 2.8-3.2.6" />
+  </Icon>
+);
+export const QuickViewIcon = () => (
+  <Icon>
+    <path d="M7 4h10v16l-5-3.5L7 20z" />
+  </Icon>
+);
+export const SparkleIcon = () => (
+  <Icon>
+    <path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8L11 3z" />
+    <path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15z" />
+  </Icon>
+);
+
 export const FACET_ICONS: Record<string, () => ReactNode> = {
   cancer: () => (
     <Icon small>

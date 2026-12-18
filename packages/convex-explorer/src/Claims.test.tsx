@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { annotationsFor, preferred } from "./annotations";
-import { ClaimCard, COMPOSED_NOTE, bridgeAnchor } from "./Claims";
+import { ClaimCard, COMPOSED_NOTE, ComposedEstimates, TransferabilityBridge, bridgeAnchor } from "./Claims";
 import type { ClaimCompositionSummary, ClaimFacets, ClaimRow } from "./api";
 
 const facets: ClaimFacets = {
@@ -600,5 +600,41 @@ describe("editions without typed transferability", () => {
     expect(before).not.toContain("Transferability bridge");
     expect(before).not.toContain("Typed transfer");
     expect(before).not.toContain("Composed estimate");
+  });
+});
+
+describe("what-if toggle on a composed estimate", () => {
+  const row: ClaimRow = { ...carryOver, compositions: [composition] };
+  it("offers one unpressed toggle per assumption whose failure is priced", () => {
+    const html = renderToStaticMarkup(<ClaimCard row={row} facets={facets} onFilter={() => {}} />);
+    expect(html).toContain('role="group" aria-label="What-if scenarios"');
+    expect(html.match(/class="whatif-toggle"/g)).toHaveLength(1);
+    expect(html).toContain('aria-pressed="false"');
+    expect(strip(html)).toContain("What if ratio-holds-after-io fails?");
+    expect(html).not.toContain("is-whatif");
+  });
+  it("shows the fallback against the struck central figure and highlights its row when the assumption is dropped", () => {
+    const html = renderToStaticMarkup(<ComposedEstimates row={row} whatIf="ratio-holds-after-io" onWhatIf={() => {}} />);
+    const plain = strip(html);
+    expect(html).toContain('class="composed-estimate is-contested is-whatif"');
+    expect(html).toContain('aria-pressed="true"');
+    expect(plain).toContain("If ratio-holds-after-io fails 85.1% → 75.7% −9.4 points");
+    expect(plain).toContain("Capecitabine has no effect after immunotherapy");
+    expect(html).toContain('class="is-assumption-fails is-whatif-active"');
+    expect(html).toContain('class="is-central is-whatif-dimmed"');
+    expect(plain).toContain("Assumption ratio-holds-after-io dropped: 85.1% falls to 75.7%, −9.4 points.");
+    // The note that this is a conditional scenario stays.
+    expect(html).toContain(COMPOSED_NOTE);
+  });
+  it("renders no toggle without a handler, and ignores an assumption the composition does not price", () => {
+    expect(renderToStaticMarkup(<ComposedEstimates row={row} />)).not.toContain("whatif-toggle");
+    expect(renderToStaticMarkup(<ComposedEstimates row={row} whatIf="unknown" onWhatIf={() => {}} />)).not.toContain(
+      "is-whatif",
+    );
+  });
+  it("marks the dropped assumption in the bridge", () => {
+    const html = renderToStaticMarkup(<TransferabilityBridge row={row} dropped="ratio-holds-after-io" />);
+    expect(html).toContain('class="transfer-item is-contested is-dropped"');
+    expect(html.match(/Dropped in what-if/g)).toHaveLength(1);
   });
 });

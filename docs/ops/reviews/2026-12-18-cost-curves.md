@@ -1,0 +1,199 @@
+# Cost curves and the billing gap, 18 December 2026 (cycle 2)
+
+The second cycle of the standing review in [continual improvement](../CONTINUAL-IMPROVEMENT.md). It adds one tracked,
+repeatable set of curves for what building OnCo costs, backfilled from 11 December, and settles the question cycle 1
+left open: why the traced Modal estimate ran at about half of billing. All days are UTC. Dollar figures are the
+runner's estimates unless marked billed.
+
+```sh
+bun run scripts/ops-trends.ts --write    # or npm run ops:trends -- --write
+bun run scripts/ops-trends.ts --check
+```
+
+The series is [`docs/ops/trends/series.json`](../trends/series.json) and the chart is
+[`docs/ops/trends/curves.svg`](../trends/curves.svg). How both are computed is under
+[cost curves](../CONTINUAL-IMPROVEMENT.md#cost-curves).
+
+![Modal dollars, billed over traced, resource use, failed share, gate wall time and tokens per verified result](../trends/curves.svg)
+
+## The billing gap was mostly the calendar
+
+Cycle 1 grouped traces by their directory names. Those names are in the laptop's local time, eight hours behind UTC,
+and Modal bills by UTC day. Regrouped by the UTC time each job's command started, the traces cover every billed day:
+
+| UTC day | Billed (`onco-gates`) | Traced, by directory name | Traced, by UTC start | Billed over traced, interrupted runs included |
+| --- | ---: | ---: | ---: | ---: |
+| 11 Dec | $19.16 | $86.74 | $18.93 | 1.01 |
+| 12 Dec | $186.83 | $185.57 | $154.36 | 1.16 |
+| 13 Dec | $187.91 | $133.46 | $161.74 | 1.14 |
+| 14 Dec | $75.84 | none | $70.74 | 1.05 |
+| 15 Dec | $0.00 | $4.23 | none | — |
+| 16 Dec | $8.87 | $4.50 | $8.49 | 1.04 |
+| 17 Dec | $9.03 | $5.52 | $5.60 | 1.34 |
+
+- **14 December was traced.** Its $75.84 matches $70.74 of jobs whose directories are dated 13 December. Nothing
+  ran on Modal on 15 December UTC. Billing has no rows for that day, and the directories dated 15 December all
+  started between 03:00 and 08:00 UTC on the 16th.
+- **16 December matches billing.** Hour by hour from 03:00 to 15:00 UTC, billed over traced runs 0.98 to 1.18.
+- **17 December's gap is real, and it has two causes.** The hourly report (`modal billing report -r h`) puts it in
+  two hours. At 16:00 UTC $1.23 was billed against $1.02 traced. At 22:00 UTC $7.08 was billed against $3.89
+  traced. The other three hours of 17 December matched to within 15%, and 23:00 matched to the cent ($0.454
+  billed, $0.455 traced).
+
+### Cause 1: runs whose process died left sandboxes the trace cannot price
+
+Three runs on 17 December lost their process before writing a summary: 23 sandboxes. The script prices each at its
+request, from creation to the last event its trace recorded, as a floor of $1.10. The ceiling, to the reap or the
+sandbox's own timeout, is $1.65.
+
+- The PR 571 baseline run that started at 22:25 UTC died at about 22:34 with five vitest shards still running. The
+  next run reaped them at 22:35:33.
+- A Wave 76 verifier run left lint and typecheck sandboxes at 16:47. It was reaped only at 22:14, when another run
+  started, yet billing for 17:00 to 21:59 UTC is $0.00, so those sandboxes stopped within the 16:00 hour. A reap
+  time is therefore an upper bound, not a floor.
+
+### Cause 2: the estimate cannot see a vitest shard's workers
+
+The runner reads CPU time and peak memory from `/usr/bin/time`. To test what that misses, one 4-core, 12 GiB shard
+with 8 workers ran 28 named test files on Modal with a 1-second sampler of the sandbox's `/proc/stat` and of the
+summed RSS of every process. Run `20261217-174545-…-b1c0`, estimated $0.113:
+
+| | From `/usr/bin/time` | From the sandbox, each second |
+| --- | --- | --- |
+| CPU | 2,125 core-seconds, 5.95 cores on average | 2,124 core-seconds. 56% of seconds above the 4-core request, peak 14.3 cores |
+| Memory | 6.9 GiB peak (the largest single process) | 27.6 GiB on average, peak 43.4 GiB. 88% of seconds above the 12 GiB request |
+
+Modal bills each second at the larger of request and use. Priced that way, the shard cost $0.161, 1.43 times its
+estimate: CPU 1.12 times and memory 2.36 times. Summed RSS counts pages shared between workers more than once, so
+the memory figure is an upper bound. This was one run of medium-length files, so the ratio is an estimate for
+8-worker shards, not a constant.
+
+On 17 December the 24 traced 4-core vitest shards were estimated at $3.84. At 1.43 times they add about $1.65.
+With the interrupted sandboxes, that brings the traced total to between $8.38 and $8.93, against $9.03 billed. On
+16 December vitest ran only as 162 single-core named-file jobs, and the day matched billing. On 12 and 13 December,
+with the old 8-core and 32 GiB defaults, the ratio was 1.14 to 1.16.
+
+**What this means for the dashboard.** Modal dollars after 15 December are accurate for single-process gates. Days
+with 8-worker vitest shards are under-counted by up to about 40% of those shards' cost. The series carries
+`billedOverAccounted` for every day so the loop can see it. Not yet changed: the runner could sample the sandbox
+instead of the process tree. That is backlog item 3.
+
+## The curves, 11 to 17 December
+
+From `bun run scripts/ops-trends.ts --write` at commit `efca30633`. Interrupted dollars are the floor. Tokens per
+verified result count only runs that recorded verification.
+
+| UTC day | Billed $ | Traced $ | Interrupted $ | Billed ÷ accounted | Jobs | Failed $ | CPU used | Memory used | Jobs >90% memory | Typecheck p90 s | Uncached tokens per verified | Output tokens per verified | Failed commands % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-11 | 19.16 | 18.93 | 0 | 1.01 | 414 | 5.34 | 40% | 16% | 0% | 135 | — | — | — |
+| 2026-12-12 | 186.83 | 154.36 | 6.58 | 1.16 | 3136 | 40.68 | 30% | 15% | 0% | 145 | — | — | — |
+| 2026-12-13 | 187.91 | 161.74 | 3.08 | 1.14 | 4862 | 39.78 | 17% | 16% | 0% | 194 | 1223 | 231 | 6 |
+| 2026-12-14 | 75.84 | 70.74 | 1.5 | 1.05 | 1526 | 16.69 | 20% | 17% | 0% | 238 | 759 | 165 | 4.7 |
+| 2026-12-16 | 8.87 | 8.49 | 0.03 | 1.04 | 707 | 0.64 | 131% | 149% | 45% | 246 | 1911 | 658 | 0.3 |
+| 2026-12-17 | 9.03 | 5.6 | 1.1 | 1.34 | 109 | 4.51 | 104% | 100% | 36% | 238 | — | — | 1.7 |
+
+- Used above 100% of requested is the runner's design since 15 December: requests are billing floors and a job
+  bursts above them. Before then, jobs used 15 to 40% of what they reserved.
+- No GPU resource appears in billing for `onco-gates` on any day, and the traces record no GPU time. The series
+  keeps GPU dollars at 0 from billing and GPU-seconds null.
+- Per wave (pool gates only; engineering branches named "wave" are a different series and are left out):
+
+| Wave | Pools | Modal $ | Failed $ | Critical path, min | Modal span, min | Assign to merge, min | Verified | Uncached per verified | Output per verified | Agent min per pool |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| w68 | 2 | 0.076 | 0 | 3.7 | 4.6 | 14.9 | 218 | 1855 | 549 | 11.5 |
+| w69 | 2 | 0.091 | 0 | 4.3 | 5 | 16.1 | 337 | 1094 | 331 | 12.3 |
+| w70 | 2 | 0.074 | 0 | 4.5 | 5.1 | 18.3 | 396 | 1004 | 415 | 14.2 |
+| w71 | 2 | 0.084 | 0 | 3.5 | 3.7 | 17.7 | 312 | 1291 | 490 | 14.1 |
+| w72 | 2 | 0.126 | 0.011 | 7.7 | 8.2 | 24.5 | 232 | 2052 | 864 | 18.4 |
+| w73 | 2 | 0.079 | 0 | 4 | 10 | 20.2 | 235 | 1640 | 585 | 13.5 |
+| w74 | 2 | 0.159 | 0.041 | 7.6 | 9.2 | 24.9 | 274 | 2057 | 746 | 21 |
+| w75 | 3 | 0.184 | 0.076 | 7.4 | 10.8 | 22.4 | — | — | — | 17.9 |
+| w76 | 3 | 0.168 | 0.002 | 7 | 8 | 23.6 | — | — | — | 17.9 |
+| w77 | 3 | 0.188 | 0.07 | 3.5 | 13.1 | 333.7 | — | — | — | 18 |
+
+Waves 75 to 77 come from ledger events rebuilt on 18 December (`9f34738d1`): their tokens and minutes count, and
+they claim no verified results. Wave 77's assignment to merge includes three first attempts lost to the
+17 December kernel panics. The critical path is the slowest pool's Modal time with its runs laid end to end.
+Agent assignment to merge took 15 to 25 minutes a wave, against 4 to 8 minutes of Modal on the critical path, so wall time is spent mostly in the
+agents, not the gates.
+
+## Top five opportunities
+
+Over the trailing three UTC days (15 to 17 December), scaled to a week, ranked by the share of the resource saved
+(Modal dollars, job hours or uncached input tokens).
+
+| # | Opportunity | Saving a week | Share | Evidence |
+| --- | --- | ---: | ---: | --- |
+| 1 | Stop paying for failed jobs | $12.03 | 28.8% of dollars | 77 of 816 jobs exited non-zero, costing $5.15 estimated, $4.18 of it vitest. An upper bound, as it assumes each failure reproduced a known baseline. $3.32 of it is the 15 failed shards of the two full 8-shard runs on 17 December, which the runner has refused since the owner's decision of 18 December |
+| 2 | Close sandboxes when a run is interrupted | $2.64 | 6.3% of dollars | 27 sandboxes in interrupted runs billed at least $1.13. A dead run is reaped only when another run starts on the same machine |
+| 3 | Speed up the five slowest test files | 4.0 job hours | 5.3% of hours | `src/app/nested-anchors.test.ts` (median 1,064 s), `src/lib/reasoning/eval-v4-bias.test.ts` (525 s), `src/app/a11y.test.ts` (278 s), `src/lib/record-sections.test.ts` (256 s) and `src/lib/reasoning/api-export.test.ts` (186 s) |
+| 4 | Route pools to the setting with fewer uncached tokens per verified result | 879,802 uncached tokens | 2.7% of uncached tokens | Gemini 4 Neon 1,848 per result over 51 runs, against Claude Sonnet 5.5 7,561 over 5 runs. Pools differ, so measure on matched pools first |
+| 5 | Lower the audit memory request | $0.07 | 0.2% of dollars | 94 audit jobs request 4 GiB and peak at 1.7 GiB at the 95th percentile, so 3 GiB keeps a fifth in reserve |
+
+Below the top five: the lineage memory request ($0.04 a week). Not found at all: CPU requests (no gate kind used under 75% of its requested core-seconds) and
+repeated identical commands (none on the same commit with a clean tree in the window).
+
+## `--check` on 18 December
+
+Four metrics are flagged against their 7-day medians:
+
+- **Failed-job share of dollars:** 44% against 25.5%. This is real. It comes from the two full-suite runs on
+  17 December.
+- **Uncached and output tokens per verified result:** 1,911 against 1,223, and 658 against 231. 16 December is the
+  only recent day with verified results (17 December's pools were rebuilt without them), so this compares one day's
+  pools, mostly Gemini 4 Neon, with 13 and 14 December's. It needs matched pools before anyone calls it a regression.
+- **Jobs above 90% of their memory request:** 40% against 0%. This is the resize of 15 December, not a cost
+  regression. The flag clears once the 7-day window lies wholly after the resize, on 22 December.
+
+## Where the data is missing
+
+- **Pools 433 to 441 (Waves 75 to 77) were missing from the ledger** when this cycle began. `9f34738d1` rebuilt
+  their events from worker sessions, traces and git, without verification. The series counts their tokens, commands
+  and minutes and gives them no tokens-per-verified-result figure. It marks every rebuilt run
+  (`reconstructedRuns`), and the script lists the pools among its gaps.
+- **The hosted Convex deployment, the source of record, holds no operations data yet.** On 18 December at 01:46 UTC
+  its public `ingestQueue:summary` reported 0 ledger events, and `ops:dashboard` returned empty Modal, token and
+  feedback lists. The series reads the local traces, billing and ledger file until the sync reaches it.
+- **Interrupted runs** are priced between a floor and a ceiling, never exactly. On 12 to 14 December that range is
+  $6.58 to $26.05, $3.08 to $24.39 and $1.50 to $4.95.
+- **19 trace directories have no `meta.json`** (13 on 16 December): runs that died before starting a sandbox. They
+  cost nothing on Modal.
+- **Correction to cycle 1's provider table:** Claude Sonnet 5.5 had 5 distinct pool runs, not 6. Pool 379 is
+  recorded twice with the same commit, and the dashboard's token rows count it once. The corrected figures are
+  7,561 uncached tokens per verified result over 66 verified results, and 1.6% failed commands.
+- **Vitest per-file durations** exist only where a run kept its JSON report: full runs on 11, 12 and 17 December.
+  Named-file runs keep none.
+
+## Backlog changes
+
+| # | Item | Metric | Expected saving |
+| --- | --- | --- | --- |
+| 1 | Close cycle 1 item 6: the gap is explained (above) | Billed over accounted on single-process days | 1.04 measured |
+| 2 | Reap a dead run's sandboxes when its process dies, not when the next run starts, for example from a shell `trap` or a watchdog | Interrupted-run dollars | Up to $2.64 a week at the 15 to 17 December rate |
+| 3 | Have the runner sample the sandbox's `/proc/stat` and summed RSS each second, and price jobs from that | Billed over accounted on vitest days | From 1.34 to near 1 |
+| 4 | Measure 8 against 4 vitest workers per 4-core shard for cost and wall time, now that worker memory is known to dominate | Dollars and minutes per shard | Unknown until measured |
+| 5 | Recover verification counts for the rebuilt Pools 433 to 441 from their merged commits, if the commits hold them | Pools with tokens per verified result | 9 pools of Waves 75 to 77 |
+
+## Delta, 18 December 02:45 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $8.87 (16 Dec) | $9.03 (17 Dec); $1.46 by 02:36 on 18 Dec | flat |
+| Modal traced since the last review | $0.58 in 32 minutes | $0.31 in 25 minutes, 11 runs | down |
+| Full-suite runs | 0 | 0 | at target |
+| Failed runs since the last review | 9 failed jobs | 2 runs (an eval history and a bets run) | down |
+| CPU used of requested, 17 Dec | 26% (baseline) | 104% | better |
+| `--check` regressions | 4 | the same 4, explained above | second run in a row |
+| Claim search, fixed questions | 6 of 15 fell back | 6 of 15, and `rcb-any` still added | unchanged |
+| `onco.cc/build-id.txt` | 404 | 404 | unchanged |
+| Ops queue waiting for the store | 198 | 0; the hosted store lists 103 feedback items | delivered |
+| Hosted ledger events | 0 | 0 | unchanged |
+
+**Integration has split.** Since `2b8c32ff9`, `fork/main` has 13 commits that the PR 571 branch lacks and the
+branch has 17 that `main` lacks, and they conflict. Four commits exist on both under different ids. Wave 79 and the
+Explorer landed on `main`; the claim-search, build-id and ops fixes landed on the branch; Wave 78 is on neither. The
+hosted deployment was deployed from `main`, which is why the claim-search fix is not live. Filed as
+`fb-e41c53f64cfb85f0450ebe68` and sent to the coordinator to reconcile. Which branch is canonical waits on the owner.
+
+Closed: the trend tracker (`568e4c295`), the Explorer root-Vitest fix (`be542c725`, on `main` only) and the billing-gap
+item. No new threads were launched.

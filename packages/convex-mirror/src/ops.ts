@@ -1,13 +1,17 @@
 /** File feedback and sync aggregate operational measurements to the OnCo mirror. */
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync } from "node:fs";
+import {
+  appendFileSync, chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync,
+  statSync, unlinkSync, writeFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { gunzipSync } from "node:zlib";
 import type { OpsDashboard } from "../../../src/lib/ops-dashboard";
 import policy from "../convex/opsPrivacy.json";
-import { MIRROR_DIR, REPO_ROOT, sha256Hex as sha } from "./client";
+import { DEFAULT_LOCAL_CONFIG, MIRROR_DIR, REPO_ROOT, sha256Hex as sha } from "./client";
 import { atomicJson, batches, client, config, encode, HttpError, LEDGER, pending, post, withLock, type Call, type Client } from "./mirror";
 
 const privateText = new RegExp(policy.private.join("|"), "i");
@@ -32,7 +36,7 @@ type Run = {
 };
 type LedgerEvent = Run | { event: "trajectory"; pool: string; commit: string; trajectory: Trace }
   | { event: "merge"; pool: string; dropped: string[] };
-type Job = ["submit" | "setStatus" | "ingest", Dict];
+type Job = ["submit" | "setStatus" | "ingest" | "restore", Dict];
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
 export function clean(value: string) {
@@ -63,43 +67,324 @@ export function resolution(id: string, status: string, owner?: string, resolvedB
     ...(owner && { owner: clean(owner) }), ...(effect && { measuredEffect: clean(effect) }) };
 }
 
-export async function deliver(remote: Client | null, calls: Iterable<Job>, root = join(MIRROR_DIR, ".convex/ops")) {
-  const queue = join(root, remote ? sha(remote.site).slice(0, 24) : "local");
+// One machine-wide queue outside every checkout, so removing a worktree never removes a write.
+// The hosted deployment is the store of record (owner decision, 18 December 2026).
+//   queue/record   jobs for the store of record, delivered in name (time) order
+//   queue/restore  history recovered from an earlier store; drained after record, so a
+//                  deployment without the restore operation holds only these back
+//   queue/<hash>   jobs addressed to another site named in the environment, such as a
+//                  loopback test mirror; only that site drains them
+//   queue/rejected status changes for an id the store does not hold, kept for inspection
+// delivered.jsonl and recovered.jsonl are receipts: an original is pruned only after its
+// copy was delivered with the same digest.
+export const OPS_HOME = process.env.ONCO_OPS_HOME || join(homedir(), ".onco-modal/ops");
+export function opsPaths(home = OPS_HOME) {
+  return { home, queue: join(home, "queue"), store: join(home, "store.json"), cache: join(home, "feedback-cache.json") };
+}
+const LEGACY_QUEUE = join(MIRROR_DIR, ".convex/ops");
+const RECORD = "record", RESTORE = "restore", REJECTED = "rejected";
+const loopbackSite = /^http:\/\/127\.0\.0\.1:\d+$/;
+const hostedSite = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.convex\.site$/;
+const jobOps = new Set(["submit", "setStatus", "ingest", "restore"]);
+const jobName = /^\d+-[0-9a-f]{8}\.pending$/;
+const siteQueue = (site: string) => sha(site).slice(0, 24);
+const nowIso = () => new Date().toISOString();
+const nanos = (ms: number) => BigInt(ms) * BigInt(1_000_000);
+const stampTime = (name: string) => new Date(Number(BigInt(name.split("-")[0]) / BigInt(1_000_000))).toISOString();
+
+function log(path: string) {
+  if (!existsSync(path)) return [];
+  return readFileSync(path, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line) as Dict);
+}
+function append(path: string, entry: Dict) {
+  appendFileSync(path, encode(entry) + "\n", { mode: 0o600 });
+}
+function writeRaw(path: string, data: Buffer) {
+  mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+  const tmp = path + "." + randomBytes(8).toString("hex");
+  try {
+    writeFileSync(tmp, data, { flag: "wx", mode: 0o600 });
+    renameSync(tmp, path);
+  } finally {
+    rmSync(tmp, { force: true });
+  }
+}
+type Queued = { dest: string; name: string; path: string };
+const byName = (a: Queued, b: Queued) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+function jobsIn(root: string, dests: string[]): Queued[] {
+  return dests.flatMap(dest => pending(join(root, dest)).map(name => ({ dest, name, path: join(root, dest, name) }))).sort(byName);
+}
+function queues(root: string) {
+  return existsSync(root) ? readdirSync(root).filter(name =>
+    name !== REJECTED && statSync(join(root, name)).isDirectory()).sort() : [];
+}
+function isJob(value: unknown): value is Job {
+  return Array.isArray(value) && value.length === 2 && jobOps.has(value[0]) &&
+    !!value[1] && typeof value[1] === "object" && !Array.isArray(value[1]);
+}
+const jobId = (job: Job) => String((job[0] === "restore" ? (job[1].item as Dict)?.id : job[1].id) ?? "");
+
+/** Read a hosted credentials file without returning anything but the validated pair. */
+function hostedCredentials(path: string) {
+  const saved = read(path);
+  const { site, token } = saved.config ? read(saved.config) : saved;
+  if (typeof site !== "string" || !hostedSite.test(site) || typeof token !== "string" || token.length < 32) {
+    throw new UsageError("Expected a hosted Convex site and token");
+  }
+  return { site, token };
+}
+
+/**
+ * Resolve the one ops store for this machine: the environment pair first, then the
+ * registered credentials file. A checkout's own loopback config is never used, because a
+ * worker's throwaway backend must not swallow everyone's queue.
+ */
+export function opsConfig(paths = opsPaths(), env: Record<string, string | undefined> = process.env) {
+  if (env.ONCO_MIRROR_SITE) {
+    const { site, token } = config(DEFAULT_LOCAL_CONFIG, env);
+    return { site, token, via: "environment" };
+  }
+  if (existsSync(paths.store)) return { ...hostedCredentials(paths.store), via: "registered hosted store" };
+  return { site: "", token: "", via: "none" };
+}
+/** The site that drains the record queue: the registered store, else a hosted site in the environment. */
+function recordSite(root: string, remote: Client | null) {
+  const store = join(dirname(root), "store.json");
+  if (existsSync(store)) return hostedCredentials(store).site;
+  return remote && hostedSite.test(remote.site) ? remote.site : null;
+}
+
+// Legacy per-checkout queues were named "local" or by the SHA of a loopback site. Both were
+// meant for the one ops store, which is now the hosted deployment of record.
+let loopbackHashes: Set<string> | undefined;
+function legacyDestination(dir: string) {
+  if (dir === "local") return RECORD;
+  if (!/^[0-9a-f]{24}$/.test(dir)) return null;
+  loopbackHashes ??= new Set(Array.from({ length: 65535 }, (_, i) => siteQueue("http://127.0.0.1:" + (i + 1))));
+  return loopbackHashes.has(dir) ? RECORD : dir;
+}
+function known(root: string) {
+  return new Set([...log(join(root, "delivered.jsonl")).map(e => e.name as string),
+    ...queues(root).flatMap(dest => pending(join(root, dest))), ...pending(join(root, REJECTED))]);
+}
+
+/**
+ * Copy queued jobs from legacy per-checkout queue roots (packages/convex-mirror/.convex/ops)
+ * into the shared queue. An original is deleted only with `prune`, and only when the
+ * delivered receipt names that file with the same digest.
+ */
+export function importQueues(sources: string[], root: string, prune = false) {
+  const delivered = new Map(log(join(root, "delivered.jsonl")).map(e => [e.name as string, e.digest as string]));
+  const seen = known(root);
+  const result = { copied: 0, skipped: 0, pruned: 0, invalid: 0 };
+  for (const source of sources) {
+    for (const dir of existsSync(source) ? readdirSync(source).sort() : []) {
+      const dest = legacyDestination(dir);
+      if (!dest) continue;
+      for (const name of pending(join(source, dir))) {
+        const from = join(source, dir, name), data = readFileSync(from), digest = sha(data);
+        if (prune && delivered.get(name) === digest) {
+          unlinkSync(from);
+          result.pruned++;
+          continue;
+        }
+        if (seen.has(name)) { result.skipped++; continue; }
+        let job: unknown;
+        try { job = JSON.parse(data.toString("utf8")); } catch { job = null; }
+        if (!jobName.test(name) || !isJob(job)) { result.invalid++; continue; }
+        writeRaw(join(root, dest, name), data);
+        append(join(root, "recovered.jsonl"), { name, dest, origin: from, digest, at: nowIso() });
+        seen.add(name);
+        result.copied++;
+      }
+    }
+  }
+  return result;
+}
+
+/** Queue jobs under deterministic names, so queuing the same export twice adds nothing. */
+export function enqueueStamped(root: string, dest: string, jobs: Iterable<[bigint, Job]>) {
   return withLock(root, async () => {
-    mkdirSync(queue, { recursive: true, mode: 0o700 });
-    if (remote && /^http:\/\/127\.0\.0\.1:\d+$/.test(remote.site)) {
-      const local = join(root, "local");
-      for (const name of pending(local)) renameSync(join(local, name), join(queue, name));
+    const seen = known(root);
+    let queued = 0, skipped = 0;
+    for (const [stamp, job] of jobs) {
+      const data = Buffer.from(encode(job) + "\n");
+      const name = stamp + "-" + sha(data).slice(0, 8) + ".pending";
+      if (seen.has(name)) { skipped++; continue; }
+      writeRaw(join(root, dest, name), data);
+      seen.add(name);
+      queued++;
     }
-    // Retain the old nanosecond filename format and order even within one millisecond.
-    let stamp = BigInt(pending(queue).at(-1)?.split("-")[0] ?? 0);
-    for (const call of calls) {
-      const now = BigInt(Date.now()) * BigInt(1_000_000);
-      stamp = now > stamp ? now : stamp + BigInt(1);
-      atomicJson(join(queue, stamp + "-" + randomBytes(4).toString("hex") + ".pending"), call);
-    }
-    const jobs = pending(queue);
-    let sent = 0, changed = 0;
-    for (const name of jobs) {
-      if (!remote) break;
-      const path = join(queue, name);
-      const [op, args]: Job = read(path);
-      let result;
-      try { result = await remote.call(op, args); }
-      catch (error) {
-        console.error("Mirror request pending", error instanceof HttpError ? error.status : "");
-        break;
-      }
-      if (op === "setStatus" && result === null) {
-        unlinkSync(path);
-        throw new UsageError("Unknown feedback id", 1);
-      }
-      if (op === "ingest") changed += Number(result);
-      unlinkSync(path);
-      sent++;
-    }
-    return { sent, pending: jobs.length - sent, changed };
+    return { queued, skipped };
   });
+}
+
+/** Turn an export of an earlier store into restore and ingest jobs for the store of record. */
+export function* exportJobs(feedback: Dict[], events: Dict[], telemetry: Record<string, Dict[]>) {
+  const strip = (row: Dict) => Object.fromEntries(Object.entries(row).filter(([key]) => !key.startsWith("_")));
+  const history = new Map<string, Dict[]>();
+  for (const event of [...events].sort((a, b) => String(a.at).localeCompare(String(b.at)))) {
+    const { id, ...rest } = strip(event);
+    if (!history.has(id as string)) history.set(id as string, []);
+    history.get(id as string)!.push(rest);
+  }
+  const restores: [bigint, Job, string][] = [];
+  for (const row of feedback) {
+    const item = strip(row);
+    if (!feedbackId.test(String(item.id)) || !timestamp.test(String(item.createdAt))) throw new UsageError("Expected feedback rows");
+    restores.push([nanos(Date.parse(String(item.createdAt))), ["restore", { item, events: history.get(item.id as string) ?? [] }], RESTORE]);
+  }
+  for (const [stamp, job, dest] of restores.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)) {
+    yield { dest, stamp, job };
+  }
+  // Recovered telemetry is older than anything synced from now on: stamp it by its day so
+  // it reaches the store first and a later sync of the same identity wins.
+  for (const [type, rows] of Object.entries(telemetry)) {
+    const sorted = rows.map(strip).sort((a, b) => encode([a.day, a]).localeCompare(encode([b.day, b])));
+    let index = 0;
+    for (const group of batches(sorted, 128, row => Buffer.byteLength(encode(row)))) {
+      yield { dest: RECORD, stamp: nanos(Date.parse(String(group[0].day))) + BigInt(index++), job: ["ingest", { batch: { type, rows: group } }] as Job };
+    }
+  }
+}
+
+export async function deliver(remote: Client | null, calls: Iterable<Job>, root = opsPaths().queue,
+  legacy = root === opsPaths().queue ? [LEGACY_QUEUE] : []) {
+  const record = recordSite(root, remote);
+  const isRecord = !remote || remote.site === record;
+  const dest = isRecord ? RECORD : siteQueue(remote.site);
+  return withLock(root, async () => {
+    mkdirSync(join(root, dest), { recursive: true, mode: 0o700 });
+    if (legacy.length) importQueues(legacy, root, true);
+    // Retain the old nanosecond filename format and order even within one millisecond.
+    const own = new Set<string>();
+    let stamp = BigInt(jobsIn(root, [dest]).at(-1)?.name.split("-")[0] ?? 0);
+    for (const call of calls) {
+      const now = nanos(Date.now());
+      stamp = now > stamp ? now : stamp + BigInt(1);
+      const name = stamp + "-" + randomBytes(4).toString("hex") + ".pending";
+      atomicJson(join(root, dest, name), call);
+      own.add(name);
+    }
+    const lanes = isRecord ? [[RECORD, ...(remote ? [siteQueue(remote.site)] : [])], [RESTORE]] : [[dest]];
+    let sent = 0, changed = 0, rejected = 0, waiting = 0, unknown = false;
+    for (const lane of lanes) {
+      const jobs = jobsIn(root, lane);
+      let done = 0;
+      for (const { name, path } of jobs) {
+        if (!remote) break;
+        const data = readFileSync(path);
+        const [op, args]: Job = JSON.parse(data.toString("utf8"));
+        let result;
+        try { result = await remote.call(op, args); }
+        catch (error) {
+          console.error("Mirror request pending", error instanceof HttpError ? error.status : "");
+          break;
+        }
+        done++;
+        if (op === "setStatus" && result === null) {
+          // An item still waiting to be restored takes its later changes after it. Anything else
+          // is kept aside for inspection, out of the way of the jobs behind it.
+          const later = lane[0] !== RESTORE && jobsIn(root, [RESTORE]).some(job => jobId(read(job.path)) === args.id);
+          mkdirSync(join(root, later ? RESTORE : REJECTED), { recursive: true, mode: 0o700 });
+          renameSync(path, join(root, later ? RESTORE : REJECTED, name));
+          if (!later) {
+            rejected++;
+            unknown ||= own.has(name);
+          }
+          continue;
+        }
+        if (op === "ingest") changed += Number(result);
+        // Receipt first: a crash before the unlink only causes an idempotent resend.
+        append(join(root, "delivered.jsonl"), { name, op, id: jobId([op, args]) || null, digest: sha(data), at: nowIso() });
+        unlinkSync(path);
+        sent++;
+      }
+      waiting += jobs.length - done;
+    }
+    if (unknown) throw new UsageError("Unknown feedback id", 1);
+    return { sent, pending: waiting, changed, ...(rejected && { rejected }) };
+  });
+}
+
+/** Apply queued, undelivered submissions, restores and status changes to a list of store rows. */
+export function overlay(rows: Dict[], root: string) {
+  const items = rows.map(row => ({ ...row }));
+  const byId = new Map(items.map(item => [item.id as string, item]));
+  let queued = 0;
+  for (const { name, path } of jobsIn(root, queues(root))) {
+    let job: unknown;
+    try { job = read(path); } catch { continue; }
+    if (!isJob(job) || job[0] === "ingest") continue;
+    queued++;
+    const id = jobId(job), at = stampTime(name);
+    if (job[0] === "restore" && !byId.has(id)) {
+      const item = { ...(job[1].item as Dict), queued: "restore" };
+      items.push(item);
+      byId.set(id, item);
+    } else if (job[0] === "submit" && !byId.has(id)) {
+      const item = { ...job[1], status: "open", createdAt: at, updatedAt: at, queued: "submit" };
+      items.push(item);
+      byId.set(id, item);
+    } else if (job[0] === "setStatus" && byId.has(id)) {
+      const { eventId: _event, id: _id, ...fields } = job[1];
+      Object.assign(byId.get(id)!, fields, { updatedAt: at, queued: "status" });
+    }
+  }
+  items.sort((a, b) => String(b.updatedAt ?? "").localeCompare(String(a.updatedAt ?? "")));
+  return { items, queued };
+}
+
+type Cache = { asOf: string; items: Dict[] };
+const readCache = (path: string): Cache | null => existsSync(path) ? read(path) : null;
+
+/** List feedback from the store when it answers, otherwise from the last known store state plus the queue. */
+export async function listFeedback(remote: Client | null, paths = opsPaths(), status?: string) {
+  let base: Cache | null = null, live = false;
+  if (remote) {
+    try {
+      await deliver(remote, [], paths.queue);
+      base = { asOf: nowIso(), items: await feedbackList(remote.call) };
+      atomicJson(paths.cache, base);
+      live = true;
+    } catch (error) {
+      if (error instanceof UsageError) throw error;
+      console.error("Store unreachable. Showing the last known store state.");
+    }
+  }
+  base ??= readCache(paths.cache);
+  const { items, queued } = overlay(base?.items ?? [], paths.queue);
+  const showing = (live ? "store" : base ? "last known store state" : "no store state yet") +
+    (queued ? " plus queued changes" : "");
+  return { showing, asOf: base?.asOf ?? null, queued, items: status ? items.filter(item => item.status === status) : items };
+}
+
+export function queueStatus(paths = opsPaths()) {
+  const pendingBy: Record<string, number> = {};
+  for (const dest of queues(paths.queue)) {
+    const n = pending(join(paths.queue, dest)).length;
+    if (n) pendingBy[dest] = n;
+  }
+  const cache = readCache(paths.cache);
+  return {
+    store: opsConfig(paths).via, queue: paths.queue, pending: pendingBy,
+    rejected: pending(join(paths.queue, REJECTED)).length,
+    delivered: log(join(paths.queue, "delivered.jsonl")).length,
+    recovered: log(join(paths.queue, "recovered.jsonl")).length,
+    lastStoreList: cache?.asOf ?? null,
+  };
+}
+
+/**
+ * Point every checkout at the hosted store of record. FILE is an ignored credentials file
+ * holding { site, token }; only its path is saved. Nothing is written until the site answers.
+ */
+export async function register(file: string, paths = opsPaths(), connect = client) {
+  const target = realpathSync(resolve(file));
+  const { site, token } = hostedCredentials(target);
+  await connect(site, token, false, 10_000, 1).call("opsList", { paginationOpts: { numItems: 1, cursor: null } });
+  atomicJson(paths.store, { config: target, registeredAt: nowIso() });
+  return { registered: true };
 }
 
 export async function feedbackList(call: Call, status?: string) {
@@ -121,6 +406,8 @@ const kinds: [string, RegExp][] = [
   ["freshness", /\bfresh(?:ness)?\b/i], ["audit", /\baudits?\b/i], ["eval", /\bevals?\b/i],
   ["yield", /\byield\b/i], ["dedupe", /\bdedupe\b/i], ["render", /\brender\b/i], ["build", /\bbuild\b/i],
 ];
+/** The job kind the dashboard and scripts/ops-trends.ts both use, from a job name and its command. */
+export const jobKind = (text: string) => kinds.find(([, pattern]) => pattern.test(text))?.[0] ?? "other";
 function running(pid?: number) {
   if (!pid) return false;
   try { process.kill(Number(pid), 0); return true; }
@@ -151,7 +438,7 @@ export function modalRows(since: string, root = join(homedir(), ".onco-modal/tra
       const n = (counts.get(row.job) ?? 0) + 1;
       counts.set(row.job, n);
       const text = row.job + " " + (commands.get(row.job) ?? "");
-      const kind = kinds.find(([, pattern]) => pattern.test(text))?.[0] ?? "other";
+      const kind = jobKind(text);
       const cpu = row.cpu || 0, memoryMb = row.memory_mb || 0, maxRssMb = row.max_rss_mb || 0;
       const usedCoreS = (row.user_s || 0) + (row.sys_s || 0);
       const estimate = Math.max(cpu * wallS, usedCoreS) * 0.00003942 + Math.max(memoryMb, maxRssMb) / 1024 * wallS * 0.00000672;
@@ -292,12 +579,17 @@ class UsageError extends Error {
 }
 const sources = { "sync-modal": modalRows, "sync-tokens": tokenRows, "sync-billing": billingRows };
 function connect() {
-  const { site, token } = config();
+  const { site, token } = opsConfig();
   return site ? client(site, token, false, 10_000, 1) : null;
 }
 function requireRemote(remote: Client | null) {
-  if (!remote) throw new UsageError("Configure the mirror before reading or draining");
+  if (!remote) throw new UsageError("No ops store configured. Register the hosted store with ops register FILE, or set ONCO_MIRROR_SITE and ONCO_MIRROR_TOKEN. Writes stay queued in " + opsPaths().queue);
   return remote;
+}
+function readRows(path: string) {
+  if (!existsSync(path)) return [];
+  const text = path.endsWith(".gz") ? gunzipSync(readFileSync(path)).toString("utf8") : readFileSync(path, "utf8");
+  return text.split("\n").filter(Boolean).map(line => JSON.parse(line) as Dict);
 }
 const print = (value: unknown) => console.log(JSON.stringify(value));
 async function main() {
@@ -309,6 +601,10 @@ ops feedback list [--status STATUS]
 ops feedback set-status ID STATUS [--owner TEXT] [--resolved-by SHA] [--effect TEXT]
 ops snapshot --out FILE [--local]
 ops drain
+ops queue
+ops register FILE
+ops recover [--prune] QUEUE_DIR...
+ops restore-export DIR
 ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]`);
     return 0;
   }
@@ -326,7 +622,7 @@ ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]`);
     if (action === "list") {
       const { values: { status } } = parseArgs({ args, options: { status: str } });
       if (status !== undefined && !statuses.includes(status)) throw new UsageError("Expected a feedback status");
-      print(await feedbackList(requireRemote(remote).call, status));
+      print(await listFeedback(remote, opsPaths(), status));
       return 0;
     }
     let job: Job;
@@ -344,13 +640,45 @@ ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]`);
     print({ id: job[1].id, ...await deliver(remote, [job]) });
     return 0;
   }
+  if (command === "queue") {
+    parseArgs({ args });
+    print(queueStatus());
+    return 0;
+  }
+  if (command === "register") {
+    const { positionals } = parseArgs({ args, allowPositionals: true });
+    if (positionals.length !== 1) throw new UsageError("Expected FILE");
+    print(await register(positionals[0]));
+    return 0;
+  }
+  if (command === "recover") {
+    const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { prune: { type: "boolean" } } });
+    if (!positionals.length) throw new UsageError("Expected QUEUE_DIR");
+    const root = opsPaths().queue;
+    print(await withLock(root, async () => importQueues(positionals.map(dir => resolve(dir)), root, values.prune)));
+    return 0;
+  }
+  if (command === "restore-export") {
+    const { positionals } = parseArgs({ args, allowPositionals: true });
+    if (positionals.length !== 1) throw new UsageError("Expected DIR");
+    const dir = resolve(positionals[0]), root = opsPaths().queue;
+    const jobs = [...exportJobs(readRows(join(dir, "recovered-feedback.jsonl")), readRows(join(dir, "recovered-feedbackEvents.jsonl")), {
+      usage: readRows(join(dir, "recovered-opsTokenUsage.jsonl")), job: readRows(join(dir, "recovered-opsModalJobs.jsonl.gz")),
+    })];
+    const result: Dict = {};
+    for (const dest of [RESTORE, RECORD]) {
+      result[dest] = await enqueueStamped(root, dest, jobs.filter(j => j.dest === dest).map(j => [j.stamp, j.job] as [bigint, Job]));
+    }
+    print(result);
+    return 0;
+  }
   if (command === "drain") {
     parseArgs({ args });
     const result = await deliver(requireRemote(remote), []);
     print(result);
     return Number(result.pending > 0);
   }
-  if (command !== "sync" && !Object.hasOwn(sources, command)) throw new UsageError("Expected feedback, snapshot, drain or sync");
+  if (command !== "sync" && !Object.hasOwn(sources, command)) throw new UsageError("Expected feedback, snapshot, drain, queue, register, recover, restore-export or sync");
   const { values } = parseArgs({ args, options: { since: str } });
   const since = values.since ?? dayOf(Date.now() - 13 * 86400000);
   if (!/^\d{4}-\d\d-\d\d$/.test(since) || !Number.isFinite(Date.parse(since)) || dayOf(Date.parse(since)) !== since) {

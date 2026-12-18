@@ -343,12 +343,19 @@ uv run --script $R run --worktree "$PWD" --label "integrated evaluation" \
   --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
   --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
   --cmd "eval=npx tsx scripts/reasoning/eval.ts --strict --trace" \
-  --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict"
+  --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict" \
+  --cmd "span-ledger=npx tsx scripts/reasoning/verify-spans.ts --check" \
+  --cmd "consistency=npx tsx scripts/reasoning/eval-corpus-consistency.ts --check"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
 uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts \
   src/lib/tone.test.ts src/lib/corpus-rules.test.ts \
   src/data/paper-identity.test.ts src/data/orphans.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/eval-v<newest>.test.ts"
 ```
+
+Give each check its own `--cmd`. A job reports only the exit of its command line, so `a && b` never runs `b`
+when `a` fails: in Wave 77 Pool 441 one stale span receipt (`verify-spans.ts --check`) hid the corpus consistency
+eval, and the worker reported the failure as pre-existing. When the span ledger says a span has changed since it
+was checked, confirm the new span against the source and run the `--pmid <id,id> --write` command it prints.
 
 Review the integrated wave with `npx tsx scripts/reasoning/wave-review.ts --last 4` or `--wave <id> --json`.
 The report uses recorded workers, drops superseded observations of the same revision, and excludes rescues
@@ -420,6 +427,16 @@ npx tsx $L merge --pool <pool> --commit <integration sha> --dropped <pmid,...> -
 # 5. Report, and put the table in the milestone changelog:
 npx tsx $L report --wave <id>
 ```
+
+Brief pools only with the text `plan` prints, and record and merge every pool before the wave's integration suite
+runs. `scripts/reasoning/ingestion-ledger.test.ts` fails when a pool registered in
+`src/data/reasoning/ingestion-pools.ts` has no assign, run or merge event, and `report` names those pools. Waves 75 to
+77 (pools 433 to 441) were briefed by hand through `delegate_task` and merged without the ledger, and nothing failed.
+If a wave has already merged without its events, rebuild them through the same commands with `--reconstructed --at
+<original time>`. Take each time from a primary source: the delegation, the worker commit or the merge commit. Run
+`plan` once per pool with `--pmids` and `--base`, and use `disposition --reason failed --branch --worktree` for an
+attempt that produced no commit. These events carry `reconstructed` with the date they were rebuilt. They have no
+`sources` or `briefHash`, so they get no verified-result credit.
 
 The helper accepts `--known-json scripts/known.json` for previously recorded counts or failure IDs on that
 base, for example `{"lint":0,"lineage":["example-id"]}`. Supply only public findings. Omitted checks are unknown.

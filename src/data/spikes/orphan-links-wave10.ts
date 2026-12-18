@@ -15,7 +15,7 @@ const spike: Spike = {
   patch: {},
   supplements: [
     { id: "ascent", keyPapers: ["paper-ascent-final-results-jco-2024"] },
-    { id: "keynote-522", keyPapers: ["paper-keynote-522-asia-subgroup-jama-netw-open-2023"] },
+    { id: "keynote-522", keyPapers: ["paper-keynote-522-asia-subgroup-jama-netw-open-2023", "paper-keynote-522-asia-updated-breast-2026"] },
     { id: "eortc-22881-boost", keyPapers: ["paper-eortc-boost-nejm-2001", "paper-eortc-boost-20y"] },
     { id: "fast-forward", keyPapers: ["paper-fast-forward-10y"] },
     { id: "nct03422003", keyPapers: ["paper-fabrec-jama-oncol"] },

@@ -271,3 +271,6 @@ import { pool441 } from "./ingestion-backfill-pool441-w77-2026-12"; ingestionPoo
 import { pool442 } from "./ingestion-backfill-pool442-w78-2026-12"; ingestionPools.push(pool442);
 import { pool443 } from "./ingestion-backfill-pool443-w78-2026-12"; ingestionPools.push(pool443);
 import { pool444 } from "./ingestion-backfill-pool444-w78-2026-12"; ingestionPools.push(pool444);
+import { pool446 } from "./ingestion-backfill-pool446-genomics-2026-12"; ingestionPools.push(pool446);
+import { pool445 } from "./ingestion-backfill-pool445-w79-2026-12"; ingestionPools.push(pool445);
+import { pool447 } from "./ingestion-backfill-pool447-biomarkers-2026-12"; ingestionPools.push(pool447);

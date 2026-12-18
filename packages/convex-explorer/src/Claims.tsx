@@ -43,9 +43,19 @@ import {
 } from "./claimView";
 import { annotation, annotationsFor, closedReader, evidenceFor, openAnnotation, preferred, type Annotation } from "./annotations";
 import { ArticlePane } from "./ArticlePane";
-import { FilterMenu, type FacetFilterKey, type FilterCategoryId } from "./FilterMenu";
-import { SmartClaimSearch } from "./SmartClaimSearch";
-import { buildHash, setParams } from "./router";
+import { FilterMenu, type FacetFilterKey, type FilterCategoryId, type FilterPreset } from "./FilterMenu";
+import { filtersToUrlParams, sourceBadge, useClaimQueryParser } from "./SmartClaimSearch";
+import {
+  deltaLabel,
+  parseTransfer,
+  transferLabel,
+  transferPage,
+  TRANSFER_CLAIM_KIND,
+  TRANSFER_PAGE,
+  TRANSFER_SCAN,
+  whatIfScenarios,
+} from "./transfer";
+import { buildHash, buildUrl, setParams } from "./router";
 import { HistoryButton, Raw, Skeleton } from "./ui";
 import {
   ArticleIcon,
@@ -53,11 +63,9 @@ import {
   ChevronRightIcon,
   CloseIcon,
   FiltersIcon,
-  PresetCircleIcon,
-  PresetCrossIcon,
-  PresetGridIcon,
-  PresetPairIcon,
   SearchIcon,
+  SparkleIcon,
+  TransferIcon,
 } from "./icons";
 
 const FILTER_KEYS = [
@@ -83,28 +91,23 @@ const SIGNALS = [
   ["conduct", "Trial conduct", "Trial conduct"],
 ] as const;
 
-const PRESETS: ReadonlyArray<{
-  title: string;
-  icon: () => ReactNode;
-  params: Partial<Record<FilterKey | "q" | "signal" | "inDecision", string>>;
-}> = [
-  { title: "Breast · TNBC", icon: PresetGridIcon, params: { cancer: "breast-cancer", subtype: "triple-negative" } },
+/** Quick views: offered inline when no filter is set and as the "Quick views" category of the filter menu. */
+const PRESETS: readonly FilterPreset[] = [
+  { id: "typed-transfer", title: "Typed transfer", params: { transfer: "typed" } },
+  { id: "contested-assumptions", title: "Contested assumptions", params: { transfer: "contested" } },
+  { id: "tnbc", title: "Breast · TNBC", params: { cancer: "breast-cancer", subtype: "triple-negative" } },
   {
+    id: "breast-rcb",
     title: "Breast · Post-neoadjuvant RCB",
-    icon: PresetGridIcon,
     params: { cancer: "breast-cancer", setting: "post-neoadjuvant", rcb: "rcb-any" },
   },
-  {
-    title: "Breast · HER2 · DXd",
-    icon: PresetCircleIcon,
-    params: { cancer: "breast-cancer", target: "her2", payload: "dxd" },
-  },
-  { title: "NSCLC · EGFR", icon: PresetCrossIcon, params: { cancer: "nsclc", subtype: "egfr-sensitizing" } },
-  { title: "Colorectal · Metastatic", icon: PresetCircleIcon, params: { cancer: "colorectal", setting: "metastatic" } },
-  { title: "Prostate · mCRPC", icon: PresetCrossIcon, params: { cancer: "prostate", subtype: "mcrpc" } },
-  { title: "Melanoma", icon: PresetPairIcon, params: { cancer: "melanoma" } },
-  { title: "Myeloma", icon: PresetPairIcon, params: { cancer: "multiple-myeloma" } },
-  { title: "CLL · BTK", icon: PresetGridIcon, params: { cancer: "cll", target: "btk" } },
+  { id: "her2-dxd", title: "Breast · HER2 · DXd", params: { cancer: "breast-cancer", target: "her2", payload: "dxd" } },
+  { id: "nsclc-egfr", title: "NSCLC · EGFR", params: { cancer: "nsclc", subtype: "egfr-sensitizing" } },
+  { id: "crc-metastatic", title: "Colorectal · Metastatic", params: { cancer: "colorectal", setting: "metastatic" } },
+  { id: "mcrpc", title: "Prostate · mCRPC", params: { cancer: "prostate", subtype: "mcrpc" } },
+  { id: "melanoma", title: "Melanoma", params: { cancer: "melanoma" } },
+  { id: "myeloma", title: "Myeloma", params: { cancer: "multiple-myeloma" } },
+  { id: "cll-btk", title: "CLL · BTK", params: { cancer: "cll", target: "btk" } },
 ];
 
 function optionLabel(options: readonly FacetOption[] | undefined, value: string): string {
@@ -539,10 +542,12 @@ function AssumptionItem({
   a,
   showStatus,
   premises,
+  dropped = false,
 }: {
   a: ClaimAssumptionSummary;
   showStatus: boolean;
   premises: Map<string, string>;
+  dropped?: boolean;
 }) {
   const status = assumptionStatus(a.status);
   const source = a.sourceSummary?.trim() ?? "";
@@ -550,10 +555,11 @@ function AssumptionItem({
   const bridges = bridgesLabel(a.bridges ?? []);
   const p = a.parameter;
   return (
-    <li className={"transfer-item is-" + status}>
+    <li className={"transfer-item is-" + status + (dropped ? " is-dropped" : "")}>
       <div className="transfer-item-head">
         <code className="transfer-id">{a.id}</code>
         {showStatus && <span className={"badge transfer-status is-" + status}>{assumptionStatusLabel(status)}</span>}
+        {dropped && <span className="badge whatif-dropped">Dropped in what-if</span>}
       </div>
       {(source || target) && (
         <div className="transfer-line" title={[source, target].filter(Boolean).join(" → ")}>
@@ -620,7 +626,7 @@ function AssumptionItem({
 }
 
 /** Typed transferability assumptions: what is carried, across which differences, and what follows if it is wrong. */
-export function TransferabilityBridge({ row }: { row: ClaimRow }) {
+export function TransferabilityBridge({ row, dropped = null }: { row: ClaimRow; dropped?: string | null }) {
   const assumptions = row.assumptions ?? [];
   if (!assumptions.length) return null;
   const summary = bridgeSummary(assumptions);
@@ -642,7 +648,13 @@ export function TransferabilityBridge({ row }: { row: ClaimRow }) {
       </div>
       <ol className="transfer-list">
         {assumptions.map(a => (
-          <AssumptionItem key={a.id} a={a} showStatus={summary.total > 1} premises={premises} />
+          <AssumptionItem
+            key={a.id}
+            a={a}
+            showStatus={summary.total > 1}
+            premises={premises}
+            dropped={dropped === a.id}
+          />
         ))}
       </ol>
     </section>
@@ -652,10 +664,23 @@ export function TransferabilityBridge({ row }: { row: ClaimRow }) {
 export const COMPOSED_NOTE =
   "Conditional scenario composed from baseline rate and carried ratio; not a directly measured trial rate.";
 
-function CompositionCard({ c }: { c: ClaimCompositionSummary }) {
+function CompositionCard({
+  c,
+  whatIf = null,
+  onWhatIf,
+}: {
+  c: ClaimCompositionSummary;
+  whatIf?: string | null;
+  onWhatIf?: (id: string | null) => void;
+}) {
   const v = compositionView(c);
+  const options = whatIfScenarios(c);
+  const active = options.find(o => o.id === whatIf) ?? null;
   return (
-    <section className={"composed-estimate is-" + v.tone} aria-label={"Composed estimate: " + c.label}>
+    <section
+      className={"composed-estimate is-" + v.tone + (active ? " is-whatif" : "")}
+      aria-label={"Composed estimate: " + c.label}
+    >
       <div className="composed-head">
         <span className="composed-kicker">Composed estimate</span>
         {v.estimand && <span className="badge composed-estimand">{v.estimand}</span>}
@@ -673,14 +698,57 @@ function CompositionCard({ c }: { c: ClaimCompositionSummary }) {
         <span className="composed-arrow" aria-hidden="true">
           →
         </span>
-        <div className="composed-figure is-central">
-          <span className="composed-figure-label">Central scenario</span>
-          <span className="composed-figure-value">{percent(c.centralPercent)}</span>
-          <span className="composed-figure-meta">
-            if every assumption holds{v.timeOrigin ? ` · clock from ${v.timeOrigin}` : ""}
+        {active ? (
+          <div className="composed-figure is-central is-fallback">
+            <span className="composed-figure-label">
+              If <code>{active.id}</code> fails
+            </span>
+            <span className="composed-figure-value">
+              <s className="whatif-was" aria-label={"was " + percent(c.centralPercent)}>
+                {percent(c.centralPercent)}
+              </s>{" "}
+              <span aria-hidden="true">→</span> {percent(active.valuePercent)}
+              <span className="whatif-delta">{deltaLabel(active.deltaPoints)}</span>
+            </span>
+            <span className="composed-figure-meta">{active.label}</span>
+          </div>
+        ) : (
+          <div className="composed-figure is-central">
+            <span className="composed-figure-label">Central scenario</span>
+            <span className="composed-figure-value">{percent(c.centralPercent)}</span>
+            <span className="composed-figure-meta">
+              if every assumption holds{v.timeOrigin ? ` · clock from ${v.timeOrigin}` : ""}
+            </span>
+          </div>
+        )}
+      </div>
+      {options.length > 0 && onWhatIf && (
+        <div className="whatif-bar" role="group" aria-label="What-if scenarios">
+          {options.map(o => {
+            const on = active?.id === o.id;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                className={"whatif-toggle" + (on ? " is-on" : "")}
+                aria-pressed={on}
+                title={on ? "Restore the central scenario" : `Drop ${o.id} and show the fallback scenario`}
+                onClick={() => onWhatIf(on ? null : o.id)}
+              >
+                <span className="whatif-switch" aria-hidden="true">
+                  <i />
+                </span>
+                What if <code>{o.id}</code> fails?
+              </button>
+            );
+          })}
+          <span className="sr-only" aria-live="polite">
+            {active
+              ? `Assumption ${active.id} dropped: ${percent(c.centralPercent)} falls to ${percent(active.valuePercent)}, ${deltaLabel(active.deltaPoints)}.`
+              : ""}
           </span>
         </div>
-      </div>
+      )}
       {v.scenarios.length > 0 && (
         <table className="composed-table">
           <caption className="sr-only">Scenarios for {c.label}</caption>
@@ -692,7 +760,18 @@ function CompositionCard({ c }: { c: ClaimCompositionSummary }) {
           </thead>
           <tbody>
             {v.scenarios.map((s, i) => (
-              <tr key={s.kind + i} className={"is-" + s.kind}>
+              <tr
+                key={s.kind + i}
+                className={
+                  "is-" +
+                  s.kind +
+                  (active && s.kind === "assumption-fails" && s.assumption?.assumption === active.id
+                    ? " is-whatif-active"
+                    : active && s.kind === "central"
+                      ? " is-whatif-dimmed"
+                      : "")
+                }
+              >
                 <th scope="row">
                   <span className="composed-kind">{scenarioKindLabel(s.kind)}</span>
                   {noteKey(s.label) !== noteKey(scenarioKindLabel(s.kind)) && (
@@ -727,13 +806,21 @@ function CompositionCard({ c }: { c: ClaimCompositionSummary }) {
 }
 
 /** Composed estimates the claim holds. Each is a conditional scenario, shown so it cannot pass for a trial rate. */
-export function ComposedEstimates({ row }: { row: ClaimRow }) {
+export function ComposedEstimates({
+  row,
+  whatIf = null,
+  onWhatIf,
+}: {
+  row: ClaimRow;
+  whatIf?: string | null;
+  onWhatIf?: (id: string | null) => void;
+}) {
   const compositions = row.compositions ?? [];
   if (!compositions.length) return null;
   return (
     <>
       {compositions.map(c => (
-        <CompositionCard key={c.inputId} c={c} />
+        <CompositionCard key={c.inputId} c={c} whatIf={whatIf} onWhatIf={onWhatIf} />
       ))}
     </>
   );
@@ -753,6 +840,12 @@ export function ClaimCard({
   selected?: boolean;
 }) {
   const b = row.body;
+  const [whatIf, setWhatIf] = useState<string | null>(null);
+  // Only an assumption this claim holds is marked in its own bridge.
+  const droppedHere =
+    whatIf && (row.compositions ?? []).some(c => whatIfScenarios(c).some(o => o.id === whatIf && o.claim === row.claimId))
+      ? whatIf
+      : null;
   const evItems = evidenceFor(row);
   const targets = evItems.map((item, i) => annotation(row, item, i));
   const primary = preferred(targets);
@@ -940,8 +1033,8 @@ export function ClaimCard({
         </div>
       )}
 
-      <TransferabilityBridge row={row} />
-      <ComposedEstimates row={row} />
+      <TransferabilityBridge row={row} dropped={droppedHere} />
+      <ComposedEstimates row={row} whatIf={whatIf} onWhatIf={setWhatIf} />
 
       {groups.length > 0 && (
         <div className="evidence-chain">
@@ -1223,6 +1316,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const claimId = params.get("claimId") ?? "";
   const claimKey = params.get("claimKey") ?? "";
   const signal = params.get("signal") ?? "";
+  const transfer = parseTransfer(params.get("transfer"));
   const parseTriBool = (raw: string | null): boolean | undefined => {
     if (raw === "1" || raw === "true") return true;
     if (raw === "0" || raw === "false") return false;
@@ -1242,6 +1336,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     sortParam === "priority" || sortParam === "relevance" || sortParam === "newest" ? sortParam : undefined;
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
   const [filterCategory, setFilterCategory] = useState<FilterCategoryId | null>(null);
+  const parser = useClaimQueryParser();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1278,7 +1373,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     sliceId: params.get("sliceId") ?? "",
   };
 
-  const data = useQuery(api.searchClaims, {
+  const baseArgs = {
     q: q.trim() || undefined,
     claimId: claimId.trim() || undefined,
     claimKey: claimKey.trim() || undefined,
@@ -1298,14 +1393,28 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     hideZero: hideZero || undefined,
     inDecision: inDecisionFilter,
     sort,
-    offset: offset || undefined,
-    limit: PAGE_SIZE,
-  });
+  };
+  // The transferability filter reads translation claims a server page at a time and keeps those with typed
+  // assumptions (see transfer.ts); every other view is one server page.
+  const transferArgs = { ...baseArgs, claimKind: active.claimKind || TRANSFER_CLAIM_KIND, limit: TRANSFER_PAGE };
+  const served = useQuery(
+    api.searchClaims,
+    transfer ? transferArgs : { ...baseArgs, offset: offset || undefined, limit: PAGE_SIZE },
+  );
+  const servedMore = useQuery(
+    api.searchClaims,
+    transfer && served?.hasMore ? { ...transferArgs, offset: TRANSFER_PAGE } : "skip",
+  );
+  const data = !transfer
+    ? served
+    : served === undefined || (served.hasMore && servedMore === undefined)
+      ? undefined
+      : transferPage([served, servedMore], transfer, offset, PAGE_SIZE);
 
   const changeFilters = (changes: Record<string, string | undefined>) => setParams({ ...closedReader, ...changes });
   const applyFilter = (key: FilterKey, value: string) =>
     changeFilters({ [key]: value || undefined, offset: undefined, claimId: undefined, claimKey: undefined });
-  const clearAll = () => {
+  const resetAll = (): Record<string, string | undefined> => {
     const reset: Record<string, undefined> = {
       q: undefined,
       claimId: undefined,
@@ -1315,27 +1424,20 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       hasConflict: undefined,
       hideZero: undefined,
       inDecision: undefined,
-      sort: undefined,
+      transfer: undefined,
       offset: undefined,
     };
     for (const k of FILTER_KEYS) reset[k] = undefined;
-    changeFilters(reset);
+    return reset;
   };
-  const applyPreset = (preset: Partial<Record<FilterKey | "q" | "signal" | "inDecision", string>>) => {
-    const next: Record<string, string | undefined> = {
-      q: undefined,
-      claimId: undefined,
-      claimKey: undefined,
-      signal: undefined,
-      conflict: undefined,
-      hasConflict: undefined,
-      hideZero: undefined,
-      inDecision: undefined,
-      offset: undefined,
-    };
-    for (const k of FILTER_KEYS) next[k] = undefined;
-    for (const [k, v] of Object.entries(preset)) next[k] = v;
-    changeFilters(next);
+  const clearAll = () => {
+    parser.reset();
+    changeFilters({ ...resetAll(), sort: undefined });
+  };
+  const applyPreset = (preset: Record<string, string>) => changeFilters({ ...resetAll(), ...preset });
+  const interpret = async () => {
+    const parsed = await parser.run(q);
+    if (parsed) changeFilters({ ...filtersToUrlParams(parsed.filters), transfer: undefined, sliceId: undefined });
   };
 
   const activeEntries = FILTER_KEYS.filter(k => Boolean(active[k])).map(k => {
@@ -1362,7 +1464,8 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     (signal ? 1 : 0) +
     (hasConflictFilter !== undefined ? 1 : 0) +
     (hideZero ? 1 : 0) +
-    (inDecisionFilter !== undefined ? 1 : 0);
+    (inDecisionFilter !== undefined ? 1 : 0) +
+    (transfer ? 1 : 0);
   const hasAnyFilter =
     Boolean(q.trim()) || Boolean(claimId.trim()) || Boolean(claimKey.trim()) || activeFilterCount > 0;
 
@@ -1476,6 +1579,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       inDecision: inDecisionFilter,
       hasConflict: hasConflictFilter,
       hideZero,
+      transfer: transfer ?? "",
     }),
     [
       active.cancer,
@@ -1492,35 +1596,46 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       inDecisionFilter,
       hasConflictFilter,
       hideZero,
+      transfer,
     ],
   );
 
   const resultsSummary = data && items.length > 0 && (
     <span className="results-count">
-      {data.truncated && data.truncationReason === "scan" && totalMatched === offset + items.length + 1 ? (
+      {data.truncated && data.truncationReason === "scan" && !transfer && totalMatched === offset + items.length + 1 ? (
         <>
-          Showing {count(pageStart)}–{count(pageEnd)} (more available) across {groups.length}{" "}
+          {count(pageStart)}–{count(pageEnd)} (more available) · {groups.length}{" "}
           {groups.length === 1 ? "group" : "groups"}
         </>
       ) : (
         <>
-          Showing {count(pageStart)}–{count(pageEnd)} of {count(totalMatched)}
-          {data.truncated ? "+" : ""} matching {totalMatched === 1 ? "claim" : "claims"} across {groups.length}{" "}
+          {count(pageStart)}–{count(pageEnd)} of {count(totalMatched)}
+          {data.truncated ? "+" : ""} {totalMatched === 1 ? "claim" : "claims"} · {groups.length}{" "}
           {groups.length === 1 ? "group" : "groups"}
         </>
       )}
       {decisionClaimCount > 0 && ` · ${decisionClaimCount} in decision models`}
       {conflictCount > 0 && ` · ${conflictCount} source ${conflictCount === 1 ? "conflict" : "conflicts"}`}
       {openDefeaterClaims > 0 && ` · ${openDefeaterClaims} with open defeaters`}
-      {data.truncated && " · Some matches may be omitted — narrow filters for complete results"}
     </span>
   );
+  const truncationNote =
+    data?.truncated &&
+    (transfer
+      ? `The transferability filter read the first ${count(TRANSFER_SCAN)} synthesis claims for these filters; add a Cancer filter to see the rest.`
+      : "Some matches may be omitted. Narrow the filters for complete results.");
+
+  const isPresetActive = (p: FilterPreset) => Object.entries(p.params).every(([k, v]) => params.get(k) === v);
 
   const column = (
     <div className="claims-column">
       <div className="claims-heading">
         <h1>Claims viewer</h1>
         <span className="explorer-status">{count(stats.totalClaims)} structured claims</span>
+        <a className="ask-link" href={buildUrl("ask", "", { q: q.trim() || undefined })}>
+          <SparkleIcon />
+          Ask a clinical question
+        </a>
       </div>
 
       {(claimId || claimKey) && (
@@ -1538,9 +1653,8 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         </div>
       )}
 
-      <section className="controls-bar" aria-label="Search and filter controls">
-        <SmartClaimSearch onApplyFilters={next => changeFilters(next)} />
-        <div className="search-row">
+      <section className="claims-toolbar" aria-label="Search and filter controls">
+        <div className="toolbar-main">
           <FilterMenu
             open={filterMenuOpen}
             initialCategory={filterCategory}
@@ -1550,6 +1664,8 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
             onSelectFacet={(key, val) => applyFilter(key, val)}
             onSelectSignal={val => changeFilters({ signal: val || undefined, offset: undefined })}
             onSelectScope={changes => changeFilters(changes)}
+            presets={PRESETS}
+            onSelectPreset={applyPreset}
             trigger={
               <button
                 type="button"
@@ -1559,7 +1675,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                 onClick={() => (filterMenuOpen ? setFilterMenuOpen(false) : openFilterMenu(null))}
               >
                 <FiltersIcon />
-                <span>Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
+                <span>Filter{activeFilterCount > 0 ? ` · ${activeFilterCount}` : ""}</span>
                 <kbd className="filter-kbd">F</kbd>
               </button>
             }
@@ -1569,10 +1685,28 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
             <input
               type="search"
               aria-label="Search claims, trials, papers, drugs, targets, payloads or biomarkers"
-              placeholder="Search claims, trials, papers, drugs, targets, payloads or biomarkers"
+              placeholder="Search claims, trials, drugs, biomarkers…"
               value={q}
               onChange={e => changeFilters({ q: e.target.value, offset: undefined, claimId: undefined, claimKey: undefined })}
+              onKeyDown={e => {
+                if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                  e.preventDefault();
+                  void interpret();
+                }
+              }}
             />
+            {q.trim() && (
+              <button
+                type="button"
+                className="search-interpret"
+                disabled={parser.loading}
+                onClick={() => void interpret()}
+                title="Turn this text into structured filters (⌘↵)"
+              >
+                <SparkleIcon />
+                <span>{parser.loading ? "Reading…" : "Interpret"}</span>
+              </button>
+            )}
           </label>
           <span className="sort-wrap">
             <select
@@ -1587,87 +1721,6 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
             </select>
             <ChevronDownIcon className="sort-chevron" />
           </span>
-          {hasAnyFilter && (
-            <button type="button" className="btn-clear" onClick={clearAll}>
-              Clear all
-            </button>
-          )}
-        </div>
-
-        <div className="presets-row" role="group" aria-label="Quick clinical filters">
-          {PRESETS.map(p => {
-            const isPressed = Object.entries(p.params).every(([k, v]) => params.get(k) === v);
-            const PresetIcon = p.icon;
-            return (
-              <button
-                key={p.title}
-                type="button"
-                className={"preset-pill" + (isPressed ? " is-active" : "")}
-                aria-pressed={isPressed}
-                onClick={() => applyPreset(p.params)}
-              >
-                <PresetIcon />
-                {p.title}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="meta-bar">
-          <div className="active-chips" aria-label="Active filters">
-            {resultsSummary}
-            {activeEntries.map(entry =>
-              chip(
-                entry.key,
-                entry.dimLabel,
-                entry.text,
-                () => applyFilter(entry.key, ""),
-                entry.key === "sliceId" ? undefined : (entry.key as FilterCategoryId),
-              ),
-            )}
-            {signal &&
-              chip(
-                "signal",
-                "Signal",
-                SIGNALS.find(([v]) => v === signal)?.[2] ?? label(signal),
-                () => changeFilters({ signal: undefined, offset: undefined }),
-                "signal",
-              )}
-            {inDecisionFilter !== undefined &&
-              chip(
-                "inDecision",
-                "Decision models",
-                inDecision ? "Only" : "Excluded",
-                () => changeFilters({ inDecision: undefined, offset: undefined }),
-                "scope",
-              )}
-            {hasConflictFilter !== undefined &&
-              chip(
-                "conflict",
-                "Source conflicts",
-                hasConflict ? "Only" : "Excluded",
-                () => changeFilters({ conflict: undefined, hasConflict: undefined, offset: undefined }),
-                "scope",
-              )}
-            {hideZero &&
-              chip(
-                "hideZero",
-                "0-event rows",
-                "Hidden",
-                () => changeFilters({ hideZero: undefined, offset: undefined }),
-                "scope",
-              )}
-            {activeFilterCount > 0 && (
-              <button
-                type="button"
-                className="chip-add-btn"
-                onClick={() => openFilterMenu(null)}
-                title="Add another filter (F)"
-              >
-                + Add filter
-              </button>
-            )}
-          </div>
           <div className="display-toggle" role="group" aria-label="Display mode">
             <button
               type="button"
@@ -1675,7 +1728,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
               aria-pressed={!groupByStudy}
               onClick={() => setParams({ view: undefined })}
             >
-              Flat list
+              List
             </button>
             <button
               type="button"
@@ -1683,10 +1736,120 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
               aria-pressed={groupByStudy}
               onClick={() => setParams({ view: "study" })}
             >
-              Group by study{data && items.length > 0 ? ` (${groups.length})` : ""}
+              By study{data && items.length > 0 && <span className="toggle-count"> ({groups.length})</span>}
             </button>
           </div>
         </div>
+
+        <div className="toolbar-pills">
+          {activeFilterCount > 0 ? (
+            <div className="active-chips" aria-label="Active filters">
+              {activeEntries.map(entry =>
+                chip(
+                  entry.key,
+                  entry.dimLabel,
+                  entry.text,
+                  () => applyFilter(entry.key, ""),
+                  entry.key === "sliceId" ? undefined : (entry.key as FilterCategoryId),
+                ),
+              )}
+              {transfer &&
+                chip(
+                  "transfer",
+                  "Transfer",
+                  transferLabel(transfer),
+                  () => changeFilters({ transfer: undefined, offset: undefined }),
+                  "transfer",
+                )}
+              {signal &&
+                chip(
+                  "signal",
+                  "Signal",
+                  SIGNALS.find(([v]) => v === signal)?.[2] ?? label(signal),
+                  () => changeFilters({ signal: undefined, offset: undefined }),
+                  "signal",
+                )}
+              {inDecisionFilter !== undefined &&
+                chip(
+                  "inDecision",
+                  "Decision models",
+                  inDecision ? "Only" : "Excluded",
+                  () => changeFilters({ inDecision: undefined, offset: undefined }),
+                  "scope",
+                )}
+              {hasConflictFilter !== undefined &&
+                chip(
+                  "conflict",
+                  "Source conflicts",
+                  hasConflict ? "Only" : "Excluded",
+                  () => changeFilters({ conflict: undefined, hasConflict: undefined, offset: undefined }),
+                  "scope",
+                )}
+              {hideZero &&
+                chip(
+                  "hideZero",
+                  "0-event rows",
+                  "Hidden",
+                  () => changeFilters({ hideZero: undefined, offset: undefined }),
+                  "scope",
+                )}
+              <button
+                type="button"
+                className="chip-add-btn"
+                onClick={() => openFilterMenu(null)}
+                title="Add another filter (F)"
+              >
+                + Filter
+              </button>
+            </div>
+          ) : (
+            <div className="quick-views" role="group" aria-label="Quick views">
+              <span className="quick-views-label">Quick views</span>
+              {PRESETS.map(p => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={"preset-pill" + (p.params.transfer ? " is-transfer" : "")}
+                  aria-pressed={isPresetActive(p)}
+                  onClick={() => applyPreset(p.params)}
+                >
+                  {p.params.transfer ? <TransferIcon /> : null}
+                  {p.title}
+                </button>
+              ))}
+            </div>
+          )}
+          {hasAnyFilter && (
+            <button type="button" className="btn-clear" onClick={clearAll}>
+              Clear all
+            </button>
+          )}
+          {resultsSummary}
+        </div>
+
+        {parser.result && (
+          <div className="interpret-status" role="status">
+            <SparkleIcon />
+            <span className="interpret-text">
+              <strong>Read “{parser.result.query}” as:</strong> {parser.result.explanation}
+            </span>
+            <span className="interpret-badge" title={parser.result.warning}>
+              {sourceBadge(parser.result)}
+            </span>
+            <a className="interpret-ask" href={buildUrl("ask", "", { q: parser.result.query })}>
+              Explore as a question →
+            </a>
+            <button type="button" className="interpret-dismiss" onClick={parser.reset} aria-label="Dismiss">
+              <CloseIcon small />
+            </button>
+          </div>
+        )}
+        {parser.error && (
+          <p className="interpret-status is-error" role="alert">
+            {parser.error}
+          </p>
+        )}
+        {truncationNote && items.length > 0 && <p className="toolbar-note">{truncationNote}</p>}
       </section>
 
       {!data ? (
@@ -1694,12 +1857,16 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       ) : !items.length ? (
         <div className="empty-state" role="status">
           {data.truncated
-            ? data.truncationReason === "scan"
-              ? "Reached the 3,500-row scan window for this compound filter combination without reaching this page. Add a Cancer or Slice filter to browse all matching claims. "
-              : "No matches found within the search candidate window (up to 1,024 rows). Add a Cancer or Slice filter to search all claims completely. "
+            ? transfer
+              ? `No claims with ${transfer === "contested" ? "contested" : "typed"} transfer assumptions among the first ${count(TRANSFER_SCAN)} synthesis claims for these filters. Add a Cancer filter to search the rest. `
+              : data.truncationReason === "scan"
+                ? "Reached the 3,500-row scan window for this compound filter combination without reaching this page. Add a Cancer or Slice filter to browse all matching claims. "
+                : "No matches found within the search candidate window (up to 1,024 rows). Add a Cancer or Slice filter to search all claims completely. "
             : offset > 0 && totalMatched > 0
               ? `This page is past the end of the ${count(totalMatched)} matching claims. `
-              : "No claims match this filter combination. "}
+              : transfer
+                ? `No claims with ${transfer === "contested" ? "contested" : "typed"} transfer assumptions match these filters. `
+                : "No claims match this filter combination. "}
           {(offset > 0 || hasAnyFilter) && (
             <span className="empty-actions">
               {offset > 0 && (

@@ -12,7 +12,7 @@
  *                                                                     every span hash still matches the corpus; exit 1 if not
  *   npx tsx scripts/reasoning/verify-spans.ts --limit 40 [--write]    fetch the pilot set: the most-cited papers of each
  *                                                                     slice in turn, 40 in all
- *   npx tsx scripts/reasoning/verify-spans.ts --pmid <id> [--write]   fetch one paper
+ *   npx tsx scripts/reasoning/verify-spans.ts --pmid <id,id> [--write] fetch these papers
  *
  * Without --write a fetch prints what it found and changes nothing. With --write it replaces the entries for the papers
  * it read in src/data/recheck/source-snapshots.json and keeps the rest.
@@ -267,6 +267,13 @@ export function printReport(r: LedgerReport): void {
   if (r.missing.length) { console.log(`  said to be in the abstract and not found there (${r.missing.length}):`); for (const m of r.missing) console.log(`    ${m}`); }
   for (const w of r.warnings.slice(0, 20)) console.log(`  warning: ${w}`);
   for (const e of r.errors.slice(0, 40)) console.log(`  ERROR: ${e}`);
+  // A later pool that rewrites a checked span leaves its receipt stale, and the next worker to run this check reports it
+  // as pre-existing (Wave 77 Pool 441). Name the one command that clears it, to run once the new spans are confirmed.
+  const stale = [...new Set(r.errors.flatMap(e => /^(\d+): .* (?:has changed since it was checked|is not a span of this paper)/.exec(e)?.[1] ?? []))];
+  if (stale.length) {
+    console.log(`  to refresh: confirm the changed spans against the source, then run`);
+    console.log(`    npx tsx scripts/reasoning/verify-spans.ts --pmid ${stale.join(",")} --write`);
+  }
 }
 
 // ------------------------------------------------------------------------------------------------------------------ CLI
@@ -296,7 +303,7 @@ async function main() {
 
   const pmid = arg("--pmid");
   const limit = Number(arg("--limit") ?? 0);
-  const pmids = pmid ? [pmid] : limit > 0 ? pilotPmids(g, limit) : [];
+  const pmids = pmid ? [...new Set(pmid.split(",").map(s => s.trim()).filter(Boolean))] : limit > 0 ? pilotPmids(g, limit) : [];
   if (!pmids.length) { console.error("Give --check, --pmid <id> or --limit <n>"); process.exit(2); }
   const checkedOn = new Date().toISOString().slice(0, 10);
 

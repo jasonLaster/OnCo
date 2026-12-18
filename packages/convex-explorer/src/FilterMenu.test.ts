@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildAllFilterEntries, scoreFilterMatch, searchFilterEntries } from "./FilterMenu";
+import { buildAllFilterEntries, scoreFilterMatch, searchFilterEntries, type FilterPreset } from "./FilterMenu";
 import type { ClaimFacets } from "./api";
 
 const sampleFacets: ClaimFacets = {
@@ -114,5 +114,37 @@ describe("FilterMenu cross-category typeahead", () => {
     const filteredDrugs = searchFilterEntries(entries, "sacit", "drug");
     expect(filteredDrugs).toHaveLength(1);
     expect(filteredDrugs[0]?.value).toBe("sacituzumab-govitecan");
+  });
+});
+
+describe("FilterMenu transferability and quick views", () => {
+  const presets: FilterPreset[] = [
+    { id: "typed-transfer", title: "Typed transfer", params: { transfer: "typed" } },
+    { id: "tnbc", title: "Breast · TNBC", params: { cancer: "breast-cancer", subtype: "triple-negative" } },
+  ];
+  const entries = buildAllFilterEntries(sampleFacets, { ...emptyActive, transfer: "contested" }, presets);
+
+  it("offers typed and contested transfer toggles, marking the active one and clearing it on reselect", () => {
+    const transfer = searchFilterEntries(entries, "", "transfer");
+    expect(transfer.map(e => e.value)).toEqual(["typed", "contested"]);
+    expect(transfer.find(e => e.value === "contested")).toMatchObject({ active: true, scopeKey: "transfer", scopeNext: undefined });
+    expect(transfer.find(e => e.value === "typed")).toMatchObject({ active: false, scopeNext: "typed" });
+  });
+  it("finds transfer filters and quick views from the cross-category typeahead", () => {
+    const hits = searchFilterEntries(entries, "contested", null);
+    expect(hits.some(e => e.category === "transfer" && e.value === "contested")).toBe(true);
+    // A quick view of the same name replaces every filter, so the additive filter ranks first.
+    const withView = buildAllFilterEntries(sampleFacets, emptyActive, [
+      ...presets,
+      { id: "contested", title: "Contested assumptions", params: { transfer: "contested" } },
+    ]);
+    expect(searchFilterEntries(withView, "contested assump", null)[0]).toMatchObject({ category: "transfer" });
+    const typed = searchFilterEntries(entries, "typed", null);
+    expect(typed.some(e => e.category === "preset" && e.presetParams?.transfer === "typed")).toBe(true);
+    expect(searchFilterEntries(entries, "transfer", null)[0]).toMatchObject({ drillOnly: true, category: "transfer" });
+    expect(searchFilterEntries(entries, "", "preset").map(e => e.label)).toEqual(["Typed transfer", "Breast · TNBC"]);
+  });
+  it("adds no preset entries when none are given", () => {
+    expect(buildAllFilterEntries(sampleFacets, emptyActive).some(e => e.category === "preset")).toBe(false);
   });
 });

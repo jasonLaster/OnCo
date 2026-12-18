@@ -6,5 +6,6 @@ import { decisions } from "./decision";
 import { defeaters } from "./defeaters";
 import { inputs } from "./inputs";
 
-const cohorts: Cohort[] = registry;
+// JSON widens an envelope's `cns` to string; CohortSchema checks the enum when the graph is assembled.
+const cohorts: Cohort[] = registry as Cohort[];
 export const urothelialTreatment = { bindings, claims, cohorts, decisions, defeaters, inputs, consumers: [] };

@@ -7,11 +7,54 @@
   },
   {
     "id": "brt-import",
+    "envelope": {
+      "ageMin": 18,
+      "cns": "excluded",
+      "sources": [
+        {
+          "label": "ClinicalTrials.gov NCT00818051, minimum age field",
+          "url": "https://clinicaltrials.gov/study/NCT00818051",
+          "text": "18 Years",
+          "checkedOn": "2026-12-17"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT00818051, inclusion criteria",
+          "url": "https://clinicaltrials.gov/study/NCT00818051",
+          "text": "T1-3, N0-1, M0 disease",
+          "checkedOn": "2026-12-17"
+        }
+      ]
+    },
     "description": "IMPORT HIGH after breast conservation for invasive pT1–3 pN0–3a M0 disease.",
     "n": 2617
   },
   {
     "id": "brt-rtog",
+    "envelope": {
+      "ecogMax": 2,
+      "ageMin": 18,
+      "cns": "excluded",
+      "sources": [
+        {
+          "label": "ClinicalTrials.gov NCT01349322, minimum age field",
+          "url": "https://clinicaltrials.gov/study/NCT01349322",
+          "text": "18 Years",
+          "checkedOn": "2026-12-17"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT01349322, inclusion criteria",
+          "url": "https://clinicaltrials.gov/study/NCT01349322",
+          "text": "Appropriate stage for protocol entry, including no clinical evidence for distant metastases",
+          "checkedOn": "2026-12-17"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT01349322, inclusion criteria",
+          "url": "https://clinicaltrials.gov/study/NCT01349322",
+          "text": "documentation of weight and Zubrod Performance Status of 0-2 within 28 days prior to study entry",
+          "checkedOn": "2026-12-17"
+        }
+      ]
+    },
     "description": "RTOG 1005 eligible analysis after lumpectomy and axillary surgery for disease at higher risk of breast recurrence.",
     "n": 2255
   },
@@ -34,6 +77,32 @@
   },
   {
     "id": "brt-hypog",
+    "envelope": {
+      "ecogMax": 2,
+      "ageMin": 18,
+      "ageMax": 85,
+      "cns": "excluded",
+      "sources": [
+        {
+          "label": "ClinicalTrials.gov NCT03127995, inclusion criteria",
+          "url": "https://clinicaltrials.gov/study/NCT03127995",
+          "text": "Woman ≥ 18 years who had radical surgery for invasive breast cancer pT1-3, pN0-N3, M0",
+          "checkedOn": "2026-12-17"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT03127995, maximum age field",
+          "url": "https://clinicaltrials.gov/study/NCT03127995",
+          "text": "85 Years",
+          "checkedOn": "2026-12-17"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT03127995, inclusion criteria",
+          "url": "https://clinicaltrials.gov/study/NCT03127995",
+          "text": "ECOG 0-2",
+          "checkedOn": "2026-12-17"
+        }
+      ]
+    },
     "description": "HypoG-01 per-protocol analysis after complete microscopic resection requiring regional nodal irradiation.",
     "n": 1221
   },

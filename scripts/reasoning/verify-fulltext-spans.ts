@@ -100,6 +100,14 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
         throw new Error("unconfirmed article identity");
       }
     }
+    // Review evidence can quote the published abstract, which may differ from the indexed abstract.
+    const abstracts = [...article.querySelectorAll(":scope > front > article-meta > abstract")].map(el => {
+      for (const block of el.querySelectorAll("title, p, sec, break")) {
+        block.before(" ");
+        block.after(" ");
+      }
+      return el.textContent ?? "";
+    });
     for (const el of article.querySelectorAll("abstract, trans-abstract, ref-list, sub-article, response")) el.remove();
     const supplements = manifest(article);
     const version = content(article.querySelector(':scope > front > article-meta > article-id[pub-id-type="pmcid-ver"]'));
@@ -110,6 +118,8 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
       el.after(" ");
     }
     if (!content(article.querySelector("body"))) throw new Error("empty article body");
+    // Preserve punctuation and printed digits before table preparation inserts exponent markers.
+    const verbatim = article.textContent ?? "";
     const legacy = prepareTableCells(article);
     const text = content(article);
     for (const el of article.querySelectorAll("supplementary-material")) el.replaceWith("\0");
@@ -135,7 +145,7 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
     for (const wrap of article.querySelectorAll("table-wrap")) wrap.replaceWith("\0");
     const notes = [...article.querySelectorAll("fn")].map(content);
     for (const fn of article.querySelectorAll("fn")) fn.replaceWith("\0");
-    return { text, body: content(article.querySelector("body")), figureKeys, figureCaptions, tables, notes, supplements, archive };
+    return { text, verbatim, abstracts, body: content(article.querySelector("body")), figureKeys, figureCaptions, tables, notes, supplements, archive };
   } finally {
     dom.window.close();
   }
@@ -148,16 +158,20 @@ export function normalizeFullTextXml(xml: string, expected?: DocumentId): string
 /** Never join ellipsis fragments, reorder numbers, change signs or fold case.
  * A partial digit sequence at either end must not turn 120 into 12. */
 export function matchesFullTextSpan(text: string, normalizedArticle: string): boolean {
-  const span = normalize(text);
+  return matchesLiteralSpan(normalize(text), normalizedArticle);
+}
+
+/** Compare already-normalised strings without substituting any characters. */
+export function matchesLiteralSpan(span: string, normalizedArticle: string): boolean {
   if (!span) return false;
   for (let i = normalizedArticle.indexOf(span); i >= 0; i = normalizedArticle.indexOf(span, i + 1)) {
     const before = normalizedArticle.slice(0, i);
     const after = normalizedArticle.slice(i + span.length);
     if (/^[\p{L}\d]/u.test(span) && /[\p{L}\d]$/u.test(before)) continue;
     if (/[\p{L}\d]$/u.test(span) && /^[\p{L}\d]/u.test(after)) continue;
-    if (/^\d/.test(span) && /(?:[+.-]|\d,)$/.test(before)) continue;
-    if (/^\.\d/.test(span) && /[+\d-]$/.test(before)) continue;
-    if (/\d$/.test(span) && /^[.,]\d/.test(after)) continue;
+    if (/^\d/.test(span) && /(?:[+.·⋅‐‑‒–—−-]|\d,)$/.test(before)) continue;
+    if (/^[.·⋅]\d/.test(span) && /[+\d‐‑‒–—−-]$/.test(before)) continue;
+    if (/\d$/.test(span) && /^[.,·⋅]\d/.test(after)) continue;
     return true;
   }
   return false;

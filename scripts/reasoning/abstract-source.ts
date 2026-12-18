@@ -27,9 +27,10 @@ export function parsePins(value: string) {
 }
 
 type Metadata = { pmcid?: string; authorManuscript?: boolean };
+type ReviewMetadata = { pmcid?: string; headedText?: string };
 type Hit = { source: string; pmid: string; pmcid?: string; authMan?: string; abstractText?: string };
 
-async function readAbstract(pmid: string, provider: Provider, request: Request, metadata: Metadata) {
+async function readAbstract(pmid: string, provider: Provider, request: Request, metadata: Metadata, review?: ReviewMetadata) {
   const { JSDOM } = await import("jsdom");
   const url = provider === "europepmc"
     ? `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:${pmid}%20AND%20SRC:MED&resultType=core&format=json`
@@ -44,8 +45,19 @@ async function readAbstract(pmid: string, provider: Provider, request: Request, 
     if (hit.authMan === "Y") metadata.authorManuscript = true;
     // Exclude section labels. Decode inline markup once and preserve punctuation and internal whitespace.
     const fragment = JSDOM.fragment(hit.abstractText ?? "");
-    for (const heading of fragment.querySelectorAll("h4")) heading.replaceWith(" ");
     for (const br of fragment.querySelectorAll("br, p")) br.before(" ");
+    const headings = fragment.querySelectorAll("h4");
+    if (review && headings.length) {
+      // Retain the printed labels separately for reviews. Don't invent a colon
+      // or uppercase a label. Existing abstract pins exclude headings.
+      const headed = fragment.cloneNode(true) as DocumentFragment;
+      for (const h of headed.querySelectorAll("h4")) {
+        h.before(" ");
+        h.after(" ");
+      }
+      review.headedText = headed.textContent?.trim();
+    }
+    for (const heading of headings) heading.replaceWith(" ");
     return fragment.textContent?.trim();
   }
   const dom = new JSDOM(await res.text(), { contentType: "text/xml" });
@@ -62,13 +74,15 @@ async function readAbstract(pmid: string, provider: Provider, request: Request, 
   } finally { dom.window.close(); }
 }
 
-export async function fetchAbstract(pmid: string, request: Request = fetch, pin?: Pin) {
+export async function fetchAbstract(pmid: string, request: Request = fetch, pin?: Pin, review?: ReviewMetadata) {
   if (!/^[1-9]\d*$/.test(pmid)) throw Error("Invalid PMID");
   const metadata: Metadata = {}, errors: string[] = [];
   const providers: Provider[] = pin ? [pin.provider] : ["europepmc", "pubmed"];
   for (const provider of providers) {
     try {
-      const text = await readAbstract(pmid, provider, request, metadata);
+      const text = await readAbstract(pmid, provider, request, metadata, review);
+      // An identified article may have full text but no abstract.
+      if (review) review.pmcid = metadata.pmcid;
       if (!text) throw Error("empty abstract");
       const hash = sha256(text);
       if (pin && hash !== pin.sha256) throw Error("abstract SHA-256 differs from assignment");

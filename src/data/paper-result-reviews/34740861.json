@@ -1,0 +1,33 @@
+{
+  "pmid": "34740861",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Osimertinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "osimertinib",
+      "evidence": "Patients with resected stages IB to IIIA EGFRm NSCLC were randomized 1:1 to receive osimertinib or placebo for 3 years."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Patients with resected stages IB to IIIA EGFRm NSCLC were randomized 1:1 to receive osimertinib or placebo for 3 years."
+    },
+    "Stage II to IIIA": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage IB": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    }
+  },
+  "endpoints": {
+    "Adjuvant chemotherapy before randomization": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Overall, 410 of 682 patients (60%) received adjuvant chemotherapy (osimertinib, n = 203; placebo, n = 207) for a median duration of 4.0 cycles. Adjuvant chemotherapy use was more frequent in patients: aged less than 70 years (338 of 509; 66%) versus more than or equal to 70 years (72 of 173; 42%); with stages II to IIIA (352 of 466; 76%) versus stage IB (57 of 216; 26%); and enrolled in Asia (268 of 414; 65%) versus outside of Asia (142 of 268; 53%)."
+    }
+  }
+}

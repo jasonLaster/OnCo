@@ -1,0 +1,26 @@
+{
+  "pmid": "33485464",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Nivolumab plus ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab (3 mg/kg intravenously once every 2 weeks) plus ipilimumab (1 mg/kg intravenously once every 6 weeks)",
+      "evidence": "Eligible participants were randomly assigned (1:1) to nivolumab (3 mg/kg intravenously once every 2 weeks) plus ipilimumab (1 mg/kg intravenously once every 6 weeks) for up to 2 years, or platinum plus pemetrexed chemotherapy"
+    },
+    "Platinum plus pemetrexed": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "platinum plus pemetrexed chemotherapy",
+      "evidence": "Eligible participants were randomly assigned (1:1) to nivolumab (3 mg/kg intravenously once every 2 weeks) plus ipilimumab (1 mg/kg intravenously once every 6 weeks) for up to 2 years, or platinum plus pemetrexed chemotherapy"
+    }
+  },
+  "endpoints": {
+    "Both immunotherapies permanently stopped due to adverse reactions": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "adverse events that led to discontinuation (due to either component of the regimen)",
+      "note": "The article describes discontinuation due to either component. The result about stopping both drugs cites the prescribing information."
+    }
+  }
+}

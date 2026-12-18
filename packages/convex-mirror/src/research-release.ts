@@ -8,7 +8,7 @@ import { sourceOf, type Hypothesis, type Observation, type ResearchRow, type Res
 
 const planSchema = z.record(z.string().startsWith("research:"), z.strictObject({
   question: z.string().min(1), topic: z.string().min(1), related: z.array(z.string()).optional(),
-  scope: z.string().min(1).optional(),
+  title: z.string().min(1).optional(), scope: z.string().min(1).optional(),
   revisions: z.record(z.string().startsWith("research:"), z.string().min(1)).optional(),
 }));
 const short = (id: string) => id.replace(/^research:/, "");
@@ -103,7 +103,14 @@ export function prepareRelease(rows: ResearchRow[], input: unknown, asOf: string
   for (const key of new Set(selected.map(caseId))) {
     const group = selected.filter(r => caseId(r) === key);
     const root = group[0];
-    const { question, topic, related, scope } = plan[root.id];
+    // Public questions test an idea. Keep the source's own wording and scoring in its
+    // statement, even when the journal title describes a deal or a market forecast.
+    const { question, topic, related, scope, title } = plan[root.id];
+    for (const other of group.slice(1)) {
+      const copy = plan[other.id];
+      if (copy.question !== question || copy.title !== title || copy.scope !== scope || copy.topic !== topic)
+        throw Error("Conflicting public question for " + key);
+    }
     const statements = group.filter(r => r.kind === "hypothesis").map(h => paraphrase(h, latest, plan[h.id].revisions));
     const gates = root.kind === "bet" ? root.gates.map(g => ({ id: short(g.id), name: dimensions[g.dimension], test: g.test })) : [];
     const routes = root.kind === "bet" ? root.routes.map(r => ({ id: short(r.id), name: r.name })) : [];
@@ -157,7 +164,7 @@ export function prepareRelease(rows: ResearchRow[], input: unknown, asOf: string
       }
       return { group, changes };
     }) : undefined;
-    cards.push({ id: short(key), title: root.title, kind: root.kind, scope: scope ?? root.scope, topic, question, statements, gates, routes,
+    cards.push({ id: short(key), title: title ?? root.title, kind: root.kind, scope: scope ?? root.scope, topic, question, statements, gates, routes,
       ...(sensitivity && { sensitivity }),
       watch: root.kind === "bet" ? root.watch : [], evidence, history: steps, related: (related ?? []).map(id => {
         const target = selected.find(r => r.id === id);

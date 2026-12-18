@@ -23,7 +23,8 @@
 .rt-cover, .rt-reader, .rt-rows, .rt-record { background: var(--paper); border: var(--rule); border-radius: 14px; }
 .rt-cover { display: grid; grid-template-columns: 1.2fr 1fr; overflow: hidden; }
 .rt-cover>div { padding: clamp(24px, 3.1vw, 47px); }
-.rt-head h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.15; margin: 14px 0 22px; letter-spacing: -.04em; max-width: 49ch; }
+.rt-head h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.15; margin: 14px 0 18px; letter-spacing: -.04em; max-width: 49ch; }
+.rt-head .rb-scope { font-size: clamp(16px, 1.4vw, 18px); margin-bottom: 18px; color: var(--ink); }
 .rb:has(.rt-reader) .rb-top h1 { font-size: 22px; }
 .rt-cover h2 { font-size: clamp(28px, 2.45vw, 37px); max-width: 32ch; }
 .rt-deck { font-size: clamp(16px, 1.3vw, 19px); max-width: 78ch; line-height: 1.57; }
@@ -31,7 +32,7 @@
 .rt-subject a, .rt-assessment time { margin-left: auto; }
 .rt-assessment { padding-left: 16px; border-left: 3px solid var(--border); }
 .rt-assessment strong { font-weight: 650; color: var(--ink); }
-.rt-assessment p { font-size: 18px; max-width: 78ch; letter-spacing: -.012em; line-height: 1.45; margin-top: 4px; }
+.rt-assessment p { font-size: 16px; max-width: 78ch; line-height: 1.45; margin-top: 4px; }
 .rt-primary { display: inline-flex; padding: 11px 16px; background: var(--accent); color: var(--paper); border-radius: 8px; font-weight: 640; margin-top: 22px; }
 .rt-primary:hover { text-decoration: none; box-shadow: 0 0 0 3px var(--wash); }
 .rt-forecast-summary { background: var(--wash); display: flex; flex-direction: column; justify-content: center; gap: 2px; }
@@ -236,16 +237,17 @@
   .rb .rb-switch a { gap: 4px; padding: 8px 4px; }
   .rb-switch a svg { display: none; }
   .rt-controls :is(select,input), .rt-filter input[type="search"], .rt-remove select, .rt-reader-nav select { font-size: 16px; }
-  .rt-reader-nav select { max-width: 62%; }
+  .rt-reader-nav select { min-width: 0; max-width: calc(100% - 110px); }
   .rt-meta { font-size: 13px; gap: 5px 15px; }
   .rt-reader { --pad: 16px; }
   .rt-cover>div, .rt-side, .rt-time-controls, .rt-end .rt-forecast-summary { padding: 16px; }
-  .rt-head h2 { font-size: clamp(23px, 6.3vw, 28px); margin: 12px 0 16px; }
+  .rt-head h2 { font-size: clamp(23px, 6.3vw, 28px); margin: 12px 0; }
+  .rt-head .rb-scope { margin-bottom: 14px; }
   .rt-head .rt-caption { gap: 4px 12px; }
   .rt-subject .rb-kicker { border: 0; padding: 0; }
   .rt-reader .rt-subject-name { display: none; }
   .rt-assessment { padding-left: 12px; }
-  .rt-assessment p, .rt-lead { font-size: 16px; }
+  .rt-lead { font-size: 16px; }
   .rt-index .rt-controls, .rt-filter .rt-controls select { width: 100%; }
   .rt-parts { column-gap: 13px; }
   .rt-short { grid-template-columns: 1fr 64px; gap: 12px; }

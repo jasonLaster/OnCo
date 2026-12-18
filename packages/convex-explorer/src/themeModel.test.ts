@@ -8,7 +8,7 @@ const convex = await import("convex/server").catch(() => null);
 const source = { publisher: "Library", date: "2025-02-01", access: "full-primary", url: "https://library.example/post" };
 const question: Question = {
   id: "library", kind: "hypothesis", title: "Library loans", topic: "Library",
-  question: "Will loans rise?", scope: "Annual", routes: [], gates: [], related: [], watch: [],
+  question: "Will loans rise?", scope: "Compare annual loans per reader.", routes: [], gates: [], related: [], watch: [],
   statements: [{ id: "speech", author: "Finch", authorId: "finch", source, summary: "Loans may rise.",
     modality: "hedged", form: "directional-forecast", scoring: "unscorable-unbounded", test: "Count loans", watch: "Next year",
     claims: [{ id: "loans", role: "attributed", text: "Loans will rise" },
@@ -27,7 +27,7 @@ const question: Question = {
   sensitivity: [{ group: "sample", changes: { loans: "untested" } }],
 };
 const bet: Question = { ...question, id: "school", kind: "bet", question: "Will more schools join?",
-  statements: [], evidence: [], history: [], sensitivity: [] };
+  scope: "Track new schools over one year.", statements: [], evidence: [], history: [], sensitivity: [] };
 const refs = ["survey"];
 const f: Forecast = {
   id: "next", question: "More loans next year?", why: "New inventory", probability: 70, refs,
@@ -79,6 +79,8 @@ describe("research themes", () => {
     const cover = render();
     expect(cover).toContain("The hypothesis");
     expect(cover).toContain("<h2>" + question.question + "</h2>");
+    expect(cover).toContain(question.scope);
+    expect(cover).not.toContain(bet.scope);
     expect(cover).toContain(bet.question);
     expect(cover).not.toContain(second.headline);
     const single = render(theme.id);
@@ -91,7 +93,10 @@ describe("research themes", () => {
       expect(html).toContain('href="/research/school"');
       expect(html).toContain("<h2>" + bet.question + "</h2>");
       expect(html).toContain("<p>" + second.headline + "</p>");
-      expect(html.indexOf(bet.question)).toBeLessThan(html.indexOf("OnCo’s assessment"));
+      expect(html).toContain(bet.scope);
+      expect(html.indexOf(bet.question)).toBeLessThan(html.indexOf("OnCo’s test"));
+      expect(html.indexOf("OnCo’s test")).toBeLessThan(html.indexOf(bet.scope));
+      expect(html.indexOf(bet.scope)).toBeLessThan(html.indexOf("OnCo’s assessment"));
       expect(html.indexOf("OnCo’s assessment")).toBeLessThan(html.indexOf(second.headline));
       if (part === "analysis") {
         expect(html).toContain("Other questions in this theme");
@@ -99,6 +104,31 @@ describe("research themes", () => {
         expect(html).toContain(second.lead);
       }
     }
+  });
+
+  it.skipIf(!convex)("keeps validation separate from author claims and adoption, even on a dated question", async () => {
+    const { Board } = await import("./Research");
+    const withGates = { ...bet, gates: [
+      { id: "funding", name: "Commercial backing", test: "An investor has signed." },
+      { id: "outcome", name: "Clinical benefit", test: "People benefit." },
+      { id: "access", name: "Access & production", test: "People can get it." },
+    ] };
+    const render = (id: string, data: Edition = { ...edition, cards: [question, withGates] }) =>
+      renderToStaticMarkup(createElement(Board, { edition: data, id, params: new URLSearchParams("on=2025-03-01") }));
+    const dated = render(question.id);
+    expect(dated).toContain("OnCo’s test");
+    expect(dated).toContain(question.scope);
+    expect(dated).toContain("How to check the original claim");
+    expect(dated.indexOf(question.scope)).toBeLessThan(dated.indexOf("Loans may rise."));
+    const gates = render(bet.id);
+    expect(gates).toContain("Evidence in patients");
+    expect(gates).toContain("Access and adoption");
+    expect(gates.indexOf("People benefit.")).toBeLessThan(gates.indexOf("Access and adoption"));
+    expect(gates.indexOf("Access and adoption")).toBeLessThan(gates.indexOf("An investor has signed."));
+    expect(gates.indexOf("Access and adoption")).toBeLessThan(gates.indexOf("People can get it."));
+    const old = render(question.id, { ...edition, analysis: undefined });
+    expect(old).toContain(question.scope);
+    expect(old).not.toContain("OnCo’s test");
   });
 
   it("dates statements, revisions and retractions separately and excludes editorial tests from credit", () => {

@@ -1,8 +1,9 @@
 # Bets and hypotheses
 
 The [Explorer research board](https://onco.jlast.io/research) tracks editorial bets and attributed
-hypotheses. Each theme opens with the bet or hypothesis under review. **View argument** links
-to its question, claims and evidence. OnCo’s assessment follows the question. Each analysis explains
+hypotheses. Each theme opens with a question, **OnCo’s test** and **OnCo’s assessment**.
+**View argument** links to the same question and test, the original claims and the evidence.
+Each analysis explains
 the strongest case, an alternative explanation, what would change the assessment and the
 limits of the search. Its numbered references open source details and original links.
 
@@ -112,21 +113,43 @@ Keep original publication, event, capture and admission times separate. A source
 through an explicit assumption about a different population or model. That link stays indirect.
 For the pilot bet, one product in one route and indication has to pass delivery, comparative benefit,
 safety, manufacturing and access, and commercial backing. A financing event can speak only to
-commercial questions. A safety stop applies to its own product. A search with no hits supplies
+commercial questions. Read the clinical tests separately when judging whether a treatment works.
+A safety stop applies to its own product. A search with no hits supplies
 context and leaves the claim open.
 
 ## Publish a reviewed selection
 
 Keep the selection file alongside the private export, outside Git. Its JSON object maps approved
-root IDs to a short `question`, a `topic` and optional `scope` and `related` root IDs. Keys determine
-the public order. Select each author separately when several statements share one question.
+root IDs to a short `question`, a `topic`, optional `title` and `scope`, and optional `related` root IDs.
+Keys determine the public order. Select each author separately when several statements share one
+question. Use the same title, question, scope and topic for every member of that group.
+
+For an analysis edition, write the following fields for every question.
+
+- Give `title` a short description of the idea someone would look for in a list. Earlier plans
+  without a public title keep the journal title.
+- Use `question` to say what a technology or approach would do for whom. It should make sense
+  to readers who have never heard of the developer. A partnership, a trial count or a sale can
+  motivate an investigation without demonstrating an effect.
+- Use `scope` for the proposed test. Name the comparison, the observable outcome and the result
+  that would support the idea. Separate delivery, activity at the target, patient benefit and harm.
+  For example, to assess a carrier, compare how much of the same medicine reaches the intended
+  tissue with and without the carrier at similar blood levels.
+
+Show the current test separately from the dated assessment. A test can be an editorial extension
+of a narrower statement about a business or a publication. Preserve that statement, its original
+test, claim history and scoring. Keep the credited author’s words and OnCo’s interpretation distinct.
+Recheck the timeline, assumptions and milestones against the new question. Preserve the exact terms
+of any published event forecasts, even when they concern a different milestone.
+
 For each author's correction or withdrawal, put an approved paraphrase under that author's
 `revisions` map keyed by update ID. Preparation refuses to omit a correction or copy a review note.
 
 To include an analysis, prepare a separate [analysis input](../../src/lib/reasoning/research-analysis.ts)
 outside Git. Put the main question first in each theme’s `cases`. The reader uses that card’s
-`kind` and `question` in the theme list and every section. Name the subject and the test in
-the question. Put the current assessment in `headline` and the opening context in `lead`.
+`kind` and `question` in the theme list and every section. Put the current assessment in
+`headline` and the opening context in `lead`. Explain unfamiliar technologies and identify
+the developer where its identity matters for interpreting a study.
 The remaining cases appear as related questions. Each theme names the sources for its sections,
 comparisons, assumptions, author assessments, forecasts and milestones. References use
 the public observation or statement ID. Append `-revision-1`, `-revision-2` and so on for

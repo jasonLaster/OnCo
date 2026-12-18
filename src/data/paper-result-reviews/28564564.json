@@ -1,0 +1,25 @@
+{
+  "pmid": "28564564",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Capecitabine": {
+      "decision": "arm",
+      "arm": "capecitabine",
+      "record": "article",
+      "evidence": "Methods We randomly assigned 910 patients with HER2-negative residual invasive breast cancer after neoadjuvant chemotherapy (containing anthracycline, taxane, or both) to receive standard postsurgical treatment either with capecitabine or without (control)."
+    },
+    "Control (standard postsurgical treatment without capecitabine)": {
+      "decision": "arm",
+      "arm": "control",
+      "record": "article",
+      "evidence": "Methods We randomly assigned 910 patients with HER2-negative residual invasive breast cancer after neoadjuvant chemotherapy (containing anthracycline, taxane, or both) to receive standard postsurgical treatment either with capecitabine or without (control)."
+    }
+  },
+  "endpoints": {
+    "Hand-foot syndrome (grade not stated in the abstract)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The hand-foot syndrome, the most common adverse reaction to capecitabine, occurred in 73.4% of the patients in the capecitabine group."
+    }
+  }
+}

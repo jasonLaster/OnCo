@@ -32,6 +32,11 @@
       "evidence": "Among 80 patients, 33% are ctDNA positive",
       "characteristic": "biomarker",
       "biomarker": "ctDNA status"
+    },
+    "End-of-treatment ctDNA positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
     }
   },
   "endpoints": {
@@ -42,6 +47,9 @@
     "ctDNA positivity by residual cancer burden class": {
       "decision": "none",
       "evidence": "with 14%, 31%, and 57% of patients within RCB-I, -II, and -III classes demonstrating ctDNA+ status (P = 0.028"
+    },
+    "Received neoadjuvant immunotherapy": {
+      "decision": "none"
     }
   }
 }

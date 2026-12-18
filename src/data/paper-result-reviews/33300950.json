@@ -1,0 +1,30 @@
+{
+  "pmid": "33300950",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Metronomic capecitabine": {
+      "decision": "arm",
+      "arm": "capecitabine",
+      "record": "article",
+      "evidence": "Interventions Eligible patients were randomized 1:1 to receive capecitabine (n = 222) at a dose of 650 mg/m2 twice a day by mouth for 1 year without interruption or to observation (n = 221) after completion of standard adjuvant chemotherapy."
+    },
+    "Observation": {
+      "decision": "arm",
+      "arm": "observation",
+      "record": "article",
+      "evidence": "Interventions Eligible patients were randomized 1:1 to receive capecitabine (n = 222) at a dose of 650 mg/m2 twice a day by mouth for 1 year without interruption or to observation (n = 221) after completion of standard adjuvant chemotherapy."
+    }
+  },
+  "endpoints": {
+    "Hand-foot syndrome, severe (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the capecitabine group, hand-foot syndrome was the most frequent adverse event, occurring in 100 patients (45.2%), including 17 patients (7.7%) with a grade 3 event."
+    },
+    "Stopped capecitabine early because of hand-foot syndrome toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of the 221 patients who were assigned to the capecitabine group, 183 patients (82.8%) completed 1 year of treatment according to the treatment protocol. Of these, 44 patients experienced 1 episode of treatment interruption, 6 had 2 episodes of treatment interruption, and 10 required dose reduction. Thirty-seven patients (16.7%) discontinued capecitabine before completing 1 year of treatment: 20 (9.0%) because of the patient’s desire to withdraw from the study, 9 (4.1%) because of unacceptable toxicity of hand-foot syndrome, and 8 (3.6%) because of disease recurrence."
+    }
+  }
+}

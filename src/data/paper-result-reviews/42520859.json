@@ -1,0 +1,45 @@
+{
+  "pmid": "42520859",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Radiotherapy alone": {
+      "decision": "arm",
+      "arm": "control arm",
+      "record": "article",
+      "evidence": "The control arm was assigned 50 Gy of chest wall and nodal radiation therapy, including bolus, plus 10-Gy boost. The intervention arm was assigned the same radiotherapeutic regimen with 25 mg of olaparib twice daily during radiation therapy."
+    },
+    "Radiotherapy plus olaparib 25 mg twice daily": {
+      "decision": "arm",
+      "arm": "intervention arm",
+      "record": "article",
+      "evidence": "The control arm was assigned 50 Gy of chest wall and nodal radiation therapy, including bolus, plus 10-Gy boost. The intervention arm was assigned the same radiotherapeutic regimen with 25 mg of olaparib twice daily during radiation therapy."
+    }
+  },
+  "endpoints": {
+    "Radiation dermatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "This analysis explores the distribution of radiation dermatitis, all acute adverse events in the chest-wall region, and other adverse events through the end of radiation therapy by study arm, where the adverse events were deemed possibly, probably, or definitely treatment-related."
+    },
+    "Acute chest-wall adverse events (composite: skin and subcutaneous, folliculitis, skin infection, radiation dermatitis, wound complications, breast or chest wall pain)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "This analysis explores the distribution of radiation dermatitis, all acute adverse events in the chest-wall region, and other adverse events through the end of radiation therapy by study arm, where the adverse events were deemed possibly, probably, or definitely treatment-related."
+    },
+    "Gastrointestinal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Intervention arm patients were more likely to experience grade 2 or greater gastrointestinal adverse events (17.8% vs 0%, P < .001) and any grade of laboratory investigation abnormalities (19.2% vs 0%, P < .001)."
+    },
+    "Laboratory investigation abnormalities": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Intervention arm patients were more likely to experience grade 2 or greater gastrointestinal adverse events (17.8% vs 0%, P < .001) and any grade of laboratory investigation abnormalities (19.2% vs 0%, P < .001)."
+    },
+    "New grade 3 adverse events reported in the 6 months after radiotherapy (sensitivity analysis)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "When all AEs through 6 months after radiotherapy completion were explored in a sensitivity analysis, no additional Grade 2 or greater AEs were reported in the control arm, where the only follow-up AE was a Grade 1 musculoskeletal event. Ten patients on the intervention arm (13.7%) had AEs reported during follow-up when the observation window was extended to six months; of these, 3 had new Grade 3 AEs (one worsened grade of radiation dermatitis, one new pleural effusion, and one new range of motion limitation)."
+    }
+  }
+}

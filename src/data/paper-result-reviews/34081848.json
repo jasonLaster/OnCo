@@ -14,5 +14,17 @@
       "arm": "placebo",
       "evidence": "Patients were randomly assigned (in a 1:1 ratio) to 1 year of oral olaparib or placebo."
     }
+  },
+  "endpoints": {
+    "Invasive disease or death event": {
+      "decision": "canonical",
+      "canonical": "idfs",
+      "evidence": "In accordance with the standardized definitions for efficacy end points (STEEP) system,21 the primary end point of invasive disease–free survival was defined as the time from randomization until the date of first occurrence of one of the following events: ipsilateral invasive breast tumor, locoregional invasive disease, distant recurrence, contralateral invasive breast cancer, second primary invasive cancer, or death from any cause."
+    },
+    "Anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adverse events of grade 3 or higher that occurred in more than 1% of the patients in the olaparib group were anemia (8.7%), decreased neutrophil count (4.8%), decreased white-cell count (3.0%), fatigue (1.8%), and lymphopenia (1.2%). No adverse events of grade 3 or higher occurred in more than 1% of the patients in the placebo group."
+    }
   }
 }

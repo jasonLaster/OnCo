@@ -1,0 +1,122 @@
+{
+  "pmid": "38689097",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "BRCA1/2 mutation carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2"
+    },
+    "BRCA1/2 non-carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2"
+    },
+    "BRCA1 mutation carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1"
+    },
+    "BRCA2 mutation carriers": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA2"
+    },
+    "Age under 40 years at diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age 40 years or older at diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Carriers diagnosed younger than the age-40 cut-off": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Carriers diagnosed at or above the age-40 cut-off": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Carriers diagnosed younger than the age-50 cut-off": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Carriers diagnosed at or above the age-50 cut-off": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    }
+  },
+  "endpoints": {
+    "Family history of breast and/or ovarian cancer": {
+      "decision": "none"
+    },
+    "Age at diagnosis": {
+      "decision": "none"
+    },
+    "High nuclear grade": {
+      "decision": "none"
+    },
+    "Any chemotherapy (adjuvant or neo-adjuvant)": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Although differences in the proportion of adjuvant chemotherapy (81.2% vs. 70.2%, P = 0.0120) and neo-adjuvant chemotherapy (13.1% vs. 21.8%, P = 0.0273) were observed, the total proportion of chemotherapy treatment was comparable between the two groups (94.3% vs. 89.4%, P = 0.1314)."
+    },
+    "Personal history of ovarian cancer": {
+      "decision": "none"
+    },
+    "Contralateral breast cancer cumulative incidence at 60 months": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "We examined long-term outcomes, including contralateral breast cancer (CBC) incidence, recurrence patterns, and survival rates over a median follow-up of 80.9 months (range 3-152 months)."
+    },
+    "Contralateral breast cancer cumulative incidence at 120 months": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "We examined long-term outcomes, including contralateral breast cancer (CBC) incidence, recurrence patterns, and survival rates over a median follow-up of 80.9 months (range 3-152 months)."
+    },
+    "Contralateral breast cancer cumulative incidence at 150 months": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "We examined long-term outcomes, including contralateral breast cancer (CBC) incidence, recurrence patterns, and survival rates over a median follow-up of 80.9 months (range 3-152 months)."
+    },
+    "Contralateral breast cancer occurrence, BRCA1/2 mutation carriers against non-carriers": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "We examined long-term outcomes, including contralateral breast cancer (CBC) incidence, recurrence patterns, and survival rates over a median follow-up of 80.9 months (range 3-152 months)."
+    },
+    "Contralateral breast cancer occurrence, age under 40 against 40 or older": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "We examined long-term outcomes, including contralateral breast cancer (CBC) incidence, recurrence patterns, and survival rates over a median follow-up of 80.9 months (range 3-152 months)."
+    },
+    "Contralateral breast cancer incidence within BRCA1/2 mutation carriers by age 40 cut-off": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "We examined long-term outcomes, including contralateral breast cancer (CBC) incidence, recurrence patterns, and survival rates over a median follow-up of 80.9 months (range 3-152 months)."
+    },
+    "Contralateral breast cancer incidence within BRCA1/2 mutation carriers by age 50 cut-off": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "We examined long-term outcomes, including contralateral breast cancer (CBC) incidence, recurrence patterns, and survival rates over a median follow-up of 80.9 months (range 3-152 months)."
+    },
+    "Contralateral breast cancer recurrence, within 5 years of primary treatment": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Notably, the CBC recurrence rate showed a significant difference between BRCA1/2 mutation carriers and non-carriers in both early- and late recurrences (P = 0.0002 and 0.0001, respectively)."
+    },
+    "Contralateral breast cancer recurrence, after 5 years of primary treatment": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Notably, the CBC recurrence rate showed a significant difference between BRCA1/2 mutation carriers and non-carriers in both early- and late recurrences (P = 0.0002 and 0.0001, respectively)."
+    },
+    "Recurring triple-negative subtype among contralateral breast cancer recurrences": {
+      "decision": "none"
+    },
+    "Chemotherapy resumed after contralateral breast cancer recurrence": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Among 29 patients with CBC recurrence, 24 patients (82.8%) had TNBC breast cancer again and among recurred patients, 19 patients (65.5%) resumed chemotherapy. Overall, 14 patients were BRCA1/2 mutation carriers, and 15 patients were non-carriers. Among 14 BRCA1/2 mutation carriers with CBC recurrence, 11 patients (78.6%) had recurred triple-negative type breast cancer and 10 patients (71.4%) resumed chemotherapy."
+    }
+  }
+}

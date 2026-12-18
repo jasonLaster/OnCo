@@ -1,0 +1,45 @@
+{
+  "pmid": "43013837",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Intismeran autogene plus pembrolizumab (five of the eight deaths occurred before intismeran was administered)": {
+      "decision": "same-as",
+      "sameAs": "Intismeran autogene plus pembrolizumab",
+      "evidence": "Methods In this phase 3, double-blind trial, we randomly assigned patients with completely resected stage IIB to IV cutaneous melanoma in a 2:1 ratio to receive intramuscular intismeran (at a dose of 1 mg) or placebo every 3 weeks for nine doses; all the patients received intravenous pembrolizumab (at a dose of 400 mg) every 6 weeks for nine cycles."
+    },
+    "Intismeran autogene plus pembrolizumab": {
+      "decision": "arm",
+      "arm": "intismeran",
+      "record": "article",
+      "evidence": "Methods In this phase 3, double-blind trial, we randomly assigned patients with completely resected stage IIB to IV cutaneous melanoma in a 2:1 ratio to receive intramuscular intismeran (at a dose of 1 mg) or placebo every 3 weeks for nine doses; all the patients received intravenous pembrolizumab (at a dose of 400 mg) every 6 weeks for nine cycles."
+    },
+    "Placebo plus pembrolizumab": {
+      "decision": "arm",
+      "arm": "placebo",
+      "record": "article",
+      "evidence": "Methods In this phase 3, double-blind trial, we randomly assigned patients with completely resected stage IIB to IV cutaneous melanoma in a 2:1 ratio to receive intramuscular intismeran (at a dose of 1 mg) or placebo every 3 weeks for nine doses; all the patients received intravenous pembrolizumab (at a dose of 400 mg) every 6 weeks for nine cycles."
+    }
+  },
+  "endpoints": {
+    "Distant-metastasis-free survival": {
+      "decision": "canonical",
+      "canonical": "dmfs",
+      "evidence": "Distant-metastasis-free survival at 24 months was 88.5% with intismeran-pembrolizumab and 80.2% with placebo-pembrolizumab (two-sided P = 0.002); the piecewise hazard ratio was 1.01 (95% CI, 0.58 to 1.79) before 6 months and 0.50 (95% CI, 0.34 to 0.73) after 6 months."
+    },
+    "Distant-metastasis-free survival (piecewise hazard ratio, before 6 months)": {
+      "decision": "canonical",
+      "canonical": "dmfs",
+      "evidence": "Distant-metastasis-free survival at 24 months was 88.5% with intismeran-pembrolizumab and 80.2% with placebo-pembrolizumab (two-sided P = 0.002); the piecewise hazard ratio was 1.01 (95% CI, 0.58 to 1.79) before 6 months and 0.50 (95% CI, 0.34 to 0.73) after 6 months."
+    },
+    "Distant-metastasis-free survival (piecewise hazard ratio, after 6 months)": {
+      "decision": "canonical",
+      "canonical": "dmfs",
+      "evidence": "Distant-metastasis-free survival at 24 months was 88.5% with intismeran-pembrolizumab and 80.2% with placebo-pembrolizumab (two-sided P = 0.002); the piecewise hazard ratio was 1.01 (95% CI, 0.58 to 1.79) before 6 months and 0.50 (95% CI, 0.34 to 0.73) after 6 months."
+    },
+    "Death from an adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Eight patients (1.1%) in the intismeran-pembrolizumab group died from an adverse event; five of the deaths occurred before intismeran was administered."
+    }
+  }
+}

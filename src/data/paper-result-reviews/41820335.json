@@ -1,0 +1,65 @@
+{
+  "pmid": "41820335",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Non-CRC solid tumours": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Colorectal cancer": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "NSCLC": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Pancreatic cancer": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Other solid tumours": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "No recurrence of high-grade hepatotoxicity on olomorasib": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "we did not observe a recurrence of high-grade hepatotoxicity in 6/7 patients"
+    },
+    "Treatment-emergent hepatotoxicity, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Treatment-emergent hepatotoxicity Any grade, n (%) 19 (19%) 3 (23%) 4 (24%) 8 (12%) Grade ≥3, n (%) 3 (3%) 0 1 (6%) 1 (2%)"
+    },
+    "Treatment-emergent hepatotoxicity, grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Treatment-emergent hepatotoxicity Any grade, n (%) 19 (19%) 3 (23%) 4 (24%) 8 (12%) Grade ≥3, n (%) 3 (3%) 0 1 (6%) 1 (2%)"
+    },
+    "Dose holds because of treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "TRAEs led to olomorasib dose holds in 25 patients (13%)"
+    },
+    "Time on olomorasib": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "The median time on treatment with olomorasib was 5.6 months (range, 0.1–35.3)."
+    },
+    "Time to response": {
+      "decision": "none"
+    },
+    "More than 30% tumour reduction in intracranial lesions, preliminary": {
+      "decision": "none"
+    },
+    "Dose interruption or reduction for hepatotoxicity": {
+      "decision": "none"
+    },
+    "Reason for stopping olomorasib": {
+      "decision": "none"
+    }
+  }
+}

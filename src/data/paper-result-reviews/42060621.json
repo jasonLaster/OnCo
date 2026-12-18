@@ -1,0 +1,687 @@
+{
+  "pmid": "42060621",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "<5000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Saudi": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Non-Saudi": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "18-25 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "26-59 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    ">60 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Below primary school": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Primary school": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Intermediate school": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Secondary school": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Higher education": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "5000- < 10000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "10000- < 15000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "15000- < 20000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "20000+": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Yes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Employed": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Unemployed": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Housewife": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Retired": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Married": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Never married": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Divorced & Widowed": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Very Good": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Good": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Fair": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Poor": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "18–25 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "26–59 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "≥ 60 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "< 5,000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "5,000– < 10,000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "10,000– < 15,000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "15,000– < 20,000": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "20,000+": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Private health insurance": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Very good": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Higher education (undergraduate and above)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "26- 59 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Divorced &Widowed": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Sex: Male": {
+      "decision": "none"
+    },
+    "Sex: Male, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of sex by nationality": {
+      "decision": "none"
+    },
+    "Sex: Female": {
+      "decision": "none"
+    },
+    "Sex: Female, by nationality": {
+      "decision": "none"
+    },
+    "Age: 18-25 years": {
+      "decision": "none"
+    },
+    "Age: 18-25 years, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of age by nationality": {
+      "decision": "none"
+    },
+    "Age: 26-59 years": {
+      "decision": "none"
+    },
+    "Age: 26-59 years, by nationality": {
+      "decision": "none"
+    },
+    "Age: >60 years": {
+      "decision": "none"
+    },
+    "Age: >60 years, by nationality": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): <5,000": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): <5,000, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of family monthly income (saudi riyal) by nationality": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 5000- < 10000": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 5000- < 10000, by nationality": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 10000- < 15000": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 10000- < 15000, by nationality": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 15000- < 20000": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 15000- < 20000, by nationality": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 20000+": {
+      "decision": "none"
+    },
+    "Family monthly income (Saudi Riyal): 20000+, by nationality": {
+      "decision": "none"
+    },
+    "Education level: Below primary school": {
+      "decision": "none"
+    },
+    "Education level: Below primary school, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of education level by nationality": {
+      "decision": "none"
+    },
+    "Education level: Primary school": {
+      "decision": "none"
+    },
+    "Education level: Primary school, by nationality": {
+      "decision": "none"
+    },
+    "Education level: Intermediate school": {
+      "decision": "none"
+    },
+    "Education level: Intermediate school, by nationality": {
+      "decision": "none"
+    },
+    "Education level: Secondary school": {
+      "decision": "none"
+    },
+    "Education level: Secondary school, by nationality": {
+      "decision": "none"
+    },
+    "Education level: Higher education": {
+      "decision": "none"
+    },
+    "Education level: Higher education, by nationality": {
+      "decision": "none"
+    },
+    "Marital status: Married": {
+      "decision": "none"
+    },
+    "Marital status: Married, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of marital status by nationality": {
+      "decision": "none"
+    },
+    "Marital status: Never married": {
+      "decision": "none"
+    },
+    "Marital status: Never married, by nationality": {
+      "decision": "none"
+    },
+    "Marital status: Divorced & Widowed": {
+      "decision": "none"
+    },
+    "Marital status: Divorced & Widowed, by nationality": {
+      "decision": "none"
+    },
+    "Working Status: Employed": {
+      "decision": "none"
+    },
+    "Working Status: Employed, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of working status by nationality": {
+      "decision": "none"
+    },
+    "Working Status: Unemployed": {
+      "decision": "none"
+    },
+    "Working Status: Unemployed, by nationality": {
+      "decision": "none"
+    },
+    "Working Status: Housewife": {
+      "decision": "none"
+    },
+    "Working Status: Housewife, by nationality": {
+      "decision": "none"
+    },
+    "Working Status: Retired": {
+      "decision": "none"
+    },
+    "Working Status: Retired, by nationality": {
+      "decision": "none"
+    },
+    "Health coverage types: Private health insurance": {
+      "decision": "none"
+    },
+    "Health coverage types: Private health insurance, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of health coverage types by nationality": {
+      "decision": "none"
+    },
+    "Health coverage types: Governmental health coverage": {
+      "decision": "none"
+    },
+    "Health coverage types: Governmental health coverage, by nationality": {
+      "decision": "none"
+    },
+    "Type of private health insurance: Employer-Sponsored Private Health Insurance": {
+      "decision": "none"
+    },
+    "Type of private health insurance: Employer-Sponsored Private Health Insurance, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of type of private health insurance by nationality": {
+      "decision": "none"
+    },
+    "Type of private health insurance: Individually Purchased Private Insurance": {
+      "decision": "none"
+    },
+    "Type of private health insurance: Individually Purchased Private Insurance, by nationality": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Very good": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Very good, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of self-rating of health status by nationality": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Good": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Good, by nationality": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Fair": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Fair, by nationality": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Poor": {
+      "decision": "none"
+    },
+    "Self-rating of health status: Poor, by nationality": {
+      "decision": "none"
+    },
+    "Have chronic disease: Yes": {
+      "decision": "none"
+    },
+    "Have chronic disease: Yes, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of have chronic disease by nationality": {
+      "decision": "none"
+    },
+    "Have chronic disease: No": {
+      "decision": "none"
+    },
+    "Have chronic disease: No, by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Diabetes": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Diabetes, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of type of chronic disease by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Hypertension": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Hypertension, by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Musculoskeletal": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Musculoskeletal, by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Hypercholesterolemia": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Hypercholesterolemia, by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Cardiovascular": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Cardiovascular, by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: GIT": {
+      "decision": "none"
+    },
+    "Type of chronic disease: GIT, by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Bronchial asthma": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Bronchial asthma, by nationality": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Others": {
+      "decision": "none"
+    },
+    "Type of chronic disease: Others, by nationality": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 0": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 0, by nationality": {
+      "decision": "none"
+    },
+    "Distribution of number of healthcare outpatient visits in past 12 month by nationality": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 1": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 1, by nationality": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 2": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 2, by nationality": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 3": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 3, by nationality": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 4": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 4, by nationality": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 5+": {
+      "decision": "none"
+    },
+    "Number of healthcare outpatient visits in past 12 month: 5+, by nationality": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by sex": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by sex, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by age": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by age, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by education": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by education, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by monthly income": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by monthly income, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by chronic disease": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by chronic disease, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by working status": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by working status, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by marital status": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by marital status, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by self-rating of health status": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by self-rating of health status, test": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by nationality": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment by nationality, test": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by sex": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by age": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by education level": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by monthly income": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by marital status": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by working status": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by type of health coverage": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by has chronic diseases": {
+      "decision": "none"
+    },
+    "Outpatient visits in the past 12 months by self-rating of health status": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, chronic disease: Yes versus No": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, perceived the health status: Fair versus Poor": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, perceived the health status: Good versus Poor": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, perceived the health status: Very good versus Poor": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, nationality: Non-Saudi versus Saudi": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, sex: Male versus Female": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, monthly income: 5000- < 10000 versus <5000": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, monthly income: 10000- < 15000 versus <5000": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, monthly income: 15000- < 20000 versus <5000": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, monthly income: 20000+ versus <5000": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, education level: Primary school versus Below primary school": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, education level: Intermediate school versus Below primary school": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, education level: Secondary school versus Below primary school": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, education level: Higher education (undergraduate and above) versus Below primary school": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, age: 26- 59 years versus 18-25 years": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, age: >60 years versus 18-25 years": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, marital status: Never married versus Married": {
+      "decision": "none"
+    },
+    "Private health insurance enrollment, marital status: Divorced &Widowed versus Married": {
+      "decision": "none"
+    },
+    "Outpatient visits, type of health coverage: Private health insurance versus governmental health coverage": {
+      "decision": "none"
+    },
+    "Outpatient visits, nationality: Non-Saudi versus Saudi": {
+      "decision": "none"
+    },
+    "Outpatient visits, sex: Male versus Female": {
+      "decision": "none"
+    },
+    "Outpatient visits, age: 26- 59 years versus 18-25 years": {
+      "decision": "none"
+    },
+    "Outpatient visits, age: >60 years versus 18-25 years": {
+      "decision": "none"
+    },
+    "Outpatient visits, monthly income: 5000- < 10000 versus <5000": {
+      "decision": "none"
+    },
+    "Outpatient visits, monthly income: 10000- < 15000 versus <5000": {
+      "decision": "none"
+    },
+    "Outpatient visits, monthly income: 15000- < 20000 versus <5000": {
+      "decision": "none"
+    },
+    "Outpatient visits, monthly income: 20000+ versus <5000": {
+      "decision": "none"
+    },
+    "Outpatient visits, education level: Primary school versus Below primary school": {
+      "decision": "none"
+    },
+    "Outpatient visits, education level: Intermediate school versus Below primary school": {
+      "decision": "none"
+    },
+    "Outpatient visits, education level: Secondary school versus Below primary school": {
+      "decision": "none"
+    },
+    "Outpatient visits, education level: Higher education versus Below primary school": {
+      "decision": "none"
+    },
+    "Outpatient visits, marital status: Divorced &Widowed versus Married": {
+      "decision": "none"
+    },
+    "Outpatient visits, chronic disease: Yes versus No": {
+      "decision": "none"
+    },
+    "Outpatient visits, perceived the health status: Fair versus Poor": {
+      "decision": "none"
+    },
+    "Outpatient visits, perceived the health status: Good versus Poor": {
+      "decision": "none"
+    },
+    "Outpatient visits, perceived the health status: Very Good versus Poor": {
+      "decision": "none"
+    },
+    "At least one healthcare visit in the past 12 months": {
+      "decision": "none"
+    },
+    "Association of private health insurance with outpatient visits in Saudi and non-Saudi respondents": {
+      "decision": "none"
+    }
+  }
+}

@@ -18,7 +18,7 @@ const additions: Record<string, SliceAddition> = {
   "breast-survivorship": {
     claims: [], bindings: [], defeaters: [],
     cohorts: [
-      { id: "p163-poems-randomised", n: 257, overlapsWith: ["bsurv-poems"], description: "POEMS/S0230 (NCT00068601), all randomised participants including those excluded from the evaluable analysis." },
+      { id: "p163-poems-randomised", envelope: {"ecogMax": 2, "ageMin": 18, "ageMax": 49, "cns": "excluded", "sources": [{"label": "ClinicalTrials.gov NCT00068601, inclusion criteria", "url": "https://clinicaltrials.gov/study/NCT00068601", "text": "18 to 49", "checkedOn": "2026-12-17"}, {"label": "ClinicalTrials.gov NCT00068601, inclusion criteria", "url": "https://clinicaltrials.gov/study/NCT00068601", "text": "Zubrod 0-2", "checkedOn": "2026-12-17"}, {"label": "ClinicalTrials.gov NCT00068601, inclusion criteria", "url": "https://clinicaltrials.gov/study/NCT00068601", "text": "Stage I-IIIA", "checkedOn": "2026-12-17"}]}, n: 257, overlapsWith: ["bsurv-poems"], description: "POEMS/S0230 (NCT00068601), all randomised participants including those excluded from the evaluable analysis." },
     ],
   },
   "tnbc-residual": {

@@ -23,14 +23,12 @@
   },
   "endpoints": {
     "Any treatment-emergent adverse event": {
-      "decision": "canonical",
-      "canonical": "adverse-events",
-      "evidence": "TEAEs, n (%) Overall 36 (86) 11 (26)"
+      "decision": "unsure",
+      "note": "I could not verify the overall treatment-emergent adverse event count in the online safety tables."
     },
     "Any treatment-related adverse event": {
-      "decision": "canonical",
-      "canonical": "adverse-events",
-      "evidence": "TRAEs, n (%) Overall 14 (33) 0"
+      "decision": "unsure",
+      "note": "The article lists common treatment-related events. I could not verify the count for any treatment-related event in the online safety tables."
     },
     "Enrolled patients with no evaluable data": {
       "decision": "none"

@@ -69,6 +69,38 @@ b,strong {font-weight:650}
 .plain {color:var(--blue);justify-content:flex-start}
 .plain .icon {width:17px;height:17px}
 .action .count {font:12px var(--mono);color:var(--soft);padding:.24em .42em;background:var(--band);border-radius:.35em}
+/* Leave the full reading width to the report when there isn't room for an index. */
+.section-nav {display:none}
+@media screen and (min-width:1180px) and (min-height:240px) {
+  .shell {
+    --edge:clamp(28px,2.5vw,54px);--gap:clamp(32px,10vw - 88px,60px);
+    --index-width:190px;--gutter:clamp(34px,3vw,54px);
+    max-width:calc(1192px + var(--gutter) + var(--index-width) + 2 * var(--edge));
+    display:grid;grid-template-columns:minmax(0,1fr) var(--index-width);column-gap:var(--gutter)
+  }
+  .mast,noscript {grid-column:1/-1}
+  .section-nav {
+    --offset:clamp(24px,15vh - 70px,64px);
+    --row-height:clamp(30px,3.8vh,34px);
+    display:flex;flex-direction:column;align-self:start;position:sticky;top:calc(var(--mast) + var(--offset));
+  }
+  #index-title {margin:0 0 12px 14px;color:var(--soft);font-size:11px;line-height:16px;font-weight:680;letter-spacing:.11em;text-transform:uppercase}
+  .section-links {
+    /* Reserve 28px for the label and 20px below the list. Show whole rows on short screens. */
+    --room:calc(100dvh - var(--mast) - var(--offset) - 48px);
+    max-height:var(--room);max-height:round(down,var(--room),var(--row-height));
+    overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent
+  }
+  .section-links a {
+    display:flex;align-items:center;gap:10px;min-height:var(--row-height);padding:5px 3px 5px 13px;
+    border-left:1px solid var(--line);color:var(--soft);font-size:13px;line-height:1.3;text-decoration:none
+  }
+  .section-links .num {font-size:11px;letter-spacing:0}
+  .section-links a[aria-current] {border-left:3px solid currentColor;padding-left:11px;color:var(--blue);font-weight:650}
+  .section-links a:focus-visible {outline-offset:-3px}
+  @media(hover:hover) {.section-links a:hover {color:var(--blue);background:var(--hint)}}
+  @media(pointer:coarse) {.section-nav {--row-height:44px}}
+}
 /* Left column is the short read. The figure works independently at phone widths. */
 .spread {display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.55fr);gap:var(--gap);align-items:start;
   padding-block:clamp(56px,5.5vw,88px)}
@@ -543,6 +575,10 @@ dialog[open] {display:flex;flex-direction:column}
     </nav>
   </header>
   <main id="report" aria-label="ADC evidence review"></main>
+  <nav class="section-nav" aria-labelledby="index-title" hidden>
+    <span id="index-title">In this review</span>
+    <div class="section-links"></div>
+  </nav>
   <noscript>
     <h1>Does a better target make a better ADC?</h1>
     <p>Two medicines aimed at HER2 gave different results in the same study. After a year, 75.8% of people on T-DXd and 34.1% on T-DM1 were alive without their cancer getting worse. <a href="https://pubmed.ncbi.nlm.nih.gov/35320644/">Read DESTINY-Breast03</a>.</p>
@@ -1343,7 +1379,7 @@ const sections = [
     tip:["How severe is grade 3?","Grade 3 events are severe. The figures also include life-threatening and fatal events."],
     action:["pooled","See the safety data"],figure:safetyChart},
   {id:"organs",gist:"Healthy skin can carry the same target as a tumor.",
-    name:"Where side effects appear",title:"Healthy cells can share the target",
+    name:"Where side effects appear",shortName:"Effects by organ",title:"Healthy cells can share the target",
     intro:"Enfortumab vedotin targets a protein called Nectin-4. Healthy skin has it too. <b>That may help explain why some people developed a rash.</b>",
     context:"For other side effects, the payload, the dose or another treatment may play a role. A tissue match alone can’t tell us the cause.",
     tip:["Different questions","The studies count different symptoms and levels of severity. A higher percentage in one row does not mean that medicine is less safe."],
@@ -1549,7 +1585,7 @@ function panelContent(id,index) {
     case "ratios": return {type:"Reading guide",title:"How to read the forest plot",body:ratios()};
     case "guide": return {type:"OnCo · ADC evidence review",title:"Reading guide",body:guide()};
     case "ledger": return {type:"OnCo · methods",title:"What each pass recorded",body:ledger()};
-    case "contents": return {type:"OnCo · ADC evidence review",title:"Contents",body:
+    case "contents": return {type:`In this review · ${sections.length} sections`,title:"Contents",body:
       `<div class="toc">${sections.map((s,i)=>`<a href="#${s.id}" data-go="${s.id}" ${index===i?'aria-current="location"':""}><span class="num">${pad(i+1)}</span>${textPair(s.name,s.gist)}${arrow}</a>`).join("")}</div>`};
     case "sources": return {type:"OnCo · source index",title:"Studies and reviews",body:sourceIndex(index)};
   }
@@ -1628,11 +1664,34 @@ function spread(index,view,print=false) {
 // Every section is present from the start. Filters belong to their own chart.
 report.innerHTML=sections.map((s,i)=>spread(i,s.views?.[0][0]||"")).join("");
 const blocks=report.children;
+const sectionLinks=$(".section-links");
+sectionLinks.innerHTML=sections.map((s,i)=>
+  `<a href="#${s.id}" data-go="${s.id}"><span class="num">${pad(i+1)}</span>${s.shortName||s.name}</a>`
+).join("");
+$(".section-nav").hidden=false;
 function currentIndex() {
-  const line=mast.offsetHeight+(innerHeight-mast.offsetHeight)*.38;
+  const line=mast.offsetHeight+Math.min(300,(innerHeight-mast.offsetHeight)*.38);
   if(scrollY+innerHeight>=document.documentElement.scrollHeight-2&&scrollY>0) return blocks.length-1;
-  return sections.findLastIndex((_,i)=>blocks[i].getBoundingClientRect().top<=line);
+  return Math.max(0,sections.findLastIndex((_,i)=>blocks[i].getBoundingClientRect().top<=line));
 }
+// Scroll only the list. scrollIntoView here could also move the article.
+function showCurrentLink(list,link) {
+  const bounds=list.getBoundingClientRect(), row=link.getBoundingClientRect();
+  if(row.top<bounds.top||row.bottom>bounds.bottom)
+    list.scrollTop+=row.top-bounds.top-(list.clientHeight-row.height)/2;
+}
+function syncIndex(resized=false) {
+  if(!sectionLinks.clientHeight) return;
+  const link=sectionLinks.children[currentIndex()];
+  if(link.hasAttribute("aria-current")&&!resized) return;
+  sectionLinks.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  link.setAttribute("aria-current","location");
+  showCurrentLink(sectionLinks,link);
+}
+const layoutObserver=new ResizeObserver(()=>syncIndex(true));
+layoutObserver.observe(report);
+layoutObserver.observe(sectionLinks);
+window.addEventListener("scroll",()=>syncIndex(),{passive:true});
 function routeAt(index) {
   return {index,view:blocks[index].dataset.filter,panel:""};
 }
@@ -1646,7 +1705,10 @@ function applyFilter(index,view) {
 let lastHash;
 function remember(route,replace,returnable=false) {
   try {
-    history[replace?"replaceState":"pushState"]({report:true,returnable},"",path(route));
+    // The report restores its own anchors. A second browser scroll on Back can
+    // otherwise jump from the middle of a section to its heading after a dialog.
+    history.scrollRestoration="manual";
+    history[replace?"replaceState":"pushState"]({report:true,returnable,top:route.top},"",path(route));
     lastHash=location.hash;
   } catch { /* A sandboxed copy can still work without browser history. */ }
 }
@@ -1662,18 +1724,24 @@ function filterChart(button) {
     window.scrollBy(0,choice.getBoundingClientRect().top-y);
   remember(routeAt(i),true);
 }
-function reveal(index,focus=false) {
+function reveal(index,focus=false,smooth=false) {
   const block=blocks[index];
   if(focus) block.querySelector(".headline").focus({preventScroll:true});
-  block.scrollIntoView({block:"start"});
+  const animate=smooth&&matchMedia("(prefers-reduced-motion:no-preference)").matches;
+  block.scrollIntoView({block:"start",behavior:animate?"smooth":"instant"});
 }
-function jumpTo(index) {
+function jumpTo(index,smooth=false) {
   clearPeek();
   const replace=modal.open;
   if(replace) hideDetail();
+  // Reading by scrolling leaves the URL alone. Save that spot for Back only
+  // when the reader follows a link to another section.
+  const from=currentIndex();
+  if(!replace&&from!==index)
+    remember({...routeAt(from),top:blocks[from].getBoundingClientRect().top},true);
   const route=routeAt(index);
   remember(route,replace||location.hash===path(route));
-  reveal(index,true);
+  reveal(index,true,smooth);
 }
 function showDetail(route) {
   clearPeek();
@@ -1684,12 +1752,14 @@ function showDetail(route) {
   if(!modal.open) modal.showModal();
   panelBody.scrollTop=0;
   $("[data-jump]").hidden=!panelBody.querySelector(".citation")||route.panel==="sources";
-  const focus=route.panel==="sources"&&matchMedia("(pointer:fine)").matches?$(".search"):$("[data-close]");
+  const current=panelBody.querySelector(".toc [aria-current]");
+  if(current) showCurrentLink(panelBody,current);
+  const focus=current||(route.panel==="sources"&&matchMedia("(pointer:fine)").matches?$(".search"):$("[data-close]"));
   focus.focus({preventScroll:true});
 }
 function openDetail(panel,button) {
   const parent=button.closest(".spread");
-  const index=detail?.index??(parent?Number(parent.dataset.index):Math.max(0,currentIndex()));
+  const index=detail?.index??(parent?Number(parent.dataset.index):currentIndex());
   const route=routeAt(index);
   if(!modal.open) {
     opener=button;
@@ -1721,7 +1791,12 @@ function restore(initial=false) {
   const samePlace=detail&&route.index===detail.index&&route.view===detail.view;
   if(modal.open&&!route.panel) hideDetail();
   applyFilter(route.index,route.view);
-  if(!samePlace&&(!initial||location.hash)) reveal(route.index);
+  if(!samePlace&&(!initial||location.hash)) {
+    const saved=history.state;
+    if(!initial&&saved?.report&&Number.isFinite(saved.top))
+      window.scrollBy(0,blocks[route.index].getBoundingClientRect().top-saved.top);
+    else reveal(route.index);
+  }
   if(route.panel) showDetail(route);
 }
 window.addEventListener("popstate",()=>restore());
@@ -1740,7 +1815,7 @@ document.addEventListener("click",e=>{
   if(d.go) {
     if(e.metaKey||e.shiftKey||e.altKey||e.ctrlKey) return;
     e.preventDefault();
-    jumpTo(sections.findIndex(s=>s.id===d.go));
+    jumpTo(sections.findIndex(s=>s.id===d.go),sectionLinks.contains(b));
     return;
   }
   if(b.hasAttribute("data-close")) {closeDetail();return}
@@ -1842,6 +1917,7 @@ for(const span of document.querySelectorAll("[data-icon]")) span.replaceWith(doc
 for(const b of document.querySelectorAll(".nav button")) b.setAttribute("aria-haspopup","dialog");
 $("#ref-count").textContent=Object.keys(papers).length;
 restore(true);
+syncIndex();
 </script>
 </body>
 </html>

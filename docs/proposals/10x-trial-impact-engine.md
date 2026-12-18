@@ -191,6 +191,8 @@ Use deterministic ordering and an ID derived from the snapshot pair, reviewed ta
 
 ## Execution and release gates
 
+See the [Phase 1 runbook](../TRIAL-READOUT-WATCH.md) for the inventory, pilot, scheduled checks and offline replay.
+
 | Phase | Build next | Exit evidence |
 | --- | --- | --- |
 | 1. Inventory and read-only watch | Generate the manifest and reviewed target schema. Pilot the five designs above, the no-catalogue case and an already-posted endpoint. | Reproduce the pinned counts. Recorded responses replay identically. Simulate an outage, late paper, duplicate, correction and withdrawal. No change to claims or routing. |

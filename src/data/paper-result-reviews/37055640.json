@@ -1,0 +1,92 @@
+{
+  "pmid": "37055640",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Upstaged to pN2": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "81 adenocarcinomas were clinical N0/1 stage and following pathological nodal staging performed in 80/81 patients, 14/80 were upstaged to pN2 status. 11/14 (79%) pN2 upstaged patients were ctDNA positive versus 19 of 66 (29%) not upstaged (Chi-square test P=0.001, Figure 1b)."
+    },
+    "Not upstaged": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "81 adenocarcinomas were clinical N0/1 stage and following pathological nodal staging performed in 80/81 patients, 14/80 were upstaged to pN2 status. 11/14 (79%) pN2 upstaged patients were ctDNA positive versus 19 of 66 (29%) not upstaged (Chi-square test P=0.001, Figure 1b)."
+    },
+    "ctDNA negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "In non-adenocarcinoma, 7 of 81 ctDNA negative patients had OS outcomes indistinguishable from ctDNA low or high patients and ctDNA status was not strongly prognostic (log-rank P=0.314, Figure 1c, when the 7 ctDNA negative patients were excluded log-rank P=0.2)."
+    },
+    "ctDNA low": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "In non-adenocarcinoma, 7 of 81 ctDNA negative patients had OS outcomes indistinguishable from ctDNA low or high patients and ctDNA status was not strongly prognostic (log-rank P=0.314, Figure 1c, when the 7 ctDNA negative patients were excluded log-rank P=0.2)."
+    },
+    "ctDNA high": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "In non-adenocarcinoma, 7 of 81 ctDNA negative patients had OS outcomes indistinguishable from ctDNA low or high patients and ctDNA status was not strongly prognostic (log-rank P=0.314, Figure 1c, when the 7 ctDNA negative patients were excluded log-rank P=0.2)."
+    },
+    "Landmark positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "At landmark, 27/108 patients (25%) exhibited 1 or more positive ctDNA calls and 25/27 of these patients relapsed"
+    },
+    "Landmark negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "landmark-negative patients"
+    },
+    "Landmark unevaluable": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "108/131 patients with postoperative plasma sampling performed were evaluable for landmark analysis based on ≥1 plasma sample obtained within 120 days of surgery, prior to adjuvant therapy or relapse"
+    },
+    "ctDNA positive before the scan": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "11/14 (79%) ctDNA-positive patients subsequently relapsed with lymph node involvement at the equivocal site versus 6/20 (30%) patients ctDNA-negative before the scan (Fisher's test P=0.013, Extended figure 6i)."
+    },
+    "ctDNA negative before the scan": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "11/14 (79%) ctDNA-positive patients subsequently relapsed with lymph node involvement at the equivocal site versus 6/20 (30%) patients ctDNA-negative before the scan (Fisher's test P=0.013, Extended figure 6i)."
+    },
+    "Polyclonal dissemination": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Shorter OS from study registration and from the first ctDNA positive timepoint was observed in patients exhibiting polyclonal dissemination versus monoclonal dissemination (Figure 5b, post-registration OS: HR=3.49, 95% CIs=1.57 to 7.77, P=0.001 log-rank test, Extended figure 10e, N=44)."
+    },
+    "Monoclonal dissemination": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Shorter OS from study registration and from the first ctDNA positive timepoint was observed in patients exhibiting polyclonal dissemination versus monoclonal dissemination (Figure 5b, post-registration OS: HR=3.49, 95% CIs=1.57 to 7.77, P=0.001 log-rank test, Extended figure 10e, N=44)."
+    }
+  },
+  "endpoints": {
+    "Disease recurrence or incompletely resected disease found during follow-up": {
+      "decision": "none",
+      "evidence": "51/108 patients relapsed, with disease recurrence (n=47) or incompletely resected disease detected during follow-up (n=4)."
+    },
+    "Freedom from recurrence": {
+      "decision": "canonical",
+      "canonical": "ttr",
+      "evidence": "events were lung cancer recurrence, patients disease-free or experiencing second-primary or death were right censored at last follow-up"
+    },
+    "Healthy participant samples, expected negative": {
+      "decision": "none",
+      "evidence": "Specificity was 100% in analyses of 48 healthy participant samples"
+    },
+    "Subclones found in recurrence tissue": {
+      "decision": "none",
+      "evidence": "Metastatic dissemination class was defined using primary tumour subclones, excluding metastatic unique clones in surgically excised lymph nodes or intrapulmonary metastases"
+    }
+  }
+}

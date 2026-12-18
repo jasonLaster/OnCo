@@ -1,0 +1,45 @@
+{
+  "pmid": "38345692",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "gBRCA carriers": {
+      "decision": "characteristic",
+      "evidence": "31 had gBRCA PV (gBRCA carriers) and 33 were gBRCA wild-type",
+      "characteristic": "biomarker",
+      "biomarker": "gBRCA PV"
+    },
+    "BRCA wild-type": {
+      "decision": "characteristic",
+      "evidence": "31 had gBRCA PV (gBRCA carriers) and 33 were gBRCA wild-type",
+      "characteristic": "biomarker",
+      "biomarker": "gBRCA PV"
+    },
+    "Wild type": {
+      "decision": "same-as",
+      "evidence": "There was a difference in paclitaxel treatment intensity with significantly more delays in paclitaxel therapy in gBRCA carriers ( n = 22 , 71% ) compared to wild-type patients ( n = 14 , 42% ), p = 0.02",
+      "sameAs": "BRCA wild-type"
+    }
+  },
+  "endpoints": {
+    "Delays in paclitaxel therapy (administration more than 7 days after the planned date)": {
+      "decision": "unsure",
+      "evidence": "There was a difference in paclitaxel treatment intensity with significantly more delays in paclitaxel therapy in gBRCA carriers ( n = 22 , 71% ) compared to wild-type patients ( n = 14 , 42% ), p = 0.02",
+      "note": "The delay definition is based on the planned administration date. The excerpt does not show that all delays were attributed to adverse events."
+    },
+    "Dose reduction of doxorubicin and cyclophosphamide (AC)": {
+      "decision": "unsure",
+      "evidence": "Dose reduction rates were comparable between gBRCA carriers and wild-type for all types of chemotherapy including: AC ( $p$  for the difference  $= 0.19$ ), paclitaxel ( $p = 0.51$ ) and carboplatin ( $p = 0.39$ ).",
+      "note": "The article compares dose reduction rates by genotype. The selected result does not specify whether only reductions due to adverse events were counted."
+    },
+    "Dose reduction of paclitaxel": {
+      "decision": "unsure",
+      "evidence": "Dose reduction rates were comparable between gBRCA carriers and wild-type for all types of chemotherapy including: AC ( $p$  for the difference  $= 0.19$ ), paclitaxel ( $p = 0.51$ ) and carboplatin ( $p = 0.39$ ).",
+      "note": "The article compares dose reduction rates by genotype. The selected result does not specify whether only reductions due to adverse events were counted."
+    },
+    "Dose reduction of carboplatin": {
+      "decision": "unsure",
+      "evidence": "Dose reduction rates were comparable between gBRCA carriers and wild-type for all types of chemotherapy including: AC ( $p$  for the difference  $= 0.19$ ), paclitaxel ( $p = 0.51$ ) and carboplatin ( $p = 0.39$ ).",
+      "note": "The article compares dose reduction rates by genotype. The selected result does not specify whether only reductions due to adverse events were counted."
+    }
+  }
+}

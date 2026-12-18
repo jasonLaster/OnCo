@@ -1,0 +1,35 @@
+{
+  "pmid": "40067142",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Aspirin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "aspirin",
+      "evidence": "Randomization was 2:1 to aspirin 100 mg versus placebo daily for 3 years."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Randomization was 2:1 to aspirin 100 mg versus placebo daily for 3 years."
+    }
+  },
+  "endpoints": {
+    "Isolated distant recurrence": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "The rates of isolated distant recurrences were 6.8% versus 10.5%"
+    },
+    "Isolated locoregional recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "the rates of isolated locoregional recurrences were 1.4% and 2.6%"
+    },
+    "Locoregional and distant recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "the rates of both locoregional and distant recurrences occurred in 1.4% and 5.3%"
+    }
+  }
+}

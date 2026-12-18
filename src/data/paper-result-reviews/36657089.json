@@ -1,0 +1,218 @@
+{
+  "pmid": "36657089",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Control (postoperative chemotherapy)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control group",
+      "evidence": "Patients with radiologically staged T3-4, N0-2, M0 colon cancer were randomly allocated (2:1) to 6 weeks oxaliplatin-fluoropyrimidine preoperatively plus 18 postoperatively (NAC group) or 24 weeks postoperatively (control group)."
+    },
+    "Neoadjuvant chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NAC group",
+      "evidence": "Patients with radiologically staged T3-4, N0-2, M0 colon cancer were randomly allocated (2:1) to 6 weeks oxaliplatin-fluoropyrimidine preoperatively plus 18 postoperatively (NAC group) or 24 weeks postoperatively (control group)."
+    },
+    "Neoadjuvant chemotherapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NAC alone",
+      "evidence": "Patients with RAS-wildtype tumors could also be randomly assigned 1:1 to receive panitumumab or not during NAC."
+    },
+    "Neoadjuvant chemotherapy plus panitumumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NAC + panitumumab",
+      "evidence": "Patients with RAS-wildtype tumors could also be randomly assigned 1:1 to receive panitumumab or not during NAC."
+    },
+    "Mild or moderate regression": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "Conversely, in the control group (not receiving NAC), the recurrence rate for the few tumors with a histologic appearance scored as mild (58/333 [17%]) or moderate (2/333 [1%]) regression was, if anything, higher than in tumors with no regression (RR = 1.66 [95% CI, 0.91 to 3.03], P = .102, Fig 2C)."
+    },
+    "Mismatch repair deficient": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mismatch repair (MMR) status",
+      "evidence": "The only strong association seen was with mismatch repair (MMR) status: moderate or greater regression after NAC was seen in just 7% (8/115) of MMR-deficient (dMMR) compared with 23% (128/553) of MMR-proficient (pMMR) tumors (P < .001)"
+    },
+    "Mismatch repair proficient": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mismatch repair (MMR) status",
+      "evidence": "The only strong association seen was with mismatch repair (MMR) status: moderate or greater regression after NAC was seen in just 7% (8/115) of MMR-deficient (dMMR) compared with 23% (128/553) of MMR-proficient (pMMR) tumors (P < .001)"
+    }
+  },
+  "endpoints": {
+    "Residual or recurrent disease within 2 years": {
+      "decision": "none",
+      "evidence": "Residual disease was defined as no resection, or macroscopic incomplete resection (ie, residual tumor or metastases) after surgery"
+    },
+    "Disease free at 2 years (crude comparison)": {
+      "decision": "none",
+      "evidence": "So, also, would a crude comparison of proportions of patients disease-free at the 2-year time point (82.5% [577/699] NAC v 76.8% [272/354] control, P = .027)."
+    },
+    "Recurrence or persistent disease": {
+      "decision": "none",
+      "evidence": "Residual disease was defined as no resection, or macroscopic incomplete resection (ie, residual tumor or metastases) after surgery"
+    },
+    "Started neoadjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Of 691 allocated to NAC who provided clinical follow-up (Fig 1), 674 (97.5%) started NAC, at a median of 11 (IQR, 7-14) days after random assignment"
+    },
+    "Completed 6 weeks of neoadjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Of 699 patients allocated to NAC, 674 (96%) started and 606 (87%) completed NAC."
+    },
+    "Obstructive symptoms requiring expedited surgery": {
+      "decision": "unsure",
+      "note": "The available source describes obstructive symptoms and surgery. The endpoint’s adverse-event attribution is unclear.",
+      "evidence": "In total, 30 of 691 (4.3%) patients allocated to NAC developed symptoms of obstruction before, during, or after receiving NAC, of whom one died of stroke and 29 underwent primary tumor resection (five after stenting)."
+    },
+    "Underwent surgery": {
+      "decision": "none",
+      "evidence": "Two NAC patients withdrew after chemotherapy and three died beforehand, so 686 of 689 (99.6%) patients with follow-up went for surgery. Of 354 control patients, one withdrew, two died before surgery, and 351 (99.2%) went for surgery at a median of 14 days (IQR, 9.0-20.0) after random assignment."
+    },
+    "Histopathologically complete (R0) resection": {
+      "decision": "none",
+      "evidence": "More NAC than control patients had histopathologically complete (R0) resections: 94% (648/686) versus 89% (311/351), P < .001."
+    },
+    "Incomplete resection (R1, R2 or residual metastases)": {
+      "decision": "none",
+      "evidence": "Incomplete resection (R1, R2, or residual metastases) was reduced: 5.1% (35/686) compared with 10.3% (36/351), as was the risk of undergoing surgery with no attempted resection: 0.3% (2/686) versus 1.1% (4/351) (Data Supplement)."
+    },
+    "Surgery with no attempted resection": {
+      "decision": "none",
+      "evidence": "Incomplete resection (R1, R2, or residual metastases) was reduced: 5.1% (35/686) compared with 10.3% (36/351), as was the risk of undergoing surgery with no attempted resection: 0.3% (2/686) versus 1.1% (4/351) (Data Supplement)."
+    },
+    "Pathological T4 disease": {
+      "decision": "none",
+      "evidence": "Notably, T4 disease was reduced from 107 of 351 (31%) in the control group to 142 of 686 (21%) after NAC, P < .001."
+    },
+    "Started adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Despite postoperative AC being recommended regardless of histology, AC was started more often in the NAC (584/686 [85%]) than control group (260/351 [74%]), at median postoperative intervals of 49 (IQR, 41-56) days and 48 (IQR, 42-56) days, respectively."
+    },
+    "Started adjuvant chemotherapy, histologically high-risk tumours": {
+      "decision": "none",
+      "evidence": "In patients with histologically high-risk tumors (node-positive, T4 or EMVI), uptake of chemotherapy was similar in the NAC and control groups: 88% (344/390) versus 88% (223/253), P = .98."
+    },
+    "Started adjuvant chemotherapy, histologically low-risk tumours": {
+      "decision": "none",
+      "evidence": "By contrast, patients with low-risk histology were much more likely to start AC if allocated to NAC than control (81% [240/296] v 39% [37/94], P < .0001, Data Supplement)."
+    },
+    "Procedure resulting in a stoma": {
+      "decision": "none",
+      "evidence": "Procedure resulting in a stoma, No. (%) | 79/673 (11.7) | 31/344 (9.0) | 1.30 (0.88 to 1.93) | .189"
+    },
+    "Anastomotic leak or intra-abdominal abscess": {
+      "decision": "unsure",
+      "note": "The table identifies the postoperative complication. Its relationship to the study’s adverse-event reporting is unclear.",
+      "evidence": "Anastomotic leak or intra-abdominal abscess | 32 (4.7) | 26 (7.4) | 0.63 (0.38 to 1.04) | .072"
+    },
+    "Wound infection": {
+      "decision": "unsure",
+      "note": "The table identifies the postoperative complication. Its relationship to the study’s adverse-event reporting is unclear.",
+      "evidence": "Wound infection | 58 (8.5) | 31 (8.9) | 0.96 (0.63 to 1.46) | .85"
+    },
+    "Bronchopneumonia": {
+      "decision": "unsure",
+      "note": "The table identifies the postoperative complication. Its relationship to the study’s adverse-event reporting is unclear.",
+      "evidence": "Bronchopneumonia | 12 (1.8) | 11 (3.1) | 0.56 (0.25 to 1.26) | .159"
+    },
+    "Pulmonary embolism or deep vein thrombosis": {
+      "decision": "unsure",
+      "note": "The table identifies the postoperative complication. Its relationship to the study’s adverse-event reporting is unclear.",
+      "evidence": "Pulmonary embolism or DVT | 17 (2.5) | 2 (0.6) | 4.36 (1.01 to 18.77) | .048"
+    },
+    "Urinary tract infection": {
+      "decision": "unsure",
+      "note": "The table identifies the postoperative complication. Its relationship to the study’s adverse-event reporting is unclear.",
+      "evidence": "UTI | 7 (1.0) | 7 (2.0) | 0.51 (0.18 to 1.45) | .21"
+    },
+    "Rash": {
+      "decision": "unsure",
+      "note": "The available table names rash without defining the safety outcome.",
+      "evidence": "Rash | 5 (0.7) | 1 (0.3) | 2.57 (0.30 to 21.88) | .39"
+    },
+    "Neutropenia": {
+      "decision": "unsure",
+      "note": "The available table names neutropenia without defining the safety outcome.",
+      "evidence": "Neutropenia | 1 (0.2) | 0 (0) | — | .47"
+    },
+    "Postoperative death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Postoperative death | 4 (0.6) | 2 (0.6) | 1.03 (0.19 to 5.58) | .98"
+    },
+    "Other postoperative complication": {
+      "decision": "unsure",
+      "note": "The table groups postoperative complications under Other without identifying events.",
+      "evidence": "Other | 115 (16.9) | 58 (16.6) | 1.01 (0.76 to 1.36) | .91"
+    },
+    "Complication prolonging hospital stay": {
+      "decision": "unsure",
+      "note": "The source gives hospital stay prolongation as a criterion. It does not specify the adverse-event categorization.",
+      "evidence": "Complication prolonging hospital stay, No. (%) | 79 (11.6) | 50 (14.3) | 0.81 (0.58 to 1.13) | .21"
+    },
+    "Further abdominal surgery required": {
+      "decision": "none",
+      "evidence": "Further abdominal surgery required, No. (%) | 29 (4.3) | 25 (7.1) | 0.60 (0.35 to 1.00) | .050"
+    },
+    "Complete tumour regression": {
+      "decision": "unsure",
+      "note": "The figure identifies complete primary-tumor regression. I did not verify whether this excludes residual nodal disease.",
+      "evidence": "FIG 2A. Tumor regression grade, percentage printed above each bar | Complete NAC 4, Control 0 | Marked NAC 4, Control 0 | Moderate NAC 13, Control 1 | Mild NAC 45, Control 17 | No regression NAC 35, Control 82"
+    },
+    "Marked tumour regression": {
+      "decision": "none",
+      "evidence": "FIG 2A. Tumor regression grade, percentage printed above each bar | Complete NAC 4, Control 0 | Marked NAC 4, Control 0 | Moderate NAC 13, Control 1 | Mild NAC 45, Control 17 | No regression NAC 35, Control 82"
+    },
+    "Moderate tumour regression": {
+      "decision": "none",
+      "evidence": "FIG 2A. Tumor regression grade, percentage printed above each bar | Complete NAC 4, Control 0 | Marked NAC 4, Control 0 | Moderate NAC 13, Control 1 | Mild NAC 45, Control 17 | No regression NAC 35, Control 82"
+    },
+    "Mild tumour regression": {
+      "decision": "none",
+      "evidence": "FIG 2A. Tumor regression grade, percentage printed above each bar | Complete NAC 4, Control 0 | Marked NAC 4, Control 0 | Moderate NAC 13, Control 1 | Mild NAC 45, Control 17 | No regression NAC 35, Control 82"
+    },
+    "No tumour regression": {
+      "decision": "none",
+      "evidence": "FIG 2A. Tumor regression grade, percentage printed above each bar | Complete NAC 4, Control 0 | Marked NAC 4, Control 0 | Moderate NAC 13, Control 1 | Mild NAC 45, Control 17 | No regression NAC 35, Control 82"
+    },
+    "Depth of extramural invasion": {
+      "decision": "none",
+      "evidence": "There was no indication that panitumumab enhanced the efficacy of NAC in RAS-wt patients: depth of extramural invasion was similar with versus without panitumumab: 6.2 versus 7.2 mm, P = .48."
+    },
+    "Moderate or greater primary tumour regression": {
+      "decision": "none",
+      "evidence": "Seventeen percent (23/137) NAC + panitumumab versus 23% (30/133) NAC alone showed moderate or greater primary tumor regression (Data Supplement)."
+    },
+    "Moderate or greater tumour regression": {
+      "decision": "none",
+      "evidence": "The only strong association seen was with mismatch repair (MMR) status: moderate or greater regression after NAC was seen in just 7% (8/115) of MMR-deficient (dMMR) compared with 23% (128/553) of MMR-proficient (pMMR) tumors (P < .001)"
+    },
+    "Complete tumour regression by mismatch repair status": {
+      "decision": "unsure",
+      "note": "The figure identifies complete primary-tumor regression. I did not verify whether this excludes residual nodal disease.",
+      "evidence": "FIG 4A. Tumor regression grade in the NAC group, percentage printed above each bar | Complete pMMR 3, dMMR 4 | Marked pMMR 5, dMMR 1 | Moderate pMMR 15, dMMR 2 | Mild pMMR 50, dMMR 23 | No regression pMMR 27, dMMR 70"
+    },
+    "Marked tumour regression by mismatch repair status": {
+      "decision": "none",
+      "evidence": "FIG 4A. Tumor regression grade in the NAC group, percentage printed above each bar | Complete pMMR 3, dMMR 4 | Marked pMMR 5, dMMR 1 | Moderate pMMR 15, dMMR 2 | Mild pMMR 50, dMMR 23 | No regression pMMR 27, dMMR 70"
+    },
+    "Moderate tumour regression by mismatch repair status": {
+      "decision": "none",
+      "evidence": "FIG 4A. Tumor regression grade in the NAC group, percentage printed above each bar | Complete pMMR 3, dMMR 4 | Marked pMMR 5, dMMR 1 | Moderate pMMR 15, dMMR 2 | Mild pMMR 50, dMMR 23 | No regression pMMR 27, dMMR 70"
+    },
+    "Mild tumour regression by mismatch repair status": {
+      "decision": "none",
+      "evidence": "FIG 4A. Tumor regression grade in the NAC group, percentage printed above each bar | Complete pMMR 3, dMMR 4 | Marked pMMR 5, dMMR 1 | Moderate pMMR 15, dMMR 2 | Mild pMMR 50, dMMR 23 | No regression pMMR 27, dMMR 70"
+    },
+    "No tumour regression by mismatch repair status": {
+      "decision": "none",
+      "evidence": "FIG 4A. Tumor regression grade in the NAC group, percentage printed above each bar | Complete pMMR 3, dMMR 4 | Marked pMMR 5, dMMR 1 | Moderate pMMR 15, dMMR 2 | Mild pMMR 50, dMMR 23 | No regression pMMR 27, dMMR 70"
+    }
+  }
+}

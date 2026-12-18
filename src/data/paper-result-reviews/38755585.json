@@ -1,0 +1,116 @@
+{
+  "pmid": "38755585",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "HRD-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "HRD",
+      "evidence": "The median PFS (mPFS) in the HRD-positive subgroup [17.9 months (95% CI: 14.5–22.1)] was prolonged compared with that in the HRD-negative subgroup [9.2 months (95% CI: 7.5–13.8); Fig. 2A]."
+    },
+    "HRD-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "HRD",
+      "evidence": "The median PFS (mPFS) in the HRD-positive subgroup [17.9 months (95% CI: 14.5–22.1)] was prolonged compared with that in the HRD-negative subgroup [9.2 months (95% CI: 7.5–13.8); Fig. 2A]."
+    },
+    "BRCA1/2 mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2",
+      "evidence": "germline BRCA1/2 mutations"
+    },
+    "BRCA1/2 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2",
+      "evidence": "germline BRCA1/2 mutations"
+    },
+    "PD-L1 immune cells 1% or more": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 expression",
+      "evidence": "Patients with positive PD-L1 expression (IC ≥ 1%) exhibited similar PFS compared with PD-L1-negative patients (IC < 1%)"
+    },
+    "PD-L1 immune cells below 1%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 expression",
+      "evidence": "Patients with positive PD-L1 expression (IC ≥ 1%) exhibited similar PFS compared with PD-L1-negative patients (IC < 1%)"
+    },
+    "Missed by ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "somatic BRCA1/2 mutations",
+      "evidence": "missed the majority of somatic BRCA1/2 mutations (12/14; 85.7%)"
+    },
+    "BRCA mutation detected in ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA mutations",
+      "evidence": "Patients with ctDNA-detected BRCA mutations exhibited prolonged mPFS compared with those with ctDNA-detected wild-type BRCA"
+    },
+    "No BRCA mutation in ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA mutations",
+      "evidence": "Patients with ctDNA-detected BRCA mutations exhibited prolonged mPFS compared with those with ctDNA-detected wild-type BRCA"
+    },
+    "HRR mutation detected in ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "HRR mutations",
+      "evidence": "We further investigated the association between ctDNA-detected BRCA/HRR mutations and olaparib efficacy."
+    },
+    "No HRR mutation in ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "HRR mutations",
+      "evidence": "We further investigated the association between ctDNA-detected BRCA/HRR mutations and olaparib efficacy."
+    },
+    "Germline BRCA mutation, PD-L1 below 1%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 expression and germline BRCA1/2 mutations",
+      "evidence": "PD-L1 expression × germline BRCA1/2 mutations"
+    },
+    "Germline BRCA mutation, PD-L1 1% or more": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 expression and germline BRCA1/2 mutations",
+      "evidence": "PD-L1 expression × germline BRCA1/2 mutations"
+    },
+    "BRCA wild type, PD-L1 below 1%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 expression and germline BRCA1/2 mutations",
+      "evidence": "PD-L1 expression × germline BRCA1/2 mutations"
+    },
+    "BRCA wild type, PD-L1 1% or more": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 expression and germline BRCA1/2 mutations",
+      "evidence": "PD-L1 expression × germline BRCA1/2 mutations"
+    }
+  },
+  "endpoints": {
+    "Progression-free at 12 months": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "investigator-assessed PFS according to RECIST 1.1 criteria, defined as the time from the date of first olaparib dose to the date of disease progression or death."
+    },
+    "Progression-free at 24 months": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "investigator-assessed PFS according to RECIST 1.1 criteria, defined as the time from the date of first olaparib dose to the date of disease progression or death."
+    },
+    "Tumour tissue testing": {
+      "decision": "none",
+      "evidence": "For patients with biomarker informed consent, their whole blood and tumour samples were collected at any time following diagnosis but prior to study entry."
+    },
+    "Prior lines of chemotherapy": {
+      "decision": "none",
+      "evidence": "Prior lines of chemotherapy; 2 37 (71.2) 14 (58.3) 48 (65.8) 22 (75.9); 3 10 (19.2) 9 (37.5) 17 (23.3) 4 (13.8); 4 or greater 5 (9.6) 1 (4.2) 8 (11.0) 3 (10.3); IC<1% (N=52) IC≥1% (N=24) IC<1% (N=73) IC≥1% (N=29)"
+    }
+  }
+}

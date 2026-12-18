@@ -1,0 +1,60 @@
+{
+  "pmid": "41757352",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Abiraterone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "abiraterone",
+      "evidence": "Patients aged ≥75 years who were suitable to receive abiraterone or enzalutamide for mCRPC were randomised to receive either ARPI treatment, stratified by prior docetaxel use."
+    },
+    "Enzalutamide": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "enzalutamide",
+      "evidence": "Patients aged ≥75 years who were suitable to receive abiraterone or enzalutamide for mCRPC were randomised to receive either ARPI treatment, stratified by prior docetaxel use."
+    }
+  },
+  "endpoints": {
+    "Completed both telephone assessments": {
+      "decision": "none",
+      "evidence": "Fifty-six (74%) patients completed both telephone assessments (28 in each group)."
+    },
+    "Worsening BOMC score from baseline": {
+      "decision": "none",
+      "evidence": "A worsening in BOMC, GDS, or FRQ score was defined as an increase of the total score by ≥1 since baseline."
+    },
+    "BOMC mean score change from baseline": {
+      "decision": "none",
+      "evidence": "Abiraterone | – 0.51 (–1.73 to 0.72) | 0.41"
+    },
+    "PSA50 response": {
+      "decision": "none",
+      "evidence": "PSA50 response rate was defined as the proportion of patients achieving ≥50% reduction in PSA from baseline during therapy."
+    },
+    "Recorded serious or treatment-altering adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Adverse events (AEs),an (%) | 15 (37.5) | 11 (31) | 0.79"
+    },
+    "Participants with falls": {
+      "decision": "unsure",
+      "note": "The excerpt tabulates falls separately and does not state how events were captured or adjudicated.",
+      "evidence": "Falls | 3 (7) | 6 (17) |"
+    },
+    "Stopping assigned treatment due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment cessation due to AE, n (%) | 6 (15) | 3 (8) | 0.48"
+    },
+    "Participants with an event: treatment failure": {
+      "decision": "none",
+      "evidence": "TTF was defined as the time from treatment commencement to cessation for progressive disease (either radiological, clinical, or biochemical, based on the discretion of the treating clinician)."
+    },
+    "Participants with an event: death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "OS was defined as the time from randomisation until the date of death."
+    }
+  }
+}

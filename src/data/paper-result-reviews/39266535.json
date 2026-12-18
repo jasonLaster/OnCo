@@ -1,0 +1,27 @@
+{
+  "pmid": "39266535",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Immune-mediated adverse event or infusion reaction, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Immune-mediated AEs and infusion reactions were reported for 36/113 patients (31.9%) receiving pembrolizumab plus chemotherapy and 5/47 patients (10.6%) receiving placebo plus chemotherapy."
+    },
+    "Progressive disease or death (PFS events)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "At data cutoff, 23/38 patients (60.5%) with PD-L1 CPS geq 10 in the pembrolizumab plus chemotherapy group and 14/18 patients (77.8%) in the placebo plus chemotherapy group had experienced progressive disease or died."
+    },
+    "Death (OS events)": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "At data cutoff, 24/38 patients (63.2%) with PD-L1 CPS geq 10 in the pembrolizumab plus chemotherapy group and 16/18 patients (88.9%) in the placebo plus chemotherapy group had died."
+    },
+    "Progression-free survival and overall survival": {
+      "decision": "none",
+      "evidence": "the primary endpoints were amended to include assessments of PFS and OS in patients with tumor CPS ≥ 10.",
+      "note": "The label combines two endpoints."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "pmid": "42941658",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Clinically significant prostate cancer on combined biopsy": {
+      "decision": "none",
+      "evidence": "Calibration differed substantially between the models. In the Radtke-RC cohort, observed csPCa prevalence was 38.2% and mean predicted risk was 51.2%, corresponding to an observed-to-expected (O:E) ratio of 0.746. Calibration-in-the-large was −0.674 (95% CI −1.054 to −0.295), and the calibration slope was 0.904 (95% CI 0.527–1.281). In the Alberts-RC cohort, observed prevalence was 36.0% and mean predicted risk was 18.9% (O:E 1.905); calibration-in-the-large was 1.069 and the calibration slope was 0.982. In the common cohort, observed prevalence was 35.1%. Mean predicted risk was 48.2% for",
+      "note": "This is biopsy-defined clinically significant disease in the diagnostic cohort."
+    },
+    "Paired discrimination comparison": {
+      "decision": "none",
+      "evidence": "In the model-specific cohorts, the Radtke-RC achieved an AUC of 0.765 (95% CI 0.682–0.848) and the Alberts-RC an AUC of 0.767 (95% CI 0.672–0.861). In the common biopsy-naïve cohort, AUCs were 0.774 (95% CI 0.672–0.875) for the Radtke-RC and 0.768 (95% CI 0.661–0.874) for the Alberts-RC. The corresponding ROC curves are presented in Figure 2. The paired AUC difference was 0.006 (95% CI −0.028 to 0.040), and DeLong’s test did not detect a statistically significant difference (p = 0.726). These findings do not establish equivalence between the calculators."
+    },
+    "Paired AUC difference": {
+      "decision": "none",
+      "evidence": "In the model-specific cohorts, the Radtke-RC achieved an AUC of 0.765 (95% CI 0.682–0.848) and the Alberts-RC an AUC of 0.767 (95% CI 0.672–0.861). In the common biopsy-naïve cohort, AUCs were 0.774 (95% CI 0.672–0.875) for the Radtke-RC and 0.768 (95% CI 0.661–0.874) for the Alberts-RC. The corresponding ROC curves are presented in Figure 2. The paired AUC difference was 0.006 (95% CI −0.028 to 0.040), and DeLong’s test did not detect a statistically significant difference (p = 0.726). These findings do not establish equivalence between the calculators."
+    },
+    "Patients below the biopsy threshold": {
+      "decision": "none",
+      "evidence": "Predicted-risk distributions differed accordingly. In the common cohort, median predicted risk was 48.3% (IQR 29.9–65.4%) for the Radtke-RC and 14.0% (IQR 6.0–24.0%) for the Alberts-RC; corresponding ranges were 13.0–94.1% and 1.0–84.0%. At thresholds of 12%, 20%, and 30%, the Radtke-RC classified 0/97 (0.0%), 7/97 (7.2%), and 25/97 (25.8%) patients below threshold, respectively. Corresponding values for the Alberts-RC were 42/97 (43.3%), 64/97 (66.0%), and 78/97 (80.4%)."
+    },
+    "Incremental net benefit at a 12% risk threshold": {
+      "decision": "none",
+      "evidence": "Decision-curve analysis demonstrated strongly threshold-dependent clinical consequences. At 12%, net benefit was 0.2619 for the Radtke-RC and 0.2390 for the Alberts-RC compared with 0.2619 for biopsy-all. Incremental net benefit relative to biopsy-all was 0.0000 (bootstrap 95% CI 0.0000–0.0000) for the Radtke-RC and −0.0230 (95% CI −0.0829 to 0.0286) for the Alberts-RC. The Radtke-RC therefore provided no biopsy reduction at this threshold, whereas the Alberts-RC classified 42 patients below threshold and missed seven csPCa cases, including two ISUP Grade Group ≥ 3 cancers."
+    },
+    "Incremental net benefit at a 20% risk threshold": {
+      "decision": "none",
+      "evidence": "At 20%, net benefit was 0.2062 for the Radtke-RC and 0.1985 for the Alberts-RC compared with 0.1881 for biopsy-all. Incremental net benefit was 0.0180 (95% CI 0.0077–0.0309) and 0.0103 (95% CI −0.0722 to 0.0851), respectively. The Radtke-RC classified seven patients below threshold without missing csPCa, whereas the Alberts-RC classified 64 patients below threshold and missed 12 csPCa cases, including two ISUP Grade Group ≥ 3 cancers."
+    },
+    "Incremental net benefit at a 30% risk threshold": {
+      "decision": "none",
+      "evidence": "At 30%, net benefit was 0.1237 for the Radtke-RC and 0.1222 for the Alberts-RC compared with 0.0722 for biopsy-all. Incremental net benefit was 0.0515 (95% CI −0.0074 to 0.1046) and 0.0501 (95% CI −0.0648 to 0.1561), respectively."
+    }
+  }
+}

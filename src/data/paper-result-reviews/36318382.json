@@ -1,0 +1,37 @@
+{
+  "pmid": "36318382",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "EGFR806 CAR T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EGFR806 CAR T cells",
+      "evidence": "The mice were randomized into groups based on the BLI signal and 1 × 106 EGFR806 CAR T cells or mock treatment injected intracranially"
+    },
+    "Mock T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "mock treatment",
+      "evidence": "The mice were randomized into groups based on the BLI signal and 1 × 106 EGFR806 CAR T cells or mock treatment injected intracranially"
+    }
+  },
+  "endpoints": {
+    "High membranous and cytoplasmic EGFR on immunohistochemistry": {
+      "decision": "none",
+      "evidence": "This result demonstrates high membranous and cytoplasmic expression of EGFR in 6 of 13 patients."
+    },
+    "EGFR mean fluorescence intensity above 85": {
+      "decision": "none",
+      "evidence": "Eleven of 13 tested cell lines had EGFR mean fluorescence intensity (MFI) greater than 85%, and only one cell line (MDA-MB-453) was negative for EGFR."
+    },
+    "High EGFR expression on immunoblot relative to the knockout control": {
+      "decision": "none",
+      "evidence": "12 of 13 cell lines demonstrated high levels of EGFR expression relative to EGFR knockout control line"
+    },
+    "Survival of mice with intracranial MDA-MB-231 tumors": {
+      "decision": "unsure",
+      "note": "The quoted mouse survival result does not specify whether humane endpoints, tumor-related death, or death from any cause were used.",
+      "evidence": "EGFR806 CAR T treated mice effectively eradicated TNBC-BM and enhanced mouse survival (log rank p < 0.004)."
+    }
+  }
+}

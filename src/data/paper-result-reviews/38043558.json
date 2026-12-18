@@ -1,0 +1,58 @@
+{
+  "pmid": "38043558",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Cabazitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "cabazitaxel",
+      "evidence": "Median overall survival was also similar between those\nassigned to [¹⁷⁷Lu]Lu-PSMA-617 versus those assigned to\ncabazitaxel (16·4 months [95% CI 13·7 to 19·4] vs\n19·4 months [14·0 to 21·7]), with a HR of 0·97 (95% CI\n0·70 to 1·35); p=0·99; figure 2B). Effects of treatment on\noverall survival differed between the groups over time,\nwith the survival curves crossing at approximately\n24 months."
+    },
+    "Lutetium-177 PSMA-617": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "[¹⁷⁷Lu]Lu-PSMA-617",
+      "evidence": "Median overall survival was also similar between those\nassigned to [¹⁷⁷Lu]Lu-PSMA-617 versus those assigned to\ncabazitaxel (16·4 months [95% CI 13·7 to 19·4] vs\n19·4 months [14·0 to 21·7]), with a HR of 0·97 (95% CI\n0·70 to 1·35); p=0·99; figure 2B). Effects of treatment on\noverall survival differed between the groups over time,\nwith the survival curves crossing at approximately\n24 months."
+    },
+    "PET-eligible randomized cohort": {
+      "decision": "not-an-arm",
+      "note": "The randomized cohort pools the two treatment arms.",
+      "evidence": "The RMST for overall survival was 18·8 months\n(95% CI 16·8–20·8) in randomly assigned participants\nand 11·0 months (9·0–13·1) in ineligible individuals\n(difference 7·8 months [95% CI 4·1–10·6], p<0·0001;\nappendix p 8)."
+    },
+    "PET-ineligible follow-up cohort": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "80 patients were deemed ineligible by central review of\n[⁶⁸Ga]Ga-PSMA-11 or 2-[¹⁸F]FDG PET, but met all other\neligibility criteria. 61 of these patients consented to follow-\nup, and their characteristics were similar to those of the\nrandomly assigned participants, except for lower"
+    },
+    "PSMA PET SUVmean ≥10": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "SUVmean",
+      "evidence": "However, after adjusting for randomised\ntreatment, SUVmean was a prognostic biomarker with\nlonger overall survival among all participants with an\nSUVmean of at least 10 versus those with an SUVmean\nbelow 10 (HR 0·58 [95% CI 0·40–0·83], p=0·0033)"
+    },
+    "PSMA PET SUVmean <10": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "SUVmean",
+      "evidence": "However, after adjusting for randomised\ntreatment, SUVmean was a prognostic biomarker with\nlonger overall survival among all participants with an\nSUVmean of at least 10 versus those with an SUVmean\nbelow 10 (HR 0·58 [95% CI 0·40–0·83], p=0·0033)"
+    }
+  },
+  "endpoints": {
+    "Cabazitaxel as the next recorded treatment": {
+      "decision": "none",
+      "evidence": "The next line of therapy as a post-protocol treatment\nfor participants randomly assigned to cabazitaxel was\nfurther cabazitaxel in 21 (21%) of 101 participants, [¹⁷⁷Lu]\nLu-PSMA-617 in 20 (20%), enzalutamide in nine (9%),\nand abiraterone in seven (7%). Further treatment was not\nrecorded for the remaining 44 participants."
+    },
+    "Lutetium-177 PSMA-617 as the next recorded treatment": {
+      "decision": "none",
+      "evidence": "The next line of therapy as a post-protocol treatment\nfor participants randomly assigned to cabazitaxel was\nfurther cabazitaxel in 21 (21%) of 101 participants, [¹⁷⁷Lu]\nLu-PSMA-617 in 20 (20%), enzalutamide in nine (9%),\nand abiraterone in seven (7%). Further treatment was not\nrecorded for the remaining 44 participants."
+    },
+    "Next treatment not recorded": {
+      "decision": "none",
+      "evidence": "The next line of therapy as a post-protocol treatment\nfor participants randomly assigned to cabazitaxel was\nfurther cabazitaxel in 21 (21%) of 101 participants, [¹⁷⁷Lu]\nLu-PSMA-617 in 20 (20%), enzalutamide in nine (9%),\nand abiraterone in seven (7%). Further treatment was not\nrecorded for the remaining 44 participants."
+    },
+    "Consented to observational follow-up": {
+      "decision": "none",
+      "evidence": "80 patients were deemed ineligible by central review of\n[⁶⁸Ga]Ga-PSMA-11 or 2-[¹⁸F]FDG PET, but met all other\neligibility criteria. 61 of these patients consented to follow-\nup, and their characteristics were similar to those of the\nrandomly assigned participants, except for lower"
+    }
+  }
+}

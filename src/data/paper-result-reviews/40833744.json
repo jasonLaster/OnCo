@@ -1,0 +1,68 @@
+{
+  "pmid": "40833744",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Concordant in tissue and liquid (T + L)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "The overall concordance rate between tissue and liquid biopsies in MTB-indicated alterations was 49.2% (197 patients, T + L group), with actionable alterations found exclusively in tissue biopsies in 34.8% of cases (139 patients, T group) and exclusively in liquid biopsies in 16.0% (64 patients, L group)."
+    },
+    "Tissue only (T)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "The overall concordance rate between tissue and liquid biopsies in MTB-indicated alterations was 49.2% (197 patients, T + L group), with actionable alterations found exclusively in tissue biopsies in 34.8% of cases (139 patients, T group) and exclusively in liquid biopsies in 16.0% (64 patients, L group)."
+    },
+    "Liquid only (L)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "The overall concordance rate between tissue and liquid biopsies in MTB-indicated alterations was 49.2% (197 patients, T + L group), with actionable alterations found exclusively in tissue biopsies in 34.8% of cases (139 patients, T group) and exclusively in liquid biopsies in 16.0% (64 patients, L group)."
+    },
+    "Concordant (T + L)": {
+      "decision": "same-as",
+      "sameAs": "Concordant in tissue and liquid (T + L)",
+      "evidence": "The overall concordance rate between tissue and liquid biopsies in MTB-indicated alterations was 49.2% (197 patients, T + L group), with actionable alterations found exclusively in tissue biopsies in 34.8% of cases (139 patients, T group) and exclusively in liquid biopsies in 16.0% (64 patients, L group)."
+    },
+    "Non-high tumor fraction": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TF",
+      "evidence": "non-high TF (62.4% vs. 43%; $\\chi^2 P$ value &lt; 0.001)"
+    },
+    "Molecular alteration discrepancy": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Among the 203 discordant cases, contributors included molecular alteration discrepancies (43%), discordant high TMB detection (35%), test failures (21%), and MSI mismatches (1%)."
+    },
+    "Discordant high tumor mutational burden": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMB",
+      "evidence": "Among the 203 discordant cases, contributors included molecular alteration discrepancies (43%), discordant high TMB detection (35%), test failures (21%), and MSI mismatches (1%)."
+    },
+    "Test failure": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Among the 203 discordant cases, contributors included molecular alteration discrepancies (43%), discordant high TMB detection (35%), test failures (21%), and MSI mismatches (1%)."
+    },
+    "MSI mismatch": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MSI",
+      "evidence": "Among the 203 discordant cases, contributors included molecular alteration discrepancies (43%), discordant high TMB detection (35%), test failures (21%), and MSI mismatches (1%)."
+    }
+  },
+  "endpoints": {
+    "Concordance of actionable alterations between tissue and liquid biopsy": {
+      "decision": "none",
+      "evidence": "The overall concordance rate between tissue and liquid biopsies in MTB-indicated alterations was 49.2% (197 patients, T + L group), with actionable alterations found exclusively in tissue biopsies in 34.8% of cases (139 patients, T group) and exclusively in liquid biopsies in 16.0% (64 patients, L group)."
+    },
+    "Concordance rate (T + L) by tumor fraction": {
+      "decision": "none",
+      "evidence": "non-high TF (62.4% vs. 43%; $\\chi^2 P$ value &lt; 0.001)"
+    },
+    "Reasons for discordance": {
+      "decision": "none",
+      "evidence": "Among the 203 discordant cases, contributors included molecular alteration discrepancies (43%), discordant high TMB detection (35%), test failures (21%), and MSI mismatches (1%)."
+    }
+  }
+}

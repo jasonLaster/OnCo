@@ -1,0 +1,153 @@
+{
+  "pmid": "37866028",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "PSA at least 21 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA",
+      "evidence": "PSA (≥21 versus <21) | 1.05 (0.54-2.05) | 0.881 | 4.40 (1.77-10.93) | 0.001"
+    },
+    "PSA below 21 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA",
+      "evidence": "PSA (≥21 versus <21) | 1.05 (0.54-2.05) | 0.881 | 4.40 (1.77-10.93) | 0.001"
+    },
+    "Visceral metastases": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "Visceral mets (yes versus no) | 4.12 (1.47-11.58) | 0.007 | 2.09 (0.77-5.68) | 0.150"
+    },
+    "No visceral metastases": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "Visceral mets (yes versus no) | 4.12 (1.47-11.58) | 0.007 | 2.09 (0.77-5.68) | 0.150"
+    },
+    "Plasma AR copy-number gain": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "AR-CN",
+      "evidence": "AR-CN status (gain versus normal) | 0.99 (0.45-2.16) | 0.974 | 4.14 (1.64-10.47) | 0.003"
+    },
+    "Plasma AR copy number normal": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "AR-CN",
+      "evidence": "AR-CN status (gain versus normal) | 0.99 (0.45-2.16) | 0.974 | 4.14 (1.64-10.47) | 0.003"
+    },
+    "PSA at least 25 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA",
+      "evidence": "PSA (≥25 versus <25) | 2.42 (1.17-5.00) | 0.017 | 3.36 (1.56-7.21) | 0.002"
+    },
+    "PSA below 25 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA",
+      "evidence": "PSA (≥25 versus <25) | 2.42 (1.17-5.00) | 0.017 | 3.36 (1.56-7.21) | 0.002"
+    },
+    "PSA at least 39 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA",
+      "evidence": "PSA (≥39 versus <39) | 2.13 (1.06-4.29) | 0.034 | 2.54 (1.15-5.58) | 0.020"
+    },
+    "PSA below 39 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA",
+      "evidence": "PSA (≥39 versus <39) | 2.13 (1.06-4.29) | 0.034 | 2.54 (1.15-5.58) | 0.020"
+    }
+  },
+  "endpoints": {
+    "Plasma androgen receptor copy-number gain": {
+      "decision": "none",
+      "evidence": "The status of AR has been evaluated longitudinally through a repeated assessment before the start of three subsequent treatment lines for all 40 patients included in this subgroup analysis. AR-CN status (normal versus gain) for every patient before each line of treatment is represented in Figure 1."
+    },
+    "Any change in plasma AR copy-number status": {
+      "decision": "none",
+      "evidence": "The status of AR has been evaluated longitudinally through a repeated assessment before the start of three subsequent treatment lines for all 40 patients included in this subgroup analysis. AR-CN status (normal versus gain) for every patient before each line of treatment is represented in Figure 1."
+    },
+    "Acquired AR copy-number gain after normal baseline": {
+      "decision": "none",
+      "evidence": "The status of AR has been evaluated longitudinally through a repeated assessment before the start of three subsequent treatment lines for all 40 patients included in this subgroup analysis. AR-CN status (normal versus gain) for every patient before each line of treatment is represented in Figure 1."
+    },
+    "First-line PFS": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "First-line OS": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Overall survival (OS) was calculated from each treatment start to death from any cause or the date of last follow-up"
+    },
+    "Second-line PFS": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "Second-line OS": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Overall survival (OS) was calculated from each treatment start to death from any cause or the date of last follow-up"
+    },
+    "Third-line PFS": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "Third-line OS": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Overall survival (OS) was calculated from each treatment start to death from any cause or the date of last follow-up"
+    },
+    "First-line univariable PFS": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "First-line univariable OS": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Overall survival (OS) was calculated from each treatment start to death from any cause or the date of last follow-up"
+    },
+    "Second-line univariable PFS": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "Second-line univariable OS": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Overall survival (OS) was calculated from each treatment start to death from any cause or the date of last follow-up"
+    },
+    "Third-line univariable PFS": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "Third-line univariable OS": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Overall survival (OS) was calculated from each treatment start to death from any cause or the date of last follow-up"
+    },
+    "First-line univariable PFS by treatment received": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "Second-line univariable PFS by treatment received": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    },
+    "Third-line univariable PFS by treatment received": {
+      "decision": "unsure",
+      "note": "The paper calls this PFS, but its definition gives no rule for deaths before progression.",
+      "evidence": "progression-free survival (PFS) was defined as the time between the date of each treatment start and the date of radiological, clinical or biochemical progression or last tumor evaluation."
+    }
+  }
+}

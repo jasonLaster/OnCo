@@ -1,0 +1,73 @@
+{
+  "pmid": "31137681",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "MOPC21 control immunotoxin": {
+      "decision": "arm",
+      "evidence": "treated with MOPC21-IT or ROR1-IT",
+      "record": "article",
+      "arm": "MOPC21-IT"
+    },
+    "ROR1 immunotoxin": {
+      "decision": "arm",
+      "evidence": "treated with MOPC21-IT or ROR1-IT",
+      "record": "article",
+      "arm": "ROR1-IT"
+    },
+    "ROR1-high (n = 1311)": {
+      "decision": "characteristic",
+      "evidence": "Using $ROR1$ max probe: 205805_s_at and optimal cutoff, $ROR1$ mRNA is inversely correlated with distal metastasis free survival (DMFS) in all breast cancer patients ( $n = 1311$ in the $ROR1$ -high group and $n = 435$ in the low group, $p = 0.0036$ )",
+      "characteristic": "biomarker",
+      "biomarker": "ROR1 mRNA"
+    },
+    "ROR1-low (n = 435)": {
+      "decision": "characteristic",
+      "evidence": "Using $ROR1$ max probe: 205805_s_at and optimal cutoff, $ROR1$ mRNA is inversely correlated with distal metastasis free survival (DMFS) in all breast cancer patients ( $n = 1311$ in the $ROR1$ -high group and $n = 435$ in the low group, $p = 0.0036$ )",
+      "characteristic": "biomarker",
+      "biomarker": "ROR1 mRNA"
+    },
+    "ROR1+ cells": {
+      "decision": "characteristic",
+      "evidence": "After a latency of 4 months, we found that only $\\mathrm{ROR1^{+}}$ cells were able to form palpable tumors whereas $\\mathrm{ROR1^{-}}$ cells did not develop any tumor up to 8 months (Figure 2c, $p = 0.028$ )",
+      "characteristic": "biomarker",
+      "biomarker": "ROR1"
+    },
+    "ROR1- cells": {
+      "decision": "characteristic",
+      "evidence": "After a latency of 4 months, we found that only $\\mathrm{ROR1^{+}}$ cells were able to form palpable tumors whereas $\\mathrm{ROR1^{-}}$ cells did not develop any tumor up to 8 months (Figure 2c, $p = 0.028$ )",
+      "characteristic": "biomarker",
+      "biomarker": "ROR1"
+    },
+    "Wild type": {
+      "decision": "characteristic",
+      "evidence": "WT and KO MDA-MB-231 cells",
+      "characteristic": "biomarker",
+      "biomarker": "ROR1"
+    },
+    "ROR1 knockout": {
+      "decision": "characteristic",
+      "evidence": "WT and KO MDA-MB-231 cells",
+      "characteristic": "biomarker",
+      "biomarker": "ROR1"
+    }
+  },
+  "endpoints": {
+    "Survival by ROR1 mRNA expression (overall survival not specified)": {
+      "decision": "unsure",
+      "evidence": "Across all breast tumor samples in the TCGA, ROR1 did not significantly predict survival with a hazard ratio of 1.33 ( p = 0.14 )",
+      "note": "The TCGA sentence describes survival without identifying the event or time origin. The separate ROR1-high versus ROR1-low finding uses distant metastasis-free survival."
+    },
+    "Tumor formation after orthotopic injection of 5000 cells": {
+      "decision": "none",
+      "evidence": "After a latency of 4 months, we found that only $\\mathrm{ROR1^{+}}$ cells were able to form palpable tumors whereas $\\mathrm{ROR1^{-}}$ cells did not develop any tumor up to 8 months (Figure 2c, $p = 0.028$ )"
+    },
+    "Hs578T xenograft tumor volume during treatment": {
+      "decision": "none",
+      "evidence": "but ROR1-IT completely halted tumor growth from HS-578T xenografts up to 3 weeks of treatment in NSG mice relative to control group (Figure 3g, $p &lt; 0.05$ , two-way ANOVA)"
+    },
+    "Tumor growth of MDA-MB-231 cells (2 million cells, fat pad #4)": {
+      "decision": "none",
+      "evidence": "2 million of WT and KO MDA-MB-231 cells were injected into #4 fatpad of NSG mice and tumor growth were measured (e, shown as mean ± SD, $n = 7 - 8$ , $p &lt; 0.001$ , 2-way ANOVA)"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "pmid": "41349040",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Enzalutamide monotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "enzalutamide monotherapy",
+      "evidence": "At the data cutoff, 40 patients treated with enzalutamide monotherapy (11.3%) and 59 patients treated with leuprolide alone (16.5%) experienced distant metastases (Table 2). Bone was the most common site of distant metastasis for both treatment groups. Soft tissue distant metastases (visceral only, nonvisceral only, or both visceral and nonvisceral) were proportionally lower with enzalutamide monotherapy (n = 15 [4.2%]) compared with leuprolide alone (n = 30 [8.4%]). The 5-year rate (95% CI) of remaining free from distant metastases was 86.8% (82.3-90.2) for enzalutamide monotherapy and 81.5% "
+    },
+    "Leuprolide alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "leuprolide alone",
+      "evidence": "At the data cutoff, 40 patients treated with enzalutamide monotherapy (11.3%) and 59 patients treated with leuprolide alone (16.5%) experienced distant metastases (Table 2). Bone was the most common site of distant metastasis for both treatment groups. Soft tissue distant metastases (visceral only, nonvisceral only, or both visceral and nonvisceral) were proportionally lower with enzalutamide monotherapy (n = 15 [4.2%]) compared with leuprolide alone (n = 30 [8.4%]). The 5-year rate (95% CI) of remaining free from distant metastases was 86.8% (82.3-90.2) for enzalutamide monotherapy and 81.5% "
+    }
+  },
+  "endpoints": {
+    "Time to distant metastasis": {
+      "decision": "unsure",
+      "note": "The article distinguishes time to first distant metastasis from metastasis-free survival. The endpoint's handling of death would need to support a canonical survival ID.",
+      "evidence": "At the data cutoff, 40 patients treated with enzalutamide monotherapy (11.3%) and 59 patients treated with leuprolide alone (16.5%) experienced distant metastases (Table 2). Bone was the most common site of distant metastasis for both treatment groups. Soft tissue distant metastases (visceral only, nonvisceral only, or both visceral and nonvisceral) were proportionally lower with enzalutamide monotherapy (n = 15 [4.2%]) compared with leuprolide alone (n = 30 [8.4%]). The 5-year rate (95% CI) of remaining free from distant metastases was 86.8% (82.3-90.2) for enzalutamide monotherapy and 81.5% "
+    },
+    "Time to symptomatic progression": {
+      "decision": "none",
+      "evidence": "Following treatment with enzalutamide monotherapy and leuprolide alone, 117 (33.0%) and 169 (47.2%) patients, respectively, experienced symptomatic progression. Most patients who experienced symptomatic progression initiated a new systemic antineoplastic therapy (monotherapy, 21.7%; leuprolide alone, 32.1%). In contrast, fewer initiated opiates (monotherapy, 9.9%; leuprolide alone, 12.0%) or had a skeletal-related event (monotherapy, 1.4%; leuprolide alone, 3.1%). Notably, the percentage of patients that met any of the 3 individual end points was lower with monotherapy vs leuprolide alone (mon"
+    },
+    "Time to first symptomatic skeletal event": {
+      "decision": "none",
+      "evidence": "Fourteen patients treated with enzalutamide monotherapy (3.9%) and 32 patients treated with leuprolide alone (8.9%) experienced a symptomatic skeletal event. Most of these patients had radiation therapy to bone (monotherapy, 1.4%; leuprolide alone, 3.9%) or opiate use due to bone pain (monotherapy, 1.4%; leuprolide alone, 3.4%); the remaining cause of events (e.g., surgery to bone, pathological bone fracture, spinal cord compression) comprised < 1% of patients in both treatment groups. The 5-year rate (95% CI) of remaining free from a first symptomatic skeletal event was 95.8% (92.9-97.6) for "
+    },
+    "Symptomatic progression recorded": {
+      "decision": "none",
+      "evidence": "Following treatment with enzalutamide monotherapy and leuprolide alone, 117 (33.0%) and 169 (47.2%) patients, respectively, experienced symptomatic progression. Most patients who experienced symptomatic progression initiated a new systemic antineoplastic therapy (monotherapy, 21.7%; leuprolide alone, 32.1%). In contrast, fewer initiated opiates (monotherapy, 9.9%; leuprolide alone, 12.0%) or had a skeletal-related event (monotherapy, 1.4%; leuprolide alone, 3.1%). Notably, the percentage of patients that met any of the 3 individual end points was lower with monotherapy vs leuprolide alone (mon"
+    },
+    "First symptomatic skeletal event recorded": {
+      "decision": "none",
+      "evidence": "Fourteen patients treated with enzalutamide monotherapy (3.9%) and 32 patients treated with leuprolide alone (8.9%) experienced a symptomatic skeletal event. Most of these patients had radiation therapy to bone (monotherapy, 1.4%; leuprolide alone, 3.9%) or opiate use due to bone pain (monotherapy, 1.4%; leuprolide alone, 3.4%); the remaining cause of events (e.g., surgery to bone, pathological bone fracture, spinal cord compression) comprised < 1% of patients in both treatment groups. The 5-year rate (95% CI) of remaining free from a first symptomatic skeletal event was 95.8% (92.9-97.6) for "
+    },
+    "Any subsequent antineoplastic therapy": {
+      "decision": "none",
+      "evidence": "Patients taking ≥1 subsequent antineoplastic therapies, total | 84 (23.7) | 139 (38.8)"
+    },
+    "Subsequent chemotherapy": {
+      "decision": "none",
+      "evidence": "Chemotherapy | 18 (5.1) | 38 (10.6)"
+    },
+    "Subsequent docetaxel": {
+      "decision": "none",
+      "evidence": "Docetaxel | 15 (4.2) | 31 (8.7)"
+    },
+    "Any distant metastasis": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Total | 40 (11.3) | 59 (16.5)"
+    },
+    "Bone-only distant metastasis": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Bone | 25 (7.0) | 29 (8.1)"
+    },
+    "Soft-tissue distant metastasis with or without bone metastasis": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Soft tissue ± boneb | 15 (4.2) | 30 (8.4)"
+    },
+    "Visceral-only soft-tissue distant metastasis": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Visceralc only | 4 (1.1) | 7 (2.0)"
+    },
+    "Nonvisceral-only soft-tissue distant metastasis": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Nonviscerald only | 9 (2.5) | 21 (5.9)"
+    },
+    "Visceral and nonvisceral soft-tissue distant metastasis": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Both visceral and nonvisceral | 2 (0.6) | 2 (0.6)"
+    },
+    "Resumption of any hormonal therapy": {
+      "decision": "none",
+      "evidence": "Following suspension of enzalutamide monotherapy (n = 304) or leuprolide alone (n = 240), 279 (91.8%) and 217 (90.4%) patients, respectively, resumed treatment with hormonal therapy. The 5-year rate (95% CI) of remaining free from resumption of any hormonal therapy was 5.6% (3.3-8.8) for enzalutamide monotherapy and 7.8% (4.4-12.3) for leuprolide alone (Figure 2, D). The median (95% CI) time to resumption of any hormonal therapy was shorter for enzalutamide monotherapy (10.5 months [8.9-11.5]) compared with leuprolide alone (16.8 months [14.3-17.1]). Treatment with enzalutamide monotherapy was"
+    },
+    "Time to resumption of any hormonal therapy after suspension": {
+      "decision": "none",
+      "evidence": "Following suspension of enzalutamide monotherapy (n = 304) or leuprolide alone (n = 240), 279 (91.8%) and 217 (90.4%) patients, respectively, resumed treatment with hormonal therapy. The 5-year rate (95% CI) of remaining free from resumption of any hormonal therapy was 5.6% (3.3-8.8) for enzalutamide monotherapy and 7.8% (4.4-12.3) for leuprolide alone (Figure 2, D). The median (95% CI) time to resumption of any hormonal therapy was shorter for enzalutamide monotherapy (10.5 months [8.9-11.5]) compared with leuprolide alone (16.8 months [14.3-17.1]). Treatment with enzalutamide monotherapy was"
+    }
+  }
+}

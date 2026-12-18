@@ -1,0 +1,110 @@
+{
+  "pmid": "40009381",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Nab-paclitaxel plus carboplatin": {
+      "decision": "arm",
+      "record": "nct01815242",
+      "arm": "Arm B: nab-paclitaxel plus carboplatin",
+      "evidence": "Patients were randomized to 12 weeks of treatment with nab-paclitaxel plus either carboplatin or gemcitabine"
+    },
+    "Nab-paclitaxel plus gemcitabine": {
+      "decision": "arm",
+      "record": "nct01815242",
+      "arm": "Arm A: nab-paclitaxel plus gemcitabine",
+      "evidence": "Patients were randomized to 12 weeks of treatment with nab-paclitaxel plus either carboplatin or gemcitabine"
+    },
+    "nab-paclitaxel plus carboplatin": {
+      "decision": "same-as",
+      "sameAs": "Nab-paclitaxel plus carboplatin",
+      "evidence": "Patients were randomized to 12 weeks of treatment with nab-paclitaxel plus either carboplatin or gemcitabine"
+    },
+    "nab-paclitaxel plus gemcitabine": {
+      "decision": "same-as",
+      "sameAs": "Nab-paclitaxel plus gemcitabine",
+      "evidence": "Patients were randomized to 12 weeks of treatment with nab-paclitaxel plus either carboplatin or gemcitabine"
+    },
+    "TP53 tumor pathogenic variant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53",
+      "evidence": "TP53 tPVs were associated with worse 5-year IDFS compared with TP53 WT (74.0% vs 87.4%; HR, 2.81 [95% CI, 1.02-7.78];  $P = .046$ )"
+    },
+    "TP53 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53",
+      "evidence": "TP53 tPVs were associated with worse 5-year IDFS compared with TP53 WT (74.0% vs 87.4%; HR, 2.81 [95% CI, 1.02-7.78];  $P = .046$ )"
+    },
+    "PIK3CA tumor pathogenic variant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA",
+      "evidence": "There was an indication for a deleterious effect of PIK3CA tPVs; however, the results were not statistically significant  $(n = 22$ ; all: pCR rate,  $18.2\\%$ ; OR, 0.28 [95% CI, 0.07-1.08];  $P = .06$ )."
+    },
+    "BRCA1/2 tPV": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2",
+      "evidence": "Overall, 19 of 42 patients (45.2%) with BRCA1/2 tPV had a pCR, compared with 77 of 224 patients (34.4%) without BRCA1/2 tPV (odds ratio [OR], 1.58 [95% CI, 0.81-3.07]; P = .18)."
+    },
+    "No BRCA1/2 tPV": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2",
+      "evidence": "Overall, 19 of 42 patients (45.2%) with BRCA1/2 tPV had a pCR, compared with 77 of 224 patients (34.4%) without BRCA1/2 tPV (odds ratio [OR], 1.58 [95% CI, 0.81-3.07]; P = .18)."
+    },
+    "BRCA1/2 tPV, carboplatin": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2",
+      "evidence": "The BRCA1/2-tPV carboplatin group had a significantly higher pCR rate (9 of 14 [64.3%]) than all others pooled together (BRCA1/2-tPV gemcitabine and BRCA1/2 WT in both groups; 87 of 252 [34.5%]; OR, 3.41 [95% CI, 1.11-10.50]; P = .02)."
+    },
+    "All others pooled": {
+      "decision": "not-an-arm",
+      "evidence": "The BRCA1/2-tPV carboplatin group had a significantly higher pCR rate (9 of 14 [64.3%]) than all others pooled together (BRCA1/2-tPV gemcitabine and BRCA1/2 WT in both groups; 87 of 252 [34.5%]; OR, 3.41 [95% CI, 1.11-10.50]; P = .02)."
+    },
+    "BRCA1/2 wild type, carboplatin": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2",
+      "evidence": "The BRCA1/2-tPV carboplatin group had a significantly higher pCR rate (9 of 14 [64.3%]) than all others pooled together (BRCA1/2-tPV gemcitabine and BRCA1/2 WT in both groups; 87 of 252 [34.5%]; OR, 3.41 [95% CI, 1.11-10.50]; P = .02). The direct comparison with BRCA1/2-tPV gemcitabine (10 of 28 [35.7%]; OR, 3.24 [95% CI, 0.85-12.36]; P = .08) and BRCA1/2-WT carboplatin (45 of 94 [47.9%]; OR, 1.96 [95% CI, [0.61-6.29]; P = .26)"
+    },
+    "BRCA1/2 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA1/2",
+      "evidence": "The BRCA1/2-tPV and BRCA1/2-WT subgroups showed similar 5-year IDFS rates (77.1% vs 75.4%; unadjusted HR, 0.91 [95% CI, 0.45-1.83]; $P = .78$ )"
+    },
+    "PIK3CA and/or PTEN tPV": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA, PTEN, or both",
+      "evidence": "tPVs in PIK3CA, PTEN, or both were associated with a nonbasal-like PAM50 subtype, compared with TNBCs without these alterations (18 of 32 [56.3%] vs 21 of 232 [9.1%]; $P &lt; .001"
+    },
+    "Without PIK3CA or PTEN tPV": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA, PTEN, or both",
+      "evidence": "tPVs in PIK3CA, PTEN, or both were associated with a nonbasal-like PAM50 subtype, compared with TNBCs without these alterations (18 of 32 [56.3%] vs 21 of 232 [9.1%]; $P &lt; .001"
+    }
+  },
+  "endpoints": {
+    "Tumor pathogenic variant in BRCA1 or BRCA2": {
+      "decision": "none",
+      "evidence": "tumor next-generation sequencing analyses were successful for 266 patients. The 266 patients included in this analysis were female, with a median age of 51 years (range, 26-76 years). A total of 162 patients  $(60.9\\%)$  had a clinical tumor size of  $2\\mathrm{cm}$  or greater, and 70  $(26.3\\%)$  had clinical node-positive disease. BRCA1 and/or BRCA2 tPVs were detected in 42 patients  $(15.8\\%)$ ."
+    },
+    "Tumor pathogenic variant in TP53": {
+      "decision": "none",
+      "evidence": "Among the 266 patients, a high prevalence of TP53 tPVs was observed (233 [87.6%])"
+    },
+    "Non-basal-like PAM50 subtype": {
+      "decision": "none",
+      "evidence": "tPVs in PIK3CA, PTEN, or both were associated with a nonbasal-like PAM50 subtype, compared with TNBCs without these alterations (18 of 32 [56.3%] vs 21 of 232 [9.1%]; $P &lt; .001"
+    },
+    "Age by BRCA1/2 tumor variant status": {
+      "decision": "none",
+      "evidence": "Compared with patients with BRCA1/2 wild type (WT), patients with BRCA1/2 tPV were significantly younger (median age, 46.5 [range, 29-67] vs 53.0 [range, 26-76] years; P = .001) and more often were premenopausal (28 of 42 [66.7%] vs 97 of 224 [43.3%]; P = .02)."
+    }
+  }
+}

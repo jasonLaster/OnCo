@@ -1,0 +1,101 @@
+{
+  "pmid": "32071339",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Control": {
+      "decision": "unsure",
+      "note": "The generic control label spans several experiments. The quoted results do not establish one shared control arm.",
+      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+    },
+    "Control NK92MI/fCD16 cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control NK92MI/fCD16 cells",
+      "evidence": "female NSG mice that were treated with one i.v. injection of  2 times 10^6  NK-CAR1 monomer, NK-CAR1 dimer or control NK92MI/fCD16 cells on day 0 (four mice per group)"
+    },
+    "Control NK92MI/fCD16 cells without CAR": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NK92MI/fCD16 cells without CAR constructs",
+      "evidence": "NK-CAR1 dimer (NK92MI/fCD16/CAR1 dimer) or NK92MI/fCD16 cells without CAR constructs (as a control) were injected i.v. via tail veins two times ( 3times 10^6  cells per mouse on day 0 and  2times 10^6  cells per mouse on day 17, arrows) (five mice per group)"
+    },
+    "NK-CAR1 dimer": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NK-CAR1 dimer",
+      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+    },
+    "NK-CAR1 dimer plus L-ICON": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "dimer ADCC",
+      "evidence": "(CAR1-NK monomer ADCC and dimer ADCC vs. control:  34.5 pm 12.4%  and  49.6 pm 10.0% ,  p = 0.000987  and 0.000047, respectively)"
+    },
+    "NK-CAR1 monomer": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NK-CAR1 monomer",
+      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+    },
+    "NK-CAR1 monomer plus L-ICON": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CAR1-NK monomer ADCC",
+      "evidence": "(CAR1-NK monomer ADCC and dimer ADCC vs. control:  34.5 pm 12.4%  and  49.6 pm 10.0% ,  p = 0.000987  and 0.000047, respectively)"
+    }
+  },
+  "endpoints": {
+    "Direct cytotoxicity against MDA-MB-231 cells": {
+      "decision": "none",
+      "evidence": "exhibited significant direct cytotoxicity (mean  pm  SEM) against MDA-MB-231 cells  (77.7pm 2.2%)  with CAR1 monomer and  85.2pm 3.8%  with dimer) at an E:T ratio of 10:1 as compared to the control NK cells (monomer and dimer vs. control:  p = 0.001841  and 0.001202, respectively)"
+    },
+    "Direct cytotoxicity, dimer versus monomer": {
+      "decision": "none",
+      "evidence": "however, the difference in cytotoxicity between CAR1 dimer and monomer was not statistically significant  (p = 0.6786"
+    },
+    "Cytotoxicity with L-ICON (ADCC) against MDA-MB-231 cells": {
+      "decision": "none",
+      "evidence": "(CAR1-NK monomer ADCC and dimer ADCC vs. control:  34.5 pm 12.4%  and  49.6 pm 10.0% ,  p = 0.000987  and 0.000047, respectively)"
+    },
+    "Cytotoxicity without L-ICON against 4T1 cells": {
+      "decision": "none",
+      "evidence": "(monomer and dimer vs. control:  30.3 pm 4.6%  and  25.6 pm 9.0% ,  p = 0.000045  and 0.001879, respectively)"
+    },
+    "Tumour volume at start of treatment": {
+      "decision": "none",
+      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+    },
+    "Tumour weight at sacrifice": {
+      "decision": "none",
+      "evidence": "tumor weights (0.850 ± 0.087 grams, n = 4, vs. 0.967 ± 0.348 grams, n = 3, p = 0.7210, as compared to control tumor weight 4.550 ± 1.450 grams, n = 2)"
+    },
+    "Tumour volume at day 14, NK-CAR1 dimer versus control": {
+      "decision": "none",
+      "evidence": "TNBC CDX growth was significantly arrested (71.5% and 82.1% reduction on day 14, p = 0.0152 and 0.000148, respectively, as compared to the control tumor volume)"
+    },
+    "Tumour volume at day 14, NK-CAR1 monomer versus control": {
+      "decision": "none",
+      "evidence": "TNBC CDX growth was significantly arrested (71.5% and 82.1% reduction on day 14, p = 0.0152 and 0.000148, respectively, as compared to the control tumor volume)"
+    },
+    "Tumour weight in patient-derived xenograft pilot": {
+      "decision": "none",
+      "evidence": "tumor weight (3.6 ± 0.9 grams of control tumor vs. 0.8 ± 0.3 grams of CAR1 dimer-treated tumor on day 31, p = 0.0235)"
+    },
+    "Tumour volume in repeat patient-derived xenograft experiment, day 22": {
+      "decision": "none",
+      "evidence": "as measure by tumor volume (p < 0.0001, 93.7% reduction as compared to control tumor on day 22 after initiation of treatment) (Fig. 5A). Control mice had to be euthanized on day 22 due to their tumor burden. Tumor weights also showed a significant difference ex vivo (p = 0.0042, NK-CAR1 dimer treated tumors on day 30 vs. control tumors on day 22)"
+    },
+    "Tumour volume reduction at day 14, NK-CAR1 monomer versus control": {
+      "decision": "none",
+      "evidence": "TNBC CDX growth was significantly arrested (71.5% and 82.1% reduction on day 14, p = 0.0152 and 0.000148, respectively, as compared to the control tumor volume)"
+    },
+    "Tumour volume reduction at day 14, NK-CAR1 dimer versus control": {
+      "decision": "none",
+      "evidence": "TNBC CDX growth was significantly arrested (71.5% and 82.1% reduction on day 14, p = 0.0152 and 0.000148, respectively, as compared to the control tumor volume)"
+    },
+    "Tumour volume reduction at day 22 in repeat patient-derived xenograft experiment": {
+      "decision": "none",
+      "evidence": "as measure by tumor volume (p < 0.0001, 93.7% reduction as compared to control tumor on day 22 after initiation of treatment) (Fig. 5A)."
+    }
+  }
+}

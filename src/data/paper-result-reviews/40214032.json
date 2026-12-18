@@ -1,0 +1,84 @@
+{
+  "pmid": "40214032",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Meets the filter": {
+      "decision": "characteristic",
+      "evidence": "Characteristics of the cancers detected and those that would have been missed stratified by PRS, PSA and/or MRI*",
+      "characteristic": "other"
+    },
+    "Does not meet the filter": {
+      "decision": "characteristic",
+      "evidence": "Characteristics of the cancers detected and those that would have been missed stratified by PRS, PSA and/or MRI*",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Biopsy-detected prostate cancer": {
+      "decision": "none",
+      "evidence": "We detected PrCa in 187 (40%) of the 468 participants who underwent biopsy."
+    },
+    "Intermediate or higher-risk prostate cancer": {
+      "decision": "none",
+      "evidence": "Of the 187 cancers detected by biopsy, 103 (55.1%) were Gleason Score ≥7 and classified as ‘Intermediate’ or more advanced, according to NCCN classification (2023); 40 (21.4%) were 'Intermediate Unfavourable’/ ‘High’/ ‘Very High’ risk (by NCCN classification)."
+    },
+    "Unfavorable intermediate, high, or very-high-risk prostate cancer": {
+      "decision": "none",
+      "evidence": "Of the 187 cancers detected by biopsy, 103 (55.1%) were Gleason Score ≥7 and classified as ‘Intermediate’ or more advanced, according to NCCN classification (2023); 40 (21.4%) were 'Intermediate Unfavourable’/ ‘High’/ ‘Very High’ risk (by NCCN classification)."
+    },
+    "Known cancers assessed by hypothetical screening filter: PSA >3 µg/L": {
+      "decision": "none",
+      "evidence": "Characteristics of the cancers detected and those that would have been missed stratified by PRS, PSA and/or MRI*"
+    },
+    "Known cancers assessed by hypothetical screening filter: MRI PI-RADS 3–5": {
+      "decision": "none",
+      "evidence": "Characteristics of the cancers detected and those that would have been missed stratified by PRS, PSA and/or MRI*"
+    },
+    "Known cancers assessed by hypothetical screening filter: Both PSA >3 µg/L and MRI PI-RADS 3–5": {
+      "decision": "none",
+      "evidence": "Characteristics of the cancers detected and those that would have been missed stratified by PRS, PSA and/or MRI*"
+    },
+    "Age at biopsy": {
+      "decision": "none",
+      "evidence": "Age at biopsy, Med (IQR) | 63 | (60, 67) | 64 | (60, 68) | 65 | (60, 69)"
+    },
+    "Serum PSA at biopsy": {
+      "decision": "none",
+      "evidence": "PSA, Med (IQR) | 1.4 | (0.9, 2.3) | 2.1 | (1.3, 4.2) | 3.1 | (1.8, 6.3)"
+    },
+    "Polygenic risk score percentile": {
+      "decision": "none",
+      "evidence": "PRS centile, Med (IQR) | 95 | (92, 98) | 95 | (93, 99) | 96 | (93, 99)"
+    },
+    "Sepsis requiring hospital admission after biopsy": {
+      "decision": "canonical",
+      "evidence": "One (0.2%) participant had sepsis post-biopsy and required hospitalisation for intravenous antibiotics.",
+      "canonical": "adverse-event-term"
+    },
+    "Urine infection treated with oral antibiotics": {
+      "decision": "canonical",
+      "evidence": "Two participants (0.4%) had a urine infection <7 days post-biopsy that required oral antibiotics.",
+      "canonical": "adverse-event-term"
+    },
+    "Temporary catheterization immediately after biopsy": {
+      "decision": "none",
+      "evidence": "One participant (0.2%) required temporary catheterisation immediately post-biopsy (Table S12)."
+    },
+    "Histopathology at transperineal prostate biopsy": {
+      "decision": "none",
+      "evidence": "Of the 187 cancers detected by biopsy, 103 (55.1%) were Gleason Score ≥7 and classified as ‘Intermediate’ or more advanced, according to NCCN classification (2023); 40 (21.4%) were 'Intermediate Unfavourable’/ ‘High’/ ‘Very High’ risk (by NCCN classification)."
+    },
+    "Any prostate cancer": {
+      "decision": "none",
+      "evidence": "Any cancer"
+    },
+    "Clinically significant prostate cancer": {
+      "decision": "none",
+      "evidence": "Clin. Sig. cancer (Gleason grade 4)"
+    },
+    "Modeled overdiagnosis among screen-detected cancers": {
+      "decision": "none",
+      "evidence": "If using a PSA threshold of >3.0ug/L only, 12 (17.2%) (range 7.0-21.0%) would be “overdiagnosed” and if using PI-RADS ≥3 lesion only, 15.6% (range 4.0-25.0%) would be “overdiagnosed” (Tables S8-S10)."
+    }
+  }
+}

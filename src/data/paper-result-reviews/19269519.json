@@ -1,0 +1,157 @@
+{
+  "pmid": "19269519",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "All randomised": {
+      "decision": "not-an-arm",
+      "evidence": "At the time of analysis, which included all participants"
+    },
+    "Preoperative radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "short-course preoperative radiotherapy",
+      "evidence": "to short-course preoperative radiotherapy (25 Gy in five fractions; n=674)"
+    },
+    "Selective postoperative chemoradiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "initial surgery with selective postoperative chemoradiotherapy",
+      "evidence": "or to initial surgery with selective postoperative chemoradiotherapy"
+    },
+    "Radiotherapy plus surgery": {
+      "decision": "not-an-arm",
+      "evidence": "Trial recruitment 1987-93 (before total mesorectal excision) Subtotal | 124/977 | 270/982 | 0.46 (0.38-0.56)"
+    },
+    "Surgery": {
+      "decision": "not-an-arm",
+      "evidence": "Trial recruitment 1987-93 (before total mesorectal excision) Subtotal | 124/977 | 270/982 | 0.46 (0.38-0.56)"
+    }
+  },
+  "endpoints": {
+    "Absolute difference in 3-year local recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The time to local recurrence was defined as the time from randomisation to a confirmed local recurrence."
+    },
+    "Absolute difference in 3-year disease-free survival": {
+      "decision": "canonical",
+      "canonical": "dfs",
+      "evidence": "Disease-free survival was defined as the time from randomisation to confirmed local recurrence, distant metastases, or death due to disease or treatment, whichever occurred first."
+    },
+    "Disease-related death": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Disease-related death | 89 (13%) | 102 (15%)"
+    },
+    "How local recurrence was confirmed": {
+      "decision": "none",
+      "evidence": "Local recurrence criteria ⏎  | Intraluminal tumour ⏎  |  | Positive biopsy | 2 | 23 | .. ⏎  |  | No biopsy | 0 | 2 | .. ⏎  | Not intraluminal tumour ⏎  |  | Positive imaging | 15 | 25 | .. ⏎  |  | Positive biopsy | 4 | 18 | .. ⏎  |  | Eq imaging, CEA+ve, M0 | 3 | 2 | .. ⏎  |  | Missing data | 3 | 2 | .. ⏎ Local recurrence (total) | 27 (4%) | 72 (11%)"
+    },
+    "Operative mortality within 30 days": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Operative mortality ⏎  | 30 day | 12 (2%) | 15 (2%)"
+    },
+    "Operative mortality within 60 days": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "60 day | 17 (3%) | 20 (3%)"
+    },
+    "Clinical anastomotic leak after anterior resection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Clinical anastomotic leak (anterior resection only) ⏎  | Yes | 32 (9%) | 26 (7%)"
+    },
+    "Clinical anastomotic leak at 1 month": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In patients who had an anterior resection, the clinical anastomotic leak rates at 1 month were similar in both groups (preoperative radiotherapy: 9% [95% CI 6–12], selective postoperative chemoradiotherapy: 7% [4–9])."
+    },
+    "Non-healing perineum after abdominoperineal excision": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "However, in patients who had an abdominoperineal excision, more of those in the preoperative than in the selective postoperative group were reported as having a non-healing perineum (70/202 [35%] vs 44/202 [22%])."
+    },
+    "30-day postoperative mortality": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "The 30-day postoperative mortality rate was 2% (95% CI 1–3) in both groups."
+    },
+    "Defunctioning stoma after anterior resection": {
+      "decision": "none",
+      "evidence": "Of the 792 patients who had an anterior resection, 317 (83%) in the preoperative radiotherapy group and 318 (78%) in the selective postoperative chemoradiotherapy group were reported as having a defunctioning stoma."
+    },
+    "Received preoperative radiotherapy": {
+      "decision": "none",
+      "evidence": "628 patients (98% of the 642 patients with available data) received preoperative radiotherapy (figure 1)."
+    },
+    "Surgery within 7 days of radiotherapy": {
+      "decision": "none",
+      "evidence": "The median time from the end of radiotherapy to surgery was 4 days (IQR 3–6), and 524 (91% of the 578 patients with available surgery and radiotherapy data) had their surgery within 7 days of radiotherapy."
+    },
+    "Surgical resection": {
+      "decision": "none",
+      "evidence": "Surgical resection was done in 1237 patients (97% of the 1274 patients with data available; figure 1)"
+    },
+    "Total mesorectal excision recorded by the surgeon": {
+      "decision": "none",
+      "evidence": "Surgical resection was done in 1237 patients (97% of the 1274 patients with data available; figure 1), and 1143 (92%) of these resections were recorded as total mesorectal excision by the operating surgeon."
+    },
+    "Time from randomisation to surgery": {
+      "decision": "none",
+      "evidence": "The median time from randomisation to surgery was 27 days (IQR 21–33) in the preoperative radiotherapy group and 19 days (IQR 12–26) in the selective postoperative chemoradiotherapy group."
+    },
+    "Time from end of radiotherapy to surgery": {
+      "decision": "none",
+      "evidence": "The median time from the end of radiotherapy to surgery was 4 days (IQR 3–6)"
+    },
+    "Time from surgery to start of chemoradiotherapy": {
+      "decision": "none",
+      "evidence": "The median time from surgery to start of chemoradiotherapy was 57 days (IQR 43–72)."
+    },
+    "Treatment after surgery with an involved margin": {
+      "decision": "none",
+      "evidence": "Of the 646 patients allocated to receive selective postoperative chemoradiotherapy and who had a resection, 77 (12%) had involvement of the circumferential resection margin. Of these 77 patients, 53 (69%) received chemoradiotherapy, seven (9%) received radiotherapy only, 15 (19%) had no radiotherapy, and two had no treatment data."
+    },
+    "Treatment after surgery with an uninvolved margin": {
+      "decision": "none",
+      "evidence": "Of those who had a negative circumferential resection margin, 494 (91%) had no radiotherapy, 15 (3%) received chemoradiotherapy, and four (1%) received radiotherapy only. Treatment data were not available for the remaining 28 (6%) patients."
+    },
+    "Adjuvant chemotherapy given": {
+      "decision": "none",
+      "evidence": "Adjuvant chemotherapy was given to 235 of 585 (40%) patients in the preoperative radiotherapy group and 274 of 609 (45%) in the selective postoperative chemoradiotherapy group."
+    },
+    "Adjuvant chemotherapy given, stage II": {
+      "decision": "none",
+      "evidence": "Adjuvant chemotherapy was given to 28 (18%) and 37 (18%) of patients with stage II disease, and 201 (84%) and 232 (87%) of those with stage III disease in the preoperative radiotherapy and selective postoperative chemoradiotherapy groups, respectively."
+    },
+    "Adjuvant chemotherapy given, stage III": {
+      "decision": "none",
+      "evidence": "Adjuvant chemotherapy was given to 28 (18%) and 37 (18%) of patients with stage II disease, and 201 (84%) and 232 (87%) of those with stage III disease in the preoperative radiotherapy and selective postoperative chemoradiotherapy groups, respectively."
+    },
+    "Adjuvant chemotherapy by the monthly regimen": {
+      "decision": "none",
+      "evidence": "138 (27%) received the monthly regimen (64/235 [27%] in the preoperative radiotherapy group, 74/274 [27%] in the selective postoperative chemoradiotherapy group), and 320 (63%) received the weekly regimen (144/235 [62%] vs 176/274 [64%]). The remaining 51 (10%) patients received a variety of other adjuvant regimens."
+    },
+    "Adjuvant chemotherapy by the weekly regimen": {
+      "decision": "none",
+      "evidence": "138 (27%) received the monthly regimen (64/235 [27%] in the preoperative radiotherapy group, 74/274 [27%] in the selective postoperative chemoradiotherapy group), and 320 (63%) received the weekly regimen (144/235 [62%] vs 176/274 [64%]). The remaining 51 (10%) patients received a variety of other adjuvant regimens."
+    },
+    "Circumferential resection margin involved": {
+      "decision": "none",
+      "evidence": "Circumferential resection margin* ⏎  | Involved | 57 (10%) | 77 (12%)"
+    },
+    "Ten or more lymph nodes in the specimen": {
+      "decision": "none",
+      "evidence": "Number of lymph nodes† ⏎  | ≥10 | 340 (57%) | 426 (68%)"
+    },
+    "Pathological TNM stage": {
+      "decision": "none",
+      "evidence": "TNM stage‡ ⏎  | I | 183 (31%) | 140 (22%) ⏎  | II | 169 (28%) | 215 (34%) ⏎  | III | 239 (40%) | 269 (43%) ⏎  | IV | 5 (1%) | 5 (1%) ⏎  | Missing | 24 | 17"
+    },
+    "Type of surgery": {
+      "decision": "none",
+      "evidence": "Type of surgery ⏎  | Anterior resection | 383 (61%) | 409 (63%) ⏎  | Abdominoperineal excision | 202 (32%) | 202 (31%) ⏎  | Hartmann's | 21 (3%) | 20 (3%) ⏎  | Other | 14 (2%) | 15 (2%) ⏎  | None | 5 (1%) | 3 (1%) ⏎  | Missing | 49 | 27"
+    }
+  }
+}

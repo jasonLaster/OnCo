@@ -1,0 +1,111 @@
+{
+  "pmid": "34580291",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Inflamed": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "spatial immunophenotype",
+      "evidence": "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9)"
+    },
+    "Excluded": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "spatial immunophenotype",
+      "evidence": "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9)"
+    },
+    "Ignored": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "spatial immunophenotype",
+      "evidence": "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9)"
+    },
+    "Excluded or ignored phenotype": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "spatial immunophenotype",
+      "evidence": "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9)"
+    },
+    "Excluded phenotype": {
+      "decision": "same-as",
+      "sameAs": "Excluded",
+      "evidence": "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9)"
+    },
+    "Ignored phenotype": {
+      "decision": "same-as",
+      "sameAs": "Ignored",
+      "evidence": "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9)"
+    },
+    "Classifier agrees with staining": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "which resulted in correct assignment of spatial phenotypes in 81% of primary TNBC"
+    },
+    "Excluded or ignored phenotype: nonresponders": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "nonresponder patients showed enrichment for the excluded and ignored phenotypes (90% of cases), whereas in anti-PD1-responders the inflamed phenotype was enriched (60% of cases, Chi-square,  $p = 0.007$  Fig.2g)"
+    },
+    "Inflamed phenotype: responders": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "nonresponder patients showed enrichment for the excluded and ignored phenotypes (90% of cases), whereas in anti-PD1-responders the inflamed phenotype was enriched (60% of cases, Chi-square,  $p = 0.007$  Fig.2g)"
+    },
+    "Inflamed phenotype": {
+      "decision": "same-as",
+      "sameAs": "Inflamed",
+      "evidence": "Tumors with an inflamed phenotype had the best prognosis (10-year OS: 80%), excluded phenotypes intermediate (10-year OS: 60%, HR:1.45, 95% CI: 0.84--3.3), and ignored phenotypes the worst prognosis (10-year OS: 40%; HR:3, 95% CI: 1.5--5.9)"
+    }
+  },
+  "endpoints": {
+    "Progressive disease on anti-PD1 by excluded gene-set expression": {
+      "decision": "none",
+      "evidence": "Expression of the excluded gene-set was significantly higher in nonresponding (progressive disease (PD) patients) patients (odds-ratio (OR): 3.5; CI: 1.2-11.9)"
+    },
+    "Response to anti-PD1 (CR, PR or stable disease over 24 weeks) by inflamed gene-set expression": {
+      "decision": "none",
+      "evidence": "Responders (CR, PR, SD > 24 weeks) and nonresponders (PD) were separated using the pROC package in R.",
+      "note": "The study response composite includes prolonged stable disease."
+    },
+    "Clinical response to anti-PD1 (PR, CR or stable disease)": {
+      "decision": "none",
+      "evidence": "Responders (CR, PR, SD > 24 weeks) and nonresponders (PD) were separated using the pROC package in R.",
+      "note": "The study response composite includes prolonged stable disease."
+    },
+    "Correct assignment of CD8 staining phenotype by the gene classifier": {
+      "decision": "none",
+      "evidence": "which resulted in correct assignment of spatial phenotypes in 81% of primary TNBC"
+    },
+    "Anti-PD1 response and non-response by classifier phenotype": {
+      "decision": "none",
+      "evidence": "Table 3 Clinical validation of gene classifier. Gene classifier (as described in Results section and Fig. 2a) was tested for prediction of response to anti-PD1 treatment. PPV positive predictive value, NPV negative predictive value.\n\n| Spatial immunophenotype (gene-classifier) | | | | |\n| --- | --- | --- | --- | --- |\n| | | Excl & Ign | Infl | Total |\n| Anti-PD1 treatment | Nonresponder | 35 | 4 | 39 |\n| | Responder | 4 | 6 | 10 |\n| | Total | 39 | 10 | 49 |\n| | NPV | 0.9 | | |\n| | PPV | 0.6 |"
+    },
+    "Dominant spatial phenotype by response to anti-PD1": {
+      "decision": "none",
+      "evidence": "nonresponder patients showed enrichment for the excluded and ignored phenotypes (90% of cases), whereas in anti-PD1-responders the inflamed phenotype was enriched (60% of cases, Chi-square,  $p = 0.007$  Fig.2g)"
+    },
+    "Survival by assigned spatial phenotype": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "In line, patients with the excluded and ignored phenotypes had shortened OS when compared to the inflamed phenotype (log-rank, $p = 0.05$ Fig.2h)"
+    },
+    "Prognosis by classifier gene-set (outcome as stated: prognosis)": {
+      "decision": "unsure",
+      "note": "This excerpt reports prognosis without specifying the survival outcome.",
+      "evidence": "Assessment of the entire gene-sets of the excluded and ignored phenotypes were associated with poor prognosis (excluded: $\\mathrm{HR} = 1.8$ , CI: 1.2-2.7; ignored: $\\mathrm{HR} = 1.6$ , CI: 1.1-2.4), whereas the gene-set of the inflamed phenotype was associated with good prognosis $(\\mathrm{HR} = 0.62$ , CI: 0.45-0.86)"
+    },
+    "Spatial phenotype frequency in metastatic versus primary TNBC": {
+      "decision": "none",
+      "evidence": "We observed significantly higher frequencies of the excluded (41%) and ignored phenotypes (37%), and decreased frequencies of the inflamed (21%) phenotypes when metastasized TNBC was compared to primary TNBC."
+    },
+    "CD8 immunohistochemistry spatial phenotype": {
+      "decision": "none",
+      "evidence": "Table 1 Performance of gene classifier in primary TNBC. Gene classifier (as described in Results section and Fig. 2a) was tested for correct assignment of spatial immunophenotypes in primary TNBC (Cohort A, n = 43). | | | | | | |\n| --- | --- | --- | --- | --- | --- | --- |\n| | Spatial immunophenotype (gene-classifier) | | | | | |\n| | | Excl | Ign | Infl | total | Sensitivity |\n| CD8 stainings | Excl | 18 | 0 | 0 | 18 | 1.0 |\n| | Ign | 4 | 5 | 0 | 9 | 0.56 |\n| | Infl | 3 | 0 | 12 | 15 | 0.8 |\n| | Total | 25 | 5 | 12 | 43 | |\n| | Specificity | 0.72 | 1.0 | 1.0 |"
+    },
+    "Clinical response to anti-PD1 (responder versus nonresponder)": {
+      "decision": "none",
+      "evidence": "Responders (CR, PR, SD > 24 weeks) and nonresponders (PD) were separated using the pROC package in R.",
+      "note": "The study response composite includes prolonged stable disease."
+    }
+  }
+}

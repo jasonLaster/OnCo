@@ -1,0 +1,136 @@
+{
+  "pmid": "25601342",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "60 Gy": {
+      "decision": "not-an-arm",
+      "note": "Each label is a margin of the two-by-two design.",
+      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+    },
+    "74 Gy": {
+      "decision": "not-an-arm",
+      "note": "Each label is a margin of the two-by-two design.",
+      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+    },
+    "Cetuximab": {
+      "decision": "not-an-arm",
+      "note": "Each label is a margin of the two-by-two design.",
+      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+    },
+    "No cetuximab": {
+      "decision": "not-an-arm",
+      "note": "Each label is a margin of the two-by-two design.",
+      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+    },
+    "60 Gy plus cetuximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "60 Gy plus cetuximab",
+      "evidence": "We randomly assigned (1:1:1:1) eligible patients to one of four treatment groups: 60 Gy versus 74 Gy with concurrent and consolidation chemotherapy, with or without cetuximab."
+    },
+    "60 Gy without cetuximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "60 Gy without cetuximab",
+      "evidence": "We randomly assigned (1:1:1:1) eligible patients to one of four treatment groups: 60 Gy versus 74 Gy with concurrent and consolidation chemotherapy, with or without cetuximab."
+    },
+    "74 Gy plus cetuximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "74 Gy plus cetuximab",
+      "evidence": "We randomly assigned (1:1:1:1) eligible patients to one of four treatment groups: 60 Gy versus 74 Gy with concurrent and consolidation chemotherapy, with or without cetuximab."
+    },
+    "74 Gy without cetuximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "74 Gy without cetuximab",
+      "evidence": "We randomly assigned (1:1:1:1) eligible patients to one of four treatment groups: 60 Gy versus 74 Gy with concurrent and consolidation chemotherapy, with or without cetuximab."
+    },
+    "Zubrod performance status 1": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nZubrod PS 0 (RL) vs. 1 151/240 106/167 1.14 (0.89, 1.47) 0.3045"
+    },
+    "Zubrod performance status 0": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nZubrod PS 0 (RL) vs. 1 151/240 106/167 1.14 (0.89, 1.47) 0.3045"
+    },
+    "PET staging performed": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nPET Staging No (RL) vs. Yes 30/39 227/368 0.77 (0.52, 1.13) 0.1766"
+    },
+    "PET staging not performed": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nPET Staging No (RL) vs. Yes 30/39 227/368 0.77 (0.52, 1.13) 0.1766"
+    },
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nGender Male (RL) vs. Female 153/240 104/167 0.97 (0.74, 1.26) 0.7975"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nGender Male (RL) vs. Female 153/240 104/167 0.97 (0.74, 1.26) 0.7975"
+    },
+    "Squamous histology": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHistology Non-squamous (RL) vs. Squamous 146/228 111/179 1.01 (0.78, 1.31) 0.9380"
+    },
+    "Nonsquamous histology": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHistology Non-squamous (RL) vs. Squamous 146/228 111/179 1.01 (0.78, 1.31) 0.9380"
+    },
+    "Former heavy or current smoker": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nFormer heavy/current smoker vs. 206/328 1.14 (0.80, 1.63) 0.4617"
+    },
+    "Nonsmoker or former light smoker": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nFormer heavy/current smoker vs. 206/328 1.14 (0.80, 1.63) 0.4617"
+    },
+    "Unknown smoking history": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nUnknown 12/19 1.44 (0.74, 2.80) 0.2776"
+    }
+  },
+  "endpoints": {
+    "Local failure": {
+      "decision": "unsure",
+      "note": "The available text specifies the analysis method but does not settle whether local failure includes persistent disease.",
+      "evidence": "We used the cumulative incidence method20 to estimate local failure and distant metastasis rates, which were compared with the Gray’s test,"
+    },
+    "Protocol non-compliance with radiotherapy": {
+      "decision": "none",
+      "evidence": "Rates of protocol non-compliance with radiation therapy were greater in the high-dose group than in the standard-dose group (54 [26%] of 207 patients vs 37 [17%] of 217 patients; p=0·02)"
+    },
+    "Grade 3 or higher toxic effects": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "We noted no difference in severe (grade ≥3) toxic effects between the radiation therapy dose groups (165 [76%] of 217 patients in the standard-dose group and 163 [79%] of 207 in the high-dose group); by contrast, 205 (86%) of 237 patients in the cetuximab group had severe toxic effects versus 160 (70%) of 228 in the no-cetuximab group (p<0·0001; appendix p 14–26)."
+    },
+    "Treatment-related death": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Notably, eight treatment-related deaths arose in the high-dose group versus three in the standard-dose group, and ten patients in the cetuximab group died because of treatment-related deaths versus five deaths in the no-cetuximab group (appendix p 27)."
+    },
+    "Grade 3 or higher radiation oesophagitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "As expected, grade 3 or worse radiation oesophagitis was more common in the high-dose group (43 [21%] of 207 vs 16 [7%] of 217; p<0·0001)."
+    },
+    "Grade 3 or higher radiation pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rates of grade 3 or higher radiation pneumonitis were similar between groups, arising in 15 (7%) of 217 patients in the standard-dose and nine (4%) of 207 patients in the high-dose group (p=0·25)."
+    }
+  }
+}

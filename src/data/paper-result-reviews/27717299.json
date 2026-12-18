@@ -1,0 +1,30 @@
+{
+  "pmid": "27717299",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Niraparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "niraparib",
+      "evidence": "randomly assigned in a 2:1 ratio to receive niraparib (300 mg) or placebo once daily."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "randomly assigned in a 2:1 ratio to receive niraparib (300 mg) or placebo once daily."
+    }
+  },
+  "endpoints": {
+    "Thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3 or 4 adverse events that were reported in the niraparib group were thrombocytopenia (in 33.8%)"
+    },
+    "Anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3 or 4 adverse events that were reported in the niraparib group were thrombocytopenia (in 33.8%), anemia (in 25.3%)"
+    }
+  }
+}

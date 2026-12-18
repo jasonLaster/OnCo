@@ -1,0 +1,49 @@
+{
+  "pmid": "34253579",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Higher clinical TNM stage": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "Higher clinical TNM stage was independently associated with shorter EFS (aHR: 4.48, 95% CI: 1.56–12.90, P = 0.0055)"
+    },
+    "PD-L1 positive by IHC": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1",
+      "evidence": "among tumors from these 105 patients was 25.7% (27/105)."
+    },
+    "PD-L1-positive tumor cells found": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1",
+      "evidence": "among the 102 tumor biospecimens subject to mIF, PD-L1-positive tumor cells were found in 46 samples (45%)."
+    }
+  },
+  "endpoints": {
+    "PD-L1 positivity by immunohistochemistry (immune cell staining 1% or more)": {
+      "decision": "none",
+      "evidence": "among tumors from these 105 patients was 25.7% (27/105)."
+    },
+    "PD-L1-positive tumor cells by multiplex immunofluorescence": {
+      "decision": "none",
+      "evidence": "among the 102 tumor biospecimens subject to mIF, PD-L1-positive tumor cells were found in 46 samples (45%)."
+    },
+    "Pretreatment TCR clonality by pathologic response": {
+      "decision": "none",
+      "evidence": "following NAT had tumors with higher TCR clonality at baseline (median TCR clonality: 0.20, range: 0.06-0.24) compared with those who did not (median TCR clonality: 0.10, range: 0.03-0.23,  $P = 0.03$ ; Fig. 1A)."
+    },
+    "Pretreatment CD3+:CD68+ cell ratio by pathologic response": {
+      "decision": "none",
+      "evidence": "higher CD3⁺:CD68⁺ ratio (median = 14.70 vs. 8.20, P = 0.0128)"
+    },
+    "Pretreatment distance from tumor cells to T cells by pathologic response": {
+      "decision": "none",
+      "evidence": "closer spatial proximity of T cells to tumor cells (median = 19.26 vs. 21.94 μm, P = 0.0169)"
+    },
+    "Neoadjuvant therapy received": {
+      "decision": "none",
+      "evidence": "|  Neoadjuvant therapy received |   |\n|  AC-paclitaxel | 68 (64.76)  |\n|  AC-paclitaxel-carboplatin | 7 (6.67)  |\n|  AC-paclitaxel-carboplatin-gemcitabine | 1 (0.95)  |\n|  AC-paclitaxel-carboplatin-panitumumab | 6 (5.71)  |\n|  AC-paclitaxel-enzalutamide | 8 (7.62)  |\n|  AC-nab-paclitaxel-atezolizumab | 9 (8.57)  |\n|  AC-liposomal doxorubicin-bevacizumab-temsirolimus/everolimus | 6 (5.71)  |"
+    }
+  }
+}

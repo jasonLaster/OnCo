@@ -1,0 +1,27 @@
+{
+  "pmid": "33271092",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Low risk (T1 to T3, N1)": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "lower-risk groups (defined as T1-3 N1 disease) and higher-risk groups (T4 and/or N2) define two populations with a different prognosis"
+    },
+    "High risk (T4, N2 or both)": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "lower-risk groups (defined as T1-3 N1 disease) and higher-risk groups (T4 and/or N2) define two populations with a different prognosis"
+    }
+  },
+  "endpoints": {
+    "Received all planned treatment": {
+      "decision": "none",
+      "evidence": "The percentage of patients who received all number of planned therapy was lower in the six-month therapy group (4,367 [68%] of 6,410 patients; median 24 weeks) than that in the three-month therapy group (5,681 [89%] of 6,356 patients; median 12 weeks)."
+    },
+    "Neurotoxicity of grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Neurotoxicity of grade 2 or higher per NCI-CTC, during active therapy and in the month after cessation of treatment, was substantially lower in the three-month therapy group (752 [16·0%] of 4,696 patients) than that in six-month therapy group (2,063 [44·5%] of 4,637 patients)."
+    }
+  }
+}

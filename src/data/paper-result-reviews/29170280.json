@@ -1,0 +1,80 @@
+{
+  "pmid": "29170280",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Erythromycin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "erythromycin",
+      "evidence": "After oral gavage of the Fusobacterium-harboring PDX COCA36, with erythromycin, we observed a slight decrease in tumor volume compared with mice treated with the vehicle control. However, erythromycin did not significantly affect the trajectory of tumor growth (P = 0.073) (fig. S13B), Fusobacterium tumor load (P = 0.98) (fig. S13C), or tumor cell proliferation (P = 0.3) (fig. S13D)."
+    },
+    "Metronidazole": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "metronidazole",
+      "evidence": "Finally, oral administration of metronidazole to mice bearing Fusobacterium-positive PDXs resulted in a statistically significant decrease in the trajectory of tumor growth, compared with PDXs in mice treated with vehicle (P = 0.0005) (Fig. 4A)."
+    },
+    "Vehicle": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "vehicle",
+      "evidence": "Finally, oral administration of metronidazole to mice bearing Fusobacterium-positive PDXs resulted in a statistically significant decrease in the trajectory of tumor growth, compared with PDXs in mice treated with vehicle (P = 0.0005) (Fig. 4A)."
+    },
+    "Culture-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fusobacterium",
+      "evidence": "All five Fusobacterium–culture positive tumors resulted in successful xenografts (fig. S8), one of four qPCR-positive but culture-negative tumors gave rise to a successful xenograft, and none of the four Fusobacterium-negative tumors generated successful xenografts (P = 0.003)."
+    },
+    "qPCR-positive, culture-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fusobacterium",
+      "evidence": "All five Fusobacterium–culture positive tumors resulted in successful xenografts (fig. S8), one of four qPCR-positive but culture-negative tumors gave rise to a successful xenograft, and none of the four Fusobacterium-negative tumors generated successful xenografts (P = 0.003)."
+    },
+    "Fusobacterium-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fusobacterium",
+      "evidence": "All five Fusobacterium–culture positive tumors resulted in successful xenografts (fig. S8), one of four qPCR-positive but culture-negative tumors gave rise to a successful xenograft, and none of the four Fusobacterium-negative tumors generated successful xenografts (P = 0.003)."
+    },
+    "Caecum or ascending colon": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Patients with cancer of the cecum and ascending colon exhibited worse overall survival than patients with non-cecum ascending colon cancer (P = 0.01) (fig. S5C)."
+    },
+    "Other colon sites": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Patients with cancer of the cecum and ascending colon exhibited worse overall survival than patients with non-cecum ascending colon cancer (P = 0.01) (fig. S5C)."
+    },
+    "Higher load": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fusobacterium load",
+      "evidence": "Among patients with cecum and ascending colon tumors, we observed poorer overall survival in correlation with tumor Fusobacterium load (fig. S5D), (P = 0.004)."
+    },
+    "Lower load": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fusobacterium load",
+      "evidence": "Among patients with cecum and ascending colon tumors, we observed poorer overall survival in correlation with tumor Fusobacterium load (fig. S5D), (P = 0.004)."
+    },
+    "Colorectal liver metastases": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "This analysis demonstrated that Fusobacterium is rare in primary liver carcinomas and that the relative abundance of Fusobacterium is significantly enriched in liver metastases arising from colorectal cancers compared with primary liver cancers (P = 0.008) (Fig. 1E)."
+    },
+    "Primary liver cancers": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "This analysis demonstrated that Fusobacterium is rare in primary liver carcinomas and that the relative abundance of Fusobacterium is significantly enriched in liver metastases arising from colorectal cancers compared with primary liver cancers (P = 0.008) (Fig. 1E)."
+    }
+  },
+  "endpoints": {
+    "Tumour growth trajectory": {
+      "decision": "none",
+      "evidence": "Finally, oral administration of metronidazole to mice bearing Fusobacterium-positive PDXs resulted in a statistically significant decrease in the trajectory of tumor growth, compared with PDXs in mice treated with vehicle (P = 0.0005) (Fig. 4A)."
+    }
+  }
+}

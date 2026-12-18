@@ -1,0 +1,90 @@
+{
+  "pmid": "35086949",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Early-stage breast cancer": {
+      "decision": "characteristic",
+      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45^{+} ESBC: 2.2×10^{9} cells/L, vs mTNBC: 1.2×10^{9} cells/L, p<0.001)",
+      "characteristic": "stage"
+    },
+    "Metastatic TNBC": {
+      "decision": "characteristic",
+      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45^{+} ESBC: 2.2×10^{9} cells/L, vs mTNBC: 1.2×10^{9} cells/L, p<0.001)",
+      "characteristic": "stage"
+    },
+    "Tumor-enriched clones": {
+      "decision": "characteristic",
+      "evidence": "(average TCR molecules per clone at week 7, tumor-enriched: 8.8, tumor-present: 1.8, tumor-absent: 0.39)",
+      "characteristic": "biomarker",
+      "biomarker": "T-cell clonal status in the tumor"
+    },
+    "Tumor-present clones": {
+      "decision": "characteristic",
+      "evidence": "(average TCR molecules per clone at week 7, tumor-enriched: 8.8, tumor-present: 1.8, tumor-absent: 0.39)",
+      "characteristic": "biomarker",
+      "biomarker": "T-cell clonal status in the tumor"
+    },
+    "Tumor-absent clones": {
+      "decision": "characteristic",
+      "evidence": "(average TCR molecules per clone at week 7, tumor-enriched: 8.8, tumor-present: 1.8, tumor-absent: 0.39)",
+      "characteristic": "biomarker",
+      "biomarker": "T-cell clonal status in the tumor"
+    }
+  },
+  "endpoints": {
+    "Treated for at least 6 weeks without dose discontinuation (trial safety endpoint)": {
+      "decision": "none",
+      "evidence": "This trial met its safety endpoint of at least 6 weeks of treatment without dose discontinuation in 100% of patients in the capecitabine arm (14/14) and 87% (13/15) of patients in the paclitaxel arm."
+    },
+    "Detection of T-cell clones that were undetectable at baseline (novel clone emergence)": {
+      "decision": "none",
+      "evidence": "|  P-Cape (reference ddAC) | 0.292 | 0.286 - 0.299  |"
+    },
+    "Share of tumor clones detected in peripheral blood, by direction of change in tumor": {
+      "decision": "none",
+      "evidence": "Expanding T-cell clones were more likely to be detected in the peripheral blood, when compared with those that contracted (expanding:  $80\\%$ ; contracting:  $43\\%$ )."
+    },
+    "Change in circulating CD3+ T cells during treatment": {
+      "decision": "none",
+      "evidence": "We observed similar declines in CD3^{+} T cells over time whether patients received pembrolizumab with capecitabine or paclitaxel (average CD3^{+} T-cell fold change capecitabine: -0.42, paclitaxel: -0.56, p=0.80, t-test)."
+    },
+    "Change in circulating CD3+ T cells during dose-dense doxorubicin and cyclophosphamide": {
+      "decision": "none",
+      "evidence": "By comparison, patients in the ESBC cohort treated with ddAC experienced a greater loss of CD3^{+} T cells (average fold change: -1.21)."
+    },
+    "Baseline CD45+ lymphocyte count": {
+      "decision": "none",
+      "evidence": "Patients with mTNBC had fewer lymphocytes than patients with ESBC (CD45^{+} ESBC: 2.2×10^{9} cells/L, vs mTNBC: 1.2×10^{9} cells/L, p<0.001)"
+    },
+    "Baseline T-cell richness": {
+      "decision": "none",
+      "evidence": "The two cohorts exhibited similar mean T-cell richness (ESBC: 4626 unique rearrangements per 5260 TCR molecules, mTNBC: 4440 unique rearrangements per 5260 TCR molecules, p=0.40, t-test) and clonality (ESBC: 0.055, mTNBC: 0.055, p=0.98, t-test)"
+    },
+    "Baseline T-cell clonality": {
+      "decision": "none",
+      "evidence": "The two cohorts exhibited similar mean T-cell richness (ESBC: 4626 unique rearrangements per 5260 TCR molecules, mTNBC: 4440 unique rearrangements per 5260 TCR molecules, p=0.40, t-test) and clonality (ESBC: 0.055, mTNBC: 0.055, p=0.98, t-test)"
+    },
+    "Tumor-enriched T-cell clones among tumor-present clones": {
+      "decision": "none",
+      "evidence": "We identified 1914 tumor-enriched clones among the 19 patients (average per patient: 101, range: 0-469) out of 145,534 tumor-present T-cell clones"
+    },
+    "Blood abundance of T-cell clones by tumor status": {
+      "decision": "none",
+      "evidence": "(average TCR molecules per clone at week 7, tumor-enriched: 8.8, tumor-present: 1.8, tumor-absent: 0.39)"
+    },
+    "Expanding T-cell clones still detectable at later time periods": {
+      "decision": "none",
+      "evidence": "The expanding clones identified during each treatment were durable and detectable at later time periods (capecitabine: 85%, paclitaxel: 83%; ddAC: 80%)."
+    },
+    "Best response by RECIST 1.1, pembrolizumab with capecitabine": {
+      "decision": "canonical",
+      "evidence": "in the capecitabine arm, overall response rate (ORR) by response evaluation criteria in solid tumors V.1.1 was 43% (complete response (CR)=1, partial response (PR)=5, stable disease, SD=2, progressive disease (PD)=7)",
+      "canonical": "bor"
+    },
+    "Best response by RECIST 1.1, pembrolizumab with paclitaxel": {
+      "decision": "canonical",
+      "evidence": "in the paclitaxel arm, ORR was  $29\\%$ $(\\mathrm{CR} = 2$ $\\mathrm{PR} = 2$ $\\mathrm{SD} = 1$ $\\mathrm{PD} = 8)$  with one patient not evaluable at the cut-off but later assessed as a PR",
+      "canonical": "bor"
+    }
+  }
+}

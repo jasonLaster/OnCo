@@ -1,0 +1,73 @@
+{
+  "pmid": "33963012",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Decrease from baseline to week 3": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "A decrease in the PD1-positive CD4 count in tumor was significantly associated with lower pCR rates compared\nwith an increase (OR=0.25, 95% CI 0.08 to 0.80, p-trend=0.023"
+    },
+    "Increase from baseline to week 3": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "A decrease in the PD1-positive CD4 count in tumor was significantly associated with lower pCR rates compared\nwith an increase (OR=0.25, 95% CI 0.08 to 0.80, p-trend=0.023"
+    },
+    "Cold to hot transition": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Compared with no change in immune cell composition and functional markers, transition from 'cold' to 'hot' (below-median and above-median marker level at baseline, respectively) suggested higher pCR rates for PD1-positive CD4 (tumor: OR=1.55, 95% CI 0.45 to 5.42; stroma: OR=2.65, 95% CI 0.65 to 10.71)"
+    },
+    "No change": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "|  Tumor and stroma  |   |   |   |   |\n|  No change | 33 | 11 | 1.00 |   |\n|  Cold to hot | 17 | 6 | 1.09 | 0.32-3.73  |\n|  Hot to cold | 5 | 0 | 0.00 | 0.00-1.04  |\n|  Altered at baseline or week 3 | 11 | 7 | 3.50 | 0.84-14.56  |"
+    },
+    "Altered distribution": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "Higher pCR rates collated with 'altered' distribution (levels below-median and above-median in tumor and stroma, respectively) of T cell (OR=3.50, 95% CI 0.84 to 14.56) and PD1-positive CD4 cells (OR=4.50, 95% CI 1.01 to 20.14)"
+    },
+    "Hot to cold transition": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "pCR rates appeared lower after hot-to-cold transitions in T cells (tumor: OR=0.26, 95% CI 0.03 to 2.34; stroma: OR=0.35, 95% CI 0.04 to 3.25; tumor+stroma: OR=0.00, 95% CI 0.00 to 1.04)"
+    },
+    "Cold to hot": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "|  Tumor and stroma  |   |   |   |   |\n|  No change | 33 | 11 | 1.00 |   |\n|  Cold to hot | 17 | 6 | 1.09 | 0.32-3.73  |\n|  Hot to cold | 5 | 0 | 0.00 | 0.00-1.04  |\n|  Altered at baseline or week 3 | 11 | 7 | 3.50 | 0.84-14.56  |"
+    },
+    "Hot to cold": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "|  Tumor and stroma  |   |   |   |   |\n|  No change | 33 | 11 | 1.00 |   |\n|  Cold to hot | 17 | 6 | 1.09 | 0.32-3.73  |\n|  Hot to cold | 5 | 0 | 0.00 | 0.00-1.04  |\n|  Altered at baseline or week 3 | 11 | 7 | 3.50 | 0.84-14.56  |"
+    },
+    "Altered at baseline or week 3": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "|  Tumor and stroma  |   |   |   |   |\n|  No change | 33 | 11 | 1.00 |   |\n|  Cold to hot | 17 | 6 | 1.09 | 0.32-3.73  |\n|  Hot to cold | 5 | 0 | 0.00 | 0.00-1.04  |\n|  Altered at baseline or week 3 | 11 | 7 | 3.50 | 0.84-14.56  |"
+    }
+  },
+  "endpoints": {
+    "Change in stromal CD4 density after 3 weeks of chemotherapy": {
+      "decision": "none",
+      "evidence": "|  CD4 | 63.9 (29.4–119.9) | 102.2 (50.8–199.2) | 29.1 (–8.0 to 112.1) | <0.001"
+    },
+    "Change in stromal CD8 density after 3 weeks of chemotherapy": {
+      "decision": "none",
+      "evidence": "|  CD8 | 27.8 (17.6–42.0) | 52.1 (32.7–80.3) | 20.1 (0.0–42.1) | <0.001"
+    },
+    "Change in stromal T cell density after 3 weeks of chemotherapy": {
+      "decision": "none",
+      "evidence": "|  T cell | 102.3 (50.0–167.8) | 168.4 (86.2–270.9) | 49.8 (5.3–153.9) | <0.001"
+    },
+    "Change in tumour PD1-positive CD8 density after 3 weeks of chemotherapy": {
+      "decision": "none",
+      "evidence": "|  PD1 in CD8 | 15.6 (5.2–38.0) | 29.7 (14.3–44.7) | 9.5 (–5.1 to 26.5) | 0.001"
+    },
+    "Change in tumour PDL1 density after 3 weeks of chemotherapy": {
+      "decision": "none",
+      "evidence": "|  PDL1 | 35.0 (14.1–117.1) | 72.0 (22.5–194.8) | 32.3 (–6.6 to 112.7) | 0.003"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "pmid": "34910554",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Arm A, genomically directed therapy": {
+      "decision": "arm",
+      "record": "bre12-158",
+      "arm": "Arm A: genomically directed therapy",
+      "evidence": "Patients were randomly allocated to four cycles of genomically directed therapy (arm A) versus TPC (arm B)."
+    },
+    "Arm B, treatment of physician's choice": {
+      "decision": "arm",
+      "record": "bre12-158",
+      "arm": "Arm B: treatment of physician's choice",
+      "evidence": "Patients were randomly allocated to four cycles of genomically directed therapy (arm A) versus TPC (arm B)."
+    },
+    "ctDNA-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "for those ctDNA-positive"
+    },
+    "ctDNA-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "for those ctDNA-positive"
+    },
+    "Before preliminary CREATE-X data, December 2015": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Before the presentation of preliminary data in December of 2015, 2 of 18 patients  $(11.1\\%)$  received capecitabine in arm B. After the presentation, but before the publication of final data on June 1, 2017, 18 of 36  $(50\\%)$  received capecitabine, whereas 50 of 63  $(79.4\\%)$  enrolled after June 1, 2017, received capecitabine."
+    },
+    "After preliminary data, before publication on June 1, 2017": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Before the presentation of preliminary data in December of 2015, 2 of 18 patients  $(11.1\\%)$  received capecitabine in arm B. After the presentation, but before the publication of final data on June 1, 2017, 18 of 36  $(50\\%)$  received capecitabine, whereas 50 of 63  $(79.4\\%)$  enrolled after June 1, 2017, received capecitabine."
+    },
+    "After June 1, 2017": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Before the presentation of preliminary data in December of 2015, 2 of 18 patients  $(11.1\\%)$  received capecitabine in arm B. After the presentation, but before the publication of final data on June 1, 2017, 18 of 36  $(50\\%)$  received capecitabine, whereas 50 of 63  $(79.4\\%)$  enrolled after June 1, 2017, received capecitabine."
+    },
+    "ctDNA cleared": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "positive at baseline and negative at follow-up, of which 5 of 8 have not had a distant disease recurrence (Data Supplement)."
+    },
+    "White versus Black (direction not stated)": {
+      "decision": "same-as",
+      "sameAs": "White versus Black race (reference group not stated)",
+      "evidence": "comparing patients who were White versus Black race"
+    },
+    "White versus Black race (reference group not stated)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "comparing patients who were White versus Black race"
+    }
+  },
+  "endpoints": {
+    "Received capecitabine as treatment of physician's choice": {
+      "decision": "none",
+      "evidence": "Before the presentation of preliminary data in December of 2015, 2 of 18 patients  $(11.1\\%)$  received capecitabine in arm B. After the presentation, but before the publication of final data on June 1, 2017, 18 of 36  $(50\\%)$  received capecitabine, whereas 50 of 63  $(79.4\\%)$  enrolled after June 1, 2017, received capecitabine."
+    },
+    "No distant recurrence among patients whose ctDNA cleared": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "positive at baseline and negative at follow-up, of which 5 of 8 have not had a distant disease recurrence (Data Supplement)."
+    },
+    "Therapy received": {
+      "decision": "none",
+      "evidence": "|  Therapy | Arm A | Genomic Findings for Arm A | Arm B  |"
+    }
+  }
+}

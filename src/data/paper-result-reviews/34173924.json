@@ -1,0 +1,135 @@
+{
+  "pmid": "34173924",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Washington University (WUSM)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "pCR was similar by accrual site (WUSM: 45.6%, 95% CI 35.9% - 55.7% and BCM: 45.8%, 95% CI 26.2% - 66.8%)"
+    },
+    "Baylor College of Medicine (BCM)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "pCR was similar by accrual site (WUSM: 45.6%, 95% CI 35.9% - 55.7% and BCM: 45.8%, 95% CI 26.2% - 66.8%)"
+    },
+    "Higher post-treatment absolute lymphocyte count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "absolute lymphocyte counts",
+      "evidence": "Patients with higher post-treatment absolute lymphocyte counts (ALCs) from peripheral blood were more likely to achieve pCR than those with lower ALCs (OR 5.5; 95% CI: 1.5-20.7, p=0.011)."
+    },
+    "Lower post-treatment absolute lymphocyte count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "absolute lymphocyte counts",
+      "evidence": "Patients with higher post-treatment absolute lymphocyte counts (ALCs) from peripheral blood were more likely to achieve pCR than those with lower ALCs (OR 5.5; 95% CI: 1.5-20.7, p=0.011)."
+    },
+    "Higher minimum absolute lymphocyte count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ALC",
+      "evidence": "Similarly, patients with higher minimum ALCs were also more likely to achieve pCR than those with a lower ALC nadir (OR 9.1, 95% CI 1.5-54.9, p=0.016)."
+    },
+    "Lower minimum absolute lymphocyte count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ALC",
+      "evidence": "Similarly, patients with higher minimum ALCs were also more likely to achieve pCR than those with a lower ALC nadir (OR 9.1, 95% CI 1.5-54.9, p=0.016)."
+    },
+    "Non-pCR": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "There was a non-significant trend with fewer TP53 mutations occurring in 80% of patients with pCR, versus 88.9% of non-pCR patients (OR 0.51, 95% CI 0.08 - 3.09; p value 0.44)."
+    }
+  },
+  "endpoints": {
+    "TP53 mutation": {
+      "decision": "none",
+      "evidence": "TP53 was the most frequently mutated gene observed in 48 of 56 patients sequenced (85.7%)"
+    },
+    "Grade 3 to 4 anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of grade 3 to 4 anemia was 18.2%, thrombocytopenia was 13.6%, diarrhea 9.1%, and febrile neutropenia 7.6%."
+    },
+    "Grade 3 to 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of grade 3 to 4 anemia was 18.2%, thrombocytopenia was 13.6%, diarrhea 9.1%, and febrile neutropenia 7.6%."
+    },
+    "Grade 3 to 4 diarrhea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of grade 3 to 4 anemia was 18.2%, thrombocytopenia was 13.6%, diarrhea 9.1%, and febrile neutropenia 7.6%."
+    },
+    "Grade 3 to 4 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of grade 3 to 4 anemia was 18.2%, thrombocytopenia was 13.6%, diarrhea 9.1%, and febrile neutropenia 7.6%."
+    },
+    "Mutation burden by pCR": {
+      "decision": "none",
+      "evidence": "median of 78.5 variants, IQR 43 - 134 in pCR, vs median 72, IQR 47.8 - 103.8 in non-pCR, Wilcoxon rank sum test p=0.98"
+    },
+    "Mutation burden by residual cancer burden": {
+      "decision": "none",
+      "evidence": "median of 80 variants, IQR 40 - 134 in RCB 0/I, vs median 68, IQR 53.5 - 87.8 in RCB II/III, Wilcoxon rank sum test p=0.88"
+    },
+    "Variant count, cycle 1 day 3 versus pre-treatment": {
+      "decision": "none",
+      "evidence": "The overall variant counts in the matched samples at C1D3 trended higher (median of 82, IQR 49 - 157) than corresponding pre-treatment samples (median of 72, IQR 42 - 92), p=0.29."
+    },
+    "IDO1 signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "PD-L1 signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "interferon gamma signaling signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "CTLA4 signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "cytotoxicity signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "tumour inflammation signature signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "inflammatory chemokines signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "cytotoxic cells signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "lymphoid signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "PD-L2 signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "exhausted CD8 signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "Tregs signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    },
+    "immunoproteasome signature score at baseline": {
+      "decision": "none",
+      "evidence": "IDO1 (p=0.004), PD-L1 (p=0.001), interferon gamma signaling (p=0.016), CTLA4 (p=0.038), cytotoxicity (p=0.019), TIS (p=0.026), inflammatory chemokines (p=0.013), cytotoxic cells (p=0.028), lymphoid (p=0.040), PD-L2 (p=0.018), exhausted CD8 (p=0.042), Tregs (p=0.035), and immunoproteosome (p=0.028)"
+    }
+  }
+}

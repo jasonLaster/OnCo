@@ -1,0 +1,64 @@
+{
+  "pmid": "36367998",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Enzalutamide plus salvage radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SRT plus ENZA",
+      "evidence": "randomized, double-blind, phase II, placebo-controlled, multicenter study of SRT plus ENZA or placebo"
+    },
+    "Placebo plus salvage radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SRT plus placebo",
+      "evidence": "randomized, double-blind, phase II, placebo-controlled, multicenter study of SRT plus ENZA or placebo"
+    },
+    "SRT Plus Enzalutamide": {
+      "decision": "same-as",
+      "sameAs": "Enzalutamide plus salvage radiotherapy",
+      "evidence": "Number of Participants With Local Recurrence\n2 years from end of radiation therapy\nGroup | Participants | Participants with local recurrence\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 0"
+    },
+    "SRT Plus Placebo": {
+      "decision": "same-as",
+      "sameAs": "Placebo plus salvage radiotherapy",
+      "evidence": "Number of Participants With Local Recurrence\n2 years from end of radiation therapy\nGroup | Participants | Participants with local recurrence\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 0"
+    }
+  },
+  "endpoints": {
+    "Freedom from PSA progression": {
+      "decision": "unsure",
+      "note": "The article measures a confirmed PSA rise. The available passage does not establish a canonical clinical progression or recurrence endpoint.",
+      "evidence": "This translated into a 58% relative improvement in FFPP with the addition of enzalutamide to SRT (HR, 0.42; 95% CI, 0.19 to 0.92; P = .031), on the basis of the analysis stratified by surgical margin status, Gleason sum, and baseline PSA (Fig 2)."
+    },
+    "Participants with a PSA progression event": {
+      "decision": "none",
+      "evidence": "At the time of study closure, 10 patients on the enzalutamide arm experienced PSA progression at 9-39 months after random assignment. On the placebo arm, 18 patients experienced PSA progression, from 4-33 months after random assignment."
+    },
+    "Grade 1 or 2 breast/nipple pain/tenderness": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Breast/nipple pain/tenderness | 9 (20.9) | — | 2 (4.7) | — | .001"
+    },
+    "Grade 1 or 2 nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea | 6 (14.0) | — | 2 (4.7) | — | .01"
+    },
+    "Patients reporting grade 3 adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In the placebo arm, seven patients reported grade 3 AEs: erectile dysfunction, fall, humerus fracture, hypertension (two patients), nocturia, and back pain."
+    },
+    "Participants with local recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Number of Participants With Local Recurrence\n2 years from end of radiation therapy\nGroup | Participants | Participants with local recurrence\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 0"
+    },
+    "Participants with a metastasis event": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Metastatic Free Survival Rate\n2 years from the time of registration\nGroup | Participants | participants\nSRT Plus Enzalutamide | 43 | 0\nSRT Plus Placebo | 43 | 1"
+    }
+  }
+}

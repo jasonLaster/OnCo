@@ -1,0 +1,68 @@
+{
+  "pmid": "29298117",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Tumor fraction 10% or higher at first blood draw": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TFx",
+      "evidence": "TFx ≥ 10% on a patient's first blood draw was associated with significantly shorter survival, median 6.4 months versus 15.9 months (log-rank P < .001; Fig 4C)."
+    },
+    "Tumor fraction below 10% at first blood draw": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TFx",
+      "evidence": "TFx ≥ 10% on a patient's first blood draw was associated with significantly shorter survival, median 6.4 months versus 15.9 months (log-rank P < .001; Fig 4C)."
+    },
+    "Tumor fraction 10% or higher": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TFx",
+      "evidence": "TFx ≥ 10% on a patient's first blood draw was associated with significantly shorter survival, median 6.4 months versus 15.9 months (log-rank P < .001; Fig 4C)."
+    },
+    "Tumor fraction below 10%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TFx",
+      "evidence": "TFx ≥ 10% on a patient's first blood draw was associated with significantly shorter survival, median 6.4 months versus 15.9 months (log-rank P < .001; Fig 4C)."
+    },
+    "Gain or amplification of both 18q11 and 19p13": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "18q11 and 19p13 gain/amplification",
+      "evidence": "Gain/amplification of both 18q11 and 19p13 was strongly associated with worse survival in univariate analyses and multivariable Cox proportional hazard models including clinicopathologic factors and TFx (hazard ratio, 3.30; 95% CI, 1.30 to 8.38; P = .012)"
+    },
+    "Primary TNBC (METABRIC and TCGA)": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "Gene-level copy number alterations in primary TNBCs from METABRIC and The Cancer Genome Atlas (TCGA)"
+    }
+  },
+  "endpoints": {
+    "Tumor fraction determinable": {
+      "decision": "none",
+      "evidence": "TFx could be determined for 158 of 164 patients (96.3%)"
+    },
+    "Detectable tumor DNA above the lower limit of detection (tumor fraction 3% or higher)": {
+      "decision": "none",
+      "evidence": "337 of 478 evaluable samples (70.5%) had detectable tumor DNA above the lower limit of detection (TFx ≥ 3%)"
+    },
+    "Overall metastatic survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "For cfDNA variables, including line of metastatic therapy at blood draw, first blood draw, and highest TFx blood draw, survival was defined as time from blood draw."
+    },
+    "Copy number of the paired metastatic biopsy": {
+      "decision": "none",
+      "evidence": "Altered segments in the tumor biopsy specimen were detected in cfDNA with high sensitivity (0.86) and specificity (0.90)"
+    },
+    "Frequency of somatic copy number gains in MYC, AKT3, GATA3, NOTCH2, EZH2, BRAF, and MET": {
+      "decision": "none",
+      "evidence": "A subset of genes was altered more frequently in mTNBC relative to pTNBC, including high-frequency ($&gt;50\\%$ of samples) gains in MYC (8q), AKT3 (1q), GATA3 (10p), NOTCH2 (1p), EZH2 (7q), BRAF (7q), and MET (7q;\n\nFisher's exact, genome-wide false discovery rate (FDR) correction $P &lt; .05$; Figs 2A-2C; Data Supplement)."
+    },
+    "Paired primary and metastatic TNBC copy number gains and single-copy losses": {
+      "decision": "none",
+      "evidence": "AKT3 on 1q, GATA3 on 10p, AKT2 on 19q; Fisher's exact $P &lt; .05$), whereas four genes demonstrated single copy loss more frequently in pTNBC than mTNBC (CDKN2A on 9p, PTEN on 10q, RB1 on 13q, NF1 on 17q; Fisher's exact $P &lt; .05$; Appendix Figs A3C and A3D)."
+    }
+  }
+}

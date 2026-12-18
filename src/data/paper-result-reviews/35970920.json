@@ -1,0 +1,99 @@
+{
+  "pmid": "35970920",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "With subcutaneous ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "with concomitant administration of s.c. anti-CTLA-4 antibody ipilimumab",
+      "evidence": "with (n = 6) or without (n = 5) concomitant administration of s.c. anti-CTLA-4 antibody ipilimumab",
+      "note": "This experimental group consisted of rhesus macaques. The linked registration describes the separate human study."
+    },
+    "Without subcutaneous ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "without concomitant administration of s.c. anti-CTLA-4 antibody ipilimumab",
+      "evidence": "with (n = 6) or without (n = 5) concomitant administration of s.c. anti-CTLA-4 antibody ipilimumab",
+      "note": "This experimental group consisted of rhesus macaques. The linked registration describes the separate human study."
+    },
+    "All evaluable patients": {
+      "decision": "not-an-arm",
+      "evidence": "Stimulation of PBMCs with patient-specific peptide pools resulted in IFN- gamma responses detectable by ex vivo ELISpot following heterologous prime boost vaccination in 100% of patients (13/13)"
+    },
+    "With ctDNA reduction": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Most notably, these decreases in ctDNA were more frequent in patients with prolonged OS (median OS not reached versus 7.8 months; Fig. 5d)."
+    },
+    "Without ctDNA reduction": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "Most notably, these decreases in ctDNA were more frequent in patients with prolonged OS (median OS not reached versus 7.8 months; Fig. 5d)."
+    }
+  },
+  "endpoints": {
+    "IFN-gamma ELISpot response to patient-specific neoantigen peptide pools": {
+      "decision": "none",
+      "evidence": "Stimulation of PBMCs with patient-specific peptide pools resulted in IFN- gamma responses detectable by ex vivo ELISpot following heterologous prime boost vaccination in 100% of patients (13/13)"
+    },
+    "IFN-gamma ELISpot response above limit of detection to cognate neoantigen peptide pool before vaccination": {
+      "decision": "none",
+      "evidence": "Only 15% of patients (2/13) had responses above LOD to their cognate neoantigen peptide pool at baseline, which were increased following vaccine administration"
+    },
+    "Further increase in peripheral T cell levels after ChAd68 boost": {
+      "decision": "none",
+      "evidence": "with a ChAd68 boost further increasing peripheral T cell levels in 67% of patients (4/6) with evaluable post-boost samples"
+    },
+    "Treatment-related pyrexia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs >10% included pyrexia (86%), fatigue (43%), musculoskeletal and injection site pain (both 36%) and diarrhea (29%)."
+    },
+    "Treatment-related fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs >10% included pyrexia (86%), fatigue (43%), musculoskeletal and injection site pain (both 36%) and diarrhea (29%)."
+    },
+    "Treatment-related musculoskeletal pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs >10% included pyrexia (86%), fatigue (43%), musculoskeletal and injection site pain (both 36%) and diarrhea (29%)."
+    },
+    "Treatment-related injection site pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs >10% included pyrexia (86%), fatigue (43%), musculoskeletal and injection site pain (both 36%) and diarrhea (29%)."
+    },
+    "Treatment-related diarrhea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs >10% included pyrexia (86%), fatigue (43%), musculoskeletal and injection site pain (both 36%) and diarrhea (29%)."
+    },
+    "ctDNA molecular response (decrease of 50% or more from baseline)": {
+      "decision": "none",
+      "evidence": "whereas 75% of patients (3/4) with treatment durations geq 6 months demonstrated a molecular response"
+    },
+    "Positive IFN-gamma ELISpot responses to four or more SIV antigens at week 106": {
+      "decision": "none",
+      "evidence": "interferon-γ (IFN-γ) ELISpot at week 106 revealed positive responses to four or more of the SIV antigens in all six animals"
+    },
+    "Killing of more than 70% of target cells at an effector-to-target ratio of 10:1": {
+      "decision": "none",
+      "evidence": "CD8 T cells from all six animals showed cytotoxic activity against their cognate targets, with CD8 T cells from four of six animals achieving killing of >70%, even at the lower effector-to-target ratio of 10:1"
+    },
+    "Antigen-specific T cell response to SIV antigens (IFN-gamma ELISpot)": {
+      "decision": "none",
+      "evidence": "ChAd68 induced immune responses against all six antigens (mean 923 and 313 spot-forming units (SFU)/106 cells at week 4 ± s.c. ipilimumab, respectively; Fig. 1b)"
+    },
+    "Frequency of neoantigen-reactive CD8 T cells": {
+      "decision": "none",
+      "evidence": "Neoantigen-reactive CD8 T cells were increased 1.6-fold to 6.4-fold in on-treatment samples compared to baseline (Extended Data Fig. 8b)."
+    },
+    "Frequency of T cells expressing at least two cytokine transcripts": {
+      "decision": "none",
+      "evidence": "Analysis of IFNG, GZMB, TNFA and IL2 transcripts in T cell clonotypes revealed 12- to 98-fold increases in frequencies of T cells expressing two or more cytokine transcripts in on-treatment samples compared to baseline for both patients (Extended Data Fig. 8d,e and Supplementary Table 3)."
+    }
+  }
+}

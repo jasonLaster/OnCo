@@ -1,0 +1,91 @@
+{
+  "pmid": "39466024",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Cohort B (TNBC and NSCLC)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "TNBC/NSCLC (cohort B)",
+      "evidence": "Patients with ROR1-expressing tumors were enrolled in two treatment arms [CLL (cohort A); TNBC/NSCLC (cohort B)]."
+    },
+    "Cohort A (CLL)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CLL (cohort A)",
+      "evidence": "Patients with ROR1-expressing tumors were enrolled in two treatment arms [CLL (cohort A); TNBC/NSCLC (cohort B)]."
+    },
+    "High expanders": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CAR-T cell expansion",
+      "evidence": "In cohort B, CAR-T cells peaked in the blood at >50% of total CD8+ and 15% to 25% of total CD4+ T cells in four patients (high-expanders); 3% to 50% of total CD8+ and 1% to 25% of total CD4+ T cells in nine patients (medium-expanders); and <3% of total CD8+ and <1% of total CD4+ T cells in four patients (low-expanders; Fig. 2E)."
+    },
+    "Medium expanders": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CAR-T cell expansion",
+      "evidence": "In cohort B, CAR-T cells peaked in the blood at >50% of total CD8+ and 15% to 25% of total CD4+ T cells in four patients (high-expanders); 3% to 50% of total CD8+ and 1% to 25% of total CD4+ T cells in nine patients (medium-expanders); and <3% of total CD8+ and <1% of total CD4+ T cells in four patients (low-expanders; Fig. 2E)."
+    },
+    "Low expanders": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CAR-T cell expansion",
+      "evidence": "In cohort B, CAR-T cells peaked in the blood at >50% of total CD8+ and 15% to 25% of total CD4+ T cells in four patients (high-expanders); 3% to 50% of total CD8+ and 1% to 25% of total CD4+ T cells in nine patients (medium-expanders); and <3% of total CD8+ and <1% of total CD4+ T cells in four patients (low-expanders; Fig. 2E)."
+    }
+  },
+  "endpoints": {
+    "Partial response by RECIST 1.1": {
+      "decision": "none",
+      "evidence": "In patients with NSCLC and TNBC, CAR-T cells expanded to variable levels and infiltrated tumors poorly and 1 of 18 patients (5.5%) achieved partial response by RECIST 1.1."
+    },
+    "Stable disease": {
+      "decision": "none",
+      "evidence": "In cohort B, 16 of 18 patients (88%) had stable disease at day 28, and one patient died too early for disease response assessment (Fig. 4A)."
+    },
+    "Partial response by iwCLL criteria": {
+      "decision": "none",
+      "evidence": "Two of three patients (66%) with CLL achieved a partial response after CAR‐T–cell infusion (Fig. 3A)."
+    },
+    "Cytokine release syndrome grade 3": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "| Toxicity | Cohort A (n = 3) | Cohort B (n = 18) | Total (n = 21) | | --- | --- | --- | --- | | CRS grade, n (%) |  | | | | 0 | 1 (33.3) | 4 (22.2) | 5 (23.8) | | 1 | 0 (0) | 6 (33.3) | 6 (28.6) | | 2 | 1 (33.3) | 4 (22.2) | 5 (23.8) | | 3 | 1 (33.3) | 4 (22.2) | 5 (23.8) |"
+    },
+    "CAR-T vector copy number above detection threshold in blood": {
+      "decision": "none",
+      "evidence": "Vector copy number remained above the detection threshold at day 100 after infusion in one of two (50%) high-expanders, zero of five (0%) medium-expanders, and one of five (20%) low-expanders (Fig. 2F)."
+    },
+    "CAR-T cells detected in posttreatment tumour biopsy by qPCR": {
+      "decision": "none",
+      "evidence": "a low level of WPRE copies was detected in biopsies from only two of the seven cohort B patients who had a posttreatment biopsy, and these two patients had high CAR‐T–cell expansion in blood (Fig. 4D)."
+    },
+    "Bone marrow CLL cells before and after first CAR-T infusion in one patient": {
+      "decision": "none",
+      "evidence": "a marked reduction in CLL cells in the BM from 9% prior to treatment to 0.02% at day 28 (Fig. 3E and F)."
+    },
+    "Peak CAR-T expansion tier in peripheral blood": {
+      "decision": "none",
+      "evidence": "In cohort B, CAR-T cells peaked in the blood at >50% of total CD8+ and 15% to 25% of total CD4+ T cells in four patients (high-expanders); 3% to 50% of total CD8+ and 1% to 25% of total CD4+ T cells in nine patients (medium-expanders); and <3% of total CD8+ and <1% of total CD4+ T cells in four patients (low-expanders; Fig. 2E)."
+    },
+    "Marked in vivo CAR-T expansion": {
+      "decision": "none",
+      "evidence": "CAR-T cells expanded markedly in 16 of the 21 patients, including five patients in whom CD8+ CAR-T cells peaked at greater than 80% of total CD8+ T cells. Administration of a (1:1) formulated EGFRt+ CAR-T–cell product resulted in a greater expansion of CD8+ CAR-T cells over CD4+ CAR-T cells in most patients, similar to what was observed with CD19 CAR-T cells (47, 48). Five patients, all in the solid tumor cohort, had poor in vivo expansion with a peak CAR-T–cell frequency in blood of less than 3% of total lymphocytes and less than 10,000 vector copies per mg/DNA."
+    },
+    "Peak CD8+ CAR-T cells exceeding 80% of total CD8+ T cells": {
+      "decision": "none",
+      "evidence": "CAR-T cells expanded markedly in 16 of the 21 patients, including five patients in whom CD8+ CAR-T cells peaked at greater than 80% of total CD8+ T cells. Administration of a (1:1) formulated EGFRt+ CAR-T–cell product resulted in a greater expansion of CD8+ CAR-T cells over CD4+ CAR-T cells in most patients, similar to what was observed with CD19 CAR-T cells (47, 48). Five patients, all in the solid tumor cohort, had poor in vivo expansion with a peak CAR-T–cell frequency in blood of less than 3% of total lymphocytes and less than 10,000 vector copies per mg/DNA."
+    },
+    "Poor in vivo CAR-T expansion (<3% of total lymphocytes and <10,000 vector copies/mg DNA)": {
+      "decision": "none",
+      "evidence": "CAR-T cells expanded markedly in 16 of the 21 patients, including five patients in whom CD8+ CAR-T cells peaked at greater than 80% of total CD8+ T cells. Administration of a (1:1) formulated EGFRt+ CAR-T–cell product resulted in a greater expansion of CD8+ CAR-T cells over CD4+ CAR-T cells in most patients, similar to what was observed with CD19 CAR-T cells (47, 48). Five patients, all in the solid tumor cohort, had poor in vivo expansion with a peak CAR-T–cell frequency in blood of less than 3% of total lymphocytes and less than 10,000 vector copies per mg/DNA."
+    },
+    "Loss of PCR-detectable CAR-T cells after anti-CAR immune response": {
+      "decision": "none",
+      "evidence": "CAR-T cells became undetectable by PCR in all seven patients who developed an anti-CAR immune response."
+    },
+    "Lymphodepletion regimen among patients who developed an anti-CAR immune response": {
+      "decision": "none",
+      "evidence": "Only one patient administered Cy/Flu developed a measurable immune response to CAR-T cells"
+    }
+  }
+}

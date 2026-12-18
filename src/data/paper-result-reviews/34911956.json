@@ -1,0 +1,71 @@
+{
+  "pmid": "34911956",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Luminal": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "at a median follow-up of 9.4 years, EFS for patients with the poorest prognosis was 63.6% for luminal breast cancers, 50% for Her2+ and 59.3% for TNBC (Fig. 1d)."
+    },
+    "HER2-positive": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "at a median follow-up of 9.4 years, EFS for patients with the poorest prognosis was 63.6% for luminal breast cancers, 50% for Her2+ and 59.3% for TNBC (Fig. 1d)."
+    },
+    "Triple-negative": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "at a median follow-up of 9.4 years, EFS for patients with the poorest prognosis was 63.6% for luminal breast cancers, 50% for Her2+ and 59.3% for TNBC (Fig. 1d)."
+    },
+    "Control": {
+      "decision": "unsure",
+      "note": "The label is used for controls in both the ML1 and LM2 models, and the available passages do not establish a single experimental group.",
+      "evidence": "Primary tumor growth in control and TM cohorts in ML1 model"
+    },
+    "shCOX17": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "shCOX17#1",
+      "evidence": "metastatic nodules in lungs using shCOX17#1 and SCR-sh LM2 in vivo model"
+    },
+    "Scrambled control": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SCR-sh",
+      "evidence": "metastatic nodules in lungs using shCOX17#1 and SCR-sh LM2 in vivo model"
+    },
+    "Tetrathiomolybdate 0.5 micromolar": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "TM (0.5 µM)",
+      "evidence": "vehicle and TM (0.5 µM) treated ML1 SOX2/OCT4+ GFP+ reporter cells"
+    }
+  },
+  "endpoints": {
+    "Lung metastatic burden by bioluminescence, 2 weeks after primary resection": {
+      "decision": "none",
+      "evidence": "TM decreased lung metastatic burden, analyzed by whole-body BLI, 2 weeks after primary tumor resection"
+    },
+    "Primary tumour growth": {
+      "decision": "none",
+      "evidence": "Primary tumor growth in control and TM cohorts in ML1 model, measured with calipers"
+    },
+    "Lung metastases after COX17 knockdown": {
+      "decision": "none",
+      "evidence": "metastatic nodules in lungs using shCOX17#1 and SCR-sh LM2 in vivo model",
+      "note": "This result measures metastatic nodule burden in the mouse model."
+    },
+    "Percentage of SOX2/OCT4 reporter-positive cells in primary tumours": {
+      "decision": "none",
+      "evidence": "Flow cytometry analysis showing the percentage of GFP+ cells in primary tumors in the LM2 model"
+    },
+    "Disseminated tumour cells in early lungs": {
+      "decision": "none",
+      "evidence": "Disseminated tumor cells in early lungs of control and TM (0.7 mg/day) treated LM2 cohorts."
+    },
+    "Complex IV activity at 110 minutes": {
+      "decision": "none",
+      "evidence": "The graph represents the difference in Complex IV activity at 110th minute during measurement."
+    }
+  }
+}

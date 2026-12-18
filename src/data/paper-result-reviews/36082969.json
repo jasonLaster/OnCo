@@ -1,0 +1,34 @@
+{
+  "pmid": "36082969",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Alive 7 years after random assignment": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS (defined as the time from random assignment to death because of any cause)"
+    },
+    "Time to first subsequent therapy or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "time from random assignment to first subsequent therapy or death (TFST)"
+    },
+    "Time to second subsequent therapy or death": {
+      "decision": "none",
+      "evidence": "The median TSST (data maturity 48.6%) was 93.2 months (95% CI, 84.2 to not reached) with olaparib compared with 40.7 months (95% CI, 32.9 to 54.4) with placebo, with an HR of 0.50 (95% CI, 0.37 to 0.67"
+    },
+    "Time to discontinuation of study treatment or death": {
+      "decision": "none",
+      "evidence": "the median TDT (data maturity 98.2%) was 24.6 months (95% CI, 24.0 to 24.8) in the olaparib group compared with 13.8 months (95% CI, 11.2 to 16.4) in the placebo group, with an HR of 0.63 (95% CI, 0.51 to 0.78"
+    },
+    "Subsequent PARP inhibitor in any line": {
+      "decision": "none",
+      "evidence": "Subsequent PARP inhibitor (any line) 38 (14.6) 58 (44.3); Olaparib (n = 260), Placebo (n = 131)"
+    },
+    "Myelodysplastic syndrome or acute myeloid leukaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In total, after a 7-year follow-up, four (1.5%) cases of MDS/AML were reported in the olaparib group and one (0.8%) case of MDS/AML was reported in the placebo group."
+    }
+  }
+}

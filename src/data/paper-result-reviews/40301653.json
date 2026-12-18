@@ -1,0 +1,73 @@
+{
+  "pmid": "40301653",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Discovery cohort (Spain)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "We conducted a prospective study, enrolling 320 participants with stage 2 and 3 CC between 2015 and 2019 at Hospital Clínico Universitario in Valencia, Spain. Nested within these participants, considered as the discovery cohort, all individuals with recurrence (n = 25) who had plasma samples at relapse and tissue samples at baseline (primary tumor) available were selected for WES ctDNA analysis."
+    },
+    "Validation cohort (Denmark)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "In the validation cohort, participants with relapsed CC were recruited between 2015 and 2022 at seven Danish hospitals"
+    },
+    "Clonal variants": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "In the discovery cohort, a sensitivity of 29% was observed for clonal mutation identification, which decreased to 11% for subclonal mutations (P = 0.0005, according to Wilcoxon paired test). In the validation cohort, the sensitivity values were 32% and 29% for detection of clonal and subclonal mutations, respectively (P = 0.0413, according to Wilcoxon paired test)."
+    },
+    "Subclonal variants": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "In the discovery cohort, a sensitivity of 29% was observed for clonal mutation identification, which decreased to 11% for subclonal mutations (P = 0.0005, according to Wilcoxon paired test). In the validation cohort, the sensitivity values were 32% and 29% for detection of clonal and subclonal mutations, respectively (P = 0.0413, according to Wilcoxon paired test)."
+    }
+  },
+  "endpoints": {
+    "Clinical relapse": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Nested within these participants, considered as the discovery cohort, all individuals with recurrence (n = 25) who had plasma samples at relapse and tissue samples at baseline (primary tumor) available were selected for WES ctDNA analysis."
+    },
+    "Concordance of somatic variants between plasma and primary tumor at baseline": {
+      "decision": "none",
+      "evidence": "In the discovery cohort, we observed a concordance of 26.6% for all somatic mutations detected in plasma versus tissue samples at baseline (23.2% in the validation cohort; Extended Data Fig. 1a), which dropped to 18.1% when comparing plasma and tissue samples collected at the point of relapse (Fig. 3b)."
+    },
+    "Concordance of somatic variants between plasma and tumor at relapse": {
+      "decision": "none",
+      "evidence": "In the discovery cohort, we observed a concordance of 26.6% for all somatic mutations detected in plasma versus tissue samples at baseline (23.2% in the validation cohort; Extended Data Fig. 1a), which dropped to 18.1% when comparing plasma and tissue samples collected at the point of relapse (Fig. 3b)."
+    },
+    "Somatic variants found only in plasma at baseline": {
+      "decision": "none",
+      "evidence": "In the discovery cohort, 33.9% of somatic mutations appeared only in plasma at baseline (49% in the validation cohort; Extended Data Fig. 1b)"
+    },
+    "Concordance of somatic variants between baseline and relapse plasma": {
+      "decision": "none",
+      "evidence": "Concordance of somatic variants between plasma samples at baseline and relapse was 61.7% in the discovery cohort and 50.5% in the validation cohort"
+    },
+    "Primary tumor variants detected in plasma": {
+      "decision": "none",
+      "evidence": "In the discovery cohort, a sensitivity of 29% was observed for clonal mutation identification, which decreased to 11% for subclonal mutations (P = 0.0005, according to Wilcoxon paired test). In the validation cohort, the sensitivity values were 32% and 29% for detection of clonal and subclonal mutations, respectively (P = 0.0413, according to Wilcoxon paired test)."
+    },
+    "Variants newly acquired at relapse": {
+      "decision": "none",
+      "evidence": "We detected acquired variants in ctDNA at the time of relapse, constituting 23% and 26.5% of somatic mutations in the discovery and validation cohorts, respectively."
+    },
+    "Potentially actionable variant at baseline": {
+      "decision": "none",
+      "evidence": "In the discovery cohort, 75% (9/12) and 80% (20/25) of participants had clinically actionable mutations at baseline and relapse, respectively, primarily in the RAS, PI3K–AKT–mTOR and DNA damage repair pathways. Similar results were seen in the validation cohort, where 60% (9/14) and 73% (11/14) of participants had these mutations."
+    },
+    "Potentially actionable variant at relapse": {
+      "decision": "none",
+      "evidence": "In the discovery cohort, 75% (9/12) and 80% (20/25) of participants had clinically actionable mutations at baseline and relapse, respectively, primarily in the RAS, PI3K–AKT–mTOR and DNA damage repair pathways. Similar results were seen in the validation cohort, where 60% (9/14) and 73% (11/14) of participants had these mutations."
+    },
+    "Potentially actionable variant after surgery": {
+      "decision": "none",
+      "evidence": "According to the MRD molecular alterations, 60% (9/15) of participants in the discovery cohort and 71% (10/14) in the validation cohort exhibited potentially actionable mutations after surgery."
+    },
+    "Pathogenic germline variant": {
+      "decision": "none",
+      "evidence": "WES analysis of white blood cells (WBCs) facilitated the identification of pathogenic germline variants in 28% (7/25) of participants within the discovery cohort."
+    }
+  }
+}

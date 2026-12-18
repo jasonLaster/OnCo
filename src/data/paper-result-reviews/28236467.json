@@ -1,0 +1,119 @@
+{
+  "pmid": "28236467",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Control group": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control group",
+      "evidence": "randomly assigned (1:2) to an intervention group (offered flexible sigmoidoscopy screening) or a control group (not contacted)"
+    },
+    "Invited to one flexible sigmoidoscopy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "intervention group",
+      "evidence": "randomly assigned (1:2) to an intervention group (offered flexible sigmoidoscopy screening) or a control group (not contacted)"
+    },
+    "Invited to screening group": {
+      "decision": "same-as",
+      "sameAs": "Invited to one flexible sigmoidoscopy",
+      "evidence": "randomly assigned (1:2) to an intervention group (offered flexible sigmoidoscopy screening) or a control group (not contacted)"
+    },
+    "Screened": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received",
+      "evidence": "112 936 in the control group and 57 098 in the intervention group, 40 621 (71%) of whom were screened and 16 477 (29%) were not screened"
+    }
+  },
+  "endpoints": {
+    "Distal colorectal cancer incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Distal colorectal cancer incidence Not participated 1,757 1,580,613 111 (106-116) 534 805,569 66 (61-72) 0.60 (0.54 – 0.66)"
+    },
+    "Proximal colon cancer incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Proximal colon cancer incidence Not participated 1,078 1,585,450 68 (64-72) 527 806,658 65 (60-71) 0.96 (0.86 – 1.06)"
+    },
+    "Distal colorectal cancer mortality": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Distal colorectal cancer mortality† Not participated 511 1,589,869 32 (29-35) 143 809,093 18 (15-21) 0.55 (0.46 - 0.66)"
+    },
+    "Proximal colon cancer mortality": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Proximal colon cancer¶ | 403** | 23 (21–25) | 185** | 21 (18–24) | 0·91 (0·76–1·08) | 0·262"
+    },
+    "Non-colorectal-cancer mortality": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Non-colorectal cancer causes¶ | 25 413 | 1427 (1410–1445) | 12 926 | 1433 (1408–1458) | 1·00 (0·98–1·03) | 0·736"
+    },
+    "Colorectal cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": " | Diagnosis of colorectal cancer | 3253 | 28·8 | 1230 | 21·5 | 776 | 19·1 | 1645 | 415 | 98 (81–125)"
+    },
+    "Colorectal cancer death, registry coding": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": " | Colorectal cancer death† | 996 | 8·8 | 353 | 6·2 | 215 | 5·3 | 504 | 151 | 270 (204–397)"
+    },
+    "Colorectal cancer death, independently verified": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": " | Colorectal cancer death (verified) ‡ | 1188 | 10·5 | 416 | 7·3 | 250 | 6·2 | 601 | 185 | 220 (171–307)"
+    },
+    "Attendance at flexible sigmoidoscopy": {
+      "decision": "none",
+      "evidence": "112 936 in the control group and 57 098 in the intervention group, 40 621 (71%) of whom were screened and 16 477 (29%) were not screened"
+    },
+    "Distal colorectal cancer incidence, descending colon included": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Distal† 2,080‡ 117 (113-123) 647‡§ 72 (67-78) 285‡ 115 (102-129) 362‡§ 56 (50-62) 0.61 (0.56-0.67) <0.0001 0.47 (0.41-0.53) <0.0001"
+    },
+    "Proximal colon cancer incidence, descending colon counted as distal": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Proximal 1,166‡ 66 (62-70) 556‡§ 62 (57-67) 163‡ 66 (56-76) 393‡§ 60 (55-67) 0.94 (0.85-1.04) 0.235 0.92 (0.80-1.06) 0.235"
+    },
+    "Distal colorectal cancer mortality, descending colon included": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Distal CRC†¶ 573** 32 (30-35) 162** 18 (15-21) 88** 35 (29-44) 74** 11 (9-14) 0.56 (0.47-0.66) <0.0001 0.37 (0.28-0.48) <0.0001"
+    },
+    "Proximal colon cancer mortality, descending colon counted as distal": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Proximal CC¶ 372** 21 (19-23) 172** 19 (16-22) 45** 18 (13-24) 127** 19 (16-23) 0.91 (0.76-1.09) 0.316 0.89 (0.70-1.12) 0.315"
+    },
+    "Distal colorectal cancer incidence, household-censoring sensitivity analysis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Distal‡ 0.59 (0.54 - 0.64) <0.0001"
+    },
+    "Proximal colon cancer incidence, household-censoring sensitivity analysis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Proximal 0.96 (0.87 - 1.06) 0.434"
+    },
+    "Distal colorectal cancer mortality, household-censoring sensitivity analysis": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Distal colorectal cancer‡¶ 0.54 (0.45 - 0.65) <0.0001"
+    },
+    "Proximal colon cancer mortality, household-censoring sensitivity analysis": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Proximal colon cancer¶ 0.91 (0.76 - 1.08) 0.261"
+    },
+    "Non-colorectal-cancer mortality, household-censoring sensitivity analysis": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Non-colorectal cancer causes¶ 1.00 (0.98 - 1.02) 0.858"
+    }
+  }
+}

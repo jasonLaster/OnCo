@@ -1,0 +1,38 @@
+{
+  "pmid": "38111587",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Higher BCMG score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BCMG score",
+      "evidence": "patients classified in the higher BCMG score group had a worse prognosis than those in the lower BCMG score group"
+    },
+    "Lower BCMG score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BCMG score",
+      "evidence": "patients classified in the higher BCMG score group had a worse prognosis than those in the lower BCMG score group"
+    }
+  },
+  "endpoints": {
+    "Genes associated with prognosis on univariate Cox regression": {
+      "decision": "none",
+      "evidence": "The evaluation of the 116 genes involved a univariate COX regression to identify the 10 genes associated with prognosis."
+    },
+    "Survival by BCMG score group": {
+      "decision": "unsure",
+      "note": "The source labels this a survival analysis but the event definition was not verified.",
+      "evidence": "revealing statistically significant differences in survival analysis (P<0.05)."
+    },
+    "Independent prognostic value of the BCMG score in multivariate Cox regression": {
+      "decision": "unsure",
+      "note": "The source reports a multivariate prognostic association but the survival endpoint definition was not verified.",
+      "evidence": "(B) Multivariate Cox regression analysis uncovered that only the BCMG score  $(P &lt;   0.001)$  was an independent prognostic factor for TNBC patients."
+    },
+    "Survival": {
+      "decision": "unsure",
+      "note": "The extract does not establish the survival event definition for this result."
+    }
+  }
+}

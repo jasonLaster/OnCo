@@ -1,0 +1,114 @@
+{
+  "pmid": "38538867",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "SLATEv1 cassette (20×1)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SLATEv1 cassette (20×1)",
+      "evidence": "a ChAd68 vaccine encoding the SLATEv1 cassette (20×1) induced potent T cell responses to the HLA-A*11:01-matched TP53-S127Y neoantigen in mice (GeoMean 17,003 SFU/10^{6} splenocytes), while no response was detected to the KRAS-G12V or G12D neoantigens (6/6 mice <LOD, Fig. 4c)"
+    },
+    "KRAS-focused cassette (4×1)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "KRAS-focused cassette (4×1)",
+      "evidence": "In contrast, a KRAS-focused cassette (4×1) induced a strong T cell response to the KRAS-G12V neoantigen (GeoMean 1,185 SFU/10^{6} splenocytes, Fig. 3c)"
+    },
+    "TP53-S127Y (4×1-S127Y vector)": {
+      "decision": "not-an-arm",
+      "evidence": "the KRAS-G12V and the TP53-S127Y neoantigens were delivered in two different vaccine vectors, injected bilaterally into separate muscles in mice (4×1+4×1-S127Y)",
+      "note": "The labels distinguish two antigen responses measured in the same co-immunized mice."
+    },
+    "KRAS-G12V (4×1 vector)": {
+      "decision": "not-an-arm",
+      "evidence": "the KRAS-G12V and the TP53-S127Y neoantigens were delivered in two different vaccine vectors, injected bilaterally into separate muscles in mice (4×1+4×1-S127Y)",
+      "note": "The labels distinguish two antigen responses measured in the same co-immunized mice."
+    },
+    "4×1-S127Y cassette": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "4×1-S127Y cassette",
+      "evidence": "The addition of TP53-S127Y, which elicited strong TP53-S127Y-specific T cell responses (GeoMean 19,174 SFU/10^{6} splenocytes), completely eliminated T cell responses to the KRAS-G12V neoantigen (6/6 mice <LOD, Fig. 4c)"
+    },
+    "4×4 cassette": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "4×4",
+      "evidence": "a vaccine encoding four repeats of each KRAS neoantigen (4×4) drove significantly increased T cell responses to KRAS G12V compared to the vaccine cassette encoding only one copy (4×4 versus 4×1, Fig. 4e; P = 0.013, two-tailed Mann--Whitney)"
+    },
+    "4×1 cassette": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "4×1",
+      "evidence": "a vaccine encoding four repeats of each KRAS neoantigen (4×4) drove significantly increased T cell responses to KRAS G12V compared to the vaccine cassette encoding only one copy (4×4 versus 4×1, Fig. 4e; P = 0.013, two-tailed Mann--Whitney)",
+      "note": "This comparator is from the cassette-repeat experiment. The wording does not establish that it is the same mice as the other 4×1 comparison."
+    },
+    "TP53 neoantigens (not expressed by tumour)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "neoantigens",
+      "evidence": "The overall response rate was 0%, and median progression-free survival and overall survival were 1.9 months and 7.9 months, respectively. T cell responses were biased toward human leukocyte antigen-matched TP53 neoantigens encoded in the vaccine relative to KRAS neoantigens expressed by the patients' tumors"
+    },
+    "KRAS neoantigen (expressed by tumour)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "neoantigens",
+      "evidence": "The overall response rate was 0%, and median progression-free survival and overall survival were 1.9 months and 7.9 months, respectively. T cell responses were biased toward human leukocyte antigen-matched TP53 neoantigens encoded in the vaccine relative to KRAS neoantigens expressed by the patients' tumors"
+    }
+  },
+  "endpoints": {
+    "Molecular response (30% or greater reduction in neoantigen-specific ctDNA from baseline)": {
+      "decision": "none",
+      "evidence": "A molecular response (MR) characterized by a  $\\geq 30\\%$  reduction in neoantigen-specific ctDNA compared to baseline levels was observed in  $33\\%$  of patients evaluable for MR (4/12; Fig. 2d)."
+    },
+    "Positive ex vivo IFN-gamma ELISpot response to the HLA-matched tumour KRAS neoantigen at one or more postvaccination timepoints": {
+      "decision": "none",
+      "evidence": "positive responses were observed in  $31\\%$  (5/16) of patients at one or more postvaccination time point(s)"
+    },
+    "Detectable T cell response to the HLA-matched tumour KRAS neoantigen after in vitro stimulation": {
+      "decision": "none",
+      "evidence": "After antigen-specific T cell expansion,  $88\\%$  (15/17) of patients had detectable T cell responses to their HLA-matched tumor-specific KRAS neoantigen at a postvaccination time point."
+    },
+    "Ex vivo ELISpot response rate, tumour-irrelevant TP53 neoantigen versus tumour-relevant KRAS neoantigen": {
+      "decision": "none",
+      "evidence": "TP53 responses were observed more frequently via ex vivo ELISpot than KRAS responses within this patient subset (83% compared to  $33\\%$ , Fig. 3d)"
+    },
+    "Disease progression as best overall response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "A total of 8 out of 19 patients $(42\\%)$ had a BOR of stable disease (Fig. 2c and Extended Data Table 2), with 3 patients demonstrating decreases in target lesions (Extended Data Fig. 1). A total of 11 of 19 patients had a BOR of PD."
+    },
+    "Progression within 2 months of the first vaccination, among patients who progressed": {
+      "decision": "none",
+      "evidence": "A total of  $79\\%$  of patients (15/19) treated in phase 1 experienced PD, with all progressing early in the treatment course, when the neoantigen-specific T cell response is still being generated (11/15 within 2 months and 4/15 within 4 months after the first vaccination)."
+    },
+    "T cell response to the tumour KRAS neoantigen versus baseline (in vitro stimulated ELISpot)": {
+      "decision": "none",
+      "evidence": "After antigen-specific T cell expansion,  $88\\%$  (15/17) of patients had detectable T cell responses to their HLA-matched tumor-specific KRAS neoantigen at a postvaccination time point."
+    },
+    "T cell response to TP53-S127Y after the SLATEv1 cassette (20×1) vaccine": {
+      "decision": "none",
+      "evidence": "a ChAd68 vaccine encoding the SLATEv1 cassette (20×1) induced potent T cell responses to the HLA-A*11:01-matched TP53-S127Y neoantigen in mice (GeoMean 17,003 SFU/10^{6} splenocytes), while no response was detected to the KRAS-G12V or G12D neoantigens (6/6 mice <LOD, Fig. 4c)"
+    },
+    "T cell response to KRAS-G12V after the KRAS-focused cassette (4×1) vaccine": {
+      "decision": "none",
+      "evidence": "In contrast, a KRAS-focused cassette (4×1) induced a strong T cell response to the KRAS-G12V neoantigen (GeoMean 1,185 SFU/10^{6} splenocytes, Fig. 3c)"
+    },
+    "T cell responses to TP53-S127Y and KRAS-G12V when delivered in two separate vectors": {
+      "decision": "none",
+      "evidence": "which led to strong T cell responses to both the TP53-S127Y and KRAS-G12V neoantigens (GeoMean 14,240 and 775 SFU/10^{6} splenocytes, Fig. 3c)"
+    },
+    "Mice with KRAS-G12V response below the limit of detection after adding TP53-S127Y to the KRAS cassette": {
+      "decision": "none",
+      "evidence": "The addition of TP53-S127Y, which elicited strong TP53-S127Y-specific T cell responses (GeoMean 19,174 SFU/10^{6} splenocytes), completely eliminated T cell responses to the KRAS-G12V neoantigen (6/6 mice <LOD, Fig. 4c)"
+    },
+    "T cell response to KRAS-G12V, four repeats versus one copy of each KRAS neoantigen": {
+      "decision": "none",
+      "evidence": "a vaccine encoding four repeats of each KRAS neoantigen (4×4) drove significantly increased T cell responses to KRAS G12V compared to the vaccine cassette encoding only one copy (4×4 versus 4×1, Fig. 4e; P = 0.013, two-tailed Mann--Whitney)"
+    },
+    "Strong ex vivo IFN-gamma ELISpot response (>400 SFU per 10^6 PBMCs) to HLA-matched tumour KRAS neoantigen": {
+      "decision": "none",
+      "evidence": "positive responses were observed in  $31\\%$  (5/16) of patients at one or more postvaccination time point(s) (Fig. 3a and Extended Data Fig. 4). Within this subset, strong responses ( $&gt;400$  spot-forming units (SFU)/ $10^{6}$  PBMCs) were detected in three patients, and responses in four patients increased over levels observed pretreatment."
+    }
+  }
+}

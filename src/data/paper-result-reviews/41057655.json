@@ -1,0 +1,44 @@
+{
+  "pmid": "41057655",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Niraparib plus abiraterone, prednisone and ADT": {
+      "decision": "same-as",
+      "evidence": "Androgen deprivation therapy must have started at least 14 days and no longer than 6 months prior to randomization and was continued during study treatment.",
+      "sameAs": "Niraparib plus abiraterone and prednisone"
+    },
+    "Placebo plus abiraterone, prednisone and ADT": {
+      "decision": "same-as",
+      "evidence": "Androgen deprivation therapy must have started at least 14 days and no longer than 6 months prior to randomization and was continued during study treatment.",
+      "sameAs": "Placebo plus abiraterone and prednisone"
+    }
+  },
+  "endpoints": {
+    "Time to symptomatic progression": {
+      "decision": "none",
+      "evidence": "a clinically relevant cancer-related symptom event that required an intervention"
+    },
+    "Deaths at the first interim overall survival analysis": {
+      "decision": "canonical",
+      "evidence": "193 patients had died (an information fraction of 50%)",
+      "canonical": "all-cause-mortality"
+    },
+    "Needed a transfusion for anaemia": {
+      "decision": "none",
+      "evidence": "required at least one transfusion for anemia"
+    },
+    "Time to subsequent therapy": {
+      "decision": "unsure",
+      "evidence": "BRCA | Time to subsequent therapy | 44.6 | 30.0 | 0.47 (0.33–0.66) | <0.0001",
+      "note": "The extended-data table labels the outcome time to subsequent therapy. The result does not specify the event or how deaths before subsequent therapy were handled."
+    },
+    "Time to PSA progression": {
+      "decision": "none",
+      "evidence": "BRCA | Time to PSA progression | NE | 25.5 | 0.41 (0.29–0.59) | <0.0001"
+    },
+    "Confirmed PSA response": {
+      "decision": "none",
+      "evidence": "BRCA | Confirmed PSA response | 88.5 | 85.7 | 1.03 (0.96–1.12) | 0.42"
+    }
+  }
+}

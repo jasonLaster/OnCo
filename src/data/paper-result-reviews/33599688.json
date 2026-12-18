@@ -1,0 +1,52 @@
+{
+  "pmid": "33599688",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "PAM50 basal-like": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Pathologic complete response was significantly more frequent in PAM50 basal-like vs nonbasal-like cancers overall (202 of 386 [52.3%] vs 34 of 96 [35.4%]; P = .003)."
+    },
+    "PAM50 nonbasal-like": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Pathologic complete response was significantly more frequent in PAM50 basal-like vs nonbasal-like cancers overall (202 of 386 [52.3%] vs 34 of 96 [35.4%]; P = .003)."
+    },
+    "Immunomodulatory": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "among TNBC subtypes, immunomodulatory had the highest pCR rate (70 of 109  $[64.2\\%]$ ) and luminal androgen receptor, the lowest (8 of 29  $[27.6\\%]$ )"
+    },
+    "Luminal androgen receptor": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "among TNBC subtypes, immunomodulatory had the highest pCR rate (70 of 109  $[64.2\\%]$ ) and luminal androgen receptor, the lowest (8 of 29  $[27.6\\%]$ )"
+    },
+    "Above median for both proliferation and immune signatures": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "those above the median for both signatures had the highest pCR rate (84 of 125 [67%]), while those below the median for both had the lowest pCR rate (42 of 125 [34%])"
+    },
+    "Below median for both signatures": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "those above the median for both signatures had the highest pCR rate (84 of 125 [67%]), while those below the median for both had the lowest pCR rate (42 of 125 [34%])"
+    },
+    "Nonbasal-like": {
+      "decision": "same-as",
+      "sameAs": "PAM50 nonbasal-like",
+      "evidence": "|  Nonbasal-like | 2.00 (1.26-3.18) | .003 | 2.08 (1.22-3.55) | .007 | 1.80 (0.66-4.91) | .25  |"
+    },
+    "Basal-like": {
+      "decision": "same-as",
+      "sameAs": "PAM50 basal-like",
+      "evidence": "Carboplatin benefit was not significantly different in basal-like vs nonbasal subgroups ( $P = .80$ for interaction; Figure 2A)."
+    }
+  },
+  "endpoints": {
+    "Germline BRCA1 or BRCA2 variant carriers by PAM50 subtype": {
+      "decision": "none",
+      "evidence": "BRCA1 and/or BRCA2 variant carriers were not significantly different among basal-like vs nonbasal-like groups (61 of 386  $[15.8\\%]$ vs 14 of 96  $[14.6\\%]$ ;  $\\chi^2 P = .77$"
+    }
+  }
+}

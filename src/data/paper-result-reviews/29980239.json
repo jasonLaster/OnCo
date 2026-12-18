@@ -1,0 +1,61 @@
+{
+  "pmid": "29980239",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "TNBC cell lines": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "we found positive surface expression of NKG2DLs on all (5/5) human TNBC cell lines tested by flow cytometry"
+    },
+    "NKG2D-27z CAR T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "GFP-NKG2D-27z CAR T cells",
+      "evidence": "mice receiving GFP-NKG2D-BBz or GFP-NKG2D-27z CAR T cells were protected from rapid progression (Fig. 6b, c), which was significantly better than NKG2D-z T cells (P < 0.001)."
+    },
+    "NKG2D-BBz CAR T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "GFP-NKG2D-BBz",
+      "evidence": "mice receiving GFP-NKG2D-BBz or GFP-NKG2D-27z CAR T cells were protected from rapid progression (Fig. 6b, c), which was significantly better than NKG2D-z T cells (P < 0.001)."
+    },
+    "NKG2D-z CAR T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NKG2D-z T cells",
+      "evidence": "mice receiving GFP-NKG2D-BBz or GFP-NKG2D-27z CAR T cells were protected from rapid progression (Fig. 6b, c), which was significantly better than NKG2D-z T cells (P < 0.001)."
+    },
+    "Untransduced T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "untransduced T cells",
+      "evidence": "mice were assigned to the following treatment groups: administration of PBS, untransduced T cells, or NKG2D CAR (+) T cells"
+    }
+  },
+  "endpoints": {
+    "Cell lines with surface NKG2D ligand expression by flow cytometry": {
+      "decision": "none",
+      "evidence": "we found positive surface expression of NKG2DLs on all (5/5) human TNBC cell lines tested by flow cytometry"
+    },
+    "Tumour growth after CAR T cell treatment": {
+      "decision": "none",
+      "evidence": "mice receiving GFP-NKG2D-BBz or GFP-NKG2D-27z CAR T cells were protected from rapid progression (Fig. 6b, c), which was significantly better than NKG2D-z T cells (P < 0.001)."
+    },
+    "Survival of circulating human CD4 and CD8 T cells three weeks after the first dose": {
+      "decision": "none",
+      "evidence": "CD27 and 4-1BB signaling enhances the survival of circulating human CD4+ and CD8 +T cells in vivo 3 weeks after first dose of T cell infusion(P < 0.01)"
+    },
+    "Positive surface expression of NKG2D ligands": {
+      "decision": "none",
+      "evidence": "NKG2DLs are frequently expressed in breast cancer [21], and we found positive surface expression of NKG2DLs on all (5/5) human TNBC cell lines tested by flow cytometry."
+    },
+    "Cytotoxicity at an effector-to-target ratio of 1:2": {
+      "decision": "none",
+      "evidence": "When the E:T ratio was as low as 1:2, the cytotoxicity was more than 60% and increased as the E:T ratio increased (Fig. 3b)."
+    },
+    "GFP-positive T cells": {
+      "decision": "none",
+      "evidence": "Only ~ 30% of T cells were positive for GFP expression on day 5, but were preferentially enriched to more than 95% GFP+ after an additional 2 weeks of culture (Fig. 4a)."
+    }
+  }
+}

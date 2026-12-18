@@ -1,0 +1,115 @@
+{
+  "pmid": "39308141",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Carboplatin and nab-paclitaxel plus atezolizumab": {
+      "decision": "arm",
+      "record": "neotrip",
+      "arm": "Chemotherapy plus atezolizumab",
+      "evidence": "the same chemotherapy concurrent with atezolizumab 1,200 mg intravenously on day 1 (N = 138, CT/A arm)"
+    },
+    "Carboplatin and nab-paclitaxel alone": {
+      "decision": "arm",
+      "record": "neotrip",
+      "arm": "Chemotherapy",
+      "evidence": "carboplatin AUC2 and nab-paclitaxel 125 mg/m^{2} intravenously on days 1 and 8 (N = 142, CT arm)"
+    },
+    "DetermaIO-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DetermaIO",
+      "evidence": "The DetermaIO+ group (both arms combined) was 90.2% PDL1 positive and 69.2% had sTILs in the highest tertile, compared with 37.5% and 11.8%, respectively, in the DetermaIO- group (Fig. 1B)."
+    },
+    "DetermaIO-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DetermaIO",
+      "evidence": "The DetermaIO+ group (both arms combined) was 90.2% PDL1 positive and 69.2% had sTILs in the highest tertile, compared with 37.5% and 11.8%, respectively, in the DetermaIO- group (Fig. 1B)."
+    },
+    "Basal-like 1": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "In the overall population, the highest pCR rate was observed in BL1 (pCR 61% ), followed by M (pCR 54% ), MSL (pCR 43% ), BL2 (pCR 37% ), and LAR (pCR 21% )."
+    },
+    "Mesenchymal": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "In the overall population, the highest pCR rate was observed in BL1 (pCR 61% ), followed by M (pCR 54% ), MSL (pCR 43% ), BL2 (pCR 37% ), and LAR (pCR 21% )."
+    },
+    "Mesenchymal stem-like": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "In the overall population, the highest pCR rate was observed in BL1 (pCR 61% ), followed by M (pCR 54% ), MSL (pCR 43% ), BL2 (pCR 37% ), and LAR (pCR 21% )."
+    },
+    "Basal-like 2": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "In the overall population, the highest pCR rate was observed in BL1 (pCR 61% ), followed by M (pCR 54% ), MSL (pCR 43% ), BL2 (pCR 37% ), and LAR (pCR 21% )."
+    },
+    "Luminal androgen receptor": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "In the overall population, the highest pCR rate was observed in BL1 (pCR 61% ), followed by M (pCR 54% ), MSL (pCR 43% ), BL2 (pCR 37% ), and LAR (pCR 21% )."
+    },
+    "IO-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IO score",
+      "evidence": "IO score derived from microarray data of I-SPY2 was significantly associated with increased pCR rate in the paclitaxel plus pembrolizumab arm",
+      "note": "This is the I-SPY2 microarray cohort."
+    },
+    "IO+": {
+      "decision": "same-as",
+      "sameAs": "DetermaIO-positive",
+      "evidence": "In the CT/A arm, 69.8% (N = 30/43) of cancers that were DetermaIO+ had a pCR compared with 44.6% of IO- cancers (N = 29/65). In the CT arm, the pCR rates were 46.9% and 49.2% in the IO+ and IO- cancers, respectively (Fig. 1C).",
+      "note": "Both labels here refer to the NeoTRIP RT-qPCR cohort."
+    },
+    "IO-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IO score",
+      "evidence": "IO score derived from microarray data of I-SPY2 was significantly associated with increased pCR rate in the paclitaxel plus pembrolizumab arm",
+      "note": "This is the I-SPY2 microarray cohort."
+    },
+    "IO-": {
+      "decision": "same-as",
+      "sameAs": "DetermaIO-negative",
+      "evidence": "In the CT/A arm, 69.8% (N = 30/43) of cancers that were DetermaIO+ had a pCR compared with 44.6% of IO- cancers (N = 29/65). In the CT arm, the pCR rates were 46.9% and 49.2% in the IO+ and IO- cancers, respectively (Fig. 1C).",
+      "note": "Both labels here refer to the NeoTRIP RT-qPCR cohort."
+    },
+    "sTILs-high": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTILs",
+      "evidence": "|  sTILs-high vs. sTILs-low/mid | 1.98 (0.95–4.13) | 0.067 | 1.08 (0.36–3.27) | 0.894 | 4.31 (1.39–13.38) | 0.012 |   |"
+    },
+    "sTILs-low/mid": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "sTILs",
+      "evidence": "|  sTILs-high vs. sTILs-low/mid | 1.98 (0.95–4.13) | 0.067 | 1.08 (0.36–3.27) | 0.894 | 4.31 (1.39–13.38) | 0.012 |   |"
+    },
+    "PDL1+": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PDL1",
+      "evidence": "|  PDL1+ vs. PDL1- | 2.15 (1.10–4.22) | 0.025 | 3.40 (1.30–8.89) | 0.013 | 1.23 (0.46–3.29) | 0.683 |   |"
+    },
+    "PDL1-": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PDL1",
+      "evidence": "|  PDL1+ vs. PDL1- | 2.15 (1.10–4.22) | 0.025 | 3.40 (1.30–8.89) | 0.013 | 1.23 (0.46–3.29) | 0.683 |   |"
+    }
+  },
+  "endpoints": {
+    "PD-L1 positive": {
+      "decision": "none",
+      "evidence": "The DetermaIO+ group (both arms combined) was 90.2% PDL1 positive and 69.2% had sTILs in the highest tertile, compared with 37.5% and 11.8%, respectively, in the DetermaIO- group (Fig. 1B)."
+    },
+    "Stromal tumor-infiltrating lymphocytes in the highest tertile": {
+      "decision": "none",
+      "evidence": "The DetermaIO+ group (both arms combined) was 90.2% PDL1 positive and 69.2% had sTILs in the highest tertile, compared with 37.5% and 11.8%, respectively, in the DetermaIO- group (Fig. 1B)."
+    }
+  }
+}

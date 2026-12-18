@@ -1,0 +1,66 @@
+{
+  "pmid": "36446780",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "EPZ6438 250 mg/kg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EPZ6438",
+      "evidence": "The Kaplan-Meier survival curve of nude mice, either treated with vehicle control  $(n = 5)$  or EPZ6438  $(250\\mathrm{mg / kg})$ $(n = 5)$ .  $^10P = 0.0326$ , compared to vehicle control, log-rank test."
+    },
+    "EZH2-deltaSET overexpressing 4T-1": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EZH2-ΔSET OE",
+      "evidence": "Average weight of harvested tumors of Control, EZH2 (Y641-F) OE, and EZH2-ΔSET OE groups depicted by the graph,  $(n = 6)$  each group, data are represented as mean ± SD,  $P = 0.0068$ , compared to control, one way ANOVA, Dunnett's multiple comparisons test."
+    },
+    "EZH2 knockdown 4T-1": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EZH2 KD",
+      "evidence": "The Kaplan-Meier survival curve of control and EZH2 KD 4T-1 tumor-bearing mice cells ( $n = 10$ ),  $^2 P = 0.0001$ , compared to control, log-rank test."
+    },
+    "EZH2 Y641-F overexpressing 4T-1": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EZH2 (Y641-F) OE",
+      "evidence": "Average weight of harvested tumors of Control, EZH2 (Y641-F) OE, and EZH2-ΔSET OE groups depicted by the graph,  $(n = 6)$  each group, data are represented as mean ± SD,  $P = 0.0068$ , compared to control, one way ANOVA, Dunnett's multiple comparisons test."
+    },
+    "Vehicle control": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "vehicle control",
+      "evidence": "The Kaplan-Meier survival curve of nude mice, either treated with vehicle control  $(n = 5)$  or EPZ6438  $(250\\mathrm{mg / kg})$ $(n = 5)$ .  $^10P = 0.0326$ , compared to vehicle control, log-rank test."
+    },
+    "Control 4T-1": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "control",
+      "evidence": "The Kaplan-Meier survival curve of control and EZH2 KD 4T-1 tumor-bearing mice cells ( $n = 10$ ),  $^2 P = 0.0001$ , compared to control, log-rank test."
+    }
+  },
+  "endpoints": {
+    "Harvested primary tumor weight": {
+      "decision": "none",
+      "evidence": "Average weight of harvested tumors of Control, EZH2 (Y641-F) OE, and EZH2-ΔSET OE groups depicted by the graph,  $(n = 6)$  each group, data are represented as mean ± SD,  $P = 0.0068$ , compared to control, one way ANOVA, Dunnett's multiple comparisons test."
+    },
+    "Total bioluminescence photon flux (metastatic burden)": {
+      "decision": "none",
+      "evidence": "Quantitative bar graph representation of total photon flux calculated from the region of flux (ROI), compared to control,  $(n = 3)$  each group, data are represented as mean, error bar ± SD,  $P = 0.0021$ , compared to control, two way ANOVA, Turkey's multiple comparisons test."
+    },
+    "Survival of tumor-bearing mice, EZH2 knockdown": {
+      "decision": "unsure",
+      "note": "The figure reports Kaplan–Meier survival for mice. The excerpt does not establish the event definition or how humane endpoints were handled.",
+      "evidence": "The Kaplan-Meier survival curve of control and EZH2 KD 4T-1 tumor-bearing mice cells ( $n = 10$ ),  $^2 P = 0.0001$ , compared to control, log-rank test."
+    },
+    "Survival of tumor-bearing mice, EPZ6438 treatment": {
+      "decision": "unsure",
+      "note": "The figure reports Kaplan–Meier survival for mice. The excerpt does not establish the event definition or how humane endpoints were handled.",
+      "evidence": "The Kaplan-Meier survival curve of nude mice, either treated with vehicle control  $(n = 5)$  or EPZ6438  $(250\\mathrm{mg / kg})$ $(n = 5)$ .  $^10P = 0.0326$ , compared to vehicle control, log-rank test."
+    },
+    "Total bioluminescence photon flux, EPZ6438 treatment": {
+      "decision": "none",
+      "evidence": "Quantitative bar graph representation of total photon flux calculated from the region of flux (ROI); columns, a mean reading of triplicate samples, error bar,  $\\pm \\mathrm{SD}$ ,  $^2 P = 0.0078$ , compared to control, two-way ANOVA, Sidak's multiple comparisons test."
+    }
+  }
+}

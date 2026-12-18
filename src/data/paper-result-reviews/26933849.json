@@ -1,0 +1,42 @@
+{
+  "pmid": "26933849",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Every-3-week paclitaxel plus carboplatin": {
+      "decision": "arm",
+      "record": "nct01167712",
+      "arm": "Paclitaxel every 3 weeks plus carboplatin",
+      "evidence": "paclitaxel administered every 3 weeks"
+    }
+  },
+  "endpoints": {
+    "Anemia of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia of grade 3 or higher was reported in 36% (124 of 340 patients) of the patients who received weekly paclitaxel, as compared with 16% of those (54 of 343) treated with paclitaxel every 3 weeks (P<0.001)."
+    },
+    "Neutropenia of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia of grade 3 or higher occurred less often in the group that received weekly paclitaxel than in the group that received paclitaxel every 3 weeks (72% [246 of 340 patients] vs. 83% [286 of 343], P<0.001)."
+    },
+    "Sensory neuropathy of grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "more patients in the group that received weekly paclitaxel than in the group that received paclitaxel every 3 weeks had sensory neuropathy of grade 2 or higher (26% [88 of 340 patients] vs. 18% [61 of 343], P=0.01)."
+    },
+    "Red-cell transfusion": {
+      "decision": "none",
+      "evidence": "Patients who received weekly paclitaxel were more likely than those who received paclitaxel every 3 weeks to receive a cytokine (30% vs. 22%, P=0.02) or red-cell transfusion (55% vs. 23%, P<0.001)."
+    },
+    "Early discontinuation owing to adverse events (patient's decision to withdraw)": {
+      "decision": "unsure",
+      "note": "The quoted results give withdrawal counts without establishing that adverse events caused each withdrawal.",
+      "evidence": "35 of 291 patients (12%) in the group that received weekly paclitaxel and opted to receive bevacizumab, 6 of 55 (11%) in the group that received weekly paclitaxel and opted not to receive bevacizumab, 8 of 289 (3%) in the group that received paclitaxel every 3 weeks and opted to receive bevacizumab, and 4 of 57 (7%) in the group that received paclitaxel every 3 weeks and opted not to receive bevacizumab."
+    },
+    "Patient-reported health-related quality of life (FACT-O TOI score)": {
+      "decision": "none",
+      "evidence": "The maximum decrease in the FACT-O TOI score was 2.7 points (97.5% CI, -5.44 to 0.02; P=0.02) after completion of six cycles of chemotherapy, but this difference was not clinically significant.[17]"
+    }
+  }
+}

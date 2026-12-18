@@ -1,0 +1,129 @@
+{
+  "pmid": "41707645",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Basal-like immune-suppressed (BLIS)": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BLIS | 38 | 63 | 101  | |  IM | 14 | 42 | 56  | |  LAR | 17 | 30 | 47  | |  MES | 2 | 24 | 26  |"
+    },
+    "Immunomodulatory (IM)": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BLIS | 38 | 63 | 101  | |  IM | 14 | 42 | 56  | |  LAR | 17 | 30 | 47  | |  MES | 2 | 24 | 26  |"
+    },
+    "Luminal androgen receptor (LAR)": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BLIS | 38 | 63 | 101  | |  IM | 14 | 42 | 56  | |  LAR | 17 | 30 | 47  | |  MES | 2 | 24 | 26  |"
+    },
+    "Mesenchymal (MES)": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BLIS | 38 | 63 | 101  | |  IM | 14 | 42 | 56  | |  LAR | 17 | 30 | 47  | |  MES | 2 | 24 | 26  |"
+    },
+    "BL1": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BL1 | 31 | 21 | 52  | |  BL2 | 22 | 10 | 32  | |  LAR | 6 | 7 | 13  | |  M | 9 | 29 | 38  |"
+    },
+    "BL2": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BL1 | 31 | 21 | 52  | |  BL2 | 22 | 10 | 32  | |  LAR | 6 | 7 | 13  | |  M | 9 | 29 | 38  |"
+    },
+    "LAR": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BL1 | 31 | 21 | 52  | |  BL2 | 22 | 10 | 32  | |  LAR | 6 | 7 | 13  | |  M | 9 | 29 | 38  |"
+    },
+    "Mesenchymal (M)": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "|  BL1 | 31 | 21 | 52  | |  BL2 | 22 | 10 | 32  | |  LAR | 6 | 7 | 13  | |  M | 9 | 29 | 38  |"
+    },
+    "High TmS": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TmS",
+      "evidence": "This three-category TmS stratification also demonstrates increased statistical significance in their prognosis differences (Figures S1C and S1D, log rank  $p = 0.011$"
+    },
+    "Low TmS": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TmS",
+      "evidence": "This three-category TmS stratification also demonstrates increased statistical significance in their prognosis differences (Figures S1C and S1D, log rank  $p = 0.011$"
+    },
+    "Medium TmS": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TmS",
+      "evidence": "This three-category TmS stratification also demonstrates increased statistical significance in their prognosis differences (Figures S1C and S1D, log rank  $p = 0.011$"
+    },
+    "METABRIC": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "the TCGA cohort (2006--2016) showed a median disease-free survival (DFS) of 1.79 years, the historical METABRIC (1999--2010) showed a median relapse-free survival (RFS) of 1.57 years, the SCAN-B cohort (2010--2015) reported a median relapse-free interval (RFI) of 3.61 years, and the FUSCC cohort (2007--2014) showed a median RFS of 3.24 years."
+    }
+  },
+  "endpoints": {
+    "High tumor-specific total mRNA expression (TmS) by TNBC molecular subtype": {
+      "decision": "none",
+      "evidence": "|  BLIS | 38 | 63 | 101  | |  IM | 14 | 42 | 56  | |  LAR | 17 | 30 | 47  | |  MES | 2 | 24 | 26  |"
+    },
+    "Relapse-free interval after chemotherapy": {
+      "decision": "unsure",
+      "note": "The paper reports different survival outcomes in different cohorts. The result excerpt does not define relapse-free interval or establish equivalence to a canonical outcome.",
+      "evidence": "the TCGA cohort (2006--2016) showed a median disease-free survival (DFS) of 1.79 years, the historical METABRIC (1999--2010) showed a median relapse-free survival (RFS) of 1.57 years, the SCAN-B cohort (2010--2015) reported a median relapse-free interval (RFI) of 3.61 years, and the FUSCC cohort (2007--2014) showed a median RFS of 3.24 years."
+    },
+    "Relapse-free interval": {
+      "decision": "unsure",
+      "note": "The paper reports different survival outcomes in different cohorts. The result excerpt does not define relapse-free interval or establish equivalence to a canonical outcome.",
+      "evidence": "the TCGA cohort (2006--2016) showed a median disease-free survival (DFS) of 1.79 years, the historical METABRIC (1999--2010) showed a median relapse-free survival (RFS) of 1.57 years, the SCAN-B cohort (2010--2015) reported a median relapse-free interval (RFI) of 3.61 years, and the FUSCC cohort (2007--2014) showed a median RFS of 3.24 years."
+    },
+    "Tumor-infiltrating lymphocytes estimated from H&E images": {
+      "decision": "none",
+      "evidence": "In SCAN-B, high-TmS tumors showed significantly higher tumor-infiltrating lymphocytes (TILs estimated by H&amp;E images $^{39}$ ) as compared to low-TmS tumors (Figure 3A, two-sided Wilcoxon rank-sum test,  $p &lt; 0.001$ )"
+    },
+    "Stromal content of the tumor slide": {
+      "decision": "none",
+      "evidence": "Low-TmS tumors exhibited significantly higher stromal content (median ± median absolute deviation [MAD] pixel counts:  $38.9\\% \\pm 16.5\\%$  vs.  $28.1\\% \\pm 13.5\\%$ , two-sided Wilcoxon rank-sum test  $p &lt; 0.05$ ) and lower immune cell infiltration (median ± MAD pixel counts:  $1.2\\% \\pm 1.4\\%$  vs.  $3.1\\% \\pm 3.2\\%$ , two-sided Wilcoxon rank-sum test  $p &lt; 0.01$ ), while the percentage of tumor tissue remained comparable between groups (Figure 3D)."
+    },
+    "Immune cell content of the tumor slide": {
+      "decision": "none",
+      "evidence": "Low-TmS tumors exhibited significantly higher stromal content (median ± median absolute deviation [MAD] pixel counts:  $38.9\\% \\pm 16.5\\%$  vs.  $28.1\\% \\pm 13.5\\%$ , two-sided Wilcoxon rank-sum test  $p &lt; 0.05$ ) and lower immune cell infiltration (median ± MAD pixel counts:  $1.2\\% \\pm 1.4\\%$  vs.  $3.1\\% \\pm 3.2\\%$ , two-sided Wilcoxon rank-sum test  $p &lt; 0.01$ ), while the percentage of tumor tissue remained comparable between groups (Figure 3D)."
+    },
+    "Tumor to immune cell contact frequency": {
+      "decision": "none",
+      "evidence": "we found that high-TmS tumors displayed significantly increased tumor-immune cell contacts (median ± MAD contact frequency percentage:  $0.83\\% \\pm 0.86\\%$  vs.  $0.27\\% \\pm 0.27\\%$ , two-sided Wilcoxon rank-sum test  $p &lt; 0.01$ , Figure 3E)"
+    },
+    "Tumor to stromal cell contact frequency": {
+      "decision": "none",
+      "evidence": "percentage:  $27.86\\% \\pm 10.54\\%$  vs.  $22.31\\% \\pm 6.71\\%$ , two-sided Wilcoxon rank-sum test  $p &lt; 0.05$ , Figure 3E)"
+    },
+    "Tumor-specific total mRNA expression (TmS) by cohort": {
+      "decision": "none",
+      "evidence": "|  TmS Mean ± SD | 3.87 ± 3.25 | 3.68 ± 2.38 | 2.14 ± 1.17 | 2.74 ± 4.35  |"
+    },
+    "Distribution of TmS categories across FUSCC subtypes": {
+      "decision": "none",
+      "evidence": "|  Chi-square test | 0.0167 | 0.21  |"
+    },
+    "Received an anthracycline": {
+      "decision": "none",
+      "evidence": "|  Anthracycline % | 36.10% | Not available | 97.20% | Not available  |"
+    },
+    "Received a taxane": {
+      "decision": "none",
+      "evidence": "|  Taxane % | 26.50% | Not available | 87.50% | 79.10%  |"
+    },
+    "Received carboplatin": {
+      "decision": "none",
+      "evidence": "|  Carboplatin % | 1.20% | Not available | 1.40% | Not available  |"
+    },
+    "T cell dysfunction versus exclusion and memory B cell enrichment in low-TmS tumors": {
+      "decision": "none",
+      "evidence": "These findings reveal population-specific immunosuppressive mechanisms in low-TmS tumors: European cohorts show physical exclusion of immune cells by stromal barriers, while Asian cohorts exhibit functional immune dysfunction despite immune cell presence, with a distinctive role for memory B cells."
+    }
+  }
+}

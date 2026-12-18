@@ -1,0 +1,31 @@
+{
+  "pmid": "39282897",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ipilimumab",
+      "evidence": "or ipilimumab (3 mg per kilogram) every 3 weeks for four doses plus placebo."
+    },
+    "Nivolumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab",
+      "evidence": "nivolumab (3 mg per kilogram) every 2 weeks plus placebo"
+    },
+    "Nivolumab plus ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab plus ipilimumab",
+      "evidence": "with nivolumab plus ipilimumab"
+    }
+  },
+  "endpoints": {
+    "Melanoma-specific survival": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "an event was defined as death from melanoma; data for death from other causes were censored."
+    }
+  }
+}

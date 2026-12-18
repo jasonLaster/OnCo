@@ -1,0 +1,68 @@
+{
+  "pmid": "37578666",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Carboplatin-containing regimen": {
+      "decision": "arm",
+      "evidence": "with carboplatin AUC 1.5 (experimental arm) once every 7 days for 12 cycles",
+      "record": "nct02978495",
+      "arm": "Experimental"
+    },
+    "Paclitaxel plus carboplatin": {
+      "decision": "arm",
+      "evidence": "with carboplatin AUC 1.5 (experimental arm) once every 7 days for 12 cycles",
+      "record": "nct02978495",
+      "arm": "Experimental"
+    },
+    "Non-carboplatin-containing regimen": {
+      "decision": "arm",
+      "evidence": "without carboplatin (control arm)",
+      "record": "nct02978495",
+      "arm": "Control"
+    },
+    "Paclitaxel": {
+      "decision": "arm",
+      "evidence": "without carboplatin (control arm)",
+      "record": "nct02978495",
+      "arm": "Control"
+    },
+    "Pathogenic BRCA mutation": {
+      "decision": "characteristic",
+      "evidence": "The pCR rate was higher in patients with pathogenic BRCA mutation (62.1%) compared to patients with BRCA wild-type status (30.8%): OR 3.74 (95% CI 1.58--8.82, p = 0.003, Table 3).",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA"
+    },
+    "BRCA wild-type": {
+      "decision": "characteristic",
+      "evidence": "The pCR rate was higher in patients with pathogenic BRCA mutation (62.1%) compared to patients with BRCA wild-type status (30.8%): OR 3.74 (95% CI 1.58--8.82, p = 0.003, Table 3).",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA"
+    }
+  },
+  "endpoints": {
+    "Treatment dose reduction": {
+      "decision": "canonical",
+      "evidence": "Toxicity-based dose adjustments were carried out according to drug-specific standard guidelines.",
+      "canonical": "ae-dose-reduction"
+    },
+    "Mastectomy": {
+      "decision": "none",
+      "evidence": "there were no differences in the mastectomy rate between the two groups: 71.4% in the carboplatin arm and 63.9% in the control arm (p = 0.373)"
+    },
+    "Permanent treatment discontinuation": {
+      "decision": "unsure",
+      "evidence": "However, there was no difference in the rate of permanent treatment discontinuation between groups (34.2% vs. 32.1%, p = 0.488)",
+      "note": "The quoted result reports permanent discontinuation without specifying which causes were counted."
+    },
+    "Neutropenia": {
+      "decision": "canonical",
+      "evidence": "Neutropenia, n (%) | 47 (64.4) | 11 (15.1) | 27 (37) | 8 (11)",
+      "canonical": "adverse-event-term"
+    },
+    "Peripheral neuropathy": {
+      "decision": "canonical",
+      "evidence": "Neuropathy, n (%) | 31 (42.5) | 4 (5.5) | 31 (42.5) | 0",
+      "canonical": "adverse-event-term"
+    }
+  }
+}

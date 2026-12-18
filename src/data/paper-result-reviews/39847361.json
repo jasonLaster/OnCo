@@ -1,0 +1,75 @@
+{
+  "pmid": "39847361",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Laparoscopic TME": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "laparoscopic TME",
+      "evidence": "Randomization of eligible patients in a 1:1 ratio between transanal TME and laparoscopic TME treatments was facilitated through a web-based system at the data center in Guangzhou, China."
+    },
+    "Transanal TME": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "transanal TME",
+      "evidence": "Randomization of eligible patients in a 1:1 ratio between transanal TME and laparoscopic TME treatments was facilitated through a web-based system at the data center in Guangzhou, China."
+    }
+  },
+  "endpoints": {
+    "First recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Recurrenced | 86 | 96 | −1.8 (−6.4 to 2.8) | 0.88 (0.66 to 1.18) | .41"
+    },
+    "First recurrence, local only": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Locale | 14 | 18 | −0.7 (−2.9 to 1.5) | 0.77 (0.38 to 1.54) | .46"
+    },
+    "First recurrence, liver only": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Liver | 9 | 11 | −0.4 (−2.1 to 1.4) | 0.81 (0.34 to 1.95) | .64"
+    },
+    "First recurrence, lung only": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Lung | 17 | 25 | −1.5 (−3.9 to 1.0) | 0.67 (0.36 to 1.24) | .20"
+    },
+    "First recurrence at multiple sites": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Multiple sitesf | 28 | 27 | 0.2 (−2.6 to 3.0) | 1.02 (0.60 to 1.74) | .93"
+    },
+    "First recurrence at other or uncertain sites": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Encompasses hematogenous recurrences at sites other than local recurrence, liver, and lung, such as recurrences at distant lymph nodes, brain, bone, peritoneum, and unspecified sites."
+    },
+    "Death from other causes": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Other causei | 11 | 13 | −0.4 (−2.3 to 1.6) | 0.83 (0.37 to 1.86) | .66"
+    },
+    "Complete macroscopic resection": {
+      "decision": "none",
+      "evidence": "Complete | 487 (89.5) | 469 (86.1)"
+    },
+    "Positive circumferential resection margin": {
+      "decision": "none",
+      "evidence": "Positive (≤1 mm) | 5 (0.9) | 5 (0.9)"
+    },
+    "Positive distal resection margin": {
+      "decision": "none",
+      "evidence": "Positive (≤1 mm) | 2 (0.4) | 4 (0.7)"
+    },
+    "Received preoperative therapy": {
+      "decision": "none",
+      "evidence": "Preoperative therapy | 211 (38.8) | 179 (32.8)"
+    },
+    "Received adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Adjuvant chemotherapy | 297 (54.6) | 301 (55.2)"
+    }
+  }
+}

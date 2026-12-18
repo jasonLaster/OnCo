@@ -1,0 +1,47 @@
+{
+  "pmid": "32215577",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Observational (no SBRT)": {
+      "decision": "arm",
+      "record": "oriole",
+      "arm": "Observation",
+      "evidence": "Participants were randomized to the SABR or observation arm in a 2:1 ratio using an interactive web response system."
+    },
+    "SBRT": {
+      "decision": "arm",
+      "record": "oriole",
+      "arm": "Stereotactic ablative radiotherapy",
+      "evidence": "Participants were randomized to the SABR or observation arm in a 2:1 ratio using an interactive web response system."
+    },
+    "No untreated PSMA-avid lesion": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received",
+      "evidence": "The proportion of men with no untreated lesions with progression at 6 months was 1 of 19 (5%; 95% CI, 0-26.8) compared with 6 of 16 (38%; 95% CI, 18.5-61.5) for those with any untreated lesions (P = .03)."
+    },
+    "Any untreated PSMA-avid lesion": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received",
+      "evidence": "The proportion of men with no untreated lesions with progression at 6 months was 1 of 19 (5%; 95% CI, 0-26.8) compared with 6 of 16 (38%; 95% CI, 18.5-61.5) for those with any untreated lesions (P = .03)."
+    }
+  },
+  "endpoints": {
+    "Disease progression at 6 months, composite": {
+      "decision": "none",
+      "evidence": "The primary outcome was progression at 6 months by prostate-specific antigen level increase, progression detected by conventional imaging, symptomatic progression, ADT initiation for any reason, or death."
+    },
+    "PSA progression at 6 months": {
+      "decision": "none",
+      "evidence": "The proportion of participants with disease progression by PSA level at 6 months was 4 of 36 patients (11%; 95% CI, 3.9-26.1) treated with SABR and 9 of 18 patients (50%; 95% CI, 29.1-70.9) in the observation arm (P = .005)."
+    },
+    "Progression at 6 months by untreated PSMA-avid lesions": {
+      "decision": "none",
+      "evidence": "The primary outcome was progression at 6 months by prostate-specific antigen level increase, progression detected by conventional imaging, symptomatic progression, ADT initiation for any reason, or death."
+    },
+    "New metastases at 180 days by untreated PSMA-avid lesions": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "The proportion of men who developed new metastatic lesions at 180 days was 3 of 19 (15.8%; 95% CI, 4.9-38.6) with no untreated lesions and 10 of 16 (62.5%; 95% CI, 38.5-81.5) with any untreated lesions (P = .006)."
+    }
+  }
+}

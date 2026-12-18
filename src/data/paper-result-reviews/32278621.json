@@ -1,0 +1,67 @@
+{
+  "pmid": "32278621",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Platinum (cohorts B to F)": {
+      "decision": "not-an-arm",
+      "evidence": "in patients who received platinum (cohorts B–F)"
+    },
+    "With platinum": {
+      "decision": "not-an-arm",
+      "evidence": "in patients who received platinum (cohorts B–F)"
+    },
+    "No platinum (cohort A)": {
+      "decision": "arm",
+      "evidence": "in patients who did not (cohort A)",
+      "record": "nct02622074",
+      "arm": "Cohort A"
+    },
+    "Without platinum": {
+      "decision": "arm",
+      "evidence": "in patients who did not (cohort A)",
+      "record": "nct02622074",
+      "arm": "Cohort A"
+    },
+    "Platinum every 3 weeks": {
+      "decision": "not-an-arm",
+      "evidence": "patients who received platinum every 3 weeks compared with weekly"
+    },
+    "Platinum weekly": {
+      "decision": "not-an-arm",
+      "evidence": "patients who received platinum every 3 weeks compared with weekly"
+    },
+    "Complete or partial response on MRI": {
+      "decision": "characteristic",
+      "evidence": "ORR (complete or partial response per RECIST, version 1.1) by site radiology review",
+      "characteristic": "response"
+    },
+    "Non-responders on MRI": {
+      "decision": "characteristic",
+      "evidence": "ORR (complete or partial response per RECIST, version 1.1) by site radiology review",
+      "characteristic": "response"
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher neutropenia (treatment-related)": {
+      "decision": "canonical",
+      "evidence": "The most common grade ≥3 treatment-related adverse event was neutropenia (73%).",
+      "canonical": "adverse-event-term"
+    },
+    "Pre-treatment PD-L1 combined positive score by pCR (ypT0/Tis ypN0)": {
+      "decision": "none",
+      "evidence": "(30% [interquartile range (IQR) 5-69] versus 5% [IQR 2-38])"
+    },
+    "Pre-treatment stromal TILs by pCR (ypT0/Tis ypN0)": {
+      "decision": "none",
+      "evidence": "[42% (IQR 10-74) versus  $10\\%$  (IQR 5-25)]"
+    },
+    "On-treatment stromal TILs by pCR (ypT0/Tis ypN0)": {
+      "decision": "none",
+      "evidence": "[65% (IQR 5-89) versus 25% (IQR 2-48)]"
+    },
+    "Change in stromal TILs after one dose of single-agent pembrolizumab": {
+      "decision": "none",
+      "evidence": "The administration of one dose of single-agent pembrolizumab led to a mean increase of the absolute number of sTILs by 11%."
+    }
+  }
+}

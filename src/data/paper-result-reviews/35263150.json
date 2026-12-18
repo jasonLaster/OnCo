@@ -1,0 +1,84 @@
+{
+  "pmid": "35263150",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {},
+  "endpoints": {
+    "Completion of preoperative treatment, allowing dose reduction or delay": {
+      "decision": "none",
+      "evidence": "The completion rate (reduced radiotherapy or chemotherapy doses, or delayed completion) and full-dose completion rates (completion of all radiotherapy and chemotherapy cycles) of preoperative treatment were 82.6% versus 95.2% (P < .001) and 74.8% versus 93.2% (P < .001) in the TNT and CRT groups, respectively."
+    },
+    "Full-dose completion of preoperative treatment": {
+      "decision": "none",
+      "evidence": "The completion rate (reduced radiotherapy or chemotherapy doses, or delayed completion) and full-dose completion rates (completion of all radiotherapy and chemotherapy cycles) of preoperative treatment were 82.6% versus 95.2% (P < .001) and 74.8% versus 93.2% (P < .001) in the TNT and CRT groups, respectively."
+    },
+    "Grade III to V acute toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The prevalence of acute grade III-V toxicities during preoperative treatments was 26.5% in the TNT group versus 12.6% in the CRT group (P < .001)."
+    },
+    "Grade 3 to 4 haematological toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The most common grade 3-4 acute toxicity was hematologic, with 15.8% in the TNT group versus 2.0% in the CRT group (P < .001; Table 2)."
+    },
+    "Clinical complete response": {
+      "decision": "unsure",
+      "note": "The result reports cCR. The criteria used to define it were not verified.",
+      "evidence": "33 of 298 patients (11.1%) in the TNT group and 13 of 293 (4.4%) in the CRT group achieved cCR, regardless of watch-and-wait or surgery."
+    },
+    "Pathological complete response or sustained clinical complete response": {
+      "decision": "none",
+      "evidence": "The total rate of pCR and sustained cCR in the TNT group was 21.8%, which was significantly higher than that in the CRT group (12.3%, P = .002)."
+    },
+    "R0 resection": {
+      "decision": "none",
+      "evidence": "Among the 465 patients who received surgery, 91.5% in the TNT group and 87.8% of patients in the CRT group underwent R0 resection (P = .189)."
+    },
+    "Completion of planned adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Of patients who received adjuvant chemotherapy (n = 351), 108 patients (60.0%) in the TNT group and 82 patients (48.3%; P = .009) in the CRT group completed planned cycles of adjuvant chemotherapy."
+    },
+    "Grade III to IV toxicity during adjuvant chemotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The incidence of grade III-IV toxicities with adjuvant chemotherapy was 3.3% in the TNT group compared with 11.8% (P = .003) in the CRT group."
+    },
+    "Grade III or higher surgical complications": {
+      "decision": "none",
+      "evidence": "the prevalence of grade III+ surgical complications was similar between the two groups (TNT group, 14.0% v CRT group, 15.7%; P = .625)."
+    },
+    "Type of surgery": {
+      "decision": "none",
+      "evidence": "Type of surgery\nAbdominoperineal resection | 106 (45.1) | 95 (41.3)\nAnterior resection | 111 (47.2) | 121 (52.6)\nHartmann procedure | 13 (5.5) | 8 (3.5)\nOthers | 5 (2.1) | 6 (2.6)"
+    },
+    "Pathologic T category": {
+      "decision": "none",
+      "evidence": "Pathologic T category\nypT0 | 40 (17.2) | 32 (13.9)\nypT1 | 9 (3.8) | 10 (4.3)\nypT2 | 73 (31.1) | 64 (27.8)\nypT3 | 106 (45.1) | 113 (49.1)\nypT4 | 7 (3.0) | 10 (4.3)\nMissing | 0 (0) | 1 (0.4)"
+    },
+    "Pathologic N category": {
+      "decision": "none",
+      "evidence": "Pathologic N category\nypN0 | 167 (71.1) | 158 (68.7)\nypN1 | 55 (23.4) | 54 (23.5)\nypN2 | 12 (5.1) | 16 (7.1)\nMissing | 1 (0.4) | 2 (0.8)"
+    },
+    "Pathologic stage": {
+      "decision": "none",
+      "evidence": "Pathologic stage\n0 | 39 (16.6) | 27 (11.8)\nI | 69 (29.4) | 64 (27.8)\nII | 61 (26.0) | 67 (29.1)\nIIIA | 12 (5.1) | 15 (6.5)\nIIIB | 52 (22.1) | 47 (20.4)\nIIIC | 2 (0.9) | 8 (3.5)\nMissing | 0 (0) | 2 (0.8)"
+    },
+    "Time from start of radiotherapy to surgery": {
+      "decision": "none",
+      "evidence": "Time interval to surgery, weeks, median (range)\nFrom start of radiotherapy to surgery | 21 (4-64) | 14 (10-57)\nFrom end of radiotherapy to surgery | 20 (3-63) | 9 (5-36)\nFrom end of neoadjuvant therapy to surgery | 6 (3-32) | 9 (5-36)"
+    },
+    "Time from end of radiotherapy to surgery": {
+      "decision": "none",
+      "evidence": "Time interval to surgery, weeks, median (range)\nFrom start of radiotherapy to surgery | 21 (4-64) | 14 (10-57)\nFrom end of radiotherapy to surgery | 20 (3-63) | 9 (5-36)\nFrom end of neoadjuvant therapy to surgery | 6 (3-32) | 9 (5-36)"
+    },
+    "Time from end of neoadjuvant therapy to surgery": {
+      "decision": "none",
+      "evidence": "Time interval to surgery, weeks, median (range)\nFrom start of radiotherapy to surgery | 21 (4-64) | 14 (10-57)\nFrom end of radiotherapy to surgery | 20 (3-63) | 9 (5-36)\nFrom end of neoadjuvant therapy to surgery | 6 (3-32) | 9 (5-36)"
+    },
+    "Death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Deaths | 47/302 (15.6) | 63/297 (21.2)"
+    }
+  }
+}

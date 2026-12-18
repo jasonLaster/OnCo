@@ -1,0 +1,37 @@
+{
+  "pmid": "36172173",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Niraparib": {
+      "decision": "arm",
+      "evidence": "A total of 733 patients were randomized to niraparib (n = 487) and placebo (n = 246) in the PRIMA trial.",
+      "record": "article",
+      "arm": "Niraparib"
+    },
+    "Placebo": {
+      "decision": "arm",
+      "evidence": "A total of 733 patients were randomized to niraparib (n = 487) and placebo (n = 246) in the PRIMA trial.",
+      "record": "article",
+      "arm": "Placebo"
+    }
+  },
+  "endpoints": {
+    "Time with grade 2 or higher symptomatic adverse events before progression (TOX)": {
+      "decision": "none",
+      "evidence": "TOX, time before PFS during which patients experienced grade ⩾2 AEs"
+    },
+    "Time without symptoms of disease or toxicity (TWiST)": {
+      "decision": "none",
+      "evidence": "TWiST, time without symptoms of disease or toxicity"
+    },
+    "Quality-adjusted time without symptoms of disease or toxicity (Q-TWiST)": {
+      "decision": "none",
+      "evidence": "patients treated with niraparib had significantly greater mean Q-TWiST gain compared with placebo in both the HRd (difference [95% CI], 5.9 [3.5–8.6] months) and ITT (difference [95% CI], 3.5 [1.7–5.6] months) populations"
+    },
+    "Grade 2 or higher symptomatic adverse event of interest before progression": {
+      "decision": "canonical",
+      "evidence": "a total of 140/487 and 42/246 patients in the niraparib and placebo groups, respectively, experienced grade ⩾2 symptomatic AEs of interest prior to PFS or last assessment date",
+      "canonical": "adverse-events"
+    }
+  }
+}

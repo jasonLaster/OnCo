@@ -1,0 +1,83 @@
+{
+  "pmid": "32373345",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Control T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CTL T",
+      "evidence": "mice were administrated with CTL T or EGFR CAR-T cells (5.0 × 106 cells per injection; six mice per group) every other day for 2 months and observed for as long as 140 days"
+    },
+    "EGFR CAR-T cells, 5 million cells per injection": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EGFR CAR-T cells",
+      "evidence": "mice were administrated with CTL T or EGFR CAR-T cells (5.0 × 106 cells per injection; six mice per group) every other day for 2 months and observed for as long as 140 days"
+    },
+    "Fc-EGFR": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Fc-EGFR",
+      "evidence": "The infection efficiency of Fc-EGFR and Hinge-EGFR CAR was 32.8% and 30.4%, respectively (Figure 2e)"
+    },
+    "Fc-EGFR CAR": {
+      "decision": "same-as",
+      "sameAs": "Fc-EGFR",
+      "evidence": "The infection efficiency of Fc-EGFR and Hinge-EGFR CAR was 32.8% and 30.4%, respectively (Figure 2e)"
+    },
+    "Hinge-EGFR": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Hinge-EGFR CAR",
+      "evidence": "The infection efficiency of Fc-EGFR and Hinge-EGFR CAR was 32.8% and 30.4%, respectively (Figure 2e)"
+    },
+    "Hinge-EGFR CAR": {
+      "decision": "same-as",
+      "sameAs": "Hinge-EGFR",
+      "evidence": "The infection efficiency of Fc-EGFR and Hinge-EGFR CAR was 32.8% and 30.4%, respectively (Figure 2e)"
+    },
+    "With MDA-MB-231 stimulation": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "MDA-MB-231 cell stimulation",
+      "evidence": "We found that 29.3% of T cells were a naïve-associated population (CD3+CD8+CD62L+CCR7+) in the absence of tumor cells (Supplementary figure 4a), increasing to 48.6% upon MDA-MB-231 cell stimulation"
+    },
+    "Without tumor cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "absence of tumor cells",
+      "evidence": "We found that 29.3% of T cells were a naïve-associated population (CD3+CD8+CD62L+CCR7+) in the absence of tumor cells (Supplementary figure 4a), increasing to 48.6% upon MDA-MB-231 cell stimulation"
+    }
+  },
+  "endpoints": {
+    "Mice cured with no signs of tumour at 4 months": {
+      "decision": "none",
+      "evidence": "In parallel, we evaluated the survival of mice and observed that in the control group, all six mice died before day 55, whereas in the EGFR CAR‐T cell‐treated group, the following occurred: two mice were cured and presented no signs of tumors, even after 4 months"
+    },
+    "Death before day 55": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "In parallel, we evaluated the survival of mice and observed that in the control group, all six mice died before day 55, whereas in the EGFR CAR‐T cell‐treated group, the following occurred: two mice were cured and presented no signs of tumors, even after 4 months"
+    },
+    "Lentiviral infection efficiency of primary T cells": {
+      "decision": "none",
+      "evidence": "The infection efficiency of Fc-EGFR and Hinge-EGFR CAR was 32.8% and 30.4%, respectively (Figure 2e)"
+    },
+    "Naive-associated (CD3+CD8+CD62L+CCR7+) fraction of T cells": {
+      "decision": "none",
+      "evidence": "We found that 29.3% of T cells were a naïve-associated population (CD3+CD8+CD62L+CCR7+) in the absence of tumor cells (Supplementary figure 4a), increasing to 48.6% upon MDA-MB-231 cell stimulation"
+    },
+    "Expansion of third-generation EGFR CAR T cells": {
+      "decision": "none",
+      "evidence": "Our data indicated that the third generation of EGFR CAR‐T cells expanded more than 15‐fold in 10 days, which was much faster than the expansion of the second generation of CAR‐T cells (Supplementary figure 9b)."
+    },
+    "T-cell expansion over three weeks": {
+      "decision": "none",
+      "evidence": "the number of Fc‐EGFR CAR lentivirus‐infected T cells increased at least 40‐fold in 3 weeks, whereas that of Hinge‐EGFR CAR lentivirus‐infected T cells increased only fivefold (Figure 2f)."
+    },
+    "Survival and tumour fate in xenograft mice": {
+      "decision": "none",
+      "evidence": "In parallel, we evaluated the survival of mice and observed that in the control group, all six mice died before day 55, whereas in the EGFR CAR‐T cell‐treated group, the following occurred: two mice were cured and presented no signs of tumors, even after 4 months"
+    }
+  }
+}

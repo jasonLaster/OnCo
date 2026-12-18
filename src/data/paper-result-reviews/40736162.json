@@ -1,0 +1,39 @@
+{
+  "pmid": "40736162",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Early tumor shrinkage below 37%": {
+      "decision": "characteristic",
+      "characteristic": "response",
+      "evidence": "|  ETS rate (≥ 37% vs < 37%)b | 14.9 (4.5–49.0) | < .001 | 9.7 (2.4–39.3) | < .001  |"
+    },
+    "Tumor unifocal on baseline MRI": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "|  Focality (unifocal vs multifocal) | 4.4 (1.7–11.5) | .003 | 7.2 (1.8–28.6) | .001  |"
+    },
+    "Multifocal": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "|  Focality (unifocal vs multifocal) | 4.4 (1.7–11.5) | .003 | 7.2 (1.8–28.6) | .001  |"
+    }
+  },
+  "endpoints": {
+    "Early response on MRI by iRECIST": {
+      "decision": "none",
+      "evidence": "2% (2/90) of patients showed iCR, 66% (59/90) showed iPR, 32% (29/90) showed iSD, and none showed iUPD."
+    },
+    "Tumor unifocality by pathologic response": {
+      "decision": "none",
+      "evidence": "In the external test set, of the patients with versus without pCR, 63% versus 20% showed frequencies of unifocality (p = .03), 63% vs 10% (p = .006) showed ETS of 37% or greater, and 74% vs 10% showed PE reduction (p = .001)."
+    },
+    "Early tumor shrinkage of 37% or greater by pathologic response": {
+      "decision": "none",
+      "evidence": "In the external test set, of the patients with versus without pCR, 63% versus 20% showed frequencies of unifocality (p = .03), 63% vs 10% (p = .006) showed ETS of 37% or greater, and 74% vs 10% showed PE reduction (p = .001)."
+    },
+    "Percentage enhancement reduction by pathologic response": {
+      "decision": "none",
+      "evidence": "In the external test set, of the patients with versus without pCR, 63% versus 20% showed frequencies of unifocality (p = .03), 63% vs 10% (p = .006) showed ETS of 37% or greater, and 74% vs 10% showed PE reduction (p = .001)."
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "pmid": "31178870",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Mock T cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "mock T",
+      "evidence": "The baseline IFN-γ releases in the absence of TNBC stimulation are: mock T = 2.6 ± 0.9 pg/ml; MUC28z CAR T = 18.7 ± 0.1 pg/ml."
+    },
+    "PBS vehicle control": {
+      "decision": "arm",
+      "record": "paper",
+      "arm": "PBS",
+      "evidence": "(A) HCC70 tumor growth reduction by a single injection of MUC28z CAR T cells in vivo. HCC70 cells were orthotopically injected into the mammary fat pad of female NSG mice. When tumors were palpable, mice were randomized and received a single i.v. injection of PBS as vehicle control, or MUC28z CAR T cells on day 4 post-tumor cell challenge. Tumor growth was monitored by caliper measurement. Data are presented as the mean ± SD. The statistical analysis was performed by two-way ANOVA. ***p < 0.001."
+    },
+    "MUC28z CAR T cells with anti-IFN-gamma neutralizing antibody": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "presence of IFN-γ neutralizing antibody",
+      "evidence": "(D) The lysis of HCC70 cells by MUC28z CAR T cells was partially reversed by IFN-γ neutralization. HCC70 cells were co-cultured with MUC28z CAR T cells for 24 h in the absence or presence of IFN-γ neutralizing antibody. The lysis of HCC70 cells was determined by MTT assay. Data are presented as the mean ± SEM. *p < 0.05 (student t-test)."
+    },
+    "MUC28z CAR T cells without anti-IFN-gamma": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "absence",
+      "evidence": "(D) The lysis of HCC70 cells by MUC28z CAR T cells was partially reversed by IFN-γ neutralization. HCC70 cells were co-cultured with MUC28z CAR T cells for 24 h in the absence or presence of IFN-γ neutralizing antibody. The lysis of HCC70 cells was determined by MTT assay. Data are presented as the mean ± SEM. *p < 0.05 (student t-test)."
+    },
+    "MUC28z CAR T cells": {
+      "decision": "unsure",
+      "note": "The unqualified label also identifies the mouse treatment arm. The antibody-free label is an in vitro assay condition.",
+      "evidence": "(D) The lysis of HCC70 cells by MUC28z CAR T cells was partially reversed by IFN-γ neutralization. HCC70 cells were co-cultured with MUC28z CAR T cells for 24 h in the absence or presence of IFN-γ neutralizing antibody. The lysis of HCC70 cells was determined by MTT assay. Data are presented as the mean ± SEM. *p < 0.05 (student t-test)."
+    },
+    "HCC70": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "HCC70 (100% of cells positive for tMUC1), BT549 (86% cells positive for tMUC1), and HCC1806 (40% cells positive for tMUC1)"
+    },
+    "BT549": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "HCC70 (100% of cells positive for tMUC1), BT549 (86% cells positive for tMUC1), and HCC1806 (40% cells positive for tMUC1)"
+    },
+    "HCC1806": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "HCC70 (100% of cells positive for tMUC1), BT549 (86% cells positive for tMUC1), and HCC1806 (40% cells positive for tMUC1)"
+    }
+  },
+  "endpoints": {
+    "Cells positive for tumor-associated MUC1 (tMUC1) by flow cytometry": {
+      "decision": "none",
+      "evidence": "HCC70 (100% of cells positive for tMUC1), BT549 (86% cells positive for tMUC1), and HCC1806 (40% cells positive for tMUC1)"
+    },
+    "Baseline interferon gamma release without tumor stimulation": {
+      "decision": "none",
+      "evidence": "The baseline IFN-γ releases in the absence of TNBC stimulation are: mock T = 2.6 ± 0.9 pg/ml; MUC28z CAR T = 18.7 ± 0.1 pg/ml."
+    },
+    "HCC70 orthotopic tumour growth in vivo": {
+      "decision": "none",
+      "evidence": "(A) HCC70 tumor growth reduction by a single injection of MUC28z CAR T cells in vivo. HCC70 cells were orthotopically injected into the mammary fat pad of female NSG mice. When tumors were palpable, mice were randomized and received a single i.v. injection of PBS as vehicle control, or MUC28z CAR T cells on day 4 post-tumor cell challenge. Tumor growth was monitored by caliper measurement. Data are presented as the mean ± SD. The statistical analysis was performed by two-way ANOVA. ***p < 0.001."
+    },
+    "Wet weight of resected HCC70 tumours at day 57": {
+      "decision": "none",
+      "evidence": "(B) The wet weight of resected tumor mass on day 57 at endpoint. Top is the tumor pictures at the endpoint. The weights of individual tumors are presented. ***p < 0.001 (student t-test)."
+    },
+    "MTT lysis of HCC70 cells by MUC28z CAR T cells with IFN-gamma neutralization": {
+      "decision": "none",
+      "evidence": "(D) The lysis of HCC70 cells by MUC28z CAR T cells was partially reversed by IFN-γ neutralization. HCC70 cells were co-cultured with MUC28z CAR T cells for 24 h in the absence or presence of IFN-γ neutralizing antibody. The lysis of HCC70 cells was determined by MTT assay. Data are presented as the mean ± SEM. *p < 0.05 (student t-test)."
+    }
+  }
+}

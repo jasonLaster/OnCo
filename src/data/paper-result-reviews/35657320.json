@@ -1,0 +1,102 @@
+{
+  "pmid": "35657320",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "ctDNA-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "In the ctDNA-guided group, recurrence or death occurred in 15 of 246 ctDNA-negative patients (6%) and 8 of 45 ctDNA-positive patients (18%)."
+    },
+    "ctDNA-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA",
+      "evidence": "In the ctDNA-guided group, recurrence or death occurred in 15 of 246 ctDNA-negative patients (6%) and 8 of 45 ctDNA-positive patients (18%)."
+    },
+    "Clinical low risk": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Among ctDNA-negative patients, 3-year recurrence-free survival was higher among patients with clinical low-risk cancers than among those with high-risk cancers (96.7% vs. 85.1%; hazard ratio, 3.04; 95% CI, 1.26 to 7.34) (Fig. S9)."
+    },
+    "Clinical high risk": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Among ctDNA-negative patients, 3-year recurrence-free survival was higher among patients with clinical low-risk cancers than among those with high-risk cancers (96.7% vs. 85.1%; hazard ratio, 3.04; 95% CI, 1.26 to 7.34) (Fig. S9)."
+    },
+    "T3": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "Similarly, 3-year recurrence-free survival was higher among patients with T3 tumors than among those with T4 tumors (94.2% vs. 81.3%; hazard ratio, 2.60; 95% CI, 1.01 to 6.71) (Fig. S10)."
+    },
+    "T4": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "Similarly, 3-year recurrence-free survival was higher among patients with T3 tumors than among those with T4 tumors (94.2% vs. 81.3%; hazard ratio, 2.60; 95% CI, 1.01 to 6.71) (Fig. S10)."
+    }
+  },
+  "endpoints": {
+    "Received adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Treatment Characteristic | Standard Management (N = 147) | ctDNA-Guided Management (N = 294) | Relative Risk (95% CI) ⏎ Adjuvant chemotherapy received — no. (%) |  |  |  ⏎ No | 106 (72) | 249 (85) |  ⏎ Yes | 41 (28) | 45 (15) | 1.82 (1.25–2.65)"
+    },
+    "Receiving adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "A lower percentage of patients in the ctDNA-guided group than in the standard-management group received adjuvant chemotherapy (15% vs. 28%; relative risk, 1.82; 95% confidence interval [CI], 1.25 to 2.65)."
+    },
+    "Received an oxaliplatin-based doublet, among those given chemotherapy": {
+      "decision": "none",
+      "evidence": "Oxaliplatin-based doublet | 4/41 (10) | 28/45 (62) | "
+    },
+    "Received a single-agent fluoropyrimidine, among those given chemotherapy": {
+      "decision": "none",
+      "evidence": "Single-agent fluoropyrimidine | 37/41 (90) | 17/45 (38) | 2.39 (1.62–3.52)"
+    },
+    "Receiving a single-agent fluoropyrimidine, among those given chemotherapy": {
+      "decision": "none",
+      "evidence": "Single-agent fluoropyrimidine | 37/41 (90) | 17/45 (38) | 2.39 (1.62–3.52)"
+    },
+    "Completed planned chemotherapy": {
+      "decision": "none",
+      "evidence": "Completion of planned treatment | 32/41 (78) | 38/45 (84) | "
+    },
+    "Stopped chemotherapy because of toxic effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Toxic effects | 7/41 (17) | 6/45 (13) | "
+    },
+    "Time from surgery to start of chemotherapy": {
+      "decision": "none",
+      "evidence": "Median time from surgery to start of chemotherapy (IQR) — days | 53 (49–61) | 83 (76–89) | "
+    },
+    "Duration of adjuvant chemotherapy": {
+      "decision": "none",
+      "evidence": "Median treatment duration (IQR) — wk | 24 (21–24) | 24 (19–24) | "
+    },
+    "Stopped chemotherapy because of disease relapse": {
+      "decision": "none",
+      "evidence": "Disease relapse | 1/41 (2) | 0/45 (0) | "
+    },
+    "Stopped chemotherapy at the patient's request": {
+      "decision": "none",
+      "evidence": "Patient request | 1/41 (2) | 1/45 (2) | "
+    },
+    "Percentage of full chemotherapy dose delivered, mean": {
+      "decision": "none",
+      "evidence": "Percentage of full dose delivered |  |  |  ⏎ Mean | 77±26 | 74±24 |  ⏎ Median (IQR) | 84 (64–100) | 78 (56–100) | "
+    },
+    "Percentage of full chemotherapy dose delivered, median": {
+      "decision": "none",
+      "evidence": "Percentage of full dose delivered |  |  |  ⏎ Mean | 77±26 | 74±24 |  ⏎ Median (IQR) | 84 (64–100) | 78 (56–100) | "
+    },
+    "Received adjuvant chemotherapy with a deficient mismatch repair tumour": {
+      "decision": "none",
+      "evidence": "In total, 8 of 86 patients (9%) with deficient mismatch-repair tumors received adjuvant chemotherapy, 6 (75%) of whom (including 4 patients in the ctDNA-guided group) were treated with oxaliplatin-based combination chemotherapy."
+    },
+    "Recurrence or death": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "from the date of randomization to the date of confirmation of disease recurrence or death from any cause (whichever occurred earlier)"
+    }
+  }
+}

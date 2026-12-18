@@ -1,0 +1,62 @@
+{
+  "pmid": "34638323",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Other subtypes": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "IM subtype by 101-gene model"
+    },
+    "Immunomodulatory subtype": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "IM subtype by 101-gene model"
+    },
+    "Positive for 27-gene IO signature": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "27-gene IO signature",
+      "evidence": "the logistic regression model with the predefined threshold for likely response with the 27-gene IO signature, the prespecified primary objective, showed significant predictive power (OR, 4.13; 95% CI, 1.36--13.5; p = 0.012)"
+    },
+    "Negative for 27-gene IO signature": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "27-gene IO signature",
+      "evidence": "the logistic regression model with the predefined threshold for likely response with the 27-gene IO signature, the prespecified primary objective, showed significant predictive power (OR, 4.13; 95% CI, 1.36--13.5; p = 0.012)"
+    },
+    "BL1": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "26 had either the BL1 subtype (n = 18) or the BL2 subtype (n = 8) as determined by the 101-gene model. Ten (56%) of the patients with the BL1 subtype and three (38%) of those with the BL2 subtype had a pCR."
+    },
+    "BL2": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "26 had either the BL1 subtype (n = 18) or the BL2 subtype (n = 8) as determined by the 101-gene model. Ten (56%) of the patients with the BL1 subtype and three (38%) of those with the BL2 subtype had a pCR."
+    },
+    "Negative for both": {
+      "decision": "unsure",
+      "note": "The label occurs against both PD-L1 positivity and PD-L1-high definitions. A single equivalence could conflate thresholds."
+    },
+    "Negative for both PD-L1 and the 27-gene IO signature": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 and the 27-gene IO signature",
+      "evidence": "Three of six (50%) PD-L1-negative patients with a pCR but only 1 of 13 (8%) PD-L1-negative patients without a pCR had TNBC positive for the 27-gene IO signature (Figure 2)."
+    }
+  },
+  "endpoints": {
+    "Positive for the 27-gene IO signature": {
+      "decision": "none",
+      "evidence": "Three of six (50%) PD-L1-negative patients with a pCR but only 1 of 13 (8%) PD-L1-negative patients without a pCR had TNBC positive for the 27-gene IO signature (Figure 2)."
+    },
+    "CD8+ T cell estimate by CIBERSORT deconvolution": {
+      "decision": "none",
+      "evidence": "CD8+ T cell | | | | 0.43 | Low | High | 0.0072 | Low | High | 5.10 × 10-5"
+    },
+    "CD8+ T cell estimate by xCell deconvolution": {
+      "decision": "none",
+      "evidence": "CD8+ T cell | | | | 0.43 | Low | High | 0.0072 | Low | High | 5.10 × 10-5"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "pmid": "38211606",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Nab-paclitaxel alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nab-paclitaxel (100 mg/m2, intravenously on days 1, 8, and 15) alone",
+      "evidence": "participants were randomly assigned (1:1) with a block size of 4, stratified by subtype, to receive, in 28-day cycles, nab-paclitaxel (100 mg/m2, intravenously on days 1, 8, and 15) alone (control group)"
+    },
+    "Subtyping-based therapy (pooled)": {
+      "decision": "not-an-arm",
+      "evidence": "The primary endpoint was investigator-assessed progression-free survival for the pooled subtyping-based group versus the control group in the intention-to-treat population (all randomly assigned participants)."
+    }
+  },
+  "endpoints": {
+    "Neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3-4 treatment-related adverse events were neutropenia (21 [30%] of 69 in the pooled subtyping-based group vs 16 [23%] of 70 in the control group"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "pmid": "36661037",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "Clinical T4": {
+      "decision": "characteristic",
+      "evidence": "Clinical T4 No 37 1 Yes 12",
+      "characteristic": "stage"
+    },
+    "Not clinical T4": {
+      "decision": "characteristic",
+      "evidence": "Clinical T4 No 37 1 Yes 12",
+      "characteristic": "stage"
+    },
+    "Clinical N2": {
+      "decision": "characteristic",
+      "evidence": "Clinical N2 No 12 1 Yes 37",
+      "characteristic": "stage"
+    },
+    "Not clinical N2": {
+      "decision": "characteristic",
+      "evidence": "Clinical N2 No 12 1 Yes 37",
+      "characteristic": "stage"
+    },
+    "Enlarged lateral lymph nodes": {
+      "decision": "characteristic",
+      "evidence": "Enlarged lateral lymph nodes No 40 1 40 1 Yes 9",
+      "characteristic": "other"
+    },
+    "No enlarged lateral lymph nodes": {
+      "decision": "characteristic",
+      "evidence": "Enlarged lateral lymph nodes No 40 1 40 1 Yes 9",
+      "characteristic": "other"
+    },
+    "Extramural vascular invasion": {
+      "decision": "characteristic",
+      "evidence": "EMVI+ No 34 1 33 1 Yes 15",
+      "characteristic": "other"
+    },
+    "No extramural vascular invasion": {
+      "decision": "characteristic",
+      "evidence": "EMVI+ No 34 1 33 1 Yes 15",
+      "characteristic": "other"
+    },
+    "Involved mesorectal fascia": {
+      "decision": "characteristic",
+      "evidence": "MRF+ No 15 1 Yes 34",
+      "characteristic": "other"
+    },
+    "Uninvolved mesorectal fascia": {
+      "decision": "characteristic",
+      "evidence": "MRF+ No 15 1 Yes 34",
+      "characteristic": "other"
+    },
+    "5 to 10 cm from the anal verge": {
+      "decision": "characteristic",
+      "evidence": "Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm",
+      "characteristic": "other"
+    },
+    "Under 5 cm from the anal verge": {
+      "decision": "characteristic",
+      "evidence": "Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm",
+      "characteristic": "other"
+    },
+    "10 cm or more from the anal verge": {
+      "decision": "characteristic",
+      "evidence": "Distance from anal verge (endoscopy) † < 5 cm 18 1 0.049 18 1 0.120 5-10 cm 16 6.01 (0.70-51.51) 16 5.43 (0.63-46.90) ≥ 10 cm",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Disease-related treatment failure": {
+      "decision": "none",
+      "evidence": "At 5 years, the cumulative probability of DrTF was 27.8%"
+    },
+    "Locoregional failure": {
+      "decision": "none",
+      "evidence": "A secondary endpoint in the RAPIDO trial and the primary endpoint in this study was LRF, including eLRF and LRR."
+    },
+    "Early locoregional failure": {
+      "decision": "none",
+      "evidence": "eLRF was defined as patients having no surgery/nonresectional surgery unless this was in an organ preservation setting or R2 resection."
+    },
+    "Intraoperative breach of the mesorectum": {
+      "decision": "none",
+      "evidence": "Regarding TME quality, an intraoperative breach of the mesorectum occurred more often in the EXP group compared with the STD group (11% (42/378) vs. 6% (25/389); P=0.022)."
+    },
+    "Good response on restaging MRI": {
+      "decision": "none",
+      "evidence": "In total, 632/841 (75.1%) patients were assessed as good responders (80.1% vs. 70.1% (P<0.0001) in the EXP and STD groups, respectively."
+    },
+    "Time from surgery to detection of locoregional recurrence": {
+      "decision": "canonical",
+      "evidence": "The time from surgery to the detection of an LRR",
+      "canonical": "ttr"
+    },
+    "Survival after a locoregional failure": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "The median survival time after the diagnosis of LRF was calculated by the Kaplan-Meier method."
+    },
+    "Surgical resection of a locoregional recurrence": {
+      "decision": "none",
+      "evidence": "Overall, surgical resection of the LRR was performed in 22/44 (50%) patients in the EXP group and 11/26 (42%) patients in the STD group."
+    },
+    "Number of sites in locoregional recurrence": {
+      "decision": "none",
+      "evidence": "All locations of LRR N=44 N=26 Lateral 8 7 Presacral 19 9 Anterior 11 9 Anastomosis 14 3 Perineal 5 3 Other location - 3 Single location of LRR N=32 N=18 Lateral 4 3 Presacral 12 3 Anterior 7 5 Anastomosis 7 2 Perineal 2 2 Other location - 3 Multifocal locations LRR N=12 N=8"
+    },
+    "No curative resection": {
+      "decision": "none",
+      "evidence": "No curative resection entails no resection for any reason or an R2 resection"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "pmid": "39262180",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "SUVmax 4": {
+      "decision": "not-an-arm",
+      "evidence": "Predicted BRFS up to 36 months after RP according to pre-surgical parameter model at three levels of PSMA PET",
+      "note": "This is a model input for a predicted curve."
+    },
+    "SUVmax 16": {
+      "decision": "not-an-arm",
+      "evidence": "Predicted BRFS up to 36 months after RP according to pre-surgical parameter model at three levels of PSMA PET",
+      "note": "This is a model input for a predicted curve."
+    },
+    "Model with SUVmax": {
+      "decision": "not-an-arm",
+      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001). The predicted BRFS at various levels of PSA, biopsy grade and SUVmax were plotted as a function of time (Fig. 1) and at 1‐ and 3‐years after RP (Fig. S1). Considerable differences in 3‐year survival estimates were noted as SUVmax increased. As an example, for a patient aged 65 years, with a PSA level of 8 ng/mL, PI‐RADS 4 or 5 and biopsy Gleason score ≥4 + 5, the predicted BRFS rate at 1 ye",
+      "note": "This label is a model specification."
+    },
+    "Model without SUVmax": {
+      "decision": "not-an-arm",
+      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001). The predicted BRFS at various levels of PSA, biopsy grade and SUVmax were plotted as a function of time (Fig. 1) and at 1‐ and 3‐years after RP (Fig. S1). Considerable differences in 3‐year survival estimates were noted as SUVmax increased. As an example, for a patient aged 65 years, with a PSA level of 8 ng/mL, PI‐RADS 4 or 5 and biopsy Gleason score ≥4 + 5, the predicted BRFS rate at 1 ye",
+      "note": "This label is a model specification."
+    },
+    "Brisbane model development cohort": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The data of 846 patients from the Brisbane cohort were used to develop the models"
+    },
+    "Amsterdam external calibration cohort": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "An external sample from Amsterdam comprised 464 patients whose details are listed in Table"
+    }
+  },
+  "endpoints": {
+    "Presurgical recurrence model with versus without intraprostatic SUVmax": {
+      "decision": "none",
+      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001). The predicted BRFS at various levels of PSA, biopsy grade and SUVmax were plotted as a function of time (Fig. 1) and at 1‐ and 3‐years after RP (Fig. S1). Considerable differences in 3‐year survival estimates were noted as SUVmax increased. As an example, for a patient aged 65 years, with a PSA level of 8 ng/mL, PI‐RADS 4 or 5 and biopsy Gleason score ≥4 + 5, the predicted BRFS rate at 1 ye"
+    },
+    "Postsurgical recurrence model with versus without intraprostatic SUVmax": {
+      "decision": "none",
+      "evidence": "For models with post‐surgical variables, the value of including SUVmax was less certain with AIC marginally superior (2527 vs 2530) though the models with and without SUVmax were still significantly different (P = 0.019). Plots of the predicted survival curves showed appreciable differences according to magnitude of SUVmax for surgical margin negative disease (Fig. 2). For example, a patient aged 65 years with a PSA level of 8 ng/mL, pT3a, Gleason score ≥4 + 5 disease with negative surgical margins, the predicted 3‐year BRFS proportion varied from 76% if the SUVmax was 4 to 61% if th"
+    },
+    "Follow-up among patients without an event": {
+      "decision": "none",
+      "evidence": "An external sample from Amsterdam comprised 464 patients whose details are listed in Table S1. Significant differences from the Australian sample were noted in most baseline characteristics, particularly margin positivity (36% vs 20%). A total of 141 events were observed and the median follow‐up time in those without the event was 21 months."
+    },
+    "Age at PSMA PET": {
+      "decision": "none",
+      "evidence": "Age at PSMA, years | 66 (61 – 70) | 68 (64 – 73) | <0.001"
+    },
+    "Baseline PSA": {
+      "decision": "none",
+      "evidence": "PSA, ng/ml | 6.0 (4.3 – 8.3) | 9.7 (6.8 – 17.8) | <0.001"
+    },
+    "Intraprostatic SUVmax": {
+      "decision": "none",
+      "evidence": "SUVmax | 5.6 (3.9 – 8.7) | 8.1 (5.5 – 14.2) | <0.001"
+    },
+    "Positive surgical margins": {
+      "decision": "none",
+      "evidence": "Margins | Negative | Positive | missing |  | 679 (80) | 167 (20) | 0 |  | 294 (63) | 165 (36) | 5 (1.1) |  | <0.001"
+    },
+    "Missing surgical margin data": {
+      "decision": "none",
+      "evidence": "Margins | Negative | Positive | missing |  | 679 (80) | 167 (20) | 0 |  | 294 (63) | 165 (36) | 5 (1.1) |  | <0.001"
+    }
+  }
+}

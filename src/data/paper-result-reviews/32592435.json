@@ -1,0 +1,54 @@
+{
+  "pmid": "32592435",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "EGFR-CAR-1 NK cells with EGFR siRNA": {
+      "decision": "unsure",
+      "evidence": "Cytokine release assays were performed to quantify the cytokines secreted by the NK cells co-cultured with the EGFR-knockdown TNBC by siRNA",
+      "note": "The label can read as if the NK cells received siRNA. Knockdown was in the co-cultured TNBC target cells."
+    },
+    "EGFR-CAR-2 NK cells with EGFR siRNA": {
+      "decision": "unsure",
+      "evidence": "Cytokine release assays were performed to quantify the cytokines secreted by the NK cells co-cultured with the EGFR-knockdown TNBC by siRNA",
+      "note": "The label can read as if the NK cells received siRNA. Knockdown was in the co-cultured TNBC target cells."
+    },
+    "Non-transduced NK cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "non-transduced natural killer (NK) cells",
+      "evidence": "Cytokine release of the effector non-transduced natural killer (NK) cells, third-generation chimeric antigen receptor (CAR)-engineered NK cells (Con-CAR NK cell)"
+    },
+    "Control CAR NK cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Con-CAR NK cell",
+      "evidence": "Cytokine release of the effector non-transduced natural killer (NK) cells, third-generation chimeric antigen receptor (CAR)-engineered NK cells (Con-CAR NK cell)"
+    },
+    "EGFR-CAR-1 NK cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EGFR-CAR-1 NK cells",
+      "evidence": "Approximately, 75% of the EGFR-CAR-1 or EGFR-CAR-2 NK cells were labeled with EGFR-FITC (Figure 2G)."
+    },
+    "EGFR-CAR-2 NK cells": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EGFR-CAR-2 NK cells",
+      "evidence": "Approximately, 75% of the EGFR-CAR-1 or EGFR-CAR-2 NK cells were labeled with EGFR-FITC (Figure 2G)."
+    }
+  },
+  "endpoints": {
+    "Specific lysis of target cells (LDH release), effector to target ratio 20:1": {
+      "decision": "none",
+      "evidence": "20:1 | 20.21 ± 0.25 | | 19.76 ± 0.35 | 29.2 ± 3.01 | | 29.09 ± 1.03"
+    },
+    "Interferon gamma released into co-culture supernatant": {
+      "decision": "none",
+      "evidence": "HS578T | 488.12 ± 6.11 | 504.37 ± 2.95 | 3512.91 ± 66.11 | 3505.57 ± 105.7 | 1397.71 ± 77.65 | 1394.44 ± 61.91"
+    },
+    "NK cells labelled with EGFR-FITC": {
+      "decision": "none",
+      "evidence": "Approximately, 75% of the EGFR-CAR-1 or EGFR-CAR-2 NK cells were labeled with EGFR-FITC (Figure 2G)."
+    }
+  }
+}

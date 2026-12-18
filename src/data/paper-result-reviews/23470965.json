@@ -1,0 +1,47 @@
+{
+  "pmid": "23470965",
+  "reviewedBy": "gpt-6.2-sol",
+  "groups": {
+    "EGFR exon 19 deletion": {
+      "decision": "characteristic",
+      "evidence": "The time to progression on EGFR TKI was similar for patients with EGFR exon 19 deletions versus EGFR L858R mutations, 15 and 17 months respectively (p=0.99).",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR"
+    },
+    "EGFR L858R": {
+      "decision": "characteristic",
+      "evidence": "The time to progression on EGFR TKI was similar for patients with EGFR exon 19 deletions versus EGFR L858R mutations, 15 and 17 months respectively (p=0.99).",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR"
+    },
+    "T790M": {
+      "decision": "characteristic",
+      "evidence": "In patients with EGFR T790M, the median post-progression survival was 1.9 years (95% CI 1.6-2.6 years) and was 1.6 years (95% CI 1.2-1.8 years) for those without EGFR T790M (p=0.015) (Figure 5).",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR T790M"
+    },
+    "No T790M": {
+      "decision": "characteristic",
+      "evidence": "In patients with EGFR T790M, the median post-progression survival was 1.9 years (95% CI 1.6-2.6 years) and was 1.6 years (95% CI 1.2-1.8 years) for those without EGFR T790M (p=0.015) (Figure 5).",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR T790M"
+    }
+  },
+  "endpoints": {
+    "Time from starting the EGFR inhibitor to clinical progression": {
+      "decision": "canonical",
+      "evidence": "time from start of EGFR TKI to clinical progression",
+      "canonical": "ttp"
+    },
+    "Survival after progression": {
+      "decision": "canonical",
+      "evidence": "post-progression survival following the development of acquired resistance were calculated using Kaplan-Meier methodology, with patients censored if they were alive at the time of last follow-up",
+      "canonical": "os"
+    },
+    "Survival after progression by T790M": {
+      "decision": "canonical",
+      "evidence": "post-progression survival following the development of acquired resistance were calculated using Kaplan-Meier methodology, with patients censored if they were alive at the time of last follow-up",
+      "canonical": "os"
+    }
+  }
+}

@@ -277,7 +277,7 @@ export const technologies: TechnologyInput[] = [
   },
   {
     "notes":["A targeted panel reads selected regions; whole-exome enrichment focuses mainly on protein-coding exons, while whole-genome sequencing samples a broader DNA territory. Breadth and usable local depth differ. A broader assay does not automatically supply adequate depth, reliable structural calls or a useful vaccine target. Check the platform, preparation, validated regions and alteration classes before interpreting a negative result."],
-    id: "wes-wgs", keyPapers: ["paper-van-putten-nki-routine-whole-genome-sequencing-nat-med-2026"], dependsOn: ["ngs-bioinformatics-software"], kind: "technology", name: "Whole-exome & whole-genome sequencing", sections: ["diagnostics", "drug-discovery"], status: "established", "asOf":"2026-11-11", wikipedia: W("Whole_genome_sequencing"),
+    id: "wes-wgs", keyPapers: ["paper-van-putten-nki-routine-whole-genome-sequencing-nat-med-2026", "paper-ramarao-milne-wgs-wes-panel-actionable-events-esmo-open-2022"], dependsOn: ["ngs-bioinformatics-software"], kind: "technology", name: "Whole-exome & whole-genome sequencing", sections: ["diagnostics", "drug-discovery"], status: "established", "asOf":"2026-11-11", wikipedia: W("Whole_genome_sequencing"),
     tldr: "Exome sequencing targets mostly protein-coding exons; genome sequencing samples DNA more broadly. Both have coverage and detection limits.",
     summary: "With suitable preparation and analysis, WGS can reveal structural variants, mutational signatures (HRD, APOBEC, tobacco), whole-genome doubling, and non-coding drivers. Used by national programmes (Genomics England, Hartwig) and for neoantigen prediction in personalised vaccines. Suitable long-read sequencing (PacBio, Oxford Nanopore) can help resolve complex rearrangements and methylation in one run.",
     principle: "An exome workflow enriches selected exonic regions, while a genome workflow samples a much broader DNA territory. Pairing with normal DNA, depth and variant callers depend on the assay.",
@@ -698,7 +698,7 @@ export const technologies: TechnologyInput[] = [
 
   // ======================= SURGERY =======================
   {
-    id: "robotic-surgery", machineFamily: "surgical", tags: ["precision"], related: ["surgical-robot-platforms"], kind: "technology", name: "Robotic & minimally invasive surgery", sections: ["surgery"], status: "standard-of-care", asOf, wikipedia: W("Robot-assisted_surgery"),
+    id: "robotic-surgery", keyPapers: ["paper-lee-da-vinci-sp-robotic-nipple-sparing-mastectomy-sci-rep-2025"], machineFamily: "surgical", tags: ["precision"], related: ["surgical-robot-platforms"], kind: "technology", name: "Robotic & minimally invasive surgery", sections: ["surgery"], status: "standard-of-care", asOf, wikipedia: W("Robot-assisted_surgery"),
     tldr: "Surgeons operate through small incisions using robotic arms with tremor-free precision and 3D vision.",
     summary: "Robotic prostatectomy, hysterectomy, colectomy, and increasingly lung and pancreatic resections. Oncologic equivalence to open surgery is established in most sites (with the notable exception of early cervical cancer, LACC trial). Faster recovery; cost is the trade-off. Intuitive dominates; Medtronic Hugo, CMR Versius, and single-port systems compete.",
     principle: "Tele-manipulated instruments move with wristed motion through laparoscopic ports.",

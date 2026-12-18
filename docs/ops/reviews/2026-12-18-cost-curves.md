@@ -197,3 +197,24 @@ hosted deployment was deployed from `main`, which is why the claim-search fix is
 
 Closed: the trend tracker (`568e4c295`), the Explorer root-Vitest fix (`be542c725`, on `main` only) and the billing-gap
 item. No new threads were launched.
+
+## Delta, 18 December 03:10 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no new full day | flat |
+| Runs since the last review | 11 in 25 minutes, 2 failed | 18 in 23 minutes, 2 failed (both product eval history) | flat |
+| Full-suite runs | 0 | 0 | at target |
+| `--check` regressions | 4 | the same 4 | third run, unchanged, explained above |
+| Ledger events on `fork/main` | 1,065 | 1,074; Pools 442 to 447 each have assign, run and merge | up, complete |
+| Commits on one line only | 13 and 17 | 11 on `main` only, 0 on the branch only | reconciled |
+| `onco.cc/build-id.txt` | 404 | 404 | unchanged |
+| Hosted ledger events | 0 | 0 | unchanged |
+
+**Integration is one line again.** The coordinator reconciled the branches at `1b6f0fdb8` with `fork/main` as first
+parent. Waves 78 and 79 then landed on `main`, and every merged pool has ledger events. The claim-search fixes
+(`94a291c71`, `bf7000c38`) and the build-id fix (`0e1a597c4`) are now ancestors of `fork/main`. None is live yet.
+The owner allows prod updates without asking, so the hosted Convex redeploy, the hosted ledger import and the site
+ship went to the coordinator, not to the owner list. A product-class diff still waits for the owner. The biggest
+opportunity has not changed: failed jobs, up to $12 a week, mostly from full-suite Vitest. Closed: the integration
+split and the Wave 78 ledger recording.

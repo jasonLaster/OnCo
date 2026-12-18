@@ -63,16 +63,24 @@
       "decision": "none"
     },
     "Radiation treatment": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Radiation"
     },
     "Chemotherapy at diagnosis": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy at diagnosis"
     },
     "Chemotherapy at progression": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy at progressive disease"
     },
     "Repeat radiation treatment": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Almost all patients received radiotherapy, 9% received re-irradiation, and a sticking 72% received chemotherapy, which is contradictory since there is no chemotherapeutic strategy yet, that has shown to be effective [1, 2]."
     },
     "Treatment for hydrocephalus": {
       "decision": "none"
@@ -84,22 +92,32 @@
       "decision": "none"
     },
     "Oral chemotherapy without intravenous chemotherapy at diagnosis": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy at diagnosis"
     },
     "Intravenous chemotherapy without oral chemotherapy at diagnosis": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy at diagnosis"
     },
     "Both oral and intravenous chemotherapy at diagnosis": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy at diagnosis"
     },
     "Cytotoxic chemotherapy without targeted treatment at diagnosis": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy at diagnosis"
     },
     "Targeted treatment without cytotoxic chemotherapy at diagnosis": {
       "decision": "none"
     },
     "Both cytotoxic and targeted treatment at diagnosis": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy at diagnosis"
     },
     "Biopsy with WHO grade IV": {
       "decision": "none"

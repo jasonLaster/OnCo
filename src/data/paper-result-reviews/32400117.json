@@ -50,22 +50,22 @@
     "Grade 1 raised AST": {
       "decision": "canonical",
       "canonical": "adverse-event-term",
-      "evidence": "ast"
+      "evidence": "Rise in SGOT"
     },
     "Grade 1 raised ALT": {
       "decision": "canonical",
       "canonical": "adverse-event-term",
-      "evidence": "alt"
+      "evidence": "rise in SGPT"
     },
     "Grade 2 raised ALT": {
       "decision": "canonical",
       "canonical": "adverse-event-term",
-      "evidence": "alt"
+      "evidence": "rise in SGPT"
     },
     "Grade 1 raised total bilirubin": {
       "decision": "canonical",
       "canonical": "adverse-event-term",
-      "evidence": "Total bilirubin"
+      "evidence": "Rise in T bilirubin"
     },
     "Grade 1 nausea": {
       "decision": "canonical",
@@ -203,7 +203,9 @@
       "decision": "none"
     },
     "Patients who required no mebendazole reduction": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "Dose reduction for mebendazole was not required in the study."
     }
   }
 }

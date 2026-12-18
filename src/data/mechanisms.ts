@@ -97,7 +97,7 @@ const pathways: PathwayInput[] = [
 }),
   p({
     id: "antigen-presentation-immunoediting",
-    keyPapers: ["paper-zhang-hla-loh-lung-immunotherapy-2022"],
+    keyPapers: ["paper-zhang-hla-loh-lung-immunotherapy-2022", "paper-sewastianik-allele-specific-hla-loh-2025"],
     related: ["binding-presentation-recognition", "immunopeptidome", "immunopeptidomics", "self-similarity-immune-recognition", "immunogenicity-versus-efficacy"], asOf: "2026-11-10", name: "Antigen presentation & immune editing", wikipedia: W("Immunoediting"),
     tldr: "Cells display protein fragments that immune cells can recognize. Tumors can escape by changing this display or suppressing immune responses. Recognition and target-cell killing are separate steps.",
     summary: "Proteasome-processed peptides are loaded on MHC class I (HLA-A/B/C, B2M) and presented to CD8 T cells; dendritic cells cross-present tumour antigens in lymph nodes. Immunoediting describes elimination, equilibrium and escape as possible, sometimes coexisting processes rather than a mandatory sequence. Examples of altered recognition or immune control include: loss of B2M or HLA, JAK1/2 or IFNGR mutations (blunting interferon-γ response), antigen loss, PD-L1 induction, and immunosuppressive niches. Candidate epitope selection considers presentation and immune recognition; these require evidence beyond mutation count or predicted binding. HLA genotype shapes which peptides can be displayed. Escape variants explain acquired resistance to checkpoint blockade and CAR-T (CD19 loss).",

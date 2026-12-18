@@ -4,7 +4,7 @@ import {
 } from "convex/server";
 import { v } from "convex/values";
 import * as fields from "./opsFields";
-import { HOUR, hourOf, ptDay, totals, accumulate, figures } from "./opsMetrics";
+import { HOUR, hourOf, ptDay, totals, accumulate, figures, checkHours } from "./opsMetrics";
 import policy from "./opsPrivacy.json";
 
 // Apply the same conservative field-level redaction before spooling, on direct
@@ -219,29 +219,51 @@ function publicItem({id, createdAt, area, severity, title, status, expectedSavin
   };
 }
 
+// One-time upgrade for the existing comparison window. New rollups count runs during ingest.
+export const backfillHourlyRuns = mutation({
+  args: {},
+  handler: async ctx => {
+    const now = Date.now();
+    const rows = await ctx.db.query("opsHourly").withIndex("start",
+      q => q.gte("start", hourOf(now - 24 * HOUR)).lte("start", hourOf(now))).take(25);
+    let changed = 0;
+    for (const row of rows) {
+      if (row.runs !== undefined) continue;
+      const runs = await ctx.db.query("opsModalRuns").withIndex("hour", q => q.eq("hour", row.start)).collect();
+      await ctx.db.patch(row._id, {runs: runs.length});
+      changed++;
+    }
+    return changed;
+  },
+});
+
 // Opt-in projection keeps the static dashboard snapshot contract unchanged.
 // The current partial hour needs 24 earlier buckets for its baseline.
 async function curves(ctx, now) {
   const today = ptDay(now);
   const since = new Date(Date.parse(today) - 13 * 24 * HOUR).toISOString().slice(0, 10);
   async function series(table, first, last, limit) {
-    const rows = await ctx.db.query(table).withIndex("start", q => q.gte("start", first).lte("start", last)).take(limit);
-    return rows.map(row => ({start: row.start, ...figures(row)}));
+    return ctx.db.query(table).withIndex("start", q => q.gte("start", first).lte("start", last)).take(limit);
   }
   const items = await ctx.db.query("feedback").withIndex("status", q => q.eq("status", "open")).order("desc").take(10);
-  const days = await series("opsPacificDaily", since, today, 14);
+  const days = (await series("opsPacificDaily", since, today, 14)).map(row => ({start: row.start, ...figures(row)}));
   const observed = await series("opsHourly", hourOf(now - 24 * HOUR), hourOf(now), 25);
-  const hours = [];
+  const hours = [], slots = [];
   for (let i = 24; i >= 0; i--) {
     const at = now - i * HOUR, start = hourOf(at);
     const row = observed.find(r => r.start === start);
-    if (row) hours.push(row);
-    // As in the CLI, idle hours contribute zero traced dollars and suites.
-    // Leave whole missing days and an unsynced current hour blank.
-    else if (i && days.some(d => d.start === ptDay(at))) hours.push({start, ...figures(totals())});
+    // Show zero totals on observed days, but never substitute a prior hour for missing current data.
+    const bucket = row ?? (i && days.some(d => d.start === ptDay(at)) ? totals() : null);
+    const point = bucket && {start, ...figures(bucket)};
+    slots.push(point);
+    if (point) hours.push(point);
   }
+  // Activity counts are inputs to the comparison, not additional chart series.
+  const chartPoint = ({jobs, runs, ...point}) => point;
   return {
-    generatedAt: new Date(now).toISOString(), budget: {modalDailyUsd: 10}, hours, days,
+    generatedAt: new Date(now).toISOString(), budget: {modalDailyUsd: 10},
+    hours: hours.map(chartPoint), days: days.map(chartPoint),
+    check: checkHours(slots).map(({key, median24, samples, status}) => ({key, median24, samples, status})),
     feedback: {open: (await counter(ctx, "open"))?.count ?? 0,
       items: items.map(publicItem).map(({id, title, area, severity}) => ({id, title, area, severity}))},
   };

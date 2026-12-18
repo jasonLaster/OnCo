@@ -19,7 +19,7 @@
  * time, so grouping by directory name moves eight hours of work onto the wrong day: that, not missing traces, is why
  * 14 December once looked untraced and 16 December looked half-priced.
  */
-import { accumulate, figures, HOUR, hourOf, totals } from "../packages/convex-mirror/convex/opsMetrics.js";
+import { accumulate, checkHours, figures, HOUR, hourlyMetrics, hourOf, totals } from "../packages/convex-mirror/convex/opsMetrics.js";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -719,49 +719,18 @@ export function ptLabel(start: string) {
 const humanDays = (s: string) => s.replace(/\b\d{4}-\d\d-\d\d\b/g, ptLabel);
 
 type SourceRows = Record<string, Dict[]>;
-type Hour = { start: string; jobs: number; runs: number; usdPerJob: number | null; failedUsdPct: number | null } & ReturnType<typeof figures>;
-const hourlyMetrics = [
-  ["estUsd", "Estimated Modal $"], ["failedUsd", "Failed jobs $"], ["cpuUtilPct", "CPU used %"],
-  ["memOverPct", "Jobs over memory request %"], ["meanWallS", "Mean job wall seconds"],
-  ["tokensPerVerified", "Tokens per verified result"], ["fullSuiteRuns", "Full-suite runs"],
-  ["usdPerJob", "Modal $ per job"], ["failedUsdPct", "Failed share of Modal $ (%)"],
-] as const;
+type Hour = { start: string } & ReturnType<typeof figures>;
+export { checkHours };
 
 export function computeHours(data: SourceRows, count: number, now = Date.now()): Hour[] {
-  const buckets = new Map<string, ReturnType<typeof totals> & { runs: number }>();
-  for (let i = count; i > 0; i--) buckets.set(hourOf(now - i * HOUR), { ...totals(), runs: 0 });
+  const buckets = new Map<string, ReturnType<typeof totals>>();
+  for (let i = count; i > 0; i--) buckets.set(hourOf(now - i * HOUR), totals());
   for (const [type, rows] of Object.entries(data)) for (const row of rows) {
     const bucket = buckets.get(row.hour as string);
     if (!bucket) continue;
-    if (type === "run") bucket.runs++;
     accumulate(bucket, type, row);
   }
-  return [...buckets].map(([start, t]) => ({
-    start, ...figures(t), jobs: t.jobs, runs: t.runs,
-    usdPerJob: ratio(t.estUsd, t.jobs, 8), failedUsdPct: ratio(100 * t.failedUsd, t.estUsd, 4),
-  }));
-}
-
-export function checkHours(hours: Hour[], margin = 25) {
-  const checks = hourlyMetrics.map(([key, label]) => {
-    const recent = hours.at(-1)?.[key] ?? null;
-    // Keep genuine zeroes (e.g. successful jobs) and skip only hours without source rows.
-    const base = hours.slice(-25, -1)
-      .filter(row => key === "fullSuiteRuns" ? row.runs > 0
-        : key === "estUsd" || key === "failedUsd" ? row.jobs > 0 : true)
-      .map(row => row[key]).filter((v): v is number => v !== null);
-    const m = median(base), median24 = m === null ? null : round(m, 9);
-    const worse = key === "cpuUtilPct" ? -1 : 1;
-    const status = hours.length < 25 || base.length < 4 || recent === null || median24 === null ? "insufficient"
-      : (recent - median24) * worse > median24 * margin / 100 ? "regressed" : "ok";
-    return { key, label, recent, median24, samples: base.length, status };
-  });
-  // A higher dollar total can reflect volume alone. Require the corresponding rate to regress too.
-  for (const [total, rate] of [["estUsd", "usdPerJob"], ["failedUsd", "failedUsdPct"]] as const) {
-    const spend = checks.find(v => v.key === total)!;
-    if (spend.status === "regressed") spend.status = checks.find(v => v.key === rate)!.status;
-  }
-  return checks;
+  return [...buckets].map(([start, t]) => ({ start, ...figures(t) }));
 }
 
 export function hourlyChart(hours: Hour[]) {

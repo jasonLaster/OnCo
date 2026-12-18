@@ -15,7 +15,7 @@ export const resolution = {
   owner: v.optional(text), resolvedBy: v.optional(text), measuredEffect: v.optional(text),
 };
 const hour = v.optional(text); // legacy rows have daily precision only
-export const rollup = {start: text, ...Object.fromEntries(Object.keys(totals()).map(k => [k, number]))};
+export const rollup = {start: text, ...Object.fromEntries(Object.keys(totals()).map(k => [k, k === "runs" ? v.optional(number) : number]))};
 export const job = {
   hour,
   runId: text, job: text, day: text, kind: text, branchClass: choices("coordinator", "worker", "other"),

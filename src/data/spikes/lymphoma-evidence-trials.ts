@@ -90,7 +90,7 @@ export const lymphomaAggressiveTrials: TrialInput[] = [
     cancers: [CX.dlbcl, CX.nhl], drugs: ["lenalidomide", "rituximab"], terms: ["maintenance-therapy", "lymphoma-tx-maintenance", "r-chop", "ipi-score"],
     sections: ["immunotherapy", "chemotherapy"], bottlenecks: ["b-toxicity-qol", "b-aging-comorbidity"],
     companies: ["lysa"], people: ["catherine-thieblemont", "gilles-salles"],
-    keyPapers: ["paper-remarc-lenalidomide-maintenance-dlbcl-jco-2017"],
+    keyPapers: ["paper-remarc-lenalidomide-maintenance-dlbcl-jco-2017", "paper-montagne-remarc-metabolomics"],
     links: [ct("NCT01122472"), doi("10.1200/JCO.2017.72.6984", "Journal of Clinical Oncology 2017")] }),
 
   trial({ id: "polargo", name: "POLARGO", nct: "NCT04182204", phase: "3", status: "positive",

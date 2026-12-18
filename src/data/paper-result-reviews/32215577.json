@@ -23,6 +23,14 @@
       "decision": "characteristic",
       "characteristic": "treatment-received",
       "evidence": "The proportion of men with no untreated lesions with progression at 6 months was 1 of 19 (5%; 95% CI, 0-26.8) compared with 6 of 16 (38%; 95% CI, 18.5-61.5) for those with any untreated lesions (P = .03)."
+    },
+    "No untreated lesion": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Any untreated lesion": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
     }
   },
   "endpoints": {
@@ -42,6 +50,26 @@
       "decision": "canonical",
       "canonical": "distant-metastasis",
       "evidence": "The proportion of men who developed new metastatic lesions at 180 days was 3 of 19 (15.8%; 95% CI, 4.9-38.6) with no untreated lesions and 10 of 16 (62.5%; 95% CI, 38.5-81.5) with any untreated lesions (P = .006)."
+    },
+    "Local control of irradiated lesions": {
+      "decision": "none"
+    },
+    "Baseline PET-avid lesions outside treatment fields": {
+      "decision": "none"
+    },
+    "Median progression-free survival by PET coverage": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The median PFS was unreached among participants with no untreated lesions vs 11.8 months among participants with any untreated lesions (HR, 0.26; 95% CI, 0.09-0.76; P = .006)"
+    },
+    "Biochemical progression alone among progressors": {
+      "decision": "none"
+    },
+    "Ablative radiotherapy as next intervention": {
+      "decision": "none"
+    },
+    "Crossover after observation": {
+      "decision": "none"
     }
   }
 }

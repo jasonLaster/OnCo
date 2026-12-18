@@ -1,0 +1,164 @@
+{
+  "pmid": "37921764",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Black women": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Women of mixed ancestry": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "White women": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Central region": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Northern region": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Eastern region": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Southern region": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Western region": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Namibian residents included in the analysis": {
+      "decision": "none"
+    },
+    "Excluded from symptom-to-visit analysis for date errors": {
+      "decision": "none"
+    },
+    "Excluded from time-to-diagnosis analysis for incorrect first visit dates": {
+      "decision": "none"
+    },
+    "Excluded from biopsy-to-report analysis for unknown pathology report dates": {
+      "decision": "none"
+    },
+    "Stage I or II at diagnosis": {
+      "decision": "none"
+    },
+    "Stage III at diagnosis": {
+      "decision": "none"
+    },
+    "Stage IV at diagnosis": {
+      "decision": "none"
+    },
+    "Known tumour subtype": {
+      "decision": "none"
+    },
+    "Breast cancer detected by screening": {
+      "decision": "none"
+    },
+    "Diagnosis within 60 days of first health care visit": {
+      "decision": "none"
+    },
+    "Reported at least one barrier to the first visit": {
+      "decision": "none"
+    },
+    "Treatment status known": {
+      "decision": "none"
+    },
+    "Received any treatment": {
+      "decision": "none"
+    },
+    "Received indicated surgery": {
+      "decision": "none"
+    },
+    "Received indicated chemotherapy": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy"
+    },
+    "Received indicated endocrine therapy": {
+      "decision": "none"
+    },
+    "Received indicated radiotherapy": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Radiotherapy"
+    },
+    "Received indicated surgery plus chemotherapy": {
+      "decision": "none"
+    },
+    "First treatment within 30 days of diagnosis": {
+      "decision": "none"
+    },
+    "Surgery and completion of chemotherapy": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Greater than 85% of the total cumulative chemotherapy completed defined as 5 or more cycles of fluorouracil, doxorubicin, and cyclophosphamide therapy (or equivalent) administered within 15 weeks of chemotherapy initiation or 7 or more cycles of fluorouracil, doxorubicin, cyclophosphamide, and taxane therapy within 28 weeks, after the first dose or cycle (the recommended time frame is within 24 weeks of diagnosis)."
+    },
+    "Completed both treatments with a timely start": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Greater than 85% of the total cumulative chemotherapy completed defined as 5 or more cycles of fluorouracil, doxorubicin, and cyclophosphamide therapy (or equivalent) administered within 15 weeks of chemotherapy initiation or 7 or more cycles of fluorouracil, doxorubicin, cyclophosphamide, and taxane therapy within 28 weeks, after the first dose or cycle (the recommended time frame is within 24 weeks of diagnosis)."
+    },
+    "Chemotherapy ended early": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Chemotherapy ended before completion"
+    },
+    "Chemotherapy completion unknown": {
+      "decision": "none"
+    },
+    "Did not receive both surgery and chemotherapy": {
+      "decision": "none"
+    },
+    "First symptom to first health care visit": {
+      "decision": "none"
+    },
+    "First health care visit to diagnosis": {
+      "decision": "none"
+    },
+    "Biopsy to pathology report": {
+      "decision": "none"
+    },
+    "Diagnosis to first treatment": {
+      "decision": "none"
+    },
+    "Surgery and completion of chemotherapy with timely initiation": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Greater than 85% of the total cumulative chemotherapy completed defined as 5 or more cycles of fluorouracil, doxorubicin, and cyclophosphamide therapy (or equivalent) administered within 15 weeks of chemotherapy initiation or 7 or more cycles of fluorouracil, doxorubicin, cyclophosphamide, and taxane therapy within 28 weeks, after the first dose or cycle (the recommended time frame is within 24 weeks of diagnosis)."
+    },
+    "Surgery and completion of chemotherapy with delayed initiation": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Greater than 85% of the total cumulative chemotherapy completed defined as 5 or more cycles of fluorouracil, doxorubicin, and cyclophosphamide therapy (or equivalent) administered within 15 weeks of chemotherapy initiation or 7 or more cycles of fluorouracil, doxorubicin, cyclophosphamide, and taxane therapy within 28 weeks, after the first dose or cycle (the recommended time frame is within 24 weeks of diagnosis)."
+    },
+    "Both treatments started without documented chemotherapy completion": {
+      "decision": "none"
+    },
+    "Chemotherapy ended before completion": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Chemotherapy ended before completion"
+    },
+    "Did not start both recommended treatments": {
+      "decision": "none"
+    },
+    "Surgery without starting chemotherapy": {
+      "decision": "none"
+    },
+    "Chemotherapy without surgery": {
+      "decision": "none"
+    },
+    "Neither surgery nor chemotherapy": {
+      "decision": "none"
+    }
+  }
+}

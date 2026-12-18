@@ -1,5 +1,5 @@
 import type { PaperInput } from "@/lib/schema";
-import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
+import { CX, asOf, ct, doi, epmc, pubmed } from "./dipg-evidence-shared";
 
 /**
  * THE TRIAL REPORTS, PART A: one record per published clinical trial report in diffuse intrinsic pontine glioma and
@@ -669,23 +669,58 @@ export const dipgTrialPapersA: PaperInput[] = [
   p({ id: "paper-arrillaga-romany-action-phase-3-onc201-design-neuro-oncol-2024",
     name: "ACTION: a randomized phase 3 study of ONC201 (dordaviprone) in patients with newly diagnosed H3 K27M-mutant diffuse glioma",
     aka: ["ACTION", "Arrillaga-Romany 2024 (design)"],
-    tldr: "This paper describes the design of ACTION, a randomised, placebo-controlled phase 3 trial of dordaviprone (ONC201) after radiotherapy in newly diagnosed H3 K27M-mutant diffuse glioma. It reports no results. Its abstract states that patients with diffuse intrinsic pontine glioma are not eligible.",
-    summary: "A protocol description, not a results paper. ACTION (NCT05580562) is a randomised, double-blind, placebo-controlled, parallel-group, international phase 3 study of ONC201 (dordaviprone) in newly diagnosed H3 K27M-mutant diffuse glioma. Patients who have completed standard first-line radiotherapy are randomised in equal numbers to placebo, once-weekly dordaviprone, or twice-weekly dordaviprone on 2 consecutive days. The primary efficacy endpoints are overall survival and progression-free survival, the latter judged by blinded independent central review. Secondary objectives include safety, further efficacy endpoints, clinical benefit and quality of life.\n\nEligible patients have histologically confirmed H3 K27M-mutant diffuse glioma, a Karnofsky or Lansky performance status of 70 or more, and completed first-line radiotherapy. Eligibility is not restricted by age, but patients must weigh at least 10 kg at randomisation. The abstract states that patients with a primary spinal tumour, diffuse intrinsic pontine glioma, leptomeningeal disease or spread through the cerebrospinal fluid are not eligible. At the time of writing the trial was enrolling at multiple international sites.",
+    tldr: "This paper describes the design of ACTION, a randomised, placebo-controlled phase 3 trial of dordaviprone (ONC201) after radiotherapy in newly diagnosed H3 K27M-mutant diffuse glioma. It reports no results. The protocol excludes people with diffuse intrinsic pontine glioma.",
+    summary: "The 2024 ACTION protocol planned to screen about 530 people and randomly assign about 450 to three equal groups after radiotherapy. Everyone would take capsules on two consecutive days each week. One group would take dordaviprone on both days, one would take dordaviprone on the first day and placebo on the second, and one would take placebo on both days. The researchers planned to compare each dordaviprone schedule separately with placebo.\n\nThe two primary questions were how long people lived and how long they lived without the tumour getting worse. Independent reviewers who did not know the treatment assignments would assess the scans. The study would also track side effects, symptoms, daily function and quality of life.\n\nThe protocol required a tissue diagnosis of H3 K27M-mutant diffuse glioma, a Karnofsky or Lansky performance score of at least 70 and a weight of at least 10 kg, with no age limit. It excluded primary spinal tumours, diffuse intrinsic pontine glioma and disease that had spread to the membranes around the brain and spinal cord or through the cerebrospinal fluid.",
     journal: "Neuro-Oncology", year: 2024, doi: "10.1093/neuonc/noae031", pmid: "38445964",
     authors: "Arrillaga-Romany I, Lassman A, McGovern SL, et al.", paperType: "methods",
+    asOf: "2026-12-18",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT05580562", relation: "primary-study", statedIn: "multiple", url: ct("NCT05580562").url }],
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1:1", masking: "double-blind", designType: "parallel",
+        stratifiedBy: ["Age below 21 years or 21 years and older", "Risk based on enhancing tumour area of at least 10 square centimetres, multifocal lesions or brainstem location"],
+        assignmentNote: "Randomisation 2 to 6 weeks after radiotherapy and within 21 days of the scan after radiotherapy." },
+      arms: [
+        { name: "Twice-weekly dordaviprone", role: "experimental", regimen: [
+          { agent: "Dordaviprone", drugId: "dordaviprone", schedule: "Days 1 and 2 each week" },
+        ] },
+        { name: "Once-weekly dordaviprone", role: "experimental", regimen: [
+          { agent: "Dordaviprone", drugId: "dordaviprone", schedule: "Day 1 each week" },
+          { agent: "Placebo", schedule: "Day 2 each week" },
+        ] },
+        { name: "Placebo", role: "placebo-comparator", regimen: [{ agent: "Placebo", schedule: "Days 1 and 2 each week" }] },
+      ],
+      sampleSize: { target: 450, powerPercent: 80, design: "About 530 screened and about 450 randomised in the published protocol.",
+        assumption: "The design assumed hazard ratios of 0.65 for overall survival and 0.60 for progression-free survival, with at least 80% power.",
+        multiplicityControl: "Hochberg method for the two comparisons with placebo." },
+    },
+    endpoints: [
+      { name: "Overall survival", role: "primary", endpointType: "clinical", stoppingRule: "Planned interim analyses after 164 and 246 deaths and final analysis after 327 deaths." },
+      { name: "Progression-free survival", role: "primary", definition: "Blinded independent central review using RANO-HGG criteria.", stoppingRule: "Final analysis after 286 events." },
+      { name: "Safety and tolerability", role: "secondary", endpointType: "safety", components: ["Adverse events", "Changes in laboratory results"] },
+      { name: "Progression-free survival in measurable contrast-enhancing disease", role: "secondary", definition: "RANO-HGG criteria." },
+      { name: "Corticosteroid use and performance status", role: "secondary", endpointType: "clinical" },
+      { name: "Health-related quality of life", role: "secondary", endpointType: "patient-reported" },
+      { name: "Neurological function", role: "secondary", endpointType: "clinical" },
+      { name: "Dordaviprone concentrations and exposure in relation to efficacy and safety", role: "exploratory" },
+      { name: "Progression-free survival by RANO-LGG criteria", role: "exploratory" },
+      { name: "Tumour molecular profile in relation to survival and progression", role: "exploratory" },
+      { name: "Survival, progression and adverse events in selected subgroups", role: "exploratory" },
+      { name: "Use of health care resources", role: "exploratory" },
+    ],
     findings: [
-      "The paper describes a trial design and reports no results.",
+      "The authors planned to randomise about 450 people. The paper reports no treatment outcomes.",
       "Patients who have completed standard first-line radiotherapy are randomised 1:1:1 to placebo, once-weekly dordaviprone or twice-weekly dordaviprone on 2 consecutive days; the primary endpoints are overall survival and progression-free survival.",
       "Eligibility requires histologically confirmed H3 K27M-mutant diffuse glioma, a Karnofsky or Lansky performance status of 70 or more and a weight of at least 10 kg, with no restriction by age.",
       "Patients with a primary spinal tumour, diffuse intrinsic pontine glioma, leptomeningeal disease or cerebrospinal fluid dissemination are not eligible.",
     ],
-    whatItMeans: "ACTION is the randomised test of whether dordaviprone after radiotherapy lengthens life in newly diagnosed H3 K27M-mutant diffuse glioma, and it needs a tissue diagnosis. A family whose child has a pontine tumour should know this protocol, as its abstract describes it, does not take them; children with pontine tumours were included in the earlier paediatric phase 1 trial of the drug, which is reported separately.",
+    whatItMeans: "ACTION asks whether dordaviprone after radiotherapy helps people live longer. It cannot answer that question for children with diffuse intrinsic pontine glioma. The authors explain that other trials were already enrolling children with these tumours.",
     caveats: [
       "A design paper: there are no efficacy or safety results in it.",
-      "The abstract does not give the planned number of patients or the reason for each exclusion.",
+      "The registry update of 16 April 2026 estimates enrolment at 510. It lists overall survival as the sole primary endpoint and progression-free survival as secondary. The figures and endpoints above describe the 2024 protocol.",
       "Eligibility criteria can be amended after a protocol is published; the trial's registry entry is the place to check the current ones.",
     ],
-    links: [doi("10.1093/neuonc/noae031", "Neuro-Oncology 2024"), pubmed("38445964"), epmc("38445964")],
+    links: [doi("10.1093/neuonc/noae031", "Neuro-Oncology 2024"), pubmed("38445964"), epmc("38445964"),
+      { label: "Full text on PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11066938/" }, ct("NCT05580562")],
     cancers: [CX.dipg], drugs: ["dordaviprone"], terms: ["h3k27m", "radiotherapy"],
     trials: ["action-dmg"], journals: ["neuro-oncology"],
     related: ["paper-gardner-onc201-paediatric-diffuse-midline-glioma-phase-1-neurooncol-adv-2022"] }),

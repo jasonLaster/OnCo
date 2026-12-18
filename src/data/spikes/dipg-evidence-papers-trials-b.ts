@@ -1,5 +1,5 @@
 import type { PaperInput } from "@/lib/schema";
-import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
+import { CX, asOf, ct, doi, epmc, pubmed } from "./dipg-evidence-shared";
 
 /**
  * CLINICAL REPORTS, SECOND BATCH: one record per published clinical report in diffuse intrinsic pontine glioma and
@@ -552,20 +552,48 @@ export const dipgTrialPapersB: PaperInput[] = [
     name: "Adjuvant Wilms' tumour 1-specific dendritic cell immunotherapy complementing conventional therapy for paediatric patients with high-grade glioma and diffuse intrinsic pontine glioma: protocol of a monocentric phase I/II clinical trial in Belgium",
     aka: ["Van Genechten 2024", "ADDICT-pedGLIO protocol"],
     tldr: "This paper sets out the plan for a Belgian trial of a vaccine made from a child's own immune cells, added to standard treatment for high-grade glioma or diffuse intrinsic pontine glioma. It is a protocol and reports no results.",
-    summary: "The protocol of a non-randomised phase 1/2 trial at a single centre in Belgium, assessing the feasibility and safety of a dendritic cell vaccine alongside conventional treatment in paediatric high-grade glioma and diffuse intrinsic pontine glioma. Dendritic cells are immune cells that show other immune cells what to attack. Here they are grown from the patient's own blood cells and loaded with the genetic instructions (mRNA) for WT1, a protein the authors say is overexpressed in these tumours. The abstract states that 10 paediatric patients with newly diagnosed or pretreated disease were treated according to the protocol.\n\nIn newly diagnosed patients, treatment is chemoradiation (oral temozolomide 90 mg per square metre daily with radiotherapy of 54 Gy in 1.8 Gy fractions), then three weekly induction vaccines, then a booster phase of six 28-day cycles of oral temozolomide (150 to 200 mg per square metre on days 1 to 5) with a vaccine on day 21. In pretreated patients the vaccines are combined with the best available glioma treatment. The primary objectives are the feasibility of making the vaccines and the safety and feasibility of the combination; secondary objectives are the immune response to vaccination and quality of life. No results are reported.",
+    summary: "The Belgian ADDICT-pedGLIO trial planned to include 10 children whose treatment could be evaluated. All would receive a vaccine made from their own dendritic cells. These immune cells show other immune cells what to attack. The researchers loaded them with genetic instructions for making WT1, a protein found at high levels in these tumours.\n\nThe study had one treatment arm. Children with a new diagnosis (group A) would receive temozolomide with radiotherapy, then three weekly vaccinations and six boosters during further temozolomide treatment. For children who had already received treatment (group B), the team would adapt the vaccination schedule to any further glioma treatment and recovery of blood counts.\n\nThe main questions were whether the team could make enough vaccine for each child, whether children could complete treatment and what side effects occurred. The protocol also describes how the team would assess tumour response, survival, immune responses and quality of life.",
     journal: "BMJ Open", year: 2024, doi: "10.1136/bmjopen-2023-077613", pmid: "38503417",
     authors: "Van Genechten T, De Laere M, Van den Bossche J, et al.", paperType: "methods", participants: 10,
+    asOf: "2026-12-18",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT04911621", relation: "primary-study", statedIn: "multiple", url: ct("NCT04911621").url }],
+    studyDesign: {
+      allocation: { method: "non-randomized", designType: "single-arm", sites: 1, country: "Belgium",
+        assignmentNote: "Stratum A included newly diagnosed children and stratum B included previously treated children." },
+      arms: [
+        { name: "WT1 dendritic cell vaccination", role: "single-arm",
+          description: "The protocol specified temozolomide for stratum A with radiotherapy before vaccination and temozolomide during boosters. In stratum B, the investigator could decide whether to give further glioma treatment.",
+          regimen: [{ agent: "WT1 dendritic cell vaccine", route: "Intradermal", schedule: "Three weekly induction doses and six boosters" }] },
+      ],
+      sampleSize: { target: 10, design: "Ten evaluable children across both strata." },
+      eligibility: { diseaseDefinition: "High-grade glioma confirmed by biopsy or diffuse intrinsic pontine glioma confirmed by imaging or tissue examination.",
+        inclusion: ["Age 1 year to under 18 years", "Weight of at least 10 kg"] },
+    },
+    endpoints: [
+      { name: "Feasibility of vaccine production and delivery", role: "primary", population: "All enrolled children",
+        components: ["Successful blood cell collection and production of at least nine doses meeting quality standards", "Completion through the ninth vaccination", "Proportion evaluable for efficacy"] },
+      { name: "Safety of vaccination", role: "primary", endpointType: "safety", population: "Children who received at least one dose",
+        definition: "Adverse events and serious adverse events by grade and relationship to vaccination.", assessmentWindow: "Vaccination and follow-up" },
+      { name: "Best overall response", role: "secondary", definition: "Best tumour response on imaging by RANO criteria." },
+      { name: "Progression-free survival", role: "secondary", definition: "Time from diagnosis or study entry to progression, recurrence after complete resection or death from any cause." },
+      { name: "Overall survival", role: "secondary", endpointType: "clinical", definition: "Time from diagnosis or study entry to death from any cause." },
+      { name: "WT1-specific T cell responses", role: "secondary", endpointType: "biomarker" },
+      { name: "General and disease-specific quality of life", role: "secondary", endpointType: "patient-reported" },
+      { name: "Prognostic, predictive and therapeutic biomarkers", role: "exploratory", endpointType: "biomarker" },
+      { name: "Change in executive function reported by children and their proxies", role: "exploratory" },
+    ],
     findings: [
-      "The abstract states that 10 paediatric patients with newly diagnosed or pretreated high-grade glioma or diffuse intrinsic pontine glioma were treated according to the trial protocol; it reports no outcomes.",
+      "The abstract says 10 children received treatment. The paper does not say how many completed all nine vaccinations or could be evaluated for tumour response.",
       "Newly diagnosed patients receive temozolomide with radiotherapy (54 Gy in 1.8 Gy fractions), three weekly induction vaccines, then six 28-day cycles of temozolomide with a vaccine on day 21.",
       "Primary objectives are the feasibility of producing the vaccines and the safety and feasibility of combining them with conventional treatment.",
     ],
-    whatItMeans: "The paper documents what the trial does and measures. Whether the vaccine is safe, produces an immune response or helps patients will be known only when the results are published.",
+    whatItMeans: "This paper explains how the team planned to test the vaccine. It cannot tell families whether the vaccine is safe or helps children live longer.",
     caveats: [
-      "A protocol paper with no results.",
-      "Non-randomised and single centre by design, so the eventual results will not include a comparison group.",
+      "The protocol gives no results for vaccine production, safety or clinical benefit.",
+      "The study took place at one centre and had no control group.",
     ],
-    links: [doi("10.1136/bmjopen-2023-077613", "BMJ Open 2024"), pubmed("38503417"), epmc("38503417")],
+    links: [doi("10.1136/bmjopen-2023-077613", "BMJ Open 2024"), pubmed("38503417"), epmc("38503417"),
+      { label: "Full text on PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952861/" }, ct("NCT04911621")],
     cancers: [CX.dipg, CX.phgg], drugs: ["temozolomide"], technologies: ["dendritic-cell-vaccines"], terms: ["radiotherapy"],
     trials: ["nct04911621"] }),
 

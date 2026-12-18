@@ -143,3 +143,64 @@ describe("ops trends", () => {
     expect(svg).not.toContain("NaN");
   });
 });
+
+describe("ops trends after the runner checks known failures and keeps a heartbeat (18 Dec 2026)", () => {
+  const root2 = mkdtempSync(join(tmpdir(), "ops-trends-known-"));
+  afterAll(() => rmSync(root2, { recursive: true, force: true }));
+  function write(name: string, meta: object, events: object[], summary?: object) {
+    const dir = join(root2, name);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "meta.json"), JSON.stringify({ where: "modal", ...meta }));
+    writeFileSync(join(dir, "events.jsonl"), events.map(e => JSON.stringify(e)).join("\n") + "\n");
+    if (summary) writeFileSync(join(dir, "summary.json"), JSON.stringify(summary));
+  }
+  const start = (job: string, at: string) => ({ at, phase: "command", event: "start", job });
+  // Checked: one failure repeats a recorded one, one is new, one job passed.
+  write("20261217-200000-t3-x-modal-eeee", {
+    branch: "t3/x", started: "2026-12-18T04:00:00+00:00",
+    jobs: [{ name: "a", cmd: "npx vitest run --bail=1 src/a.test.ts", cpu: 1, mem: 4096 }, { name: "b", cmd: "npx vitest run --bail=1 src/b.test.ts", cpu: 1, mem: 4096 },
+      { name: "c", cmd: "npm run -s lint", cpu: 1, mem: 4096 }],
+  }, [start("a", "2026-12-18T04:00:00+00:00"), start("b", "2026-12-18T04:00:00+00:00"), start("c", "2026-12-18T04:00:00+00:00")], {
+    total_s: 10, known_failures: ["a"], jobs: [
+      { job: "a", where: "modal", cpu: 1, memory_mb: 4096, wall_s: 10, exit: 1, est_usd: 0.03, known_failure: { level: "same-tree" } },
+      { job: "b", where: "modal", cpu: 1, memory_mb: 4096, wall_s: 10, exit: 1, est_usd: 0.01 },
+      { job: "c", where: "modal", cpu: 1, memory_mb: 4096, wall_s: 10, exit: 0, est_usd: 0.06 },
+    ],
+  });
+  // Unchecked: a runner from before the check. Its failure is unknown, not zero.
+  write("20261216-200000-t3-y-modal-ffff", {
+    branch: "t3/y", started: "2026-12-17T04:00:00+00:00", jobs: [{ name: "a", cmd: "npx vitest run src/a.test.ts", cpu: 1, mem: 4096 }],
+  }, [start("a", "2026-12-17T04:00:00+00:00")], { total_s: 10, jobs: [{ job: "a", where: "modal", cpu: 1, memory_mb: 4096, wall_s: 10, exit: 1, est_usd: 0.02 }] });
+  // Refused before any sandbox: a rerun of a failure on the same tree.
+  write("20261217-200100-t3-x-modal-gggg", { branch: "t3/x", started: "2026-12-18T04:01:00+00:00", jobs: [] }, [],
+    { total_s: 0, jobs: [], refused: "known failure on this tree", known_failures: { a: {} } });
+  // Interrupted with a heartbeat and a sized 900 s timeout: the ceiling is the job's own timeout, not 2,400 s.
+  write("20261217-200200-t3-x-modal-hhhh", {
+    branch: "t3/x", started: "2026-12-18T04:02:00+00:00", pid: 0, heartbeat_s: 300, argv: ["runner", "run"],
+    jobs: [{ name: "t", cmd: "npx vitest run --bail=1 src/a.test.ts", cpu: 1, mem: 1024, timeout_s: 900 }],
+  }, [{ at: "2026-12-18T04:02:00+00:00", phase: "sandbox", event: "start", job: "t" }, start("t", "2026-12-18T04:12:00+00:00")]);
+  const m = readModal(root2, { kindOf });
+  const inp: Inputs = { modal: m, billing: null, tokens: [], ledger: { extras: new Map(), waveOfPool: new Map(), assigned: new Map(), merged: new Map() }, tests: [] };
+
+  it("counts dollars spent rediscovering recorded failures only on days the runner checked", () => {
+    const [before, after] = computeDays(inp, "2026-12-17", "2026-12-18");
+    expect(before.modal.knownFailureSharePct).toBeNull();
+    expect(before.modal.knownFailureUsd).toBeNull();
+    expect(after.modal.knownFailureJobs).toBe(1);
+    expect(after.modal.knownFailureUsd).toBe(0.03);
+    expect(after.modal.knownFailureSharePct).toBe(30); // of the 0.10 dollars the runner checked
+    expect(after.modal.refusedReruns).toBe(1);
+  });
+
+  it("prices an interrupted run's ceiling at its job's own timeout and says it had a heartbeat", () => {
+    expect(m.unfinished).toHaveLength(1);
+    expect(m.unfinished[0].heartbeat).toBe(true);
+    expect(m.unfinished[0].ceilingUsd).toBeCloseTo(900 * (CPU_USD_S + MEM_USD_S), 8);
+    const days = computeDays(inp, "2026-12-17", "2026-12-18");
+    const opps = opportunities(inp, days);
+    expect(opps.find(o => o.title === "Stop paying for failed jobs")!.evidence).toContain("1 of them, $0.03, repeating a failure already recorded");
+    expect(opps.find(o => o.title === "Close sandboxes when a run is interrupted")!.evidence).toContain("1 of 1 interrupted runs had a heartbeat");
+    expect(() => assertPublic(opps, clean)).not.toThrow();
+    expect(chart(days, [])).not.toContain("NaN");
+  });
+});

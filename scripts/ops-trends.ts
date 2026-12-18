@@ -61,10 +61,17 @@ const waveNumber = (id: string) => Number(/-w(\d+)/.exec(id)?.[1] ?? NaN);
 export type ModalJob = {
   day: string; startMs: number; endMs: number; kind: string; cpu: number; memoryMb: number; wallS: number;
   usedCoreS: number; maxRssMb: number; estUsd: number; failed: boolean; repeatKey: string | null;
+  // A failed job the runner marked as repeating a failure already recorded on the same base (from 18 Dec 2026);
+  // null when the runner did not yet check.
+  knownFailure: boolean | null;
   run: string; pool?: string; wave?: number;
 };
 export type ModalRun = { run: string; day: string; startMs: number; totalS: number; pool?: string; wave?: number };
-export type Unfinished = { day: string; startMs: number; jobs: number; floorUsd: number; ceilingUsd: number; pool?: string; wave?: number };
+export type Unfinished = {
+  day: string; startMs: number; jobs: number; floorUsd: number; ceilingUsd: number; pool?: string; wave?: number;
+  // The run's sandboxes ended themselves once the runner stopped sending heartbeats (runner from 18 Dec 2026).
+  heartbeat: boolean;
+};
 type Options = { kindOf: (text: string) => string; alive?: (pid: number) => boolean };
 
 function events(dir: string) {
@@ -85,6 +92,8 @@ export function jobCost(r: { wall_s?: number; cpu?: number; memory_mb?: number; 
 export function readModal(root: string, options: Options) {
   const alive = options.alive ?? (() => false);
   const jobs: ModalJob[] = [], runs: ModalRun[] = [], unfinished: Unfinished[] = [];
+  // Runs the runner refused because the same files had already failed on the same tree: reruns not paid for.
+  const refusedReruns: { day: string }[] = [];
   const baseBuilds: { day: string; usd: number }[] = [], emptyDirs: string[] = [];
   for (const name of existsSync(root) ? readdirSync(root).sort() : []) {
     const dir = join(root, name);
@@ -108,8 +117,10 @@ export function readModal(root: string, options: Options) {
     // Engineering branches are numbered in waves too (wave-11c, wave23-gi), a different series from ingestion waves,
     // so a branch's wave counts only when the branch also names a pool.
     const ids = branchIds(String(meta.branch ?? "")), pool = ids.pool, wave = ids.pool ? ids.wave : undefined;
-    const requested = new Map<string, { cmd: string; cpu: number; mem: number }>();
-    for (const j of (meta.jobs as Dict[] | undefined) ?? []) requested.set(String(j.name), { cmd: String(j.cmd ?? ""), cpu: Number(j.cpu) || 0, mem: Number(j.mem) || 0 });
+    const requested = new Map<string, { cmd: string; cpu: number; mem: number; timeoutS: number }>();
+    for (const j of (meta.jobs as Dict[] | undefined) ?? []) {
+      requested.set(String(j.name), { cmd: String(j.cmd ?? ""), cpu: Number(j.cpu) || 0, mem: Number(j.mem) || 0, timeoutS: Number(j.timeout_s) || 0 });
+    }
     const summaryPath = join(dir, "summary.json");
     if (!existsSync(summaryPath)) {
       if (alive(Number(meta.pid))) continue; // still running
@@ -119,7 +130,8 @@ export function readModal(root: string, options: Options) {
       let reapedAt = Infinity;
       try { reapedAt = Date.parse(readJson(join(dir, "reaped.json")).at) || Infinity; } catch { /* not reaped */ }
       const argv = (meta.argv as string[] | undefined) ?? [];
-      const timeoutS = Number(argv[argv.indexOf("--timeout") + 1]) || 2400; // onco_modal.py's default
+      // Each job's own sized timeout (runner from 18 Dec 2026), else --timeout, else the old flat default.
+      const runTimeoutS = (argv.includes("--timeout") && Number(argv[argv.indexOf("--timeout") + 1])) || 2400;
       const last = ev.length ? Math.max(...ev.map(e => Date.parse(String(e.at)))) : started;
       let floorUsd = 0, ceilingUsd = 0, n = 0;
       for (const [job, req] of requested) {
@@ -128,16 +140,20 @@ export function readModal(root: string, options: Options) {
         const done = at("command", "end", job);
         const rate = requestRate(req.cpu, req.mem);
         floorUsd += Math.max(0, ((done ?? last) - s0) / 1000) * rate;
-        ceilingUsd += Math.max(0, ((done ?? Math.min(reapedAt, s0 + timeoutS * 1000)) - s0) / 1000) * rate;
+        ceilingUsd += Math.max(0, ((done ?? Math.min(reapedAt, s0 + (req.timeoutS || runTimeoutS) * 1000)) - s0) / 1000) * rate;
         n++;
       }
       const startMs = at("sandbox", "start") ?? started;
-      if (n) unfinished.push({ day: dayOf(startMs), startMs, jobs: n, floorUsd, ceilingUsd, pool, wave });
+      if (n) unfinished.push({ day: dayOf(startMs), startMs, jobs: n, floorUsd, ceilingUsd, pool, wave, heartbeat: Number(meta.heartbeat_s) > 0 });
       continue;
     }
     let summary: Dict;
     try { summary = readJson(summaryPath); } catch { continue; }
-    if (summary.refused) continue;
+    if (summary.refused) {
+      if (String(summary.refused).startsWith("known failure")) refusedReruns.push({ day: dayOf(started) });
+      continue;
+    }
+    const marked = Array.isArray(summary.known_failures);
     runs.push({ run: name, day: dayOf(started), startMs: started, totalS: Number(summary.total_s) || 0, pool, wave });
     for (const r of (summary.jobs as Dict[] | undefined) ?? []) {
       const wallS = Number(r.wall_s);
@@ -152,11 +168,12 @@ export function readModal(root: string, options: Options) {
         estUsd: typeof r.est_usd === "number" ? r.est_usd : jobCost(r as never), failed: r.exit !== 0,
         // A rerun of the same command on the same commit with a clean tree learns nothing new unless a test is flaky.
         repeatKey: meta.head && Number(meta.dirty_files) === 0 ? `${meta.head} ${cmd || job}` : null,
+        knownFailure: marked ? r.exit !== 0 && Boolean(r.known_failure) : null,
         run: name, pool, wave,
       });
     }
   }
-  return { jobs, runs, unfinished, baseBuilds, emptyDirs };
+  return { jobs, runs, unfinished, baseBuilds, emptyDirs, refusedReruns };
 }
 
 /** Per-file test durations from the vitest JSON reports the runner keeps in each trace. */
@@ -247,8 +264,10 @@ function byModel(rows: (TokenRow & LedgerExtra)[]) {
   }).sort((a, b) => b.runs - a.runs);
 }
 
-function modalFigures(jobs: ModalJob[], billing: BillingRow[] | null, unfinished: Unfinished[], base: { usd: number }[]) {
+function modalFigures(jobs: ModalJob[], billing: BillingRow[] | null, unfinished: Unfinished[], base: { usd: number }[], refusedReruns = 0) {
   const estUsd = sum(jobs.map(j => j.estUsd)), failed = jobs.filter(j => j.failed);
+  // Only jobs the runner checked count: before 18 Dec 2026 nothing was marked, which is unknown, not zero.
+  const checked = jobs.filter(j => j.knownFailure !== null), known = checked.filter(j => j.knownFailure);
   const reqCore = sum(jobs.map(j => j.cpu * j.wallS)), usedCore = sum(jobs.map(j => j.usedCoreS));
   const reqGib = sum(jobs.map(j => (j.memoryMb / 1024) * j.wallS)), rssGib = sum(jobs.map(j => (j.maxRssMb / 1024) * j.wallS));
   const sized = jobs.filter(j => j.memoryMb > 0);
@@ -266,6 +285,9 @@ function modalFigures(jobs: ModalJob[], billing: BillingRow[] | null, unfinished
     unfinishedCeilingUsd: round(sum(unfinished.map(u => u.ceilingUsd))), baseBuildUsd: round(baseUsd, 3),
     accountedUsd: round(accounted), billedOverAccounted: billedUsd === null ? null : ratio(billedUsd, accounted),
     failedJobs: failed.length, failedUsd: round(sum(failed.map(j => j.estUsd))), failedSharePct: pct(sum(failed.map(j => j.estUsd)), estUsd),
+    knownFailureJobs: checked.length ? known.length : null, knownFailureUsd: checked.length ? round(sum(known.map(j => j.estUsd)), 3) : null,
+    knownFailureSharePct: checked.length ? pct(sum(known.map(j => j.estUsd)), sum(checked.map(j => j.estUsd))) : null,
+    refusedReruns,
     requestedCoreS: Math.round(reqCore), usedCoreS: Math.round(usedCore), cpuUtilPct: pct(usedCore, reqCore),
     requestedGibS: Math.round(reqGib), rssGibS: Math.round(rssGib), memUtilPct: pct(rssGib, reqGib),
     memOver90Pct: pct(sized.filter(j => j.maxRssMb > 0.9 * j.memoryMb).length, sized.length),
@@ -301,7 +323,8 @@ export function computeDays(input: Inputs, since: string, through: string) {
     const tests = input.tests.filter(t => t.day === day);
     days.push({
       day,
-      modal: modalFigures(jobs, billing, input.modal.unfinished.filter(u => u.day === day), input.modal.baseBuilds.filter(b => b.day === day)),
+      modal: modalFigures(jobs, billing, input.modal.unfinished.filter(u => u.day === day), input.modal.baseBuilds.filter(b => b.day === day),
+        (input.modal.refusedReruns ?? []).filter(r => r.day === day).length),
       runs: input.modal.runs.filter(r => r.day === day).length,
       emptyTraceDirs: input.modal.emptyDirs.filter(d => d === day).length,
       wall: wallFigures(jobs),
@@ -426,8 +449,12 @@ export function opportunities(input: Inputs, window: Day[], n = 5): Opportunity[
     const byKind = new Map<string, number>();
     for (const j of failed) byKind.set(j.kind, (byKind.get(j.kind) ?? 0) + j.estUsd);
     const [kind, kindUsd] = [...byKind].sort((a, b) => b[1] - a[1])[0];
+    const known = failed.filter(j => j.knownFailure);
+    const marked = failed.some(j => j.knownFailure !== null)
+      ? `, ${known.length} of them, ${usd(sum(known.map(j => j.estUsd)))}, repeating a failure already recorded on the same base`
+      : "";
     add("Stop paying for failed jobs", "dollars", sum(failed.map(j => j.estUsd)), dollars,
-      `${failed.length} of ${jobs.length} jobs exited non-zero, ${span}, costing ${usd(sum(failed.map(j => j.estUsd)))} estimated, ${kind} ${usd(kindUsd)} of it. An upper bound, as it assumes each failure reproduced a known baseline`);
+      `${failed.length} of ${jobs.length} jobs exited non-zero, ${span}, costing ${usd(sum(failed.map(j => j.estUsd)))} estimated, ${kind} ${usd(kindUsd)} of it${marked}. An upper bound, as it assumes each failure reproduced a known baseline`);
   }
   const groups = new Map<string, ModalJob[]>();
   for (const j of jobs) if (j.repeatKey) groups.set(j.repeatKey, [...(groups.get(j.repeatKey) ?? []), j]);
@@ -438,8 +465,12 @@ export function opportunities(input: Inputs, window: Day[], n = 5): Opportunity[
       `${sum(repeats.map(g => g.length - 1))} reruns in ${repeats.length} groups of the same command on the same commit with a clean tree, ${span}`);
   }
   const floor = sum(window.map(d => d.modal.unfinishedFloorUsd));
+  const dead = input.modal.unfinished.filter(u => inWindow.has(u.day)), beating = dead.filter(u => u.heartbeat);
   if (floor) add("Close sandboxes when a run is interrupted", "dollars", floor, dollars,
-    `${sum(window.map(d => d.modal.unfinishedJobs))} sandboxes in interrupted runs billed at least ${usd(floor)}, ${span}. A dead run is reaped only when another run starts`);
+    `${sum(window.map(d => d.modal.unfinishedJobs))} sandboxes in interrupted runs billed at least ${usd(floor)}, ${span}. ` +
+    (beating.length
+      ? `${beating.length} of ${dead.length} interrupted runs had a heartbeat, so their sandboxes ended within minutes of the runner stopping`
+      : "A dead run is reaped only when another run starts"));
   // Lowering a request saves only where usage sits under it. Vitest shards fork workers whose memory and per-second
   // bursts the trace does not see (rusage reports the largest single process), so they are left out.
   for (const kind of [...new Set(jobs.map(j => j.kind))].filter(k => k !== "vitest")) {
@@ -490,6 +521,7 @@ export const METRICS: Metric[] = [
   { path: "modal.billedOverAccounted", label: "Billed over traced", better: "lower", minDelta: 0.1 },
   { path: "modal.failedSharePct", label: "Failed-job share of dollars", better: "lower", minDelta: 5 },
   { path: "modal.unfinishedFloorUsd", label: "Interrupted-run dollars", better: "lower", minDelta: 0.5 },
+  { path: "modal.knownFailureSharePct", label: "Known-failure share of checked dollars", better: "lower", minDelta: 5 },
   { path: "modal.cpuUtilPct", label: "CPU used of requested", better: "higher", minDelta: 5 },
   { path: "modal.memUtilPct", label: "Memory used of requested", better: "higher", minDelta: 5 },
   { path: "modal.memOver90Pct", label: "Jobs above 90% of their memory", better: "lower", minDelta: 5 },
@@ -598,7 +630,8 @@ export function chart(days: Day[], waves: Wave[]) {
     { title: "Resources used of requested", unit: "%", xLabels: labels,
       series: [{ name: "CPU", slot: 1, points: pts(d => d.modal.cpuUtilPct) }, { name: "memory", slot: 2, points: pts(d => d.modal.memUtilPct) }] },
     { title: "Failed jobs, share of traced dollars", unit: "%", xLabels: labels,
-      series: [{ name: "failed", slot: 1, points: pts(d => d.modal.failedSharePct) }] },
+      series: [{ name: "failed", slot: 1, points: pts(d => d.modal.failedSharePct) },
+        { name: "known failure", slot: 2, points: pts(d => (d.modal.knownFailureSharePct === null ? null : pct(d.modal.knownFailureUsd ?? 0, d.modal.estUsd))) }] },
     { title: "Gate wall time, 90th percentile", unit: "s", xLabels: labels,
       series: [{ name: "typecheck", slot: 1, points: pts(d => d.wall.typecheck?.p90S ?? null) },
         { name: "lint", slot: 2, points: pts(d => d.wall.lint?.p90S ?? null) },
@@ -633,11 +666,11 @@ export function markdown(days: Day[], opps: Opportunity[]) {
   const n = (v: number | null | undefined, d = 2) => (v === null || v === undefined ? "—" : String(Number(v.toFixed(d))));
   const rows = days.filter(d => d.modal.jobs || d.modal.billedUsd || d.tokens).map(d => {
     const m = d.modal;
-    return `| ${d.day} | ${n(m.billedUsd)} | ${n(m.estUsd)} | ${n(m.unfinishedFloorUsd)} | ${n(m.billedOverAccounted)} | ${m.jobs} | ${n(m.failedUsd)} | ${n(m.cpuUtilPct, 0)}% | ${n(m.memUtilPct, 0)}% | ${n(m.memOver90Pct, 0)}% | ${n(d.wall.typecheck?.p90S, 0)} | ${n(d.tokens?.uncachedPerVerified, 0)} | ${n(d.tokens?.outputPerVerified, 0)} | ${n(d.tokens?.failedCommandPct, 1)} |`;
+    return `| ${d.day} | ${n(m.billedUsd)} | ${n(m.estUsd)} | ${n(m.unfinishedFloorUsd)} | ${n(m.billedOverAccounted)} | ${m.jobs} | ${n(m.failedUsd)} | ${n(m.knownFailureUsd, 3)} | ${n(m.cpuUtilPct, 0)}% | ${n(m.memUtilPct, 0)}% | ${n(m.memOver90Pct, 0)}% | ${n(d.wall.typecheck?.p90S, 0)} | ${n(d.tokens?.uncachedPerVerified, 0)} | ${n(d.tokens?.outputPerVerified, 0)} | ${n(d.tokens?.failedCommandPct, 1)} |`;
   });
   return [
-    "| UTC day | Billed $ | Traced $ | Interrupted $ (floor) | Billed ÷ accounted | Jobs | Failed $ | CPU used | Memory used | Jobs >90% memory | Typecheck p90 s | Uncached tokens per verified | Output tokens per verified | Failed commands % |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "| UTC day | Billed $ | Traced $ | Interrupted $ (floor) | Billed ÷ accounted | Jobs | Failed $ | Known-failure $ | CPU used | Memory used | Jobs >90% memory | Typecheck p90 s | Uncached tokens per verified | Output tokens per verified | Failed commands % |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...rows, "",
     "| # | Opportunity | Saving a week | Share | Evidence |", "| --- | --- | ---: | ---: | --- |",
     ...opps.map((o, i) => `| ${i + 1} | ${o.title} | ${o.basis === "dollars" ? "$" + o.perWeek.toFixed(2) : o.basis === "hours" ? o.perWeek.toFixed(1) + " job hours" : Math.round(o.perWeek).toLocaleString("en-GB") + " uncached tokens"} | ${o.sharePct}% of ${o.basis === "tokens" ? "uncached tokens" : o.basis} | ${o.evidence} |`),

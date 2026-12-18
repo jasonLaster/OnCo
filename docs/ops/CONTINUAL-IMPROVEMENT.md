@@ -194,6 +194,17 @@ opportunities (default 3), `--margin` percent for `--check` (default 25), `--bil
   test files, and uncached, cache-read and output tokens per verified result by provider and model, failed agent
   commands and agent minutes per pool. **Per wave:** Modal dollars, failed dollars, the critical path (the slowest
   pool's Modal time, runs end to end), assignment to merge, and the same token figures.
+- **Known failures and heartbeats (runner from 18 December 2026).** The runner refuses to rerun test files, or a
+  command, already recorded failing on the identical tree, warns when they failed on the same base, stops a named-file
+  test run at its first failure, and marks each failed job that repeated a recorded failure. Per day the series
+  carries `knownFailureJobs`, `knownFailureUsd` (the table's Known-failure $), `knownFailureSharePct` of the dollars
+  the runner checked, and `refusedReruns`, the reruns it refused before starting a sandbox. Days before the check are
+  `null`, never 0, so `--check` reads the known-failure share as insufficient until three checked days exist. The
+  failed-share panel draws it as a second series. A run's sandboxes now end themselves a few minutes after its runner
+  stops (`heartbeat_s` in the trace), and an interrupted run's ceiling uses each job's own sized timeout. Before
+  (15 to 17 December): failed jobs 44.05% of dollars against a 25.5% median, interrupted runs at least $0.38 a day,
+  27 sandboxes in interrupted runs. After: the failed share and the interrupted floor should fall, and the
+  opportunity "Close sandboxes when a run is interrupted" says how many interrupted runs had a heartbeat.
 - **Tokens per verified result** divide only the runs that recorded verification. Ledger runs rebuilt after the
   fact (`reconstructed`, such as Pools 433 to 441) count towards token totals, commands and minutes, never towards
   a ratio, and are counted in `reconstructedRuns`.

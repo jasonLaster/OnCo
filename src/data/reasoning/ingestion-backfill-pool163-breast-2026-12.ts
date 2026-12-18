@@ -24,6 +24,7 @@ const additions: Record<string, SliceAddition> = {
   "tnbc-residual": {
     claims: [], bindings: [], defeaters: [],
     cohorts: [
+      { id: "p168-neo-residual", containedIn: "wave11i-neostop-itt", description: "NeoSTOP participants with residual cancer burden class I, II or III at surgery." },
       { id: "p163-neo-til", n: 90, containedIn: "wave11i-neostop-itt", description: "NeoSTOP patients with definitive surgery and sufficient tissue to assess stromal lymphocytes." },
     ],
   },
@@ -97,6 +98,10 @@ const pcr = "pathologic-complete-response";
 // For monarchE retain the existing ITT hazard ratio lineage and add the
 // three-year landmark and distant relapse results from this same data cut.
 const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, string][] = [
+  ["neo-efs", "response", "event-free-survival", "response", "Across both NeoSTOP arms, estimated three-year event-free survival was 100% with a pathologic complete response and 81% without one."],
+  ["me-drfs-4y", "me", drfs, "distant", "In monarchE, four-year distant relapse-free survival was 88.4% with abemaciclib plus endocrine therapy and 82.5% with endocrine therapy alone."],
+  ["me-serious", "me", ae, "meSafety", "In monarchE, 433 of 2791 patients on abemaciclib plus endocrine therapy and 256 of 2800 on endocrine therapy alone had serious adverse events during treatment or within 30 days of stopping."],
+  ["me-deaths", "me", os, "update", "At the interim monarchE analysis, 157 of 2808 patients on abemaciclib plus endocrine therapy and 173 of 2829 on endocrine therapy alone had died. Survival data were immature."],
   ["po-failure", "po", "premature-ovarian-insufficiency", "failure", "Among women with complete assessments, the odds ratio for ovarian failure at two years was 0.30 with goserelin plus chemotherapy versus chemotherapy alone."],
   ["po-pregnancy", "po", "pregnancy-rate", "pregnancy", "In the initial POEMS report, the odds ratio for pregnancy with goserelin plus chemotherapy versus chemotherapy alone was 2.45."],
   ["po-dfs", "po", dfs, "survival", "Among all 257 randomised women, the hazard ratio for recurrence or death with goserelin plus chemotherapy versus chemotherapy alone was 0.64."],

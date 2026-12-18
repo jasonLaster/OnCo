@@ -174,10 +174,18 @@ for (const naive of [true, false]) {
   const add = naive ? all : prior;
   const key = naive ? "tr-naive-" : "tr-prior-";
   const group = naive ? "in people who had never received a ROS1 inhibitor" : "after prior crizotinib";
-  const limit = naive ? "Some participants had received chemotherapy before their first ROS1 inhibitor."
-    : "The response analysis excluded a participant with a second cancer. The safety population included that participant.";
-  add(orr, [key + "orr"], "Independent review confirmed responses to taletrectinib " + group + ".", limit);
-  add(pfs, [key + "median", key + "pfs"], naive
+  // The updated starting-dose cohort is narrower. Only the previously treated
+  // cohort has matching response and median estimates in pool 470.
+  if (naive) {
+    add(orr, [key + "orr"], "Independent review confirmed responses to taletrectinib " + group + ".",
+      "Some participants had received chemotherapy before their first ROS1 inhibitor.");
+  } else {
+    for (const [suffix, endpoint] of [["orr", orr], ["median", pfs]] as const) {
+      lung.bindings.push({ result: prefix + key + suffix, endpoint, population: { ...ros, phase: ["metastatic-later-line"] },
+        intervention: ["taletrectinib"], comparator: [], comparatorKind: "none" });
+    }
+  }
+  add(pfs, naive ? [key + "median", key + "pfs"] : [key + "pfs"], naive
     ? "Median progression-free survival had not been reached with taletrectinib in people who had never received a ROS1 inhibitor."
     : "The study measured time without progression on taletrectinib after crizotinib.",
     "Follow-up started at the first dose. The two cohorts had different lengths of follow-up and different treatment histories.", {}, "start-of-treatment");

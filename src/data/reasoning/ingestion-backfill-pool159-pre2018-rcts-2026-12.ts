@@ -31,6 +31,7 @@ const brain = register("glioblastoma-mgmt", [
 const lung = register("nsclc-early-local", [
   { id: "p159-nlst", trial: "nlst-nelson", n: 53454, description: "NLST alone, current or former smokers randomised to three annual screens." },
   { id: "p159-nlst-screened", containedIn: "p159-nlst", description: "Participants who attended at least one screening examination." },
+  { id: "p162-nlst-invasive", containedIn: "p159-nlst-screened", description: "Participants undergoing an invasive diagnostic procedure after screening." },
   { id: "p159-nlst-positive", containedIn: "p159-nlst-screened", description: "Positive tests across all rounds. A participant could contribute more than once." },
   { id: "p159-nlst-benign", containedIn: "p159-nlst-positive", description: "Positive screens without a lung cancer diagnosis." },
   { id: "p159-nlst-cancer", containedIn: "p159-nlst-positive", description: "Positive screens followed by a lung cancer diagnosis." },

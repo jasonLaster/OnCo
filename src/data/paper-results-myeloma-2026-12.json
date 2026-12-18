@@ -435,6 +435,79 @@
     "text": "Grade 3/4 infection rates were 42.6% with D-Rd and 29.6% with Rd."
    },
    "analysisSet": "safety"
+  },
+  {
+   "id": "p174-maia-pfs-60m",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "cohort": "mm-maia",
+   "population": "Newly diagnosed multiple myeloma in people ineligible for transplantation",
+   "endpoint": "Progression-free survival",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 64.5,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Daratumumab plus lenalidomide and dexamethasone",
+     "percent": 52.1
+    },
+    {
+     "group": "Lenalidomide and dexamethasone",
+     "percent": 29.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11976258/",
+    "location": "Results, Efficacy",
+    "text": "At a median follow-up of 64.5 months (range, 0–77.6), median PFS was 61.9 months with D-Rd versus 34.4 months with Rd in the ITT population (HR, 0.55; 95% CI, 0.45–0.67; P < 0.0001); estimated 60-month PFS rates were 52.1% and 29.6%, respectively (Fig. 1A)."
+   },
+   "context": {
+    "location": "Methods, Endpoints and assessments; Results",
+    "text": "PFS was the primary endpoint, defined as the time from randomization to disease progression or death, whichever occurred first. … A total of 737 patients (D-Rd, n = 368; Rd, n = 369) were randomized in MAIA."
+   },
+   "nAnalysed": 737
+  },
+  {
+   "id": "p174-maia-age",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "cohort": "mm-maia",
+   "population": "Newly diagnosed multiple myeloma in people ineligible for transplantation",
+   "endpoint": "Progression-free survival",
+   "kind": "effect-modification-claim",
+   "modifierBasis": "measured-characteristic",
+   "contrast": "Adding daratumumab to lenalidomide and dexamethasone",
+   "modifier": "Age at baseline",
+   "strata": [
+    "Under 70 years",
+    "70 to under 75 years",
+    "75 years or older",
+    "80 years or older"
+   ],
+   "claim": "consistent",
+   "support": "separate-stratum-tests",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11976258/",
+    "location": "Results, Efficacy",
+    "text": "PFS was improved with D-Rd versus Rd in subgroups of patients aged <70 (HR, 0.35; 95% CI, 0.21–0.56; P < 0.0001), ≥70 to <75 (HR, 0.64; 95% CI, 0.45–0.89; P = 0.0079), and ≥75 years (HR, 0.59; 95% CI, 0.44–0.79; P = 0.0003; Fig. 2A), as well as in patients aged ≥80 years (HR, 0.48; 95% CI, 0.31–0.76; P = 0.0011; Fig. 2B). The PFS benefit with D-Rd versus Rd was consistent across prespecified subgroups by baseline characteristics (Supplementary Fig. 1)."
+   },
+   "context": {
+    "location": "Methods, Statistical analyses",
+    "text": "For age and other subgroup analyses, PFS, OS, and response rates were analyzed similarly to the overall ITT population, but randomization stratification factors were excluded. MRD-negativity rates were compared between treatment groups using the Fisher’s exact test. Nominal P-values were calculated for all analyses reported herein."
+   }
   }
  ],
  "39910273": [

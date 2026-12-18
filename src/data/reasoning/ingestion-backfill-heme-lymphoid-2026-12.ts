@@ -15,6 +15,8 @@ const alliance: SliceAddition = {
 };
 const lymphoma: SliceAddition = {
   cohorts: [
+    { id: "p167-ec-salcl", trial: "echelon-2", n: 316, containedIn: "tcl-echelon", description: "Systemic anaplastic large cell lymphoma at enrolment in ECHELON-2, including both ALK groups." },
+    { id: "p167-ec-pn", trial: "echelon-2", containedIn: "tcl-echelon-treated", n: 241, description: "ECHELON-2 patients with peripheral neuropathy, 117 and 124 by arm." },
     { id: "tcl-lumiere-treated", trial: "lumiere", n: 264, containedIn: "tcl-lumiere", description: "LUMIERE participants given at least one dose" },
     { id: "tcl-lumiere-response", trial: "lumiere", n: 194, containedIn: "tcl-lumiere-treated", description: "LUMIERE response analysis, 102 given alisertib and 92 given the investigator's choice" },
     { id: "tcl-echelon-ongoing-pn", trial: "echelon-2", n: 89, containedIn: "tcl-echelon-treated", description: "Ongoing peripheral neuropathy at last follow-up in ECHELON-2, 47 and 42 patients by treatment" },
@@ -85,6 +87,16 @@ lumiere("tcl-lumiere-region", "objective-response",
   "The choice of comparison drugs varied by region. The report gives no interaction test to establish a regional difference.", undefined, true);
 
 const echelon = report(lymphoma, tcell.echelon);
+const followUp = "Investigators assessed progression at this exploratory follow-up. The primary analysis used independent review of the same trial.";
+echelon("p167-ec-pfs", "progression-free-survival",
+  "In ECHELON-2 for previously untreated CD30-positive peripheral T-cell lymphoma, investigators reported a hazard ratio for progression or death of 0.70 (95% CI 0.53 to 0.91) with brentuximab vedotin plus CHP versus CHOP.",
+  followUp, { analysis: followUp });
+echelon("p167-ec-pfs-rate", "progression-free-survival",
+  "In ECHELON-2, investigators estimated five-year progression-free survival at 51.4% with brentuximab vedotin plus CHP and 43.0% with CHOP.",
+  followUp, { analysis: followUp });
+echelon("p167-ec-recovery", "adverse-event",
+  "Among ECHELON-2 patients who developed peripheral neuropathy, symptoms improved or resolved in 84 of 117 with brentuximab vedotin plus CHP and 97 of 124 with CHOP.",
+  "This comparison includes only people who developed neuropathy. Follow-up varied.");
 echelon("tcl-echelon-os-histology", "overall-survival",
   "In the exploratory 5-year ECHELON-2 update, median overall survival was not reached in either arm and subtype estimates were generally consistent with the overall comparison: 5-year overall survival with brentuximab vedotin plus CHP versus CHOP was 75.8% (95% CI 68.2% to 81.9%) versus 68.7% (95% CI 60.5% to 75.6%) in ALCL, 67.8% (95% CI 46.8% to 81.9%) versus 62.5% (95% CI 37.7% to 79.7%) in AITL, and 46.2% (95% CI 26.1% to 64.2%) versus 35.9% (95% CI 21.0% to 51.1%) in PTCL-NOS.",
   "The subtype estimates do not show whether the survival effect differs by subtype. The report gives no interaction test.",

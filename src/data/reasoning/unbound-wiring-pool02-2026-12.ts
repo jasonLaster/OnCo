@@ -301,11 +301,13 @@ const noControl = "Without a control group, this observation cannot establish a 
 // PMID 38246194
 {
   const add = study("melanoma-io", melanoma, [strategy("individualised-mrna-vaccine"), "pembrolizumab"], ["pembrolizumab"], "active", [
-    { id: "melanoma-personalised-rfs-cohort", description: "Patients with completely resected high-risk melanoma (stage IIIB-IV)", trial: "nct03897881" },
+    { id: "melanoma-personalised-rfs-cohort", n: 157, description: "Patients with completely resected high-risk melanoma (stage IIIB-IV)", trial: "nct03897881" },
   ]);
-  add("melanoma-personalised-rfs", "recurrence-free-survival", "comparison",
-    "After melanoma resection, the recurrence-free survival estimate favoured adding the vaccine to pembrolizumab, but its interval included no difference.",
-    uncertain, imprecise);
+  // Pool 470 cites the later recurrence-free survival cut. Keep the original binding for history.
+  additions("melanoma-io").bindings.push({
+    result: "melanoma-personalised-rfs", endpoint: "recurrence-free-survival", population: melanoma,
+    intervention: [strategy("individualised-mrna-vaccine"), "pembrolizumab"], comparator: ["pembrolizumab"], comparatorKind: "active",
+  });
   add("melanoma-personalised-ae", "adverse-event", "description",
     "Severe treatment-related events were more frequent in the vaccine and pembrolizumab group than with pembrolizumab alone.",
     treated);

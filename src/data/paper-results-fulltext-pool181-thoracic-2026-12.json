@@ -582,6 +582,36 @@
         "location": "Results",
         "text": "A total of 709 of 713 randomly assigned patients received study treatment in the durvalumab (473 of 476) and placebo arms (236 of 237)."
       }
+    },
+    {
+      "id": "p181-pac-fatal",
+      "cohort": "siii-pacific-treated",
+      "population": "PACIFIC, patients who received study treatment",
+      "endpoint": "Fatal adverse events of any cause",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "At the original overall survival analysis",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 4.4
+        },
+        {
+          "group": "Placebo",
+          "percent": 6.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Discussion, original safety analysis",
+        "text": "At the time of the primary OS analysis, all-causality AEs of maximum toxicity grade 3/4 occurred in 30.5% and 26.1% (and fatal AEs in 4.4% and 6.4%) of patients receiving durvalumab and placebo, respectively; 15.4% and 9.8% discontinued durvalumab and placebo because of AEs, mostly pneumonitis, radiation pneumonitis, and pneumonia."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "Safety outcomes from PACIFIC were reported with the primary analyses and were not updated for this 5-year follow-up analysis as no patients remained on the 12-month study treatment beyond the time of the primary OS analysis (March 22, 2018 DCO)."
+      }
     }
   ],
   "35706488": [
@@ -1243,6 +1273,78 @@
         "location": "Results",
         "text": "Treatment-related dysgeusia occurred more frequently with tarlatamab (23.8%; 60/252) than with chemotherapy (1.2%; 3/244); all events were grade 1–2 (Table S4)."
       }
+    },
+    {
+      "id": "p181-del-os12",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304, small-cell lung cancer progressing during or after first-line platinum chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "percent": 55.9
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "percent": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Kaplan-Meier estimated OS rates at 12, and 24 months were 55.9% and 30.3%, respectively, with tarlatamab, versus 39.0% and 14.9% with chemotherapy."
+      },
+      "context": {
+        "location": "Methods; RESULTS",
+        "text": "The primary endpoint was OS. Secondary endpoints included investigator-assessed PFS, PROs, objective response, disease control, duration of response (DOR) according to RECIST v1.1, and safety. … Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      },
+      "nAnalysed": 509
+    },
+    {
+      "id": "p181-del-pfs12",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304, small-cell lung cancer progressing during or after first-line platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "percent": 20.6
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "percent": 5.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Kaplan-Meier estimated PFS rates at 12, and 24 months were 20.6% and 14.2%, respectively, with tarlatamab, compared with 5.9% and 2.3%, with chemotherapy."
+      },
+      "context": {
+        "location": "Methods; RESULTS",
+        "text": "The primary endpoint was OS. Secondary endpoints included investigator-assessed PFS, PROs, objective response, disease control, duration of response (DOR) according to RECIST v1.1, and safety. … Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      },
+      "nAnalysed": 509
     }
   ]
 }

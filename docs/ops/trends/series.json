@@ -4578,6 +4578,98 @@
      "seconds": 105.8
     }
    ]
+  },
+  {
+   "atMs": 1797615644784,
+   "commit": "6899d0e88",
+   "since": "2026-12-11",
+   "through": "2026-12-17",
+   "windowDays": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 12.03,
+     "sharePct": 28.8
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 2.64,
+     "sharePct": 6.3
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 3.98,
+     "sharePct": 5.3
+    },
+    {
+     "title": "Route pools to the setting with the fewest uncached tokens per verified result",
+     "basis": "tokens",
+     "perWeek": 879802,
+     "sharePct": 2.7
+    },
+    {
+     "title": "Lower the audit memory request",
+     "basis": "dollars",
+     "perWeek": 0.07,
+     "sharePct": 0.2
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars",
+    "Jobs above 90% of their memory",
+    "Uncached tokens per verified result",
+    "Output tokens per verified result"
+   ],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 959.6
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 410.6
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 244.8
+    },
+    {
+     "file": "src/lib/record-sections.test.ts",
+     "seconds": 241.3
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 189.3
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 144.2
+    },
+    {
+     "file": "src/lib/reasoning/api-export.test.ts",
+     "seconds": 137
+    },
+    {
+     "file": "src/lib/reasoning/projection.test.ts",
+     "seconds": 132
+    },
+    {
+     "file": "src/lib/reasoning/ingestion-yield.test.ts",
+     "seconds": 107.3
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 105.8
+    }
+   ]
   }
  ]
 }

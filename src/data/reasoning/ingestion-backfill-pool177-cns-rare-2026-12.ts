@@ -79,6 +79,9 @@ const efs = "event-free-survival";
 const ae = "adverse-event";
 const early = "The trial closed early after an unplanned analysis. The small sample limits precision, and the authors made no adjustment for multiple comparisons.";
 const readings: Record<string, [Design, Endpoint, statement: string, limitation: string]> = {
+  "p177-rtog-age": [rtog, pfs,
+    "In RTOG 1114 for primary central nervous system lymphoma, the authors thought the progression-free survival benefit from adding low-dose whole-brain radiotherapy to chemotherapy appeared greater in older adults.",
+    "This exploratory observation came from the curves. It does not establish an interaction with age."],
   "p177-hodi-combo": [combo, os,
     "Adding ipilimumab to the peptide vaccine reduced the hazard of death compared with the vaccine alone (hazard ratio 0.68, 95% CI 0.55 to 0.85).",
     "The trial required a particular HLA type for the vaccine and prior treatment for advanced melanoma. The comparison cannot establish benefit over current first-line therapy."],

@@ -49,6 +49,33 @@ const brain = addition([
 ]);
 
 const merkel = addition([
+  { id: "p73-a-ongoing", description: "Individual with ongoing response", containedIn: "csccm-jav-a", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-a-retreated", description: "Individual with response before restarting avelumab", containedIn: "csccm-jav-a", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-post-carboplatin-etoposide", description: "first subsequent treatment with Carboplatin + etoposide", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 14 },
+  { id: "p73-b-post-avelumab", description: "first subsequent treatment with Avelumab", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 10 },
+  { id: "p73-b-post-pembrolizumab", description: "first subsequent treatment with Pembrolizumab", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 6 },
+  { id: "p73-b-post-cisplatin-etoposide", description: "first subsequent treatment with Cisplatin + etoposide", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 4 },
+  { id: "p73-b-post-carboplatin", description: "first subsequent treatment with Carboplatin", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 2 },
+  { id: "p73-b-post-etoposide", description: "first subsequent treatment with Etoposide", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 2 },
+  { id: "p73-b-post-ipilimumab", description: "first subsequent treatment with Ipilimumab", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 2 },
+  { id: "p73-b-post-nivolumab-ipilimumab", description: "first subsequent treatment with Nivolumab + ipilimumab", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 2 },
+  { id: "p73-b-post-alrn-6924", description: "first subsequent treatment with ALRN-6924", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-post-carboplatin-paclitaxel", description: "first subsequent treatment with Carboplatin + paclitaxel", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-post-folfox", description: "first subsequent treatment with FOLFOX", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-post-pegylated-liposomal-doxorubicin-hydrochloride", description: "first subsequent treatment with Pegylated liposomal doxorubicin hydrochloride", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-post-paclitaxel", description: "first subsequent treatment with Paclitaxel", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-post-sabatolimab", description: "first subsequent treatment with Sabatolimab", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-post-pd", description: "patients who stopped avelumab for progression and received further therapy", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 32 },
+  { id: "p73-b-post-rt", description: "patients also receiving radiotherapy before or during the next regimen", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 12 },
+  { id: "p73-b-next-chemotherapy-rt", description: "chemotherapy as the first subsequent treatment with prior or concurrent radiotherapy", containedIn: "p73-b-post-rt", trial: "javelin-merkel-200" },
+  { id: "p73-b-next-immunotherapy-rt", description: "immunotherapy as the first subsequent treatment with prior or concurrent radiotherapy", containedIn: "p73-b-post-rt", trial: "javelin-merkel-200" },
+  { id: "p73-b-next-chemotherapy", description: "chemotherapy as the first subsequent treatment", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 26 },
+  { id: "p73-b-next-immunotherapy", description: "immunotherapy as the first subsequent treatment", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 20 },
+  { id: "p73-b-commercial", description: "Received subsequent commercial avelumab in any line", containedIn: "p68-jb-next", trial: "javelin-merkel-200", n: 14 },
+  { id: "p73-b-commercial-responders", description: "with subsequent avelumab after initial response", containedIn: "p73-b-commercial", trial: "javelin-merkel-200", n: 7 },
+  { id: "p73-b-commercial-progression", description: "with subsequent avelumab after initial progression", containedIn: "p73-b-commercial", trial: "javelin-merkel-200", n: 6 },
+  { id: "p73-b-commercial-unevaluable", description: "with subsequent avelumab after an unevaluable response", containedIn: "p73-b-commercial", trial: "javelin-merkel-200", n: 1 },
+  { id: "p73-b-ongoing", description: "Part B still on study treatment at cut-off", containedIn: "csccm-jav-b", trial: "javelin-merkel-200", n: 7 },
   { id: "p68-ja-assayed", containedIn: "csccm-jav-a", trial: "javelin-merkel-200", description: "Part A with assessable tumour PD-L1 expression" },
   { id: "p68-ja-pd-pos", n: 57, containedIn: "p68-ja-assayed", trial: "javelin-merkel-200", description: "Part A, PD-L1-positive tumours" },
   { id: "p68-ja-pd-neg", n: 16, containedIn: "p68-ja-assayed", trial: "javelin-merkel-200", description: "Part A, PD-L1-negative tumours" },
@@ -69,6 +96,7 @@ const studies: Record<string, [SliceAddition, Situation, ResultBindingInput["int
 };
 
 const readings: Record<string, [Endpoint, string, keyof typeof limits]> = {
+  "p68-a-stop-response": ["treatment-discontinuation", "In JAVELIN Merkel for metastatic Merkel cell cancer after chemotherapy, 5 of 88 patients stopped avelumab under the protocol after a sustained complete response.", "disposition"],
   "p68-atc-investigator-orr": ["objective-response", "Investigators confirmed a response in 20 of 36 patients in the full ROAR thyroid cohort (95% CI 38.1% to 72.1%).", "recist"],
   "p68-atc-investigator-cr": ["complete-response", "Investigators recorded a complete response in 3 of 36 patients in the full ROAR thyroid cohort.", "recist"],
   "p68-atc-investigator-pr": ["objective-response", "Investigators recorded a partial response in 17 of 36 patients in the full ROAR thyroid cohort.", "recist"],
@@ -270,6 +298,9 @@ for (const [pmid, rows] of Object.entries(results)) {
   const [target, situation, studyTreatment] = studies[pmid];
   for (const row of rows) {
     const result = row.id;
+    // Individual response durations and post-study regimens are paper-level
+    // observations. The trial's avelumab binding cannot describe those treatments.
+    if (result.startsWith("p68-b-") || result === "p68-a-ongoing" || result === "p68-a-retreated") continue;
     const [endpoint, statement, limit] = readings[result];
     const intervention = limit === "salvage"
       ? [{ kind: "strategy" as const, id: "first-systemic-regimen-after-avelumab" }]

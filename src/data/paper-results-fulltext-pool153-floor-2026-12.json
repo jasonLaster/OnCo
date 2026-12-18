@@ -75,6 +75,297 @@
         "location": "Methods",
         "text": "This is a post hoc analysis conducted after 5 years of follow-up to present efficacy by investigator assessment only, safety, and biomarker analyses. Because the primary objective of the study was met at the prespecified interim analysis,4 no further formal comparative analysis of PFS is planned, per protocol, and no formal statistical testing was performed."
       }
+    },
+    {
+      "id": "p153-cr-five",
+      "cohort": "crown-itt",
+      "population": "CROWN, untreated advanced ALK-positive NSCLC",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 60,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 51,
+            "upper": 68
+          }
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3,
+            "upper": 14
+          }
+        }
+      ],
+      "maturity": {
+        "note": "The trial had too few deaths for the planned second interim analysis of overall survival."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Results",
+        "text": "The 4- and 5-year PFS was 63% and 60% (95% CI, 51 to 68) with lorlatinib, respectively, and 10% and 8% (95% CI, 3 to 14) with crizotinib."
+      },
+      "context": {
+        "location": "Discussion; RESULTS",
+        "text": "At the time of this analysis, the required number of OS events for a protocol-specified second interim analysis was not met. OS follow-up is currently ongoing in the CROWN study, and the results will be reported in the future. … A total of 296 patients were randomly assigned to the lorlatinib group (n = 149) or the crizotinib group (n = 147; Fig 1)."
+      },
+      "reader": "local",
+      "nAnalysed": 296
+    },
+    {
+      "id": "p153-cr-brain",
+      "cohort": "p165-cr-brain",
+      "population": "CROWN, untreated advanced ALK-positive NSCLC, brain metastases at baseline",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lorlatinib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 0.08,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.04,
+        "upper": 0.19
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Results",
+        "text": "Among patients with baseline brain metastases (measurable and/or nonmeasurable; n = 35 in the lorlatinib group and n = 38 in the crizotinib group), the HR for disease progression or death with lorlatinib versus crizotinib was 0.08 (95% CI, 0.04 to 0.19)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "This is a post hoc analysis conducted after 5 years of follow-up to present efficacy by investigator assessment only, safety, and biomarker analyses. Because the primary objective of the study was met at the prespecified interim analysis,4 no further formal comparative analysis of PFS is planned, per protocol, and no formal statistical testing was performed. Full details of statistical analyses were published previously.4,5"
+      },
+      "reader": "local"
+    },
+    {
+      "id": "p153-cr-response",
+      "cohort": "crown-itt",
+      "population": "CROWN, untreated advanced ALK-positive NSCLC",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Lorlatinib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 2.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.43,
+        "upper": 4.43
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Table 1, intention-to-treat population",
+        "text": "ORR for lorlatinib v crizotinib, OR (95% CI) | 2.43 (1.43 to 4.43)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The proportion of patients with a confirmed objective response by investigator assessment was 81% (95% CI, 73 to 87) with lorlatinib and 63% (95% CI, 54 to 70) with crizotinib"
+      }
+    },
+    {
+      "id": "p153-cr-brain-response",
+      "cohort": "p165-cr-brain",
+      "population": "CROWN, untreated advanced ALK-positive NSCLC with baseline brain metastases",
+      "endpoint": "Intracranial objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Lorlatinib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 12.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.23,
+        "upper": 54.92
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Table 1, measurable or nonmeasurable brain metastases",
+        "text": "ORR for lorlatinib v crizotinib, OR (95% CI) | 12.02 (3.23 to 54.92)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In patients with measurable and/or nonmeasurable baseline brain metastases, intracranial objective response was also greater with lorlatinib than with crizotinib (60% v 11%, respectively); intracranial complete response was reported in 49% and 5% of patients, respectively."
+      }
+    },
+    {
+      "id": "p153-cr-lipids",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, patients who received study treatment",
+      "endpoint": "Grade 3 or 4 hypertriglyceridaemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment at the five-year analysis",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 25
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Results",
+        "text": "The higher incidence of all-causality grade 3/4 AEs in patients in the lorlatinib group versus crizotinib group was largely due to hypertriglyceridemia (25% v 0%), hypercholesterolemia (21% v 0%), weight gain (23% v 2%), and hypertension (12% v 1%; Appendix Table A1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of treatment was 57.0 months (IQR, 13.9-63.3) with lorlatinib and 9.6 months (IQR, 4.7-17.1) with crizotinib. Overall, 49 of 149 patients (33%) treated with lorlatinib and 36 of 142 (25%) treated with crizotinib had at least one dose reduction."
+      }
+    },
+    {
+      "id": "p153-cr-cholesterol",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, patients who received study treatment",
+      "endpoint": "Grade 3 or 4 hypercholesterolaemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment at the five-year analysis",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 21
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Results",
+        "text": "The higher incidence of all-causality grade 3/4 AEs in patients in the lorlatinib group versus crizotinib group was largely due to hypertriglyceridemia (25% v 0%), hypercholesterolemia (21% v 0%), weight gain (23% v 2%), and hypertension (12% v 1%; Appendix Table A1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of treatment was 57.0 months (IQR, 13.9-63.3) with lorlatinib and 9.6 months (IQR, 4.7-17.1) with crizotinib. Overall, 49 of 149 patients (33%) treated with lorlatinib and 36 of 142 (25%) treated with crizotinib had at least one dose reduction."
+      }
+    },
+    {
+      "id": "p153-cr-weight",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, patients who received study treatment",
+      "endpoint": "Grade 3 or 4 weight gain",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment at the five-year analysis",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 23
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Results",
+        "text": "The higher incidence of all-causality grade 3/4 AEs in patients in the lorlatinib group versus crizotinib group was largely due to hypertriglyceridemia (25% v 0%), hypercholesterolemia (21% v 0%), weight gain (23% v 2%), and hypertension (12% v 1%; Appendix Table A1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of treatment was 57.0 months (IQR, 13.9-63.3) with lorlatinib and 9.6 months (IQR, 4.7-17.1) with crizotinib. Overall, 49 of 149 patients (33%) treated with lorlatinib and 36 of 142 (25%) treated with crizotinib had at least one dose reduction."
+      }
+    },
+    {
+      "id": "p153-cr-bp",
+      "cohort": "ft25-crown-treated",
+      "population": "CROWN, patients who received study treatment",
+      "endpoint": "Grade 3 or 4 hypertension",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment at the five-year analysis",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 12
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Results",
+        "text": "The higher incidence of all-causality grade 3/4 AEs in patients in the lorlatinib group versus crizotinib group was largely due to hypertriglyceridemia (25% v 0%), hypercholesterolemia (21% v 0%), weight gain (23% v 2%), and hypertension (12% v 1%; Appendix Table A1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of treatment was 57.0 months (IQR, 13.9-63.3) with lorlatinib and 9.6 months (IQR, 4.7-17.1) with crizotinib. Overall, 49 of 149 patients (33%) treated with lorlatinib and 36 of 142 (25%) treated with crizotinib had at least one dose reduction."
+      }
     }
   ]
 }

@@ -746,6 +746,173 @@
         "location": "Results, safety population",
         "text": "Overall, 547 patients in the NIVO+IPI arm and 535 patients in the SUN arm received treatment and were included in the safety analyses (supplementary Figure S1)."
       }
+    },
+    {
+      "id": "p194-214-itt-os90",
+      "cohort": "cm214-itt",
+      "population": "CheckMate 214, previously untreated advanced renal cell carcinoma with a clear-cell component.",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 90,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 35.1
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 24.9
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/",
+        "location": "Results",
+        "text": "With 8 years median follow-up, NIVO+IPI continued to demonstrate a significant OS benefit versus SUN in the ITT population (HR 0.72; 95% CI 0.62-0.83; Figure 1). Median OS (95% CI) was 52.7 (45.8-64.5) months with NIVO+IPI versus 37.8 (31.9-43.8) months with SUN, with 90-month OS probabilities of 35.1% versus 24.9%, respectively."
+      },
+      "context": {
+        "location": "Methods; RESULTS",
+        "text": "Secondary endpoints included OS, PFS, and ORR in patients in the intent-to-treat (ITT) population, and safety. … Between October 2014 and February 2016, 1096 patients were randomized to NIVO+IPI or SUN (ITT, 550 versus 546; intermediate/poor risk, 425 versus 422; favorable risk, 125 versus 124) at 175 sites in 28 countries."
+      },
+      "nAnalysed": 1096
+    },
+    {
+      "id": "p194-214-ip-os90",
+      "cohort": "cm214-intermediate-poor",
+      "population": "CheckMate 214, untreated advanced renal cell carcinoma with a clear-cell component and intermediate or poor IMDC risk.",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 90,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 32.9,
+          "n": 425
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 22,
+          "n": 422
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "subgroup": {
+        "definition": "intermediate or poor IMDC risk",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/",
+        "location": "Results",
+        "text": "Among patients with intermediate/poor-risk disease, OS also remained superior with NIVO+IPI compared with SUN (HR 0.69; 95% CI 0.59-0.81; Figure 2). Median OS (95% CI) was 46.7 (35.0-55.7) months versus 26.0 (21.8-32.6) months, with 90-month probabilities of survival of 32.9% versus 22.0%."
+      },
+      "context": {
+        "location": "Methods; RESULTS",
+        "text": "The co-primary trial endpoints were OS, progression-free survival (PFS), and ORR assessed in patients with IMDC intermediate/poor risk. PFS and ORR outcomes were reported per an independent radiology review committee (IRRC). … Between October 2014 and February 2016, 1096 patients were randomized to NIVO+IPI or SUN (ITT, 550 versus 546; intermediate/poor risk, 425 versus 422; favorable risk, 125 versus 124) at 175 sites in 28 countries."
+      }
+    },
+    {
+      "id": "p194-214-fav-os90",
+      "cohort": "cm214-favorable",
+      "population": "CheckMate 214, untreated advanced renal cell carcinoma with a clear-cell component and favourable IMDC risk.",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 90,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 42.8,
+          "n": 125
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 34.4,
+          "n": 124
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "favourable IMDC risk",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/",
+        "location": "Results",
+        "text": "In preplanned exploratory analyses of patients with favorable risk, the HR for OS was 0.82 (95% CI 0.60-1.13) with NIVO+IPI. Median OS (95% CI) was 77.9 (64.6-91.6) months versus 66.7 (56.0-79.9) months, respectively, and OS probabilities at 90 months were 42.8% versus 34.4%."
+      },
+      "context": {
+        "location": "Results; RESULTS",
+        "text": "The Kaplan-Meier OS curves for NIVO+IPI versus SUN crossed after 4 years, in favor of NIVO+IPI. … Between October 2014 and February 2016, 1096 patients were randomized to NIVO+IPI or SUN (ITT, 550 versus 546; intermediate/poor risk, 425 versus 422; favorable risk, 125 versus 124) at 175 sites in 28 countries."
+      }
+    },
+    {
+      "id": "p194-214-itt-pfs90",
+      "cohort": "cm214-itt",
+      "population": "CheckMate 214, previously untreated advanced renal cell carcinoma with a clear-cell component.",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 90,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 22.8
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 10.8
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "followUp": {
+        "value": 99.1,
+        "statistic": "median",
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/",
+        "location": "Results",
+        "text": "The HR for PFS per IRRC with NIVO+IPI versus SUN was 0.88 (95% CI 0.75-1.03). Median PFS (95% CI) was 12.4 (9.9-16.8) months versus 12.3 (9.8-15.2) months; 90-month PFS probabilities were 22.8% versus 10.8%, respectively (Figure 1)."
+      },
+      "context": {
+        "location": "Results; RESULTS",
+        "text": "Median follow-up (time from an individual patient’s randomization date to the date of clinical cutoff [database lock date]) in this study was 99.1 months (range, 91.0-107.3). … Between October 2014 and February 2016, 1096 patients were randomized to NIVO+IPI or SUN (ITT, 550 versus 546; intermediate/poor risk, 425 versus 422; favorable risk, 125 versus 124) at 175 sites in 28 countries."
+      },
+      "nAnalysed": 1096
     }
   ],
   "33592176": [

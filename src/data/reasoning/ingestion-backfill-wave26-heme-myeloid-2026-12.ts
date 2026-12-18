@@ -177,6 +177,17 @@ pv("thrombosis", ae, "Across the trial and extension, 4 of 127 patients on ropeg
 const comfort = report(mpn, "mpn-comfort1-", comfort1, { ...arms.comfort1, comparatorKind: "placebo" });
 const exposure = "Patients spent much longer on ruxolitinib. The placebo column stops at crossover and excludes later events on ruxolitinib. These are descriptive safety figures.";
 const attribution = exposure + " Timing alone cannot establish drug causation.";
+const switching = "Many participants switched from placebo to ruxolitinib. The comparison follows the original groups regardless of switching.";
+comfort("median", os, "In COMFORT-I for myelofibrosis, median survival was unreached with ruxolitinib and 200 weeks for all patients assigned placebo.",
+  switching, "randomized-comparison");
+comfort("deaths", os, "In COMFORT-I for myelofibrosis, 69 patients assigned ruxolitinib and 82 assigned placebo died.",
+  switching);
+comfort("risk", os, "In COMFORT-I, the authors described nonsignificant trends towards longer survival with ruxolitinib versus placebo in both intermediate-2 and high-risk myelofibrosis.",
+  "The text gives no interaction test. Separate trends cannot establish a difference between risk groups.", "randomized-subgroup");
+comfort("cellulitis", ae, "In COMFORT-I, rates of grade 3 or 4 cellulitis per 100 patient-years were 0.4 on initial ruxolitinib and zero during placebo exposure.",
+  exposure);
+comfort("upper", ae, "In COMFORT-I, rates of grade 3 or 4 upper respiratory tract infection per 100 patient-years were zero on initial ruxolitinib and 1 during placebo exposure.",
+  exposure);
 comfort("stop-5y", stop, "Adverse events led 50 of 155 patients starting ruxolitinib and 19 of 151 taking placebo to stop treatment.",
   exposure);
 comfort("fatal-5y", ae, "Fatal treatment-emergent events affected 18.1% starting ruxolitinib and 7.3% during placebo exposure.",

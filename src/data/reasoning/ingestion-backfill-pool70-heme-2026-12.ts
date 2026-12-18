@@ -42,6 +42,8 @@ const minsk: SliceAddition = {
 const relevance: SliceAddition = {
   claims: [], bindings: [], defeaters: [],
   cohorts: [
+    { id: "p73-r-chemo", description: "RELEVANCE participants assigned to rituximab and investigator-selected chemotherapy", containedIn: "iml-relevance", trial: "relevance", n: 517 },
+    { id: "p73-r-progression", description: "RELEVANCE participants with progression", containedIn: "iml-relevance", trial: "relevance" },
     { id: "p70-r-pod", n: 124, trial: "relevance", containedIn: "iml-relevance", description: "Progression within two years of first-line therapy", overlapsWith: ["p70-r-salvage", "iml-relevance-safety"] },
     { id: "p70-r-salvage", n: 206, trial: "relevance", containedIn: "iml-relevance", description: "Received additional treatment after relapse", overlapsWith: ["iml-relevance-safety"] },
   ],
@@ -267,6 +269,14 @@ minskResult("p70-b-igg", nhl, "adverse-event",
 // RELEVANCE, PMID 35947804
 relevanceResult("p70-r-cr", flFirst, "complete-response",
   "In RELEVANCE, complete response at 120 weeks was 48% with lenalidomide and rituximab and 53% with rituximab and chemotherapy.", limits.cr);
+// The chemotherapy backbone comparisons and post-progression analyses do
+// not describe the randomised comparison in the full first-line population.
+relevanceResult("p70-r-efs", flFirst, "event-free-survival",
+  "In RELEVANCE for previously untreated follicular lymphoma, event-free survival did not differ significantly between lenalidomide plus rituximab and chemotherapy plus rituximab.",
+  "The main text gives no effect size. A non-significant test cannot show that treatments work equally well.");
+relevanceResult("p70-r-modifiers", flFirst, "progression-free-survival",
+  "In RELEVANCE for previously untreated follicular lymphoma, the authors described similar progression-free survival effects of lenalidomide plus rituximab versus chemotherapy plus rituximab across conventional risk groups.",
+  "The authors did not report an interaction test in this statement. The groups overlap.");
 relevanceResult("p70-r-orr", flFirst, "objective-response",
   "In RELEVANCE, overall response was 61% with lenalidomide and rituximab and 65% with rituximab and chemotherapy.", limits.cr);
 relevanceResult("p70-r-pfs-median", flFirst, "progression-free-survival",

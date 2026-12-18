@@ -3,6 +3,11 @@ import type { Defeater } from "@/lib/reasoning/argument";
 const checkedOn = "2026-12-11";
 export const defeaters: Defeater[] = [
   {
+    id: "mm-maia-age-limit", target: { claim: "mm-maia-age" }, kind: "undercutting", status: "residual",
+    statement: "The age groups overlap. Separate estimates cannot establish whether benefit varies by age.",
+    basis: { result: "p174-maia-age" },
+  },
+  {
     id: "mm-imroz-control", target: { claim: "mm-imroz-pfs" }, kind: "undercutting", status: "residual",
     statement: "IMROZ compared adding isatuximab to VRd with VRd alone. It cannot establish an advantage over another anti-CD38 regimen such as VRd with daratumumab.",
     basis: { quote: { label: "IMROZ, Methods", checkedOn, url: "https://pubmed.ncbi.nlm.nih.gov/38832972/",

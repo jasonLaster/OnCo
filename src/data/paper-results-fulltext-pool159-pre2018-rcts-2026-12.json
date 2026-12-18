@@ -1141,6 +1141,65 @@
         "location": "Medical-Record Abstraction",
         "text": "Medical records documenting diagnostic evaluation procedures and any associated complications were obtained for participants who had positive screening tests and for participants in whom lung cancer was diagnosed."
       }
+    },
+    {
+      "id": "p159-nlst-positive-participants",
+      "cohort": "p159-nlst",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking and no previous lung cancer",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "At least one positive screening result",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Across three rounds",
+      "groups": [
+        {
+          "group": "Low-dose CT",
+          "percent": 39.1
+        },
+        {
+          "group": "Chest radiography",
+          "percent": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Results",
+        "text": "During the screening phase of the trial, 39.1% of the participants in the low-dose CT group and 16.0% of those in the radiography group had at least one positive screening result."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Participants were invited to undergo three screenings (T0, T1, and T2) at 1-year intervals, with the first screening (T0) performed soon after the time of randomization."
+      }
+    },
+    {
+      "id": "p159-nlst-procedure-deaths",
+      "cohort": "p162-nlst-invasive",
+      "population": "NLST participants undergoing invasive diagnostic procedures",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Serious outcomes following invasive diagnostic procedures, deaths within 60 days",
+      "endpointType": "safety",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Low-dose CT",
+          "events": 16
+        },
+        {
+          "group": "Chest radiography",
+          "events": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Results",
+        "text": "A total of 16 participants in the low-dose CT group (10 of whom had lung cancer) and 10 in the radiography group (all of whom had lung cancer) died within 60 days after an invasive diagnostic procedure. Although it is not known whether the complications from the diagnostic procedure caused the deaths, the low frequency of death within 60 days after the procedure suggests that death as a result of the diagnostic evaluation of positive screening tests is a rare occurrence."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Medical records documenting diagnostic evaluation procedures and any associated complications were obtained for participants who had positive screening tests and for participants in whom lung cancer was diagnosed."
+      }
     }
   ],
   "19297565": [

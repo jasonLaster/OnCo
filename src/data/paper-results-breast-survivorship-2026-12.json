@@ -788,6 +788,116 @@
         "minimum": 3
       },
       "kind": "reported-percentage"
+    },
+    {
+      "id": "p172-soft-dfs",
+      "endpoint": "Disease-free survival",
+      "cohort": "bsurv-soft",
+      "population": "Premenopausal women with hormone receptor-positive early breast cancer in SOFT",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tamoxifen plus ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.93
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6193457/",
+        "location": "Results, Efficacy of ovarian suppression in SOFT",
+        "text": "After a median follow-up of 8 years, the 8-year rate of disease-free survival was 83.2% among patients assigned to receive tamoxifen plus ovarian suppression and 78.9% among those assigned to receive tamoxifen alone (hazard ratio for recurrence, a second invasive cancer, or death, 0.76; 95% confidence interval [CI], 0.62 to 0.93; P = 0.009), for a difference of 4.2 percentage points (Fig. 2A, and Table S1 in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Analyses were performed according to the intention-to-treat principle, with the calculation of Kaplan–Meier estimates of time-to-event end points. In SOFT, we used stratified log-rank tests to compare tamoxifen plus ovarian suppression with tamoxifen alone, with stratification according to receipt or nonreceipt of previous chemotherapy and lymph-node status."
+      },
+      "supersedes": "p147-soft-dfs"
+    },
+    {
+      "id": "p172-soft-her2",
+      "endpoint": "Disease-free survival",
+      "cohort": "bsurv-soft",
+      "population": "Premenopausal women with hormone receptor-positive early breast cancer in SOFT",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "contrast": "Tamoxifen plus ovarian suppression versus tamoxifen alone",
+      "modifier": "HER2 status",
+      "strata": [
+        "HER2-positive",
+        "HER2-negative"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6193457/",
+        "location": "Results, Efficacy of ovarian suppression in SOFT",
+        "text": "In subgroup analyses, the only notable heterogeneity of treatment effect was according to HER2 status (Fig. S2A in the Supplementary Appendix). The results suggested a greater benefit from the addition of ovarian suppression to tamoxifen, as compared with tamoxifen alone, among women with HER2-positive disease (hazard ratio for recurrence, a second invasive cancer, or death, 0.41; 95% CI, 0.22 to 0.75) than among those with HER2-negative disease (hazard ratio, 0.83; 95% CI, 0.67 to 1.04; P = 0.04 for interaction) (Fig. 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "The heterogeneity of the treatment effect according to subgroup was investigated by means of tests of treatment–covariate interaction; P values for these tests were not adjusted for multiple comparisons."
+      }
+    },
+    {
+      "id": "p172-soft-distant",
+      "endpoint": "Distant recurrence of breast cancer",
+      "cohort": "bsurv-soft",
+      "population": "Premenopausal women with hormone receptor-positive early breast cancer in SOFT",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tamoxifen plus ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.13
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6193457/",
+        "location": "Results, Efficacy of ovarian suppression in SOFT",
+        "text": "Recurrence of breast cancer at a distant site was reported in 306 of 3047 patients (10.0%) in SOFT. The addition of ovarian suppression to tamoxifen did not result in a significantly lower rate of distant recurrence than that with tamoxifen alone (hazard ratio for recurrence, 0.86; 95% CI, 0.66 to 1.13; P = 0.28)."
+      },
+      "context": {
+        "location": "Methods, Primary and secondary end points",
+        "text": "Key secondary end points were the interval without breast cancer (defined as the time from randomization to the recurrence of local, regional, or distant invasive breast cancer or invasive contralateral breast cancer), the interval from randomization to the recurrence of breast cancer at a distant site, and overall survival, which was defined as the time from randomization until death from any cause."
+      }
     }
   ],
   "36493334": [

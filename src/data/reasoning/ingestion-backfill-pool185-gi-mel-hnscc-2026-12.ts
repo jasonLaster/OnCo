@@ -140,6 +140,9 @@ const hpv = "Many participants lacked an HPV result. Similar estimates within th
 cite("hn-consistency", niv, os, "The investigators reported similar survival effects with nivolumab in HPV-positive and HPV-negative tumours.", hpv);
 cite("hn-hpv-pos", niv, os, "For HPV-positive tumours the hazard ratio for death with nivolumab versus investigator’s choice was 0.60.", hpv);
 cite("hn-hpv-neg", niv, os, "For HPV-negative tumours the hazard ratio for death with nivolumab versus investigator’s choice was 0.59.", hpv);
+cite("cm141-pfs", niv, pfs,
+  "With longer follow-up in CheckMate 141 for recurrent or metastatic head and neck cancer, the hazard ratio for progression or death with nivolumab versus standard therapy was 0.87 (95% CI 0.68 to 1.11).",
+  "The interval includes both benefit and harm. This update follows the same participants as the initial report.");
 const assay = "PD-L1 IHC 28-8 pharmDx (tumour cells)";
 cite("hn-pfs-pos", { ...niv, population: refractoryPositive, assay }, pfs,
   "In tumours expressing PD-L1, the hazard ratio for progression or death with nivolumab versus investigator’s choice was 0.59.",

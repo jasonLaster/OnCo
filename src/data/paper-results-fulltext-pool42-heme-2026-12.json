@@ -743,6 +743,431 @@
         "location": "Table 3, Summary of TEAEs occurring in ≥20% of patients and grade ≥3 events regardless of relation to valemetostat treatment",
         "text": "AE type N = 25, n (%)"
       }
+    },
+    {
+      "id": "p42-heme-atl-relapsed",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response by independent review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, relapsed disease",
+      "cohort": "p50-v-relapsed",
+      "subgroup": {
+        "definition": "relapsed disease",
+        "basis": "measured-characteristic"
+      },
+      "nAnalysed": 8,
+      "assessment": "Best response during treatment",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 37.5,
+          "numerator": 3,
+          "denominator": 8
+        }
+      ],
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, response by subgroup",
+        "text": "The ORR by disease status was 37.5% (3/8) for relapsed, 66.7% (4/6) for recurrent, and 45.5% (5/11) for refractory disease"
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-recurrent",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response by independent review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, recurrent disease",
+      "cohort": "p50-v-recurrent",
+      "subgroup": {
+        "definition": "recurrent disease",
+        "basis": "measured-characteristic"
+      },
+      "nAnalysed": 6,
+      "assessment": "Best response during treatment",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 66.7,
+          "numerator": 4,
+          "denominator": 6
+        }
+      ],
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, response by subgroup",
+        "text": "The ORR by disease status was 37.5% (3/8) for relapsed, 66.7% (4/6) for recurrent, and 45.5% (5/11) for refractory disease"
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-refractory",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response by independent review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, refractory disease",
+      "cohort": "p50-v-refractory",
+      "subgroup": {
+        "definition": "refractory disease",
+        "basis": "measured-characteristic"
+      },
+      "nAnalysed": 11,
+      "assessment": "Best response during treatment",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 45.5,
+          "numerator": 5,
+          "denominator": 11
+        }
+      ],
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, response by subgroup",
+        "text": "The ORR by disease status was 37.5% (3/8) for relapsed, 66.7% (4/6) for recurrent, and 45.5% (5/11) for refractory disease"
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-platelets-any",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 80,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common hematologic TEAEs were thrombocytopenia (80%), anemia (52%), neutropenia (28%), lymphopenia (24%), and leukopenia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-anaemia-any",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent anaemia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 52,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common hematologic TEAEs were thrombocytopenia (80%), anemia (52%), neutropenia (28%), lymphopenia (24%), and leukopenia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-neutrophils-any",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 28,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common hematologic TEAEs were thrombocytopenia (80%), anemia (52%), neutropenia (28%), lymphopenia (24%), and leukopenia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-lymphocytes-any",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent lymphopenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 24,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common hematologic TEAEs were thrombocytopenia (80%), anemia (52%), neutropenia (28%), lymphopenia (24%), and leukopenia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-lymphocytes-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent lymphopenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 16,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Grade ≥3 hematologic TEAEs reported in ≥10% of patients were thrombocytopenia (32%), anemia (32%), lymphopenia (16%), leukopenia (12%), and neutropenia (12%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-leukocytes-any",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent leukopenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 20,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common hematologic TEAEs were thrombocytopenia (80%), anemia (52%), neutropenia (28%), lymphopenia (24%), and leukopenia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-hair",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent hair loss",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 40,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common nonhematologic TEAEs included alopecia (40%), dysgeusia (36%), decreased appetite (20%), and pyrexia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-taste",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent altered taste",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 36,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common nonhematologic TEAEs included alopecia (40%), dysgeusia (36%), decreased appetite (20%), and pyrexia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-appetite",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent decreased appetite",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 20,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common nonhematologic TEAEs included alopecia (40%), dysgeusia (36%), decreased appetite (20%), and pyrexia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-fever",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent fever",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 20,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "Common nonhematologic TEAEs included alopecia (40%), dysgeusia (36%), decreased appetite (20%), and pyrexia (20%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
+    },
+    {
+      "id": "p42-heme-atl-reduce",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to dose reduction",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, all treated patients",
+      "cohort": "p42-heme-atl-treated",
+      "nAnalysed": 25,
+      "assessment": "During study treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Valemetostat",
+          "percent": 8,
+          "numerator": 2,
+          "denominator": 25
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651775/",
+        "location": "Results, safety",
+        "text": "TEAEs led to a dose reduction in 2 patients (8%)."
+      },
+      "context": {
+        "location": "Results, study population and follow-up",
+        "text": "Twenty-eight patients were screened, and 25 (12 men, 13 women) were enrolled between November 2019 and October 2020 across 12 sites in Japan."
+      }
     }
   ],
   "39792928": [

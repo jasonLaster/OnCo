@@ -427,3 +427,25 @@ are product-class and wait for the owner before any ship to the static site.
 
 **Biggest open opportunity:** unchanged. A slim search projection for claim search, if the plan stays Free; failing
 that, failed-job dollars. No new threads were launched.
+
+## Delta, 18 December 17:45 UTC
+
+| Curve | 16:40 run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal runs traced since the last review | 9, none failed | 22 runs, $0.45 traced, 7 of 46 jobs non-zero (work in progress in agent branches) | busier, cheap |
+| Runner day since the 08:00 UTC reset | not measured | $3.73 traced, under the $8 launch line | new baseline |
+| Jobs above 90% of their memory request | 40% (check) | 20 of 46 since 17:10 UTC; every typecheck peaked at 9.1 to 9.8 GB against 8 GiB | flat, now explained |
+| `--check` regressions | 4 | the same 4, same values | flat |
+| Full-suite runs | 0 | 0 | at target |
+| Wave 86 pools with run and merge ledger events | 0 of 3 | 3 of 3 (`5c82044e2`), 86, 92 and 77 results added | complete |
+
+**Memory over request is filed, not dispatched** (`fb-310559b8`). The runner prices a job at its request, so the
+memory a typecheck uses above 8 GiB is billed but not traced, which is part of why billed exceeds accounted. No job
+was killed, so it waits for the next runner change rather than its own worker.
+
+**The claim index encoding (`10c0e0603`) is now on `main`** through the orphan integration (`1521cb751`), beside
+the two design commits. All three are product-class and still need the owner's yes before any static-site ship.
+The PR 571 branch is one commit behind `main`; the coordinator was told. No new threads were launched.
+
+**Biggest open opportunity:** unchanged. Failed-job dollars (44% of the trailing three days) wait on the owner's
+choice about the reasoning evaluation; a slim claim search projection waits on the Convex plan answer.

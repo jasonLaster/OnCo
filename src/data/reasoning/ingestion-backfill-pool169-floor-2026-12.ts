@@ -50,7 +50,14 @@ export function appendPool169(name: string, slice: { [K in keyof SliceAddition]:
     id: "p169-teb-biopsy", trial: "imcgp100-202", containedIn: "um-202",
     description: "Participants with available biopsies in the exploratory tumour mutational burden analysis.",
   });
+  if (pmid === "37870955") extra.cohorts.push({
+    id: "p173-um-progressed", trial: "imcgp100-202", containedIn: "um-202",
+    description: "Participants with progressive disease as their best response by day 100 after randomisation.",
+  });
   for (const row of batch[pmid]) {
+    // The day-100 landmark selects progressors after randomisation. It cannot
+    // answer the first-line question or use the trial's randomisation clock.
+    if (row.id === "p169-um-landmark") continue;
     const result = row.id;
     const [endpoint, statement, limit] = readings[result];
     const id = result + "-claim";

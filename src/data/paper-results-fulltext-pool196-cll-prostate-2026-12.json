@@ -831,6 +831,36 @@
         "location": "Results, Grade 3 or higher haemorrhage",
         "text": "Hemorrhage was reported in 14%, n=45/316 vs 11%, n=33/311 (grade ≥3, 3%, n=9/316 vs 3%, n=8/311) of patients for PVR vs VR, respectively."
       }
+    },
+    {
+      "id": "p196-bruin-subgroups",
+      "kind": "effect-modification-claim",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322 participants with previously treated chronic lymphocytic leukaemia or small lymphocytic lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Pirtobrutinib plus venetoclax and rituximab versus Venetoclax and rituximab",
+      "modifier": "Previous covalent BTK inhibitor treatment",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Stopped for progression",
+        "Stopped for other reasons",
+        "No previous exposure"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3 and Figure 4",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results",
+        "text": "The IRC-PFS benefit with PVR was consistent across sensitivity analyses\n(Supplemental Table 3)\nand prespecified patient subgroups, including patients with prior cBTKi exposure,\nprogression on prior cBTKi prior to study entry (Figure 3A-C), and those with one\nprior line of therapy (Supplemental Figure 1), as well as presence of high-risk features such\nas unmutated IGHV, del(17p), TP53 mutation, and complex karyotype\n(≥3 abnormalities) (Figure 4)."
+      },
+      "context": {
+        "location": "Methods, randomisation and masking",
+        "text": "Eligible patients were randomised 1:1 to receive PVR or VR using an\ninteractive web-based randomisation system and stratified by del(17p) status\n(absent vs present as determined by FISH using local or central results) and\nprior cBTKi exposure (discontinuation due to progressive disease [PD] vs\ndiscontinuation due to other reasons vs no prior cBTKi exposure)."
+      }
     }
   ],
   "34600602": [

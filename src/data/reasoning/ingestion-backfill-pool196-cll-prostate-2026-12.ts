@@ -70,6 +70,8 @@ const limits = {
 };
 
 const readings: PoolReading<keyof typeof designs, keyof typeof limits>[] = [
+  ["bruin-subgroups", "bruin", "progression-free-survival", "prior",
+    "In BRUIN CLL-322 for previously treated chronic lymphocytic leukaemia, the authors described a consistent progression-free survival benefit from adding pirtobrutinib to venetoclax and rituximab across groups with different prior BTK inhibitor exposure."],
   ["bruin-os", "bruin", "overall-survival", "interim",
     "It was too early to tell whether adding pirtobrutinib to venetoclax and rituximab helped people live longer. The hazard ratio for death was 0.891 (95% CI 0.568 to 1.398)."],
   ["bruin-investigator", "bruin", "progression-free-survival", "investigator",

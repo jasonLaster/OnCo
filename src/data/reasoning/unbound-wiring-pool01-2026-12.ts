@@ -169,6 +169,14 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
   const add = study("nsclc-resected", resect, ["pembrolizumab"], [], "placebo", [
     { id: "keynote671-immune-cohort", description: "Randomized participants who received at least one dose, as-treated population", containedIn: "keynote-671-itt", trial: "keynote-671" },
   ]);
+  const resectable: Situation = { ...resect, phase: ["neoadjuvant"], lungStage: ["II", "IIIA", "IIIB"] };
+  add("p174-kn671-histology", "event-free-survival", "subgroup",
+    "In KEYNOTE-671, the authors described a similar event-free survival benefit from perioperative pembrolizumab in squamous and nonsquamous lung cancer.",
+    "The report gives no interaction test here. A similar pattern cannot rule out differences between groups.", immature, { population: resectable });
+  add("p174-kn671-pdl1", "event-free-survival", "subgroup",
+    "In KEYNOTE-671, the authors described a larger relative event-free survival benefit from perioperative pembrolizumab at higher PD-L1 levels.",
+    "The estimates overlap. Without a formal interaction test the pattern cannot establish that PD-L1 predicts benefit.", immature,
+    { population: resectable, assay: "PD-L1 IHC 22C3 pharmDx (TPS)" });
   add("keynote671-immune-ae", "adverse-event", "rate",
     "Severe potentially immune-mediated events or infusion reactions were more frequent with perioperative pembrolizumab than with placebo.",
     "The combined category does not isolate immune toxicity from infusion reactions.");
@@ -177,6 +185,9 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
 // PMID 37272534
 {
   const add = study("rectal-neoadjuvant", rect, [strategy("folfox-selective-chemoradiation")], [strategy("chemoradiation")], "active", []);
+  add("p166-pro-htn", "adverse-event", "rate",
+    "In PROSPECT for rectal cancer, clinicians reported grade 3 or higher hypertension before surgery in 2.9% with the FOLFOX strategy and 1.7% with chemoradiotherapy.",
+    "Patients on the FOLFOX strategy spent longer on treatment before surgery.");
   add("prospect-preop-ae", "adverse-event", "rate",
     "In PROSPECT, severe adverse events before surgery were more frequent with the FOLFOX strategy than with chemoradiotherapy.",
     "The FOLFOX group had a longer treatment period in which events could occur.");
@@ -881,10 +892,20 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
 // PMID 38129136
 {
   const add = study("ovarian-maintenance", { ...ovarianResponse, firstLineBevacizumab: ["given"] }, ["olaparib", "bevacizumab"], ["bevacizumab"], "active", [
+    { id: "p165-pa-low", trial: "paola-1", containedIn: "paola-hrd",
+      description: "PAOLA-1, HRD-positive stage III disease with complete resection at upfront surgery." },
+    { id: "p165-pa-low-safe", trial: "paola-1", containedIn: "p165-pa-low", overlapsWith: ["paola-safety"],
+      description: "Lower-risk HRD-positive PAOLA-1 participants who received olaparib or placebo." },
+    { id: "p165-pa-high-safe", trial: "paola-1", containedIn: "paola-higher-risk-cohort", overlapsWith: ["paola-higher-risk-ae-cohort", "paola-safety"],
+      description: "Higher-risk HRD-positive PAOLA-1 participants who received olaparib or placebo." },
     { id: "paola-higher-risk-cohort", description: "Newly diagnosed stage III or IV high-grade ovarian cancer in response after platinum plus bevacizumab (PAOLA-1), higher-risk, HRD-positive", containedIn: "paola-hrd", trial: "paola-1" },
     { id: "paola-higher-risk-ae-cohort", description: "Newly diagnosed stage III or IV high-grade ovarian cancer in response after platinum plus bevacizumab (PAOLA-1), higher-risk, safety analysis set", containedIn: "paola-itt", trial: "paola-1" },
   ]);
   const paolaHigherRiskHrd: Situation = { ...ovarianResponse, firstLineBevacizumab: ["given"], hrdStatus: ["hrd-positive"], ovarianSurgery: ["upfront-residual", "interval", "inoperable"] };
+  add("p165-pa-risk", "overall-survival", "subgroup",
+    "In PAOLA-1, the authors described a survival benefit from adding maintenance olaparib to bevacizumab in both higher-risk and lower-risk patients with HRD-positive ovarian cancer.",
+    "The post hoc analysis gives no test here of whether clinical risk modifies benefit.", { ...subgroup, ...exploratory },
+    { population: { ...ovarianResponse, firstLineBevacizumab: ["given"], hrdStatus: ["hrd-positive"] } });
   add("paola-higher-risk-pfs", "progression-free-survival", "subgroup",
     "In the higher-risk HRD-positive PAOLA-1 subgroup, adding olaparib to bevacizumab prolonged time without progression.",
     "This post hoc comparison does not establish that clinical risk modifies the treatment effect.", { ...subgroup, ...exploratory }, { population: paolaHigherRiskHrd });

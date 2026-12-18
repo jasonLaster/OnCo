@@ -1752,6 +1752,178 @@
         "location": "Table 3, exposure and grade columns",
         "text": "Median duration of exposure, d Ruxolitinib randomized(n = 155) Ruxolitinib crossover(n = 111)* During placebo treatment(n = 151)*\n1045.0 777.0 260.0\nAll grade Grade 3 or 4 All grade Grade 3 or 4 All grade Grade 3 or 4\nEvent, n/PYE (rate per 100 PYE)"
       }
+    },
+    {
+      "id": "mpn-comfort1-median",
+      "cohort": "mpn-comfort-1-itt",
+      "population": "COMFORT-I participants with intermediate-2 or high-risk myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "weeks",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": "not-reached",
+          "n": 155
+        },
+        {
+          "group": "Placebo",
+          "median": 200,
+          "n": 154
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322633/",
+        "location": "Results",
+        "text": "Median OS was not reached in the ruxolitinib-randomized group. Among patients randomized to placebo, median OS was 108 weeks for patients censored at crossover and 200 weeks for all patients (HR, 0.69; 95% CI, 0.50–0.96; P = 0.025; Fig. 4)."
+      },
+      "context": {
+        "location": "Methods; Results",
+        "text": "Durability of spleen response and OS were calculated with the Kaplan-Meier method in the intent-to-treat population. OS was calculated based on randomized treatment. … Patients were recruited between September 2009 and April 2010 and randomized to ruxolitinib (n = 155) or placebo (n = 154; Fig. 1)."
+      }
+    },
+    {
+      "id": "mpn-comfort1-deaths",
+      "cohort": "mpn-comfort-1-itt",
+      "population": "COMFORT-I participants with intermediate-2 or high-risk myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Deaths from any cause",
+      "kind": "event-count",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "events": 69
+        },
+        {
+          "group": "Placebo",
+          "events": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322633/",
+        "location": "Results",
+        "text": "There were a total of 69 deaths (regardless of cause) in the ruxolitinib-randomized group and 82 deaths among those randomized to placebo."
+      },
+      "context": {
+        "location": "Results",
+        "text": "By the time of the 3-year analysis, all evaluable patients in the placebo group had discontinued (40/151 [26.5%]) or crossed over to ruxolitinib (111/151 [73.5%]) [15]."
+      }
+    },
+    {
+      "id": "mpn-comfort1-risk",
+      "cohort": "mpn-comfort-1-itt",
+      "population": "COMFORT-I participants with intermediate-2 or high-risk myelofibrosis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "kind": "effect-modification-claim",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "contrast": "Ruxolitinib versus placebo",
+      "modifier": "Baseline IPSS risk",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Intermediate-2",
+        "High"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 5",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322633/",
+        "location": "Results",
+        "text": "In a subgroup analysis by IPSS risk status, there was a nonsignificant trend toward longer OS among patients in the ruxolitinib group compared with the placebo group for both intermediate-2 and high-risk patients (Fig. 5)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "A subgroup analysis of OS was conducted in patients with intermediate-2 or high-risk MF per IPSS criteria [19]."
+      }
+    },
+    {
+      "id": "mpn-comfort1-cellulitis",
+      "cohort": "mpn-comfort1-safety",
+      "population": "COMFORT-I safety population during initial treatment before crossover",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "endpoint": "Cellulitis, grade 3 or 4",
+      "kind": "incidence-rate",
+      "timeOrigin": "start-of-treatment",
+      "perPersonYears": 100,
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "rate": 0.4,
+          "events": 2,
+          "personYears": 467.8
+        },
+        {
+          "group": "Placebo before crossover",
+          "rate": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322633/",
+        "location": "Table 3, initial ruxolitinib and during-placebo columns",
+        "text": "Cellulitis | 10/467.8 (2.1) | 2/467.8 (0.4) | 3/262.6 (1.1) | 0 | 2/103.5 (1.9) | 0",
+        "tableHeader": "Median duration of exposure, d | Ruxolitinib randomized (n = 155) | Ruxolitinib crossover (n = 111)* | During placebo treatment (n = 151)*"
+      },
+      "context": {
+        "location": "Table 3, grades and rate units",
+        "text": "All grade Grade 3 or 4 All grade Grade 3 or 4 All grade Grade 3 or 4 Event, n/PYE (rate per 100 PYE)"
+      }
+    },
+    {
+      "id": "mpn-comfort1-upper",
+      "cohort": "mpn-comfort1-safety",
+      "population": "COMFORT-I safety population during initial treatment before crossover",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "endpoint": "Upper respiratory tract infection, grade 3 or 4",
+      "kind": "incidence-rate",
+      "timeOrigin": "start-of-treatment",
+      "perPersonYears": 100,
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "rate": 0
+        },
+        {
+          "group": "Placebo before crossover",
+          "rate": 1,
+          "events": 1,
+          "personYears": 96.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322633/",
+        "location": "Table 3, initial ruxolitinib and during-placebo columns",
+        "text": "Upper respiratory tract infection | 34/398.0 (8.5) | 0 | 22/230.5 (9.5) | 0 | 15/96.9 (15.5) | 1/96.9 (1.0)",
+        "tableHeader": "Median duration of exposure, d | Ruxolitinib randomized (n = 155) | Ruxolitinib crossover (n = 111)* | During placebo treatment (n = 151)*"
+      },
+      "context": {
+        "location": "Table 3, grades and rate units",
+        "text": "All grade Grade 3 or 4 All grade Grade 3 or 4 All grade Grade 3 or 4 Event, n/PYE (rate per 100 PYE)"
+      }
     }
   ],
   "33414482": [

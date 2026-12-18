@@ -345,6 +345,44 @@
         "location": "Results",
         "text": "Among all treated patients (n =347), nivolumab demonstrated a favorable safety profile compared with IC with long-term follow-up."
       }
+    },
+    {
+      "id": "p185-cm141-pfs",
+      "cohort": "hn-cm141",
+      "population": "CheckMate 141 participants with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Nivolumab",
+      "referenceGroup": "Investigator’s choice of methotrexate, docetaxel or cetuximab",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.11
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "minimum",
+        "unit": "months",
+        "value": 24.2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results, Efficacy in overall study population",
+        "text": "With longer follow-up, PFS (HR = 0.87 [95% CI 0.68–1.11]) was similar to previous analyses [8,10]."
+      },
+      "context": {
+        "location": "Patients and methods, Statistical analyses; Results",
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients. … Baseline characteristics of the 361 randomized patients have been described previously [8]."
+      },
+      "nAnalysed": 361,
+      "supersedes": "p164-hn-pfs"
     }
   ],
   "28632865": [

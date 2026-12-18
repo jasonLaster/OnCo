@@ -20,6 +20,7 @@ const gastric: SliceAddition = {
   bindings: [], claims: [], defeaters: [],
   cohorts: [
     { id: "p69-key-all-responders", trial: "keynote-859", containedIn: "gge-k859", description: "Participants with a complete or partial response, all scores." },
+    { id: "p73-k-stopped", trial: "keynote-859", containedIn: "gge-k859-safety", description: "KEYNOTE-859 participants who stopped study treatment before the cutoff." },
     { id: "p69-key-one-responders", trial: "keynote-859", containedIn: ["p69-key-all-responders", "gge-k859-one"], description: "Participants with a complete or partial response, PD-L1 CPS ≥1." },
     { id: "p69-key-high-responders", trial: "keynote-859", containedIn: ["p69-key-one-responders", "gge-k859-high"], description: "Participants with a complete or partial response, PD-L1 CPS ≥10." },
   ],
@@ -290,6 +291,8 @@ key("p69-key-subsequent", "treatment-received",
   "Subsequent systemic therapy was given to 384 of 790 people assigned pembrolizumab and 394 of 789 assigned placebo alongside chemotherapy.", "later");
 key("p69-key-completed", "treatment-received",
   "Of those treated, 83 of 785 completed treatment with pembrolizumab and chemotherapy versus 36 of 787 with placebo and chemotherapy.", "disposition");
+key("p69-k-stopped-progression", "treatment-discontinuation",
+  "Among those who stopped treatment in KEYNOTE-859 for advanced gastric or junction cancer, progression accounted for 436 of 703 stops with pembrolizumab plus chemotherapy and 492 of 750 with placebo plus chemotherapy.", "disposition");
 key("p69-key-discontinued", "treatment-discontinuation",
   "Of those treated, 703 of 785 discontinued treatment with pembrolizumab and chemotherapy versus 750 of 787 with placebo and chemotherapy.", "disposition");
 

@@ -106,6 +106,15 @@ const pfs = "progression-free-survival";
 const ae = "adverse-event";
 const received = "treatment-received";
 const readings: Record<string, [Endpoint, string, string]> = {
+  "p181-pac-fatal": [ae,
+    "At the original PACIFIC survival analysis in unresectable stage III lung cancer after chemoradiotherapy, fatal adverse events occurred in 4.4% with durvalumab and 6.4% with placebo.",
+    "This includes deaths from adverse events regardless of attribution. Later cause-of-death summaries use a different cutoff."],
+  "p181-del-os12": [os,
+    "In DeLLphi-304 for previously treated small cell lung cancer, estimated survival at 12 months was 55.9% with tarlatamab and 39.0% with chemotherapy among 509 randomised participants.",
+    "These estimates at one time point come from the same patients as the longer follow-up estimates."],
+  "p181-del-pfs12": [pfs,
+    "In DeLLphi-304 for previously treated small cell lung cancer, estimated progression-free survival at 12 months was 20.6% with tarlatamab and 5.9% with chemotherapy among 509 randomised participants.",
+    "Investigators knew the assigned treatment when assessing progression."],
   "p181-quartz-qaly": ["quality-of-life",
     "In QUARTZ, the estimated difference in mean quality-adjusted survival for supportive care alone versus adding whole-brain radiotherapy was −4.7 days (90% CI −12.7 to 3.3).",
     "The interval extends beyond the one-week margin for loss of quality-adjusted survival. The trial could not establish non-inferiority."],

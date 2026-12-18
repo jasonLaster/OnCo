@@ -1,6 +1,10 @@
-import { readdirSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, truncateSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { assemble, catalogue, dictionary, project, readRows, shard } from "./ingest-trial-registry";
+import { assemble, catalogue, dictionary, project, type RegistryRow } from "./ingest-trial-registry";
+import { installShards, MAX_PART_BYTES, readShard, shard, STORE, storeKeys, writeShard } from "./trial-registry-store";
 import { exactGroups, registryTable } from "./registry-measures";
 import { assertNoContacts } from "./trial-participation";
 
@@ -30,7 +34,7 @@ describe("registry ingestion", () => {
 
   it("rejects incomplete batches and withdrawals, keeps unknowns, supplements by NCT", () => {
     // Reuse a registry identity from the generated snapshot. Synthetic fields test edge cases only.
-    const nct = readRows("src/data/trial-registry/00.jsonl")[0].nct;
+    const nct = readShard(STORE, "0").next().value!.nct;
     const lookup = () => undefined;
     const index = { owners: new Map([[nct, ["existing"]]]), cancer: lookup, sponsor: lookup, drug: lookup };
     const capture = (overallStatus: string) => ({
@@ -56,11 +60,10 @@ describe("registry ingestion", () => {
   it("checks every stored NCT, owner, source, mapping and result group against the shard contract", () => {
     const index = catalogue();
     const seen = new Set<string>();
-    const dir = "src/data/trial-registry";
-    for (const name of readdirSync(dir).filter(name => name.endsWith(".jsonl"))) {
-      for (const row of readRows(dir + "/" + name)) {
+    for (const key of storeKeys(STORE)) {
+      for (const row of readShard(STORE, key)) {
         const { nct } = row;
-        if (!/^NCT\d{8}$/.test(nct) || seen.has(nct) || shard(nct).padStart(2, "0") + ".jsonl" !== name ||
+        if (!/^NCT\d{8}$/.test(nct) || seen.has(nct) ||
           row.source !== "https://clinicaltrials.gov/study/" + nct || !/^\d{4}-\d\d-\d\d$/.test(row.checkedOn) ||
           !row.overallStatus || row.overallStatus === "WITHDRAWN" || !row.briefTitle ||
           JSON.stringify(row.supplements) !== JSON.stringify(index.owners.get(nct)))
@@ -81,4 +84,60 @@ describe("registry ingestion", () => {
     }
     expect(seen.size).toBeGreaterThan(0);
   }, 120_000);
+});
+
+describe("compressed registry parts", () => {
+  it("splits deterministically, rejects oversize, gaps and overlaps, and retires stale parts", () => {
+    const temp = mkdtempSync(join(tmpdir(), "registry-parts-"));
+    const source = join(temp, "source"), dest = join(temp, "dest"), small = join(temp, "small");
+    const rows: RegistryRow[] = [];
+    for (const row of readShard(STORE, "0")) {
+      rows.push(row);
+      if (rows.length === 8) break;
+    }
+    const cap = Math.max(...rows.map(r => gzipSync(JSON.stringify(r) + "\n", { level: 9 }).length));
+    const files = (dir: string) => readdirSync(join(dir, "00")).filter(n => n.endsWith(".gz")).sort();
+    const read = (dir: string) => [...readShard(dir, "0")];
+    try {
+      expect(MAX_PART_BYTES).toBe(40_000_000);
+      writeShard(source, "0", rows, cap);
+      writeShard(dest, "0", rows, cap);
+      expect(files(source).length).toBeGreaterThan(1);
+      expect(files(source)).toEqual(files(dest));
+      for (const name of files(source)) {
+        const part = readFileSync(join(source, "00", name));
+        expect(part.length).toBeLessThanOrEqual(cap);
+        expect(part.equals(readFileSync(join(dest, "00", name)))).toBe(true);
+      }
+      expect(read(source)).toEqual(rows);
+      const [first, second] = files(source).map(name => join(source, "00", name));
+      const saved = readFileSync(second);
+      truncateSync(second, MAX_PART_BYTES + 1);
+      expect(() => read(source)).toThrow("Oversized");
+      copyFileSync(first, second);
+      expect(() => read(source)).toThrow("overlap");
+      rmSync(second);
+      expect(() => installShards(source, dest, "0")).toThrow("Missing");
+      expect(read(dest)).toEqual(rows);
+      writeFileSync(second, saved);
+      const last = join(source, "00", files(source).at(-1)!);
+      rmSync(last);
+      expect(() => read(source)).toThrow("Missing");
+      // NCT numbers are sparse. The manifest catches a lost row even with contiguous filenames.
+      writeShard(small, "0", rows.slice(0, 2));
+      const only = join(small, "00", files(small)[0]);
+      const original = readFileSync(only);
+      const shortened = gzipSync(JSON.stringify(rows[0]) + "\n", { level: 9 });
+      shortened[9] = 255;
+      writeFileSync(only, shortened);
+      expect(() => read(small)).toThrow("count or hash");
+      writeFileSync(only, original);
+      installShards(small, dest, "0");
+      expect(files(dest)).toEqual(files(small));
+      expect(read(dest)).toEqual(rows.slice(0, 2));
+      expect(() => writeShard(join(temp, "too-small"), "0", rows, 1)).toThrow("One registry row");
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
 });

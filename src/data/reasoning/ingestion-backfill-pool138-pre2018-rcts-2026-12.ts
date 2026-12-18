@@ -20,6 +20,7 @@ const additions: Record<string, SliceAddition> = {
     bindings: [], claims: [], defeaters: [],
     cohorts: [
       { id: "p138-aa301", trial: "cou-aa-301", n: 1195, description: "COU-AA-301, metastatic castration-resistant prostate cancer after docetaxel." },
+      { id: "p144-cou301-measurable", containedIn: "p138-aa301", description: "Participants with measurable disease at baseline." },
       { id: "p138-aa301-safe", containedIn: "p138-aa301", description: "COU-AA-301 safety analysis, 791 on abiraterone and 394 on placebo, both with prednisone." },
       { id: "p138-aa302", trial: "cou-aa-302", n: 1088, description: "COU-AA-302, metastatic castration-resistant prostate cancer before chemotherapy with mild or no symptoms." },
       { id: "p138-aa302-safe", containedIn: "p138-aa302", description: "COU-AA-302 safety analysis, 542 on abiraterone and 540 on placebo, both with prednisone." },
@@ -105,6 +106,8 @@ const dfs = "disease-free-survival";
 const ae = "adverse-event";
 const stop = "treatment-discontinuation";
 const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, string?][] = [
+  ["p138-cou301-recist", "after", "objective-response", "postScan", "After docetaxel in COU-AA-301, 14% of patients with measurable disease responded to abiraterone plus prednisone and 3% to placebo plus prednisone."],
+  ["p138-cou302-stop", "before", stop, "preSafe", "Before chemotherapy in COU-AA-302, adverse events led 55 patients on abiraterone plus prednisone and 49 on placebo plus prednisone to stop treatment."],
   ["p138-aa301-os", "after", os, "postOs", "After docetaxel, adding abiraterone to prednisone improved overall survival at the interim analysis (hazard ratio 0.65)."],
   ["p138-aa301-os-median", "after", os, "postOs", "After docetaxel, median survival was 14.8 months with abiraterone plus prednisone and 10.9 months with placebo plus prednisone."],
   ["p138-aa301-os-ecog", "after", os, "consistency", "After docetaxel, the authors described a consistent survival effect of abiraterone across baseline performance groups."],

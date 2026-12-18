@@ -14,6 +14,8 @@ import { arms as tcell } from "./t-cell-lymphoma/bindings";
 // PMC11488644 6089af0e43351cff162e4e1906b8d16a785a83d42e1538f8462ae0c05e36809f
 
 const limits = {
+  irisProgress: "This count covers progression on study treatment in the imatinib group only.",
+  histology: "The trial lacked power to compare subtypes. The report gives no interaction test here.",
   conventional: "Investigators chose a conventional option before randomisation. The pooled comparison cannot establish the same benefit against each option separately.",
   counts: "These totals depend on the length of follow-up. They do not account for censoring or estimate survival at a fixed time.",
   cyto: "The trial specified these subgroups in advance. A result within a subgroup cannot establish that the treatment effect differs by cytogenetic risk.",
@@ -88,6 +90,8 @@ const additions: Record<string, SliceAddition> = {
 };
 
 const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, string][] = [
+  ["p126-iris-progress", "imatinib", "clinical-progression", "irisProgress", "In IRIS, 38 of 553 patients assigned imatinib progressed to accelerated phase or blast crisis during study treatment."],
+  ["p126-ec-histology", "echelon", "progression-free-survival", "histology", "In ECHELON-2, the authors described broadly consistent progression-free survival results across subtypes with brentuximab vedotin plus CHP versus CHOP. The estimate for angioimmunoblastic T-cell lymphoma favoured CHOP."],
   ["p126-aza-os-median", "aza", "overall-survival", "conventional", "Median overall survival was 24.5 months with azacitidine and 15 months with conventional care."],
   ["p126-aza-os-2y", "aza", "overall-survival", "conventional", "At 2 years, estimated overall survival was 50.8% with azacitidine and 26.2% with conventional care."],
   ["p126-aza-deaths", "aza", "overall-survival", "counts", "By last follow-up, 82 people assigned azacitidine and 113 assigned conventional care had died."],

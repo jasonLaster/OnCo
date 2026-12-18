@@ -192,6 +192,15 @@ const asOf = () => new Date().toISOString().slice(0, 10);
 
 // --- registry ---------------------------------------------------------------------------------------------------
 
+type RegistryStudy = {
+  protocolSection: {
+    identificationModule: { nctId: string };
+    statusModule: { overallStatus: string; startDateStruct?: { date?: string }; primaryCompletionDateStruct?: { date?: string } };
+    designModule?: { phases?: string[] };
+    referencesModule?: { references?: { type?: string; pmid?: string }[] };
+  };
+};
+
 async function stageRegistry() {
   const out: RegistryTrial[] = [];
   for (const status of ["COMPLETED", "TERMINATED", "UNKNOWN"]) {
@@ -204,7 +213,7 @@ async function stageRegistry() {
       if (token) q.set("pageToken", token);
       const text = await http(`https://clinicaltrials.gov/api/v2/studies?${q}`);
       if (!text) throw new Error(`ClinicalTrials.gov page failed for ${status}`);
-      const body = JSON.parse(text) as { studies?: any[]; nextPageToken?: string };
+      const body = JSON.parse(text) as { studies?: RegistryStudy[]; nextPageToken?: string };
       for (const s of body.studies ?? []) {
         const p = s.protocolSection;
         out.push({
@@ -213,7 +222,7 @@ async function stageRegistry() {
           phases: p.designModule?.phases ?? [],
           start: p.statusModule.startDateStruct?.date,
           primaryCompletion: p.statusModule.primaryCompletionDateStruct?.date,
-          resultPmids: [...new Set<string>((p.referencesModule?.references ?? []).filter((r: any) => r.type === "RESULT" && r.pmid).map((r: any) => String(r.pmid)))],
+          resultPmids: [...new Set<string>((p.referencesModule?.references ?? []).filter(r => r.type === "RESULT" && r.pmid).map(r => String(r.pmid)))],
         });
       }
       token = body.nextPageToken;
@@ -257,6 +266,13 @@ async function stagePubmed() {
 
 // --- Europe PMC -------------------------------------------------------------------------------------------------
 
+type EuropePmcResult = {
+  pmid?: string; pmcid?: string; doi?: string; title?: string; pubYear?: string;
+  journalInfo?: { journal?: { title?: string } };
+  pubTypeList?: { pubType?: string[] };
+  isOpenAccess?: string; inEPMC?: string;
+};
+
 async function stageResolve() {
   const reg = read<{ trials: RegistryTrial[] }>("registry.json", { trials: [] });
   const closed = new Set(reg.trials.filter(t => isClosed(t, asOf())).map(t => t.nct));
@@ -273,7 +289,7 @@ async function stageResolve() {
     const text = await http(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${new URLSearchParams({ query, format: "json", resultType: "core", pageSize: "100" })}`, { gap: "epmc" });
     if (!text) throw new Error(`Europe PMC failed at batch ${i}`);
     const found = new Map<string, Resolved>();
-    for (const r of (JSON.parse(text).resultList?.result ?? []) as any[]) {
+    for (const r of (JSON.parse(text).resultList?.result ?? []) as EuropePmcResult[]) {
       if (!r.pmid) continue;
       found.set(String(r.pmid), {
         pmid: String(r.pmid), pmcid: r.pmcid, doi: r.doi, title: decode(String(r.title ?? "")).replace(/<[^>]+>/g, ""),
@@ -327,7 +343,7 @@ async function stageQueue() {
       const text = await http(CONVEX_QUERY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: "ingestQueue:list", args: { status, limit: 100, ...(cursor ? { cursor } : {}) }, format: "json" }) });
       if (!text) throw new Error(`queue read failed (${status})`);
       const v = JSON.parse(text).value;
-      const page: any[] = v.page ?? v.items ?? [];
+      const page: { key: string; status: string; sourceBucket: string }[] = v.page ?? v.items ?? [];
       for (const row of page) keys[row.key] = { status: row.status, bucket: row.sourceBucket };
       cursor = v.continueCursor ?? v.nextCursor ?? null;
       if (!page.length || !cursor || v.isDone) break;

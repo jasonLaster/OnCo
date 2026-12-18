@@ -17,6 +17,8 @@ const contrast = {
 const extra: SliceAddition = {
   bindings: [], claims: [], defeaters: [],
   cohorts: [
+    { id: "p162-patch-doc", containedIn: "p160-patch", n: 186, description: "Men with metastatic disease and planned upfront docetaxel." },
+    { id: "p162-patch-no-doc", containedIn: "p160-patch", n: 626, description: "Men in the reported metastatic subgroup without upfront docetaxel." },
     { id: "p160-patch", trial, n: 1694, description: "PATCH cardiovascular analysis in men starting long-term hormonal treatment for locally advanced or metastatic prostate cancer." },
     { id: "p160-patch-safety", trial, containedIn: "p160-patch", description: "Men who returned toxicity data while still taking their assigned treatment in PATCH." },
   ],
@@ -25,6 +27,14 @@ const extra: SliceAddition = {
 const period = "The earlier recruitment period had longer follow-up. These crude proportions cannot show whether the relative effect changed between periods.";
 const toxicity = "Only visits while men were taking their assigned treatment counted. The reported P value compares events of any grade.";
 const readings: Record<string, [statement: string, limitation: string]> = {
+  "p160-patch-docetaxel": [
+    "In PATCH for metastatic prostate cancer with planned upfront docetaxel, estimated cardiovascular event risk at 24 months was 7.9% among 96 men assigned oestradiol patches and 7.0% among 90 assigned an LHRH agonist.",
+    "This small subgroup had wide intervals. The study did not randomise docetaxel use.",
+  ],
+  "p160-patch-no-docetaxel": [
+    "In PATCH for metastatic prostate cancer without upfront docetaxel, estimated cardiovascular event risk at 24 months was 6.1% among 325 men assigned oestradiol patches and 7.8% among 301 assigned an LHRH agonist.",
+    "Separate rates cannot establish whether docetaxel changed the effect of the hormone treatment.",
+  ],
   "p160-patch-first": [
     "In PATCH, the hazard ratio for a first cardiovascular event with oestradiol patches versus an LHRH agonist was 1.11 (95% CI 0.80 to 1.53).",
     "The analysis included unexplained sudden deaths. The interval allows both lower and higher risk, and the trial excluded men with certain major cardiovascular conditions.",
@@ -70,7 +80,7 @@ for (const row of batch["33581820"]) {
     outcome: { endpoint, timeOrigin: "timeOrigin" in row ? "randomization" : undefined },
     evidence: [{
       result, direction: "supports", applicability,
-      inference: row.kind === "observed-proportion" ? "rate-description" : "randomized-comparison",
+      inference: row.kind === "observed-proportion" ? "rate-description" : "subgroup" in row ? "randomized-subgroup" : "randomized-comparison",
     }],
   });
   extra.defeaters.push({

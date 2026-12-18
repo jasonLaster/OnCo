@@ -24,8 +24,9 @@ const additions: Record<string, SliceAddition> = {
     { id: "p170-nbl-stage4", trial: "anbl0032", containedIn: "nbl-anbl0032", n: 179, description: "Randomised participants aged at least one year with stage 4 neuroblastoma at diagnosis." },
   ]),
   "gist-treatment": addition([
-    { id: "p170-grid-kit11", trial: "grid", containedIn: "gist-grid", n: 51, description: "GRID participants with a primary KIT exon 11 mutation." },
-    { id: "p170-grid-kit9", trial: "grid", containedIn: "gist-grid", n: 15, description: "GRID participants with a primary KIT exon 9 mutation." },
+    { id: "p172-grid-kit", containedIn: "gist-grid", trial: "grid", description: "GRID participants with a primary KIT exon 11 or exon 9 mutation." },
+    { id: "p170-grid-kit11", trial: "grid", containedIn: "p172-grid-kit", n: 51, description: "GRID participants with a primary KIT exon 11 mutation." },
+    { id: "p170-grid-kit9", trial: "grid", containedIn: "p172-grid-kit", n: 15, description: "GRID participants with a primary KIT exon 9 mutation." },
   ]),
   // NCT00003052. Keep the original randomised cohort and the same data cut.
   "soft-tissue-sarcoma": addition([]),
@@ -97,6 +98,11 @@ cite("p170-grid-line", grid, pfs,
   "The GRID authors described a similar progression-free survival benefit from regorafenib over placebo in third and later lines of treatment.",
   "Treatment line was a stratification factor. The reported pattern lacks an interaction test and cannot establish equal benefit across lines.");
 const kitLimit = "This small subgroup comparison gives no test of whether the treatment effect differs between KIT mutations.";
+cite("p170-grid-local", grid, pfs,
+  "In GRID for advanced GIST after imatinib and sunitinib, investigators reported a hazard ratio for progression or death of 0.22 (95% CI 0.14 to 0.35) with regorafenib versus placebo.",
+  "Investigators assessed the same participants as the independent reviewers. These analyses cannot count as independent trials.");
+cite("p170-grid-kit", { ...grid, population: { ...later, gistGenotype: ["kit-exon-11", "kit-exon-9"] } }, pfs,
+  "In GRID for advanced GIST, the authors described similar benefits of regorafenib versus placebo for progression-free survival in tumours with primary KIT exon 11 or exon 9 mutations.", kitLimit);
 cite("p170-grid-kit11", { ...grid, population: { ...later, gistGenotype: ["kit-exon-11"] } }, pfs,
   "For GIST with a primary KIT exon 11 mutation, the hazard ratio for progression or death with regorafenib versus placebo was 0.212.", kitLimit);
 cite("p170-grid-kit9", { ...grid, population: { ...later, gistGenotype: ["kit-exon-9"] } }, pfs,

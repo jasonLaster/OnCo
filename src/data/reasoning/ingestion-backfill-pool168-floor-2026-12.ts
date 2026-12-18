@@ -17,6 +17,18 @@ const renal: PoolDesign = {
 const renalLimit = "Only patients who started treatment contributed safety data. The trial was open label and time on treatment differed between groups.";
 
 const readings: PoolReading<never, string>[] = [
+  ["p168-9er-os-median", renal, "overall-survival",
+    "Later reports follow the same patients. The upper confidence limits for these medians could not be estimated.",
+    "In CheckMate 9ER for untreated advanced kidney cancer, median overall survival was 37.7 months with nivolumab plus cabozantinib and 34.3 months with sunitinib among 651 participants."],
+  ["p168-9er-os-risk", renal, "overall-survival",
+    "The authors did not report an interaction test in this statement.",
+    "In CheckMate 9ER for untreated advanced kidney cancer, the authors reported that overall survival generally favoured nivolumab plus cabozantinib over sunitinib across IMDC risk groups."],
+  ["p168-9er-pfs-hr", renal, "progression-free-survival",
+    "This extended analysis follows the original randomised groups. It measures progression or death together.",
+    "In CheckMate 9ER for untreated advanced kidney cancer, the hazard ratio for progression or death was 0.56 (95% CI 0.46 to 0.68) with nivolumab plus cabozantinib versus sunitinib."],
+  ["p168-9er-pfs-median", renal, "progression-free-survival",
+    "The medians describe the same participants as the hazard ratio and do not predict an individual treatment duration.",
+    "In CheckMate 9ER for untreated advanced kidney cancer, median progression-free survival was 16.6 months with nivolumab plus cabozantinib and 8.3 months with sunitinib among 651 participants."],
   ["p168-renal-os", renal, "overall-survival",
     "These estimates describe a fixed time after randomisation. Longer follow-up of the same patients is available.",
     "Estimated overall survival at 24 months was 70% with nivolumab plus cabozantinib and 60% with sunitinib."],

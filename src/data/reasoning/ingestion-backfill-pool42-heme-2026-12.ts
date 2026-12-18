@@ -56,6 +56,9 @@ const lymphoma: SliceAddition = {
 const adultT: SliceAddition = {
   claims: [], bindings: [], defeaters: [],
   cohorts: [
+    { id: "p50-v-relapsed", trial: "ds-3201b-atll-phase-2", n: 8, description: "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, relapsed disease", containedIn: "p42-heme-atl-treated" },
+    { id: "p50-v-recurrent", trial: "ds-3201b-atll-phase-2", n: 6, description: "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, recurrent disease", containedIn: "p42-heme-atl-treated" },
+    { id: "p50-v-refractory", trial: "ds-3201b-atll-phase-2", n: 11, description: "Relapsed or refractory aggressive adult T-cell leukaemia/lymphoma in Japan, refractory disease", containedIn: "p42-heme-atl-treated" },
     { id: "p42-heme-atl-treated", trial: "ds-3201b-atll-phase-2", n: 25,
       description: "Patients treated with valemetostat for relapsed, recurrent or refractory aggressive adult T-cell leukaemia or lymphoma in Japan" },
     { id: "p42-heme-atl-acute-set", trial: "ds-3201b-atll-phase-2", n: 16, containedIn: "p42-heme-atl-treated",
@@ -147,6 +150,20 @@ valemetostat("orr", "objective-response", "Independent review found a response t
 valemetostat("cr", "complete-response", "Independent review found complete remission in 5 of 25 patients given valemetostat.", atlCentral);
 valemetostat("pr", "objective-response", "Independent review found partial remission in 7 of 25 patients given valemetostat.", atlCentral);
 valemetostat("local", "objective-response", "Investigators reported a response to valemetostat in 56% of patients.", atlLocal);
+valemetostat("relapsed", "objective-response", "In the Japanese valemetostat study, 3 of 8 patients with relapsed adult T-cell leukaemia or lymphoma responded.", atlDisease, "subgroup");
+valemetostat("recurrent", "objective-response", "In the Japanese valemetostat study, 4 of 6 patients with recurrent adult T-cell leukaemia or lymphoma responded.", atlDisease, "subgroup");
+valemetostat("refractory", "objective-response", "In the Japanese valemetostat study, 5 of 11 patients with refractory adult T-cell leukaemia or lymphoma responded.", atlDisease, "subgroup");
+valemetostat("platelets-any", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 80% of 25 patients had thrombocytopenia.", atlSevere);
+valemetostat("anaemia-any", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 52% of 25 patients had anaemia.", atlSevere);
+valemetostat("neutrophils-any", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 28% of 25 patients had neutropenia.", atlSevere);
+valemetostat("lymphocytes-any", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 24% of 25 patients had lymphopenia.", atlSevere);
+valemetostat("lymphocytes-severe", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 16% of 25 patients had grade 3 or higher lymphopenia.", atlSevere);
+valemetostat("leukocytes-any", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 20% of 25 patients had leukopenia.", atlSevere);
+valemetostat("hair", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 40% of 25 patients had hair loss.", atlSevere);
+valemetostat("taste", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 36% of 25 patients had altered taste.", atlSevere);
+valemetostat("appetite", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 20% of 25 patients had decreased appetite.", atlSevere);
+valemetostat("fever", "adverse-event", "In the Japanese valemetostat study for relapsed or refractory adult T-cell leukaemia or lymphoma, 20% of 25 patients had fever.", atlSevere);
+valemetostat("reduce", "adverse-event", "In the Japanese study of relapsed or refractory adult T-cell leukaemia or lymphoma, 2 of 25 patients needed a lower dose of valemetostat after adverse events.", atlSevere);
 valemetostat("orr-acute", "objective-response", "With acute disease, 10 of 16 patients responded to valemetostat.", atlDisease, "subgroup");
 valemetostat("orr-lymphoma", "objective-response", "With lymphoma-type disease, 1 of 6 patients responded to valemetostat.", atlDisease, "subgroup");
 valemetostat("orr-chronic", "objective-response", "With unfavourable chronic disease, 1 of 3 patients responded to valemetostat.", atlDisease, "subgroup");

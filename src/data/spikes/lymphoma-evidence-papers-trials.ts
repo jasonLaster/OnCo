@@ -424,10 +424,10 @@ export const lymphomaIndolentPapers: PaperInput[] = [
   p({ id: "paper-inmind-tafasitamab-lenalidomide-rituximab-follicular-lancet-2026",
     name: "Tafasitamab, lenalidomide, and rituximab in relapsed or refractory follicular lymphoma (inMIND): a global, phase 3, randomised controlled trial",
     aka: ["inMIND", "Sehn 2026"],
-    tldr: "Adding a third antibody, directed at a different target, to the usual tablet-and-antibody pairing added about eight months before follicular lymphoma progressed again.",
+    tldr: "Adding tafasitamab to lenalidomide and rituximab prolonged progression-free survival in relapsed or refractory follicular lymphoma.",
     summary: "A phase 3, double-blind, randomised, placebo-controlled trial at 210 centres in North America, Europe and the Asia-Pacific region. Adults with relapsed or refractory follicular lymphoma after at least one previous line were randomised 1 to 1 to up to twelve 28-day cycles of tafasitamab 12 mg per kilogram intravenously, or placebo, both with lenalidomide 20 mg daily on days 1 to 21 of cycles 1 to 12 and rituximab 375 mg per square metre. The primary endpoint was investigator-assessed progression-free survival in the intention-to-treat population.\n\nBetween 16 April 2021 and 10 August 2023, 548 of 817 patients assessed were enrolled and randomised, 273 to tafasitamab and 275 to placebo; 299 (55 per cent) were male and 249 (45 per cent) female. Median progression-free survival by investigator was 22.4 months (95 per cent confidence interval 19.2 to not evaluable) with tafasitamab against 13.9 months (11.5 to 16.4) with placebo, a hazard ratio of 0.43 (0.32 to 0.58).",
     journal: "Lancet", year: 2026, doi: "10.1016/S0140-6736(25)01778-7", pmid: "41360064",
-    authors: "Sehn LH, Hübel K, Luminari S, et al.", paperType: "rct", changedPractice: true, participants: 548,
+    authors: "Sehn LH, Hübel K, Luminari S, et al.", paperType: "rct", studyRole: "primary-report", registrations: [{"registry": "ClinicalTrials.gov", "id": "NCT04680052", "url": "https://clinicaltrials.gov/study/NCT04680052", "statedIn": "abstract"}, {"registry": "EudraCT", "id": "2020-004407-13", "statedIn": "abstract"}], changedPractice: true, participants: 548,
     findings: [
       "Median investigator-assessed progression-free survival was 22.4 months with tafasitamab, lenalidomide and rituximab against 13.9 months with placebo, lenalidomide and rituximab (hazard ratio 0.43, 95 per cent confidence interval 0.32 to 0.58).",
       "548 patients were randomised at 210 centres across North America, Europe and the Asia-Pacific region.",
@@ -435,8 +435,8 @@ export const lymphomaIndolentPapers: PaperInput[] = [
       "Eligibility required at least one previous line of systemic therapy, which is a broader population than most relapsed follicular lymphoma trials.",
     ],
     whatItMeans: "A new combination for relapsed or refractory follicular lymphoma that adds a CD19-directed antibody to the established lenalidomide and rituximab pairing. The United States label added the combination for relapsed or refractory follicular lymphoma in June 2025, and says it is not indicated for marginal zone lymphoma outside controlled clinical trials.",
-    caveats: [
-      "Progression-free survival is the primary endpoint; overall survival data were immature at this analysis.",
+    caveats: ["We reviewed the abstract only. The full text was not available to us.", "The abstract reports 273 and 275 patients randomised but gives safety denominators of 274 and 272. It does not explain the difference.",
+      "The abstract reports progression-free survival but gives no overall survival estimate.",
       "The comparator, lenalidomide with rituximab, is a reasonable standard, but the trial does not compare against CAR-T or bispecific antibodies, which are the alternatives for early-progressing disease.",
       "Adding a CD19-directed antibody before CAR-T raises a question about subsequent CD19 CAR-T efficacy that the trial does not answer.",
     ],

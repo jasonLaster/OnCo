@@ -5,65 +5,61 @@
     "Control": {
       "decision": "unsure",
       "note": "The generic control label spans several experiments. The quoted results do not establish one shared control arm.",
-      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+      "evidence": "NK-CAR1 monomer, NK-CAR1 dimer or control NK92MI/fCD16 cells on day 0 (four mice per group)."
     },
     "Control NK92MI/fCD16 cells": {
       "decision": "arm",
       "record": "article",
       "arm": "control NK92MI/fCD16 cells",
-      "evidence": "female NSG mice that were treated with one i.v. injection of  2 times 10^6  NK-CAR1 monomer, NK-CAR1 dimer or control NK92MI/fCD16 cells on day 0 (four mice per group)"
+      "evidence": "NK-CAR1 monomer, NK-CAR1 dimer or control NK92MI/fCD16 cells on day 0 (four mice per group)."
     },
     "Control NK92MI/fCD16 cells without CAR": {
       "decision": "arm",
       "record": "article",
       "arm": "NK92MI/fCD16 cells without CAR constructs",
-      "evidence": "NK-CAR1 dimer (NK92MI/fCD16/CAR1 dimer) or NK92MI/fCD16 cells without CAR constructs (as a control) were injected i.v. via tail veins two times ( 3times 10^6  cells per mouse on day 0 and  2times 10^6  cells per mouse on day 17, arrows) (five mice per group)"
+      "evidence": "When the PDX tumors reached ~100 mm3, NK-CAR1 dimer (NK92MI/fCD16/CAR1 dimer) or NK92MI/fCD16 cells without CAR constructs (as a control) were injected i.v. via tail veins two times (3 × 106 cells per mouse on day 0 and 2 × 106 cells per mouse on day 17, arrows) (five mice per group)."
     },
     "NK-CAR1 dimer": {
       "decision": "arm",
       "record": "article",
       "arm": "NK-CAR1 dimer",
-      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+      "evidence": "NK-CAR1 monomer, NK-CAR1 dimer or control NK92MI/fCD16 cells on day 0 (four mice per group)."
     },
     "NK-CAR1 dimer plus L-ICON": {
-      "decision": "arm",
-      "record": "article",
-      "arm": "dimer ADCC",
-      "evidence": "(CAR1-NK monomer ADCC and dimer ADCC vs. control:  34.5 pm 12.4%  and  49.6 pm 10.0% ,  p = 0.000987  and 0.000047, respectively)"
+      "decision": "unsure",
+      "note": "I could not confirm the assignment of “NK-CAR1 dimer plus L-ICON” to a treatment arm from the available article text."
     },
     "NK-CAR1 monomer": {
       "decision": "arm",
       "record": "article",
       "arm": "NK-CAR1 monomer",
-      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+      "evidence": "NK-CAR1 monomer, NK-CAR1 dimer or control NK92MI/fCD16 cells on day 0 (four mice per group)."
     },
     "NK-CAR1 monomer plus L-ICON": {
-      "decision": "arm",
-      "record": "article",
-      "arm": "CAR1-NK monomer ADCC",
-      "evidence": "(CAR1-NK monomer ADCC and dimer ADCC vs. control:  34.5 pm 12.4%  and  49.6 pm 10.0% ,  p = 0.000987  and 0.000047, respectively)"
+      "decision": "unsure",
+      "note": "I could not confirm the assignment of “NK-CAR1 monomer plus L-ICON” to a treatment arm from the available article text."
     }
   },
   "endpoints": {
     "Direct cytotoxicity against MDA-MB-231 cells": {
-      "decision": "none",
-      "evidence": "exhibited significant direct cytotoxicity (mean  pm  SEM) against MDA-MB-231 cells  (77.7pm 2.2%)  with CAR1 monomer and  85.2pm 3.8%  with dimer) at an E:T ratio of 10:1 as compared to the control NK cells (monomer and dimer vs. control:  p = 0.001841  and 0.001202, respectively)"
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Direct cytotoxicity against MDA-MB-231 cells” from the available article text."
     },
     "Direct cytotoxicity, dimer versus monomer": {
       "decision": "none",
       "evidence": "however, the difference in cytotoxicity between CAR1 dimer and monomer was not statistically significant  (p = 0.6786"
     },
     "Cytotoxicity with L-ICON (ADCC) against MDA-MB-231 cells": {
-      "decision": "none",
-      "evidence": "(CAR1-NK monomer ADCC and dimer ADCC vs. control:  34.5 pm 12.4%  and  49.6 pm 10.0% ,  p = 0.000987  and 0.000047, respectively)"
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Cytotoxicity with L-ICON (ADCC) against MDA-MB-231 cells” from the available article text."
     },
     "Cytotoxicity without L-ICON against 4T1 cells": {
-      "decision": "none",
-      "evidence": "(monomer and dimer vs. control:  30.3 pm 4.6%  and  25.6 pm 9.0% ,  p = 0.000045  and 0.001879, respectively)"
+      "decision": "unsure",
+      "note": "I could not verify how the authors measured “Cytotoxicity without L-ICON against 4T1 cells” from the available article text."
     },
     "Tumour volume at start of treatment": {
       "decision": "none",
-      "evidence": "tumor volume (mean ± SEM) of 440 ± 99 mm^3 in control group, 520 ± 44 mm^3 in the NK-CAR1 dimer group and 605 ± 139 mm^3 in the NK-CAR1 monomer group (four mice per group)"
+      "evidence": "NK-CAR1 monomer, NK-CAR1 dimer or control NK92MI/fCD16 cells on day 0 (four mice per group)."
     },
     "Tumour weight at sacrifice": {
       "decision": "none",

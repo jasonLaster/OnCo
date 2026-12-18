@@ -5,22 +5,22 @@
     "60 Gy": {
       "decision": "not-an-arm",
       "note": "Each label is a margin of the two-by-two design.",
-      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+      "evidence": "60 Gy (n=217)* 74 Gy (n=207) Cetuximab (n=237)* No cetuximab (n=228)"
     },
     "74 Gy": {
       "decision": "not-an-arm",
       "note": "Each label is a margin of the two-by-two design.",
-      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+      "evidence": "60 Gy (n=217)* 74 Gy (n=207) Cetuximab (n=237)* No cetuximab (n=228)"
     },
     "Cetuximab": {
       "decision": "not-an-arm",
       "note": "Each label is a margin of the two-by-two design.",
-      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+      "evidence": "60 Gy (n=217)* 74 Gy (n=207) Cetuximab (n=237)* No cetuximab (n=228)"
     },
     "No cetuximab": {
       "decision": "not-an-arm",
       "note": "Each label is a margin of the two-by-two design.",
-      "evidence": "| 60 Gy (n=217)* | 74 Gy (n=207) | Cetuximab (n=237)* | No cetuximab (n=228)"
+      "evidence": "60 Gy (n=217)* 74 Gy (n=207) Cetuximab (n=237)* No cetuximab (n=228)"
     },
     "60 Gy plus cetuximab": {
       "decision": "arm",
@@ -49,57 +49,52 @@
     "Zubrod performance status 1": {
       "decision": "characteristic",
       "characteristic": "performance-status",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nZubrod PS 0 (RL) vs. 1 151/240 106/167 1.14 (0.89, 1.47) 0.3045"
+      "evidence": "Eligibility criteria included having stage IIIA or IIIB non-small-cell lung cancer, no previous invasive cancer during the previous 3 years, Zubrod performance status score of 0–1, less than 10% weight loss (in the month before study entry), and pulmonary function (before or after bronchodilation) of 1·2 L per s or higher."
     },
     "Zubrod performance status 0": {
       "decision": "characteristic",
       "characteristic": "performance-status",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nZubrod PS 0 (RL) vs. 1 151/240 106/167 1.14 (0.89, 1.47) 0.3045"
+      "evidence": "Eligibility criteria included having stage IIIA or IIIB non-small-cell lung cancer, no previous invasive cancer during the previous 3 years, Zubrod performance status score of 0–1, less than 10% weight loss (in the month before study entry), and pulmonary function (before or after bronchodilation) of 1·2 L per s or higher."
     },
     "PET staging performed": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nPET Staging No (RL) vs. Yes 30/39 227/368 0.77 (0.52, 1.13) 0.1766"
+      "evidence": "pretreatment PET scan (standardised uptake value >3)"
     },
     "PET staging not performed": {
       "decision": "characteristic",
       "characteristic": "other",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nPET Staging No (RL) vs. Yes 30/39 227/368 0.77 (0.52, 1.13) 0.1766"
+      "evidence": "pretreatment PET scan (standardised uptake value >3)"
     },
     "Female": {
-      "decision": "characteristic",
-      "characteristic": "sex",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nGender Male (RL) vs. Female 153/240 104/167 0.97 (0.74, 1.26) 0.7975"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Female” from the available article text."
     },
     "Male": {
-      "decision": "characteristic",
-      "characteristic": "sex",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nGender Male (RL) vs. Female 153/240 104/167 0.97 (0.74, 1.26) 0.7975"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Male” from the available article text."
     },
     "Squamous histology": {
       "decision": "characteristic",
       "characteristic": "histology",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHistology Non-squamous (RL) vs. Squamous 146/228 111/179 1.01 (0.78, 1.31) 0.9380"
+      "evidence": "Tumour histology was classified as squamous cell, adenocarcinoma, large-cell carcinoma, or non-small-cell lung cancer not otherwise specified."
     },
     "Nonsquamous histology": {
       "decision": "characteristic",
       "characteristic": "histology",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nHistology Non-squamous (RL) vs. Squamous 146/228 111/179 1.01 (0.78, 1.31) 0.9380"
+      "evidence": "Tumour histology was classified as squamous cell, adenocarcinoma, large-cell carcinoma, or non-small-cell lung cancer not otherwise specified."
     },
     "Former heavy or current smoker": {
-      "decision": "characteristic",
-      "characteristic": "other",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nFormer heavy/current smoker vs. 206/328 1.14 (0.80, 1.63) 0.4617"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Former heavy or current smoker” from the available article text."
     },
     "Nonsmoker or former light smoker": {
-      "decision": "characteristic",
-      "characteristic": "other",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nFormer heavy/current smoker vs. 206/328 1.14 (0.80, 1.63) 0.4617"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Nonsmoker or former light smoker” from the available article text."
     },
     "Unknown smoking history": {
-      "decision": "characteristic",
-      "characteristic": "other",
-      "evidence": "RT Endpoint: Multivariate Cox Model of Overall Survival\n(n=407)\nDead/Total Dead/Total\nCovariate Comparison RL Group 2 HR (95% CI) p-value*\nSmoking History Non-smoker/former light smoker 39/60 -- --\n(RL) vs.\nUnknown 12/19 1.44 (0.74, 2.80) 0.2776"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Unknown smoking history” from the available article text."
     }
   },
   "endpoints": {

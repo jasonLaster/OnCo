@@ -5,13 +5,13 @@
     "path_MLH1 female carriers": {
       "decision": "characteristic",
       "characteristic": "biomarker",
-      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "evidence": "path_MLH1 path_MSH2 path_MSH6 path_PMS2 ICD-9 Organ Age Females Males Females Males Females Males Both",
       "biomarker": "path_MLH1"
     },
     "path_MLH1 male carriers": {
       "decision": "characteristic",
       "characteristic": "biomarker",
-      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "evidence": "path_MLH1 path_MSH2 path_MSH6 path_PMS2 ICD-9 Organ Age Females Males Females Males Females Males Both",
       "biomarker": "path_MLH1"
     },
     "path_MLH1 carriers, both sexes": {
@@ -23,13 +23,13 @@
     "path_MSH2 female carriers": {
       "decision": "characteristic",
       "characteristic": "biomarker",
-      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "evidence": "path_MLH1 path_MSH2 path_MSH6 path_PMS2 ICD-9 Organ Age Females Males Females Males Females Males Both",
       "biomarker": "path_MSH2"
     },
     "path_MSH2 male carriers": {
       "decision": "characteristic",
       "characteristic": "biomarker",
-      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "evidence": "path_MLH1 path_MSH2 path_MSH6 path_PMS2 ICD-9 Organ Age Females Males Females Males Females Males Both",
       "biomarker": "path_MSH2"
     },
     "path_MSH2 carriers, both sexes": {
@@ -41,13 +41,13 @@
     "path_MSH6 female carriers": {
       "decision": "characteristic",
       "characteristic": "biomarker",
-      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "evidence": "path_MLH1 path_MSH2 path_MSH6 path_PMS2 ICD-9 Organ Age Females Males Females Males Females Males Both",
       "biomarker": "path_MSH6"
     },
     "path_MSH6 male carriers": {
       "decision": "characteristic",
       "characteristic": "biomarker",
-      "evidence": "path_MLH1 |  | path_MSH2 |  | path_MSH6 |  | path_PMS2 ⏎ ICD-9 | Organ | Age | Females | Males | Females | Males | Females | Males | Both",
+      "evidence": "path_MLH1 path_MSH2 path_MSH6 path_PMS2 ICD-9 Organ Age Females Males Females Males Females Males Both",
       "biomarker": "path_MSH6"
     },
     "path_MSH6 carriers, both sexes": {
@@ -80,9 +80,8 @@
       "evidence": "cohort of 3527 path_MMR carriers newly recruited to PLSD"
     },
     "Earlier cohort": {
-      "decision": "characteristic",
-      "characteristic": "other",
-      "evidence": "the original PLSD cohort"
+      "decision": "unsure",
+      "note": "I could not confirm how the authors defined the group “Earlier cohort” from the available article text."
     },
     "Male carriers": {
       "decision": "characteristic",
@@ -226,7 +225,7 @@
     "First colorectal cancer, validation cohort": {
       "decision": "canonical",
       "canonical": "cancer-incidence",
-      "evidence": "Cumulative incidence at age (%(95% CI))"
+      "evidence": "Cumulative incidence at age (% [95% CI])"
     },
     "Cumulative colorectal cancer risk for each mismatch repair gene, validation cohort against the earlier cohort": {
       "decision": "canonical",
@@ -295,7 +294,7 @@
     "First colorectal cancer, earlier cohort, corrected figures": {
       "decision": "canonical",
       "canonical": "cancer-incidence",
-      "evidence": "Cumulative incidence at age (%(95% CI))"
+      "evidence": "Cumulative incidence at age (% [95% CI])"
     },
     "Annual incidence of first colon cancer, attained age 25 to 29 years": {
       "decision": "canonical",

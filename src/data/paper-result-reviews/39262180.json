@@ -4,22 +4,22 @@
   "groups": {
     "SUVmax 4": {
       "decision": "not-an-arm",
-      "evidence": "Predicted BRFS up to 36 months after RP according to pre-surgical parameter model at three levels of PSMA PET",
+      "evidence": "Predicted BRFS up to 36 months after RP according to pre‐surgical parameter model at three levels of PSMA PET",
       "note": "This is a model input for a predicted curve."
     },
     "SUVmax 16": {
       "decision": "not-an-arm",
-      "evidence": "Predicted BRFS up to 36 months after RP according to pre-surgical parameter model at three levels of PSMA PET",
+      "evidence": "Predicted BRFS up to 36 months after RP according to pre‐surgical parameter model at three levels of PSMA PET",
       "note": "This is a model input for a predicted curve."
     },
     "Model with SUVmax": {
       "decision": "not-an-arm",
-      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001). The predicted BRFS at various levels of PSA, biopsy grade and SUVmax were plotted as a function of time (Fig. 1) and at 1‐ and 3‐years after RP (Fig. S1). Considerable differences in 3‐year survival estimates were noted as SUVmax increased. As an example, for a patient aged 65 years, with a PSA level of 8 ng/mL, PI‐RADS 4 or 5 and biopsy Gleason score ≥4 + 5, the predicted BRFS rate at 1 ye",
+      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001)",
       "note": "This label is a model specification."
     },
     "Model without SUVmax": {
       "decision": "not-an-arm",
-      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001). The predicted BRFS at various levels of PSA, biopsy grade and SUVmax were plotted as a function of time (Fig. 1) and at 1‐ and 3‐years after RP (Fig. S1). Considerable differences in 3‐year survival estimates were noted as SUVmax increased. As an example, for a patient aged 65 years, with a PSA level of 8 ng/mL, PI‐RADS 4 or 5 and biopsy Gleason score ≥4 + 5, the predicted BRFS rate at 1 ye",
+      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001)",
       "note": "This label is a model specification."
     },
     "Brisbane model development cohort": {
@@ -36,11 +36,11 @@
   "endpoints": {
     "Presurgical recurrence model with versus without intraprostatic SUVmax": {
       "decision": "none",
-      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001). The predicted BRFS at various levels of PSA, biopsy grade and SUVmax were plotted as a function of time (Fig. 1) and at 1‐ and 3‐years after RP (Fig. S1). Considerable differences in 3‐year survival estimates were noted as SUVmax increased. As an example, for a patient aged 65 years, with a PSA level of 8 ng/mL, PI‐RADS 4 or 5 and biopsy Gleason score ≥4 + 5, the predicted BRFS rate at 1 ye"
+      "evidence": "In the models incorporating pre‐surgical variables, inclusion of SUVmax improved the AIC (2639 vs 2650) and was statistically significantly different to a model without this parameter (P < 0.001)"
     },
     "Postsurgical recurrence model with versus without intraprostatic SUVmax": {
       "decision": "none",
-      "evidence": "For models with post‐surgical variables, the value of including SUVmax was less certain with AIC marginally superior (2527 vs 2530) though the models with and without SUVmax were still significantly different (P = 0.019). Plots of the predicted survival curves showed appreciable differences according to magnitude of SUVmax for surgical margin negative disease (Fig. 2). For example, a patient aged 65 years with a PSA level of 8 ng/mL, pT3a, Gleason score ≥4 + 5 disease with negative surgical margins, the predicted 3‐year BRFS proportion varied from 76% if the SUVmax was 4 to 61% if th"
+      "evidence": "For models with post‐surgical variables, the value of including SUVmax was less certain with AIC marginally superior (2527 vs 2530) though the models with and without SUVmax were still significantly different (P = 0.019)"
     },
     "Follow-up among patients without an event": {
       "decision": "none",
@@ -48,23 +48,23 @@
     },
     "Age at PSMA PET": {
       "decision": "none",
-      "evidence": "Age at PSMA, years | 66 (61 – 70) | 68 (64 – 73) | <0.001"
+      "evidence": "Age at PSMA, years, median (IQR) 66 (61–70) PSA level, ng/mL, median (IQR) 6.0 (4.3–8.3) SUVmax, median (IQR) 5.6 (3.9–8.7)"
     },
     "Baseline PSA": {
       "decision": "none",
-      "evidence": "PSA, ng/ml | 6.0 (4.3 – 8.3) | 9.7 (6.8 – 17.8) | <0.001"
+      "evidence": "Age at PSMA, years, median (IQR) 66 (61–70) PSA level, ng/mL, median (IQR) 6.0 (4.3–8.3) SUVmax, median (IQR) 5.6 (3.9–8.7)"
     },
     "Intraprostatic SUVmax": {
       "decision": "none",
-      "evidence": "SUVmax | 5.6 (3.9 – 8.7) | 8.1 (5.5 – 14.2) | <0.001"
+      "evidence": "Age at PSMA, years, median (IQR) 66 (61–70) PSA level, ng/mL, median (IQR) 6.0 (4.3–8.3) SUVmax, median (IQR) 5.6 (3.9–8.7)"
     },
     "Positive surgical margins": {
       "decision": "none",
-      "evidence": "Margins | Negative | Positive | missing |  | 679 (80) | 167 (20) | 0 |  | 294 (63) | 165 (36) | 5 (1.1) |  | <0.001"
+      "evidence": "Margins, n (%) Negative 679 (80) Positive 167 (20) Missing 0"
     },
     "Missing surgical margin data": {
       "decision": "none",
-      "evidence": "Margins | Negative | Positive | missing |  | 679 (80) | 167 (20) | 0 |  | 294 (63) | 165 (36) | 5 (1.1) |  | <0.001"
+      "evidence": "Margins, n (%) Negative 679 (80) Positive 167 (20) Missing 0"
     }
   }
 }

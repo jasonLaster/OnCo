@@ -37,6 +37,64 @@
       "record": "article",
       "arm": "SABR MDT alone",
       "evidence": "Random assignment was nonblinded 1:1 to Ra223 plus SABR MDT or SABR MDT alone."
+    },
+    "Higher No. of lesions": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Lower No. of lesions": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Higher No. of bone lesions": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Lower No. of bone lesions": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Higher Baseline PSA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Baseline PSA"
+    },
+    "Lower Baseline PSA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Baseline PSA"
+    },
+    "Higher Grade group": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Lower Grade group": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Higher PSADT": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA doubling time"
+    },
+    "Lower PSADT": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PSA doubling time"
+    },
+    "High unique productive rearrangement count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Unique productive rearrangement count"
+    },
+    "Low unique productive rearrangement count": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Unique productive rearrangement count"
+    },
+    "ORIOLE observation": {
+      "decision": "characteristic",
+      "characteristic": "other"
     }
   },
   "endpoints": {
@@ -98,6 +156,521 @@
     "Bone progression-free survival": {
       "decision": "none",
       "evidence": "Bone PFS (probability)\nSABR; Ra223 + SABR\nP = .63"
+    },
+    "Treatment-related Abdominal pain (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Abdominal pain 1 0 1 0 0 0"
+    },
+    "Treatment-related Abdominal pain (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Abdominal pain 1 0 1 0 0 0"
+    },
+    "Treatment-related Abdominal pain (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Abdominal pain 1 0 1 0 0 0"
+    },
+    "Treatment-related Anemia (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia 6 0 6 16 0 16"
+    },
+    "Treatment-related Anemia (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia 6 0 6 16 0 16"
+    },
+    "Treatment-related Anemia (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia 6 0 6 16 0 16"
+    },
+    "Treatment-related Anorexia (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anorexia 1 0 1 3 0 3"
+    },
+    "Treatment-related Anorexia (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anorexia 1 0 1 3 0 3"
+    },
+    "Treatment-related Anorexia (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anorexia 1 0 1 3 0 3"
+    },
+    "Treatment-related Bloating (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bloating 1 0 1 0 0 0"
+    },
+    "Treatment-related Bloating (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bloating 1 0 1 0 0 0"
+    },
+    "Treatment-related Bloating (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bloating 1 0 1 0 0 0"
+    },
+    "Treatment-related Blood in stool (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood in stool 1 0 1 0 0 0"
+    },
+    "Treatment-related Blood in stool (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood in stool 1 0 1 0 0 0"
+    },
+    "Treatment-related Blood in stool (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood in stool 1 0 1 0 0 0"
+    },
+    "Treatment-related Constipation (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation 4 0 4 2 0 2"
+    },
+    "Treatment-related Constipation (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation 4 0 4 2 0 2"
+    },
+    "Treatment-related Constipation (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation 4 0 4 2 0 2"
+    },
+    "Treatment-related Diarrhea (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea 2 0 2 8 0 8"
+    },
+    "Treatment-related Diarrhea (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea 2 0 2 8 0 8"
+    },
+    "Treatment-related Diarrhea (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea 2 0 2 8 0 8"
+    },
+    "Treatment-related Esophagitis (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Esophagitis 1 0 1 0 0 0"
+    },
+    "Treatment-related Esophagitis (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Esophagitis 1 0 1 0 0 0"
+    },
+    "Treatment-related Esophagitis (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Esophagitis 1 0 1 0 0 0"
+    },
+    "Treatment-related Fatigue (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue 6 1 7 13 0 13"
+    },
+    "Treatment-related Fatigue (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue 6 1 7 13 0 13"
+    },
+    "Treatment-related Fatigue (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue 6 1 7 13 0 13"
+    },
+    "Treatment-related Fracture (L ischium—nondisplaced) (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fracture (L ischium—nondisplaced) 1 0 1 0 0 0"
+    },
+    "Treatment-related Fracture (L ischium—nondisplaced) (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fracture (L ischium—nondisplaced) 1 0 1 0 0 0"
+    },
+    "Treatment-related Fracture (L ischium—nondisplaced) (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fracture (L ischium—nondisplaced) 1 0 1 0 0 0"
+    },
+    "Treatment-related Insomnia (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Insomnia 1 1 2 0 0 0"
+    },
+    "Treatment-related Insomnia (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Insomnia 1 1 2 0 0 0"
+    },
+    "Treatment-related Insomnia (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Insomnia 1 1 2 0 0 0"
+    },
+    "Treatment-related Lymphocyte count decreased (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphocyte count decreased 8 1 9 19 4 23"
+    },
+    "Treatment-related Lymphocyte count decreased (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphocyte count decreased 8 1 9 19 4 23"
+    },
+    "Treatment-related Musculoskeletal pain (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Musculoskeletal pain 7 0 7 4 1 5"
+    },
+    "Treatment-related Musculoskeletal pain (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Musculoskeletal pain 7 0 7 4 1 5"
+    },
+    "Treatment-related Musculoskeletal pain (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Musculoskeletal pain 7 0 7 4 1 5"
+    },
+    "Treatment-related Nausea (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea 1 0 1 5 0 5"
+    },
+    "Treatment-related Nausea (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea 1 0 1 5 0 5"
+    },
+    "Treatment-related Nausea (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea 1 0 1 5 0 5"
+    },
+    "Treatment-related Neck pain (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neck pain 1 0 1 0 0 0"
+    },
+    "Treatment-related Neck pain (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neck pain 1 0 1 0 0 0"
+    },
+    "Treatment-related Neck pain (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neck pain 1 0 1 0 0 0"
+    },
+    "Treatment-related Urinary frequency (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary frequency 2 0 2 1 0 1"
+    },
+    "Treatment-related Urinary frequency (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary frequency 2 0 2 1 0 1"
+    },
+    "Treatment-related Urinary frequency (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary frequency 2 0 2 1 0 1"
+    },
+    "Treatment-related Urinary incontinence (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary incontinence 1 0 1 1 0 1"
+    },
+    "Treatment-related Urinary incontinence (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary incontinence 1 0 1 1 0 1"
+    },
+    "Treatment-related Urinary incontinence (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary incontinence 1 0 1 1 0 1"
+    },
+    "Treatment-related Weight loss (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight loss 2 0 2 1 0 1"
+    },
+    "Treatment-related Weight loss (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight loss 2 0 2 1 0 1"
+    },
+    "Treatment-related Weight loss (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight loss 2 0 2 1 0 1"
+    },
+    "Treatment-related Anxiety (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anxiety 0 0 0 2 0 2"
+    },
+    "Treatment-related Anxiety (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anxiety 0 0 0 2 0 2"
+    },
+    "Treatment-related Anxiety (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anxiety 0 0 0 2 0 2"
+    },
+    "Treatment-related Bruising (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bruising 0 0 0 1 0 1"
+    },
+    "Treatment-related Bruising (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bruising 0 0 0 1 0 1"
+    },
+    "Treatment-related Bruising (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bruising 0 0 0 1 0 1"
+    },
+    "Treatment-related Decreased appetite (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite 0 0 0 1 0 1"
+    },
+    "Treatment-related Decreased appetite (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite 0 0 0 1 0 1"
+    },
+    "Treatment-related Decreased appetite (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite 0 0 0 1 0 1"
+    },
+    "Treatment-related Dehydration (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dehydration 0 0 0 1 0 1"
+    },
+    "Treatment-related Dehydration (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dehydration 0 0 0 1 0 1"
+    },
+    "Treatment-related Dehydration (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dehydration 0 0 0 1 0 1"
+    },
+    "Treatment-related Dysgeusia (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dysgeusia 0 0 0 1 0 1"
+    },
+    "Treatment-related Dysgeusia (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dysgeusia 0 0 0 1 0 1"
+    },
+    "Treatment-related Dysgeusia (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dysgeusia 0 0 0 1 0 1"
+    },
+    "Treatment-related Erectile dysfunction (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Erectile dysfunction 0 0 0 1 0 1"
+    },
+    "Treatment-related Erectile dysfunction (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Erectile dysfunction 0 0 0 1 0 1"
+    },
+    "Treatment-related Erectile dysfunction (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Erectile dysfunction 0 0 0 1 0 1"
+    },
+    "Treatment-related Generalized muscle weakness (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Generalized muscle weakness 0 0 0 1 0 1"
+    },
+    "Treatment-related Generalized muscle weakness (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Generalized muscle weakness 0 0 0 1 0 1"
+    },
+    "Treatment-related Generalized muscle weakness (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Generalized muscle weakness 0 0 0 1 0 1"
+    },
+    "Treatment-related Hemorrhoids (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemorrhoids 0 0 0 1 0 1"
+    },
+    "Treatment-related Hemorrhoids (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemorrhoids 0 0 0 1 0 1"
+    },
+    "Treatment-related Hemorrhoids (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemorrhoids 0 0 0 1 0 1"
+    },
+    "Treatment-related Hyperkalemia (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyperkalemia 0 0 0 1 0 1"
+    },
+    "Treatment-related Hyperkalemia (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyperkalemia 0 0 0 1 0 1"
+    },
+    "Treatment-related Hyperkalemia (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyperkalemia 0 0 0 1 0 1"
+    },
+    "Treatment-related Loose bowel movement (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Loose bowel movement 0 0 0 1 0 1"
+    },
+    "Treatment-related Loose bowel movement (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Loose bowel movement 0 0 0 1 0 1"
+    },
+    "Treatment-related Loose bowel movement (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Loose bowel movement 0 0 0 1 0 1"
+    },
+    "Treatment-related Compression fracture T-12 (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Compression fracture T-12 0 0 0 1 0 1"
+    },
+    "Treatment-related Compression fracture T-12 (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Compression fracture T-12 0 0 0 1 0 1"
+    },
+    "Treatment-related Compression fracture T-12 (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Compression fracture T-12 0 0 0 1 0 1"
+    },
+    "Treatment-related Neutrophil count decreased (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutrophil count decreased 0 0 0 4 0 4"
+    },
+    "Treatment-related Neutrophil count decreased (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutrophil count decreased 0 0 0 4 0 4"
+    },
+    "Treatment-related Neutrophil count decreased (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutrophil count decreased 0 0 0 4 0 4"
+    },
+    "Treatment-related Platelet count decreased (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count decreased 0 0 0 9 0 9"
+    },
+    "Treatment-related Platelet count decreased (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count decreased 0 0 0 9 0 9"
+    },
+    "Treatment-related Platelet count decreased (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count decreased 0 0 0 9 0 9"
+    },
+    "Treatment-related Urinary urgency (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary urgency 0 0 0 1 0 1"
+    },
+    "Treatment-related Urinary urgency (grade 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary urgency 0 0 0 1 0 1"
+    },
+    "Treatment-related Urinary urgency (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Urinary urgency 0 0 0 1 0 1"
+    },
+    "Worst treatment-related adverse event (grade 1 to 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any adverse eventa 19 2 21 22 5 27"
+    },
+    "Any treatment-related adverse event (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any adverse eventa 19 2 21 22 5 27"
+    },
+    "Completion of six radium cycles": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Eighty-seven percent (26 of 30) of patients in the Ra223 plus SABR MDT arm received the full six planned cycles of Ra223, and four discontinued Ra223 because of disease progression."
+    },
+    "Composite progression-free survival by No. of lesions": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Progression was defined as a ≥25% increase in PSA from nadir (and absolute increase ≥2 ng/mL), requiring confirmation ≥4 weeks later; radiologic progression (on CT/magnetic resonance imaging [MRI] scan: ≥20% enlargement in sum diameter of soft tissue target lesions [RECIST 1.1 criteria] or on bone scan: ≥one new bone lesions); symptomatic progression (worsening disease-related symptoms or new cancer-related complications); and initiation of ADT or death because of any cause."
+    },
+    "Composite progression-free survival by No. of bone lesions": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Progression was defined as a ≥25% increase in PSA from nadir (and absolute increase ≥2 ng/mL), requiring confirmation ≥4 weeks later; radiologic progression (on CT/magnetic resonance imaging [MRI] scan: ≥20% enlargement in sum diameter of soft tissue target lesions [RECIST 1.1 criteria] or on bone scan: ≥one new bone lesions); symptomatic progression (worsening disease-related symptoms or new cancer-related complications); and initiation of ADT or death because of any cause."
+    },
+    "Composite progression-free survival by Baseline PSA": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Progression was defined as a ≥25% increase in PSA from nadir (and absolute increase ≥2 ng/mL), requiring confirmation ≥4 weeks later; radiologic progression (on CT/magnetic resonance imaging [MRI] scan: ≥20% enlargement in sum diameter of soft tissue target lesions [RECIST 1.1 criteria] or on bone scan: ≥one new bone lesions); symptomatic progression (worsening disease-related symptoms or new cancer-related complications); and initiation of ADT or death because of any cause."
+    },
+    "Composite progression-free survival by Grade group": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Progression was defined as a ≥25% increase in PSA from nadir (and absolute increase ≥2 ng/mL), requiring confirmation ≥4 weeks later; radiologic progression (on CT/magnetic resonance imaging [MRI] scan: ≥20% enlargement in sum diameter of soft tissue target lesions [RECIST 1.1 criteria] or on bone scan: ≥one new bone lesions); symptomatic progression (worsening disease-related symptoms or new cancer-related complications); and initiation of ADT or death because of any cause."
+    },
+    "Composite progression-free survival by PSADT": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Progression was defined as a ≥25% increase in PSA from nadir (and absolute increase ≥2 ng/mL), requiring confirmation ≥4 weeks later; radiologic progression (on CT/magnetic resonance imaging [MRI] scan: ≥20% enlargement in sum diameter of soft tissue target lesions [RECIST 1.1 criteria] or on bone scan: ≥one new bone lesions); symptomatic progression (worsening disease-related symptoms or new cancer-related complications); and initiation of ADT or death because of any cause."
     }
   }
 }

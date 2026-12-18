@@ -1,0 +1,30 @@
+{
+  "pmid": "21282539",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "RT",
+      "evidence": "Random assignment was between RT and one infusion of carboplatin dosed at 7 × (glomerular filtration rate + 25) on the basis of EDTA (n = 357) and 90% of this dose if determined on the basis of creatinine clearance (n = 202)."
+    },
+    "Single-dose carboplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "one infusion of carboplatin",
+      "evidence": "Random assignment was between RT and one infusion of carboplatin dosed at 7 × (glomerular filtration rate + 25) on the basis of EDTA (n = 357) and 90% of this dose if determined on the basis of creatinine clearance (n = 202)."
+    }
+  },
+  "endpoints": {
+    "Relapse-free rate": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "RFRs at 5 years were 94.7% for carboplatin and 96.0% for RT (RT-C 90% CI, 0.7% to 3.5%; HR, 1.25; 90% CI, 0.83 to 1.89)."
+    },
+    "New germ cell tumour in the other testicle": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "There was a clear reduction in the rate of contralateral GCTs (carboplatin, n = 2; RT, n = 15; HR, 0.22; 95% CI, 0.05 to 0.95; P = .03)"
+    }
+  }
+}

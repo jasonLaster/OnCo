@@ -1,0 +1,54 @@
+{
+  "pmid": "32421183",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Polyp with size assessment": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No polyp": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "<6 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "6 to <10 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "≥10 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Initially below 6 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Initially 6 to below 10 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Gallbladder cancer diagnosis": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "A total of 19 of 35 856 adults in the GP cohort were subsequently diagnosed with GBC, including 3 (15.8%) in situ, for an overall rate of 11.3 (95% CI, 6.2-16.3) per 100 000 person-years, increasing with polyp size, from 1.3 (95% CI, 0-4.0) with initial size of less than 6 mm (n = 17 531) to 128.2 (95% CI, 39.4-217.0) with initial size of 10 mm or larger (n = 2055). The unadjusted overall crude proportion of GBC for adults with any GP was 0.053%, similar to that for adults without GP (ie, 0.054%; 316 of 586 357; P = .94)."
+    },
+    "Unadjusted gallbladder cancer incidence by initial size": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Table 2. Unadjusted Rates of Gallbladder Cancer in Patients With Previously Identified Gallbladder Polyp Initial polyp size Rate per 100 000 person-years by length of follow-up All (N = 35 856) >1 y (n = 31 709) >2 y (n = 26 674) >3 y (n = 22 506) >4 y (n = 18 836) >5 y (n = 15 720) <6 mm 1.3 0 0 0 0 0 6 to <10 mm 8.7 4.5 4.8 5.2 5.8 6.6 ≥10 mm 128.2 33.4 35.5 38.4 0 0 Qualitative 12.3 4.7 4.8 3.3 3.4 1.8 Any 11.3 3.6 3.8 3.4 2.2 1.6"
+    },
+    "Polyp growth of at least 2 mm": {
+      "decision": "none"
+    },
+    "Gallbladder cancer after growth to at least 10 mm": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Importantly, this growth did not appear to be associated with future GBC; none of the 507 patients with smaller polyps that grew to 10 mm or larger were subsequently diagnosed with cancer, despite 1549 person-years of follow-up."
+    }
+  }
+}

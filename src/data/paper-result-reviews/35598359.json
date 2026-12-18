@@ -45,6 +45,20 @@
       "characteristic": "biomarker",
       "biomarker": "BRCA1 or BRCA2 alteration",
       "evidence": "among 42 patients in the olaparib arm identified with either a germline BRCA1 or BRCA2 alteration, 26% of these patients had grade ≥3 anaemia. For the 33 patients in the olaparib arm identified with a somatic BRCA1 or BRCA2 alteration, 18% had grade ≥3 anaemia."
+    },
+    "Olaparib": {
+      "decision": "same-as",
+      "sameAs": "Olaparib 300 mg twice daily",
+      "evidence": "Patients were randomized (2:1) to olaparib tablets (300 mg bid) or control (enzalutamide or abiraterone) until disease progression or unacceptable toxicity."
+    },
+    "Physician’s choice of enzalutamide or abiraterone": {
+      "decision": "same-as",
+      "sameAs": "Control (enzalutamide or abiraterone)",
+      "evidence": "Patients were randomized (2:1) to olaparib tablets (300 mg bid) or control (enzalutamide or abiraterone) until disease progression or unacceptable toxicity."
+    },
+    "At least 10 bone lesions": {
+      "decision": "characteristic",
+      "characteristic": "other"
     }
   },
   "endpoints": {
@@ -119,6 +133,93 @@
       "decision": "canonical",
       "canonical": "adverse-event-term",
       "evidence": "Nausea in the olaparib group peaked in month 1 (72 patients) and resolved quickly with a substantial drop of 85% by month 2."
+    },
+    "Grade 3 or higher fatigue or asthenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue/asthenia was observed in 42% of all patients in the olaparib group of which 3% were Grade ≥3, and in 33% of all patients in the control, with 5% of patients at Grade ≥3."
+    },
+    "Grade 3 or higher decreased appetite": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite occurred in 31% of all patients in the olaparib group of which 2% were Grade ≥3, and in 19% of all patients in the control, of which 1% were Grade ≥3 (Fig. 1)."
+    },
+    "Grade 3 or higher nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea was observed in 43% of all patients in the olaparib group (2% at Grade ≥3) and 21% of all patients in the control (all at Grade 1 or 2)."
+    },
+    "Time to first fatigue or asthenia": {
+      "decision": "none"
+    },
+    "Duration of first episode of nausea": {
+      "decision": "none"
+    },
+    "Duration of first episode of fatigue or asthenia": {
+      "decision": "none"
+    },
+    "Supportive therapy for anaemia": {
+      "decision": "none"
+    },
+    "Discontinuation for anaemia": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "With regard to AE management, for the patients with anaemia (n = 127) in the olaparib group (n = 256), the most common treatment option was supportive therapy (78/256, 30%), followed by dose interruptions (67/256, 26%) and dose reductions (42/256, 16%). The anaemia was resolved in 50/256 (40%) patients and 20 (8%) discontinued."
+    },
+    "Anaemia managed with a blood transfusion": {
+      "decision": "none"
+    },
+    "Anaemia managed with an erythropoiesis-stimulating agent": {
+      "decision": "none"
+    },
+    "Supportive treatment for nausea": {
+      "decision": "none"
+    },
+    "Resolution of nausea": {
+      "decision": "none"
+    },
+    "Grade 3 or higher anaemia by baseline bone lesion count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of anaemia (all grades and Grade≥3) was similar between the two groups: 51% versus 47% and 22% versus 24%, respectively."
+    },
+    "Dose interruption for anaemia by baseline bone lesion count": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "With regard to treatment management between the two groups (<10 or ≥10), the number of patients with anaemia who had a dose interruption was 28% and 24% and a dose reduction of 18% and 13%, respectively."
+    },
+    "Dose reduction for anaemia by baseline bone lesion count": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "With regard to treatment management between the two groups (<10 or ≥10), the number of patients with anaemia who had a dose interruption was 28% and 24% and a dose reduction of 18% and 13%, respectively."
+    },
+    "Discontinuation for anaemia by baseline bone lesion count": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment was discontinued in 6% of patients in the <10 bone lesions group and 11% in the ≥10 group."
+    },
+    "Fatal leukaemia reported after safety follow-up": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "One patient (0.4%) in the olaparib group reported an event of MDS/AML (reported term: leukaemia) that occurred after the 30-day follow-up period. The patient had received olaparib until Day 478 due to an AE of grade 3 thrombocytopenia and permanently discontinued study treatment on Day 505. The patient did not receive any subsequent therapy for prostate cancer. On Day 558, an SAE of grade 5 leukaemia was reported and the patient died due to this event on the same day. The investigator considered the event of leukaemia to not be causally related to treatment with olaparib."
+    },
+    "Transfusion or other anti-anaemic therapy by venous thromboembolism status": {
+      "decision": "none"
+    },
+    "Grade 3 or higher pulmonary embolism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pulmonary embolism was the thromboembolic event observed most frequently - in 12 (5%) patients in the olaparib group (5 at Grade 1 or 2, 7 at Grade ≥3) and 1 patient (1%) in the control group (Grade ≥3) (Table 1)."
+    },
+    "Discontinuation for any of the four most common adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinuation of olaparib treatment from the four AEs was infrequent (11% of the total patients receiving olaparib) and was highest for anaemia (8% of patients who received olaparib)."
+    },
+    "Treatment interruption among patients with venous thromboembolism": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Venous thromboembolic events occurred in 20 (8%) patients in the olaparib group and four (3%) control patients. Three patients had treatment interruptions due to these events (two in the olaparib group and one control) and one patient in the olaparib group discontinued."
     }
   }
 }

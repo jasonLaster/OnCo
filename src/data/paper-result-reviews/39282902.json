@@ -1,0 +1,30 @@
+{
+  "pmid": "39282902",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Observation": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "observation",
+      "evidence": "In this phase 3 trial, we randomly assigned patients, in a 1:1 ratio, to receive pembrolizumab at a dose of 200 mg every 3 weeks for 1 year or to undergo observation."
+    },
+    "Pembrolizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pembrolizumab",
+      "evidence": "In this phase 3 trial, we randomly assigned patients, in a 1:1 ratio, to receive pembrolizumab at a dose of 200 mg every 3 weeks for 1 year or to undergo observation."
+    }
+  },
+  "endpoints": {
+    "Subsequent treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "A summary of subsequent treatments after a disease-free survival event found that 94/146 patients (64.4%) in the pembrolizumab arm and 110/159 patients (69.2%) in the observation arm reported subsequent treatments."
+    },
+    "Subsequent checkpoint inhibitor": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Of note, 22 patients in the pembrolizumab arm (15.1%) reported subsequent treatment with a checkpoint inhibitor compared with 83 patients (52.2%) in the observation arm (suppl Table 1)."
+    }
+  }
+}

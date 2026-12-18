@@ -1,0 +1,50 @@
+{
+  "pmid": "26794930",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Everolimus": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "everolimus",
+      "evidence": "Patients were randomly assigned (1:1) to receive everolimus (10 mg/day) or sunitinib (50 mg/day; 6-week cycles of 4 weeks with treatment followed by 2 weeks without treatment) administered orally until disease progression or unacceptable toxicity."
+    },
+    "Sunitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "sunitinib",
+      "evidence": "Patients were randomly assigned (1:1) to receive everolimus (10 mg/day) or sunitinib (50 mg/day; 6-week cycles of 4 weeks with treatment followed by 2 weeks without treatment) administered orally until disease progression or unacceptable toxicity."
+    }
+  },
+  "endpoints": {
+    "Overall radiographic response": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "In further descriptive analyses, RECIST 1.1 overall radiographic responses were found in nine (18% [95% CI 7–28]) of 51 evaluable patients who were treated with sunitinib (no patients had a complete response and nine patients had a partial response) and in five (9% [1–16]) of 57 evaluable patients who were treated with everolimus (two patients had a complete response and four patients had a partial response; table 2)."
+    },
+    "Stable disease as best response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Stable disease as the best response was seen in 30 (59%) of 51 patients in the sunitinib group and in 30 (53%) of 57 patients m the everolimus group, whereas progressive disease as best response was seen in ten (20%) patients in the sunitinib group and 13 (23%) patients in the everolimus group."
+    },
+    "Complete or partial response or prolonged stable disease": {
+      "decision": "canonical",
+      "canonical": "cbr",
+      "evidence": "The composite of complete response, partial response, and stable disease lasting at least 24 weeks was seen in 19 (37%) patients in the sunitinib group and nine (16%) patients in the everolimus group (appendix)."
+    },
+    "Grade 3–5 serious adverse events at least possibly related to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Serious adverse events (grade 3–5) that were felt to be at least possibly related to study treatment per protocol were reported in 34 (60%) of everolimus-treated patients and 40 (78%) of sunitinib-treated patients."
+    },
+    "Grade 3 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Among the 51 patients who were treated with sunitinib, 12 (24%) had grade 3 or 4 hypertension, five (10%) patients had grade 3 diarrhoea, four (8%) patients had grade 3 or 4 hand-foot syndrome, and two (4%) patients had grade 3 fatigue. Among the 57 patients who were treated with everolimus, five (9%) patients had grade 3 or 4 pneumonitis, and four (7%) patients had grade 3 fatigue."
+    },
+    "Grade 3 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 anaemia was more common with everolimus (six [11%] of 57 patients treated with everolimus vs one [2%] of 51 patients treated with sunitinib)."
+    }
+  }
+}

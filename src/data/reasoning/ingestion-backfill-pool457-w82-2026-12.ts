@@ -100,7 +100,8 @@ export const pool457 = definePool({
   },
   rules: {
     applicability: () => ({}),
-    kind: () => "effect",
+    // The blood score splits people who all had the same treatment, so its claim is about outlook, not an effect of treatment.
+    kind: (_, c) => c.design.comparatorKind === "none" ? "effect" : "prognosis",
     inference: (_, c) => c.design.comparatorKind === "none" ? "single-arm" : "prognostic-association",
     uncontrolled: {
       when: () => true,

@@ -897,8 +897,7 @@
       "groups": [
         {
           "group": "Metastatic cancer",
-          "percent": 89.5,
-          "denominator": 124
+          "percent": 89.5
         },
         {
           "group": "Controls without cancer",
@@ -911,7 +910,8 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061455/",
         "text": "Based on this interpretation, the cfDNA and WBC sequencing analysis as performed here suggests that 89.5% of cancer patients and 83% of non-cancer controls have evidence of CH in their cfDNA (Fig. 4b).",
         "location": "Results, Characterization of the biological sources of cfDNA variants"
-      }
+      },
+      "missingData": "The article does not print the number of cancer patients behind this percentage. It describes both the 124 evaluable patients and the 114 without hypermutation, and the percentage fits either."
     },
     {
       "id": "31768066-control-matches",
@@ -1371,8 +1371,7 @@
       ],
       "hypothesisTest": {
         "pValue": 9.3e-103,
-        "relation": "equal",
-        "test": "Comparison of proportions"
+        "relation": "equal"
       },
       "source": {
         "section": "full-text",
@@ -1407,8 +1406,7 @@
       ],
       "hypothesisTest": {
         "pValue": 1.7e-13,
-        "relation": "equal",
-        "test": "Comparison of proportions"
+        "relation": "equal"
       },
       "source": {
         "section": "full-text",

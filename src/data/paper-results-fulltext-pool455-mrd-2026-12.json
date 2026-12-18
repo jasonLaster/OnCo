@@ -544,7 +544,6 @@
         "test": "log-rank"
       },
       "direction": "Longer with falling ctDNA at week three",
-      "timeOrigin": "start-of-treatment",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/",
@@ -575,7 +574,6 @@
         "test": "Multivariate log-rank"
       },
       "direction": "Survival differed across the three groups. The authors associated early steroid use with shorter survival.",
-      "timeOrigin": "start-of-treatment",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/",
@@ -605,7 +603,6 @@
         "test": "log-rank"
       },
       "direction": "Longer with falling ctDNA at week three",
-      "timeOrigin": "start-of-treatment",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/",
@@ -636,7 +633,6 @@
         "test": "Multivariate log-rank"
       },
       "direction": "Survival differed across the three groups. The authors associated early steroid use with shorter survival.",
-      "timeOrigin": "start-of-treatment",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/",
@@ -823,6 +819,7 @@
         }
       ],
       "assessment": "Postoperative samples",
+      "missingData": "The authors describe false positives among these samples. The text does not say how many of the six people had a recurrence.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/",
@@ -922,8 +919,8 @@
     {
       "kind": "diagnostic-accuracy",
       "test": "MRD-EDGE single nucleotide variants",
-      "population": "Widman, NovaSeq stage III colorectal cancer, Unmatched stage III colorectal cancer profiles",
-      "referenceStandard": "Control noise distribution from Unmatched stage III colorectal cancer profiles",
+      "population": "Widman, NovaSeq stage III colorectal cancer, cross-patient controls from other people with stage III colorectal cancer",
+      "referenceStandard": "Control noise distribution from the plasma of other people with stage III colorectal cancer",
       "measures": [
         {
           "measure": "specificity",
@@ -942,8 +939,8 @@
     {
       "kind": "diagnostic-accuracy",
       "test": "MRD-EDGE single nucleotide variants",
-      "population": "Widman, NovaSeq stage III colorectal cancer",
-      "referenceStandard": "Matched profiles evaluated against four control distributions",
+      "population": "Widman, NovaSeq stage III colorectal cancer, plasma taken before surgery",
+      "referenceStandard": "Preoperative plasma from people with stage III colorectal cancer, evaluated against four control distributions",
       "measures": [
         {
           "measure": "sensitivity",
@@ -956,6 +953,10 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/",
         "location": "Supplementary Note, fragment-level variability",
         "text": "Therefore, applying the prespecified Z score threshold defined using the NovaSeq stage III CRC cohort provided highly conserved estimates of the sensitivity (100%) and specificity (~95%) when investigated in 4 different control noise distributions."
+      },
+      "context": {
+        "text": "Preoperative stage III colorectal plasma samples (n=15) were used as the true label, and the panel of control plasma samples assessed against all stage III CRC tumor mutation profiles was used as the false label.",
+        "location": "Supplementary Fig. 13"
       }
     }
   ],
@@ -1125,15 +1126,15 @@
     },
     {
       "id": "39164471-crc-dfs",
-      "cohort": "p455-l-crc",
-      "population": "Li, stages I to IV colorectal cancer treated with radical surgery",
+      "cohort": "p455-l-crc-landmark",
+      "population": "Li, stages I to IV colorectal cancer treated with radical surgery, with plasma taken within six weeks of surgery",
       "kind": "relative-effect",
       "endpoint": "Disease-free survival",
       "endpointType": "clinical",
       "groupBasis": "measured-characteristic",
       "measure": "hazard-ratio",
-      "group": "Postoperative ctDNA detected",
-      "referenceGroup": "Postoperative ctDNA undetected",
+      "group": "ctDNA detected within six weeks of surgery",
+      "referenceGroup": "ctDNA undetected within six weeks of surgery",
       "estimate": 39.24,
       "confidenceInterval": {
         "levelPercent": 95,
@@ -1146,7 +1147,7 @@
         "test": "log-rank"
       },
       "timeOrigin": "surgery",
-      "nAnalysed": 32,
+      "nAnalysed": 28,
       "followUp": {
         "statistic": "median",
         "value": 24.13,
@@ -1157,7 +1158,8 @@
           "upper": 36
         }
       },
-      "endpointDefinition": "Disease-free survival by postoperative ctDNA status across available samples",
+      "endpointDefinition": "Disease-free survival by ctDNA status in plasma taken within six weeks of surgery",
+      "missingData": "The sentence that gives the hazard ratio does not say which samples it uses. Figure 4D prints it on the panel for plasma taken within six weeks of surgery. The panel for all samples after surgery prints an infinite hazard ratio. The text gives the number of people with a sample in that window but not the size of each group.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393307/",
@@ -1165,8 +1167,8 @@
         "text": "34.4% (11/32) of patients had ctDNA detected in the post-OP samples (Table EV3). All patients that were ctDNA positive in the post-OP samples relapsed within 3 years after surgery (Fig. 4C,D). The post-OP ctDNA positive patients had shorter disease-free survival (DFS) than ctDNA negative patients [hazard ratio (HR), 39.24, 95% confidence interval (CI): 8.00–192.61; log-rank p < 0.0001] (Fig. 4D)."
       },
       "context": {
-        "text": "Of the 32 patients, 26 had plasma samples collected before surgery and 28 had plasma samples collected at landmark (within six weeks after surgery). There were 7 additional plasma samples collected at time points later than six weeks after surgery (Table EV3). The median follow-up time in this CRC cohort was 24.13 months [interquartile range (IQR): 18.5–36].",
-        "location": "Results"
+        "text": "Of the 32 patients, 26 had plasma samples collected before surgery and 28 had plasma samples collected at landmark (within six weeks after surgery). There were 7 additional plasma samples collected at time points later than six weeks after surgery (Table EV3). The median follow-up time in this CRC cohort was 24.13 months [interquartile range (IQR): 18.5–36]. … (D) Kaplan–Meier disease-free survival (DFS) analysis for CRC surgical patients using blood samples collected at landmark time point (within 6 weeks after surgery) only (left) or longitudinal samples collected overtime (middle), and for ESCC surgical patients using blood samples collected within 1 week after surgery (right).",
+        "location": "Results; Figure 4 caption"
       }
     },
     {

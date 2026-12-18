@@ -173,3 +173,27 @@ Four metrics are flagged against their 7-day medians:
 | 3 | Have the runner sample the sandbox's `/proc/stat` and summed RSS each second, and price jobs from that | Billed over accounted on vitest days | From 1.34 to near 1 |
 | 4 | Measure 8 against 4 vitest workers per 4-core shard for cost and wall time, now that worker memory is known to dominate | Dollars and minutes per shard | Unknown until measured |
 | 5 | Recover verification counts for the rebuilt Pools 433 to 441 from their merged commits, if the commits hold them | Pools with tokens per verified result | 9 pools of Waves 75 to 77 |
+
+## Delta, 18 December 02:45 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $8.87 (16 Dec) | $9.03 (17 Dec); $1.46 by 02:36 on 18 Dec | flat |
+| Modal traced since the last review | $0.58 in 32 minutes | $0.31 in 25 minutes, 11 runs | down |
+| Full-suite runs | 0 | 0 | at target |
+| Failed runs since the last review | 9 failed jobs | 2 runs (an eval history and a bets run) | down |
+| CPU used of requested, 17 Dec | 26% (baseline) | 104% | better |
+| `--check` regressions | 4 | the same 4, explained above | second run in a row |
+| Claim search, fixed questions | 6 of 15 fell back | 6 of 15, and `rcb-any` still added | unchanged |
+| `onco.cc/build-id.txt` | 404 | 404 | unchanged |
+| Ops queue waiting for the store | 198 | 0; the hosted store lists 103 feedback items | delivered |
+| Hosted ledger events | 0 | 0 | unchanged |
+
+**Integration has split.** Since `2b8c32ff9`, `fork/main` has 13 commits that the PR 571 branch lacks and the
+branch has 17 that `main` lacks, and they conflict. Four commits exist on both under different ids. Wave 79 and the
+Explorer landed on `main`; the claim-search, build-id and ops fixes landed on the branch; Wave 78 is on neither. The
+hosted deployment was deployed from `main`, which is why the claim-search fix is not live. Filed as
+`fb-e41c53f64cfb85f0450ebe68` and sent to the coordinator to reconcile. Which branch is canonical waits on the owner.
+
+Closed: the trend tracker (`568e4c295`), the Explorer root-Vitest fix (`be542c725`, on `main` only) and the billing-gap
+item. No new threads were launched.

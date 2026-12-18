@@ -315,3 +315,27 @@ a curve.
 **Biggest open opportunity:** the reasoning evaluation's graph copies, about 1,400 seconds in each of three test
 files, which waits on the owner's choice. Dispatched: the claim index budget to Codex (gpt-6.3-astra), and the
 Explorer build-id file to the Explorer owner.
+
+## Delta, 18 December 05:40 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no new full day; the local day stays over the $10 cap until 08:00 UTC | flat, at the cap |
+| Full-suite runs | 0 | 0 | at target |
+| `--check` regressions | 4 | the same 4 | eighth run; no new traced jobs since 05:10 |
+| `onco.jlast.io/build-id.txt` | index.html | `c22a22786`, text, equal to the `main` tip | fixed by `3ca40af93` |
+| Hosted claim-search fallbacks | 0 of 15 | 2 of 15, then 0 of 15 | flat, within noise |
+| Claim-search wrong filters | 0 | 1 question, 6 of 6 parses | new |
+| Open ops feedback | 3 open, 4 in progress | 3 open, 3 in progress | down |
+
+**The live Explorer names its commit again.** The Explorer owner's build step (`3ca40af93`) writes the build
+commit, and the coordinator's redeploy serves it as plain text. The feedback item for it is closed with that
+commit.
+
+**Claim search puts a wrong endpoint on one fixed question.** "HPV vaccine effectiveness against CIN2+ in Africa"
+parsed with the endpoint `objective-response` on all six gateway answers, and took 8 to 9 seconds against 2 to 4
+for the other questions. A vaccine's protection against precancer is not a tumour response, so the filter narrows
+the reader to the wrong claims. Sent to the owner of the claim-search action.
+
+**Biggest open opportunity:** unchanged, the reasoning evaluation's graph copies, waiting on the owner. No new
+threads were launched; the claim-index thread waits for the 08:00 UTC Modal reset before its one targeted test.

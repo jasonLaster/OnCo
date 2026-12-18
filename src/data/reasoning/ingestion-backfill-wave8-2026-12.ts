@@ -192,8 +192,8 @@ const metastaticTnbc: SliceAddition = {
       id: "mtnbc-keynote-355-asia-safety", kind: "safety", situation: first, intervention: pembrolizumab, outcome: { endpoint: "adverse-event" },
       statement: "Among KEYNOTE-355 patients enrolled in Asia, grade 3 or 4 treatment-related adverse events occurred in 77.9% given pembrolizumab with chemotherapy and 78.7% given placebo with chemotherapy.",
       evidence: [
-        { result: "kn355-asia-grade3-4-trae-2024", direction: "supports", inference: "randomized-comparison", applicability: { clinicalStage: KN355_STAGE + " " + ASIA } },
-        { result: "kn355-asia-immune-mediated-ae-2024", direction: "supports", inference: "rate-description", applicability: { clinicalStage: KN355_STAGE + " " + ASIA },
+        { result: "kn355-asia-grade3-4-trae-2024", direction: "supports", inference: "randomized-comparison", applicability: { clinicalStage: KN355_STAGE, subgroup: ASIA } },
+        { result: "kn355-asia-immune-mediated-ae-2024", direction: "supports", inference: "rate-description", applicability: { clinicalStage: KN355_STAGE, subgroup: ASIA },
           overlapNote: "The same patients, the immune-mediated subset of adverse events." },
       ],
     },

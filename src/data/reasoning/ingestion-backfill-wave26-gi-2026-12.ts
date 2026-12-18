@@ -47,7 +47,7 @@ function claim(data: SliceAddition, { population, endpoint, kind, inference, arm
 }
 
 const imprecise: Notes = { imprecise: "The confidence interval includes no difference between the groups." };
-const exploratory: Notes = { ...imprecise, analysis: "The analysis was exploratory and was not powered to decide anything on its own." };
+const exploratory = { ...imprecise, analysis: "The analysis was exploratory and was not powered to decide anything on its own." } satisfies Notes;
 
 // ---------------------------------------------------------------- FOCUS4-N
 const metastatic = slice();

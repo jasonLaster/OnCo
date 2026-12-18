@@ -55,7 +55,7 @@ metastatic.cohorts.push(
 const { population: bwEligible, ...bwTreatments } = comparisons.breakwater;
 const bwArms: Arms = { ...bwTreatments, comparatorKind: "active" };
 const bw = (spec: Omit<Spec, "situation" | "bound" | "arms">) => claim(metastatic, { situation: breakwater, bound: bwEligible, arms: bwArms, ...spec, limit: spec.limit + " " + firstCut.superseded });
-const firstCut: Notes = { superseded: "A later report of the same trial follows people for longer." };
+const firstCut = { superseded: "A later report of the same trial follows people for longer." } satisfies Notes;
 const openLabelDoses = "Doctors and patients knew the treatment, and people on the combination stayed on treatment longer, which gives more time for side effects to be recorded.";
 
 bw({

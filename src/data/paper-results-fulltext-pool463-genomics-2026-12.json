@@ -1,0 +1,1161 @@
+{
+  "31645765": [
+    {
+      "id": "31645765-actionable",
+      "cohort": "p463-hartwig",
+      "endpoint": "Any potential treatment match",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "In 1,480 patients (62%), at least one predicted candidate ‘actionable’ event was identified (as defined in the Methods, Supplementary Table 9), in line with results from primary tumours32."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of the highest-purity biopsy and matching against the study’s treatment databases",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 62,
+          "denominator": 2399,
+          "numerator": 1480
+        }
+      ]
+    },
+    {
+      "id": "31645765-level-a",
+      "cohort": "p463-hartwig",
+      "endpoint": "Predicted sensitivity to an approved drug without known resistance to that drug",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "Half of the patients with a predicted candidate actionable event (31% of total) contained a biomarker with a predicted sensitivity to a drug at level A (approved anti-cancer drugs) and lacked any known resistance biomarkers for the same drug (Fig. 5a)."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of the highest-purity biopsy and matching against the study’s treatment databases",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 31,
+          "denominator": 2399
+        }
+      ]
+    },
+    {
+      "id": "31645765-on-label",
+      "cohort": "p463-hartwig",
+      "endpoint": "Approved drug matched within its registered indication",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "In 18% of patients, the suggested therapy was a registered indication, whereas in 13% of cases it was outside the labelled indication."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of the highest-purity biopsy and matching against the study’s treatment databases",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 18,
+          "denominator": 2399
+        }
+      ]
+    },
+    {
+      "id": "31645765-off-label",
+      "cohort": "p463-hartwig",
+      "endpoint": "Approved drug matched outside its registered indication",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "In 18% of patients, the suggested therapy was a registered indication, whereas in 13% of cases it was outside the labelled indication."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of the highest-purity biopsy and matching against the study’s treatment databases",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 13,
+          "denominator": 2399
+        }
+      ]
+    },
+    {
+      "id": "31645765-level-b",
+      "cohort": "p463-hartwig",
+      "endpoint": "Experimental therapy as the best match",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "In a further 31% of patients, a level B (experimental therapy) biomarker was identified."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of the highest-purity biopsy and matching against the study’s treatment databases",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 31,
+          "denominator": 2399
+        }
+      ]
+    },
+    {
+      "id": "31645765-msi",
+      "cohort": "p463-hartwig",
+      "endpoint": "Microsatellite instability",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Mutational landscape of metastatic cancer",
+        "text": "Genome-wide analysis of indels at microsatellite loci identified 60 samples with microsatellite instability (MSI) (Supplementary Table 2), which represents 2.5% of all tumours (Extended Data Fig. 4)."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 2.5,
+          "denominator": 2399,
+          "numerator": 60
+        }
+      ]
+    },
+    {
+      "id": "31645765-tmb",
+      "cohort": "p463-hartwig",
+      "endpoint": "Tumour mutational burden above ten mutations per megabase",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "Although various clinical studies based on this parameter are currently emerging, TMB was not yet included in the above actionability analysis. However, when applying this cut-off to all samples in our cohort, 18% of patients would qualify, varying from 0% for patients with mesothelioma, liver and ovarian cancers to more than 50% for patients with lung and skin cancers (Extended Data Fig. 4b)."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 18,
+          "denominator": 2399
+        }
+      ]
+    },
+    {
+      "id": "31645765-germline",
+      "cohort": "p463-hartwig",
+      "endpoint": "Germline variant in a cancer predisposition gene",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Driver mutation catalogue",
+        "text": "The 189 germline variants identified in 29 cancer predisposition genes (present in 7.9% of the cohort) consisted of 8 deletions and 181 point mutations (Fig. 3c, Supplementary Table 6)."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 7.9,
+          "denominator": 2399
+        }
+      ]
+    },
+    {
+      "id": "31645765-driver",
+      "cohort": "p463-hartwig",
+      "endpoint": "At least one candidate somatic driver or germline predisposition variant",
+      "endpointType": "biomarker",
+      "population": "Hartwig patients with metastatic solid tumours, one selected tumour per patient",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Driver mutation catalogue",
+        "text": "In 98.6% of all samples, at least one somatic candidate driver mutation or germline predisposition variant was found."
+      },
+      "context": {
+        "location": "Sample selection for downstream analyses",
+        "text": "Where multiple biopsies exist for a single patient, the highest purity sample was used for downstream analyses (resulting in 2,399 samples)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Hartwig genomic cohort",
+          "percent": 98.6,
+          "denominator": 2399
+        }
+      ]
+    },
+    {
+      "id": "31645765-msi-cns",
+      "cohort": "p463-hartwig",
+      "endpoint": "Microsatellite instability",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, central nervous system (n = 53, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Mutational landscape of metastatic cancer",
+        "text": "The highest rates of MSI were observed in central nervous system (CNS) (9.4%), uterine (9.1%) and prostate (6.1%) tumours. For metastatic colorectal cancer lesions, we found an MSI frequency of only 4.0%"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Central nervous system",
+          "percent": 9.4
+        }
+      ],
+      "subgroup": {
+        "definition": "Central nervous system",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-msi-uterus",
+      "cohort": "p463-hartwig",
+      "endpoint": "Microsatellite instability",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, uterus (n = 44, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Mutational landscape of metastatic cancer",
+        "text": "The highest rates of MSI were observed in central nervous system (CNS) (9.4%), uterine (9.1%) and prostate (6.1%) tumours. For metastatic colorectal cancer lesions, we found an MSI frequency of only 4.0%"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Uterus",
+          "percent": 9.1
+        }
+      ],
+      "subgroup": {
+        "definition": "Uterus",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-msi-prostate",
+      "cohort": "p463-hartwig",
+      "endpoint": "Microsatellite instability",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, prostate (n = 212, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Mutational landscape of metastatic cancer",
+        "text": "The highest rates of MSI were observed in central nervous system (CNS) (9.4%), uterine (9.1%) and prostate (6.1%) tumours. For metastatic colorectal cancer lesions, we found an MSI frequency of only 4.0%"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Prostate",
+          "percent": 6.1
+        }
+      ],
+      "subgroup": {
+        "definition": "Prostate",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-msi-colorectal",
+      "cohort": "p463-hartwig",
+      "endpoint": "Microsatellite instability",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, colon or rectum (n = 372, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Mutational landscape of metastatic cancer",
+        "text": "The highest rates of MSI were observed in central nervous system (CNS) (9.4%), uterine (9.1%) and prostate (6.1%) tumours. For metastatic colorectal cancer lesions, we found an MSI frequency of only 4.0%"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Colon or rectum",
+          "percent": 4
+        }
+      ],
+      "subgroup": {
+        "definition": "Colon or rectum",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-ar",
+      "cohort": "p463-hartwig",
+      "endpoint": "Candidate AR driver mutation",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, prostate (n = 212, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Driver mutation catalogue",
+        "text": "AR and ESR1 in particular are more prevalent, with putative driver mutations in 44% of prostate and 16% of breast cancers, respectively."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Prostate",
+          "percent": 44
+        }
+      ],
+      "subgroup": {
+        "definition": "Prostate",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-esr1",
+      "cohort": "p463-hartwig",
+      "endpoint": "Candidate ESR1 driver mutation",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, breast (n = 478, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Driver mutation catalogue",
+        "text": "AR and ESR1 in particular are more prevalent, with putative driver mutations in 44% of prostate and 16% of breast cancers, respectively."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Breast",
+          "percent": 16
+        }
+      ],
+      "subgroup": {
+        "definition": "Breast",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-cdx2",
+      "cohort": "p463-hartwig",
+      "endpoint": "CDX2 amplification",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, colon or rectum (n = 372, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Significantly mutated genes",
+        "text": "CDX2, previously identified as an amplified lineage-survival oncogene in colorectal cancer30, is also highly amplified in our cohort with 20 out of 22 amplified samples found in colorectal cancer, representing 5.4% of all colorectal samples."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Colon or rectum",
+          "percent": 5.4,
+          "numerator": 20
+        }
+      ],
+      "subgroup": {
+        "definition": "Colon or rectum",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-fusion",
+      "cohort": "p463-hartwig",
+      "endpoint": "TMPRSS2–ERG fusion",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, prostate (n = 212, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Driver mutation catalogue",
+        "text": "In total, 76 out of the 89 ERG fusions were TMPRSS2–ERG and affected 36% of all prostate cancer samples in the cohort."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Prostate",
+          "percent": 36
+        }
+      ],
+      "subgroup": {
+        "definition": "Prostate",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-tmb-mesothelioma",
+      "cohort": "p463-hartwig",
+      "endpoint": "Tumour mutational burden above ten mutations per megabase",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, mesothelioma (n = 15, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "Although various clinical studies based on this parameter are currently emerging, TMB was not yet included in the above actionability analysis. However, when applying this cut-off to all samples in our cohort, 18% of patients would qualify, varying from 0% for patients with mesothelioma, liver and ovarian cancers to more than 50% for patients with lung and skin cancers (Extended Data Fig. 4b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Mesothelioma",
+          "percent": 0
+        }
+      ],
+      "subgroup": {
+        "definition": "Mesothelioma",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-tmb-liver",
+      "cohort": "p463-hartwig",
+      "endpoint": "Tumour mutational burden above ten mutations per megabase",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, liver (n = 33, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "Although various clinical studies based on this parameter are currently emerging, TMB was not yet included in the above actionability analysis. However, when applying this cut-off to all samples in our cohort, 18% of patients would qualify, varying from 0% for patients with mesothelioma, liver and ovarian cancers to more than 50% for patients with lung and skin cancers (Extended Data Fig. 4b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Liver",
+          "percent": 0
+        }
+      ],
+      "subgroup": {
+        "definition": "Liver",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    },
+    {
+      "id": "31645765-tmb-ovary",
+      "cohort": "p463-hartwig",
+      "endpoint": "Tumour mutational burden above ten mutations per megabase",
+      "endpointType": "biomarker",
+      "population": "Hartwig metastatic cohort, ovary (n = 95, Figure 1a, published PDF page 2)",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/",
+        "location": "Clinical associations",
+        "text": "Although various clinical studies based on this parameter are currently emerging, TMB was not yet included in the above actionability analysis. However, when applying this cut-off to all samples in our cohort, 18% of patients would qualify, varying from 0% for patients with mesothelioma, liver and ovarian cancers to more than 50% for patients with lung and skin cancers (Extended Data Fig. 4b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Whole-genome sequencing of one biopsy per patient",
+      "groups": [
+        {
+          "group": "Ovary",
+          "percent": 0
+        }
+      ],
+      "subgroup": {
+        "definition": "Ovary",
+        "basis": "measured-characteristic",
+        "containedIn": "p463-hartwig"
+      }
+    }
+  ],
+  "31383035": [
+    {
+      "id": "31383035-tp53",
+      "cohort": "p463-bre-dna",
+      "endpoint": "TP53 mutation",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "TP53 and PIK3CA were the most recurrently mutated genes at frequencies of 88% and 11%, respectively, with a number of additional genes mutated infrequently (Fig. 1c)."
+      },
+      "context": {
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We collected (> 1000X) somatic mutation and copy number data, normal blood, and clinical follow-up data for 75 patients with highly cellular tumor samples (≥ 60% tumor cellularity), including 18 matched pairs (Fig. 1b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 88,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "31383035-pik3ca",
+      "cohort": "p463-bre-dna",
+      "endpoint": "PIK3CA mutation",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "TP53 and PIK3CA were the most recurrently mutated genes at frequencies of 88% and 11%, respectively, with a number of additional genes mutated infrequently (Fig. 1c)."
+      },
+      "context": {
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We collected (> 1000X) somatic mutation and copy number data, normal blood, and clinical follow-up data for 75 patients with highly cellular tumor samples (≥ 60% tumor cellularity), including 18 matched pairs (Fig. 1b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 11,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "31383035-mcl1",
+      "cohort": "p463-bre-dna",
+      "endpoint": "MCL1 amplification",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We constructed reference ranges for diploidy using data from the normal leukocyte-derived genomes on a per-assay basis and observed marked copy number aberration, including nearly universal gains on 1q, 8q, and 10p with frequent amplifications in MCL1 (21%), MYC (24%), and GATA3 (11%) (Additional file 1: Figure S1). The most recurrently lost gene was BRCA2 (68%, 13q13), lost commonly in conjunction with FLT3 (13q12) and RB1 (13q14)."
+      },
+      "context": {
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We collected (> 1000X) somatic mutation and copy number data, normal blood, and clinical follow-up data for 75 patients with highly cellular tumor samples (≥ 60% tumor cellularity), including 18 matched pairs (Fig. 1b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 21,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "31383035-myc",
+      "cohort": "p463-bre-dna",
+      "endpoint": "MYC amplification",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We constructed reference ranges for diploidy using data from the normal leukocyte-derived genomes on a per-assay basis and observed marked copy number aberration, including nearly universal gains on 1q, 8q, and 10p with frequent amplifications in MCL1 (21%), MYC (24%), and GATA3 (11%) (Additional file 1: Figure S1). The most recurrently lost gene was BRCA2 (68%, 13q13), lost commonly in conjunction with FLT3 (13q12) and RB1 (13q14)."
+      },
+      "context": {
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We collected (> 1000X) somatic mutation and copy number data, normal blood, and clinical follow-up data for 75 patients with highly cellular tumor samples (≥ 60% tumor cellularity), including 18 matched pairs (Fig. 1b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 24,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "31383035-gata3",
+      "cohort": "p463-bre-dna",
+      "endpoint": "GATA3 amplification",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We constructed reference ranges for diploidy using data from the normal leukocyte-derived genomes on a per-assay basis and observed marked copy number aberration, including nearly universal gains on 1q, 8q, and 10p with frequent amplifications in MCL1 (21%), MYC (24%), and GATA3 (11%) (Additional file 1: Figure S1). The most recurrently lost gene was BRCA2 (68%, 13q13), lost commonly in conjunction with FLT3 (13q12) and RB1 (13q14)."
+      },
+      "context": {
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We collected (> 1000X) somatic mutation and copy number data, normal blood, and clinical follow-up data for 75 patients with highly cellular tumor samples (≥ 60% tumor cellularity), including 18 matched pairs (Fig. 1b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 11,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "31383035-brca2",
+      "cohort": "p463-bre-dna",
+      "endpoint": "BRCA2 copy loss",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We constructed reference ranges for diploidy using data from the normal leukocyte-derived genomes on a per-assay basis and observed marked copy number aberration, including nearly universal gains on 1q, 8q, and 10p with frequent amplifications in MCL1 (21%), MYC (24%), and GATA3 (11%) (Additional file 1: Figure S1). The most recurrently lost gene was BRCA2 (68%, 13q13), lost commonly in conjunction with FLT3 (13q12) and RB1 (13q14)."
+      },
+      "context": {
+        "location": "Genomic analysis of chemoresistant TNBCs in BRE09-146",
+        "text": "We collected (> 1000X) somatic mutation and copy number data, normal blood, and clinical follow-up data for 75 patients with highly cellular tumor samples (≥ 60% tumor cellularity), including 18 matched pairs (Fig. 1b)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 68,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "31383035-tp53-any",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Any TP53 alteration",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "After merging the data, the majority (91%) of patients contained at least one type of aberration in TP53."
+      },
+      "context": {
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "We also combined pre-NAC and post-NAC samples into one conglomerate containing 75 patients on the basis that we did not observe significant deviation in TP53 mutations, allele frequencies, or copy loss between time points."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 91,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "31383035-tp53-loss",
+      "cohort": "p463-bre-dna",
+      "endpoint": "TP53 copy loss",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "Twenty-two (29%) of cases presented with abnormally low copy number."
+      },
+      "context": {
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "We also combined pre-NAC and post-NAC samples into one conglomerate containing 75 patients on the basis that we did not observe significant deviation in TP53 mutations, allele frequencies, or copy loss between time points."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "percent": 29,
+          "denominator": 75,
+          "numerator": 22
+        }
+      ]
+    },
+    {
+      "id": "31383035-loss-alone",
+      "cohort": "p463-bre-dna",
+      "endpoint": "No accompanying TP53 point mutation among tumours with TP53 copy loss",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "An important covariate of this analysis was that only 2/22 tumors with TP53 copy loss did not harbor a concomitant TP53 point mutation."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "Patients with TP53 copy loss",
+          "denominator": 22,
+          "numerator": 2
+        }
+      ]
+    },
+    {
+      "id": "31383035-overlap",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Both MYC amplification and compound TP53 mutation among patients with either finding",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Compound TP53 mutation status and MYC signaling",
+        "text": "As displayed by the Venn diagram in Fig. 5a, a moderate number of cancers (12/46 (26%)) in our dataset shared these two mutations."
+      },
+      "context": {
+        "location": "Fig. 5 caption",
+        "text": "a Venn diagram displaying overlap of a total of 46 TNBCs with MYC amplification and/or compound mutation of TP53."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "Patients with either alteration",
+          "percent": 26,
+          "denominator": 46,
+          "numerator": 12
+        }
+      ]
+    },
+    {
+      "id": "31383035-compound",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Compound TP53 mutation",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 5 caption",
+        "text": "d Kaplan-Meier survival analysis of disease-free and overall survival comparing TP53 compound mutation (n = 75, 40 vs. 35; DFS: HR = 2.30 (1.26–4.20); p = 0.007; OS: HR = 2.55 (1.31–5.00); p = 0.007)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Targeted tumour sequencing using diagnostic or surgical tissue",
+      "groups": [
+        {
+          "group": "BRE09-146 DNA cohort",
+          "denominator": 75,
+          "numerator": 40
+        }
+      ]
+    },
+    {
+      "id": "31383035-loss-dfs",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 4 caption",
+        "text": "b Kaplan-Meier disease-free and overall survival analysis of TNBCs with < 2 copies vs. ≥ 2 copies of TP53 (n = 75, 53 vs. 22; DFS: HR = 2.07 (1.03–4.17), p = 0.02; OS: HR = 2.07 (0.96–4.48); p = 0.03)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TP53 copy loss",
+      "referenceGroup": "No TP53 copy loss",
+      "nAnalysed": 75,
+      "estimate": 2.07,
+      "confidenceInterval": {
+        "lower": 1.03,
+        "upper": 4.17
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "relation": "equal",
+        "pValue": 0.02
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "sourceConflict": {
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "Twenty-two (29%) of cases presented with abnormally low copy number.",
+        "note": "The caption lists copy loss first but prints the group sizes in reverse order. The text assigns copy loss to 22 patients. The curves show poorer survival with loss."
+      }
+    },
+    {
+      "id": "31383035-loss-os",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 4 caption",
+        "text": "b Kaplan-Meier disease-free and overall survival analysis of TNBCs with < 2 copies vs. ≥ 2 copies of TP53 (n = 75, 53 vs. 22; DFS: HR = 2.07 (1.03–4.17), p = 0.02; OS: HR = 2.07 (0.96–4.48); p = 0.03)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TP53 copy loss",
+      "referenceGroup": "No TP53 copy loss",
+      "nAnalysed": 75,
+      "estimate": 2.07,
+      "confidenceInterval": {
+        "lower": 0.96,
+        "upper": 4.48
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "relation": "equal",
+        "pValue": 0.03
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "sourceConflict": {
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "Twenty-two (29%) of cases presented with abnormally low copy number.",
+        "note": "The caption lists copy loss first but prints the group sizes in reverse order. The text assigns copy loss to 22 patients. The curves show poorer survival with loss. The interval crosses no effect despite the reported log-rank result."
+      }
+    },
+    {
+      "id": "31383035-compound-dfs",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 5 caption",
+        "text": "d Kaplan-Meier survival analysis of disease-free and overall survival comparing TP53 compound mutation (n = 75, 40 vs. 35; DFS: HR = 2.30 (1.26–4.20); p = 0.007; OS: HR = 2.55 (1.31–5.00); p = 0.007)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Compound TP53 mutation",
+      "referenceGroup": "All other tumours",
+      "nAnalysed": 75,
+      "estimate": 2.3,
+      "confidenceInterval": {
+        "lower": 1.26,
+        "upper": 4.2
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "relation": "equal",
+        "pValue": 0.007
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory"
+    },
+    {
+      "id": "31383035-compound-os",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 5 caption",
+        "text": "d Kaplan-Meier survival analysis of disease-free and overall survival comparing TP53 compound mutation (n = 75, 40 vs. 35; DFS: HR = 2.30 (1.26–4.20); p = 0.007; OS: HR = 2.55 (1.31–5.00); p = 0.007)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Compound TP53 mutation",
+      "referenceGroup": "All other tumours",
+      "nAnalysed": 75,
+      "estimate": 2.55,
+      "confidenceInterval": {
+        "lower": 1.31,
+        "upper": 5
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "relation": "equal",
+        "pValue": 0.007
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory"
+    },
+    {
+      "id": "31383035-tp53-three-dfs",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 4 caption",
+        "text": "c Three-way Kaplan-Meier analysis of disease-free and overall survival analysis comparing outcomes based upon risk stratification predicted by the degree of genomic loss of TP53 (14 vs. 21 vs. 40; DFS: p = 0.02; OS: p = 0.02)"
+      },
+      "context": {
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "We also combined pre-NAC and post-NAC samples into one conglomerate containing 75 patients on the basis that we did not observe significant deviation in TP53 mutations, allele frequencies, or copy loss between time points."
+      },
+      "kind": "comparison-test",
+      "timeOrigin": "not-stated",
+      "groups": [
+        "Low risk by TP53 status",
+        "Moderate risk by TP53 status",
+        "High risk by TP53 status"
+      ],
+      "nAnalysed": 75,
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "test": "log-rank",
+        "relation": "equal",
+        "pValue": 0.02
+      }
+    },
+    {
+      "id": "31383035-tp53-three-os",
+      "cohort": "p463-bre-dna",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer after preoperative chemotherapy and adequate tumour DNA",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 4 caption",
+        "text": "c Three-way Kaplan-Meier analysis of disease-free and overall survival analysis comparing outcomes based upon risk stratification predicted by the degree of genomic loss of TP53 (14 vs. 21 vs. 40; DFS: p = 0.02; OS: p = 0.02)"
+      },
+      "context": {
+        "location": "Graduated inactivation of p53 and relapse",
+        "text": "We also combined pre-NAC and post-NAC samples into one conglomerate containing 75 patients on the basis that we did not observe significant deviation in TP53 mutations, allele frequencies, or copy loss between time points."
+      },
+      "kind": "comparison-test",
+      "timeOrigin": "not-stated",
+      "groups": [
+        "Low risk by TP53 status",
+        "Moderate risk by TP53 status",
+        "High risk by TP53 status"
+      ],
+      "nAnalysed": 75,
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "test": "log-rank",
+        "relation": "equal",
+        "pValue": 0.02
+      }
+    },
+    {
+      "id": "31383035-smad4",
+      "cohort": "p463-bre-smad",
+      "endpoint": "SMAD4 copy gain",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer in the surgical SMAD4 survival analysis",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 6 caption",
+        "text": "b Kaplan-Meier disease-free and overall survival of SMAD4 gains versus all others (n = 51, 19 vs. 32; DFS: HR = 2.30 (1.08–4.87); p = 0.01; OS: non-significant)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Copy number testing of residual tumour at surgery",
+      "groups": [
+        {
+          "group": "Residual tumours with survival data",
+          "denominator": 51,
+          "numerator": 19
+        }
+      ]
+    },
+    {
+      "id": "31383035-smad4-dfs",
+      "cohort": "p463-bre-smad",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer in the surgical SMAD4 survival analysis",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Fig. 6 caption",
+        "text": "b Kaplan-Meier disease-free and overall survival of SMAD4 gains versus all others (n = 51, 19 vs. 32; DFS: HR = 2.30 (1.08–4.87); p = 0.01; OS: non-significant)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "SMAD4 copy gain",
+      "referenceGroup": "All other tumours",
+      "nAnalysed": 51,
+      "estimate": 2.3,
+      "confidenceInterval": {
+        "lower": 1.08,
+        "upper": 4.87
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "relation": "equal",
+        "pValue": 0.01
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory"
+    },
+    {
+      "id": "31383035-unchanged",
+      "cohort": "p463-bre-pairs",
+      "endpoint": "Identical mutation profiles before and after chemotherapy",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer and paired diagnostic and surgical DNA profiles",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic evolution in chemoresistant TNBC",
+        "text": "In the matched analysis, 13 of the 18 cases had identical mutation profiles before and after chemotherapy."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Paired targeted sequencing before and after preoperative chemotherapy",
+      "groups": [
+        {
+          "group": "Patients with paired tumour profiles",
+          "denominator": 18,
+          "numerator": 13
+        }
+      ]
+    },
+    {
+      "id": "31383035-recurrence",
+      "cohort": "p463-bre-pairs",
+      "endpoint": "Recurrence",
+      "endpointType": "clinical",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer and paired diagnostic and surgical DNA profiles",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic evolution in chemoresistant TNBC",
+        "text": "In individuals, 14 of the 18 cancers profiled recurred, and 4 did not."
+      },
+      "kind": "observed-proportion",
+      "assessment": "During clinical follow-up of patients with paired profiles, duration unspecified",
+      "groups": [
+        {
+          "group": "Patients with paired tumour profiles",
+          "denominator": 18,
+          "numerator": 14
+        }
+      ]
+    },
+    {
+      "id": "31383035-nonrelapsers",
+      "cohort": "p463-bre-pairs",
+      "endpoint": "New high-level oncogene amplification in patients without recurrence",
+      "endpointType": "biomarker",
+      "population": "BRE09-146 patients with residual triple-negative breast cancer and paired diagnostic and surgical DNA profiles",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683504/",
+        "location": "Genomic evolution in chemoresistant TNBC",
+        "text": "While the statistical power in this analysis is limited, we surprisingly identified 2 of the 4 cancers that had durable responses to NAC (non-relapsers) evolved high-level amplifications in known oncogenes."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Paired sequencing before and after chemotherapy among patients without recurrence",
+      "groups": [
+        {
+          "group": "Patients without recurrence",
+          "denominator": 4,
+          "numerator": 2
+        }
+      ]
+    }
+  ]
+}

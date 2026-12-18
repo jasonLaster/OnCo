@@ -1670,7 +1670,8 @@ export const parpSelectiveReview: EntityInput[] = [
       "tnbc"
     ],
     "keyPapers": [
-      "paper-kalra-bre09-146-rucaparib-npj-2021"
+      "paper-kalra-bre09-146-rucaparib-npj-2021",
+      "paper-hancock-bre09-146-residual-tnbc-2019"
     ],
     "links": [
       {

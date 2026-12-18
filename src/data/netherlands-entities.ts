@@ -18,7 +18,7 @@ const t = (x: T): TrialInput => ({ kind: "trial", asOf, ...x });
  *
  * Institution facts are read from each body's own Dutch pages; coordinates are Nominatim lookups of the visiting
  * address on the body's contact page. The papers were resolved through Crossref and PubMed and read from their
- * abstracts; the trial from the ClinicalTrials.gov API. Registered in src/data/index.ts.
+ * abstracts, with the Hartwig study subsequently checked against the full text. Trial details from ClinicalTrials.gov. Registered in src/data/index.ts.
  */
 export const netherlandsInstitutions: InstitutionInput[] = [
   i({ id: "zorginstituut-nederland", name: "Zorginstituut Nederland (National Health Care Institute)", aka: ["Zorginstituut", "ZIN", "Zorginstituut Nederland", "National Health Care Institute", "Dutch National Health Care Institute"], city: "Diemen", country: "NL", lat: 52.3297, lng: 4.9596, institutionType: "government", website: "https://www.zorginstituutnederland.nl",
@@ -86,13 +86,37 @@ export const netherlandsPapers: PaperInput[] = [
     trials: ["drup"], institutions: ["nki", "oncode-institute", "hartwig-medical-foundation"], people: ["emile-voest", "myriam-chalabi"], related: ["paper-priestley-hartwig-metastatic-wgs-nature-2019"] }),
 
   p({ id: "paper-priestley-hartwig-metastatic-wgs-nature-2019", name: "Whole-genome sequencing of 2,520 metastatic tumours from the Dutch Hartwig cohort",
-    tldr: "The Hartwig Medical Foundation's whole-genome analysis of metastatic cancers from Dutch patients found a variant that could steer treatment towards an approved or trial drug in 62 per cent of them.",
-    summary: "The abstract describes what it calls the largest pan-cancer study of metastatic solid tumour genomes to that date: whole-genome sequencing of 2,520 pairs of tumour and normal tissue, at median depths of 106 and 38 times, surveying more than 70 million somatic variants. The mutations of metastatic lesions varied widely and largely reflected the primary tumour types, with whole-genome duplication in 56 per cent. Individual lesions were relatively homogeneous: 96 per cent of driver mutations were clonal and up to 80 per cent of tumour-suppressor genes were inactivated on both alleles. For 62 per cent of patients the authors identified variants that could be used to direct them towards therapies that were approved or in clinical trials.",
+    tldr: "In the Dutch Hartwig cohort, researchers found a possible match to an approved or experimental treatment for 62 per cent of patients with metastatic cancer.",
+    summary: "The researchers sequenced 2,520 tumour and blood sample pairs from 2,399 patients. Where someone had more than one biopsy, the researchers used the one with the highest proportion of tumour cells. They checked genetic changes against three databases and recorded the strongest treatment match for each person. They excluded matches when equally strong or stronger evidence suggested resistance.",
     journal: "Nature", year: 2019, doi: "10.1038/s41586-019-1689-y", pmid: "31645765",
-    authors: "Priestley P, Baber J, Lolkema MP, et al.", paperType: "translational", participants: 2520,
-    findings: ["Whole-genome sequencing of 2,520 metastatic tumour and normal pairs, at median depths of 106x and 38x.", "Whole-genome duplication in 56% of metastatic tumours.", "96% of driver mutations were clonal.", "62% of patients had a variant that could direct them to an approved or trial therapy."],
-    whatItMeans: "This is the cohort behind the Hartwig Medical Database, which the foundation describes as the largest of its kind, offered free of charge to researchers. It showed whole-genome sequencing of metastases done at national scale, and found a variant that could point to a treatment in most of the patients sequenced.",
-    caveats: ["Actionable is not the same as benefited: the paper counts variants that could direct treatment, not outcomes after treatment.", "Patients were those referred into Dutch trial and sequencing programmes, not a population sample."],
-    links: [{ label: "Nature 2019", url: "https://doi.org/10.1038/s41586-019-1689-y" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/31645765/" }, { label: "Hartwig Medical Database", url: "https://www.hartwigmedicalfoundation.nl/en/data/database/" }],
-    institutions: ["hartwig-medical-foundation"], technologies: ["wes-wgs"], related: ["drup"] }),
+    authors: "Priestley P, Baber J, Lolkema MP, et al.", paperType: "translational", participants: 2399,
+    studyRole: "pooled-analysis",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT01855477", statedIn: "methods", relation: "parent-trial" },
+      { registry: "ClinicalTrials.gov", id: "NCT02925234", statedIn: "methods", relation: "parent-trial" },
+    ],
+    cohorts: [{
+      name: "Hartwig metastatic solid tumours", role: "study-cohort", from: "CPCT-02 and DRUP", n: 2399, unit: "patients",
+      description: "One tumour per patient. Figure 1a shows the groups with more than ten samples.",
+      // Group sizes are printed in the plot itself (Nature PDF page 2), outside the XML caption.
+      subgroups: [
+        { label: "Mesothelioma", n: 15 }, { label: "Neuroendocrine tumours", n: 77 },
+        { label: "Bone or soft tissue", n: 126 }, { label: "Pancreas", n: 56 }, { label: "Biliary", n: 56 },
+        { label: "Head and neck", n: 42 }, { label: "Prostate", n: 212 }, { label: "Kidney", n: 67 },
+        { label: "Central nervous system", n: 53 }, { label: "Unknown primary", n: 50 },
+        { label: "Breast", n: 478 }, { label: "Ovary", n: 95 }, { label: "Liver", n: 33 },
+        { label: "Uterus", n: 44 }, { label: "Stomach", n: 29 }, { label: "Colon or rectum", n: 372 },
+        { label: "Urinary tract", n: 85 }, { label: "Oesophagus", n: 96 }, { label: "Lung", n: 178 }, { label: "Skin", n: 186 },
+      ],
+    }],
+    findings: [
+      "For 1,480 of 2,399 patients, a tumour finding suggested a possible treatment. For 18 per cent of all patients the drug was approved for that cancer, for 13 per cent it was approved for another cancer and for 31 per cent the treatment was experimental.",
+      "The researchers found microsatellite instability in 60 patients. They included this marker in their treatment matches.",
+      "Separately, 18 per cent had more than ten mutations per megabase of DNA. This included more than half of patients with lung or skin cancer and none of those with mesothelioma, liver cancer or ovarian cancer.",
+      "Whole-genome duplication occurred in 56 per cent of metastatic tumours. The researchers classified 96 per cent of driver mutations as clonal.",
+    ],
+    whatItMeans: "A genetic finding can give a patient and their care team a treatment to investigate. The study counted possible matches under the evidence available at the time.",
+    caveats: ["A match does not establish access, trial eligibility or benefit. The researchers assessed tumour mutational burden separately from the treatment matches.", "Dutch sequencing programmes enrolled patients with different prior treatments. Some cancer groups were small."],
+    links: [{ label: "Full text and figures", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872491/" }, { label: "Nature 2019", url: "https://doi.org/10.1038/s41586-019-1689-y" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/31645765/" }, { label: "Hartwig Medical Database", url: "https://www.hartwigmedicalfoundation.nl/en/data/database/" }],
+    trials: ["drup"], institutions: ["hartwig-medical-foundation"], technologies: ["wes-wgs"] }),
 ];

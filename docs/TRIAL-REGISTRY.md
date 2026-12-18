@@ -57,7 +57,7 @@ After initial coverage, run the 32 commands weekly with a fresh registry version
 
 Assign one command per worktree. The numeric part of the NCT ID divided by 250,000 and rounded down selects the shard, capped at 31 for future growth. This includes undated trials. Each command replaces one complete shard directory, including any pilot IDs in that range. No central index needs merging. The counts below are the expected rows including supplements on this snapshot.
 
-Start with **four concurrent threads**, two per provider, sharing one request clock on one machine. Stagger starts about 90 seconds apart and assign the next shard to the first free thread. Start 00 early. Let one thread fetch while others join, gate and land. Serialize final pushes and check for changed ownership on rebase.
+Start with **four concurrent threads**, two per provider, sharing one request clock on one machine. Stagger starts about 90 seconds apart and assign the next shard to the first free thread. Start 00 early. Let one thread fetch while others join, gate and push their own branches. The coordinator integrates one branch at a time into local `main`.
 
 With a warm inventory, allow `ceil(rows / 50) + 2` requests per shard including version checks, before retries or extra pages. At 1.4 seconds per start the median shard needs about 81 seconds of exclusive network time and 00 about 3.7 minutes. The pilot took about 90 seconds for 53 detail batches, 33 seconds for the join and 3.4–3.7 minutes for Modal gates. Budget roughly **6–8 minutes per typical staggered shard** and **9–11 minutes for 00** before retries or integration delays. Four simultaneous downloads can each take about four times their exclusive network time. All 32 need at least 46 minutes of shared request time (1,985 requests), plus about 2.3 minutes for a cold inventory. Plan for roughly 1–1.5 hours including gates if starts are staggered, with extra time for retries, new Modal snapshots and rebases.
 
@@ -105,4 +105,11 @@ uv run --script "$HOME/.claude/skills/onco-modal-runner/scripts/onco_modal.py" r
 git diff --check
 ```
 
-Land only after green gates. Fast-forward from `fork main`, rebase if necessary, review changed ownership and rerun the checks after integration. Push with `git push fork HEAD:main`. Never raise a budget or lower a floor.
+Local `main` is authoritative. Rebase the shard onto the latest `fork/main` with `git fetch fork main` and `git rebase fork/main`. Review changed ownership and rerun the checks if the base changed. After green gates, replace `NN` below with the two-digit shard number (00 through 31).
+
+```sh
+git push fork HEAD:t3/trials-shard-NN
+git ls-remote fork refs/heads/t3/trials-shard-NN
+```
+
+Confirm the remote SHA matches `git rev-parse HEAD` and report it to the coordinator for integration into local `main`. Never push directly to `fork/main`, force-push, raise a budget or lower a floor.

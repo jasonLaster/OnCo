@@ -88,7 +88,7 @@ const spike: Spike = {
     // (10.1056/NEJMoa2115304 and 10.1056/NEJMoa2116133). The reasoning slice's results are keyed by PubMed id.
     { id: "paper-polarix-polatuzumab-rchp-nejm-2022", pmid: "34904799", related: ["paper-polarix-five-year-jco-2025"] },
     { id: "paper-zuma-7-axi-cel-second-line-nejm-2022", pmid: "34891224", related: ["paper-zuma-7-overall-survival-nejm-2023"] },
-    { id: "polarix", keyPapers: ["paper-polarix-five-year-jco-2025"], related: ["paper-polarix-five-year-jco-2025"] },
+    { id: "polarix", keyPapers: ["paper-polarix-five-year-jco-2025", "paper-polarix-patient-symptoms"], related: ["paper-polarix-five-year-jco-2025"] },
     { id: "zuma-7", keyPapers: ["paper-zuma-7-overall-survival-nejm-2023"], related: ["paper-zuma-7-overall-survival-nejm-2023"] },
     { id: "transform", keyPapers: ["paper-transform-primary-analysis-blood-2023", "paper-transform-three-year-jco-2025"], related: ["paper-transform-primary-analysis-blood-2023", "paper-transform-three-year-jco-2025"] },
     { id: "starglo", keyPapers: ["paper-starglo-three-year-blood-advances-2026"], related: ["paper-starglo-three-year-blood-advances-2026"] },

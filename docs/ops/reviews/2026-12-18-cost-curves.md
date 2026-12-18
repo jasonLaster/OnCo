@@ -449,3 +449,30 @@ The PR 571 branch is one commit behind `main`; the coordinator was told. No new 
 
 **Biggest open opportunity:** unchanged. Failed-job dollars (44% of the trailing three days) wait on the owner's
 choice about the reasoning evaluation; a slim claim search projection waits on the Convex plan answer.
+
+## Delta, 18 December 18:06 UTC
+
+| Curve | 17:45 run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal runs traced since the last review | 22 runs, $0.45, 7 of 46 jobs non-zero | 40 runs, $1.48, 34 of 167 jobs non-zero ($0.39), 16 of them pool 475 audit retries | busier, cheap |
+| Runner day since the 08:00 UTC reset | $3.73 | $5.98, under the $8 launch line | rising with the day |
+| Jobs above 90% of their memory request | 20 of 46 | 32 of 167 (19%) | down |
+| CPU used of requested, since the last review | not measured | 0.91 | new baseline |
+| `--check` regressions | 4 | the same 4, same values | flat |
+| Full-suite runs | 0 | 0 | at target |
+| Hosted AI search fallbacks, five fixed questions | 0 of 2 (one question) | 0 of 5, all parsed by the model | flat |
+| Wave 87 pools with run and merge ledger events | not measured | 470, 471 and the recovery pool 473 complete; 472, 474, 475 assigned and running | on track |
+
+**The live Explorer moved to `ef86da411`.** It serves 200, the build is an ancestor of `main`, no Explorer file
+changed since, and `explorer:overview` answers. The young-generation test flag (`85147d047`) is on `main`; the
+slowest-file medians have not been re-measured since, so its effect is not yet known.
+
+**The release rule changed on `main`** (`c9b1ae529`, owner): requested work on a release target now goes through
+its checks and publication without a second approval, and the static site's ship script still targets the
+upstream site. The three product-class items waiting on the owner were written under the old rule, so the owner
+is asked whether they are now unblocked. `fork/main` holds one commit not on `main` (`11d5d57da`, a scripts change
+to how trial result papers are chosen), and the PR 571 branch is one commit behind `main`; the coordinator was told.
+No new threads were launched.
+
+**Biggest open opportunity:** unchanged. Failed-job dollars (44% of the trailing three days) wait on the owner's
+choice about the reasoning evaluation.

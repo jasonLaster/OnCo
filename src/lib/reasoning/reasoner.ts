@@ -1,5 +1,6 @@
 import type { PaperResult } from "@/lib/paper-result";
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Assumption, type AssumptionRef, type AssumptionStatus, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
+import { compositionParts } from "./argument-schema";
 import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./patient-safety";
@@ -1251,7 +1252,7 @@ export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: 
           const claims = new Set(withDependents([held.ref.claim]));
           const bearing = options.filter(x => optionClaims(x.id).some(id => claims.has(id) || (g.claims.has(id) && g.premisesOf(id).some(p => claims.has(p)))));
           const defeaterIds = new Set(g.defeatersOn(held.ref.claim).filter(d => d.status === "open" && "assumption" in d.target && d.target.assumption === held.ref.assumption).map(d => d.id));
-          const composed = g.inputs.filter(i => i.composition && [...(i.composition.baseline.via ?? []), ...(i.composition.modifiers ?? []).flatMap(m => m.via ?? [])].some(r => r.claim === held.ref.claim && r.assumption === held.ref.assumption)).map(i => i.id);
+          const composed = g.inputs.filter(i => i.composition && compositionParts(i.composition).some(p => p.via.some(r => r.claim === held.ref.claim && r.assumption === held.ref.assumption))).map(i => i.id);
           out.push({
             kind: "assumption", id: key, statement: held.assumption.statement,
             options: bearing.map(x => x.id), claims: [...claims], inputs: [...new Set([...inputsOnClaims(claims), ...composed])],

@@ -100,7 +100,76 @@ composition: {
   count*);
 - a modifier is a treatment the baseline group already received.
 
-It also returns a figure for each way an assumption in `via` could fail, and for the hazard ratio's interval.
+Since Phase 1 of the composition algebra (`docs/proposals/10x-composition-algebra.md`) it also refuses when:
+
+| Code | Refused because |
+| --- | --- |
+| `non-proportional-hazards` | A modifier is a hazard ratio whose publication reports the hazards as non-proportional. One ratio averages an effect that changed over follow-up and cannot be one exponent. A landmark or restricted-mean line on the same claim answers the claim's own doubt and does not lift this. No assumption lifts it. |
+| `time-specific-ratio` | A modifier is printed for one time or one period of follow-up (`effectTime`). |
+| `surrogate-to-survival` | The estimand is a survival endpoint and an operand counts recurrence or progression. No `endpoint-equivalence` assumption may carry it across. |
+| `interaction-unidentified` | Two treatments' ratios are multiplied and one of them names no `modifier-independence` assumption. |
+| `mechanism-overlap` | Two treatments' ratios measure one drug, one antibody-drug conjugate payload class or one drug class. They are not two separate effects. No assumption lifts it. |
+| `assumption-source-mismatch` | An assumption in an operand's `via` does not carry from that operand's claim and is not held by it. It bridges nothing there, so the differences it was listed for are open again. |
+| `assumption-scale-mismatch` | A rate is carried by an assumption that is not `absolute-risk`, or a ratio by one that is not `relative-effect`. |
+
+Each finding has a `severity`. `refuse` stops the figure and is listed in `errors`. `cap` and `note` do not stop it and
+are listed in `evaluation`. Findings come back in one fixed order whatever order the operands are written in:
+structure, identity, estimand, independence, hazard shape, interval. `COMPOSITION_ISSUE_CODES` in
+`argument-schema.ts` is the full list.
+
+### What a composition comes to
+
+`composeEstimate` returns the fields it always did (`central`, `centralRange`, `scenarios`, `range`) and a typed
+`evaluation` with one of four outcomes:
+
+- `estimated`: a figure, with every case that moves it.
+- `scenarios-only`: named cases and no single figure.
+- `unknown`: a failed assumption leaves nothing to compute from.
+- `refused`: a rule above is broken, and `issues` says which.
+
+`evaluation.scenarios` differs from the older `scenarios` in three ways:
+
+- **An assumption is read once**, across every operand that names it. Where two ratios share the assumption that
+  they both hold across nodal burden, its failure moves both.
+- **An interval says whose it is.** `ratio-interval` is one ratio at an end of its own interval, at the level its
+  publication states, every other operand as measured. `joint-ratio-interval` is two or more ratios together at an
+  end of their joint 95% interval on the log scale. `baseline-interval` is the baseline's own interval where its
+  publication prints one. None of them is a confidence interval of the composed figure, and none says anything
+  about whether the assumptions hold.
+- **A standard error is rebuilt at the stated level**, never an assumed 95% (`interval-math.ts`). A joint interval
+  is not given when a ratio states no level (`ci-level-missing`), when its estimate is not the geometric centre of
+  its bounds at the printed precision (`ci-log-asymmetry`), or when two ratios come from the same people. The
+  reason is in `evaluation.notes`. `shared-participants` notes a baseline and a ratio from one trial: legitimate for
+  a figure, not two independent samples for an interval.
+
+### When an assumption fails
+
+`composeEstimate(input, { failed })` and `whatIfFails` read each failed assumption once. `no-effect` sets every
+ratio that names it to 1. `smaller-effect` bounds the figure between that and the measured ratios.
+`source-does-not-apply` and `unknown-direction` leave no figure.
+
+A `modifier-independence` assumption is different. If "these two effects multiply" is false, nothing says by how
+much they fall short, and the effects could also work against each other, so the product is neither a ceiling
+nor a floor. The outcome is named scenarios with no bound: each effect alone, and both in full. For
+`hrpos-input-cdk46-after-olaparib-gbrca` that is 80.0% (olaparib's ratio alone), 81.1% (abemaciclib's alone) and
+87.3% (both). Before this change the failure was reported as a range down to 70.9%, the endocrine-alone rate,
+which read "the effects do not multiply" as "neither drug works".
+
+### What the operator itself assumes
+
+Raising a rate to a hazard ratio assumes the hazards kept one proportion across follow-up. That is not a
+difference between two groups of people, so no premise "differs" on it. `OPERATOR_OBLIGATIONS` names such keys
+(`hazardShape`, `transitivity`, `anchorEquivalence`, `independence`). An assumption meets one by naming it in
+`bridges`, and `assumptionAudit` calls that bridge stale unless a composition names the assumption.
+
+A modifier whose result does not say `hazards: "proportional"` and whose `via` holds no `hazard-shape` assumption
+is reported as `hazard-shape-unstated`, a `cap`. In Phase 1 this is counted and does not change the input's
+standing. Five ratios across the four live compositions have the gap today.
+
+`compositionParts(composition)` in `argument-schema.ts` is the one accessor of a composition's operands. Lineage,
+`impactOfAssumption`, `whatIfResolved` and the engine read through it, so a second operator is taught to one
+function.
+
 `inputStanding()` gives a composed input the verdict `conditional` when everything holds, or `contested` while an
 assumption it uses is contested. Pages do not show composed inputs yet. Wiring one into a decision model is a product
 change and waits for the owner (`docs/PRODUCT-APPROVAL.md`).

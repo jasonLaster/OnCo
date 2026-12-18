@@ -1,0 +1,38 @@
+{
+  "pmid": "42260101",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Trifluridine/tipiracil": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "FTD/TPI",
+      "drugIds": [
+        "trifluridine-tipiracil"
+      ],
+      "evidence": "These 243 patients were randomly assigned to receive either FTD/TPI (N = 122) or placebo (N = 121)."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "These 243 patients were randomly assigned to receive either FTD/TPI (N = 122) or placebo (N = 121)."
+    }
+  },
+  "endpoints": {
+    "Centrally reviewed disease-free survival": {
+      "decision": "canonical",
+      "canonical": "dfs",
+      "evidence": "Based on the centrally adjudicated events, median DFS was 9.23 months with FTD/TPI and 5.55 months with placebo (HR = 0.75, 95% CI: 0.55–0.98, P = 0.0406) (Extended Data Fig. 4)."
+    },
+    "Deaths across both treatment groups": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "OS data remain immature at a median follow-up of 2 years, with only 24 death events observed."
+    },
+    "Fatal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "AEs leading to death | 0 (0.0) | 0 (0.0)"
+    }
+  }
+}

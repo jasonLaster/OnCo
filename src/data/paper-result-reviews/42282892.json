@@ -1,0 +1,61 @@
+{
+  "pmid": "42282892",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Serplulimab, HLX04 and chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "group A",
+      "drugIds": [
+        "serplulimab",
+        "bevacizumab",
+        "carboplatin",
+        "pemetrexed"
+      ],
+      "evidence": "Patients were randomized 1:1:1 to receive one of the following regimens intravenously once every 3 weeks: group A: serplulimab (4.5 mg/kg) plus HLX04 (15 mg/kg) and chemotherapy (pemetrexed [500 mg/m2] and carboplatin [area under the curve = 5 for up to 4 cycles]); group B: serplulimab plus HLX04 placebo and chemotherapy; group C: serplulimab placebo plus HLX04 placebo and chemotherapy."
+    },
+    "Serplulimab and chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "group B",
+      "drugIds": [
+        "serplulimab",
+        "carboplatin",
+        "pemetrexed"
+      ],
+      "evidence": "Patients were randomized 1:1:1 to receive one of the following regimens intravenously once every 3 weeks: group A: serplulimab (4.5 mg/kg) plus HLX04 (15 mg/kg) and chemotherapy (pemetrexed [500 mg/m2] and carboplatin [area under the curve = 5 for up to 4 cycles]); group B: serplulimab plus HLX04 placebo and chemotherapy; group C: serplulimab placebo plus HLX04 placebo and chemotherapy."
+    },
+    "Chemotherapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "group C",
+      "drugIds": [
+        "carboplatin",
+        "pemetrexed"
+      ],
+      "evidence": "Patients were randomized 1:1:1 to receive one of the following regimens intravenously once every 3 weeks: group A: serplulimab (4.5 mg/kg) plus HLX04 (15 mg/kg) and chemotherapy (pemetrexed [500 mg/m2] and carboplatin [area under the curve = 5 for up to 4 cycles]); group B: serplulimab plus HLX04 placebo and chemotherapy; group C: serplulimab placebo plus HLX04 placebo and chemotherapy."
+    }
+  },
+  "endpoints": {
+    "Progression or death by blinded central review": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "At the final survival analysis, BICR-assessed PD or death was observed in 152 (71.7%) patients in group A, 143 (66.8%) patients in group B, and 169 (80.5%) patients in group C. Consistent with the findings in the interim analysis [20], median PFS was significantly prolonged in group B compared to group C (11.0 [95% CI, 8.4 to 12.7] months vs. 5.7 [95% CI, 4.9 to 6.9] months), reducing the risk of PD or death by 46% (HR = 0.54, 95% CI 0.43 to 0.68, P < 0.001; Fig. 2A)."
+    },
+    "Deaths at final survival analysis": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "A total of 142 (67.0%) patients in group A, 132 (61.7%) in group B, and 162 (77.1%) in group C had died."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "At the final survival analysis, treatment-related adverse events (TRAEs) were reported in 98.6% (n = 208) of patients in group A, 99.1% (n = 212) in group B, and 98.6% (n = 206) in group C."
+    },
+    "Treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs leading to death occurred in 4.7% (n = 10), 2.3% (n = 5), and 2.9% (n = 6) of patients in groups A, B, and C, respectively (Table S6)."
+    }
+  }
+}

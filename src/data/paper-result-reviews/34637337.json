@@ -1,0 +1,240 @@
+{
+  "pmid": "34637337",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "TSC2 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TSC2"
+    },
+    "No TSC2 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TSC2"
+    },
+    "Positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "pS6"
+    },
+    "Negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "pS6"
+    },
+    "TSC1 or TSC2 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TSC1 or TSC2"
+    },
+    "Neither mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TSC1 or TSC2"
+    },
+    "RB1 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "RB1"
+    },
+    "No RB1 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "RB1"
+    }
+  },
+  "endpoints": {
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Stable disease for at least twelve weeks": {
+      "decision": "none"
+    },
+    "Progressive disease": {
+      "decision": "none"
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Response evident on the first scan": {
+      "decision": "none"
+    },
+    "Time to partial response": {
+      "decision": "none"
+    },
+    "Responders still receiving treatment": {
+      "decision": "none"
+    },
+    "Response after prior chemotherapy": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Responses were also observed in 3 of 4 patients who had previously received chemotherapy"
+    },
+    "Responders by primary site in the uterus": {
+      "decision": "none"
+    },
+    "Responders by primary site in the kidney": {
+      "decision": "none"
+    },
+    "Responders by primary site in the retroperitoneum": {
+      "decision": "none"
+    },
+    "Responders by primary site in the pelvis": {
+      "decision": "none"
+    },
+    "Responders by primary site in the liver": {
+      "decision": "none"
+    },
+    "Responders by primary site in the small bowel": {
+      "decision": "none"
+    },
+    "Resection of residual tumour after treatment": {
+      "decision": "none"
+    },
+    "Treated participants alive at follow-up": {
+      "decision": "none"
+    },
+    "Mucositis attributed to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "mucositis (79%, 27 of 34 patients), fatigue (59%, 20 of 34), and rash (56%, 19 of 34)"
+    },
+    "Fatigue attributed to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "mucositis (79%, 27 of 34 patients), fatigue (59%, 20 of 34), and rash (56%, 19 of 34)"
+    },
+    "Rash attributed to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "mucositis (79%, 27 of 34 patients), fatigue (59%, 20 of 34), and rash (56%, 19 of 34)"
+    },
+    "Anaemia attributed to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common hematologic TRAEs were anemia (47%, 16 of 34) and thrombocytopenia (32%, 11 of 34)"
+    },
+    "Thrombocytopenia attributed to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common hematologic TRAEs were anemia (47%, 16 of 34) and thrombocytopenia (32%, 11 of 34)"
+    },
+    "Noninfectious pneumonitis attributed to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Noninfectious pneumonitis occurred in 18% (6 of 34) of patients"
+    },
+    "Discontinuation after fatal upper gastrointestinal bleeding unrelated to treatment": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "One patient discontinued therapy because of a fatal AE (upper GI hemorrhage unrelated to treatment)"
+    },
+    "Patients with serious treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Twenty-four percent (8 of 34) of patients had treatment-related serious adverse events"
+    },
+    "Share of serious treatment-related events classified as metabolic": {
+      "decision": "none"
+    },
+    "Share of serious treatment-related events classified as gastrointestinal": {
+      "decision": "none"
+    },
+    "Dehydration as a serious treatment-related event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "four events of grade 3 dehydration occurring in two patients"
+    },
+    "Enteritis as a serious treatment-related event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3 enteritis, occurring in one patient each"
+    },
+    "Acute kidney injury as a serious treatment-related event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Other TRSAEs were acute kidney injury, acute coronary syndrome, edema, and pancytopenia, all grade 3"
+    },
+    "Acute coronary syndrome as a serious treatment-related event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Other TRSAEs were acute kidney injury, acute coronary syndrome, edema, and pancytopenia, all grade 3"
+    },
+    "Oedema as a serious treatment-related event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Other TRSAEs were acute kidney injury, acute coronary syndrome, edema, and pancytopenia, all grade 3"
+    },
+    "Pancytopenia as a serious treatment-related event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Other TRSAEs were acute kidney injury, acute coronary syndrome, edema, and pancytopenia, all grade 3"
+    },
+    "Patients with one dose reduction": {
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "11 of 13 patients had one dose reduction, and two patients had two dose reductions"
+    },
+    "Patients with two dose reductions": {
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "11 of 13 patients had one dose reduction, and two patients had two dose reductions"
+    },
+    "Confirmed response by TSC2 mutation": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "patients with a TSC2 mutation achieved a confirmed response versus 13% (2 of 16) without a TSC2 mutation"
+    },
+    "Response by tumour pS6 staining": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Responses occurred in 59% (10 of 17) of patients with pS6+ tumors versus 0 of eight patients with pS6− tumors"
+    },
+    "Response by RB1 mutation": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "One of the seven patients with RB1 mutation responded to nab-sirolimus, whereas 9 of 18 patients without RB1 mutation responded"
+    },
+    "Confirmed partial response by mutation status": {
+      "decision": "none"
+    },
+    "Ongoing response": {
+      "decision": "none"
+    },
+    "Unconfirmed partial response counted as stable disease": {
+      "decision": "none"
+    },
+    "Primary tumour in the retroperitoneum": {
+      "decision": "none"
+    },
+    "Primary tumour in the kidney": {
+      "decision": "none"
+    },
+    "Primary tumour in the uterus": {
+      "decision": "none"
+    },
+    "Primary tumour in the liver": {
+      "decision": "none"
+    },
+    "Primary tumour in the small bowel": {
+      "decision": "none"
+    },
+    "Female": {
+      "decision": "none"
+    },
+    "Metastatic disease": {
+      "decision": "none"
+    },
+    "Prior chemotherapy for advanced disease": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "efficacy-evaluable patients received prior chemotherapy for advanced disease"
+    },
+    "Received at least one dose": {
+      "decision": "none"
+    },
+    "Evaluable for efficacy after central review": {
+      "decision": "none"
+    }
+  }
+}

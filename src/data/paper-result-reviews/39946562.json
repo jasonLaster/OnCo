@@ -1,0 +1,27 @@
+{
+  "pmid": "39946562",
+  "reviewedBy": "gpt-6.3-astra",
+  "endpoints": {
+    "Died during treatment": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "15 died on therapy (24%)"
+    },
+    "Completed treatment": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "14 (23%) successfully completed treatment"
+    },
+    "Elected not to start cancer treatment": {
+      "decision": "none"
+    },
+    "Abandoned treatment and left hospital": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "four (6%) abandoned treatment and left the hospital"
+    },
+    "Elected treatment elsewhere (printed as \"out-of-county\")": {
+      "decision": "none"
+    }
+  }
+}

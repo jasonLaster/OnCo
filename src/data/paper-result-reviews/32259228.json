@@ -1,0 +1,25 @@
+{
+  "pmid": "32259228",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Doxorubicin plus olaratumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Olaratumab",
+      "evidence": "Patients were randomized 1:1 to receive doxorubicin, 75 mg/m2 (day 1), combined with olaratumab (n = 258), 20 mg/kg in cycle 1 and 15 mg/kg in subsequent cycles, or placebo (n = 251)"
+    },
+    "Doxorubicin plus placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Placebo",
+      "evidence": "Patients were randomized 1:1 to receive doxorubicin, 75 mg/m2 (day 1), combined with olaratumab (n = 258), 20 mg/kg in cycle 1 and 15 mg/kg in subsequent cycles, or placebo (n = 251)"
+    }
+  },
+  "endpoints": {
+    "Grade 3 or worse febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adverse events of grade 3 or greater reported in 15% or more of total patients with STS were neutropenia (46.3% vs 49.0%), leukopenia (23.3% vs 23.7%), and febrile neutropenia (17.5% vs 16.5%)"
+    }
+  }
+}

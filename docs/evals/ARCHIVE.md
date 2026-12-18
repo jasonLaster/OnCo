@@ -8,6 +8,7 @@ directly, independently of a catalogue edition or a static site build. It works 
 | Suites by family, latest results and checks needing attention | `/evals` |
 | Runs, old reports, studies, failures and interruptions | `/evals?view=history` |
 | Published Ask results through a UTC date | `/evals?view=history&suite=benchmark-ask&source=public&through=2026-09-10` |
+| Indirect comparison back-test | `/evals?view=history&suite=indirect-backtest` |
 | Vitest file outcomes, including failures before a measurement | `/evals?view=tests` |
 | Historical GitHub Actions test outcomes | `/evals?view=tests&source=github` |
 | A safety evaluation with challenges and controls | `/evals/v18` |
@@ -180,6 +181,10 @@ remain usable offline. The Explorer does not need those files to display the arc
 - Public queries are `evals:catalog`, `history`, `checks`, `detail`, `cases` and `inputs`. Use only
   public OnCo material. Never include patient data, secrets or private project content. Sealed
   evaluations expose aggregate scores only. Custom input overrides omit source bodies and case details.
+
+Older indirect comparison reports use the publication commit time because the original Markdown
+has no execution date. A within-trial match tests the arithmetic. Across-trial matches are counted
+separately. Interval coverage alone does not establish that two trials are comparable.
 
 To add a suite, register the entry and its source files, attach the structured report at the point
 where the command has computed it, add its score projection and test the actual report shape. Opt in

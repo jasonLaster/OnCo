@@ -12,7 +12,7 @@ import { accessReport } from "./github";
 import { jobResults } from "./ci-history";
 import { canonical } from "../../packages/convex-mirror/convex/lib/canonical.js";
 import { parseChecks, testOwners } from "./checks";
-import { snapshotScore, spanReceipts, studies } from "./history";
+import { indirectReport, snapshotScore, spanReceipts, studies } from "./history";
 import { parseOutput } from "./logs";
 import { bundle, definition, digest, empty, pack, ratio, root, unpack, type Bundle } from "./model";
 import { archivedAnswers, project, safe } from "./score";
@@ -36,6 +36,20 @@ const job = { id: "trace", name: "tests", at, commit: "1234567", dirty: false };
 const file = "src/lib/reasoning/eval-v18.test.ts";
 
 describe("eval catalog and immutable archives", () => {
+  it("keeps the published indirect comparison separate from a clinical gate", () => {
+    const text = readFileSync(join(root, "docs/proposals/indirect-backtest.md"), "utf8");
+    const data = indirectReport(text)!;
+    expect(data.text).toBe(text);
+    expect(data.census.rebuilt).toBeGreaterThan(0);
+    const result = project("indirect-backtest", data);
+    expect(result.metrics[0]).toMatchObject({ value: data.census.rebuilt, total: data.census.cited });
+    expect(result.metrics[2]).toMatchObject({ name: "Across trials", value: data.cross });
+    expect(result.gate).toBeUndefined();
+    expect(result.cases.filter(c => c.group === "Within one trial")).toHaveLength(data.within);
+    expect(result.cases.filter(c => c.group === "Across trials")).toHaveLength(data.cross);
+    expect(result.cases.every(c => c.state === "measured")).toBe(true);
+    expect(indirectReport(text.replace(/refused for \d+\./, "refused for 9999999."))).toBeUndefined();
+  });
   it("retries a gateway fault on read but never retries a rejected token or a write", async () => {
     const mock = vi.fn()
       .mockResolvedValueOnce(new Response("", { status: 502 }))

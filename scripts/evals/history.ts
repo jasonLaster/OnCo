@@ -8,9 +8,8 @@ import { list, project, safe, type Row } from "./score";
 const read = (f: string) => readFileSync(join(root, f), "utf8");
 const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 48000000 });
 
-/** The timestamp is from the report, not the checkout mtime. The Git commit identifies the
- * published copy, which may have been built from a different revision. Don't claim a clean tree. */
-function* versions(path: string) {
+/** The Git commit identifies the published copy. It may have been built from a different revision. */
+function* publishedFiles(path: string) {
   const log = git("log", "--raw", "--no-abbrev", "--format=%H", "--", path);
   const seen = new Set<string>();
   let revision = "";
@@ -19,8 +18,35 @@ function* versions(path: string) {
     const blob = line.match(/^:\d+ \d+ [a-f0-9]{40} ([a-f0-9]{40}) [AM]\t/)?.[1];
     if (!blob || seen.has(blob)) continue;
     seen.add(blob);
-    yield { report: JSON.parse(git("cat-file", "blob", blob)), revision };
+    yield { text: git("cat-file", "blob", blob), revision };
   }
+}
+
+function* versions(path: string) {
+  for (const { text, revision } of publishedFiles(path)) yield { report: JSON.parse(text), revision };
+}
+
+// Before native capture only the rendered report survived. Preserve the complete
+// text and read the printed verdict, since the estimates in the table are rounded.
+export function indirectReport(text: string) {
+  const totals = text.match(/The graph cites ([\d,]+) hazard ratios .+?\nrebuilt from ([\d,]+) of them and refused for (\d+)\./);
+  const within = text.match(/^- \*\*Within one trial\*\* \((\d+)\)/m);
+  const cross = text.match(/^- \*\*Across trials\*\* \((\d+)\)/m);
+  if (!totals || !within || !cross) return;
+  const cited = Number(totals[1].replaceAll(",", "")), rebuilt = Number(totals[2].replaceAll(",", ""));
+  if (rebuilt + Number(totals[3]) !== cited) return;
+  const rows = [];
+  for (const [section, setting] of [["Within one trial", "within-trial"], ["Across trials", "cross-trial"]]) {
+    const table = text.split("### " + section + "\n")[1]?.split(/^##/m)[0] ?? "";
+    for (const line of table.split("\n")) {
+      const [, label, , , covered, se] = line.split("|").map(s => s.trim());
+      const ids = label?.match(/^`([^`]+)` .*; legs `([^`]+)`, `([^`]+)`\)$/);
+      if (!ids || !["yes", "**no**"].includes(covered)) continue;
+      rows.push({ direct: ids[1], left: ids[2], right: ids[3], setting, covers: covered === "yes",
+        seRatio: /^\d+(?:\.\d+)?$/.test(se) ? Number(se) : undefined });
+    }
+  }
+  return { text, census: { cited, rebuilt }, within: Number(within[1]), cross: Number(cross[1]), rows };
 }
 
 function historical(suite: string, at: string, source: Run["source"], reference: string, score: Score, data?: unknown,
@@ -61,6 +87,15 @@ export function snapshotScore(row: Row) {
 }
 
 export function* published(): Generator<Bundle> {
+  const pathToBacktest = "docs/proposals/indirect-backtest.md";
+  for (const { text, revision } of publishedFiles(pathToBacktest)) {
+    const data = indirectReport(text);
+    if (!data) continue;
+    // The report has no execution timestamp. Label the date as the publication time.
+    const at = new Date(git("show", "-s", "--format=%cI", revision).trim()).toISOString();
+    yield historical("indirect-backtest", at, "public", pathToBacktest + " · " + revision.slice(0, 9),
+      project("indirect-backtest", data), data, "Published report · commit time");
+  }
   for (const file of readdirSync(join(root, "public/eval")).sort()) {
     if (!/^(?:ask|onco)-\d{4}-\d\d-\d\d\.json$/.test(file)) continue;
     const path = "public/eval/" + file;

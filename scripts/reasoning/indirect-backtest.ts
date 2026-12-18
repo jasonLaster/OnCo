@@ -18,6 +18,7 @@
  *   npx tsx scripts/reasoning/indirect-backtest.ts            print the report
  *   npx tsx scripts/reasoning/indirect-backtest.ts --write    write docs/proposals/indirect-backtest.md
  */
+import { recordEval } from "../evals/capture";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -229,6 +230,10 @@ const VERDICT: Record<Verdict, string> = { "favours-left": "favours the first", 
 
 /** The report, as Markdown. The same graph gives the same bytes. */
 export function report(g: ArgumentGraph): string {
+  return measureBacktest(g).text;
+}
+
+export function measureBacktest(g: ArgumentGraph) {
   const census = intervalCensus(g);
   const rows = backtest(g);
   const confirmed = (r: BacktestRow) => CONFIRMED_TRIANGLES.some(c => c.direct === r.direct && c.left === r.left && r.right === c.right);
@@ -319,11 +324,13 @@ export function report(g: ArgumentGraph): string {
     p(`| ${c.label} (${c.anchor}) | \`${c.left}\`, \`${c.right}\` | ${cell} | ${ind?.ok ? `${ind.printed.lower.toFixed(3)} to ${ind.printed.upper.toFixed(3)}` : ""} | ${ind?.ok ? VERDICT[ind.verdict] : ""} | ${c.caveat} |`);
   }
   p("", "\"Not distinguished\" means the interval contains 1. It does not mean the two treatments are equivalent.", "");
-  return lines.join("\n");
+  return { text: lines.join("\n"), census, rows, within: within.length, cross: cross.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const text = report(argumentGraph());
+  const result = measureBacktest(argumentGraph());
+  recordEval(result);
+  const { text } = result;
   if (process.argv.includes("--write")) {
     const out = resolve(fileURLToPath(import.meta.url), "../../../docs/proposals/indirect-backtest.md");
     writeFileSync(out, text);

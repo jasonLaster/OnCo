@@ -113,7 +113,22 @@ export function project(id: string, data: unknown): Score {
   const a = score.metrics;
   const add = (item: Case) => score.cases.push(item);
   if (Array.isArray(r.belowFloor)) score.gate = r.belowFloor.length === 0;
-  if (id === "ask-holdout" || id.endsWith("-ask") && id !== "benchmark-ask") {
+  if (id === "indirect-backtest") {
+    const census = obj(r.census);
+    pair(a, "Standard errors rebuilt", census.rebuilt, census.cited);
+    numbers(a, r, { within: "Within one trial", cross: "Across trials" });
+    // A match can share a control or need anchor review. Coverage is descriptive,
+    // never a pass/fail judgement about comparability or a patient treatment.
+    for (const row of list(r.rows)) {
+      const key = safe([row.direct, row.left, row.right].join(" / "));
+      if (!key || !safe(row.direct) || !safe(row.left) || !safe(row.right) || typeof row.covers !== "boolean" ||
+        !["within-trial", "cross-trial"].includes(String(row.setting))) continue;
+      const metrics = [metric("Direct estimate inside interval", Number(row.covers))];
+      numbers(metrics, row, { seRatio: "Standard error ratio" });
+      add({ id: key, title: safe(row.direct), group: row.setting === "within-trial" ? "Within one trial" : "Across trials",
+        state: "measured", metrics, detail: row.covers ? "Direct estimate inside interval" : "Direct estimate outside interval" });
+    }
+  } else if (id === "ask-holdout" || id.endsWith("-ask") && id !== "benchmark-ask") {
     a.push(...askMetrics(s, f));
     if (id === "ask-holdout") {
       for (const k of ["clinical", "safety", "observational"]) {

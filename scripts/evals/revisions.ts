@@ -80,7 +80,7 @@ export function recoverSources(runs: Run[], read = readGit) {
     const key = run.source === "public" ? run.key : undefined;
     let commit = (run.source === "modal" && run.dirty === false) || run.source === "github" ? run.commit : undefined;
     if (key && run.reference) {
-      commit = run.reference.match(/\.json · ([a-f0-9]{9})$/)?.[1];
+      commit = run.reference.match(/\.(?:json|md) · ([a-f0-9]{9})$/)?.[1];
       if (!commit && /^public\/eval\/(?:ask|onco)-\d{4}-\d\d-\d\d\.json$/.test(run.reference)) {
         commit = execFileSync("git", ["log", "-1", "--format=%H", "--", run.reference], { cwd: root, encoding: "utf8" }).trim();
       }

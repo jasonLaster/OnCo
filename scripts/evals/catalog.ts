@@ -71,6 +71,8 @@ export const suites: Suite[] = [
   ...[13, 14, 15, 16, 17, 18].map(n => reasoning("v" + n, "Clinical safety · v" + n,
     "Matched challenges and controls across clinical decision surfaces. A declared gap still counts as a missed probe.",
     "v" + n + (n < 17 ? "-clinical-safety" : ""), "Safety")),
+  suite("indirect-backtest", "Indirect comparison back-test", "Reasoning", "Measures how often an interval supplies a standard error. Within-trial checks test arithmetic. Across-trial matches need separate review.",
+    steps + "indirect-backtest.ts", [steps + "indirect-backtest.test.ts", lib + "interval-math.ts"]),
   suite("diff-tools", "Tool and model agreement", "Reasoning", "Compares decision tools and models for the same answers. A mismatch identifies a disagreement to review.",
     steps + "diff-tools.ts", [lib + "tool-differential.ts", lib + "tool-differential.test.ts"]),
   suite("ingestion-audit", "Extraction yield", "Evidence", "Scores how much of a paper was extracted and linked to evidence. A paper with no extracted results has no score.",

@@ -3,7 +3,8 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
 import { logStandardError, Z95 } from "@/lib/reasoning/interval-math";
-import { armCensus, backtest, CANDIDATES, CONFIRMED_TRIANGLES, findTriangles, indirect, intervalCensus, legOf, report, type Leg } from "./indirect-backtest";
+import { testMeasurement } from "../evals/test-report";
+import { armCensus, backtest, CANDIDATES, CONFIRMED_TRIANGLES, findTriangles, indirect, intervalCensus, legOf, measureBacktest, report, type Leg } from "./indirect-backtest";
 
 const g = argumentGraph();
 /** `levelPercent: null` is an interval that states no level. */
@@ -148,7 +149,10 @@ describe("the back-test on the live graph", () => {
   });
 
   it("writes the same report from the same graph, and the committed one is current", () => {
-    const text = report(g);
+    const record = testMeasurement("indirect-backtest");
+    const result = measureBacktest(g);
+    record(result);
+    const { text } = result;
     expect(report(g)).toBe(text);
     expect(text).not.toMatch(/[–—]/);
     expect(readFileSync(resolve(__dirname, "../../docs/proposals/indirect-backtest.md"), "utf8")).toBe(text);

@@ -1,0 +1,43 @@
+{
+  "pmid": "41949390",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Placebo",
+      "evidence": "Patients achieving CRc received standard consolidation chemotherapy + quizartinib (40 mg/d) or placebo and/or allo-HCT, followed by single-agent maintenance with quizartinib (30-60 mg/d) or placebo (according to initial randomization) for up to 36 cycles (∼3 years)."
+    },
+    "Quizartinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Quizartinib",
+      "evidence": "Patients achieving CRc received standard consolidation chemotherapy + quizartinib (40 mg/d) or placebo and/or allo-HCT, followed by single-agent maintenance with quizartinib (30-60 mg/d) or placebo (according to initial randomization) for up to 36 cycles (∼3 years).",
+      "drugIds": [
+        "quizartinib"
+      ]
+    }
+  },
+  "endpoints": {
+    "Cumulative incidence of relapse": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "CIR rates were estimated from randomization by a nonparametric method, treating death from any cause as a competing risk."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAEs | 109 (94.0) | 91 (78.4) | 84 (91.3) | 53 (57.6)"
+    },
+    "Fatal treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "AEs associated with fatal outcome  3 (2.6)*  7 (7.6)†"
+    },
+    "Fatal treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAEs associated with fatal outcome  0  0"
+    }
+  }
+}

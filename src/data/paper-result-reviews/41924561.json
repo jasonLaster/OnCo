@@ -1,0 +1,75 @@
+{
+  "pmid": "41924561",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Gefitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Gefitinib",
+      "evidence": "They were then randomly assigned (1:1) to each treatment group, to receive either oral rezivertinib (180 mg/d) plus gefitinib placebo or oral gefitinib (250 mg/d) plus rezivertinib placebo.",
+      "drugIds": [
+        "gefitinib"
+      ]
+    },
+    "Rezivertinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Rezivertinib",
+      "evidence": "They were then randomly assigned (1:1) to each treatment group, to receive either oral rezivertinib (180 mg/d) plus gefitinib placebo or oral gefitinib (250 mg/d) plus rezivertinib placebo."
+    }
+  },
+  "endpoints": {
+    "Central nervous system progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "CNS PFS was defined as the time relapsed from randomization until the event of CNS disease progression or death."
+    },
+    "Central nervous system complete response": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "Meanwhile, the CNS CR rate was 25.9% in the rezivertinib group versus 12.8% in the gefitinib group (Table 2)."
+    },
+    "Central nervous system objective response": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "CNS ORR represented the percentage of patients with CNS metastases at baseline who achieved a complete response (CR) or partial response (PR)."
+    },
+    "Central nervous system disease control": {
+      "decision": "canonical",
+      "canonical": "dcr",
+      "evidence": "CNS DCR included patients with CNS metastases at baseline who achieved CR, PR, or stable disease that persisted for at least 39 d after initiating treatment."
+    },
+    "Treatment-related dose interruption": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Dose interruptions related to the study treatment were 8 (9.9%) in the rezivertinib group and 9 (11.5%) in the gefitinib group."
+    },
+    "Treatment-related dose reduction": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Dose reductions related to the study treatment occurred in 12 (14.8%) in the rezivertinib group and 11 (14.1%) in the gefitinib group."
+    },
+    "Fatal treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TEAE leading to death  5 (6.2)  2 (2.6)  7 (4.4)"
+    },
+    "Fatal treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "TRAE leading to death  0 (0.0)  0 (0.0)  0 (0.0)"
+    },
+    "Central nervous system progression as the first event": {
+      "decision": "none",
+      "note": "This measures central nervous system progression or new lesions specifically, without the death component of progression-free survival."
+    },
+    "Cumulative incidence of central nervous system progression": {
+      "decision": "none",
+      "note": "This measures central nervous system progression or new lesions specifically, without the death component of progression-free survival."
+    },
+    "New central nervous system lesions": {
+      "decision": "none",
+      "note": "This measures central nervous system progression or new lesions specifically, without the death component of progression-free survival."
+    }
+  }
+}

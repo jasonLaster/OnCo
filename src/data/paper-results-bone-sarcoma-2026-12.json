@@ -32,6 +32,14 @@
    "context": {
     "location": "Methods, outcome measures",
     "text": "The primary outcome measure was EFS, defined as time from random assignment until a first event (local recurrence, new metastatic disease, progression of primary metastatic disease, secondary malignancy, or death) or censoring at last contact. Secondary outcome measures included: overall survival (OS; time from random assignment until death resulting from any cause or last contact), short- and long-term toxicities, and quality of life, which will be the topic of separate analyses."
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "trial group (COG, COSS, EOI, or SSG)",
+     "location of tumor (proximal femur or proximal humerus vs other limb vs axial skeleton)",
+     "presence of metastases (no vs yes or possible)"
+    ]
    }
   }
  ],
@@ -420,11 +428,13 @@
    "groups": [
     {
      "group": "Standard four drugs alternating with ifosfamide and etoposide",
-     "percent": 69
+     "percent": 69,
+     "n": 198
     },
     {
      "group": "Standard four drugs",
-     "percent": 54
+     "percent": 54,
+     "n": 200
     }
    ],
    "hypothesisTest": {
@@ -434,7 +444,8 @@
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/12594313/",
     "text": "Among the 398 patients with nonmetastatic disease, the mean (+/-SE) five-year event-free survival among the 198 patients in the experimental-therapy group was 69+/-3 percent, as compared with 54+/-4 percent among the 200 patients in the standard-therapy group (P=0.005)."
-   }
+   },
+   "nAnalysed": 398
   },
   {
    "id": "bone-sarcoma-int-os",

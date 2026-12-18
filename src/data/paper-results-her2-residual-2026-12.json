@@ -537,6 +537,14 @@
    "analysisSet": "intention-to-treat",
    "context": {
     "text": "The predefined endpoint of the 5-year analysis was invasive disease-free survival, analysed by intention to treat."
+   },
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "hormone receptor status",
+     "nodal status",
+     "trastuzumab adjuvant regimen (sequential vs concurrent with chemotherapy)"
+    ]
    }
   },
   {
@@ -636,12 +644,20 @@
     "unit": "years",
     "spread": {
      "type": "iqr",
-     "lower": 7.0,
+     "lower": 7,
      "upper": 8.8
     }
    },
    "context": {
     "text": "After a median follow-up of 8.1 (IQR, 7.0-8.8) years, 127 patients (8.9%) in the neratinib group and 137 patients (9.6%) in the placebo group in the intention-to-treat population had died."
+   },
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "hormone receptor status",
+     "nodal status",
+     "trastuzumab regimen (sequential vs concurrent with chemotherapy)"
+    ]
    }
   }
  ],
@@ -834,7 +850,8 @@
     "statistic": "median",
     "value": 27.7,
     "unit": "months"
-   }
+   },
+   "nEvents": 21
   },
   {
    "kind": "landmark-rate",

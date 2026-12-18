@@ -16,11 +16,13 @@
    "groups": [
     {
      "group": "Cisplatin with radiotherapy, then cisplatin and fluorouracil",
-     "percent": 69
+     "percent": 69,
+     "n": 78
     },
     {
      "group": "Radiotherapy alone",
-     "percent": 24
+     "percent": 24,
+     "n": 69
     }
    ],
    "hypothesisTest": {
@@ -34,7 +36,8 @@
    },
    "context": {
     "text": "Of 193 patients registered, 147 (69 radiotherapy and 78 chemoradiotherapy) were eligible for primary analysis for survival and toxicity."
-   }
+   },
+   "nAnalysed": 147
   },
   {
    "id": "npc-int0099-os-3y",
@@ -52,11 +55,13 @@
    "groups": [
     {
      "group": "Cisplatin with radiotherapy, then cisplatin and fluorouracil",
-     "percent": 78
+     "percent": 78,
+     "n": 78
     },
     {
      "group": "Radiotherapy alone",
-     "percent": 47
+     "percent": 47,
+     "n": 69
     }
    ],
    "hypothesisTest": {
@@ -69,7 +74,8 @@
    },
    "context": {
     "text": "Of 193 patients registered, 147 (69 radiotherapy and 78 chemoradiotherapy) were eligible for primary analysis for survival and toxicity."
-   }
+   },
+   "nAnalysed": 147
   }
  ],
  "31150573": [
@@ -90,11 +96,13 @@
    "groups": [
     {
      "group": "Gemcitabine-cisplatin induction then chemoradiotherapy",
-     "percent": 85.3
+     "percent": 85.3,
+     "n": 242
     },
     {
      "group": "Chemoradiotherapy alone",
-     "percent": 76.5
+     "percent": 76.5,
+     "n": 238
     }
    ],
    "followUp": {
@@ -109,7 +117,8 @@
    },
    "context": {
     "text": "A total of 480 patients were included in the trial (242 patients in the induction chemotherapy group and 238 in the standard-therapy group)."
-   }
+   },
+   "nAnalysed": 480
   },
   {
    "id": "npc-gem2012-rfs-hr",
@@ -145,7 +154,8 @@
    },
    "context": {
     "text": "A total of 480 patients were included in the trial (242 patients in the induction chemotherapy group and 238 in the standard-therapy group)."
-   }
+   },
+   "nAnalysed": 480
   },
   {
    "id": "npc-gem2012-os-early-hr",
@@ -264,11 +274,13 @@
    "groups": [
     {
      "group": "Gemcitabine-cisplatin induction then chemoradiotherapy",
-     "percent": 87.9
+     "percent": 87.9,
+     "n": 242
     },
     {
      "group": "Chemoradiotherapy alone",
-     "percent": 78.8
+     "percent": 78.8,
+     "n": 238
     }
    ],
    "followUp": {
@@ -341,7 +353,8 @@
       "levelPercent": 95,
       "lower": 81,
       "upper": 90
-     }
+     },
+     "n": 210
     },
     {
      "group": "Induction and chemoradiotherapy",
@@ -350,7 +363,8 @@
       "levelPercent": 95,
       "lower": 70,
       "upper": 81
-     }
+     },
+     "n": 215
     }
    ],
    "followUp": {
@@ -365,7 +379,8 @@
    },
    "context": {
     "text": "Between Dec 21, 2018, and March 31, 2020, 425 patients were enrolled and randomly assigned to the sintilimab (n=210) or standard therapy groups (n=215)."
-   }
+   },
+   "nAnalysed": 425
   },
   {
    "id": "npc-cont-efs-hr",
@@ -401,7 +416,8 @@
    },
    "context": {
     "text": "Between Dec 21, 2018, and March 31, 2020, 425 patients were enrolled and randomly assigned to the sintilimab (n=210) or standard therapy groups (n=215)."
-   }
+   },
+   "nAnalysed": 425
   },
   {
    "id": "npc-cont-ae",
@@ -487,11 +503,13 @@
    "groups": [
     {
      "group": "Adjuvant camrelizumab",
-     "percent": 86.9
+     "percent": 86.9,
+     "n": 226
     },
     {
      "group": "Observation",
-     "percent": 77.3
+     "percent": 77.3,
+     "n": 224
     }
    ],
    "followUp": {
@@ -506,7 +524,8 @@
    },
    "context": {
     "text": "Patients were randomized (1:1) to receive adjuvant camrelizumab (200 mg intravenously once every 3 weeks for 12 cycles; n = 226) or observation (standard therapy group; n = 224)."
-   }
+   },
+   "nAnalysed": 450
   },
   {
    "id": "npc-dipper-efs-hr",
@@ -542,7 +561,8 @@
    },
    "context": {
     "text": "Patients were randomized (1:1) to receive adjuvant camrelizumab (200 mg intravenously once every 3 weeks for 12 cycles; n = 226) or observation (standard therapy group; n = 224)."
-   }
+   },
+   "nAnalysed": 450
   },
   {
    "id": "npc-dipper-ae",
@@ -595,21 +615,23 @@
    "groups": [
     {
      "group": "Gemcitabine and cisplatin",
-     "median": 7.0,
+     "median": 7,
      "confidenceInterval": {
       "levelPercent": 95,
       "lower": 4.4,
       "upper": 10.9
-     }
+     },
+     "n": 181
     },
     {
      "group": "Fluorouracil and cisplatin",
      "median": 5.6,
      "confidenceInterval": {
       "levelPercent": 95,
-      "lower": 3.0,
-      "upper": 7.0
-     }
+      "lower": 3,
+      "upper": 7
+     },
+     "n": 181
     }
    ],
    "followUp": {
@@ -625,7 +647,8 @@
    },
    "context": {
     "text": "Between Feb 20, 2012, and Oct 30, 2015, 362 patients were randomly assigned to a group (181 to the gemcitabine [plus cisplatin] group and 181 to the fluorouracil [plus cisplatin] group)."
-   }
+   },
+   "nAnalysed": 362
   },
   {
    "id": "npc-gem2011-pfs-hr",
@@ -663,7 +686,8 @@
    },
    "context": {
     "text": "Between Feb 20, 2012, and Oct 30, 2015, 362 patients were randomly assigned to a group (181 to the gemcitabine [plus cisplatin] group and 181 to the fluorouracil [plus cisplatin] group)."
-   }
+   },
+   "nAnalysed": 362
   },
   {
    "id": "npc-gem2011-stop",
@@ -733,7 +757,8 @@
    },
    "context": {
     "text": "From February 2012 to October 2015, 362 patients were randomly assigned to receive either GP (gemcitabine 1 g/m2 once daily on days 1 and 8 and cisplatin 80 mg/m2 once daily on day 1; n = 181) or FP (fluorouracil 4 g/m2 in continuous intravenous infusion over 96 hours and cisplatin 80 mg/m2 once daily on day 1; n = 181) once every 21 days."
-   }
+   },
+   "nAnalysed": 362
   },
   {
    "id": "npc-gem2011-os-median",
@@ -753,8 +778,9 @@
      "confidenceInterval": {
       "levelPercent": 95,
       "lower": 19.2,
-      "upper": 25.0
-     }
+      "upper": 25
+     },
+     "n": 181
     },
     {
      "group": "Fluorouracil and cisplatin",
@@ -763,7 +789,8 @@
       "levelPercent": 95,
       "lower": 15.4,
       "upper": 21.7
-     }
+     },
+     "n": 181
     }
    ],
    "followUp": {
@@ -778,7 +805,8 @@
    },
    "context": {
     "text": "From February 2012 to October 2015, 362 patients were randomly assigned to receive either GP (gemcitabine 1 g/m2 once daily on days 1 and 8 and cisplatin 80 mg/m2 once daily on day 1; n = 181) or FP (fluorouracil 4 g/m2 in continuous intravenous infusion over 96 hours and cisplatin 80 mg/m2 once daily on day 1; n = 181) once every 21 days."
-   }
+   },
+   "nAnalysed": 362
   },
   {
    "id": "npc-gem2011-os-5y",
@@ -797,11 +825,13 @@
    "groups": [
     {
      "group": "Gemcitabine and cisplatin",
-     "percent": 19.2
+     "percent": 19.2,
+     "n": 181
     },
     {
      "group": "Fluorouracil and cisplatin",
-     "percent": 7.8
+     "percent": 7.8,
+     "n": 181
     }
    ],
    "followUp": {
@@ -816,7 +846,8 @@
    },
    "context": {
     "text": "From February 2012 to October 2015, 362 patients were randomly assigned to receive either GP (gemcitabine 1 g/m2 once daily on days 1 and 8 and cisplatin 80 mg/m2 once daily on day 1; n = 181) or FP (fluorouracil 4 g/m2 in continuous intravenous infusion over 96 hours and cisplatin 80 mg/m2 once daily on day 1; n = 181) once every 21 days."
-   }
+   },
+   "nAnalysed": 362
   }
  ],
  "34341578": [
@@ -925,11 +956,13 @@
    "groups": [
     {
      "group": "Toripalimab with gemcitabine and cisplatin",
-     "median": 21.4
+     "median": 21.4,
+     "n": 146
     },
     {
      "group": "Placebo with gemcitabine and cisplatin",
-     "median": 8.2
+     "median": 8.2,
+     "n": 143
     }
    ],
    "reader": "central",
@@ -941,7 +974,8 @@
    },
    "context": {
     "text": "Patients were randomized (1:1) to receive toripalimab (240 mg [n = 146]) or placebo (n = 143) in combination with gemcitabine-cisplatin for up to 6 cycles, followed by maintenance with toripalimab or placebo until disease progression, intolerable toxicity, or completion of 2 years of treatment."
-   }
+   },
+   "nAnalysed": 289
   },
   {
    "id": "npc-jup-pfs-hr",
@@ -971,7 +1005,8 @@
    },
    "context": {
     "text": "Patients were randomized (1:1) to receive toripalimab (240 mg [n = 146]) or placebo (n = 143) in combination with gemcitabine-cisplatin for up to 6 cycles, followed by maintenance with toripalimab or placebo until disease progression, intolerable toxicity, or completion of 2 years of treatment."
-   }
+   },
+   "nAnalysed": 289
   },
   {
    "id": "npc-jup-os-hr",
@@ -1025,16 +1060,18 @@
    "groups": [
     {
      "group": "Toripalimab with gemcitabine and cisplatin",
-     "median": "not-reached"
+     "median": "not-reached",
+     "n": 146
     },
     {
      "group": "Placebo with gemcitabine and cisplatin",
-     "median": 33.7
+     "median": 33.7,
+     "n": 143
     }
    ],
    "followUp": {
     "statistic": "median",
-    "value": 36.0,
+    "value": 36,
     "unit": "months"
    },
    "source": {
@@ -1099,7 +1136,8 @@
       "levelPercent": 95,
       "lower": 8.3,
       "upper": 11.4
-     }
+     },
+     "n": 134
     },
     {
      "group": "Placebo with gemcitabine and cisplatin",
@@ -1108,7 +1146,8 @@
       "levelPercent": 95,
       "lower": 5.9,
       "upper": 7.3
-     }
+     },
+     "n": 129
     }
    ],
    "reader": "central",
@@ -1119,7 +1158,8 @@
    },
    "context": {
     "text": "Between Nov 13, 2018, and Nov 29, 2019, 343 patients were screened and 263 were eligible and were randomly assigned to the camrelizumab group (n=134) or placebo group (n=129)."
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-cap-pfs-hr",
@@ -1152,7 +1192,8 @@
    },
    "context": {
     "text": "Between Nov 13, 2018, and Nov 29, 2019, 343 patients were screened and 263 were eligible and were randomly assigned to the camrelizumab group (n=134) or placebo group (n=129)."
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-cap-sae",
@@ -1222,7 +1263,8 @@
    },
    "context": {
     "text": "Among 263 randomized patients (134 in randomized to camrelizumab, 129 to placebo)"
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-cap-os-median",
@@ -1243,7 +1285,8 @@
       "levelPercent": 95,
       "lower": 29.4,
       "upper": 45.7
-     }
+     },
+     "n": 134
     },
     {
      "group": "Placebo with gemcitabine and cisplatin",
@@ -1252,7 +1295,8 @@
       "levelPercent": 95,
       "lower": 19.8,
       "upper": 33.5
-     }
+     },
+     "n": 129
     }
    ],
    "followUp": {
@@ -1267,7 +1311,8 @@
    },
    "context": {
     "text": "Among 263 randomized patients (134 in randomized to camrelizumab, 129 to placebo)"
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-cap-os-5y",
@@ -1286,11 +1331,13 @@
    "groups": [
     {
      "group": "Camrelizumab with gemcitabine and cisplatin",
-     "percent": 37.8
+     "percent": 37.8,
+     "n": 134
     },
     {
      "group": "Placebo with gemcitabine and cisplatin",
-     "percent": 24.2
+     "percent": 24.2,
+     "n": 129
     }
    ],
    "followUp": {
@@ -1305,7 +1352,8 @@
    },
    "context": {
     "text": "Among 263 randomized patients (134 in randomized to camrelizumab, 129 to placebo)"
-   }
+   },
+   "nAnalysed": 263
   }
  ],
  "37207654": [
@@ -1362,7 +1410,8 @@
       "levelPercent": 95,
       "lower": 7.6,
       "upper": 11.6
-     }
+     },
+     "n": 131
     },
     {
      "group": "Placebo with chemotherapy",
@@ -1371,7 +1420,8 @@
       "levelPercent": 95,
       "lower": 5.6,
       "upper": 7.6
-     }
+     },
+     "n": 132
     }
    ],
    "followUp": {
@@ -1386,7 +1436,8 @@
    },
    "context": {
     "text": "Of 263 included participants, 206 (78.3%) were male, and the median (range) age was 50 (23-74) years; the median (range) follow-up was 27.5 (0.1-53.0) months. A total of 131 were randomized to the tislelizumab group and 132 to the placebo group."
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-r309-pfs-hr",
@@ -1420,7 +1471,8 @@
    },
    "context": {
     "text": "Of 263 included participants, 206 (78.3%) were male, and the median (range) age was 50 (23-74) years; the median (range) follow-up was 27.5 (0.1-53.0) months. A total of 131 were randomized to the tislelizumab group and 132 to the placebo group."
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-r309-os-hr",
@@ -1453,7 +1505,8 @@
    },
    "context": {
     "text": "Of 263 included participants, 206 (78.3%) were male, and the median (range) age was 50 (23-74) years; the median (range) follow-up was 27.5 (0.1-53.0) months. A total of 131 were randomized to the tislelizumab group and 132 to the placebo group."
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-r309-os-median",
@@ -1469,11 +1522,13 @@
    "groups": [
     {
      "group": "Tislelizumab with chemotherapy",
-     "median": 45.3
+     "median": 45.3,
+     "n": 131
     },
     {
      "group": "Placebo with chemotherapy",
-     "median": 31.8
+     "median": 31.8,
+     "n": 132
     }
    ],
    "followUp": {
@@ -1488,7 +1543,8 @@
    },
    "context": {
     "text": "Of 263 included participants, 206 (78.3%) were male, and the median (range) age was 50 (23-74) years; the median (range) follow-up was 27.5 (0.1-53.0) months. A total of 131 were randomized to the tislelizumab group and 132 to the placebo group."
-   }
+   },
+   "nAnalysed": 263
   },
   {
    "id": "npc-r309-imae",
@@ -1542,7 +1598,8 @@
       "levelPercent": 95,
       "lower": 11.7,
       "upper": 22.9
-     }
+     },
+     "n": 117
     },
     {
      "group": "Capecitabine, gemcitabine or docetaxel",
@@ -1551,7 +1608,8 @@
       "levelPercent": 95,
       "lower": 10.9,
       "upper": 18.1
-     }
+     },
+     "n": 116
     }
    ],
    "followUp": {
@@ -1566,7 +1624,8 @@
    },
    "context": {
     "text": "Between 5 May 2016 and 28 May 2018, 233 participants were randomly assigned to treatment (pembrolizumab, n = 117; chemotherapy, n = 116); Most participants (86.7%) received study treatment in the second-line or later setting. Median time from randomization to data cut-off (30 November 2020) was 45.1 months (interquartile range, 39.0-48.8 months)."
-   }
+   },
+   "nAnalysed": 233
   },
   {
    "id": "npc-kn122-os-hr",
@@ -1602,7 +1661,8 @@
    },
    "context": {
     "text": "Between 5 May 2016 and 28 May 2018, 233 participants were randomly assigned to treatment (pembrolizumab, n = 117; chemotherapy, n = 116); Most participants (86.7%) received study treatment in the second-line or later setting. Median time from randomization to data cut-off (30 November 2020) was 45.1 months (interquartile range, 39.0-48.8 months)."
-   }
+   },
+   "nAnalysed": 233
   },
   {
    "id": "npc-kn122-trae",
@@ -1679,7 +1739,8 @@
    "groups": [
     {
      "group": "Toripalimab",
-     "median": 1.9
+     "median": 1.9,
+     "n": 190
     }
    ],
    "source": {
@@ -1689,7 +1750,8 @@
    },
    "context": {
     "text": "In this single-arm, multicenter phase II study, patients with RM-NPC received 3 mg/kg toripalimab once every 2 weeks via intravenous infusion until confirmed disease progression or unacceptable toxicity."
-   }
+   },
+   "nAnalysed": 190
   },
   {
    "id": "npc-polaris-os",
@@ -1705,7 +1767,8 @@
    "groups": [
     {
      "group": "Toripalimab",
-     "median": 17.4
+     "median": 17.4,
+     "n": 190
     }
    ],
    "source": {
@@ -1715,7 +1778,8 @@
    },
    "context": {
     "text": "In this single-arm, multicenter phase II study, patients with RM-NPC received 3 mg/kg toripalimab once every 2 weeks via intravenous infusion until confirmed disease progression or unacceptable toxicity."
-   }
+   },
+   "nAnalysed": 190
   }
  ]
 }

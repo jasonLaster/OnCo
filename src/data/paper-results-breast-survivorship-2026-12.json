@@ -184,7 +184,15 @@
       "referenceGroup": "Chemotherapy alone",
       "adjustment": "adjusted",
       "timeOrigin": "randomization",
-      "supersedes": "bsurv-poems-dfs-first"
+      "supersedes": "bsurv-poems-dfs-first",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "age",
+          "chemotherapy regimen",
+          "cancer stage"
+        ]
+      }
     },
     {
       "id": "bsurv-poems-os",
@@ -208,7 +216,15 @@
       "referenceGroup": "Chemotherapy alone",
       "adjustment": "adjusted",
       "timeOrigin": "randomization",
-      "supersedes": "bsurv-poems-os-first"
+      "supersedes": "bsurv-poems-os-first",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "age",
+          "chemotherapy regimen",
+          "cancer stage"
+        ]
+      }
     },
     {
       "id": "bsurv-poems-dfs-5y",
@@ -300,7 +316,14 @@
       "referenceGroup": "Chemotherapy alone",
       "adjustment": "adjusted",
       "analysis": "post-hoc",
-      "timeOrigin": "not-stated"
+      "timeOrigin": "not-stated",
+      "model": {
+        "type": "other",
+        "name": "Age-adjusted hazard ratio model",
+        "covariates": [
+          "age"
+        ]
+      }
     },
     {
       "id": "bsurv-promise-pregnancy-first",
@@ -487,7 +510,17 @@
       "group": "GnRH agonist with chemotherapy",
       "referenceGroup": "Chemotherapy alone",
       "adjustment": "adjusted",
-      "timeOrigin": "randomization"
+      "timeOrigin": "randomization",
+      "model": {
+        "type": "cox",
+        "name": "Mixed-effect Cox proportional hazards model",
+        "covariates": [
+          "age at study entry",
+          "estrogen receptor status",
+          "type and duration of chemotherapy",
+          "tumor stage"
+        ]
+      }
     }
   ],
   "37133584": [
@@ -630,7 +663,25 @@
       "group": "Subsequent pregnancy",
       "referenceGroup": "No subsequent pregnancy",
       "adjustment": "adjusted",
-      "timeOrigin": "not-stated"
+      "timeOrigin": "not-stated",
+      "model": {
+        "type": "cox",
+        "name": "Extended Cox model with pregnancy as a time-varying covariate",
+        "covariates": [
+          "region",
+          "age",
+          "nodal status",
+          "hormone receptor status",
+          "type of breast surgery"
+        ],
+        "stratifiedBy": [
+          "region",
+          "age",
+          "nodal status",
+          "hormone receptor status",
+          "type of breast surgery"
+        ]
+      }
     }
   ],
   "29863451": [
@@ -965,7 +1016,8 @@
       },
       "group": "Clinical visits and mammography",
       "referenceGroup": "Intensive surveillance",
-      "timeOrigin": "not-stated"
+      "timeOrigin": "not-stated",
+      "nAnalysed": 2563
     }
   ],
   "31161975": [

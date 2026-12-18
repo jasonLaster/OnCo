@@ -1989,6 +1989,13 @@
       "context": {
         "location": "Results, Overall survival, A versus C, one-sided P",
         "text": "0.6791"
+      },
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "presence of carcinoma in situ at randomization (yes vs no)",
+          "geography (United States, Western Europe and Canada vs rest of world)"
+        ]
       }
     },
     {

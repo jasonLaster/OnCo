@@ -48393,7 +48393,8 @@
    "model": {
     "type": "cox"
    },
-   "analysisMethod": "itt"
+   "analysisMethod": "itt",
+   "nEvents": 299
   },
   {
    "kind": "median-time-to-event",
@@ -48710,7 +48711,29 @@
    "adjustment": "adjusted",
    "model": {
     "type": "cox",
-    "name": "Inverse probability of censoring weighted Cox"
+    "name": "Inverse probability of censoring weighted Cox",
+    "covariates": [
+     "age",
+     "stage at diagnosis",
+     "previous ARPI medication",
+     "previous radiation",
+     "presence of liver metastases",
+     "bone involvement",
+     "PSA level",
+     "initial Gleason score",
+     "lactate dehydrogenase level",
+     "alkaline phosphatase level",
+     "haemoglobin level",
+     "lymphocyte count",
+     "neutrophil count",
+     "time since prostate cancer diagnosis",
+     "rPD confirmed by BICR",
+     "ECOG performance status"
+    ],
+    "stratifiedBy": [
+     "previous ARPI use setting",
+     "symptomatology"
+    ]
    },
    "analysis": "secondary",
    "context": {

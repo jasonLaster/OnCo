@@ -1361,6 +1361,13 @@
       "context": {
         "location": "Efficacy analyses, model assumption",
         "text": "The main assumption is that treatment affects OS by multiplying the survival time by a given factor once the patient crosses over and starts receiving ruxolitinib (a structural and untestable assumption)."
+      },
+      "model": {
+        "type": "cox",
+        "name": "Rank-preserving structural failure time (RPSFT) crossover-corrected Cox model",
+        "stratifiedBy": [
+          "baseline IPSS risk category"
+        ]
       }
     },
     {

@@ -1417,7 +1417,7 @@ const noControl = "Without a control group, this observation cannot establish a 
   ]);
   add("immune-panel-rfs", "recurrence-free-survival", "association",
     "Higher expression of the immune gene panel was associated with longer relapse-free survival in triple-negative breast cancer.",
-    marker, exploratory);
+    marker);
 }
 
 // PMID 41463184

@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import pkg from "../package.json";
 import { resolveBuildId, writeBuildId } from "./write-build-id";
 
@@ -13,7 +13,16 @@ import { resolveBuildId, writeBuildId } from "./write-build-id";
 const A = "a".repeat(40);
 const B = "b".repeat(40);
 const C = "c".repeat(40);
-const tmp = (): string => mkdtempSync(join(tmpdir(), "build-id-"));
+const dirs: string[] = [];
+function tmp(): string {
+  const dir = mkdtempSync(join(tmpdir(), "build-id-"));
+  dirs.push(dir);
+  return dir;
+}
+afterEach(() => {
+  vi.unstubAllEnvs();
+  for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
 
 describe("build id", () => {
   it("prefers Vercel's commit, then git, then the file ship.sh wrote", () => {
@@ -34,8 +43,17 @@ describe("build id", () => {
   });
 
   it("writes the checkout's HEAD when Vercel names no commit", () => {
-    const path = join(tmp(), "build-id.txt");
-    const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    // Modal snapshots omit .git. Exercise the real Git fallback in a disposable checkout.
+    const dir = tmp();
+    const path = join(dir, "build-id.txt");
+    vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
+    vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
+    vi.stubEnv("GIT_DIR", join(dir, ".git"));
+    vi.stubEnv("GIT_WORK_TREE", dir);
+    const git = (...args: string[]) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
+    git("init", "-q", "-b", "main");
+    git("-c", "user.name=Build fixture", "-c", "user.email=build@example.invalid", "commit", "--allow-empty", "-qm", "fixture");
+    const head = git("rev-parse", "HEAD");
     expect(writeBuildId(path, {})).toBe(head);
     expect(readFileSync(path, "utf8").trim()).toBe(head);
   });

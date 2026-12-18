@@ -30,6 +30,10 @@ function ForecastSummary({ theme }: { theme: Theme }) {
 
 type Props = { edition: Edition; analysis: Analysis };
 
+export function QuestionTest({ scope }: { scope: string }) {
+  return <p className="rb-scope"><strong>OnCo’s test</strong> {scope}</p>;
+}
+
 function ThemeHeading({ view, featured = false }: { view: ThemeView; featured?: boolean }) {
   const { theme, primary, asOf } = view;
   return <div className="rt-head">
@@ -39,6 +43,7 @@ function ThemeHeading({ view, featured = false }: { view: ThemeView; featured?: 
       {!featured && <a href={buildUrl("research", primary.id)}>View argument <ArrowUpRight size={14} /></a>}
     </div>
     <h2>{primary.question}</h2>
+    <QuestionTest scope={primary.scope} />
     <div className="rt-assessment">
       <div className="rt-caption"><strong>OnCo’s assessment</strong><Stance theme={theme} />
         {!featured && <time dateTime={asOf}>Reviewed {dateLabel(asOf)}</time>}
@@ -57,7 +62,7 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
   const results = views.filter(v => {
     if (speaker && !v.authors.some(a => a.original.authorId === speaker)) return false;
     const text = normalize([v.theme.name, v.theme.headline, v.theme.lead, ...v.names, ...v.theme.forecasts.map(f => f.question),
-      ...[...v.sources.values()].flatMap(s => [s.title, s.body]), ...v.cards.map(c => c.question)].join(" "));
+      ...[...v.sources.values()].flatMap(s => [s.title, s.body]), ...v.cards.flatMap(c => [c.title, c.question, c.scope])].join(" "));
     return terms.every(term => text.includes(term));
   });
   const feature = !query.trim() && !speaker ? results[0] : undefined;
@@ -83,7 +88,8 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
       </div>
       <div className="rt-rows">
         {results.filter(v => v !== feature).map(({ theme: t, primary, names, sources }) => <a className="rt-row" key={t.id} href={themeUrl(t.id)}>
-          <span className="rt-index-name"><strong>{t.name}</strong><small>{names.join(" · ")}</small></span>
+          <span className="rt-index-name"><strong>{t.name}</strong>
+            {!!names.length && <small>Sources include {names.join(" · ")}</small>}</span>
           <span><span className="rb-kicker">{primary.kind}</span>{primary.question}</span>
           <Stance theme={t} /><small>{new Set([...sources.values()].map(s => s.source.url)).size} sources</small>
           <ChevronRight size={17} />
@@ -91,7 +97,7 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
         {!results.length && <div className="rt-empty">No themes match these filters. <button onClick={() => { setQuery(""); setSpeaker(""); }}>Reset</button></div>}
       </div>
     </section>
-    <p className="rt-method">Each theme is a dated editorial review of selected sources. Authors’ statements are paraphrased and linked. OnCo owns the interpretations and forecasts. Evidence changes only when a new edition is published.</p>
+    <p className="rt-method">OnCo frames each question and proposes a test. Read the linked paraphrases for what each author actually said. The evidence reflects the date of the review.</p>
   </>;
 }
 
@@ -105,7 +111,7 @@ function ForecastList({ views, asOf }: { views: ThemeView[]; asOf: string }) {
   return <div className="rt-ledger">
     <div className="rt-meta"><span>OnCo · {all.length} forecasts · {count} scored</span><span>As of {dateLabel(asOf)}</span></div>
     <h2>What we expect to see</h2>
-    <p className="rt-deck">Each percentage is our judgment about a specific public event by a deadline. Select a forecast for the reasoning, the source and what counts as yes, no or unresolved.</p>
+    <p className="rt-deck">Each percentage estimates the chance of a specific event by a deadline. A study can start or a deal can close while the underlying hypothesis remains open. Select a forecast to see how we’ll score it.</p>
     <div className="rt-controls">
       <select aria-label="Forecast theme" value={filter} onChange={e => select(e.target.value)}>
         <option value="">All themes</option>{views.map(v => <option key={v.theme.id} value={v.theme.id}>{v.theme.name}</option>)}
@@ -161,7 +167,7 @@ export function AuthorRecord({ analysis, edition, author }: Props & { author: st
 
 function Essay({ view }: { view: ThemeView }) {
   const { theme: t, cards, authors } = view;
-  const copy = [["The case for it", t.caseFor], ["The strongest objection", t.rival],
+  const copy = [["Evidence so far", t.caseFor], ["The strongest objection", t.rival],
     ["Where we land", t.verdict], ["What we checked", t.search]] as const;
   return <div className="rt-columns">
     <div className="rt-essay">
@@ -193,7 +199,7 @@ function Essay({ view }: { view: ThemeView }) {
 function Forecasts({ theme, call, asOf }: { theme: Theme; call: string | null; asOf: string }) {
   const ordered = [...theme.forecasts].sort((a, b) => Number(b.id === call) - Number(a.id === call));
   return <div>
-    <p className="rt-intro">These are OnCo’s estimates for public events. They cannot predict an individual patient’s outcome. Only a later editorial review can record a result.</p>
+    <p className="rt-intro">These forecasts track specific public events. A trial opening or a deal closing cannot establish that a treatment works. The percentages do not predict individual patient outcomes.</p>
     <div className="rt-contracts">
       {ordered.map(f => <article key={f.id} className="rt-contract">
         <div className="rb-line"><span className="rb-kicker">OnCo · {f.decision?.result ?? (asOf > f.by ? "Review due" : "Open")}</span><span>By {dateLabel(f.by)}</span></div>

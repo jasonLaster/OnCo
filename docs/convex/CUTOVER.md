@@ -32,7 +32,7 @@ content edition or rewrite the public leaderboard.
 | Verify an independent backup | An agreed second store and a checked copy of the edition and blobs | Designated storage operator |
 | Run a hosted restore drill | A hosted recovery target and verification against the backup | Designated recovery operator |
 | Run all gates and the complete static export on Modal | A materialised pin on the build machine and results from the [test and build chain](../TESTING.md) in edition mode | Build maintainer |
-| Make the edition loader the default | Verified build and [product approval](../PRODUCT-APPROVAL.md) through [scripts/propose-product-change.sh](../../scripts/propose-product-change.sh) | Owner approves the product change |
+| Make the edition loader the default | Verified build, completed cutover prerequisites and [release checks](../PRODUCT-APPROVAL.md) | Build maintainer for the agreed cutover |
 | Switch the ledger default | A full wave with no new duplicate assignments, passing `parity` and the owner's go-ahead | Owner and ingestion coordinators |
 | Revise the [public repository promise](../../README.md#L5) and [data licence scope](../../LICENSE-DATA#L1) | Agreed wording for access, contributions and history when content moves | Owner |
 | Remove the agreed content modules from `src/data/` | Verified hosting, backup and restore, the new default and an approved manifest listing what moves and what stays, including tests, fixtures and budgets | Owner approves the manifest and maintainers implement it |

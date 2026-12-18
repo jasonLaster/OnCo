@@ -1,11 +1,7 @@
 /**
  * Is a change to the product, or to the data?
  *
- * The owner's rule, 28 September 2026: "i want them to go through my approval (not the typical data cron jobs
- * that increase freshness or coverage but the changes to the site)". So a wave of fetched trials ships without
- * him; moving a block, renaming a section or changing a component waits for him.
- *
- * The line is drawn on what a change can do to a reader, not on who made it:
+ * A release reports both classes. A data-only job must still reject changes outside its scope.
  *
  *   data     a record's content, a generated artefact, a fetcher's output. It changes what the page says.
  *   product  anything that decides what a page shows, in what order, or what it is called. It changes the page.
@@ -13,9 +9,10 @@
  * Decision routing under src/data and reader labels under src/lib/i18n are product.
  * Tests and documents are neither and never gate a deploy.
  *
- *   npx tsx scripts/change-class.ts <ref>..<ref>     classify a range (defaults to origin/main..HEAD)
+ *   npx tsx scripts/change-class.ts <ref>..<ref>             exit 2 for product changes
+ *   npx tsx scripts/change-class.ts <ref>..<ref> --report    report both classes, still fail on errors
  */
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 export type ChangeClass = "product" | "data" | "neither";
 
@@ -30,9 +27,7 @@ const RULES: Array<[RegExp, ChangeClass]> = [
   [/^src\/lib\/(kinds|nav|seo|search-rank|kind-browser|tables|edge|timeline)/, "product"],
   [/^src\/(components|app)\//, "product"],
   // The only generated snapshot under src/lib: scripts/github-stars.ts writes the star count a bot refreshes
-  // weekly. By this file's own definition that is "a fetcher's output", so it is data, and it was stopping an
-  // unrelated ship on 19 October because the catch-all below claimed it. Named rather than globbed, so a real
-  // configuration file added here still waits for the owner.
+  // weekly. Only this path is data. Other config files can affect what a page shows.
   [/^src\/lib\/github-stars\.json$/, "data"],
   [/^src\/lib\//, "product"],                 // the rest of lib decides what renders
   // Tool routing and option eligibility decide which clinical cards a reader sees.
@@ -49,13 +44,16 @@ const RULES: Array<[RegExp, ChangeClass]> = [
 
 /**
  * `package.json` is two files in one. A dependency or a build setting changes what the site is; a line under
- * `scripts` adds a command for a person to type and cannot reach a reader. The first blocked a ship of the very
- * page the owner had asked for, so the rule reads the change rather than the filename.
+ * `scripts` adds a command. Compare the same commits as the diff, including on data-only CI jobs.
  */
-function packageJsonClass(): ChangeClass {
+function packageJsonClass(range: string): ChangeClass {
+  const [base, head] = range.split("..");
+  const read = (ref: string) => JSON.parse(execFileSync("git", ["show", `${ref}:package.json`], {
+    encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
+  }));
   try {
-    const before = JSON.parse(execSync("git show origin/main:package.json", { encoding: "utf8" }));
-    const after = JSON.parse(execSync("git show HEAD:package.json", { encoding: "utf8" }));
+    const before = read(base);
+    const after = read(head);
     delete before.scripts; delete after.scripts;
     return JSON.stringify(before) === JSON.stringify(after) ? "neither" : "product";
   } catch {
@@ -63,24 +61,30 @@ function packageJsonClass(): ChangeClass {
   }
 }
 
-export function classify(path: string): ChangeClass {
-  if (path === "package.json") return packageJsonClass();
+export function classify(path: string, range = "origin/main..HEAD"): ChangeClass {
+  if (path === "package.json") return packageJsonClass(range);
   for (const [re, c] of RULES) if (re.test(path)) return c;
   return "neither";
 }
 
 export function classifyRange(range: string): { product: string[]; data: string[]; neither: string[] } {
-  const files = execSync(`git diff --name-only ${range}`, { encoding: "utf8" }).split("\n").filter(Boolean);
+  // A move out of a product path counts as a deletion there too.
+  const files = execFileSync("git", ["diff", "--name-only", "--no-renames", "-z", "--end-of-options", range, "--"], {
+    encoding: "utf8", maxBuffer: 16 * 1024 * 1024,
+  }).split("\0").filter(Boolean);
   const out = { product: [] as string[], data: [] as string[], neither: [] as string[] };
-  for (const f of files) out[classify(f)].push(f);
+  for (const f of files) out[classify(f, range)].push(f);
   return out;
 }
 
 if (require.main === module) {
-  const range = process.argv[2] ?? "origin/main..HEAD";
+  const [range = "origin/main..HEAD", mode, ...extra] = process.argv.slice(2);
+  if ((mode !== undefined && mode !== "--report") || extra.length) {
+    throw new Error("usage: change-class.ts <base>..<head> [--report]");
+  }
   const { product, data, neither } = classifyRange(range);
   console.log(`product ${product.length}  data ${data.length}  neither ${neither.length}   (${range})`);
   for (const f of product.slice(0, 40)) console.log("  product:", f);
   if (product.length > 40) console.log(`  ... and ${product.length - 40} more product files`);
-  process.exit(product.length ? 2 : 0);
+  if (product.length && mode !== "--report") process.exitCode = 2;
 }

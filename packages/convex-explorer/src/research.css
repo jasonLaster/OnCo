@@ -42,12 +42,14 @@
 .rb .rb-kicker, .rb-list a .rb-kicker { font-size: 11px; font-weight: 670; letter-spacing: .083em; text-transform: uppercase; color: var(--accent); }
 .rb-detail, .rb-scores { padding: clamp(20px, 2.5vw, 36px); font-size: 15px; line-height: 1.56; }
 .rb-detail h2 { margin: 15px 0 10px; }
-.rb-scope { font-size: 16px; max-width: 80ch; }
+.rb-scope { font-size: 16px; max-width: 78ch; line-height: 1.48; }
+.rb-scope strong { display: block; color: var(--ink); font-size: 14px; font-weight: 650; margin-bottom: 3px; }
 .rb-jump { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 14px; }
 .rb-evidence { scroll-margin-top: 20px; }
 .rb-evidence:focus-visible { outline-offset: 8px; border-radius: 4px; }
 .rb-detail section { margin-top: 26px; }
 .rb-statement { padding-top: 20px; border-top: var(--rule); }
+.rb-statement>.rb-byline { margin-top: 5px; }
 .rb-byline { gap: 5px 14px; }
 .rb-statement>.rb-byline a:first-child { font-size: 16px; font-weight: 670; }
 .rb-statement .rb-summary { margin: 8px 0; font-size: 17px; }
@@ -109,7 +111,7 @@
   .rb-claim { flex-direction: column; gap: 4px; }
   .rb-top { margin-bottom: 13px; }
   .rb-switch { width: 100%; }
-  .rb-switch a { flex: 1; justify-content: center; font-size: 13px; }
+  .rb-switch a { flex: 1 0 auto; justify-content: center; font-size: 13px; }
   .rb-tools { justify-content: center; }
   .rb-detail, .rb-scores { padding: 16px; }
   .rb-replay button { padding: 6px; }
@@ -130,6 +132,9 @@
   .rb-table td:nth-child(3)::after { content: " statements"; }
   .rb-table td:nth-child(4)::after { content: " pending"; }
   .rb-table td:nth-child(5)::before { content: "Met / scored  "; }
+}
+@media(max-width: 374px) {
+  .rb-filters:not(.rb-expanded) .rb-toggle span { display: none; }
 }
 @media(max-height: 530px) and (min-width: 901px) {
   .rb-grid aside { max-height: 570px; position: static; }

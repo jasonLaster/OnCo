@@ -128,6 +128,23 @@ test("a public selection excludes unapproved authors, their lines, raw captures 
   assert.throws(() => prepareRelease(verbatim, selected, "2026-02-02"), /verbatim/);
 });
 
+test("public framing leaves the original statements, evidence and scoring untouched", () => {
+  const [original] = edition().cards;
+  const root = fixtures[0].node;
+  const copy = { ...selected[root.id], title: "Access to library books", question: "Do longer hours increase borrowing?",
+    scope: "Compare similar branches with and without longer hours over the same term." };
+  const [card] = prepareRelease(fixtures, { [root.id]: copy }, "2026-02-02").cards;
+  assert.deepEqual(card, { ...original, ...copy });
+  assert.equal(edition().cards[0].title, root.title);
+  const other = fixtures.find(r => r.node.kind === "hypothesis" && r.node.id !== root.id && r.node.caseId === root.caseId).node;
+  const both = { [root.id]: copy, [other.id]: copy };
+  assert.equal(prepareRelease(fixtures, both, "2026-02-02").cards[0].statements.length, 2);
+  assert.throws(() => prepareRelease(fixtures, { ...both, [other.id]: { ...copy, scope: "A different test" } },
+    "2026-02-02"), /Conflicting public question/);
+  assert.throws(() => prepareRelease(fixtures, { [root.id]: { ...copy, title: root.attribution.source.span } },
+    "2026-02-02"), /verbatim/);
+});
+
 test("the board reads only the reviewed slot and publication is conditional, reversible and idempotent", async () => {
   assert.equal(board.current.isPublic, true);
   assert.equal(board.publish.isInternal, true);

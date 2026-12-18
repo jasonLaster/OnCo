@@ -269,6 +269,7 @@ const KIND_FALLBACK: Record<string, string> = {
   molecularClassifications: "Molecular subtypes, transcriptional programs, spatial clusters or cellular ecotypes defined by the article, with markers, mappings and clinical associations.",
   analysisTiming: "Data cutoff, median follow-up, spread (IQR or range), estimation method and population for the analysis in this article. Additional follow-up estimates preserve the statistic, original unit, population and source passage, and can stand alone when follow-up is not printed in months.",
   subjectArticles: "Publications naming this subject in their title or major MeSH headings, with the matched term.",
+  reading: "Which version of the text was read (published, accepted manuscript or preprint), where and when.",
   pubmedIndex: "Publication types, ClinicalTrials.gov accessions and PubMed Central identifier indexed by PubMed.",
   findings: "Key results, one per item, with the numbers.",
   whatItMeans: "Plain English: what this changes for patients, clinicians or the field.",

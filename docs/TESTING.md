@@ -78,7 +78,7 @@ anything. The runner does not run the separate CI build or freshness command.
 
 ## When a render test times out
 
-[AGENTS.md](../AGENTS.md) identifies five files sensitive to machine load.
+Five whole-page render tests are sensitive to machine load.
 
 - `src/app/nested-anchors.test.ts`
 - `src/app/mechanics/mechanics.test.ts`
@@ -99,12 +99,15 @@ page. Fix a failed assertion at its source. Never lower a floor or raise a budge
 
 ## What a release does
 
-[scripts/ship.sh](../scripts/ship.sh) changes the working tree and publishes it. It syncs the changelog
-and validates, then runs type checking, lint and Vitest in parallel. It takes the API build lock, checks
-[product approval](PRODUCT-APPROVAL.md), refreshes the queue and builds the API. It stages the whole tree,
-commits, incorporates upstream changes, pushes and requests a remote production build. The chain checks
-the served build id against the commit and requires HTTP 200 on each requested page.
+[Releases](PRODUCT-APPROVAL.md#static-site) run validation, type checking, lint and the release
+suite on the candidate tree. Product and data changes use the same checks. Inspect the rendered
+page and the live build ID after deployment.
 
-Keep the main checkout untouched during a ship. Do not start gates or another build while it runs.
-The API build clears files that the deployment may still be packing. Check the log, the actual commit
-and the served pages before reporting a release. Product changes require the owner's approval.
+For changes to this workflow, run the focused tests without invoking a real deployment.
+
+```sh
+npx vitest run --maxWorkers=1 scripts/ship.test.ts scripts/change-class.test.ts scripts/gates-parity.test.ts scripts/recheck/workflow.test.ts scripts/write-build-id.test.ts src/app/admin/page.test.ts
+```
+
+The ship tests create a disposable Git origin. They exercise real commits, hooks, the classifier and
+pushes with stand-ins for build commands, GitHub, Vercel and HTTP. They do not publish externally.

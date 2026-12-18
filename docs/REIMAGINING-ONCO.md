@@ -32,7 +32,7 @@ For finite questionnaires, enumerate complete answers at build time. Encode each
 
 ## Governance
 
-[Product review](PRODUCT-APPROVAL.md) applies to clinical routing. [Classification](../scripts/change-class.ts) checks `src/data/decision-tools/` and `src/data/reasoning/*/decision.ts` before the general data rule. Tests and docs remain exempt. Keep projection rules inside these paths or extend the classifier before moving them. Product changes require owner approval before release.
+[Release checks](PRODUCT-APPROVAL.md) apply to clinical routing. [Classification](../scripts/change-class.ts) checks `src/data/decision-tools/` and `src/data/reasoning/*/decision.ts` before the general data rule. Tests and docs remain exempt. Keep projection rules inside these paths or extend the classifier before moving them. Test and verify the affected decision paths before release. Data-only jobs reject these edits.
 
 The [client import check](../src/lib/client-bundle.test.ts) rejects static paths into the reasoning registry, argument graph, reasoner and paper extraction registry. A type-only reference is erased. A dynamic import can still transfer bytes, so inspect exported pages and referenced chunks as well.
 

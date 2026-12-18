@@ -18,7 +18,7 @@ is set. [Cutover status](../convex/CUTOVER.md) lists what has landed and what st
 3. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
    `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
 
-Because the static export has no server authentication, `/admin/ops/` is a public reading surface like `/admin/` ([product approval](../PRODUCT-APPROVAL.md)). Every figure it receives is aggregate or redacted by construction, and `src/app/admin/ops/page.tsx` passes no data into the client bundle so the page's hydration payload stays minimal.
+Because the static export has no server authentication, `/admin/ops/` is a public reading surface like `/admin/` ([release guide](../PRODUCT-APPROVAL.md)). Every figure it receives is aggregate or redacted by construction, and `src/app/admin/ops/page.tsx` passes no data into the client bundle so the page's hydration payload stays minimal.
 
 ## Live-or-snapshot loading rule
 
@@ -82,4 +82,4 @@ The privacy policy lives in `packages/convex-mirror/convex/opsPrivacy.json` and 
 - [Architecture overview](../ARCHITECTURE.md)
 - [Convex operations](../convex/OPERATIONS.md)
 - [Eval registry and floors](../evals/README.md)
-- [Product approval and `/admin/`](../PRODUCT-APPROVAL.md)
+- [Optional proposals at `/admin/`](../PRODUCT-APPROVAL.md#optional-review)

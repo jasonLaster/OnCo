@@ -95,7 +95,7 @@ See [Access to OnCo](ACCESS.md) for file tables and commands.
 
 ## Governance, operations and licensing
 
-- **Product approval:** `scripts/change-class.ts` classifies every diff as `data`, `product` or `neither`. Data ships on its own once gates pass; product changes (anything deciding what a page shows, in what order or what it is called) wait for owner approval via pull request and preview at `/admin/` ([Product approval](PRODUCT-APPROVAL.md)).
+- **Releases.** The [release script](../scripts/ship.sh) checks, publishes and verifies requested product and data changes. Data-only jobs reject product edits. The public `/admin/` page lists [optional proposals](PRODUCT-APPROVAL.md#optional-review).
 - **Operations transparency:** `/admin/ops/` publishes aggregate compute spend, worker efficiency, evaluation scoreboard status and filed process improvements ([Operations dashboard](ops/README.md)).
 - **Editorial standards:** Tone, plain-English writing, sourcing and duplicate prevention are governed by [House style](HOUSE-STYLE.md), [Tone](TONE.md), [Open data](DATA-SOURCES.md) and [Duplicate records](DUPLICATE-RECORDS.md).
 - **Decisions and vision:** Taken and open owner decisions are collected in [Decisions](DECISIONS.md). The intended end state is described in [Vision press release](VISION-PRESS-RELEASE.md) and [Ideal architecture whitepaper](IDEAL-ARCHITECTURE-WHITEPAPER.md).

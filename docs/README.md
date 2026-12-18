@@ -3,8 +3,8 @@
 Master index of OnCo's product, technical, editorial and historical documentation.
 
 - **New to OnCo?** Start with [README](../README.md), [Product overview](PRODUCT.md) and [System architecture](ARCHITECTURE.md).
-- **Making a change?** Read [Contributing](../CONTRIBUTING.md), [House style](HOUSE-STYLE.md) and [Product approval](PRODUCT-APPROVAL.md).
-- **Working as an agent?** Read [AGENTS.md](../AGENTS.md) and [Testing and gates](TESTING.md).
+- **Making a change?** Read [Contributing](../CONTRIBUTING.md), [House style](HOUSE-STYLE.md) and [Releases](PRODUCT-APPROVAL.md).
+- **Working as an agent?** Read [AGENTS.md](../AGENTS.md), [Records and merges](ops/AGENT-WORKFLOWS.md) and [Testing and gates](TESTING.md).
 - **Looking for numbers?** Corpus counts live in one dated scale table in [System architecture](ARCHITECTURE.md) and print live from `npm run validate`.
 
 ## Product
@@ -13,7 +13,7 @@ Master index of OnCo's product, technical, editorial and historical documentatio
 | --- | --- |
 | [Product overview](PRODUCT.md) | Who OnCo serves, the two surfaces, Ask OnCo and decision-aid guarantees, governance and licences |
 | [Explorer guide](EXPLORER-GUIDE.md) | Reader guide to the six views and Revision History drawer of the standalone Convex Explorer |
-| [Product approval](PRODUCT-APPROVAL.md) | Data vs product classification (`scripts/change-class.ts`) and what waits for the owner at `/admin/` |
+| [Releases](PRODUCT-APPROVAL.md) | Automated checks, data-only jobs, optional proposals and live verification |
 | [Operations dashboard](ops/README.md) | What `/admin/ops/` shows, where each panel's figures come from and what the privacy filter removes |
 | [Decisions](DECISIONS.md) | Taken and open owner decisions, with dates and links to their in-repo sources |
 | [Access: web, API, CLI and MCP](ACCESS.md) | Static API layout under `/api/v1/`, `onco-cc` CLI and `onco-mcp` server |

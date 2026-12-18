@@ -124,7 +124,7 @@ const TYPE: Array<{ name: string; spec: string; el: ReactNode }> = [
   { name: "Body", spec: "System UI face, 15 to 16 px, line height 1.55", el: <p className="text-body">Every claim carries a source, and a missing figure is named as missing rather than guessed.</p> },
   { name: "Small", spec: "13 px, muted", el: <p className="text-small text-muted">Checked against the FDA label, 12 December 2026.</p> },
   { name: "Kicker", spec: ".kicker, 11 px caps, tracked 0.14em", el: <p className="kicker">Treatments</p> },
-  { name: "Mono", spec: "Geist Mono, identifiers", el: <p className="font-mono text-sm">NCT02574455 · 10.1056/NEJMoa2028485</p> },
+  { name: "Mono", spec: "Geist Mono, identifiers", el: <p className="font-mono text-sm">NCT00000000 · 10.0000/example (sample identifiers)</p> },
 ];
 
 const OPEN: Array<{ q: string; note: string }> = [

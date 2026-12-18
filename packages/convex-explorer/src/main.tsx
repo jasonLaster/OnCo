@@ -18,7 +18,6 @@ import {
   WifiOff,
   Workflow,
 } from "lucide-react";
-import "@fontsource-variable/public-sans";
 import "./style.css";
 import { api } from "./api";
 import { buildUrl, isAppPath, migrateLegacyHash, navigate, useRoute, type Page, type Route } from "./router";
@@ -33,6 +32,7 @@ import { Conflicts } from "./Evidence";
 import { Ingest } from "./Ingest";
 import { Evals } from "./Evals";
 import { Editions, RevisionDrawer } from "./Editions";
+import { Design } from "./Design";
 
 const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const evalUrl = import.meta.env.VITE_EVAL_CONVEX_URL || url;
@@ -108,7 +108,7 @@ function focusSearch() {
 function DataView({ route }: { route: Route }) {
   const isEval = route.page === "evals";
   const activeUrl = isEval ? evalUrl : url;
-  const data = useQuery(api.overview, isEval || route.page === "research" ? "skip" : {});
+  const data = useQuery(api.overview, isEval || route.page === "research" || route.page === "design" ? "skip" : {});
   const { isWebSocketConnected: connected } = useConvexConnectionState();
   const [waiting, setWaiting] = useState(false);
   useEffect(() => {
@@ -138,7 +138,9 @@ function DataView({ route }: { route: Route }) {
           {data ? "Displayed data may be stale." : "Check the backend and VITE_CONVEX_URL."}
         </div>
       )}
-      {page === "research" ? (
+      {page === "design" ? (
+        <Design />
+      ) : page === "research" ? (
         <Suspense fallback={<Skeleton />}><Research id={id} params={params} /></Suspense>
       ) : isEval ? (
         <Evals key={id} id={id} params={params} />

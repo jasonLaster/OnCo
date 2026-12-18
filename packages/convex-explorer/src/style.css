@@ -1,21 +1,26 @@
 :root {
-  --bg: #f4f7fa;
+  --bg: #f8f9fa;
   --paper: #fff;
-  --ink: #152d42;
-  --muted: #54697c;
-  --border: #d8e1e9;
-  --accent: #006e69;
-  --wash: #e3f4f1;
+  --ink: #1a1a2e;
+  --muted: #5b6072;
+  --border: #e5e7eb;
+  --accent: #4f46e5;
+  --wash: #eef2ff;
   --blue: #335fa4;
-  --tint: #edf3fc;
+  --tint: #f1f2f6;
   --amber: #8d4906;
   --gold: #e7ba75;
   --warning: #fff7e6;
-  --rail: #e2eaf1;
+  --rail: #e5e7eb;
   color-scheme: light;
+  /* The oncobase reader's palette and face: indigo on neutral grays, deep navy by night, the system UI font. */
   font:
-    14px/1.5 "Public Sans Variable",
+    14px/1.5 ui-sans-serif,
     system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
     sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -23,19 +28,19 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0c1621;
-  --paper: #142433;
-  --ink: #e5edf5;
-  --muted: #a6bacb;
-  --border: #304252;
-  --accent: #73dfd0;
-  --wash: #143b3e;
+  --bg: #0f0f1a;
+  --paper: #161625;
+  --ink: #ececf4;
+  --muted: #a0a4b8;
+  --border: #2d2d44;
+  --accent: #818cf8;
+  --wash: #1e1b4b;
   --blue: #9dc6f9;
-  --tint: #20374d;
+  --tint: #1e1e32;
   --amber: #ffcd87;
   --gold: #886536;
   --warning: #362b1c;
-  --rail: #2a4053;
+  --rail: #2d2d44;
 }
 * {
   box-sizing: border-box;
@@ -114,13 +119,13 @@ input[type="checkbox"] {
   accent-color: var(--accent);
 }
 button.primary {
-  background: #00736c;
+  background: #4f46e5;
   color: white;
   border-color: transparent;
   padding-inline: 19px;
 }
 button.primary:hover {
-  background: #005a55;
+  background: #4338ca;
 }
 button.subtle,
 button.text {
@@ -181,8 +186,12 @@ pre {
   border-radius: 6px;
 }
 header {
-  background: #102b40;
+  background: #1a1a2e;
   color: white;
+}
+:root[data-theme="dark"] header {
+  background: #161625;
+  border-bottom: 1px solid #2d2d44;
 }
 .shell {
   max-width: 1380px;
@@ -215,15 +224,15 @@ nav,
   letter-spacing: -0.04em;
 }
 .brand svg {
-  color: #71ded1;
+  color: #a5b4fc;
   margin-right: 2px;
 }
 .brand span {
   font-size: 15px;
-  color: #bdd0dc;
+  color: #c7c9dc;
   letter-spacing: -0.015em;
   font-weight: 480;
-  border-left: 1px solid #466174;
+  border-left: 1px solid #3d3d5c;
   padding-left: 10px;
   margin-left: 3px;
 }
@@ -235,7 +244,7 @@ nav a {
   padding: 0 14px;
   align-self: stretch;
   position: relative;
-  color: #c0d2e0 !important;
+  color: #c7c9dc !important;
 }
 nav a:hover,
 .actions > *:hover {
@@ -249,7 +258,7 @@ nav a[aria-current]::after {
   position: absolute;
   inset: auto 10px 0;
   height: 3px;
-  background: #6adccd;
+  background: #818cf8;
 }
 .actions {
   margin-left: auto;
@@ -792,7 +801,7 @@ dialog {
   overflow-wrap: anywhere;
 }
 dialog::backdrop {
-  background: #00182566;
+  background: #0f0f1a66;
 }
 .signal-pill {
   display: inline-flex;
@@ -999,43 +1008,43 @@ dialog::backdrop {
 
 /* ── Claims page ─────────────────────────────────────────────────────────
    Search, filter rail, claim cards and the annotated article reader share
-   one system: Inter and JetBrains Mono, hairline rules, 4–6px radii, a near-
-   black action colour, sage for decision evidence and rose for conflicts. */
+   one system: the system UI face and JetBrains Mono, hairline rules, 4–6px radii, an
+   indigo action colour and decision evidence (the oncobase accent), rose for conflicts. */
 .claims-page {
-  --j-paper: #fdfcfc;
+  --j-paper: #ffffff;
   --j-surface: #ffffff;
-  --j-ink: #171919;
-  --j-ink-strong: #111111;
+  --j-ink: #1a1a2e;
+  --j-ink-strong: #111122;
   --j-ink-badge: #222222;
-  --j-muted-1: #444444;
-  --j-muted-2: #555555;
-  --j-muted-3: #777777;
-  --j-muted-4: #888888;
-  --j-rule-light: #eeeeee;
-  --j-rule-med: #e5e5e5;
-  --j-rule-strong: #dddddd;
-  --j-dark-badge: #1b2028;
-  --j-dark-action: #24293e;
+  --j-muted-1: #3f4356;
+  --j-muted-2: #4b5063;
+  --j-muted-3: #5b6072;
+  --j-muted-4: #6b7083;
+  --j-rule-light: #eef0f3;
+  --j-rule-med: #e5e7eb;
+  --j-rule-strong: #d1d5db;
+  --j-dark-badge: #1a1a2e;
+  --j-dark-action: #4f46e5;
   --j-on-dark: #ffffff;
-  --j-sage: #7a9a8c;
-  --j-sage-bg: #e6efe9;
-  --j-sage-border: #7a9a8c;
-  --j-sage-ink: #3d5c4f;
-  --j-neutral-bg: #f6f7f7;
-  --j-active-ink: #5a8573;
+  --j-sage: #6366f1;
+  --j-sage-bg: #eef2ff;
+  --j-sage-border: #a5b4fc;
+  --j-sage-ink: #3730a3;
+  --j-neutral-bg: #f3f4f6;
+  --j-active-ink: #4f46e5;
   --j-conflict-bg: #fef9f9;
   --j-conflict-border: #f0dfdf;
   --j-conflict-ink: #9c6b6b;
-  --j-quote-kept: #f6f7f8;
+  --j-quote-kept: #f5f6ff;
   --j-quote-conflict: #fdf8f8;
-  --j-excerpt-bg: #f8f8f8;
-  --j-focus-ring: #24293e;
+  --j-excerpt-bg: #f8f9fa;
+  --j-focus-ring: #4f46e5;
   --j-shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.04);
   --j-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.03);
   --j-radius-card: 6px;
   --j-radius-sm: 4px;
   --j-radius-pill: 20px;
-  --j-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --j-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --j-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   background: var(--j-paper);
@@ -1048,40 +1057,40 @@ dialog::backdrop {
   overflow-wrap: anywhere;
 }
 :root[data-theme="dark"] .claims-page {
-  --j-paper: #0f1416;
-  --j-surface: #161c1f;
-  --j-ink: #e6e8e8;
+  --j-paper: #0f0f1a;
+  --j-surface: #161625;
+  --j-ink: #ececf4;
   --j-ink-strong: #f2f3f3;
   --j-ink-badge: #dcdfe0;
   --j-muted-1: #c4c8c9;
   --j-muted-2: #b0b5b6;
   --j-muted-3: #979d9e;
   --j-muted-4: #868c8d;
-  --j-rule-light: #232a2d;
-  --j-rule-med: #2c3437;
-  --j-rule-strong: #343d40;
+  --j-rule-light: #23233a;
+  --j-rule-med: #2d2d44;
+  --j-rule-strong: #3d3d5c;
   --j-dark-badge: #e6e8e8;
-  --j-dark-action: #e6e8e8;
-  --j-on-dark: #111111;
-  --j-sage: #8fb3a3;
-  --j-sage-bg: #1d2b25;
-  --j-sage-border: #5f8273;
-  --j-sage-ink: #b7d3c6;
-  --j-neutral-bg: #1b2124;
-  --j-active-ink: #8fb8a6;
+  --j-dark-action: #818cf8;
+  --j-on-dark: #0f0f1a;
+  --j-sage: #818cf8;
+  --j-sage-bg: #1e1b4b;
+  --j-sage-border: #4f46e5;
+  --j-sage-ink: #c7d2fe;
+  --j-neutral-bg: #1e1e32;
+  --j-active-ink: #a5b4fc;
   --j-conflict-bg: #2a1d1d;
   --j-conflict-border: #4a3030;
   --j-conflict-ink: #d6a3a3;
-  --j-quote-kept: #1a2023;
+  --j-quote-kept: #1a1a2e;
   --j-quote-conflict: #261b1b;
-  --j-excerpt-bg: #1a2023;
-  --j-focus-ring: #e6e8e8;
+  --j-excerpt-bg: #1a1a2e;
+  --j-focus-ring: #818cf8;
 }
 body:has(.claims-page) {
-  background: #fdfcfc;
+  background: #ffffff;
 }
 :root[data-theme="dark"] body:has(.claims-page) {
-  background: #0f1416;
+  background: #0f0f1a;
 }
 main.shell:has(.claims-page) {
   max-width: none;
@@ -3883,4 +3892,228 @@ main.shell:has(.claims-page) {
   .claims-page .ask-submit {
     width: 100%;
   }
+}
+
+/* ── Design page (/design) ───────────────────────────────────────────────
+   A working sheet for the palette, type and components. Theme boxes set the
+   tokens inline, so light and dark show side by side. */
+.design-page {
+  padding: 32px 0 72px;
+  display: grid;
+  gap: 40px;
+}
+.design-page h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 6px 0 10px;
+}
+.design-page h2 {
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.design-page h3 {
+  font-size: 19px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  margin: 4px 0 6px;
+}
+.design-head {
+  max-width: 78ch;
+}
+.design-kicker {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.design-muted {
+  color: var(--muted);
+  max-width: 78ch;
+}
+.design-pair {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+}
+.design-island {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.design-swatches {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+.design-swatches li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.design-swatches small,
+.design-swatches code {
+  display: block;
+}
+.design-swatches small {
+  color: var(--muted);
+}
+.design-chip {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.design-roles,
+.design-direction {
+  display: grid;
+  gap: 6px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  margin-top: 14px;
+}
+.design-roles > div,
+.design-direction > div {
+  display: flex;
+  gap: 10px;
+}
+.design-roles dd,
+.design-direction dd {
+  color: var(--muted);
+}
+.design-direction > div {
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.design-direction dt {
+  font-weight: 620;
+}
+.design-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.design-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 550;
+  padding: 6px 8px 6px 0;
+}
+.design-table td {
+  border-top: 1px solid var(--border);
+  padding: 6px 8px 6px 0;
+}
+.design-table td:last-child,
+.design-table th:last-child {
+  text-align: right;
+}
+.design-table small {
+  color: var(--muted);
+}
+.design-sample {
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.design-specimen {
+  display: grid;
+  gap: 12px;
+}
+.design-appbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #fff;
+}
+.design-appbar span {
+  color: #c7c9dc;
+  border-left: 1px solid #3d3d5c;
+  padding-left: 10px;
+}
+.design-appbar em {
+  font-style: normal;
+  color: #c7c9dc;
+  font-size: 13px;
+}
+.design-appbar em:first-of-type {
+  margin-left: auto;
+}
+.design-appbar em[aria-current] {
+  color: #fff;
+  box-shadow: inset 0 -2px #818cf8;
+}
+.design-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.design-pill {
+  font-size: 12px;
+  font-weight: 620;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--wash);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.design-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.design-primary,
+.design-secondary {
+  display: inline-flex;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 620;
+}
+.design-primary {
+  background: var(--accent);
+  color: var(--paper);
+}
+.design-secondary {
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.design-well {
+  background: var(--tint);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.design-type {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
 }

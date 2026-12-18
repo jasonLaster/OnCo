@@ -406,6 +406,8 @@ const kinds: [string, RegExp][] = [
   ["freshness", /\bfresh(?:ness)?\b/i], ["audit", /\baudits?\b/i], ["eval", /\bevals?\b/i],
   ["yield", /\byield\b/i], ["dedupe", /\bdedupe\b/i], ["render", /\brender\b/i], ["build", /\bbuild\b/i],
 ];
+/** The job kind the dashboard and scripts/ops-trends.ts both use, from a job name and its command. */
+export const jobKind = (text: string) => kinds.find(([, pattern]) => pattern.test(text))?.[0] ?? "other";
 function running(pid?: number) {
   if (!pid) return false;
   try { process.kill(Number(pid), 0); return true; }
@@ -436,7 +438,7 @@ export function modalRows(since: string, root = join(homedir(), ".onco-modal/tra
       const n = (counts.get(row.job) ?? 0) + 1;
       counts.set(row.job, n);
       const text = row.job + " " + (commands.get(row.job) ?? "");
-      const kind = kinds.find(([, pattern]) => pattern.test(text))?.[0] ?? "other";
+      const kind = jobKind(text);
       const cpu = row.cpu || 0, memoryMb = row.memory_mb || 0, maxRssMb = row.max_rss_mb || 0;
       const usedCoreS = (row.user_s || 0) + (row.sys_s || 0);
       const estimate = Math.max(cpu * wallS, usedCoreS) * 0.00003942 + Math.max(memoryMb, maxRssMb) / 1024 * wallS * 0.00000672;

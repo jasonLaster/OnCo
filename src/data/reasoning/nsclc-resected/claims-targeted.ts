@@ -8,6 +8,7 @@ import { ALK_RESECTED, EGFR_AFTER_CHEMO, EGFR_RESECTED, EGFR_RESECTED_II_IIIA, E
  * planned analysis beside it, because the latest is post hoc and incompletely followed.
  */
 const UPDATE_EXPLORATORY = "The 2022-cutoff update is described by its authors as exploratory: no further formal testing was planned after the primary analysis.";
+const ADAURA_STAGE = "Stage was known before randomization. The stage II to IIIA group excludes stage IB and overlaps with the overall trial population. These results cannot establish a difference in benefit by stage.";
 const POST_HOC_FOLLOW_UP = "Post hoc: 431 of 558 survivors at the planned final analysis were followed further; the other 127 stay censored at the 2023 cutoff.";
 
 export const targetedClaims: ClaimInput[] = [
@@ -80,14 +81,14 @@ export const targetedClaims: ClaimInput[] = [
     intervention: ["osimertinib"],
     evidence: [
       { result: "adaura-os-hr-stage-ii-iiia-2026", direction: "supports", inference: "randomized-subgroup",
-        applicability: { analysis: POST_HOC_FOLLOW_UP } },
+        applicability: { subgroup: ADAURA_STAGE, analysis: POST_HOC_FOLLOW_UP } },
       { result: "adaura-os-8y-stage-ii-iiia-2026", direction: "supports", inference: "randomized-subgroup",
-        applicability: { analysis: POST_HOC_FOLLOW_UP }, overlapNote: "The landmark rates behind the 2026 hazard ratio." },
+        applicability: { subgroup: ADAURA_STAGE, analysis: POST_HOC_FOLLOW_UP }, overlapNote: "The landmark rates behind the 2026 hazard ratio." },
       { result: "adaura-os-hr-stage-ii-iiia-2023", direction: "supports", inference: "randomized-subgroup",
-        applicability: { superseded: "Replaced by the post hoc 2026 cut; kept as the planned final analysis." },
+        applicability: { subgroup: ADAURA_STAGE, superseded: "Replaced by the post hoc 2026 cut; kept as the planned final analysis." },
         overlapNote: "The planned final analysis of the same patients." },
       { result: "adaura-os-5y-stage-ii-iiia-2023", direction: "supports", inference: "randomized-subgroup",
-        applicability: {}, overlapNote: "The 5-year rates of the planned final analysis." },
+        applicability: { subgroup: ADAURA_STAGE }, overlapNote: "The 5-year rates of the planned final analysis." },
     ],
   },
   {
@@ -150,7 +151,8 @@ export const targetedClaims: ClaimInput[] = [
       { result: "alina-dfs-hr-itt", direction: "supports", inference: "randomized-comparison", applicability: {} },
       { result: "alina-dfs-2y-itt", direction: "supports", inference: "randomized-comparison", applicability: {},
         overlapNote: "The landmark rates behind the same hazard ratio." },
-      { result: "alina-dfs-hr-stage-ii-iiia", direction: "supports", inference: "randomized-subgroup", applicability: {},
+      { result: "alina-dfs-hr-stage-ii-iiia", direction: "supports", inference: "randomized-subgroup",
+        applicability: { subgroup: "Stage was known before randomization. ALINA tested disease-free survival first in stage II or IIIA. This estimate alone cannot tell us the benefit in stage IB." },
         overlapNote: "The first population in the hierarchical test, inside the intention-to-treat population: the same result for most of the same people." },
     ],
   },

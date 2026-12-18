@@ -125,7 +125,8 @@ export const ALIASES = {
     "rcb 2": ["rcb-ii"],
     "rcb-iii": ["rcb-iii"],
     "rcb 3": ["rcb-iii"],
-    "residual disease": ["rcb-any"],
+    "any rcb": ["rcb-any"],
+    "residual cancer burden": ["rcb-any"],
   },
   setting: {
     adjuvant: ["adjuvant"],
@@ -327,6 +328,7 @@ export function buildPrompt(query, facets) {
     "You convert a clinician's or patient's search phrase into filters for a cited oncology claim database.",
     "Reply with a single JSON object and nothing else. Use ONLY the allowed slugs below, exactly as written. Never invent a slug.",
     "If part of the phrase has no matching slug, put the words in `q` as free text. Omit any key you are not sure about.",
+    "Only set rcb-any for explicit RCB or residual cancer burden. Never infer it from residual disease, MRD or ctDNA.",
     "Keys: cancer, subtype, setting, stage, rcb, drug, target, payload, endpoint, claimKind, signal, onlyDecisions, onlyConflicts, hideZero, sort, q.",
     `signal is one of: ${SIGNALS.join(", ")} (safety = toxicity / adverse events; efficacy = survival and response).`,
     "onlyDecisions, onlyConflicts and hideZero are booleans: onlyDecisions for claims used in decision models, onlyConflicts for conflicting or contradictory sources.",
@@ -338,6 +340,27 @@ export function buildPrompt(query, facets) {
     ...lines,
   ].join("\n");
   return { system, user: `Search phrase: ${String(query).trim().slice(0, 500)}` };
+}
+
+// An outcome being predicted is not the patient's current treatment setting.
+// A generic vaccine question does not specify a particular vaccine formulation.
+function removeUnrequestedFilters(filters, text) {
+  const phrase = norm(text);
+  let corrected = false;
+  if (filters.rcb === "rcb-any" && !/\b(?:rcb|residual cancer burden)\b/.test(phrase)) {
+    delete filters.rcb;
+    corrected = true;
+  }
+  if (filters.setting === "relapse" && /\b(?:predict(?:s|ing)?|prediction of|risk of) relapse\b/.test(phrase)) {
+    delete filters.setting;
+    corrected = true;
+  }
+  if (filters.drug === "hpv-bivalent-vaccine" && /\bhpv vaccine\b/.test(phrase) && !/\b(?:bivalent|cervarix)\b/.test(phrase)) {
+    delete filters.drug;
+    if (!/\bhpv\b/i.test(filters.q ?? "")) filters.q = ("HPV vaccine " + (filters.q ?? "")).trim().slice(0, 160);
+    corrected = true;
+  }
+  return corrected;
 }
 
 /** Deterministic parser: longest alias/label/slug match per facet, plus signal and scope phrases. */
@@ -376,12 +399,8 @@ export function fallbackParseQuery(query, facets) {
       }
     }
   }
-  for (const [re, signal] of SIGNAL_PHRASES) {
-    if (re.test(text)) {
-      filters.signal = signal;
-      break;
-    }
-  }
+  const signalMatch = SIGNAL_PHRASES.find(([re]) => re.test(text));
+  if (signalMatch) filters.signal = signalMatch[1];
   // A survival/AE endpoint already says what the reader wants; don't double up.
   if (filters.endpoint === "adverse-event" && !filters.signal) filters.signal = "safety";
   if (DECISION_RE.test(text)) filters.onlyDecisions = true;
@@ -389,8 +408,15 @@ export function fallbackParseQuery(query, facets) {
   if (NONZERO_RE.test(text)) filters.hideZero = true;
   if (NEWEST_RE.test(text)) filters.sort = "newest";
 
-  // Leftover words are not guessed at; the whole phrase becomes text search only
-  // when nothing structured was recognised.
+  removeUnrequestedFilters(filters, text);
+  // A signal alone loses the subject. The text index requires every word,
+  // so omit the matched signal and linking words in the remaining phrase.
+  if (signalMatch && countApplied(filters) === 1 && /\bvaccines?\b/i.test(text)) {
+    const subject = text.replace(signalMatch[0], " ")
+      .replace(/\b(?:of|in|for|against|the|with|and)\b/gi, " ").trim().replace(/\s+/g, " ");
+    if (subject) filters.q = subject.slice(0, 160);
+  }
+  if (/\bctDNA\b/i.test(text) && !filters.endpoint && filters.cancer && !filters.q) filters.q = "ctDNA";
   if (countApplied(filters) === 0 && text.trim()) filters.q = text.trim().replace(/\s+/g, " ").slice(0, 160);
   return filters;
 }
@@ -408,25 +434,38 @@ function buildResult(filters, facets, mode, model, explanation, warning) {
   return result;
 }
 
-/** Extract a JSON object from a model reply (tolerates code fences and prose). */
+/** Read one complete object, ignoring prose and fences but never salvaging a nested partial reply. */
 export function parseModelJson(content) {
+  if (Array.isArray(content)) {
+    content = content.filter(part => part?.type === "text" && typeof part.text === "string").map(part => part.text).join("");
+  }
   if (typeof content !== "string") return null;
-  const trimmed = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "");
   try {
-    const out = JSON.parse(trimmed);
-    return isObject(out) ? out : null;
+    const value = JSON.parse(content);
+    return isObject(value) ? value : null;
   } catch {
-    const start = trimmed.indexOf("{");
-    const end = trimmed.lastIndexOf("}");
-    if (start >= 0 && end > start) {
-      try {
-        const out = JSON.parse(trimmed.slice(start, end + 1));
-        return isObject(out) ? out : null;
-      } catch {
-        return null;
+    // Match balanced objects in decorated replies. Quotes can contain escaped quotes and braces.
+    let start = 0, depth = 0, quoted = false;
+    let result = null;
+    for (let i = 0; i < content.length; i++) {
+      const ch = content[i];
+      if (quoted) {
+        if (ch === "\\") i++;
+        else if (ch === '"') quoted = false;
+      } else if (ch === '"' && depth) quoted = true;
+      else if (ch === "{") {
+        if (depth++ === 0) start = i;
+      } else if (ch === "}" && depth && --depth === 0) {
+        try {
+          const value = JSON.parse(content.slice(start, i + 1));
+          if (result) return null; // Multiple answers are ambiguous.
+          result = value;
+        } catch {
+          // A brace in the surrounding prose need not be JSON.
+        }
       }
     }
-    return null;
+    return depth ? null : result;
   }
 }
 
@@ -452,7 +491,8 @@ export async function parseWithGateway(query, facets, env = process.env, fetchIm
       body: JSON.stringify({
         model,
         temperature: 0,
-        max_tokens: 400,
+        // Leave room for reasoning before the short JSON answer.
+        max_tokens: 2048,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },
@@ -463,11 +503,15 @@ export async function parseWithGateway(query, facets, env = process.env, fetchIm
     });
     if (!res.ok) return fallback(`AI Gateway returned ${res.status}; used the local parser.`);
     const body = await res.json();
-    const raw = parseModelJson(body?.choices?.[0]?.message?.content);
+    const choice = body?.choices?.[0];
+    if (choice?.finish_reason === "length") return fallback("AI Gateway reply reached the token limit; used the local parser.");
+    const raw = parseModelJson(choice?.message?.content);
     if (!raw) return fallback("AI Gateway reply was not valid JSON; used the local parser.");
     const { filters } = validateParsedFilters(raw, facets);
+    // Discard the model's explanation too if it describes a filter we removed.
+    const corrected = removeUnrequestedFilters(filters, text);
     if (countApplied(filters) === 0) return fallback("AI Gateway returned no usable filters; used the local parser.");
-    return buildResult(filters, facets, "ai-gateway", model, typeof raw.explanation === "string" ? raw.explanation.slice(0, 280) : undefined);
+    return buildResult(filters, facets, "ai-gateway", model, !corrected && typeof raw.explanation === "string" ? raw.explanation.slice(0, 280) : undefined);
   } catch (error) {
     const timedOut = error?.name === "TimeoutError" || error?.name === "AbortError";
     return fallback(timedOut ? "AI Gateway timed out; used the local parser." : "AI Gateway was unreachable; used the local parser.");

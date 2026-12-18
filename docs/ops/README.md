@@ -78,6 +78,7 @@ The privacy policy lives in `packages/convex-mirror/convex/opsPrivacy.json` and 
 ## Related documents
 
 - [Continual improvement CLI reference](CONTINUAL-IMPROVEMENT.md)
+- [Cost curves: the tracked daily and per-wave series](CONTINUAL-IMPROVEMENT.md#cost-curves), drawn in [trends/curves.svg](trends/curves.svg)
 - [Architecture overview](../ARCHITECTURE.md)
 - [Convex operations](../convex/OPERATIONS.md)
 - [Eval registry and floors](../evals/README.md)

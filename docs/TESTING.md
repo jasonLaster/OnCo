@@ -15,7 +15,7 @@ The root [package scripts](../package.json) define the wider gates.
 | `npm run validate` | `tsx scripts/validate.ts` checks the corpus. |
 | `npm run typecheck` | `tsc --noEmit` checks TypeScript. |
 | `npm run lint` | `eslint` checks the source. |
-| `npm test` | `vitest run` runs the configured suite. Pass filenames to `npx vitest run` for a focused check. |
+| `npm test` | `vitest run` runs the configured suite. Agents name the files instead: `npx vitest run <files>`. See [Targeted tests only](#targeted-tests-only). |
 | `npm run freshness:check` | `tsx scripts/freshness.ts --check` writes the review report and checks the critical overdue limit. `npm run freshness` only produces the report. |
 | `npm run build` | `npm run build:api` generates the API, indexes and reports before `next build` exports the site. |
 | `bun test packages/convex-mirror/src/` | Runs the Bun test suite for the Convex mirror, ops, evidence, shadow-sync, explorer-sync and edition-cutover CLIs (`bun run test` inside `packages/convex-mirror/`). |
@@ -41,6 +41,23 @@ The build job runs `npm run build`. The freshness limit counts critical overdue 
 events. The [trial prose ratchet](../scripts/reasoning/check-freshness-ratchet.ts) separately compares
 trial wording with later results. A deadline check cannot detect that mismatch.
 
+## Targeted tests only
+
+By the owner's decision of 18 December 2026, agents run only the test files a change touches, never the
+whole Vitest suite. On 17 December two whole-suite runs on Modal cost an estimated $1.71 and $1.74,
+64 per cent of that day's traced Modal spend, and 15 of their 16 shards failed, mostly on failures already
+known on a clean commit. CI still runs the whole suite on every pull request; that run is the check of
+everything else.
+
+The Modal runner enforces the rule. It refuses `--gates vitest`, and any `--cmd` that runs `vitest`,
+`vitest run`, `npm test` or `npm run test` without naming a test file or a directory below `src/`, `scripts/`
+or `packages/`. A filter of `.`, `src`, `scripts` or `packages`, or a bare word that only matches part of a
+path, counts as the whole suite. The refusal comes before any sandbox starts, exits 4 and prints one line
+saying how to name the files. `--gates all` runs validation, type checking and lint. Only the owner approves
+a whole-suite run, by setting `ONCO_FULL_SUITE_APPROVED=1` for that run, and the runner records the
+override in the trace's `meta.json`. An agent never sets it. On a Mac,
+[vitest-local-guard](../scripts/vitest-local-guard.ts) separately refuses broad local runs.
+
 ## Running checks on Modal
 
 The agent runner lives **outside this repository** in `~/.claude/skills/onco-modal-runner/`.
@@ -50,14 +67,14 @@ with `uv` from the worktree being tested. Choose the focused command or the wide
 ```sh
 R=~/.claude/skills/onco-modal-runner/scripts/onco_modal.py
 uv run --script "$R" run --worktree "$PWD" --cmd "ops=npx vitest run src/lib/ops-dashboard.test.ts scripts/ops-snapshot.test.ts"
-uv run --script "$R" run --worktree "$PWD" --gates validate,typecheck,lint
-uv run --script "$R" run --worktree "$PWD" --gates vitest
+uv run --script "$R" run --worktree "$PWD" --gates all
+uv run --script "$R" run --worktree "$PWD" --dry-run --gates all --cmd "t=npx vitest run src/lib/tone.test.ts"
 ```
 
 Each `--cmd` gets a sandbox. The runner applies worktree changes to a cached snapshot, including eligible
 untracked files. Keep private material out of the worktree. Check the job log and the files included in
-the trace before interpreting a difference. The Vitest gate divides the suite into shards. It does not
-run the separate CI build or freshness command.
+the trace before interpreting a difference. `--dry-run` prints the planned jobs without starting
+anything. The runner does not run the separate CI build or freshness command.
 
 ## When a render test times out
 

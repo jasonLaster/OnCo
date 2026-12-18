@@ -244,7 +244,8 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
   const add = study("colon-adjuvant", scotWhole, [strategy("shorter-oxaliplatin-course")], [strategy("longer-oxaliplatin-course")], "active", []);
   add("scot-regimen-os-subgroups", "overall-survival", "subgroup",
     "In SCOT, the authors found no obvious imbalance in prognostic factors to explain the apparent variation in overall survival by regimen with shorter treatment.",
-    "Other differences between patients receiving the regimens could still explain the pattern.");
+    "Other differences between patients receiving the regimens could still explain the pattern.",
+    { subgroup: "Patients and clinicians chose CAPOX or FOLFOX before randomization. SCOT randomized treatment duration, so differences between regimens may reflect who received each one." });
 }
 
 // PMID 27717299
@@ -776,7 +777,8 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
     toxicity);
   add("velo-rechallenge-pfs-subgroups", "progression-free-survival", "subgroup",
     "VELO investigators described better time without progression with rechallenge in the subgroup with plasma RAS and BRAF wild-type results.",
-    "A favourable result in this subgroup does not establish a difference from the treatment effect in other patients.");
+    "A favourable result in this subgroup does not establish a difference from the treatment effect in other patients.",
+    { subgroup: "The groups were defined by plasma results before rechallenge. A comparison within the wild-type group cannot establish whether treatment benefit varies by plasma RAS status." });
 }
 
 // PMID 39308141
@@ -1394,4 +1396,8 @@ bound("tnbc-residual", "tavares-2026-os-hr-capecitabine", "observed",
 study("nsclc-resected", resect, ["durvalumab"], [], "placebo", [])(
   "aegean-dfs-hr-resected-2026", "disease-free-survival", "subgroup",
   "Among patients who underwent resection in AEGEAN, disease-free survival numerically favoured the durvalumab group.",
-  "Surgery occurred after randomization, so selection for resection may have changed the balance between arms.", immature);
+  "Surgery occurred after randomization, so selection for resection may have changed the balance between arms.", {
+    ...immature,
+    subgroup: "The disease-free survival analysis included only patients in the modified intention-to-treat population who underwent resection.",
+    "post-randomization": "Patients were randomized before surgery. Restricting the comparison to those who reached resection can leave the groups with different risks of recurrence.",
+  });

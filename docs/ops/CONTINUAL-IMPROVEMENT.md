@@ -163,3 +163,53 @@ rows it changed are exactly the 255 token-usage rows plus 10,605 Modal job rows.
 read 102 items from the store, with the restored items keeping their original dates. The 15
 originals still in two worktrees were pruned against their delivered receipts. The third worktree
 had already been removed, and its 2 jobs had been copied first.
+
+## Cost curves
+
+The loop's tracked series of what building OnCo costs, one row per UTC day and one per wave, lives in
+[`trends/series.json`](trends/series.json) and is drawn in [`trends/curves.svg`](trends/curves.svg).
+
+```sh
+bun run scripts/ops-trends.ts            # days, waves, gaps and the top five opportunities
+bun run scripts/ops-trends.ts --write    # also update the series and redraw the chart
+bun run scripts/ops-trends.ts --check    # exit 1 if a metric's trailing 3 days regress on its 7-day median
+```
+
+`npm run ops:trends` is the same command. Options: `--since` (default 2026-12-11), `--window` days for
+opportunities (default 3), `--margin` percent for `--check` (default 25), `--billing FILE` to read a saved
+`modal billing report --json` instead of calling Modal, `--no-billing`, `--json` and `--markdown`.
+
+- **Sources.** Modal traces under the runner's trace directory, the runner's test timings, `modal billing report` for
+  the `onco-gates` app (CPU, Memory and any GPU resource), and `docs/ingestion/ledger.jsonl`. Token rows,
+  billing rows, job kinds and the privacy filter are imported from `packages/convex-mirror/src/ops.ts`, so the series
+  and the dashboard count the same way. The hosted Convex deployment is the source of record, but on 18 December its
+  public `ops:dashboard` and `ingestQueue:summary` held no operations rows and no ledger events, so the series reads
+  the local files until the sync reaches it.
+- **Days are UTC, by the time a job's command started.** Trace directory names are in the laptop's local time,
+  eight hours behind. Grouping by directory name is what made 14 December look untraced and 16 December look
+  half-priced in [cycle 1](reviews/2026-12-17-trace-and-feedback-review.md).
+- **Per day:** estimated and billed dollars (CPU, memory and GPU billed separately), failed-job dollars, requested and
+  used core-seconds, requested and peak-RSS GiB-seconds, the share of jobs whose peak passed 90% of their memory
+  request, interrupted runs priced between a floor and a ceiling, p50 and p90 wall time per gate kind, the slowest
+  test files, and uncached, cache-read and output tokens per verified result by provider and model, failed agent
+  commands and agent minutes per pool. **Per wave:** Modal dollars, failed dollars, the critical path (the slowest
+  pool's Modal time, runs end to end), assignment to merge, and the same token figures.
+- **Tokens per verified result** divide only the runs that recorded verification. Ledger runs rebuilt after the
+  fact (`reconstructed`, such as Pools 433 to 441) count towards token totals, commands and minutes, never towards
+  a ratio, and are counted in `reconstructedRuns`.
+- **Opportunities** are ranked by the share of the resource they would save (Modal dollars, job hours or uncached
+  input tokens)
+  over the window, scaled to a week. Each is an upper bound and says what it assumes.
+- **`--check`** compares the mean of the last 3 UTC days with the median of the last 7, over days with a figure, and
+  flags a metric only when it is worse by more than the margin and by more than a per-metric minimum (for example
+  $1 a day, 5 percentage points, 15 seconds). The requests were resized on 15 December, so until 22 December the
+  7-day median straddles two regimes: the jobs-above-90%-of-memory share is flagged for that reason, not because
+  spend rose.
+- **The series is public.** Every key and string must pass `clean()` unchanged, test files must be repository
+  paths, and the script refuses to write otherwise. Times of runs are stored as numbers. Each `--write` replaces the
+  days and waves it recomputed (a later run sees reaps and billing an earlier one could not) and appends one entry
+  to `runs`.
+- **Known limit of the estimate.** The runner reads CPU and peak memory from `/usr/bin/time`. For a vitest shard
+  with 8 workers the CPU total is right, but peak RSS is the largest single process, not the sandbox, and Modal bills
+  each second at the larger of request and use. One instrumented shard cost 1.43 times its estimate (memory 2.4
+  times, CPU 1.1 times). Read `billedOverAccounted` before trusting a day's estimate.

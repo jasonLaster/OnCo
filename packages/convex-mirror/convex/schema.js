@@ -4,6 +4,7 @@ import { evidenceTables } from "./evidenceSchema.js";
 import { explorerTables } from "./explorerSchema.js";
 import { ingestTables } from "./ingestSchema.js";
 
+import { evalTables } from "./evalSchema.js";
 import * as ops from "./opsFields";
 
 // Small presence records let us check a complete edition without reading its payloads.
@@ -48,4 +49,5 @@ export default defineSchema({
   ...evidenceTables,
   ...explorerTables,
   ...ingestTables,
+  ...evalTables,
 });

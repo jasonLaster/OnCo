@@ -1,4 +1,5 @@
 // npx tsx scripts/reasoning/eval-real-world.ts [--json] [--verbose] [--strict]
+import { recordEval } from "../evals/capture";
 import { axes, runRealWorldEval } from "../../src/lib/reasoning/eval-real-world";
 
 const report = runRealWorldEval();
@@ -6,6 +7,8 @@ const percent = (n: number) => (100 * n).toFixed(2) + "%";
 const row = (name: string, item: Pick<typeof report, "scores" | "score">) =>
   console.log(name.padEnd(32), ...[...axes.map(a => item.scores[a]), item.score].map(n => percent(n).padStart(9)));
 
+const failedGate = report.newDefects.length || (process.argv.includes("--strict") && report.passed !== report.total);
+recordEval(report, !failedGate);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
@@ -23,4 +26,4 @@ if (process.argv.includes("--json")) {
     }
   }
 }
-if (report.newDefects.length || (process.argv.includes("--strict") && report.passed !== report.total)) process.exitCode = 1;
+if (failedGate) process.exitCode = 1;

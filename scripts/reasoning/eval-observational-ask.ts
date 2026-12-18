@@ -22,6 +22,7 @@
  *   composition-gap  Ask retrieved the paper but its answer left the figure out
  *   caveat-gap       the figures came through but the recorded caveat did not
  */
+import { recordEval } from "../evals/capture";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -152,6 +153,7 @@ async function main() {
   const scores = file.probes.map((p, i) => scoreProbe(p, observations[i]));
   const summary = summarizeProbes(scores);
   const selfCheck = values["verify-gold"] ? verifyProbes(file, values["jats-dir"]) : undefined;
+  recordEval({ summary, floors: file.floors, scores, selfCheck });
   if (values.json) console.log(JSON.stringify({ summary, floors: file.floors, scores, selfCheck }, null, 2));
   else {
     console.log("OnCo observational and global-registry Ask synthesis");

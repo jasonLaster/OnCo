@@ -20,6 +20,7 @@
  * Absolute limits can be added with --thresholds FILE: { "<setting>" | "*": { maxTokensPerVerifiedResult, ... } }.
  * Tolerances are deliberately loose because a wave has four to thirteen pools; they are not floors to be lowered.
  */
+import { recordEval } from "../evals/capture";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -172,6 +173,7 @@ async function main() {
   } });
   const thresholds = values.thresholds ? JSON.parse(readFileSync(values.thresholds, "utf8")) as Thresholds : undefined;
   const out = efficiencyReport(readLedger(values.ledger), { wave: values.wave, window: values.window ? Number(values.window) : undefined, thresholds });
+  recordEval(out);
   if (values.json) console.log(JSON.stringify(out, null, 2));
   else {
     const head = `  ${"".padEnd(34)} pool tok/res unc/res out/res first-pass  modal  failed ${SINKS.map(x => x.split(" ")[0].padStart(6)).join(" ")}`;

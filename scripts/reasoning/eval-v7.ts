@@ -5,6 +5,7 @@
  * judge. A check that needs a piece of the corpus not yet written fails and is listed as a known gap: it counts against
  * the score, as headroom. --strict exits nonzero on any failure that is not a known gap.
  */
+import { recordEval } from "../evals/capture";
 import { readFileSync } from "node:fs";
 import { argumentGraph } from "../../src/data/reasoning";
 import { runEvalV7 } from "../../src/lib/reasoning/eval-v7";
@@ -13,6 +14,8 @@ import { LEDGER_PATH, checkLedger } from "./verify-spans";
 const g = argumentGraph();
 const report = runEvalV7(g, { ledger: () => checkLedger(g, JSON.parse(readFileSync(LEDGER_PATH, "utf8"))) });
 const failed = report.checks.filter(c => !c.pass);
+const failedGate = report.unexpectedFailures > 0;
+recordEval(report, process.argv.includes("--strict") ? !failedGate : undefined);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
@@ -34,4 +37,4 @@ if (process.argv.includes("--json")) {
   for (const c of failed) console.log(`  ${c.knownGap ? "GAP " : "FAIL"} [${c.track}] ${c.scenario} — ${c.name}: ${c.detail}${c.knownGap ? ` (${c.knownGap})` : ""}`);
   if (verbose) for (const c of report.checks.filter(x => x.pass)) console.log(`  ok   [${c.track}] ${c.scenario} — ${c.name}: ${c.detail}`);
 }
-if (process.argv.includes("--strict") && report.unexpectedFailures > 0) process.exitCode = 1;
+if (process.argv.includes("--strict") && failedGate) process.exitCode = 1;

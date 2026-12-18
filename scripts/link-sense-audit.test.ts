@@ -1,9 +1,10 @@
+import { testMeasurement } from "./evals/test-report";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { graph, outgoing, type Graph } from "../src/lib/graph";
 import { EntitySchema, type Entity, type EntityInput, type Kind } from "../src/lib/schema";
 import { resolveSponsor } from "../src/data/sponsor-aliases";
-import { audit, companyFindings, drugCancerFindings, FLOOR_FILE, floorCounts, makeCtx, midWordInputs, nameFindings, roleFindings, targetFindings, timeFindings } from "./link-sense-audit";
+import { audit, counts, companyFindings, drugCancerFindings, FLOOR_FILE, floorCounts, makeCtx, midWordInputs, nameFindings, roleFindings, targetFindings, timeFindings } from "./link-sense-audit";
 
 /**
  * Link-sense guards (docs/proposals/link-sense-strategies.md). A link can resolve and still say something false: a
@@ -148,10 +149,12 @@ describe("sponsor aliases match whole names, not fragments", () => {
 
 describe("link-sense ratchet", () => {
   it("no class grows past its floor", { timeout: Number(process.env.SLOW_TEST_MS ?? 240_000) }, () => {
+    const record = testMeasurement("link-sense-audit", "Without registry cache");
     const findings = audit(graph(), { ctgovDir: null });
     const now = floorCounts(findings);
     const floor = JSON.parse(readFileSync(FLOOR_FILE, "utf8")).counts as Record<string, number>;
     const over = Object.entries(now).filter(([k, v]) => v > (floor[k] ?? 0));
+    record({ counts: counts(findings), findings, floor }, !over.length);
     const detail = over.map(([k, v]) => `${k}: ${v} > ${floor[k] ?? 0}; e.g. ${findings.filter((f) => `${f.cls}/${f.rule}` === k).slice(-3).map((f) => f.reason).join(" | ")}`);
     expect(detail, "link-sense findings above the floor (fix the record or the pattern; see docs/proposals/link-sense-strategies.md)").toEqual([]);
   });

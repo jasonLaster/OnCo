@@ -16,6 +16,7 @@
  *   npx tsx scripts/institution-coverage.ts irs-cancer-charities [--all]   one list, with the missing items in rank order
  *   npx tsx scripts/institution-coverage.ts --json             machine-readable
  */
+import { recordEval } from "./evals/capture";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
@@ -102,6 +103,7 @@ if (process.argv[1]?.endsWith("institution-coverage.ts")) {
   const json = process.argv.includes("--json");
   const all = process.argv.includes("--all");
   const rows = (ids.length ? ids : [...LISTS]).flatMap((l) => { try { return [coverage(l)]; } catch { return []; } });
+  recordEval({ rows });
   if (json) console.log(JSON.stringify(rows.map((r) => ({ list: r.list, ours: r.ours, total: r.total, pct: r.pct, missing: r.missing.map((m) => m.name) })), null, 1));
   else for (const r of rows) {
     console.log(`${r.list.padEnd(26)} ${String(r.ours).padStart(4)} / ${String(r.total).padEnd(5)} ${r.pct}%`);

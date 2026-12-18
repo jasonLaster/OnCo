@@ -11,6 +11,7 @@
  * Add --json for the bounded JSON of a trace (serializeLineage), or the full audit object with --audit.
  * The engine is src/lib/reasoning/lineage.ts.
  */
+import { recordEval } from "../evals/capture";
 import { argumentGraph, decisionModels } from "../../src/data/reasoning";
 import { REGULATORY_RECORDS } from "../../src/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "../../src/lib/decision-tools";
@@ -60,10 +61,12 @@ function print(n: LineageNode, indent = "") {
   for (const c of n.children) print(c, `${indent}  `);
 }
 
-if (args.includes("--audit")) {
+function audit() {
   const t0 = Date.now();
   const a = auditLineage(g, decisionModels, DECISION_TOOLS, corpus, { regulatory: REGULATORY_RECORDS });
-  if (json) { console.log(JSON.stringify(a, null, 2)); process.exit(a.broken.length ? 1 : 0); }
+  recordEval(a);
+  process.exitCode = a.broken.length ? 1 : 0;
+  if (json) { console.log(JSON.stringify(a, null, 2)); return; }
   const row = (label: string, x: { total: number; reachingPrimary: number; broken: number; pctReachingPrimary: number }, extra = "") =>
     console.log(`  ${label.padEnd(16)} ${String(x.reachingPrimary).padStart(4)}/${String(x.total).padEnd(4)} reach a raw source (${x.pctReachingPrimary}%)  broken: ${x.broken}${extra}`);
   console.log(`OnCo lineage audit: ${a.claims.total} claims, ${a.options.models} decision models, ${a.inputs.total} model inputs, ${a.toolCards.tools} tools (${a.toolCards.compiledTools} compiled)`);
@@ -83,24 +86,29 @@ if (args.includes("--audit")) {
     for (const b of a.broken.slice(0, 60)) console.log(`  [${b.code}] ${b.at}: ${b.detail}`);
   } else console.log("Lineage whole: 0 broken hops.");
   console.log(`(${((Date.now() - t0) / 1000).toFixed(1)}s)`);
-  process.exit(a.broken.length ? 1 : 0);
 }
 
-let target: LineageTarget | undefined;
-if (arg("--claim")) target = { kind: "claim", claimId: arg("--claim")! };
-else if (arg("--input")) target = { kind: "model-input", inputId: arg("--input")! };
-else if (arg("--option")) { const [modelId, optionId] = pair(arg("--option")!, "--option"); target = { kind: "decision-option", modelId, optionId }; }
-else if (arg("--card")) { const [toolId, cardId] = pair(arg("--card")!, "--card"); target = { kind: "tool-card", toolId, cardId }; }
-else if (arg("--figure")) { const [claimId, number] = pair(arg("--figure")!, "--figure"); target = { kind: "figure", claimId, number }; }
-if (!target) { console.error("Give one of --claim, --option, --card, --input, --figure or --audit"); process.exit(2); }
+if (args.includes("--audit")) audit();
+else traceOne();
 
-const context = buildLineageContext(g, { models: decisionModels, tools: DECISION_TOOLS, corpus, regulatory: REGULATORY_RECORDS });
-const trace = traceLineage(g, target, { context });
-if (json) console.log(JSON.stringify(serializeLineage(trace), null, 2));
-else {
-  print(trace.root);
-  const s = trace.summary;
-  console.log("-".repeat(96));
-  console.log(`${s.target}: ${s.nodes} nodes, depth ${s.maxDepth}, ${s.primaryPapers.length} papers, ${s.trials.length} trials, ${s.regulatoryDocs.length} regulatory records, ${s.statements.length} statements, ${s.openDefeaters.length} open defeaters, ${s.broken.length} broken`);
+function traceOne() {
+
+  let target: LineageTarget | undefined;
+  if (arg("--claim")) target = { kind: "claim", claimId: arg("--claim")! };
+  else if (arg("--input")) target = { kind: "model-input", inputId: arg("--input")! };
+  else if (arg("--option")) { const [modelId, optionId] = pair(arg("--option")!, "--option"); target = { kind: "decision-option", modelId, optionId }; }
+  else if (arg("--card")) { const [toolId, cardId] = pair(arg("--card")!, "--card"); target = { kind: "tool-card", toolId, cardId }; }
+  else if (arg("--figure")) { const [claimId, number] = pair(arg("--figure")!, "--figure"); target = { kind: "figure", claimId, number }; }
+  if (!target) { console.error("Give one of --claim, --option, --card, --input, --figure or --audit"); process.exit(2); }
+
+  const context = buildLineageContext(g, { models: decisionModels, tools: DECISION_TOOLS, corpus, regulatory: REGULATORY_RECORDS });
+  const trace = traceLineage(g, target, { context });
+  if (json) console.log(JSON.stringify(serializeLineage(trace), null, 2));
+  else {
+    print(trace.root);
+    const s = trace.summary;
+    console.log("-".repeat(96));
+    console.log(`${s.target}: ${s.nodes} nodes, depth ${s.maxDepth}, ${s.primaryPapers.length} papers, ${s.trials.length} trials, ${s.regulatoryDocs.length} regulatory records, ${s.statements.length} statements, ${s.openDefeaters.length} open defeaters, ${s.broken.length} broken`);
+  }
+  process.exitCode = trace.summary.broken.length ? 1 : 0;
 }
-process.exit(trace.summary.broken.length ? 1 : 0);

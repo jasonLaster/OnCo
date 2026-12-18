@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildHash, buildUrl, isAppPath, parseHash, parseUrl, type Page } from "./router";
 
 describe("URL routing", () => {
-  it.each(["", "catalog", "claims", "conflicts", "slices", "ingest", "editions"] as Page[])("round-trips /%s", page => {
+  it.each(["", "catalog", "claims", "conflicts", "slices", "ingest", "editions", "evals"] as Page[])("round-trips /%s", page => {
     const url = buildUrl(page);
     expect(url).toBe(page ? "/" + page : "/");
     const route = parseUrl(url);
@@ -41,7 +41,7 @@ describe("URL routing", () => {
       q: "tnbc",
     });
   });
-  it.each(["entity", "slices"] as const)("preserves reserved characters in %s IDs", page => {
+  it.each(["entity", "slices", "evals"] as const)("preserves reserved characters in %s IDs", page => {
     const id = "Δ/1?# % +";
     const url = buildUrl(page, id, { kind: "model-input", key: "a/b #1", q: "A+B?", empty: undefined });
     const route = parseUrl(url);

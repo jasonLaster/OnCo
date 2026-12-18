@@ -1,8 +1,11 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import { decisionModels, namedSlices } from "@/data/reasoning";
 import { runVignetteEval, vignetteCategories, type Category } from "./eval-vignettes";
 
+const recordResult = testMeasurement("vignettes");
 const results = runVignetteEval();
+recordResult({ results });
 const floors: Record<Category, number> = { missing: 10, boundaries: 10, comparisons: 8, sequencing: 8, journeys: 6 };
 
 describe("Clinical vignette and tumour-board benchmark", () => {

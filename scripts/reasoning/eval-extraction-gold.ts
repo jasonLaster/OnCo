@@ -27,6 +27,7 @@
  * exchanged). It is `flagged` when the row carries a sourceConflict that a reader would see, `silent` otherwise.
  * composite = 0.3 recall + 0.3 accuracy + 0.2 conflicts + 0.2 provenance - 0.05 per silent arm swap (not below 0).
  */
+import { recordEval } from "../evals/capture";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -294,6 +295,7 @@ async function main() {
   const { paperResults } = await import("../../src/data/paper-results");
   const report = scoreGold(gold, paperResults as unknown as Record<string, Row[]>);
   const selfCheck = values["verify-gold"] ? verifyGold(gold, values["jats-dir"]) : undefined;
+  recordEval({ ...report, selfCheck });
   if (values.json) console.log(JSON.stringify({ ...report, selfCheck }, null, 2));
   else {
     print(report, Boolean(values.verbose));

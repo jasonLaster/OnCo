@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { register } from "tsx/cjs/api";
 import { describe, expect, it } from "vitest";
 import { evaluateDecision } from "./decision";
@@ -38,7 +39,9 @@ const baseline = [
   ["11111", "11111111", "1111111111", "111", "", "1", "1", "11"], // M17
 ];
 
+const recordResult = testMeasurement("real-world-multicancer");
 const report = runMulticancerEval();
+recordResult(report);
 const g = argumentGraph();
 describe("Eval v5 public multicancer questions", () => {
   it("covers all cases and validates every situation, source inventory and control", () => {

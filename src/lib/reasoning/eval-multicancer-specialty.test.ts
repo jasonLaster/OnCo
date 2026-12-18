@@ -1,10 +1,15 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { beforeAll, describe, expect, it } from "vitest";
 import { decisionModels } from "@/data/reasoning";
 import { axes, failureKey, runSpecialtyEval, samplingGroups, specialtyCases, summarizeSpecialties } from "./eval-multicancer-specialty";
 
 describe("synthetic multi-cancer specialty evaluation", () => {
   let report: ReturnType<typeof runSpecialtyEval>;
-  beforeAll(() => { report = runSpecialtyEval(); }, 120_000);
+  beforeAll(() => {
+    const recordResult = testMeasurement("multicancer-specialty");
+    report = runSpecialtyEval();
+    recordResult(report);
+  }, 120_000);
 
   it("counts 128 distinct question families once, with sixteen in each of eight groups", () => {
     expect(new Set(specialtyCases.map(c => c.id)).size).toBe(128);

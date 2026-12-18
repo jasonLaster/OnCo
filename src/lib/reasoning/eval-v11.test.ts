@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { beforeAll, describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
 import { runEvalV11, scoreEvalV11, V11_TRACKS, type V11Report } from "./eval-v11-source-fidelity";
@@ -7,9 +8,11 @@ let elapsed: number;
 
 beforeAll(() => {
   const g = argumentGraph();
+  const recordResult = testMeasurement("v11");
   const start = performance.now();
   report = runEvalV11(g);
   elapsed = performance.now() - start;
+  recordResult(report);
 }, 60_000);
 
 describe("Eval v11 source fidelity", () => {

@@ -6,6 +6,7 @@
  *   npx tsx scripts/reasoning/eval.ts --strict --trace   timed integration gate
  *   npx tsx scripts/reasoning/eval.ts --only sit-lattice,pat-drug-os-safety
  */
+import { recordEval } from "../evals/capture";
 import { parseArgs } from "node:util";
 import { runReasoningEval } from "../../src/lib/reasoning/eval";
 
@@ -19,7 +20,9 @@ const report = runReasoningEval({
     console.error(JSON.stringify({ id, event: result ? "finish" : "start", ...result }));
   } : undefined,
 });
-if (values.strict && report.checks.some(c => !c.passed)) process.exitCode = 1;
+const passedGate = values.strict ? report.checks.every(c => c.passed) : undefined;
+recordEval(report, passedGate);
+if (passedGate === false) process.exitCode = 1;
 if (values.json) {
   console.log(JSON.stringify(report, null, 2));
 } else {

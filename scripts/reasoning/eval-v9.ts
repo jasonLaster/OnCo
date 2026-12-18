@@ -1,9 +1,12 @@
 /** npx tsx scripts/reasoning/eval-v9.ts [--json] [--strict]
  * Strict mode additionally requires every declared clinical gap to close.
  */
+import { recordEval } from "../evals/capture";
 import { runEvalV9 } from "../../src/lib/reasoning/eval-v9-clinical-frontier";
 
 const report = runEvalV9();
+const failedGate = report.unexpectedFailures || report.staleGaps || (process.argv.includes("--strict") && report.knownGaps);
+recordEval(report, !failedGate);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
@@ -20,4 +23,4 @@ if (process.argv.includes("--json")) {
   }
   console.log(`${report.passed}/${report.total} probes (${report.compositePct.toFixed(1)}%), ${report.knownGaps} known gaps, ${report.unexpectedFailures} unexpected failures, ${report.staleGaps} stale gaps`);
 }
-if (report.unexpectedFailures || report.staleGaps || (process.argv.includes("--strict") && report.knownGaps)) process.exitCode = 1;
+if (failedGate) process.exitCode = 1;

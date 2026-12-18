@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regulatory";
@@ -257,7 +258,9 @@ describe("contradiction engine P4 (Wave 14A)", () => {
 
 describe("corpus invariants", () => {
   const g = argumentGraph();
+  const record = testMeasurement("audit-contradictions");
   const audit = auditContradictions(g, decisionModels, REGULATORY_RECORDS, graph());
+  record(audit);
   it("counts all categories, is repeatable and agrees with the field-level audit", () => {
     expect(Object.keys(audit.counts)).toEqual(CATEGORIES);
     expect(Object.values(audit.counts).reduce((a, b) => a + b, 0)).toBe(audit.findings.length);

@@ -27,6 +27,7 @@
  * A partial run (--only, --limit or --recheck-broken, which re-probes only the URLs the previous report
  * marked broken) is merged into the previous public/links.json instead of replacing it.
  */
+import { recordEval } from "./evals/capture";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { redFlagSources } from "../src/data/red-flags";
@@ -233,6 +234,7 @@ async function main() {
   const out = join(process.cwd(), "public");
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "links.json"), JSON.stringify(report, null, 0));
+  recordEval(report);
   console.log(`links: ${report.checked} of ${report.total} URLs checked; ${report.gone} gone (404/410); ${report.unreachable} unreachable; ${report.blocked} blocked by the site (not broken); ${report.moved} moved domain; ${report.archived} with an archive copy`);
   for (const r of results.filter((r) => isGone(r) || isUnreachable(r)).slice(0, 40)) console.log(`  [${r.status}] ${r.url} (${r.refs.map((x) => x.id).slice(0, 3).join(", ")})${r.archive ? ` archive: ${r.archive}` : ""}`);
   for (const r of results.filter((r) => r.softPdf404)) console.log(`  [soft 404] ${r.url} answered ${r.status} with ${r.contentType}, not a PDF (${r.refs.map((x) => x.id).slice(0, 3).join(", ")})`);

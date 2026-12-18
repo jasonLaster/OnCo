@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
@@ -12,7 +13,9 @@ import { GATED_PREFERENCE_SCENARIOS, JURISDICTION_SCENARIOS, PREFERENCE_SCENARIO
 const g = argumentGraph();
 let report: V7Report;
 beforeAll(() => {
+  const recordResult = testMeasurement("v7");
   report = runEvalV7(g, { ledger: () => checkLedger(g, JSON.parse(readFileSync(LEDGER_PATH, "utf8"))) });
+  recordResult(report);
 }, 300_000);
 
 const scenarios = (track: string) => new Set(report.checks.filter(c => c.track === track).map(c => c.scenario));

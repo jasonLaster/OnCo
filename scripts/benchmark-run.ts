@@ -11,6 +11,7 @@
  *
  * Run: npm run bench
  */
+import { recordEval } from "./evals/capture";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import MiniSearch from "minisearch";
@@ -24,9 +25,11 @@ const ms = new MiniSearch<SearchDoc>({ fields: ["name", "aka", "tldr", "tags", "
 ms.addAll(docs);
 
 const TOP = 8;
+const scoredTexts: string[] = [];
 const results: Scored[] = benchmark.map((q) => {
   const hits = ms.search(q.question).slice(0, TOP).map((h) => String(h.id));
   const text = hits.map((id) => { const e = g.get(id); return e ? `${e.name}. ${e.tldr} ${e.summary}` : ""; }).join("\n");
+  scoredTexts.push(text);
   const s = scoreAnswer(q, text);
   const retrieved = q.entities.filter((id) => hits.includes(id));
   return { ...s, retrievedEntities: retrieved, retrievalRecall: q.entities.length ? retrieved.length / q.entities.length : 1, answer: hits.join(", ") };
@@ -42,6 +45,7 @@ const summary = {
   byCategory: Object.fromEntries(Object.entries(byCategory).map(([k, v]) => [k, Math.round((v.score / v.n) * 1000) / 1000])),
   method: "For each question: MiniSearch retrieval over the site index; rubric coverage of tldr+summary of the top entities. 1 point per rubric item met, normalised to 0-1.",
 };
+recordEval({ summary, results: results.map((r, i) => ({ ...r, question: benchmark[i].question, scoredText: scoredTexts[i] })) });
 const out = join(process.cwd(), "public", "eval");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, `onco-${date}.json`), JSON.stringify({ summary, results }, null, 1));

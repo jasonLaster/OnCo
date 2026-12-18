@@ -1,3 +1,4 @@
+import { testMeasurement } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import type { PaperResult } from "@/lib/paper-result";
 import { auditYield, impactOf, ingestionCandidates, topBackfill, type PaperMeta, type YieldInputs } from "./ingestion-yield";
@@ -278,6 +279,7 @@ describe("ranking", () => {
 describe("the real corpus", () => {
   it("holds the papers of the December 2026 ingestion pilot to the yield their backfill reached", async () => {
     const { corpusYieldReport } = await import("./ingestion-corpus");
+    const record = testMeasurement("ingestion-audit", "Pilot papers");
     const report = corpusYieldReport();
     const floors: Record<string, number> = {
       "38422473": 80, // ASCENT final analysis, ingested new
@@ -286,6 +288,11 @@ describe("the real corpus", () => {
       "30335131": 60, // GeparSixto, backfilled from 13
       "32053137": 60, // I-SPY2 pembrolizumab, backfilled from 12
     };
+    const papers = Object.entries(floors).map(([pmid, floor]) => {
+      const paper = report.papers.find(p => p.pmid === pmid);
+      return { ...paper, pmid, floor, passed: !!paper && paper.score >= floor && paper.boundCount > 0 && paper.citedInClaimsCount > 0 };
+    });
+    record({ pilot: papers }, papers.every(p => p.passed));
     for (const [pmid, floor] of Object.entries(floors)) {
       const p = report.papers.find(x => x.pmid === pmid);
       expect(p, `PMID ${pmid} has extracted results`).toBeDefined();

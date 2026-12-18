@@ -55,7 +55,7 @@ export const pool444 = definePool({
         {
           id: "p444-adapt", n: 520, description: "WSG ADAPT early breast cancer with ultrasound or MRI at baseline and after one cycle. The imaging groups overlap.",
           envelope: {
-            ageMin: 18, organNotes: "adequate hematologic parameters (ADAPT TN) and normal organ function",
+            ageMin: 18, ecogMax: 1, organNotes: "adequate hematologic parameters (ADAPT TN) and normal organ function",
             sources: [{ label: "Graeser, Patient eligibility and enrollment", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048810/", checkedOn,
               text: "Eligible patients were women ≥18 years with histologically confirmed unilateral, primary invasive breast carcinoma and centrally confirmed HR (estrogen receptor‐ and/or progesterone receptor‐positive ≥1% of tumor nuclei or HR‐negative <1% of tumor nuclei) and HER2 status. Eastern Cooperative Oncology Group Performance Status ≤1 or Karnofsky Performance Status ≥80%, adequate hematologic parameters (ADAPT TN) and normal organ function were required for inclusion." }],
           },

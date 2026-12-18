@@ -1680,7 +1680,7 @@
       "kind": "model-discrimination",
       "model": "Ultrasound response at week three",
       "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
-      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
       "evaluationUnit": "patient",
       "metric": "auroc",
       "auroc": 0.67,
@@ -1693,14 +1693,14 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
       "kind": "model-discrimination",
       "model": "MRI response at week three",
       "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
-      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
       "evaluationUnit": "patient",
       "metric": "auroc",
       "auroc": 0.66,
@@ -1713,14 +1713,14 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
       "kind": "model-discrimination",
       "model": "Ki-67 response at week three",
       "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
-      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
       "evaluationUnit": "patient",
       "metric": "auroc",
       "auroc": 0.66,
@@ -1733,7 +1733,7 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
@@ -2450,7 +2450,7 @@
       "kind": "model-discrimination",
       "model": "Ultrasound response at week three",
       "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
-      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
       "evaluationUnit": "patient",
       "metric": "auroc",
       "auroc": 0.63,
@@ -2463,14 +2463,14 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
       "kind": "model-discrimination",
       "model": "MRI response at week three",
       "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
-      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
       "evaluationUnit": "patient",
       "metric": "auroc",
       "auroc": 0.58,
@@ -2483,14 +2483,14 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
       "kind": "model-discrimination",
       "model": "Ki-67 response at week three",
       "predictionTask": "Pathologic complete response (ypT0/is, ypN0) after 12 weeks of neoadjuvant therapy",
-      "evaluationPopulation": "WSG ADAPT early breast cancer, HR−/HER2−, paired imaging cohort",
+      "evaluationPopulation": "WSG ADAPT early breast cancer, HR+/HER2+, paired imaging cohort",
       "evaluationUnit": "patient",
       "metric": "auroc",
       "auroc": 0.53,
@@ -2503,7 +2503,7 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
@@ -3233,7 +3233,7 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
@@ -3253,7 +3253,7 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {
@@ -3273,7 +3273,7 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "All three methods yielded a similar AUC in HR+/HER2+ (0.66‐0.67) and HR−/HER2− tumors (0.53‐0.63), while MRI and Ki‐67 performed better than US in HR−/HER2+ tumors (0.83 and 0.79 vs 0.56).",
-        "note": "The abstract switches the ranges for the two other subtypes and lists MRI and Ki-67 in reverse order for hormone receptor negative, HER2 positive disease. These are the Results values. The ordering is uncertain."
+        "note": "The abstract switches the ranges for the HR+/HER2+ and HR−/HER2− subtypes and lists MRI and Ki-67 in reverse order for HR−/HER2+ disease. The Results values are used here; they agree with (sensitivity + specificity) / 2 computed from the paired columns of Table 4."
       }
     },
     {

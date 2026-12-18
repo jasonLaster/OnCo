@@ -521,11 +521,11 @@
       "id": "34789537-glucose",
       "cohort": "p443-met",
       "population": "Vernieri trial patients with metabolic measurements",
-      "endpoint": "Plasma glucose reduction",
+      "endpoint": "Plasma glucose change",
       "endpointType": "biomarker",
       "kind": "continuous-summary",
       "analysis": "secondary",
-      "measure": "Median reduction in plasma glucose",
+      "measure": "Median change in plasma glucose (the median is printed as a reduction; the range is signed change from baseline, so negative limits are reductions and positive limits are increases)",
       "measureUnit": "percent",
       "timepoint": "End of diet compared with baseline",
       "groupBasis": "single-group",
@@ -537,12 +537,12 @@
           "summary": {
             "statistic": "median",
             "value": 18.6,
-            "direction": "decrease",
             "spread": {
               "type": "range",
               "lower": -63.1,
               "upper": 67.8
-            }
+            },
+            "direction": "decrease"
           }
         }
       ],
@@ -557,11 +557,11 @@
       "id": "34789537-insulin",
       "cohort": "p443-met",
       "population": "Vernieri trial patients with metabolic measurements",
-      "endpoint": "Serum insulin reduction",
+      "endpoint": "Serum insulin change",
       "endpointType": "biomarker",
       "kind": "continuous-summary",
       "analysis": "secondary",
-      "measure": "Median reduction in serum insulin",
+      "measure": "Median change in serum insulin (the median is printed as a reduction; the range is signed change from baseline, so negative limits are reductions and positive limits are increases)",
       "measureUnit": "percent",
       "timepoint": "End of diet compared with baseline",
       "groupBasis": "single-group",
@@ -573,12 +573,12 @@
           "summary": {
             "statistic": "median",
             "value": 50.7,
-            "direction": "decrease",
             "spread": {
               "type": "range",
               "lower": -91.3,
               "upper": 697
-            }
+            },
+            "direction": "decrease"
           }
         }
       ],
@@ -593,11 +593,11 @@
       "id": "34789537-igf",
       "cohort": "p443-met",
       "population": "Vernieri trial patients with metabolic measurements",
-      "endpoint": "Serum insulin-like growth factor reduction",
+      "endpoint": "Serum insulin-like growth factor change",
       "endpointType": "biomarker",
       "kind": "continuous-summary",
       "analysis": "secondary",
-      "measure": "Median reduction in serum insulin-like growth factor",
+      "measure": "Median change in serum insulin-like growth factor (the median is printed as a reduction; the range is signed change from baseline, so negative limits are reductions and positive limits are increases)",
       "measureUnit": "percent",
       "timepoint": "End of diet compared with baseline",
       "groupBasis": "single-group",
@@ -609,12 +609,12 @@
           "summary": {
             "statistic": "median",
             "value": 30.3,
-            "direction": "decrease",
             "spread": {
               "type": "range",
               "lower": -72.3,
               "upper": 139.8
-            }
+            },
+            "direction": "decrease"
           }
         }
       ],

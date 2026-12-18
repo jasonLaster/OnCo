@@ -8,7 +8,7 @@ import { definePool, intervalSpansOne, type PoolDesign } from "./ingestion-pool"
 //   pharmacological ascorbate added to gemcitabine and nab-paclitaxel in stage IV pancreatic cancer (36 randomised,
 //   34 treated). The primary endpoint (overall survival), progression-free survival, adjusted sensitivity hazard
 //   ratios, response, the global quality-of-life comparison and the safety rows are wired into pancreatic-first.
-//   Baseline gemcitabine dose intensity stays unbound at paper level.
+//   On-treatment gemcitabine dose intensity stays unbound at paper level.
 // - PMID 41228347 (PMC12607806; Fedele et al., Cancers 2025): retrospective multicentre Italian cohort of stage II or
 //   III triple-negative breast cancer treated with neoadjuvant pembrolizumab and chemotherapy. The overall response,
 //   the unadjusted and adjusted dose-intensity associations, three baseline marker comparisons and three grade 3 to 4

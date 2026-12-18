@@ -73,8 +73,8 @@ export const papersWave78Pool444: PaperInput[] = [
     whatItMeans: "A scan showing early shrinkage could still be followed by invasive cancer at surgery. Adding magnetic resonance imaging to ultrasound did not consistently improve prediction across breast cancer subtypes. The study did not establish a safe way to shorten treatment or omit surgery.",
     caveats: [
       "The imaging groups overlap. Availability of scans and tissue after treatment began selected the analysis population. The comparisons cannot show that one treatment works better in people with a particular test result.",
-      "The abstract and Results switch the accuracy ranges for two receptor groups and reverse the order of magnetic resonance imaging and Ki-67 in the third. Paired positive predictive values in Table 4 differ from the response fractions in Results. The small subgroups and these inconsistencies make rankings uncertain.",
-      "The paper assigns NCT01817452 to hormone receptor positive disease, but the registry title specifies hormone receptor negative disease. The registrations preserve the identifiers printed in Methods without assigning the disputed subtype.",
+      "The abstract switches the accuracy ranges for two receptor groups and reverses the order of magnetic resonance imaging and Ki-67 in the third. The Results text agrees with the paired columns of Table 4, so the abstract is the version in error. Paired positive predictive values in Table 4 also differ from the response fractions in Results. The small subgroups and these inconsistencies make rankings uncertain.",
+      "The paper assigns NCT01817452 to hormone receptor positive disease, but the registry title specifies hormone receptor negative disease. The registrations preserve the identifiers printed in Methods without assigning the disputed subtype. The registry lists NCT01779206 as the umbrella ADAPT trial, not as the hormone receptor negative, HER2 positive subtrial the paper prints.",
     ],
     links: [
       { label: "DOI", url: "https://doi.org/10.1002/ijc.33495" },

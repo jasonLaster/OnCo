@@ -103,7 +103,10 @@ export function readTheme(edition: Edition, theme: Theme) {
     groups.set(r.group, group);
   }
   const families = [...groups.values()].sort((a, b) => b.changes.length - a.changes.length);
-  return { asOf: edition.asOf, cards, theme, events, sources, families, authors, names: [...new Set(authors.map(a => a.original.author))] };
+  // The editor orders cases with the main question first. The release validator
+  // requires a nonempty list of known IDs, independent of the edition’s card order.
+  return { asOf: edition.asOf, primary: cards[0]!, cards, theme, events, sources, families, authors,
+    names: [...new Set(authors.map(a => a.original.author))] };
 }
 export type ThemeView = ReturnType<typeof readTheme>;
 

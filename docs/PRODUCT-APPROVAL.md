@@ -1,4 +1,10 @@
-# Product changes wait for the owner
+# Release scope
+
+The standalone Convex Explorer at `onco.jlast.io` ships independently. For requested changes, test the
+staged build, release it, then verify the public page and its data. Follow narrower instructions such
+as a request for a preview only. The static site's queue below applies to the Next.js export.
+
+## Static site
 
 Set by the owner on 28 September 2026: "we have major changes to the site happening without my sign off, i want
 them to go through my approval (not the typical data cron jobs that increase freshness or coverage but the

@@ -368,7 +368,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "chronic-irae-melanoma",
-    statement: "In a multicentre retrospective cohort of resected melanoma given adjuvant anti-PD-1, 167 of 387 patients (43.2%) had immune-related events persisting 12 weeks after stopping; 143 of the 167 still had them at last follow-up.",
+    statement: "In the Patrinely et al. multicentre retrospective cohort of resected melanoma given adjuvant anti-PD-1, 167 of 387 patients (43.2%) had immune-related events persisting beyond 12 weeks after stopping; 143 of the 167 (85.6%) still had them at last follow-up.",
     kind: "translation",
     situation: EARLY_PEMBROLIZUMAB,
     intervention: ["pembrolizumab"],

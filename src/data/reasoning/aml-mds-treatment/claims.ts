@@ -93,7 +93,7 @@ export const claims: ClaimInput[] = [
     "Complete remission with or without incomplete blood count recovery occurred in 48.3% with venetoclax plus low-dose cytarabine and 13.2% with low-dose cytarabine at the additional follow-up analysis, against 48% and 13% at the primary analysis.",
     line("viale-c-crc-2021"), line("viale-c-crc-2020", {}, "The primary analysis of the same participants, printed to the nearest whole per cent.")),
   claim("vialeC", unfit, ae, "viale-c-safety",
-    "Grade 3 or higher neutropenia occurred in 47% with venetoclax plus low-dose cytarabine and 16% with low-dose cytarabine, and febrile neutropenia in 32% and 29%.",
+    "In VIALE-C, grade 3 or higher neutropenia occurred in 47% with venetoclax plus low-dose cytarabine versus 16% with low-dose cytarabine alone, and febrile neutropenia in 32% versus 29%.",
     line("viale-c-neutropenia-2020", {}, undefined, "rate-description")),
 
   // ---- RATIFY: midostaurin with chemotherapy in FLT3-mutated disease
@@ -101,7 +101,7 @@ export const claims: ClaimInput[] = [
     "Adding midostaurin to standard chemotherapy prolonged overall survival in newly diagnosed FLT3-mutated AML (hazard ratio for death 0.78; one-sided P = 0.009).",
     line("ratify-os-hr-2017")),
   claim("ratify", fitFlt3, efs, "ratify-efs",
-    "Event-free survival was also longer with midostaurin (hazard ratio for event or death 0.78; one-sided P = 0.002).",
+    "In RATIFY (CALGB 10603) for newly diagnosed FLT3-mutated AML, adding midostaurin to chemotherapy prolonged event-free survival versus placebo (hazard ratio 0.78, one-sided P = 0.002).",
     line("ratify-efs-hr-2017", {}, sameAnalysis)),
   claim("ratify", fitFlt3, os, "ratify-subtypes",
     "The benefit of midostaurin was consistent across all FLT3 subtypes, in the primary analysis and in one that censored transplanted patients.",

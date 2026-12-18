@@ -9,9 +9,9 @@ import { RCB_II_AFTER_IO } from "./situations";
  * below hold. `composeEstimate` gives it as a set of figures: about 85.1% centrally, 75.7% if capecitabine's effect does
  * not survive immunotherapy, and 78.5% to 89.7% across CREATE-X's interval.
  *
- * NOT WIRED INTO THE SLICE. Neither the claim nor the input below is part of `tnbcResidual`: a composed figure on a
- * decision card is a product change and waits for the owner (docs/PRODUCT-APPROVAL.md, phase P2). The test suite
- * src/lib/reasoning/transferability.test.ts adds them to the graph and checks every rule the live graph is held to.
+ * WIRED INTO PLANNING INPUTS ONLY (not onto any patient-facing decision card or decision model; `use` is
+ * `"transferability-worked-example"`). Showing composed figures on a decision card remains a product change that waits
+ * for the owner (docs/PRODUCT-APPROVAL.md, phase P2). `src/lib/reasoning/transferability.test.ts` checks every rule.
  */
 export const COMPOSITION_HOLDER = "capecitabine-ratio-carried-to-rcb2-event-free-survival";
 

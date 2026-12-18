@@ -1,10 +1,12 @@
 # Comparing models on decisions after breast surgery
 
-These 16 synthetic questions test whether an assistant can reason through alternatives when the inputs change.
+These 18 synthetic questions test whether an assistant can reason through alternatives when the inputs change.
 They are arithmetic and evidence exercises. Their assumptions have no clinical calibration. No evaluation score
 estimates a person's prognosis or establishes that a treatment is appropriate.
 
-[Open the decision comparison](https://onco.jlast.io/evals?suite=agent-ablation&set=decisions) ·
+[All decisions](https://onco.jlast.io/evals?suite=agent-ablation&set=decisions) ·
+[Nipple margin](https://onco.jlast.io/evals?suite=agent-ablation&set=decisions&topic=nipple) ·
+[Adjuvant planning](https://onco.jlast.io/evals?suite=agent-ablation&set=decisions&topic=adjuvant) ·
 [Original benchmark](https://onco.jlast.io/evals?suite=agent-ablation&set=core) ·
 [Run instructions](../../scripts/eval-agent-ablation/README.md)
 
@@ -20,6 +22,7 @@ estimates a person's prognosis or establishes that a treatment is appropriate.
 | Can local and distant events be added? | Subtract overlap once. Avoid inferring overall survival from a recurrence count. |
 | What does a surgical series establish? | Separate pathology at excision, observed recurrence, follow-up and treatment selection. |
 | Is limited excision different? | Compare three paths, then test a shorter wait while holding the other two schedules fixed. |
+| Can we use a published delay estimate? | Identify the original timing interval and endpoint. Scale the association as a sensitivity exercise and assess whether it applies to a second operation. |
 | How far does CREATE-X transfer? | Identify the TNBC subgroup and test partial and zero transfer to an immunotherapy backbone. |
 | Who matches OlympiA? | Separate germline from tumor-only findings. Keep invasive disease-free survival distinct from overall survival. |
 | What does ASCENT measure? | Match the original metastatic analysis population and comparator. Do not infer postoperative benefit from that estimate. |
@@ -27,6 +30,7 @@ estimates a person's prognosis or establishes that a treatment is appropriate.
 | How do three drugs compare? | Use the same baseline, horizon and endpoint. Stress-test a different baseline and parity between two drugs. |
 | Does a later drug add benefit? | Distinguish substitution from sequencing. Apply a hypothetical incremental effect only to the hazard remaining at the start. |
 | How informative is a test? | Vary the prior and handle unreadable results separately. Model a mixture of people on the probability scale. |
+| What if screening delays treatment? | Include the chance of missing trial entry, a delayed fallback and randomization after entry. Solve for the entry probability that would change the ranking. |
 | What if timing and endpoints disagree? | Recalculate the ordering for delayed starts, no delay cost and a separate survival endpoint. |
 
 ## What is given and what must be retrieved
@@ -42,7 +46,9 @@ fraction raised to the hazard ratio. Any transfer of that ratio between settings
   counts for one observational exercise. The zero-event bound is a separate hypothetical calculation with
   equal complete follow-up. It ignores censoring. The other surgery inputs are synthetic.
 - [Hanna et al., 2020](https://pubmed.ncbi.nlm.nih.gov/33148535/) concerns delay and mortality across multiple
-  treatment settings. It supplies context only. No weekly first-event penalty is taken from that review.
+  treatment settings. One case asks for the reported breast surgery association. Its six-week extrapolation,
+  assumed baseline and transfer to a different setting are sensitivity exercises. No weekly first-event
+  penalty in any of these questions comes from that review.
 - [CREATE-X](https://pubmed.ncbi.nlm.nih.gov/28564564/) supplies subgroup disease-free survival results for
   capecitabine. The added effect after pembrolizumab remains a separate question.
 - [OlympiA, 2021](https://pubmed.ncbi.nlm.nih.gov/34081848/) supplies the eligibility boundary and initial
@@ -61,7 +67,7 @@ the numeric key. The [grader](../../scripts/eval-agent-ablation/decision-grader.
 to half a unit of the requested precision and checks counts exactly. Signs and units matter.
 
 Each task requires all its numbers, branch choices and evidence limits, a single structured answer and a brief
-explanation. Four tasks require a matching primary report or registry identifier. The other twelve use only
+explanation. Five tasks require a matching publication or registry identifier. The other thirteen use only
 the information given and request an empty source list. The grader checks the presence of an explanation
 but does not judge its reasoning. Review raw answers before drawing conclusions about clinical usefulness.
 A model can choose a correct option by chance. A model with tools
@@ -70,11 +76,15 @@ can also decline to use them. Tool-call counts and errors accompany each result.
 **Answer content** scores one unambiguous structured answer even when it has accompanying prose.
 **Strict format** additionally requires that the answer stand alone, with only an optional JSON code fence.
 Both modes check citations, reject conflicting or duplicate objects and require explicit keyed numbers and
-choices. Neither mode checks every assertion in explanatory prose. The first recorded runs used strict format
-only. The paired regrades keep the original reports and recompute both scores without asking the models again.
+choices. Neither mode checks every assertion in explanatory prose. The first 16-question runs used strict format
+only. Their paired regrades keep the original reports and recompute both scores without asking the models again.
+
+The current version asks separately for the total and extra wait at a tie, and for the gains under half and
+zero transfer. It adds the delay study and the screening fallback. Run this version from scratch. Questions
+are checked verbatim on replay. A score out of 16 belongs to the previous version, a score out of 18 to this one.
 
 Show decision scores separately from the original 24 tasks. The two sets differ in format, source coverage
-and grading. The smaller topic denominators are eight tasks per model and tool set. Each task is run once
+and grading. The smaller topic denominators are nine tasks per model and tool set. Each task is run once
 per condition. Differences are descriptive. These are authored probes with public rubrics. They do not constitute an unseen holdout.
 
 The [Convex archive](ARCHIVE.md) stores versioned inputs, answers, grades and scores. The public view exposes

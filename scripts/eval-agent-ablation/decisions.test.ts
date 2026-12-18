@@ -22,14 +22,16 @@ const outcomes: Record<string, number[]> = {
   "nipple-healing": [2.2, 0.72, -1.2, 50],
   "nipple-overlap": [22, 21, 1, 2],
   "nipple-denominator": [2.985, 0, 18.104],
-  "nipple-options": [4.2, 2.7, 3.9, 2.6],
-  "adjuvant-cap": [0.58, 13.7, 71.18, 0],
+  "nipple-options": [4.2, 2.7, 3.9, 1.6, 2.6],
+  "nipple-delay-study": [1.08, 1.12237, 77.845, 2.155],
+  "adjuvant-cap": [0.58, 13.7, 71.18, 7.185, 0],
   "adjuvant-olaparib": [85.9, 77.1, 8.8],
   "adjuvant-trodelvy": [5.6, 1.7, 0.41],
   "adjuvant-randomization": [77, 80.5, 1.5, 50],
   "adjuvant-three-plans": [73.2, 74.6, 75.8, 0.7],
   "adjuvant-sequence": [74.9, 2.9, 72.7, 72],
   "adjuvant-assay": [30.77, 80, 74.15, 84, 45],
+  "adjuvant-access": [81, 77.4, 30, 66.67, 80.1],
   "adjuvant-joint": [78, 78.4, 77.2, 0.5],
 };
 
@@ -44,11 +46,11 @@ function answer(t: Decision): Record<string, unknown> {
 test("sets are disjoint and the core bank stays reproducible", () => {
   expect(selectTasks("core")).toBe(tasks);
   expect(tasks).toHaveLength(24);
-  expect(selectTasks("decisions")).toHaveLength(16);
-  expect(new Set([...tasks, ...decisions].map(t => t.id)).size).toBe(40);
-  expect(decisions.filter(t => t.requireSource)).toHaveLength(4);
+  expect(selectTasks("decisions")).toHaveLength(18);
+  expect(new Set([...tasks, ...decisions].map(t => t.id)).size).toBe(42);
+  expect(decisions.filter(t => t.requireSource)).toHaveLength(5);
   for (const group of ["Nipple margin", "Adjuvant planning"]) {
-    expect(decisions.filter(t => t.category === group)).toHaveLength(8);
+    expect(decisions.filter(t => t.category === group)).toHaveLength(9);
   }
   expect(selectTasks("decisions", "adjuvant-joint")).toEqual([decisions.at(-1)]);
   expect(() => selectTasks("core", "nipple-options")).toThrow();
@@ -98,22 +100,22 @@ test("one complete answer only, with a strict ID and full precision where needed
 });
 
 test("the archive counts a matched denominator per topic and arm and keeps raw responses private", () => {
-  const rows = decisions.flatMap((t, i) => arms.map(arm => {
+  const rows = decisions.flatMap(t => arms.map(arm => {
     const a = answer(t);
-    if (arm === "bare" && i === 0) a.keep = 14;
-    if (arm === "entities" && i === 8) a.sources = [];
-    if (arm === "paper-rag" && i === 1) a.clock = "time_since_diagnosis";
+    if (arm === "bare" && t.id === "nipple-residual") a.keep = 14;
+    if (arm === "entities" && t.id === "adjuvant-cap") a.sources = [];
+    if (arm === "paper-rag" && t.id === "nipple-calendar") a.clock = "time_since_diagnosis";
     const result = JSON.stringify({ ...a, reason: "PRIVATE_RESPONSE_SENTINEL" });
     return { id: t.id, title: t.title, category: t.category, arm, result,
       question: decisionPrompt(t), requireSource: !!t.requireSource, grade: gradeDecision(t, result) };
   }));
   const score = project("agent-ablation", { set: "decisions", results: rows, summary: summarizeRun(rows) });
-  expect(score.cases).toHaveLength(64);
-  expect(score.metrics.find(m => m.name === "bare")).toMatchObject({ value: 15, total: 16 });
-  expect(score.metrics.find(m => m.name === "Nipple margin · bare")).toMatchObject({ value: 7, total: 8 });
-  expect(score.metrics.find(m => m.name === "Adjuvant planning · bare")).toMatchObject({ value: 8, total: 8 });
-  expect(score.metrics.find(m => m.name === "Study IDs · entities")).toMatchObject({ value: 3, total: 4 });
-  expect(score.metrics.find(m => m.name === "Evidence limits · paper-rag")).toMatchObject({ value: 15, total: 16 });
+  expect(score.cases).toHaveLength(72);
+  expect(score.metrics.find(m => m.name === "bare")).toMatchObject({ value: 17, total: 18 });
+  expect(score.metrics.find(m => m.name === "Nipple margin · bare")).toMatchObject({ value: 8, total: 9 });
+  expect(score.metrics.find(m => m.name === "Adjuvant planning · bare")).toMatchObject({ value: 9, total: 9 });
+  expect(score.metrics.find(m => m.name === "Study IDs · entities")).toMatchObject({ value: 4, total: 5 });
+  expect(score.metrics.find(m => m.name === "Evidence limits · paper-rag")).toMatchObject({ value: 17, total: 18 });
   expect(score.cases.filter(x => x.state === "miss").map(x => x.detail)).toEqual(["Arithmetic (keep)", "Evidence limit (clock)", "Source check"]);
   expect(JSON.stringify(score)).not.toContain("PRIVATE_RESPONSE_SENTINEL");
   expect(JSON.stringify(score)).not.toContain("JSON object");
@@ -132,20 +134,20 @@ test("a single final answer has a separate format score, including checks on cit
 test("only complete and identical question matrices can be replayed", () => {
   const run: Run = { key: "1".repeat(64), source: "command", suite: "agent-ablation", at: "2026-12-18",
     mode: "Decision scenarios", status: "complete", variant: "Haiku", commit: "f".repeat(40), dirty: false, exit: 0,
-    inputs: "a".repeat(64), report: "b".repeat(64), cases: 64, metrics: [], misses: 0 };
+    inputs: "a".repeat(64), report: "b".repeat(64), cases: 72, metrics: [], misses: 0 };
   const results = decisions.flatMap((t, i) => arms.map(arm => ({ arm, model: "haiku", id: t.id,
     question: decisionPrompt(t), result: (i || arm !== "bare" ? "" : "Explanation. ") + JSON.stringify(answer(t)),
     toolCalls: arm === "paper-rag" ? 2 : 0, toolErrors: arm === "paper-rag" ? 1 : 0, duration_ms: 500 })));
-  const raw = { revision: run.commit, model: "haiku", planned: 64, set: "decisions", results };
+  const raw = { revision: run.commit, model: "haiku", planned: 72, set: "decisions", results };
   const replay = replayDecisions(run, raw);
   expect(replay.replayOf).toBe(run.key);
   expect(replay.originalInputs).toBe(run.inputs);
   expect(replay.results.map(row => row.result)).toEqual(results.map(row => row.result));
   const score = project("agent-ablation", replay);
-  expect(score.metrics.find(m => m.name === "bare")).toMatchObject({ value: 16, total: 16 });
-  expect(score.metrics.find(m => m.name === "Strict · bare")).toMatchObject({ value: 15, total: 16 });
-  expect(score.metrics.find(m => m.name === "Strict · Nipple margin · bare")).toMatchObject({ value: 7, total: 8 });
-  expect(score.metrics.find(m => m.name === "Strict · Adjuvant planning · bare")).toMatchObject({ value: 8, total: 8 });
+  expect(score.metrics.find(m => m.name === "bare")).toMatchObject({ value: 18, total: 18 });
+  expect(score.metrics.find(m => m.name === "Strict · bare")).toMatchObject({ value: 17, total: 18 });
+  expect(score.metrics.find(m => m.name === "Strict · Nipple margin · bare")).toMatchObject({ value: 8, total: 9 });
+  expect(score.metrics.find(m => m.name === "Strict · Adjuvant planning · bare")).toMatchObject({ value: 9, total: 9 });
   expect(score.cases[0].detail).toBe("Extra text outside JSON");
   expect(score.cases.find(x => x.group === "Nipple margin · paper-rag")?.metrics)
     .toContainEqual(expect.objectContaining({ name: "Tool errors", value: 1 }));
@@ -153,7 +155,7 @@ test("only complete and identical question matrices can be replayed", () => {
     { ...results[0], error: "timed out" }]) {
     expect(() => replayDecisions(run, { ...raw, results: [first, ...results.slice(1)] })).toThrow();
   }
-  for (const patch of [{ dirty: true }, { dirty: undefined }, { exit: undefined }, { commit: "c".repeat(40) }, { status: "running" as const }, { cases: 63 },
+  for (const patch of [{ dirty: true }, { dirty: undefined }, { exit: undefined }, { commit: "c".repeat(40) }, { status: "running" as const }, { cases: 71 },
     { exit: 1 }, { variant: "Sonnet" }, { mode: "Decision scenarios · sample" }, { mode: "Decision scenarios · regrade" }]) {
     expect(() => replayDecisions({ ...run, ...patch }, raw)).toThrow();
   }

@@ -24,10 +24,10 @@ bun run scripts/eval-agent-ablation/run.ts --set decisions --model sonnet --conc
 bun run scripts/eval-agent-ablation/run.ts --set decisions --case nipple-calendar --arms bare,full-graph --concurrency 1
 ```
 
-Use `--set decisions` for 16 synthetic cases per arm. `--set core` (the default) preserves the original benchmark.
+Use `--set decisions` for 18 synthetic cases per arm. `--set core` (the default) preserves the original benchmark.
 Run both models at the same clean commit for a paired comparison. A case, limit or arm subset marks a decision
-run as a sample. Each invocation gets a separate Convex record. The [design and sources](../../docs/evals/DECISIONS.md)
-explain the assumptions, scoring and limits. Each complete decision run uses 64 calls to the local Claude CLI.
+run as a sample. Each command gets a Convex run record with one case per model invocation. The [design and sources](../../docs/evals/DECISIONS.md)
+explain the assumptions, scoring and limits. Each complete decision run uses 72 calls to the local Claude CLI.
 
 To rescore the same complete matrix of answers, use
 `bun run scripts/eval-agent-ablation/run.ts --set decisions --from-run KEY`.

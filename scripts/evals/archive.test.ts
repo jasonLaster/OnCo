@@ -446,10 +446,10 @@ describe("public input projections", () => {
     expect(lists.get("v18")![0].id).toBe("v18-a01-alectinib-cpk-hold");
     const models = lists.get("agent-ablation")!;
     expect(models.slice(0, 24).map(row => row.id)).toEqual((await import("../eval-agent-ablation/tasks")).tasks.map(t => t.id));
-    expect(models).toHaveLength(40);
+    expect(models).toHaveLength(42);
     for (const group of ["Nipple margin", "Adjuvant planning"]) {
       const scenarios = models.filter(row => row.group === group);
-      expect(scenarios).toHaveLength(8);
+      expect(scenarios).toHaveLength(9);
       expect(scenarios.every(t => t.rubric?.length && t.topic && t.title.length <= 400)).toBe(true);
     }
     expect(JSON.stringify(models)).not.toContain("explanation");

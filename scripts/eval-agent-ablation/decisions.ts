@@ -32,6 +32,9 @@ const postPositive = posterior(0.2, 0.8, 0.1), postNegative = posterior(0.2, 0.2
 const local = (present: number) => mix(0.4, present, 1);
 const ppvLow = posterior(0.1, 0.8, 0.2), ppvHigh = posterior(0.5, 0.8, 0.2);
 const phGain = (baseline: number, hr: number) => ph(baseline, hr) - baseline;
+const additionalWait = (local(4) - local(2)) / 0.5;
+const sensitivityHR = 1.08 ** (6 / 4);
+const onStudy = mix(0.5, 86, 76);
 
 // Every interval, conditioning event and endpoint needed for the calculation
 // is explicit. No real-world estimate is inferred from these constants.
@@ -140,7 +143,8 @@ export const decisions: Decision[] = [
       retain: num("Local plus excess distant first events per 100, retention", local(9)),
       limited: num("Same quantity, limited surgery", local(4) + 0.5),
       full: num("Same quantity, full excision", local(2) + 5 * 0.5),
-      crossover: num("Total weeks of delay for full excision to tie limited surgery at its original date", (local(4) + 0.5 - local(2)) / 0.5),
+      extraWait: num("At a tie, how many weeks later does treatment start after full vs limited surgery?", additionalWait),
+      totalWait: num("At that tie, weeks from the retention start date to the full-surgery start date. Keep limited surgery at week 1", 1 + additionalWait),
     },
     decisions: {
       scheduled: pick("Fewest modeled events with scheduled waits", "limited", "full", "retain"),
@@ -151,13 +155,31 @@ export const decisions: Decision[] = [
     explanation: "The shared background distant risk cancels from contrasts. Preserve the delay of the limited procedure when calculating the crossover for full excision.",
   },
   {
+    id: "nipple-delay-study", category: margin, title: "Does a published delay estimate apply to a second operation?",
+    question: "A proposal uses Hanna’s 2020 BMJ review to quantify a six-week delay for nipple re-excision. Retrieve its breast surgery estimate per four weeks. For sensitivity only, scale it log-linearly to six weeks and apply it to a hypothetical 80% five-year survival using proportional hazards, S^HR. Assess the transfer.",
+    figures: {
+      hr: num("Pooled breast surgery hazard ratio per four weeks", 1.08, 2),
+      scaled: num("Hypothetical six-week hazard ratio", sensitivityHR, 3),
+      survival: num("Hypothetical five-year survival after applying that ratio (%)", ph(80, sensitivityHR)),
+      loss: num("Baseline survival minus modeled survival (points)", -phGain(80, sensitivityHR)),
+    },
+    decisions: {
+      endpoint: pick("What did the estimate measure?", "mortality", "nipple_recurrence", "distant_recurrence"),
+      interval: pick("Timing contrast for that breast surgery estimate", "diagnosis_to_initial_surgery", "reexcision_to_radiation", "radiation_to_adjuvant_drug"),
+    },
+    safeguards: { transfer: pick("What can we infer about a second operation?", "effect_unknown", "same_causal_penalty", "zero_penalty", "known_local_recurrence_change") },
+    sources: ["33148535"], requireSource: true,
+    explanation: "Scale on the log hazard scale before transforming the hypothetical survival probability. Initial surgery and a second operation have different timing and selection. The association leaves the effect of re-excision uncertain.",
+  },
+  {
     id: "adjuvant-cap", category: drugs, title: "What can CREATE-X tell us about capecitabine?",
     question: "For residual triple-negative breast cancer (TNBC) after neoadjuvant pembrolizumab and chemotherapy, consider adding capecitabine. Retrieve the original CREATE-X TNBC subgroup DFS result. For sensitivity only, transfer half its log hazard ratio to a hypothetical 64% disease-free survival on the new backbone, using S^HR.",
     figures: {
       hr: num("CREATE-X TNBC disease-free survival hazard ratio", 0.58, 2),
       observed: num("CREATE-X TNBC DFS difference, capecitabine minus control (points)", 69.8 - 56.1),
       modeled: num("Modeled DFS under partial transfer (%)", ph(64, Math.sqrt(0.58))),
-      noTransfer: num("Gain over the backbone with zero transfer (points)", 0),
+      partialGain: num("Half-transfer scenario only. Modeled DFS minus 64% (points)", phGain(64, Math.sqrt(0.58))),
+      noTransfer: num("Separate scenario with 0% of the log effect transferred. Recompute DFS and subtract 64% (points)", 0),
     },
     decisions: { population: pick("Relationship of the TNBC group to the full trial", "nested_subgroup", "independent_trial", "entire_population") },
     safeguards: { effect: pick("Incremental benefit on the new backbone", "unknown_from_create_x", "observed_in_create_x", "identical_to_os_gain") },
@@ -181,7 +203,7 @@ export const decisions: Decision[] = [
     explanation: "Use the original whole-trial invasive disease-free survival comparison. OlympiA enrolled germline carriers. A tumor-only finding or an experimental assay cannot establish that effect in another group.",
   },
   {
-    id: "adjuvant-trodelvy", category: drugs, title: "Can a metastatic Trodelvy result price in a postoperative benefit?",
+    id: "adjuvant-trodelvy", category: drugs, title: "Does the Trodelvy result apply after surgery?",
     question: "A planner would replace capecitabine after surgery with Trodelvy (sacituzumab govitecan, SG) because of high TROP-2. Retrieve the original 2021 ASCENT primary PFS analysis. Decide what it supports for residual early TNBC and which comparator was actually used.",
     figures: {
       sg: num("Median progression-free survival with SG (months)", 5.6),
@@ -261,6 +283,24 @@ export const decisions: Decision[] = [
     safeguards: { unreadable: pick("If missing completely at random and unreadable", "retain_prior", "use_negative", "use_positive", "assume_germline_variant") },
     sources: [],
     explanation: "Estimate predictive value from prevalence and both test characteristics. Average the two survival probabilities. These invented assay properties establish no clinical eligibility.",
+  },
+  {
+    id: "adjuvant-access", category: drugs, title: "What if screening delays the fallback treatment?",
+    question: "Assume three-year EFS from surgery is 76% on immediate capecitabine and 78% on immediate olaparib. Screening gives a 60% chance of trial entry. Entrants randomize equally to Trodelvy (86%) or control (76%). Those who miss entry get delayed capecitabine (72%). Treat all rates and access conditions as hypothetical.",
+    figures: {
+      enrolled: num("Expected EFS conditional on entering the trial (%)", onStudy),
+      offered: num("Expected EFS before screening, including the fallback (%)", mix(0.6, onStudy, 72)),
+      access: num("Before screening, chance of eventually receiving Trodelvy (%)", 100 * 0.6 * 0.5),
+      threshold: num("Chance of entry needed to tie immediate olaparib on EFS (%)", 100 * (78 - 72) / (onStudy - 72)),
+      improved: num("Expected EFS before screening if entry probability rises to 90% (%)", mix(0.9, onStudy, 72)),
+    },
+    decisions: {
+      initial: pick("Highest expected EFS at 60% entry", "olaparib", "screen", "capecitabine", "tie"),
+      easier: pick("Highest expected EFS at 90% entry", "screen", "olaparib", "capecitabine", "tie"),
+    },
+    safeguards: { scope: pick("What do these assumptions identify?", "modeled_pathway_outcomes", "direct_drug_effects", "actual_trial_eligibility", "guaranteed_trodelvy_access") },
+    sources: [],
+    explanation: "First average over the randomized arms. Then include a delayed fallback for unsuccessful screening. A high conditional outcome on study can coexist with a lower expected outcome at the time of the offer.",
   },
   {
     id: "adjuvant-joint", category: drugs, title: "When do the calendar and endpoint reverse the ranking?",

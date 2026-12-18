@@ -524,17 +524,18 @@
   .ev-type-filter :is(button, select) { padding-inline: 8px; }
   .ev-agent { padding: 14px; }
   .ev-agent table { font-size: 13px; }
+  .ev-agent tbody :is(th, td) { padding-block: 8px; }
   .ev-agent :is(th, td) + :is(th, td) { padding-left: 12px; }
   .ev-agent th small { display: none; }
   .ev-agent label span { display: none; }
   .ev-agent td > div:first-child { flex-direction: column; gap: 0; }
-  .ev-agent .ev-chart-title { gap: 10px; }
+  .ev-agent .ev-chart-title { gap: 10px; margin-bottom: 10px; }
   .ev-case-state { flex-direction: row; align-items: center; gap: 10px; }
   .ev-case-summary { margin-inline: 14px; }
 }
 
 .ev-links { display: flex; flex-wrap: wrap; align-self: center; gap: 0 18px; }
-@media (max-width: 390px) {
+@media (max-width: 480px) {
   .ev-links { column-gap: 12px; }
   .ev-selected-type .ev-links a svg:last-child { display: none; }
 }

@@ -623,7 +623,8 @@ export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
       <>
         <div className="ev-title">
           <div><h1>{suite ? evalName(suite) : "Product evaluations"}</h1>
-            <p>{suite ? suite.description : countText(catalog.length, "suite") + " · " + countText(count, "record") + " from runs, snapshots and studies"}</p>
+            <p>{suite?.id === modelSuite ? "No tools, simple RAG, entities and the OnCo graph." :
+              suite?.description ?? countText(catalog.length, "suite") + " · " + countText(count, "record") + " from runs, snapshots and studies"}</p>
           </div>
           <EvalTabs selected={selected} view={history ? "history" : tests ? "tests" : undefined} />
         </div>
@@ -687,9 +688,9 @@ export function AgentScores({ selected, baseline, taskGrade }: { selected: Run; 
           ))}
         </tbody>
       </table>
-      {hasBoth && <p className="ev-caption">{prefix
-        ? "The original grading accepts only citations listed for each task. The category results below use corpus citations on the same answers."
-        : "Citations are checked against the full OnCo collection. Switch to the task allowlist for the original grading."}</p>}
+      {hasBoth && <p className="ev-caption">A pass requires correct figures, caveats, trap checks and citations. {prefix
+        ? "Only citations listed for the task count. The category results below use corpus citations on the same answers."
+        : "Citations are checked against the full OnCo collection. Choose the task allowlist to see the original grading."}</p>}
     </div>
   );
 }

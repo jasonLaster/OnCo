@@ -112,6 +112,11 @@ export function source(run: Run) {
   if (run.reference?.startsWith("Span receipt ")) return "Span receipt";
   return sources[run.source];
 }
+// An excluded receipt stays in history, but must not displace a real result,
+// including a failed, interrupted or currently running measurement.
+export function latestRun(suite: Suite, excluded = false) {
+  return suite.recent.find(r => !!r.exclusion === excluded) ?? suite.recent[0];
+}
 export function status(run?: Run) {
   if (!run) return { kind: "empty", text: "No runs" };
   if (run.exclusion) return { kind: "excluded", text: "Excluded" };

@@ -8,7 +8,7 @@ import {
 import { buildUrl, navigate, setParams } from "./router";
 import { Empty, SearchBox, Skeleton } from "./ui";
 import {
-  attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, number, sample, source, status, trend, value,
+  attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, number, sample, source, status, trend, value,
   chartWindow, filterInputs, historyFilter, sources, type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
 } from "./evalData";
 import "./evals.css";
@@ -41,11 +41,11 @@ function countText(n: number, singular: string, plural = singular + "s") {
 function SourceMark({ run }: { run: Run }) {
   return <span className="ev-origin">{source(run)}{run.variant && " · " + run.variant}</span>;
 }
-export function MiniTrend({ suite }: { suite: Suite }) {
-  const primary = suite.recent[0]?.metrics[0];
-  if (suite.recent[0] && sample(suite.recent[0])) return <span className="ev-sample">Sample only</span>;
+export function MiniTrend({ suite, run = latestRun(suite) }: { suite: Suite; run?: Run }) {
+  const primary = run?.metrics[0];
+  if (run && !run.exclusion && sample(run)) return <span className="ev-sample">Sample only</span>;
   if (!primary || suite.recent.length < 2) return <span className="meta">—</span>;
-  const values = trend(suite.recent, primary);
+  const values = trend(suite.recent, primary, run);
   const label = values.map(v => v.metric ? value(v.metric) : "unscored").join(", ");
   return (
     <span className="ev-spark" role="img" aria-label={primary.name + " from oldest to newest, " + label}>
@@ -57,8 +57,7 @@ export function MiniTrend({ suite }: { suite: Suite }) {
     </span>
   );
 }
-function SuiteRow({ suite, href }: { suite: Suite; href: string }) {
-  const run = suite.recent[0];
+function SuiteRow({ suite, href, run }: { suite: Suite; href: string; run?: Run }) {
   return (
     <a className="ev-suite-row" href={href}>
       <span className="ev-name">
@@ -66,7 +65,7 @@ function SuiteRow({ suite, href }: { suite: Suite; href: string }) {
         <small>{suite.family} · {countText(suite.count, "record")}</small>
       </span>
       <Result m={run?.metrics[0]} />
-      <span className="ev-spark-slot"><MiniTrend suite={suite} /></span>
+      <span className="ev-spark-slot"><MiniTrend suite={suite} run={run} /></span>
       <span><Badge run={run} /></span>
       <span className="ev-when">{run && <><time dateTime={run.at}>{date(run.at, false)}</time><SourceMark run={run} /></>}</span>
       <ChevronRight className="ev-chevron" size={17} />
@@ -79,16 +78,16 @@ export function Directory({ catalog, params }: { catalog: Suite[]; params: URLSe
   const byFamily = new Map<string, number>();
   for (const s of catalog) byFamily.set(s.family, 1 + (byFamily.get(s.family) ?? 0));
   const choices = ["", ...Array.from(byFamily.keys()).sort()];
-  const urgent = catalog.filter(s => attention(s.recent[0])).length;
-  const matches = catalog.filter(s => {
+  const urgent = catalog.filter(s => attention(latestRun(s))).length;
+  const matches = catalog.map(suite => ({ suite, run: latestRun(suite, flag === "excluded") })).filter(({ suite: s, run }) => {
     if (filter && s.family !== filter) return false;
-    if (flag === "attention" ? !attention(s.recent[0]) : (flag && status(s.recent[0]).kind !== flag)) return false;
+    if (flag === "attention" ? !attention(run) : (flag && status(run).kind !== flag)) return false;
     return [s.id, s.name, s.description, s.family, s.entry].some(t => t.toLowerCase().includes(q.trim().toLowerCase()));
   }).sort((a, b) => {
-    const name = a.name.localeCompare(b.name, "en", { numeric: true });
+    const name = a.suite.name.localeCompare(b.suite.name, "en", { numeric: true });
     if (sort === "name") return name;
-    if (sort === "volume") return b.count - a.count || name;
-    return (b.recent[0]?.at ?? "").localeCompare(a.recent[0]?.at ?? "") || name;
+    if (sort === "volume") return b.suite.count - a.suite.count || name;
+    return (b.run?.at ?? "").localeCompare(a.run?.at ?? "") || name;
   });
   const reset = () => setParams({ family: undefined, status: undefined, q: undefined, order: undefined });
   return (
@@ -116,7 +115,7 @@ export function Directory({ catalog, params }: { catalog: Suite[]; params: URLSe
             <option value="">All statuses</option><option value="attention">Needs attention</option>
             <option value="pass">Gate passed</option><option value="fail">Failed checks</option>
             <option value="measured">Measured</option><option value="error">Errors or interruptions</option>
-            <option value="live">Running</option><option value="excluded">Excluded</option><option value="empty">No scores</option>
+            <option value="live">Running</option><option value="excluded">Recent exclusions</option><option value="empty">No scores</option>
           </select>
           <select aria-label="Sort suites" value={sort} onChange={e => setParams({ order: e.target.value })}>
             <option value="recent">Latest first</option><option value="name">Name A–Z</option><option value="volume">Most records</option>
@@ -125,14 +124,16 @@ export function Directory({ catalog, params }: { catalog: Suite[]; params: URLSe
         {matches.length === 0 ? <Empty><h2>No matching suites</h2><button onClick={reset}>Clear filters</button></Empty> : (
           <div className="ev-panel ev-suites">
             <div className="ev-suite-row ev-columns">
-              <span aria-live="polite">{countText(matches.length, "suite")}</span><span>Latest result</span>
+              <span aria-live="polite">{countText(matches.length, "suite")}</span><span>{flag === "excluded" ? "Excluded result" : "Latest result"}</span>
               <span className="ev-spark-slot" title="Oldest on the left. Missing bars have no comparable score.">Last 12</span>
               <span>Status</span><span>Recorded</span>
             </div>
-            {matches.map(s => <SuiteRow key={s.id} suite={s} href={url(s.id, Object.fromEntries(params))} />)}
+            {matches.map(({ suite, run }) => <SuiteRow key={suite.id} suite={suite} run={run} href={url(suite.id, Object.fromEntries(params))} />)}
           </div>
         )}
-        <p className="ev-caption">Bars show each suite’s latest measurements, oldest first. Rates use a 0–100% scale. Counts start at zero. Blank bars mark missing scores or samples with a different scope.</p>
+        <p className="ev-caption">{flag === "excluded"
+          ? "Showing the latest exclusion in each suite’s last 12 records. Open run history for older exclusions."
+          : "Bars show each suite’s latest measurements, oldest first. Rates use a 0–100% scale. Counts start at zero. Blank bars mark exclusions, missing scores or samples with a different scope."}</p>
       </section>
     </div>
   );
@@ -453,7 +454,7 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
           )}
         </div>
         {problem && <Note>{problem}</Note>}
-        {(sample(run) || (baseline && sample(baseline.run))) &&
+        {!run.exclusion && (sample(run) || (baseline && sample(baseline.run))) &&
           <Note>Selected inputs only. This score describes a sample. The full evaluation can have a different result.</Note>}
         {run.reference?.match(/^Regraded [a-f0-9]{64}$/) && <OriginalRun id={run.reference.slice(9)} />}
         {suite.restricted && <div className="ev-sealed"><LockKeyhole size={15} />Only aggregate measurements are available for this suite.</div>}
@@ -467,7 +468,7 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
         <Measurements run={run} baseline={baseline?.run} />
         <Provenance suite={suite} run={run} revision={detail.revision} />
       </section>
-      {!suite.restricted && (detail.pages > 0
+      {!run.exclusion && !suite.restricted && (detail.pages > 0
         ? <CaseList detail={detail} params={params} baseline={baseline} key={run.key} />
         : <p className="ev-caption">No individual cases were recorded for this run.</p>)}
     </div>
@@ -479,7 +480,7 @@ function SuiteDetail({ suite, params }: { suite: Suite; params: URLSearchParams 
   const view = browsing ? params.get("from") || undefined : params.get("view") || undefined;
   const toggle = url(suite.id, { ...Object.fromEntries(params), view: browsing ? view : "inputs",
     from: browsing ? undefined : view, input: undefined, group: undefined, ip: undefined });
-  const key = params.get("run") || suite.recent[0]?.key;
+  const key = params.get("run") || latestRun(suite, params.get("status") === "excluded")?.key;
   const compare = params.get("compare");
   const history = usePaginatedQuery(evals.history, browsing ? "skip" : { suite: suite.id }, { initialNumItems: 24 });
   const runs = history.results.length ? history.results : suite.recent;

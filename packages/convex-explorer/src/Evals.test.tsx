@@ -3,7 +3,7 @@ import { getFunctionName } from "convex/server";
 import { describe, expect, it } from "vitest";
 import { AgentScores, CheckRow, Directory, HistoryFilters, InputList, Measurements, MiniTrend, Provenance } from "./Evals";
 import {
-  attention, compareCases, date, delta, evals, filterCases, fraction, gateMiss, source, status, trend, value,
+  attention, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, source, status, trend, value,
   chartWindow, filterInputs, historyFilter, type EvalCase, type Metric, type Run, type Suite,
 } from "./evalData";
 
@@ -100,6 +100,24 @@ describe("evaluation queries and labels", () => {
     const out = html(<Measurements run={bad} />);
     expect(out).toContain("Missing original text.");
     expect(out).not.toContain("8 / 10");
+  });
+  it("keeps real failures and live runs visible when a newer fixture has been excluded", () => {
+    const skipped = run({ key: "fixture", variant: "Selected papers", metrics: [],
+      exclusion: { at: "2026-10-11", reason: "Fixture." } });
+    const failed = run({ key: "real", gate: false });
+    const s = suite({ recent: [skipped, failed, run({ gate: true })] });
+    expect(latestRun(s)).toBe(failed);
+    expect(latestRun(s, true)).toBe(skipped);
+    const directory = (filter: string) => html(<Directory catalog={[s]} params={new URLSearchParams(filter)} />);
+    expect(directory("status=attention")).toContain("Gate failed");
+    expect(directory("")).toContain("8 / 10");
+    expect(directory("")).not.toContain("Sample only");
+    expect(directory("status=excluded")).toContain("Selected papers");
+    expect(directory("status=excluded")).not.toContain("8 / 10");
+    const live = run({ status: "running", metrics: [] });
+    expect(latestRun(suite({ recent: [skipped, live, failed] }))).toBe(live);
+    expect(latestRun(suite({ recent: [skipped] }))).toBe(skipped);
+    expect(latestRun(suite({ recent: [] }))).toBeUndefined();
   });
 });
 

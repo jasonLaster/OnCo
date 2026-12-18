@@ -23,7 +23,7 @@ import { T, TL } from "./T";
 export function Mark({ size = 28 }: { size?: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden className="shrink-0">
-      <rect width="64" height="64" rx="14" fill="#d6336c" />
+      <rect width="64" height="64" rx="14" fill="#4f46e5" />
       <circle cx="32" cy="32" r="15" fill="none" stroke="#fff" strokeWidth="5" />
       <circle cx="32" cy="12" r="4" fill="#fff" />
       <circle cx="50" cy="42" r="4" fill="#fff" />

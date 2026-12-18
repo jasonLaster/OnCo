@@ -1,34 +1,36 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------------------------------------
-   OnCo design tokens
-   Serious, scientific, warm: a quiet garden. One accent (the pink long used by cancer groups) for meaning:
-   primary actions, active state, focus. Neutrals are warm stone with a breath of sage so the kind and status
-   colours still carry the information. `--garden-*` are wash tints for backgrounds and `--garden-ink` is the
-   stroke colour of the botanical line art (src/components/Garden.tsx); none of them is ever used for text.
-   Contrast (WCAG): light body 15.1:1 on background, muted 5.5:1 (5.1:1 on surface); dark body 14.8:1, muted 8:1.
+   OnCo design tokens: the oncobase reader palette (oncobase packages/wiki-shell/src/theme.css), so the reference
+   and the reader read as one product. Indigo on neutral grays by day, deep navy by night. One accent for meaning:
+   primary actions, active state, focus. Cards are white on a faint gray page, as the reader's panels sit on its
+   sidebar gray. `--garden-*` are quiet slate washes and `--garden-ink` strokes the line art (src/components/Garden.tsx);
+   none of them is ever used for text. src/lib/design-tokens.ts holds the same values for /design/, where every
+   token is shown with its contrast; src/lib/design-tokens.test.ts keeps the two in step.
+   Contrast (WCAG): light body 16.2:1 on background, muted 5.9:1 (5.6:1 on surface), accent 6.0:1;
+   dark body 16.2:1, muted 7.7:1 (6.6:1 on surface), accent 6.4:1.
    ------------------------------------------------------------------------------------------------ */
 :root {
-  --background: #f5f4ee;
-  --foreground: #1b1f1c;
-  --muted: #5b655e;
-  --border: #e0ded4;
-  --border-strong: #c9c6b9;
-  --card: #fcfbf8;
-  --surface: #eeece4;
-  --accent: #c2185b;
-  --accent-solid: #d6336c;
+  --background: #f8f9fa;
+  --foreground: #1a1a2e;
+  --muted: #5b6072;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --card: #ffffff;
+  --surface: #f1f2f6;
+  --accent: #4f46e5;
+  --accent-solid: #4f46e5;
   --accent-fg: #ffffff;
-  --accent-soft: #fce7f0;
-  --ring: #d6336c;
+  --accent-soft: #eef2ff;
+  --ring: #4f46e5;
   --wire-hot: #b45309;
-  --garden-1: #9db59a;
-  --garden-2: #6d8a68;
-  --garden-3: #d9d2bf;
-  --garden-ink: #3f5c3d;
-  --shadow-1: 0 1px 2px rgb(31 40 33 / 0.04), 0 2px 6px -2px rgb(31 40 33 / 0.05);
-  --shadow-2: 0 10px 24px -12px rgb(31 40 33 / 0.16), 0 2px 6px -2px rgb(31 40 33 / 0.06);
-  --shadow-3: 0 20px 44px -20px rgb(31 40 33 / 0.26), 0 4px 12px -4px rgb(31 40 33 / 0.08);
+  --garden-1: #c7cbe6;
+  --garden-2: #9aa0c8;
+  --garden-3: #e4e6f2;
+  --garden-ink: #6b7299;
+  --shadow-1: 0 1px 2px rgb(26 26 46 / 0.04), 0 2px 6px -2px rgb(26 26 46 / 0.05);
+  --shadow-2: 0 10px 24px -12px rgb(26 26 46 / 0.16), 0 2px 6px -2px rgb(26 26 46 / 0.06);
+  --shadow-3: 0 20px 44px -20px rgb(26 26 46 / 0.24), 0 4px 12px -4px rgb(26 26 46 / 0.08);
   --header-h: 3.5rem;
   --sticky-top: var(--header-h);
   /* No saved theme: form controls, scrollbars and the canvas follow the device too. Each data-theme sets its own. */
@@ -61,26 +63,26 @@
   --shadow-pop: var(--shadow-3);
 }
 
-/* Dark: a night garden. Deep green-grey (never pure black), cards a step lighter, borders visible, pale fronds. */
+/* Dark: the reader's deep navy (never pure black), cards a step lighter, borders visible, a pale indigo accent. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #121816;
-    --foreground: #e6e9e6;
-    --muted: #a6afa9;
-    --border: #2b3431;
-    --border-strong: #3c4642;
-    --card: #1a201e;
-    --surface: #212927;
-    --accent: #f9a8d4;
-    --accent-solid: #db2777;
-    --accent-fg: #ffffff;
-    --accent-soft: #3b1a2b;
-    --ring: #f9a8d4;
+    --background: #0f0f1a;
+    --foreground: #ececf4;
+    --muted: #a0a4b8;
+    --border: #2d2d44;
+    --border-strong: #3d3d5c;
+    --card: #161625;
+    --surface: #1e1e32;
+    --accent: #818cf8;
+    --accent-solid: #818cf8;
+    --accent-fg: #0f0f1a;
+    --accent-soft: #1e1b4b;
+    --ring: #818cf8;
     --wire-hot: #fbbf24;
-    --garden-1: #3d5a45;
-    --garden-2: #5f7f63;
-    --garden-3: #2a3330;
-    --garden-ink: #c3d3bf;
+    --garden-1: #2a2d4a;
+    --garden-2: #3d4170;
+    --garden-3: #1c1c30;
+    --garden-ink: #a5abd6;
     --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
     --shadow-2: 0 8px 20px -10px rgb(0 0 0 / 0.6);
     --shadow-3: 0 18px 40px -18px rgb(0 0 0 / 0.7);
@@ -89,18 +91,18 @@
 
 /* Themes (ThemeToggle sets data-theme on <html>; default follows prefers-color-scheme above). */
 [data-theme="light"] {
-  --background: #f5f4ee; --foreground: #1b1f1c; --muted: #5b655e; --border: #e0ded4; --border-strong: #c9c6b9; --card: #fcfbf8; --surface: #eeece4;
-  --accent: #c2185b; --accent-solid: #d6336c; --accent-fg: #ffffff; --accent-soft: #fce7f0; --ring: #d6336c; --wire-hot: #b45309;
-  --garden-1: #9db59a; --garden-2: #6d8a68; --garden-3: #d9d2bf; --garden-ink: #3f5c3d;
-  --shadow-1: 0 1px 2px rgb(31 40 33 / 0.04), 0 2px 6px -2px rgb(31 40 33 / 0.05);
-  --shadow-2: 0 10px 24px -12px rgb(31 40 33 / 0.16), 0 2px 6px -2px rgb(31 40 33 / 0.06);
-  --shadow-3: 0 20px 44px -20px rgb(31 40 33 / 0.26), 0 4px 12px -4px rgb(31 40 33 / 0.08);
+  --background: #f8f9fa; --foreground: #1a1a2e; --muted: #5b6072; --border: #e5e7eb; --border-strong: #d1d5db; --card: #ffffff; --surface: #f1f2f6;
+  --accent: #4f46e5; --accent-solid: #4f46e5; --accent-fg: #ffffff; --accent-soft: #eef2ff; --ring: #4f46e5; --wire-hot: #b45309;
+  --garden-1: #c7cbe6; --garden-2: #9aa0c8; --garden-3: #e4e6f2; --garden-ink: #6b7299;
+  --shadow-1: 0 1px 2px rgb(26 26 46 / 0.04), 0 2px 6px -2px rgb(26 26 46 / 0.05);
+  --shadow-2: 0 10px 24px -12px rgb(26 26 46 / 0.16), 0 2px 6px -2px rgb(26 26 46 / 0.06);
+  --shadow-3: 0 20px 44px -20px rgb(26 26 46 / 0.24), 0 4px 12px -4px rgb(26 26 46 / 0.08);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --background: #121816; --foreground: #e6e9e6; --muted: #a6afa9; --border: #2b3431; --border-strong: #3c4642; --card: #1a201e; --surface: #212927;
-  --accent: #f9a8d4; --accent-solid: #db2777; --accent-fg: #ffffff; --accent-soft: #3b1a2b; --ring: #f9a8d4; --wire-hot: #fbbf24;
-  --garden-1: #3d5a45; --garden-2: #5f7f63; --garden-3: #2a3330; --garden-ink: #c3d3bf;
+  --background: #0f0f1a; --foreground: #ececf4; --muted: #a0a4b8; --border: #2d2d44; --border-strong: #3d3d5c; --card: #161625; --surface: #1e1e32;
+  --accent: #818cf8; --accent-solid: #818cf8; --accent-fg: #0f0f1a; --accent-soft: #1e1b4b; --ring: #818cf8; --wire-hot: #fbbf24;
+  --garden-1: #2a2d4a; --garden-2: #3d4170; --garden-3: #1c1c30; --garden-ink: #a5abd6;
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-2: 0 8px 20px -10px rgb(0 0 0 / 0.6);
   --shadow-3: 0 18px 40px -18px rgb(0 0 0 / 0.7);

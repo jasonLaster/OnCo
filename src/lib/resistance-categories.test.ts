@@ -7,8 +7,8 @@ import { CATEGORIES } from "./resistance-categories";
  * `ink`, one shade per theme. This holds each shade to WCAG AA (4.5:1) on every card and page background it sits on.
  * The backgrounds are the tokens in src/app/globals.css.
  */
-const LIGHT_BACKGROUNDS = ["#fcfbf8", "#f5f4ee", "#eeece4"]; // card, page, surface
-const DARK_BACKGROUNDS = ["#1a201e", "#121816", "#212927", "#000000", "#1a1a1a"]; // dark card, page, surface; contrast page, surface
+const LIGHT_BACKGROUNDS = ["#ffffff", "#f8f9fa", "#f1f2f6"]; // card, page, surface
+const DARK_BACKGROUNDS = ["#161625", "#0f0f1a", "#1e1e32", "#000000", "#1a1a1a"]; // dark card, page, surface; contrast page, surface
 
 const lum = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));

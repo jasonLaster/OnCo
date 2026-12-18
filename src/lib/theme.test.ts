@@ -42,7 +42,7 @@ describe("the default theme follows the device", () => {
 
   it("the stylesheet paints dark from the device when no theme is set, and a set theme overrides it", () => {
     const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
-    expect(css).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*:root \{\s*--background: #121816;/);
+    expect(css).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*:root \{\s*--background: #0f0f1a;/);
     expect(css).toMatch(/:root \{[^}]*color-scheme: light dark;/);
     expect(css).toMatch(/\[data-theme="light"\] \{[^}]*color-scheme: light;/);
     // `dark:` utilities follow the device too unless the reader chose light.

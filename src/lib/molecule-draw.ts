@@ -102,7 +102,7 @@ export type Ctx2D = Pick<CanvasRenderingContext2D, "setTransform" | "clearRect" 
 export type SpriteCanvas = { width: number; height: number; ctx: Pick<CanvasRenderingContext2D, "scale" | "createRadialGradient" | "fillStyle" | "strokeStyle" | "lineWidth" | "globalAlpha" | "beginPath" | "arc" | "fill" | "stroke">; image: CanvasImageSource };
 export type View = { W: number; H: number; dpr: number; yaw: number; pitch: number; showH: boolean; compact: boolean; dark: boolean };
 
-export const CARD_BG = { light: "#fcfbf8", dark: "#1a201e" };
+export const CARD_BG = { light: "#ffffff", dark: "#161625" };
 export const LIGAND_CARBON = { light: "#d6336c", dark: "#f472b6" };
 
 /** Colour lookups quantised by fog (8 levels) and shade (8 levels) so the hot loop never builds colour strings. */

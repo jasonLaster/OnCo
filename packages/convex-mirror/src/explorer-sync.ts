@@ -1171,6 +1171,19 @@ export function buildEdgesForEntity(
   return { capped: edges.slice(0, maxEdges), totalCount: edges.length };
 }
 
+// A routing hint only. Convex tokenization and prefix matching may differ, and
+// claims can change between syncs. The query verifies saturation from live rows.
+export function commonClaimWords(docs: Pick<ExplorerClaimDoc, "searchText">[]) {
+  const counts = new Map<string, number>();
+  for (const { searchText } of docs) {
+    const words = new Set(searchText.toLowerCase().match(/[a-z0-9]+/g));
+    for (const word of words) {
+      if (!/^fx[a-z0-9]+x$/.test(word)) counts.set(word, (counts.get(word) ?? 0) + 1);
+    }
+  }
+  return [...counts].filter(([, count]) => count >= 1024).map(([word]) => word).sort();
+}
+
 /** Load the full OnCo corpus once in memory and build canonical evidence rows + catalog + edges + evidence index + stats. */
 export async function buildCorpusInMemory() {
   const t0 = performance.now();
@@ -2087,6 +2100,7 @@ export async function buildCorpusInMemory() {
     subtypeToCancer: singleCancer.subtype ?? {},
     singleCancer,
     facetCounts: facetCountsMap,
+    commonWords: commonClaimWords(claimDocs),
     facetCancers,
     priority: pickPrioCps(byPrioAll),
     newest: pickNewestCps(byNewestAll),

@@ -5,6 +5,7 @@ import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type R
 import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
 import {
   buildClaimFacetDoc,
+  commonClaimWords,
   buildTransferabilityIndex,
   classifySourceConflict,
   buildEdgesForEntity,
@@ -637,6 +638,56 @@ describe("Explorer claim facets and read model", () => {
     expect(old.items[0]).toMatchObject({ hasTypedAssumptions: false, assumptions: [], compositions: [] });
     const malformed = await searchClaims._handler(from({ ...doc, assumptionsJson: "{", compositionsJson: "null" }), { claimKey: doc.claimKey });
     expect(malformed.items[0]).toMatchObject({ assumptions: [], compositions: [] });
+  });
+
+  test("searchClaims verifies common-word hints and preserves native order below the cap", async () => {
+    const words = commonClaimWords([
+      ...Array(1023).fill({ searchText: "Trial trial rare rare fxstageiix" }),
+      { searchText: "TRIAL fxstageiix" },
+    ]);
+    expect(words).toEqual(["trial"]);
+    const doc = { ...build({}), searchText: "trial" };
+    const efficacy = { ...doc, claimKey: "a", signal: "efficacy" };
+    const safety = { ...doc, claimKey: "b", signal: "safety" };
+    let rows = [safety, efficacy];
+    const searches: string[] = [];
+    const db = {
+      query: (table: string) => ({
+        withIndex: () => ({
+          unique: () => table === "explorerStats" ? { claimCheckpointsJson: JSON.stringify({ commonWords: words }) } : null,
+        }),
+        withSearchIndex: (_name: string, apply: (builder: unknown) => void) => {
+          const filters: Record<string, string> = {};
+          const builder = {
+            search: () => builder,
+            eq: (key: string, value: string) => { filters[key] = value; return builder; },
+          };
+          apply(builder);
+          searches.push([filters.signal, filters.claimKind].filter(Boolean).join("/") || "global");
+          return { take: (n: number) => rows.filter(row =>
+            (!filters.signal || row.signal === filters.signal) &&
+            (!filters.claimKind || row.claimKind === filters.claimKind)).slice(0, n) };
+        },
+      }),
+    };
+    const short = await searchClaims._handler({ db }, { q: "trial" });
+    expect(short.items.map((item: { key: string }) => item.key)).toEqual(["b", "a"]);
+    expect(searches).toEqual(["efficacy", "safety", "conduct", "global"]);
+
+    searches.length = 0;
+    rows = [safety, ...Array.from({ length: 1025 }, (_, i) => ({
+      ...efficacy, claimKey: String(i), claimKind: i < 2 ? "rate" : "effect",
+    }))];
+    const split = await searchClaims._handler({ db }, { q: "trial", limit: 1 });
+    expect(split).toMatchObject({ totalMatched: 1026, truncated: false, items: [{ key: "0" }] });
+    expect(searches).not.toContain("global");
+    expect(searches).toContain("efficacy/effect");
+
+    searches.length = 0;
+    rows[2].claimKind = "effect";
+    const clipped = await searchClaims._handler({ db }, { q: "trial", signal: "efficacy", limit: 1 });
+    expect(clipped).toMatchObject({ totalMatched: 1024, truncated: true, items: [{ key: "0" }] });
+    expect(searches).toEqual(["efficacy", "efficacy/safety", "efficacy/rate", "efficacy/effect"]);
   });
 
   test("seeks deep first-line pages with the setting-specific stride in either sort order", async () => {

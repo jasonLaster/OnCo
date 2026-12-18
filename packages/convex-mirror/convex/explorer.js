@@ -632,9 +632,13 @@ export const searchClaims = query({
         let matched = 0;
         let scanned = 0;
         let hitEnd = true;
-        const need = skipCount + take + 1;
+        // An exact checkpoint total already answers hasMore.
+        const need = skipCount + take + (exactTotal === null ? 1 : 0);
         outer: for (const seg of segments) {
-          for await (const d of seg) {
+          const rows = exactTotal !== null && !onlySetting && singleFilterCount === 0
+            ? await seg.take(Math.min(need - matched, maxScan - scanned))
+            : seg;
+          for await (const d of rows) {
             scanned++;
             if (matchesFilters(d)) {
               if (matched >= skipCount && collected.length < take) collected.push(d);
@@ -1139,11 +1143,22 @@ export const searchClaims = query({
           .order("desc")
           .collect();
       } else if (effectiveCancer && exactSignal) {
-        docs = await ctx.db
-          .query("explorerClaims")
-          .withIndex("by_cancer_signal_priority", idx => idx.eq("cancer", effectiveCancer).eq("signal", exactSignal))
-          .order("desc")
-          .collect();
+        // Sync only stores kind/signal totals above 400. Probe unlisted
+        // pairs across cancers, falling back if the checkpoint is stale.
+        const counts = claimKind && (await loadCheckpoints())?.totals?.kindSignal;
+        const pair = counts && counts[`${claimKind}|${exactSignal}`] === undefined
+          ? await ctx.db
+              .query("explorerClaims")
+              .withIndex("by_kind_signal_priority", idx => idx.eq("claimKind", claimKind).eq("signal", exactSignal))
+              .take(401)
+          : null;
+        docs = pair && pair.length <= 400
+          ? pair
+          : await ctx.db
+              .query("explorerClaims")
+              .withIndex("by_cancer_signal_priority", idx => idx.eq("cancer", effectiveCancer).eq("signal", exactSignal))
+              .order("desc")
+              .collect();
       } else if (effectiveCancer && claimKind) {
         docs = await ctx.db
           .query("explorerClaims")
@@ -1225,34 +1240,47 @@ export const searchClaims = query({
         const ALL_SIGNALS = ["efficacy", "safety", "conduct"];
         const ALL_KINDS = ["safety", "rate", "effect", "practice", "prognosis", "absence", "translation", "mechanism"];
 
-        // Disjoint sub-partition recovery when a single cancer bucket saturates 1,024 rows:
-        // splits by indexed `signal` (3 disjoint partitions), then by `claimKind` if any signal still saturates.
-        const recoverSaturatedBucket = async (token, cancerVal) => {
-          const signalsToRun = exactSignal ? [exactSignal] : ALL_SIGNALS;
-          const sigBuckets = await Promise.all(signalsToRun.map(s => runSearch(token, cancerVal, s)));
-          const satCount = sigBuckets.filter(sb => sb.length >= 1024).length;
-          // If >=2 signals saturate (e.g. ultra-broad q="cancer"), skip the 8-kind sub-split to stay safely < 16 MiB.
-          if (satCount > 1) {
-            return { docs: sigBuckets.flat(), truncated: true };
+        // A facet needs every partial bucket even on truncation. Single-word
+        // search instead falls back to the original relevance order as soon
+        // as complete recovery is impossible.
+        const recoverSaturatedBucket = async (token, cancerVal, parent, isText = false) => {
+          const fallback = async () => ({ docs: parent ?? await runSearch(token, cancerVal), truncated: true });
+          const signals = exactSignal ? [exactSignal] : ALL_SIGNALS;
+          const buckets = [];
+          let saturated = 0;
+          for (const sig of signals) {
+            // With an exact signal the parent already IS this partition.
+            const rows = exactSignal && parent ? parent : await runSearch(token, cancerVal, sig);
+            buckets.push(rows);
+            if (rows.length === 1024) saturated++;
+            if (isText && (saturated > 1 || (saturated && claimKind))) return fallback();
+          }
+          if (saturated > 1 || (saturated && claimKind)) return { docs: buckets.flat(), truncated: true };
+
+          // The sync hint never decides membership or order. If live partitions
+          // don't prove saturation, check the original index (including legacy
+          // rows with no signal) before replacing its native relevance order.
+          if (!parent && buckets.reduce((n, rows) => n + rows.length, 0) < 1024) {
+            const original = await runSearch(token, cancerVal);
+            if (original.length < 1024) return { docs: original, truncated: false };
           }
           const out = [];
-          let anyTrunc = false;
-          for (let si = 0; si < sigBuckets.length; si++) {
-            const sb = sigBuckets[si];
-            if (sb.length < 1024) {
-              for (const d of sb) out.push(d);
-            } else if (!claimKind) {
-              const kindBuckets = await Promise.all(ALL_KINDS.map(k => runSearch(token, cancerVal, signalsToRun[si], k)));
-              for (const kb of kindBuckets) {
-                if (kb.length >= 1024) anyTrunc = true;
-                for (const d of kb) out.push(d);
+          let clipped = false;
+          for (const [i, rows] of buckets.entries()) {
+            if (rows.length < 1024) {
+              out.push(...rows);
+              continue;
+            }
+            for (const kind of ALL_KINDS) {
+              const part = await runSearch(token, cancerVal, signals[i], kind);
+              if (part.length === 1024) {
+                if (isText) return fallback();
+                clipped = true;
               }
-            } else {
-              anyTrunc = true;
-              for (const d of sb) out.push(d);
+              out.push(...part);
             }
           }
-          return { docs: out, truncated: anyTrunc };
+          return { docs: out, truncated: clipped };
         };
 
         // Prefer the text driver whenever the best structured facet is very broad (> 3,600 rows, e.g. setting=metastatic)
@@ -1279,7 +1307,7 @@ export const searchClaims = query({
               // 2. If all active facets saturated this cancer bucket (e.g. stage=III + setting=adjuvant in breast-cancer),
               // sub-partition disjointly by indexed signal (and claimKind if needed) for 100% lossless recovery.
               if (bucket.length >= 1024) {
-                const recovered = await recoverSaturatedBucket(best.token, cancerVal);
+                const recovered = await recoverSaturatedBucket(best.token, cancerVal, bucket);
                 bucket = recovered.docs;
                 if (recovered.truncated) {
                   truncated = true;
@@ -1381,18 +1409,16 @@ export const searchClaims = query({
               }
             }
           } else {
-            docs = await runSearch(text, null);
-            if (docs.length >= 1024) {
-              // Disjoint signal -> claimKind sub-partition recovers complete 1-word results (e.g. q=tnbc: 1,788)
-              // while staying safely inside the 16 MiB budget.
-              const recovered = await recoverSaturatedBucket(text, null);
-              if (!recovered.truncated) {
-                docs = recovered.docs;
-                truncated = false;
-              } else {
-                truncated = true;
-                truncationReason = "search";
-              }
+            const probeSignalsFirst = !exactSignal && !claimKind && !endpoint &&
+              cp?.commonWords?.includes(text.toLowerCase());
+            const parent = probeSignalsFirst ? null : await runSearch(text, null);
+            if (parent && parent.length < 1024) {
+              docs = parent;
+            } else {
+              const recovered = await recoverSaturatedBucket(text, null, parent, true);
+              docs = recovered.docs;
+              truncated = recovered.truncated;
+              if (truncated) truncationReason = "search";
             }
           }
         }
@@ -1430,24 +1456,29 @@ export const searchClaims = query({
       hasMore = start + take < filtered.length || (truncated && page.length === take);
     }
 
+    // Several claims on a page can cite the same immutable revision.
+    const bodies = new Map();
+    const readBody = async rev => {
+      if (!bodies.has(rev)) {
+        bodies.set(rev, ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", rev)).unique());
+      }
+      return bodies.get(rev);
+    };
     const hydrated = await Promise.all(
       page.map(async d => {
         const evRefs = d.evidenceRefsJson ? JSON.parse(d.evidenceRefsJson) : [];
-        const bodyPromise = ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique();
+        const bodyPromise = readBody(d.rev);
         const evPromises =
           evRefs.length > 0
             ? evRefs.map(async ref => {
                 const evBody = ref.rev
-                  ? await ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", ref.rev)).unique()
+                  ? await readBody(ref.rev)
                   : null;
                 return { ...ref, body: evBody ? JSON.parse(evBody.json) : null };
               })
             : d.evidenceRev
               ? [
-                  ctx.db
-                    .query("bodies")
-                    .withIndex("by_rev", bq => bq.eq("rev", d.evidenceRev))
-                    .unique()
+                  readBody(d.evidenceRev)
                     .then(evBody => ({
                       resultId: d.evidenceKey ?? "",
                       key: d.evidenceKey ?? "",

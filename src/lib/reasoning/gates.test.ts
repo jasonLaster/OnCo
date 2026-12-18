@@ -1004,7 +1004,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
   }
 
   it("ratchets decision-cited numeric claim statements against omitting figures or trial/study names", () => {
-    // Upper-bound ratchets pinned at exact post-Track-3 counts (never raise; tighten as older claims are backfilled).
+    // Upper-bound ratchets pinned at the irreducible floor (2 stated-comparison claims whose trials and
+    // source abstracts print no numeric estimate: acc-firmact-sae, gist-imadgist-os; 0 study-nameless).
     const decisionClaimIds = new Set<string>();
     for (const m of decisionModels) {
       for (const o of m.options) {
@@ -1016,8 +1017,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
       .filter(c => c && c.kind !== "absence" && c.kind !== "practice" && c.evidence.some(l => l.result));
     const zeroDigits = decisionNumeric.filter(c => !/\d/.test(c.statement));
     const missingStudy = decisionNumeric.filter(c => !hasStudyOrTrialToken(c));
-    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(145);
-    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(236);
+    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(2);
+    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(0);
   });
 
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {

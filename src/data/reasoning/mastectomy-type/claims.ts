@@ -37,7 +37,7 @@ export const claims: ClaimInput[] = [
   finding("review-local", "rate", review, "In the Rohrich et al. review of nipple-sparing mastectomy, 10-year local recurrence was 15.1% (13.9% to 16.2%) among 391 patients with 10 years of follow-up."),
   finding("review-nipple", "rate", review, "In the Rohrich et al. review of nipple-sparing mastectomy, 10-year recurrence in the nipple or areola was 1.1% (1.0% to 1.1%) among 391 patients with 10 years of follow-up."),
   finding("milan-local", "rate", rate, "In the Milan series by Galimberti et al., 91 of 1711 patients (5.3%) with invasive disease had local recurrence after nipple preservation over a median follow-up of 94 months."),
-  finding("asan-nipple", "rate", rate, "Without preoperative systemic treatment, the Asan series by Wu et al. estimated 5-year recurrence in the nipple or areola at 3.5% (34 events)."),
+  finding("asan-nipple", "rate", rate, "Without preoperative systemic treatment, the Asan series of 944 patients by Wu, Kim and colleagues (median follow-up 85 months) estimated 5-year cumulative incidence of nipple-areola complex recurrence at 3.5% (34 events)."),
   finding("focality", "effect", comparison, "In the Asan series by Wu et al., multiple tumour foci were associated with more nipple or areola recurrences after nipple preservation (adjusted hazard ratio 3.309, 95% CI 1.501 to 7.294, P = 0.003).",
     { confounded: "Focality was a measured feature of the tumour. This comparison cannot estimate the effect of removing the nipple." }),
   finding("distance-local", "effect", comparison, "In the matched series, 5-year local recurrence was 8.1% at distances up to 1 cm and 6.3% farther away.", matched),

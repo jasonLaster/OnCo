@@ -26,13 +26,13 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "panc-adjuvant-dfs", ...p24, kind: "effect", outcome: dfs,
-    statement: "Modified FOLFIRINOX improved disease-free survival over gemcitabine after surgery (final hazard ratio 0.66, medians 21.4 versus 12.8 months, 5-year rates 26.1% versus 19.0%, following an early hazard ratio of 0.58, medians 21.6 versus 12.8 months and 3-year rates 39.7% versus 21.4%).",
+    statement: "In PRODIGE 24 for resected pancreatic ductal adenocarcinoma, modified FOLFIRINOX improved disease-free survival over gemcitabine (final hazard ratio 0.66, 95% CI 0.54 to 0.82, P < 0.001; medians 21.4 versus 12.8 months; 5-year rates 26.1% versus 19.0%; early hazard ratio 0.58, medians 21.6 versus 12.8 months and 3-year rates 39.7% versus 21.4%).",
     evidence: [...pair("panc-p24-dfs-final"), line("panc-p24-dfs-5y"), ...pair("panc-p24-dfs-early", later),
       line("panc-p24-dfs-3y", {}, "The same patients at the earlier landmark.")],
   },
   {
     id: "panc-adjuvant-harm", ...p24, kind: "safety", outcome: ae,
-    statement: "Grade 3 or 4 adverse events affected 75.9% on modified FOLFIRINOX versus 52.9% on gemcitabine after surgery.",
+    statement: "In PRODIGE 24 for resected pancreatic ductal adenocarcinoma, grade 3 or 4 adverse events occurred in 75.9% with modified FOLFIRINOX versus 52.9% with gemcitabine.",
     evidence: [line("panc-p24-ae")],
   },
   {
@@ -79,7 +79,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "panc-folfirinox-fever", situation: goodPS(MET), intervention: ff, kind: "safety", outcome: ae,
-    statement: "Febrile neutropenia affected 5.4% in the metastatic FOLFIRINOX arm.",
+    statement: "In PRODIGE 4 (Conroy and colleagues) for metastatic pancreatic cancer, febrile neutropenia occurred in 5.4% of patients in the FOLFIRINOX arm.",
     evidence: [{ result: "panc-p4-fever", direction: "supports", inference: "rate-description" }],
   },
   {
@@ -105,7 +105,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "panc-neuropathy", situation: MET, intervention: nab, comparator: gem, kind: "safety", outcome: ae,
-    statement: "Grade 3 or higher neuropathy occurred in 17% on nab-paclitaxel plus gemcitabine versus 1% on gemcitabine.",
+    statement: "In MPACT for metastatic pancreatic cancer, grade 3 or higher neuropathy occurred in 17% with nab-paclitaxel plus gemcitabine versus 1% with gemcitabine alone.",
     evidence: [line("panc-mpact-neuropathy")],
   },
   {
@@ -115,12 +115,12 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "panc-nalirifox-harm", situation: goodPS(MET), intervention: ["nalirifox"], comparator: nab, kind: "safety", outcome: ae,
-    statement: "Among participants receiving treatment, grade 3 or higher events occurred in 322 of 370 on NALIRIFOX and 326 of 379 on gemcitabine and nab-paclitaxel.",
+    statement: "In NAPOLI-3 for metastatic pancreatic cancer, grade 3 or higher treatment-emergent adverse events occurred in 87% (322 of 370) on NALIRIFOX versus 86% (326 of 379) on nab-paclitaxel plus gemcitabine.",
     evidence: [{ result: "panc-napoli-ae", direction: "supports", inference: "rate-description" }],
   },
   {
     id: "panc-gemcap-harm", kind: "safety", situation: { ...ADJUVANT, performanceStatus: ["0-1", "2"] }, intervention: [...gem, "capecitabine"], comparator: gem, outcome: ae,
-    statement: "In the treated population, 226 of 359 on gemcitabine with capecitabine reported grade 3 or 4 events versus 196 of 366 on gemcitabine.",
+    statement: "In ESPAC-4 after resection of pancreatic cancer, grade 3 or 4 adverse events were reported by 226 of 359 treated patients on gemcitabine plus capecitabine versus 196 of 366 on gemcitabine alone.",
     evidence: [{ result: "panc-espac4-ae", direction: "supports", inference: "rate-description" }],
   },
   {

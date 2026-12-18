@@ -107,7 +107,7 @@ export const claims: ClaimInput[] = [
     "The benefit of midostaurin was consistent across all FLT3 subtypes, in the primary analysis and in one that censored transplanted patients.",
     subgroup("ratify-flt3-subtypes-2017")),
   claim("ratify", fitFlt3, ae, "ratify-safety",
-    "The rate of severe adverse events was similar with midostaurin and with placebo.",
+    "In RATIFY (CALGB 10603) for newly diagnosed FLT3-mutated AML, the rate of severe adverse events was similar between midostaurin plus chemotherapy and placebo plus chemotherapy; exact rates were not printed.",
     line("ratify-severe-ae-2017", {}, undefined, "rate-description")),
 
   // ---- QuANTUM-First: quizartinib with chemotherapy in FLT3-ITD disease

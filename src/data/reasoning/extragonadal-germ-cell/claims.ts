@@ -58,7 +58,7 @@ export const claims: ClaimInput[] = [
   measured("vip-os", "effect", "randomized-comparison", "Across advanced germ cell tumours, two-year overall survival was 74% with VIP and 71% with BEP. The difference was not statistically significant."),
   practice("vip-harm", s.first, "vip", "Severe blood and urinary side effects were more common with VIP in the randomised trial.",
     nichols("Grade 3 or worse toxicity, particularly hematologic and genitourinary toxicity, was significantly more common in patients who received VIP.")),
-  measured("respiratory", "safety", "observational-comparison", "After chest surgery, acute respiratory distress syndrome occurred in 25 of 169 patients given bleomycin and 2 of 77 given regimens without it."),
+  measured("respiratory", "safety", "observational-comparison", "In the surgical series by Kesler and colleagues for primary mediastinal non-seminoma after chemotherapy, postoperative acute respiratory distress syndrome occurred in 14.8% (25 of 169) after bleomycin-containing chemotherapy versus 2.6% (2 of 77) after non-bleomycin regimens (P = 0.004)."),
   measured("blood", "prognosis", "observational-rate", "In the international series, all 17 associated blood disorders occurred among the 287 people with primary mediastinal non-seminoma."),
   practice("radiation", s.local, "radiation", "Radiotherapy is an option for selected small localised retroperitoneal seminomas.",
     nci("Practically speaking, patients with localized relatively small tumors are usually treated initially with radiation therapy, while those with very bulky tumors or nonlocalized tumors are treated with etoposide-based and cisplatin-based chemotherapy regimens.")),

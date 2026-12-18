@@ -23,6 +23,7 @@
     "precision-medicine"
   ],
   "scripts": {
+    "research": "bun run packages/convex-mirror/src/research.ts",
     "ops:feedback": "bun run packages/convex-mirror/src/ops.ts feedback",
     "ops:sync": "bun run packages/convex-mirror/src/ops.ts sync",
     "ops:snapshot": "bun run packages/convex-mirror/src/ops.ts snapshot --out public/ops-dashboard.json",

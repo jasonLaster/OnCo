@@ -158,6 +158,17 @@ supplies the privacy patterns and allowed categories.
 | `opsTokenUsage` | Requests, tokens and result counts attributed to a revision. | `identity(revision)` |
 | `opsDaily` | Daily compute, billing, interruption and token aggregates. | `day(day)` |
 
+## Private research journals
+
+[Bets and hypotheses](RESEARCH.md) use two tables in a dedicated local deployment. Only
+[internal functions](../../packages/convex-mirror/convex/research.js) read and write them.
+The editorial and fictional books have separate sequences and source captures.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `researchJournal` | Immutable typed node, canonical JSON, revision hash, sequence and admission time. | `by_sequence(book, seq)` |
+| `researchArtifacts` | Captured bytes pinned by SHA-256 within a book. | `by_hash(book, sha256)` |
+
 ## Access scopes
 
 [http.js](../../packages/convex-mirror/convex/http.js) routes named operations. The authenticated

@@ -3,6 +3,7 @@ import { v } from "convex/values";
 import { evidenceTables } from "./evidenceSchema.js";
 import { explorerTables } from "./explorerSchema.js";
 import { ingestTables } from "./ingestSchema.js";
+import { researchTables } from "./researchSchema.js";
 
 import * as ops from "./opsFields";
 
@@ -48,4 +49,5 @@ export default defineSchema({
   ...evidenceTables,
   ...explorerTables,
   ...ingestTables,
+  ...researchTables,
 });

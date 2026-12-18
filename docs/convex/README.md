@@ -21,6 +21,7 @@ Browsers read static content pages with either build input. See the [architectur
   becomes a revision and how an export stays fixed while other edits land.
 - [Operations](OPERATIONS.md) covers setup, sync and verification.
 - [Explorer](EXPLORER.md) maps views to public queries and their limits.
+- [Bets and hypotheses](RESEARCH.md) covers the separate local research journals, replay and private leaderboard.
 - [Where to edit a record](CUTOVER.md#until-the-switchover-where-a-record-is-edited) covers the current workflow.
   The [historical runbook](SHADOW-RUNBOOK.md#the-runbook) and its [ledger](SHADOW-RUNBOOK.md#the-ledger)
   record how earlier experiments compared successive Git revisions.

@@ -475,6 +475,11 @@
    "endpoint": "Positive delayed-type hypersensitivity response",
    "assessment": "At week 18 (sequential) or week 10 (concurrent), among patients surviving to that week",
    "population": "Patients assigned to GV1001 who survived to the assessment week",
+   "subgroup": {
+    "definition": "Survived to the assessment week",
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "analysis": "secondary",
    "hypothesisTest": {
@@ -1968,7 +1973,8 @@
    "subgroup": {
     "definition": "Patients who opted not to receive bevacizumab (16 percent of the cohort)",
     "basis": "received-treatment",
-    "prespecified": false
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat"
   },
@@ -1999,7 +2005,8 @@
    "subgroup": {
     "definition": "Patients who opted not to receive bevacizumab (16 percent of the cohort)",
     "basis": "received-treatment",
-    "prespecified": false
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat",
    "model": {
@@ -2152,7 +2159,9 @@
    "groupBasis": "received-treatment",
    "subgroup": {
     "definition": "Patients who opted to receive bevacizumab (84 percent of the cohort)",
-    "basis": "received-treatment"
+    "basis": "received-treatment",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat",
    "unit": "months",
@@ -2181,7 +2190,9 @@
    "groupBasis": "received-treatment",
    "subgroup": {
     "definition": "Patients who opted to receive bevacizumab (84 percent of the cohort)",
-    "basis": "received-treatment"
+    "basis": "received-treatment",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat",
    "group": "Weekly paclitaxel plus carboplatin",
@@ -8442,6 +8453,11 @@
    "measure": "odds-ratio",
    "endpoint": "Pathological complete response (ypT0 ypN0)",
    "population": "Patients with triple-negative breast cancer",
+   "subgroup": {
+    "definition": "Triple-negative breast cancer",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "measured-characteristic",
    "analysis": "exploratory",
    "group": "Homologous recombination deficient tumor",
@@ -8490,7 +8506,9 @@
    "cohort": "geparsixto-tnbc-hrd-evaluable",
    "subgroup": {
     "definition": "Homologous recombination deficient tumors (HRD score 42 or more and/or tumor BRCA mutation)",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    }
   },
   {
@@ -8521,7 +8539,9 @@
    "cohort": "geparsixto-tnbc-hrd-evaluable",
    "subgroup": {
     "definition": "Homologous recombination nondeficient tumors",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    }
   },
   {
@@ -8550,7 +8570,9 @@
    "timeOrigin": "not-stated",
    "subgroup": {
     "definition": "Homologous recombination deficient tumors (HRD score 42 or more and/or tumor BRCA mutation)",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    }
   },
   {
@@ -8579,7 +8601,9 @@
    "timeOrigin": "not-stated",
    "subgroup": {
     "definition": "Homologous recombination nondeficient tumors",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    }
   }
  ],
@@ -16077,7 +16101,8 @@
    "subgroup": {
     "definition": "PD-L1 combined positive score of 10 or more",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "maturity": {
     "final": false,
@@ -16094,7 +16119,8 @@
    "subgroup": {
     "definition": "PD-L1 combined positive score of 10 or more",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "relative-effect",
    "measure": "hazard-ratio",
@@ -16155,7 +16181,8 @@
    "subgroup": {
     "definition": "PD-L1 combined positive score of 1 or more",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "maturity": {
     "final": false,
@@ -16195,7 +16222,8 @@
    "subgroup": {
     "definition": "PD-L1 combined positive score of 1 or more",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "maturity": {
     "final": false,
@@ -17910,7 +17938,8 @@
     "definition": "Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients; Methods, Eligibility",
@@ -17963,7 +17992,8 @@
     "definition": "Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -18011,7 +18041,8 @@
     "definition": "Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -18064,7 +18095,8 @@
     "definition": "Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -18111,7 +18143,8 @@
    "subgroup": {
     "definition": "Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
     "basis": "measured-characteristic",
-    "containedIn": "olympia-tnbc"
+    "containedIn": "olympia-tnbc",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients; Methods, Eligibility",
@@ -18163,7 +18196,8 @@
    "subgroup": {
     "definition": "Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
     "basis": "measured-characteristic",
-    "containedIn": "olympia-tnbc"
+    "containedIn": "olympia-tnbc",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -18195,7 +18229,8 @@
    "subgroup": {
     "definition": "Triple-negative breast cancer treated with neoadjuvant chemotherapy (residual invasive disease required)",
     "basis": "measured-characteristic",
-    "containedIn": "olympia-tnbc"
+    "containedIn": "olympia-tnbc",
+    "formedAt": "before-randomization"
    },
    "groups": [
     {
@@ -23644,6 +23679,11 @@
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "Patients with previously untreated advanced triple-negative breast cancer and PD-L1 CPS of 10 or more",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 10 or more",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "analysis": "primary",
    "unit": "months",
@@ -23669,7 +23709,8 @@
    "subgroup": {
     "definition": "PD-L1 combined positive score of 10 or more",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "kind": "relative-effect",
    "measure": "hazard-ratio",
@@ -23700,6 +23741,11 @@
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
    "population": "Patients with previously untreated advanced triple-negative breast cancer and PD-L1 CPS of 1 or more",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or more",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "group": "Pembrolizumab plus chemotherapy",
    "referenceGroup": "Placebo plus chemotherapy",
@@ -23723,6 +23769,11 @@
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "Patients with previously untreated advanced triple-negative breast cancer and PD-L1 CPS of 1 or more",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or more",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "analysis": "primary",
    "unit": "months",
@@ -23815,7 +23866,8 @@
    "subgroup": {
     "definition": "PD-L1 combined positive score of 10 or more",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "maturity": {
     "note": "Descriptive update at the final overall survival analysis. The earlier cutoff remains the definitive progression-free survival test."
@@ -23859,7 +23911,8 @@
    "subgroup": {
     "definition": "PD-L1 combined positive score of 1 or more",
     "basis": "measured-characteristic",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "maturity": {
     "note": "Descriptive update at the final overall survival analysis. The earlier cutoff remains the definitive progression-free survival test."
@@ -29783,7 +29836,8 @@
    },
    "subgroup": {
     "definition": "Pathogenic BRCA mutation",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "model": {
     "type": "logistic"
@@ -29813,7 +29867,8 @@
    },
    "subgroup": {
     "definition": "BRCA wild-type",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
    },
    "model": {
     "type": "logistic"
@@ -36305,7 +36360,8 @@
    ],
    "subgroup": {
     "definition": "RCB-0 or RCB-1 patients who had an event",
-    "basis": "observed-outcome"
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
    },
    "followUp": {
     "statistic": "median",
@@ -36342,7 +36398,8 @@
    "subgroup": {
     "definition": "Full chemotherapy exposure",
     "basis": "received-treatment",
-    "prespecified": false
+    "prespecified": false,
+    "formedAt": "after-randomization"
    },
    "model": {
     "type": "cox"
@@ -36384,7 +36441,8 @@
    "subgroup": {
     "definition": "Less than full chemotherapy exposure",
     "basis": "received-treatment",
-    "prespecified": false
+    "prespecified": false,
+    "formedAt": "after-randomization"
    },
    "model": {
     "type": "cox"
@@ -36543,7 +36601,8 @@
    "subgroup": {
     "definition": "Residual cancer burden category 3 at surgery",
     "basis": "observed-outcome",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "after-randomization"
    },
    "analysis": "exploratory",
    "analysisSet": "intention-to-treat",
@@ -36584,7 +36643,8 @@
    "subgroup": {
     "definition": "Residual cancer burden category 3 at surgery",
     "basis": "observed-outcome",
-    "prespecified": true
+    "prespecified": true,
+    "formedAt": "after-randomization"
    },
    "analysis": "exploratory",
    "analysisSet": "intention-to-treat",
@@ -36629,7 +36689,8 @@
    "subgroup": {
     "definition": "Residual cancer burden category 3 at surgery",
     "basis": "observed-outcome",
-    "prespecified": false
+    "prespecified": false,
+    "formedAt": "after-randomization"
    },
    "analysis": "exploratory",
    "analysisSet": "intention-to-treat",
@@ -36669,7 +36730,8 @@
    "subgroup": {
     "definition": "Full chemotherapy exposure",
     "basis": "received-treatment",
-    "prespecified": false
+    "prespecified": false,
+    "formedAt": "after-randomization"
    },
    "analysis": "post-hoc",
    "analysisSet": "intention-to-treat",
@@ -36710,7 +36772,8 @@
    "subgroup": {
     "definition": "Less than full chemotherapy exposure",
     "basis": "received-treatment",
-    "prespecified": false
+    "prespecified": false,
+    "formedAt": "after-randomization"
    },
    "analysis": "post-hoc",
    "analysisSet": "intention-to-treat",
@@ -36848,7 +36911,8 @@
    "groupBasis": "assigned-treatment",
    "subgroup": {
     "definition": "Residual cancer burden category 0 (RCB-0)",
-    "basis": "observed-outcome"
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
    },
    "analysis": "exploratory",
    "assessment": "By data cutoff (median follow-up 39.1 months)",
@@ -36877,7 +36941,8 @@
    "groupBasis": "assigned-treatment",
    "subgroup": {
     "definition": "Residual cancer burden category 1 (RCB-1)",
-    "basis": "observed-outcome"
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
    },
    "analysis": "exploratory",
    "assessment": "By data cutoff (median follow-up 39.1 months)",
@@ -36906,7 +36971,8 @@
    "groupBasis": "assigned-treatment",
    "subgroup": {
     "definition": "RCB-0 or RCB-1 with first distant recurrence",
-    "basis": "observed-outcome"
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
    },
    "analysis": "exploratory",
    "assessment": "By data cutoff (median follow-up 39.1 months)",
@@ -38159,7 +38225,8 @@
     "definition": "PD-L1 CPS >= 1 population",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "PRO full analysis set"
+    "containedIn": "PRO full analysis set",
+    "formedAt": "before-randomization"
    },
    "contrast": "Pembrolizumab plus chemotherapy versus placebo plus chemotherapy",
    "modifier": "PD-L1 CPS >= 1 subgroup versus PRO full analysis set",
@@ -38931,7 +38998,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)"
+    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "estimator": "kaplan-meier",
    "followUp": {
@@ -38975,7 +39044,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)"
+    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "model": {
     "type": "cox"
@@ -39025,7 +39096,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)"
+    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "followUp": {
     "statistic": "median",
@@ -39079,7 +39152,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 1 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)"
+    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "estimator": "kaplan-meier",
    "followUp": {
@@ -39123,7 +39198,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 1 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)"
+    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "model": {
     "type": "cox"
@@ -39180,7 +39257,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat",
    "estimator": "kaplan-meier",
@@ -39225,7 +39304,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat",
    "model": {
@@ -39283,7 +39364,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)"
+    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "estimator": "kaplan-meier",
    "followUp": {
@@ -39327,7 +39410,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)"
+    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "model": {
     "type": "cox"
@@ -39384,7 +39469,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 1 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)"
+    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "estimator": "kaplan-meier",
    "followUp": {
@@ -39428,7 +39515,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 1 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)"
+    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "model": {
     "type": "cox"
@@ -39485,7 +39574,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat",
    "estimator": "kaplan-meier",
@@ -39530,7 +39621,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "analysisSet": "intention-to-treat",
    "model": {
@@ -39558,6 +39651,12 @@
    "kind": "reported-percentage",
    "endpoint": "Objective response rate (RECIST 1.1, blinded independent central review)",
    "population": "Asian-enrolled patients with PD-L1 CPS of 10 or higher",
+   "subgroup": {
+    "definition": "Enrolled in Asia, PD-L1 CPS of 10 or higher",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "analysis": "secondary",
    "source": {
@@ -39592,6 +39691,12 @@
    "kind": "reported-percentage",
    "endpoint": "Grade 3 or 4 treatment-related adverse event",
    "population": "All Asian-enrolled randomized patients treated",
+   "subgroup": {
+    "definition": "Enrolled in Asia",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "source": {
     "section": "abstract",
@@ -39620,6 +39725,12 @@
    "kind": "observed-proportion",
    "endpoint": "Immune-mediated adverse event or infusion reaction, any grade",
    "population": "All Asian-enrolled randomized patients treated",
+   "subgroup": {
+    "definition": "Enrolled in Asia",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "source": {
     "section": "full-text",
@@ -39650,7 +39761,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia, PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)"
+    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -39681,7 +39794,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia, PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)"
+    "containedIn": "Asian-enrolled patients with PD-L1 CPS of 1 or higher (and global KEYNOTE-355 PD-L1 CPS of 10 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -39712,7 +39827,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -39743,7 +39860,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -39775,7 +39894,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -39822,7 +39943,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia, PD-L1 CPS of 1 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)"
+    "containedIn": "Asian-enrolled intention-to-treat population (and global KEYNOTE-355 PD-L1 CPS of 1 or higher)",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -39861,7 +39984,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 intention-to-treat population"
+    "containedIn": "Global KEYNOTE-355 intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "source": {
     "section": "full-text",
@@ -40654,7 +40779,9 @@
    "subgroup": {
     "definition": "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), PD-L1 CPS of 10 or higher",
     "basis": "measured-characteristic",
-    "containedIn": "Global KEYNOTE-355 PD-L1 CPS of 10 or higher population"
+    "containedIn": "Global KEYNOTE-355 PD-L1 CPS of 10 or higher population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "contrast": "Pembrolizumab plus chemotherapy versus placebo plus chemotherapy",
    "modifier": "Geographic enrollment (Asia subgroup versus global population)",
@@ -40806,6 +40933,12 @@
    "kind": "landmark-rate",
    "endpoint": "Melanoma-specific survival",
    "population": "Patients with advanced melanoma who were alive and progression-free at 3 years",
+   "subgroup": {
+    "definition": "Alive and progression-free at 3 years",
+    "basis": "observed-outcome",
+    "prespecified": false,
+    "formedAt": "after-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "landmark": {
     "value": 10,
@@ -46060,7 +46193,9 @@
    },
    "subgroup": {
     "definition": "BRCA1 or BRCA2 tumor pathogenic variant",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "analysisUnit": "patients",
    "multiplicity": {
@@ -46112,7 +46247,9 @@
    },
    "subgroup": {
     "definition": "BRCA1 or BRCA2 tumor pathogenic variant",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "analysisUnit": "patients"
   },
@@ -46138,7 +46275,9 @@
    },
    "subgroup": {
     "definition": "BRCA1 or BRCA2 tumor pathogenic variant",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "analysisUnit": "patients"
   },
@@ -46251,7 +46390,9 @@
    },
    "subgroup": {
     "definition": "No BRCA1/2 tumor pathogenic variant (wild type)",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "analysisUnit": "patients",
    "multiplicity": {
@@ -46620,7 +46761,9 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "BRCA1/2 wild type",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "group": "Nab-paclitaxel plus carboplatin",
    "referenceGroup": "Nab-paclitaxel plus gemcitabine",
@@ -46656,7 +46799,9 @@
    "analysis": "secondary",
    "subgroup": {
     "definition": "BRCA1 or BRCA2 tumor pathogenic variant",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 5,
@@ -46766,6 +46911,12 @@
    "kind": "event-count",
    "endpoint": "Overall survival",
    "population": "Patients with BRCA1/2 tumor pathogenic variants across treatment groups",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 tumor pathogenic variant",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "single-group",
    "groups": [
     {
@@ -46782,6 +46933,12 @@
    "kind": "event-count",
    "endpoint": "Invasive disease-free survival",
    "population": "Patients with BRCA1/2 tumor pathogenic variants across treatment groups",
+   "subgroup": {
+    "definition": "BRCA1 or BRCA2 tumor pathogenic variant",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "single-group",
    "groups": [
     {
@@ -46803,7 +46960,9 @@
    "groupBasis": "assigned-treatment",
    "subgroup": {
     "definition": "BRCA1 or BRCA2 tumor pathogenic variant",
-    "basis": "measured-characteristic"
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "analysis": "secondary",
    "group": "nab-paclitaxel plus carboplatin",
@@ -49556,6 +49715,11 @@
    "kind": "observed-proportion",
    "endpoint": "Additional adjuvant therapy among patients without pathological complete response",
    "population": "Patients without pathological complete response",
+   "subgroup": {
+    "definition": "No pathological complete response at surgery",
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "assessment": "After surgery",
    "groups": [

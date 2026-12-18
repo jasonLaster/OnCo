@@ -601,7 +601,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "germline BRCA variant carriers",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "group": "Paclitaxel and carboplatin",
       "referenceGroup": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
@@ -636,7 +638,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "women without a germline BRCA variant",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "group": "Paclitaxel and carboplatin",
       "referenceGroup": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
@@ -671,7 +675,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "carriers of a repair gene variant outside BRCA",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "group": "Paclitaxel and carboplatin",
       "referenceGroup": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
@@ -706,7 +712,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "carriers of a deleterious homologous recombination repair variant",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "group": "Paclitaxel and carboplatin",
       "referenceGroup": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
@@ -741,7 +749,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "carriers of a deleterious homologous recombination repair variant",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "landmark": "time-not-stated",
       "timeOrigin": "randomization",
@@ -773,7 +783,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "women with no variant detected on the repair panel",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "group": "Paclitaxel and carboplatin",
       "referenceGroup": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
@@ -808,7 +820,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "women with no variant detected on the repair panel",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "landmark": "time-not-stated",
       "timeOrigin": "randomization",
@@ -1040,6 +1054,12 @@
       "endpoint": "Treatment-related adverse events",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1074,6 +1094,12 @@
       "endpoint": "Treatment-related events leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1112,6 +1138,12 @@
       "endpoint": "Alopecia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1146,6 +1178,12 @@
       "endpoint": "Alopecia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1184,6 +1222,12 @@
       "endpoint": "Nausea",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1218,6 +1262,12 @@
       "endpoint": "Nausea",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1256,6 +1306,12 @@
       "endpoint": "Anemia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1290,6 +1346,12 @@
       "endpoint": "Anemia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1328,6 +1390,12 @@
       "endpoint": "Peripheral sensory neuropathy",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1362,6 +1430,12 @@
       "endpoint": "Peripheral sensory neuropathy",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1400,6 +1474,12 @@
       "endpoint": "Neutrophil count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1434,6 +1514,12 @@
       "endpoint": "Neutrophil count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1472,6 +1558,12 @@
       "endpoint": "Rash",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1506,6 +1598,12 @@
       "endpoint": "Rash",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1544,6 +1642,12 @@
       "endpoint": "Constipation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1578,6 +1682,12 @@
       "endpoint": "Constipation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1616,6 +1726,12 @@
       "endpoint": "Pyrexia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1650,6 +1766,12 @@
       "endpoint": "Pyrexia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1688,6 +1810,12 @@
       "endpoint": "ALT level increased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1722,6 +1850,12 @@
       "endpoint": "ALT level increased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1760,6 +1894,12 @@
       "endpoint": "White blood cell count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1794,6 +1934,12 @@
       "endpoint": "White blood cell count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1832,6 +1978,12 @@
       "endpoint": "Neutropenia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1866,6 +2018,12 @@
       "endpoint": "Neutropenia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1904,6 +2062,12 @@
       "endpoint": "Vomiting",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1938,6 +2102,12 @@
       "endpoint": "Vomiting",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -1976,6 +2146,12 @@
       "endpoint": "Fatigue",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2010,6 +2186,12 @@
       "endpoint": "Fatigue",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2048,6 +2230,12 @@
       "endpoint": "Myalgia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2082,6 +2270,12 @@
       "endpoint": "Myalgia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2120,6 +2314,12 @@
       "endpoint": "Pruritus",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2154,6 +2354,12 @@
       "endpoint": "Pruritus",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2192,6 +2398,12 @@
       "endpoint": "Decreased appetite",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2226,6 +2438,12 @@
       "endpoint": "Decreased appetite",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2264,6 +2482,12 @@
       "endpoint": "Stomatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2298,6 +2522,12 @@
       "endpoint": "Stomatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2336,6 +2566,12 @@
       "endpoint": "AST level increased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2370,6 +2606,12 @@
       "endpoint": "AST level increased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2408,6 +2650,12 @@
       "endpoint": "Diarrhea",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2442,6 +2690,12 @@
       "endpoint": "Diarrhea",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2480,6 +2734,12 @@
       "endpoint": "Febrile neutropenia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2514,6 +2774,12 @@
       "endpoint": "Febrile neutropenia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2552,6 +2818,12 @@
       "endpoint": "Immune-mediated events and infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2586,6 +2858,12 @@
       "endpoint": "Immune-mediated events or infusion reactions leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2620,6 +2898,12 @@
       "endpoint": "Immune-mediated events or infusion reactions leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2658,6 +2942,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2692,6 +2982,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2730,6 +3026,12 @@
       "endpoint": "Infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2764,6 +3066,12 @@
       "endpoint": "Infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2802,6 +3110,12 @@
       "endpoint": "Hyperthyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2836,6 +3150,12 @@
       "endpoint": "Hyperthyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2874,6 +3194,12 @@
       "endpoint": "Severe skin reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2908,6 +3234,12 @@
       "endpoint": "Severe skin reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2946,6 +3278,12 @@
       "endpoint": "Pneumonitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -2980,6 +3318,12 @@
       "endpoint": "Pneumonitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3018,6 +3362,12 @@
       "endpoint": "Thyroiditis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3052,6 +3402,12 @@
       "endpoint": "Thyroiditis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3090,6 +3446,12 @@
       "endpoint": "Vasculitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3124,6 +3486,12 @@
       "endpoint": "Vasculitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3162,6 +3530,12 @@
       "endpoint": "Adrenal insufficiency",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3196,6 +3570,12 @@
       "endpoint": "Adrenal insufficiency",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3234,6 +3614,12 @@
       "endpoint": "Colitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3268,6 +3654,12 @@
       "endpoint": "Colitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3306,6 +3698,12 @@
       "endpoint": "Pancreatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3340,6 +3738,12 @@
       "endpoint": "Pancreatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3378,6 +3782,12 @@
       "endpoint": "Type 1 diabetes",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3412,6 +3822,12 @@
       "endpoint": "Type 1 diabetes",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3450,6 +3866,12 @@
       "endpoint": "Myocarditis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3484,6 +3906,12 @@
       "endpoint": "Myocarditis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3522,6 +3950,12 @@
       "endpoint": "Hypophysitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3556,6 +3990,12 @@
       "endpoint": "Hypophysitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3594,6 +4034,12 @@
       "endpoint": "Treatment-related adverse events",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3628,6 +4074,12 @@
       "endpoint": "Treatment-related adverse events",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3666,6 +4118,12 @@
       "endpoint": "Treatment-related events leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3700,6 +4158,12 @@
       "endpoint": "Treatment-related events leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3738,6 +4202,12 @@
       "endpoint": "Pruritus",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3772,6 +4242,12 @@
       "endpoint": "Pruritus",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3810,6 +4286,12 @@
       "endpoint": "Rash",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3844,6 +4326,12 @@
       "endpoint": "Rash",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3882,6 +4370,12 @@
       "endpoint": "ALT level increased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3916,6 +4410,12 @@
       "endpoint": "ALT level increased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3954,6 +4454,12 @@
       "endpoint": "Arthralgia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -3988,6 +4494,12 @@
       "endpoint": "Arthralgia",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4026,6 +4538,12 @@
       "endpoint": "Fatigue",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4060,6 +4578,12 @@
       "endpoint": "Fatigue",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4098,6 +4622,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4132,6 +4662,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4170,6 +4706,12 @@
       "endpoint": "Neutrophil count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4204,6 +4746,12 @@
       "endpoint": "Neutrophil count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4242,6 +4790,12 @@
       "endpoint": "Ejection fraction decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4276,6 +4830,12 @@
       "endpoint": "Ejection fraction decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4314,6 +4874,12 @@
       "endpoint": "Headache",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4348,6 +4914,12 @@
       "endpoint": "Headache",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4386,6 +4958,12 @@
       "endpoint": "Rash (maculopapular)",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4420,6 +4998,12 @@
       "endpoint": "Rash (maculopapular)",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4458,6 +5042,12 @@
       "endpoint": "White blood cell count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4492,6 +5082,12 @@
       "endpoint": "White blood cell count decreased",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4530,6 +5126,12 @@
       "endpoint": "Immune-mediated events and infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4564,6 +5166,12 @@
       "endpoint": "Immune-mediated events and infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4602,6 +5210,12 @@
       "endpoint": "Immune-mediated events or infusion reactions leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4636,6 +5250,12 @@
       "endpoint": "Immune-mediated events or infusion reactions leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4674,6 +5294,12 @@
       "endpoint": "Pneumonitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4708,6 +5334,12 @@
       "endpoint": "Pneumonitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4746,6 +5378,12 @@
       "endpoint": "Severe skin reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4780,6 +5418,12 @@
       "endpoint": "Severe skin reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4818,6 +5462,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4852,6 +5502,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4890,6 +5546,12 @@
       "endpoint": "Infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4924,6 +5586,12 @@
       "endpoint": "Infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4962,6 +5630,12 @@
       "endpoint": "Pancreatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -4996,6 +5670,12 @@
       "endpoint": "Pancreatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5034,6 +5714,12 @@
       "endpoint": "Type 1 diabetes",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5068,6 +5754,12 @@
       "endpoint": "Type 1 diabetes",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5106,6 +5798,12 @@
       "endpoint": "Hyperthyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5140,6 +5838,12 @@
       "endpoint": "Hyperthyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5178,6 +5882,12 @@
       "endpoint": "Thyroiditis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5212,6 +5922,12 @@
       "endpoint": "Thyroiditis",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia, treated after surgery",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia and treated after surgery",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5253,7 +5969,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "first interim analysis, PD-L1 CPS at least 1",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "analysis": "exploratory",
       "assessment": "At surgery",
@@ -5306,7 +6024,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "first interim analysis, PD-L1 CPS below 1",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "analysis": "exploratory",
       "assessment": "At surgery",
@@ -5349,7 +6069,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "patients enrolled in East and Southeast Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -5386,7 +6108,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "patients enrolled in East and Southeast Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "unit": "months",
       "timeOrigin": "randomization",
@@ -5503,7 +6227,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "patients enrolled in East and Southeast Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "analysis": "exploratory",
       "assessment": "Interim survival analysis",
@@ -5531,6 +6257,12 @@
       "endpoint": "Fatal treatment-related adverse events",
       "endpointType": "safety",
       "population": "KEYNOTE-522, early triple-negative breast cancer enrolled in East and Southeast Asia",
+      "subgroup": {
+        "definition": "Enrolled in East and Southeast Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "groups": [
@@ -5558,6 +6290,12 @@
       "endpoint": "Treatment-related adverse events",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5592,6 +6330,12 @@
       "endpoint": "Serious treatment-related adverse events",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5626,6 +6370,12 @@
       "endpoint": "Treatment-related deaths",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5660,6 +6410,12 @@
       "endpoint": "Treatment-related events leading to discontinuation",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5694,6 +6450,12 @@
       "endpoint": "Any adverse event leading to dose modification of Pembrolizumab or placebo",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5729,6 +6491,12 @@
       "endpoint": "Any adverse event leading to dose modification of Nab-paclitaxel",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5764,6 +6532,12 @@
       "endpoint": "Any adverse event leading to dose modification of Paclitaxel",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5799,6 +6573,12 @@
       "endpoint": "Any adverse event leading to dose modification of Gemcitabine",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5834,6 +6614,12 @@
       "endpoint": "Any adverse event leading to dose modification of Carboplatin",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5869,6 +6655,12 @@
       "endpoint": "Anemia",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5903,6 +6695,12 @@
       "endpoint": "Anemia",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5941,6 +6739,12 @@
       "endpoint": "Neutropenia",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -5975,6 +6779,12 @@
       "endpoint": "Neutropenia",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6013,6 +6823,12 @@
       "endpoint": "Decreased neutrophil count",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6047,6 +6863,12 @@
       "endpoint": "Decreased neutrophil count",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6085,6 +6907,12 @@
       "endpoint": "Decreased white blood cell count",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6119,6 +6947,12 @@
       "endpoint": "Decreased white blood cell count",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6157,6 +6991,12 @@
       "endpoint": "Decreased platelet count",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6191,6 +7031,12 @@
       "endpoint": "Decreased platelet count",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6229,6 +7075,12 @@
       "endpoint": "Nausea",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6263,6 +7115,12 @@
       "endpoint": "Nausea",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6301,6 +7159,12 @@
       "endpoint": "Vomiting",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6335,6 +7199,12 @@
       "endpoint": "Vomiting",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6373,6 +7243,12 @@
       "endpoint": "Constipation",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6407,6 +7283,12 @@
       "endpoint": "Constipation",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6445,6 +7327,12 @@
       "endpoint": "Stomatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6479,6 +7367,12 @@
       "endpoint": "Stomatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6517,6 +7411,12 @@
       "endpoint": "Fatigue",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6551,6 +7451,12 @@
       "endpoint": "Fatigue",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6589,6 +7495,12 @@
       "endpoint": "Malaise",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6623,6 +7535,12 @@
       "endpoint": "Malaise",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6661,6 +7579,12 @@
       "endpoint": "Decreased appetite",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6695,6 +7619,12 @@
       "endpoint": "Decreased appetite",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6733,6 +7663,12 @@
       "endpoint": "Peripheral sensory neuropathy",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6767,6 +7703,12 @@
       "endpoint": "Peripheral sensory neuropathy",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6805,6 +7747,12 @@
       "endpoint": "Alopecia",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6839,6 +7787,12 @@
       "endpoint": "Alopecia",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6877,6 +7831,12 @@
       "endpoint": "Rash",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6911,6 +7871,12 @@
       "endpoint": "Rash",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6949,6 +7915,12 @@
       "endpoint": "Immune-mediated events and infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -6987,6 +7959,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7021,6 +7999,12 @@
       "endpoint": "Hypothyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7059,6 +8043,12 @@
       "endpoint": "Hyperthyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7093,6 +8083,12 @@
       "endpoint": "Hyperthyroidism",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7131,6 +8127,12 @@
       "endpoint": "Thyroiditis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7165,6 +8167,12 @@
       "endpoint": "Thyroiditis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7203,6 +8211,12 @@
       "endpoint": "Adrenal insufficiency",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7237,6 +8251,12 @@
       "endpoint": "Adrenal insufficiency",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7275,6 +8295,12 @@
       "endpoint": "Severe skin reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7309,6 +8335,12 @@
       "endpoint": "Severe skin reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7347,6 +8379,12 @@
       "endpoint": "Pneumonitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7381,6 +8419,12 @@
       "endpoint": "Pneumonitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7419,6 +8463,12 @@
       "endpoint": "Hepatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7453,6 +8503,12 @@
       "endpoint": "Hepatitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7491,6 +8547,12 @@
       "endpoint": "Vasculitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7525,6 +8587,12 @@
       "endpoint": "Vasculitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7563,6 +8631,12 @@
       "endpoint": "Colitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7597,6 +8671,12 @@
       "endpoint": "Colitis",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7635,6 +8715,12 @@
       "endpoint": "Infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7669,6 +8755,12 @@
       "endpoint": "Infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "context": {
@@ -7707,6 +8799,12 @@
       "endpoint": "Treatment-related adverse events",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "assessment": "During study treatment",
@@ -7740,6 +8838,12 @@
       "endpoint": "Fatal immune-mediated events or infusion reactions",
       "endpointType": "safety",
       "population": "KEYNOTE-355, previously untreated inoperable locally recurrent or metastatic triple-negative breast cancer enrolled in Asia",
+      "subgroup": {
+        "definition": "Enrolled in Asia",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "groupBasis": "received-treatment",
       "analysisSet": "safety",
       "groups": [
@@ -7768,7 +8872,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "Asian enrolment sites, PD-L1 CPS of 1 or more",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -7812,7 +8918,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "Asian enrolment sites, PD-L1 CPS of 1 or more",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -7854,7 +8962,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "Asian enrolment sites, all randomised patients",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -7898,7 +9008,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "Asian enrolment sites, PD-L1 CPS of 10 or more",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -7942,7 +9054,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "Asian enrolment sites, PD-L1 CPS of 1 or more",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -7986,7 +9100,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "Asian enrolment sites, PD-L1 CPS of 1 or more",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -8028,7 +9144,8 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 10 worldwide",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Global trial co-primary outcome quoted for context, including participants enrolled in Asia.",
       "group": "Pembrolizumab plus chemotherapy",
@@ -8067,7 +9184,8 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 10 worldwide",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Global trial co-primary outcome quoted for context, including participants enrolled in Asia.",
       "groups": [
@@ -8104,7 +9222,8 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 10 worldwide",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Global trial co-primary outcome quoted for context, including participants enrolled in Asia.",
       "group": "Pembrolizumab plus chemotherapy",
@@ -8143,7 +9262,8 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 10 worldwide",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Global trial co-primary outcome quoted for context, including participants enrolled in Asia.",
       "groups": [
@@ -8180,7 +9300,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 10 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Descriptive unstratified Cox estimate for the Asian subgroup at the survival cutoff, also reported in the abstract.",
       "analysis": "exploratory",
@@ -8219,7 +9341,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 1 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Descriptive unstratified Cox estimate for the Asian subgroup at the survival cutoff, also reported in the abstract.",
       "analysis": "exploratory",
@@ -8258,7 +9382,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "all randomised patients at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Descriptive unstratified Cox estimate for the Asian subgroup at the survival cutoff, also reported in the abstract.",
       "analysis": "exploratory",
@@ -8297,7 +9423,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 10 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Descriptive unstratified Cox estimate for the Asian subgroup at the survival cutoff, also reported in the abstract.",
       "analysis": "exploratory",
@@ -8336,7 +9464,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS of at least 1 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Descriptive unstratified Cox estimate for the Asian subgroup at the survival cutoff, also reported in the abstract.",
       "analysis": "exploratory",
@@ -8375,7 +9505,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "all randomised patients at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "endpointDefinition": "Descriptive unstratified Cox estimate for the Asian subgroup at the survival cutoff, also reported in the abstract.",
       "analysis": "exploratory",
@@ -8414,7 +9546,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS below 10 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "direction": "similar in both groups",
       "groups": [
@@ -8444,7 +9578,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS below 10 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "direction": "similar in both groups",
       "groups": [
@@ -8474,7 +9610,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS below 10 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "direction": "higher with pembrolizumab",
       "groups": [
@@ -8504,7 +9642,9 @@
       "groupBasis": "assigned-treatment",
       "subgroup": {
         "definition": "PD-L1 CPS below 10 at sites in Asia",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
       },
       "direction": "higher with pembrolizumab",
       "groups": [

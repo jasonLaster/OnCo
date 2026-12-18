@@ -1,0 +1,26 @@
+{
+  "pmid": "26428940",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Clear sentinel node": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Positive sentinel node": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    }
+  },
+  "endpoints": {
+    "Disease-specific survival": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "Disease-specific 10-year survival was 91% for SN-negative patients compared to 65% for SN-positive patients (p b .0001)."
+    },
+    "Isolated groin recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Isolated groin recurrence rate was 2.5% for SN-negative patients and 8.0% for SN-positive patients at 5 years."
+    }
+  }
+}

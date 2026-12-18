@@ -1,0 +1,25 @@
+{
+  "pmid": "39914419",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chemotherapy",
+      "evidence": "Patients were randomly assigned (2:1) using an interactive response technology and block randomisation (block size of six) and stratified by progression-free interval after the most recent platinum-containing therapy to receive oral rucaparib (600 mg twice daily administered in 28-day cycles) or chemotherapy on the basis of platinum-sensitivity status."
+    },
+    "Rucaparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "oral rucaparib",
+      "evidence": "Patients were randomly assigned (2:1) using an interactive response technology and block randomisation (block size of six) and stratified by progression-free interval after the most recent platinum-containing therapy to receive oral rucaparib (600 mg twice daily administered in 28-day cycles) or chemotherapy on the basis of platinum-sensitivity status."
+    }
+  },
+  "endpoints": {
+    "Crossover to rucaparib": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "In the chemotherapy group, 80 (69%) of 116 patients crossed over to receive rucaparib."
+    }
+  }
+}

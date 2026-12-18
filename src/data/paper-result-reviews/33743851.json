@@ -1,0 +1,30 @@
+{
+  "pmid": "33743851",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Olaparib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "olaparib tablets",
+      "evidence": "Patients were randomly assigned (2:1) to receive olaparib tablets (300 mg in two 150 mg tablets twice daily) or matching placebo tablets using an interactive web or voice-response system."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "matching placebo tablets",
+      "evidence": "Patients were randomly assigned (2:1) to receive olaparib tablets (300 mg in two 150 mg tablets twice daily) or matching placebo tablets using an interactive web or voice-response system."
+    }
+  },
+  "endpoints": {
+    "Subsequent PARP inhibitor therapy in the placebo group": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Median overall survival was 51·7 months (95% CI 41·5-59·1) with olaparib and 38·8 months (31·4-48·6) with placebo (hazard ratio 0·74 [95% CI 0·54-1·00]; p=0·054), unadjusted for the 38% of patients in the placebo group who received subsequent PARP inhibitor therapy."
+    },
+    "Grade 3 or worse anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3 or worse treatment-emergent adverse event was anaemia (which occurred in 41 [21%] of 195 patients in the olaparib group and two [2%] of 99 patients in the placebo group)."
+    }
+  }
+}

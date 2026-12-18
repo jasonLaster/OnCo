@@ -15,6 +15,109 @@
     "Regimens already received after platinum resistance": {
       "decision": "none",
       "evidence": "Nivolumab (n = 157) | GEM or PLD (n = 159); Prior No. of chemotherapy regimens: 1 38 (24.2) 32 (20.1); 2 66 (42.0) 65 (40.9); 3 30 (19.1) 35 (22.0); ≥ 4 23 (14.6) 27 (17.0); Prior No. of chemotherapy regimens after diagnosis of platinum resistance: 0 113 (72.0) 104 (65.4); 1 44 (28.0) 55 (34.6)"
+    },
+    "Complete or partial response with at least 30% tumour shrinkage": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "In the nivolumab group, nine patients experienced CR or partial response with ≥ 30% reduction in tumor size compared with 15 patients in the GEM or PLD group (Table 2; Appendix Fig A1, online only)."
+    },
+    "Time to response": {
+      "decision": "none"
+    },
+    "grade 3 or 4 treatment-related events": {
+      "decision": "unsure",
+      "note": "This is an aggregate safety count across different events. The label omits the word adverse, so the checker rejects the aggregate id and no single event term applies."
+    },
+    "grade 3 or 4 treatment-related anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the nivolumab group, anemia was the most common grade 3 or 4 TRAE, occurring in four patients (2.6%), which was still lower than with GEM or PLD (22 patients, 14.2%)."
+    },
+    "grade 3 or 4 treatment-related neutrophil count decrease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the GEM or PLD group, neutrophil count decreased was the most common grade 3 or 4 TRAE, occurring in 62 patients (40.0%), compared with one patient in the nivolumab group (0.6%). irAEs (any grade) occurred in 78 patients in the nivolumab group (50.0%) and 86 patients in the GEM or PLD group (55.5%; Appendix Table A1, online only)."
+    },
+    "any-grade immune-related events": {
+      "decision": "unsure",
+      "note": "This is an aggregate safety count across different events. The label omits the word adverse, so the checker rejects the aggregate id and no single event term applies."
+    },
+    "any-grade serious treatment-related events": {
+      "decision": "unsure",
+      "note": "This is an aggregate safety count across different events. The label omits the word adverse, so the checker rejects the aggregate id and no single event term applies."
+    },
+    "grade 3 or 4 serious treatment-related events": {
+      "decision": "unsure",
+      "note": "This is an aggregate safety count across different events. The label omits the word adverse, so the checker rejects the aggregate id and no single event term applies."
+    },
+    "grade 3 or 4 treatment-related white blood cell count decrease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or 4 hematologic events including neutrophil count decreased (40.0%), white blood cell count decreased (13.5%), and platelet count decreased (12.9%) were particularly common with chemotherapy but were rare with nivolumab (0.6%, 0.0%, and 0.0%, respectively)."
+    },
+    "grade 3 or 4 treatment-related platelet count decrease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or 4 hematologic events including neutrophil count decreased (40.0%), white blood cell count decreased (13.5%), and platelet count decreased (12.9%) were particularly common with chemotherapy but were rare with nivolumab (0.6%, 0.0%, and 0.0%, respectively)."
+    },
+    "Any-grade treatment-related rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TRAEs (any grade) with nivolumab were rash (10.3%), fatigue (9.0%), and nausea (6.4%) and with GEM or PLD were neutrophil count decreased (64.5%), platelet count decreased (33.5%), and nausea (32.9%; Fig 4)."
+    },
+    "Any-grade treatment-related fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TRAEs (any grade) with nivolumab were rash (10.3%), fatigue (9.0%), and nausea (6.4%) and with GEM or PLD were neutrophil count decreased (64.5%), platelet count decreased (33.5%), and nausea (32.9%; Fig 4)."
+    },
+    "Any-grade treatment-related nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TRAEs (any grade) with nivolumab were rash (10.3%), fatigue (9.0%), and nausea (6.4%) and with GEM or PLD were neutrophil count decreased (64.5%), platelet count decreased (33.5%), and nausea (32.9%; Fig 4)."
+    },
+    "Any-grade treatment-related decreased neutrophil count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TRAEs (any grade) with nivolumab were rash (10.3%), fatigue (9.0%), and nausea (6.4%) and with GEM or PLD were neutrophil count decreased (64.5%), platelet count decreased (33.5%), and nausea (32.9%; Fig 4)."
+    },
+    "Any-grade treatment-related decreased platelet count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common TRAEs (any grade) with nivolumab were rash (10.3%), fatigue (9.0%), and nausea (6.4%) and with GEM or PLD were neutrophil count decreased (64.5%), platelet count decreased (33.5%), and nausea (32.9%; Fig 4)."
+    },
+    "grade 3 or 4 immune-related adrenal insufficiency": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the nivolumab group, most of the treatment-related irAEs were grade 1 or 2; grade 3 or 4 irAEs included adrenal insufficiency, ALT increased, AST increased, urticaria (all one patient each), and gamma-glutamyltransferase increased (two patients)."
+    },
+    "grade 3 or 4 immune-related increased ALT": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the nivolumab group, most of the treatment-related irAEs were grade 1 or 2; grade 3 or 4 irAEs included adrenal insufficiency, ALT increased, AST increased, urticaria (all one patient each), and gamma-glutamyltransferase increased (two patients)."
+    },
+    "grade 3 or 4 immune-related increased AST": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the nivolumab group, most of the treatment-related irAEs were grade 1 or 2; grade 3 or 4 irAEs included adrenal insufficiency, ALT increased, AST increased, urticaria (all one patient each), and gamma-glutamyltransferase increased (two patients)."
+    },
+    "grade 3 or 4 immune-related urticaria": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the nivolumab group, most of the treatment-related irAEs were grade 1 or 2; grade 3 or 4 irAEs included adrenal insufficiency, ALT increased, AST increased, urticaria (all one patient each), and gamma-glutamyltransferase increased (two patients)."
+    },
+    "grade 3 or 4 immune-related increased gamma-glutamyltransferase": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the nivolumab group, most of the treatment-related irAEs were grade 1 or 2; grade 3 or 4 irAEs included adrenal insufficiency, ALT increased, AST increased, urticaria (all one patient each), and gamma-glutamyltransferase increased (two patients)."
+    },
+    "Colitis with no reported pneumonitis on nivolumab": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the nivolumab group, colitis occurred in one patient and there was no incidence of pneumonitis."
+    },
+    "Grade 5 treatment-related events": {
+      "decision": "unsure",
+      "note": "This is an aggregate safety count across different events. The label omits the word adverse, so the checker rejects the aggregate id and no single event term applies."
     }
   }
 }

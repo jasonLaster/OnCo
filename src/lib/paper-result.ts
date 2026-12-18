@@ -1669,11 +1669,13 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
       missing.push(n);
       return;
     }
-    // A probability can be transcribed on a percentage scale, including
-    // the two limits of an interval around a percentage. An interval that
-    // names its printed scale is held as printed, so it gets no such allowance.
-    if ((key === "percent" || (parent === "confidenceInterval" && row.scale === undefined &&
-      (result.kind === "reported-percentage" || result.kind === "landmark-rate"))) && n > 1 && printed.has(n / 100)) return;
+    // A share printed as a proportion ("0.46") may be recorded as a percent where the result has no field for a
+    // proportion. A landmark rate and a diagnostic measure have one (`proportion`), so theirs is held as printed.
+    // Interval bounds get no such allowance: bounds printed as proportions beside a percentage keep their digits
+    // and record it with `scale`. The December 2026 interval audit restored every converted bound, so a new
+    // conversion now fails here (docs/proposals/paper-result-schema-v2-reconciled.md, "Interval scale").
+    if (key === "percent" && result.kind !== "landmark-rate" && result.kind !== "diagnostic-accuracy" &&
+      n > 1 && printed.has(n / 100)) return;
     if (key === "prespecifiedAlpha" && [...text.matchAll(/(\d+(?:\.\d+)?)%\s*(CI\b)?/gi)].some(m =>
       (m[2] ? 100 - Number(m[1]) : Number(m[1])) / 100 === n)) return;
     // A table cell can flatten a footnote marker against a three-place

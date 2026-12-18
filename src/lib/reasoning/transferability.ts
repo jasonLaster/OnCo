@@ -642,7 +642,14 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
       if (!lm || !sameLandmark(c.estimand.landmark, lm)) err("landmark-mismatch", "baseline", `${c.baseline.result} is read at ${lm ? `${lm.value} ${lm.unit}` : "no stated time"}, the estimand at ${c.estimand.landmark.value} ${c.estimand.landmark.unit}`);
       const grp = baseResult.groups?.find(x => x.group === c.baseline.group);
       if (typeof grp?.percent !== "number") err("baseline-group-missing", "baseline", `${c.baseline.result} has no rate for the group "${c.baseline.group}"`);
-      else { s0 = grp.percent; s0Interval = grp.confidenceInterval; }
+      else {
+        s0 = grp.percent;
+        // Bounds printed as proportions beside the percentage ("56.6% (95% CI, 0.45 to 0.70)") are stored as printed.
+        // The arithmetic below is in percent, so they are moved to that scale here and nowhere else.
+        const ci = grp.confidenceInterval;
+        const percentOf = (bound: number) => Number((bound * 100).toPrecision(12));
+        s0Interval = ci && "scale" in ci && ci.scale === "proportion" ? { ...ci, lower: percentOf(ci.lower), upper: percentOf(ci.upper) } : ci;
+      }
     }
     if (baseClaim) closure("baseline", c.baseline.claim, c.baseline.result, baseVia);
     surrogate("baseline", c.baseline.result);

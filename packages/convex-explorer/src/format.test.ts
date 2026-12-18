@@ -58,6 +58,20 @@ describe("paper result estimates", () => {
       }),
     ).toBe("A median 8.2 months 95% CI 6–not reached · B median not reached");
   });
+  it("says when an interval is printed on another scale from its estimate", () => {
+    expect(
+      format({
+        kind: "reported-percentage",
+        groups: [
+          {
+            group: "A",
+            percent: 45.9,
+            confidenceInterval: { levelPercent: 95, lower: 0.38, upper: 0.54, scale: "proportion" },
+          },
+        ],
+      }),
+    ).toBe("A 45.9% 95% CI on the proportion scale 0.38–0.54");
+  });
   it("reported-percentage preserves a range and a zero CR without inventing counts", () => {
     expect(
       format({

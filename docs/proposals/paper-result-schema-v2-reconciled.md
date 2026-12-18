@@ -329,18 +329,23 @@ The rules, in `src/lib/paper-result.ts` (version 1, the stored form). Version 2'
 - It must differ from the estimate's scale. The estimate is a proportion when its object holds `proportion`, `auroc`
   or `auprc`, and a percentage otherwise. Marking a percent interval `"percent"` beside a percent is refused.
 - `scale: "proportion"` bounds lie between 0 and 1.
-- A marked interval gets no allowance in the number check. Today `reviewResultNumbers` accepts a bound of a reported
-  percentage or landmark rate when the text prints that bound divided by 100. That allowance is how a converted
-  bound passes, so it is the audit's list of candidates. A bound on a marked interval must be printed as stored.
+- No interval bound gets an allowance in the number check. Until 18 December 2026 `reviewResultNumbers` accepted a
+  bound of a reported percentage or landmark rate when the text printed that bound divided by 100. That allowance
+  was how a converted bound passed, so it was the audit's list of candidates. The audit restored each one and the
+  allowance is gone: every bound must be printed as stored. A rate printed as a proportion is held in `proportion`
+  where the result has that field (landmark rates, diagnostic measures), and gets no allowance as a `percent` there.
+- `src/lib/paper-result-intervals.test.ts` holds the corpus to it: no interval may leave out its own estimate, and
+  bounds that contain the estimate only on the other scale must carry `scale`. Intervals a publication itself prints
+  inconsistently are listed, with the printed words, in `src/data/paper-result-printed-inconsistencies.ts`.
+  `scripts/audit-result-intervals.ts` writes the wider survey as a CSV.
 - `confidenceIntervalProportion` on a diagnostic accuracy measure is the older spelling of
   `confidenceInterval` with `scale: "proportion"`. It stays valid, and both migrate to the same version 2 interval.
   New readings use `scale`.
 - Ask prints a marked interval as "95% CI on the proportion scale 0.38 to 0.54", as it already did for
   `confidenceIntervalProportion`.
 
-So the audit's correction for a converted bound is: restore the printed digits from the source, and set `scale` on
-that interval. Do not convert the estimate. Once the audit has worked through the candidates, the allowance for
-interval bounds can be removed so a new conversion fails the gate.
+So the correction for a converted bound is: restore the printed digits from the source, and set `scale` on
+that interval. Do not convert the estimate. A new conversion fails the gate.
 
 Convex validates result bodies with `PaperResultSchema` (`packages/convex-mirror/convex/kinds.js`). Deploy the
 Convex functions with this schema before staging an edition that carries `scale`, or staging refuses those rows.

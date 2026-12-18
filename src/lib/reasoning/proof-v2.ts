@@ -130,9 +130,11 @@ function resultCells(resultId: string, r: CitedResult["result"]): ResultCell[] {
       add(prefix + key, data[key], group, ("analysisUnit" in r && r.analysisUnit) || "patients");
     for (const key of ["estimate", "median", "mean", "value", "proportion"]) add(prefix + key, data[key], group, unit);
     for (const key of ["confidenceInterval", "credibleInterval"]) {
-      const interval = data[key] as { lower: unknown; upper: unknown } | undefined;
+      const interval = data[key] as { lower: unknown; upper: unknown; scale?: string } | undefined;
       if (!interval) continue;
-      const scale = data.percent !== undefined || data.estimatedPercent !== undefined ? "%" : unit;
+      // Bounds printed on another scale from their estimate say which (`scale`); otherwise they share the estimate's.
+      const scale = interval.scale === "percent" ? "%" : interval.scale === "proportion" ? unit
+        : data.percent !== undefined || data.estimatedPercent !== undefined ? "%" : unit;
       add(prefix + key + ".lower", interval.lower, group, scale);
       add(prefix + key + ".upper", interval.upper, group, scale);
     }

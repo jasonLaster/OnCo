@@ -31,15 +31,21 @@ describe("interval scale", () => {
     expect(ok(outside)).toBe(false);
   });
 
-  it("gives a marked interval no percent-for-proportion allowance in the number check", () => {
+  it("gives interval bounds no percent-for-proportion allowance in the number check", () => {
     // Bounds converted to percents: the printed text holds 0.38 and 0.54, not 38 and 54.
     const converted = {
       kind: "landmark-rate", ...base, endpoint: "Overall survival", landmark: { value: 3, unit: "years" },
       groups: [{ group: "All patients", percent: 45.9, confidenceInterval: { lower: 38, upper: 54 } }],
       source: { section: "abstract", text: "Three-year overall survival was 45.9% (95% CI 0.38 to 0.54)." },
     };
-    // Unmarked, converted bounds still pass today. This allowance is what the interval-scale audit reads.
-    expect(reviewResultNumbers(PaperResultSchema.parse(converted)).missing).toEqual([]);
+    // Converted bounds fail: the interval audit restored the printed digits everywhere, so none is left to allow.
+    expect(reviewResultNumbers(PaperResultSchema.parse(converted)).missing).toEqual([38, 54]);
+    // A rate printed as a proportion is held in `proportion`, never as a converted percent.
+    const convertedRate = {
+      ...converted, groups: [{ group: "All patients", percent: 45.9 }],
+      source: { section: "abstract", text: "Three-year overall survival was 0.459." },
+    };
+    expect(reviewResultNumbers(PaperResultSchema.parse(convertedRate)).missing).toEqual([45.9]);
     // Marked as printed in percent, the same bounds must be printed as percents, and here they are not.
     const claimed = {
       ...converted,

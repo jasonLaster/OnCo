@@ -52,14 +52,16 @@ const range = (o: Fields, num: Num) => {
   return join([lo, hi], sep);
 };
 const level = (o: Fields) => (o.levelPercent != null ? o.levelPercent + "%" : "");
+// Bounds printed on another scale from their estimate ("45.9%, 95% CI 0.38 to 0.54") are shown as printed and say so.
+const onScale = (o: Fields) => (o.scale === "percent" || o.scale === "proportion" ? ` on the ${o.scale} scale` : "");
 function interval(o: Fields, num: Num) {
   const ci = object(o.confidenceInterval),
     cr = object(o.credibleInterval),
     bound = object(o.confidenceBound);
   return join(
     [
-      ci.lower != null ? join([level(ci), "CI", range(ci, num)]) : "",
-      cr.lower != null ? join([level(cr), "credible interval", range(cr, num)]) : "",
+      ci.lower != null ? join([level(ci), "CI" + onScale(ci), range(ci, num)]) : "",
+      cr.lower != null ? join([level(cr), "credible interval" + onScale(cr), range(cr, num)]) : "",
       bound.value != null
         ? join([level(bound), text(bound.direction), "confidence bound", num(bound.value)])
         : "",

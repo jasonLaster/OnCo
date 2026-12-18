@@ -81,6 +81,10 @@ const limits = {
 // molecular strata cannot be expressed in the treatment slice individually.
 export const pool484 = definePool({
   pool: 484, results: batch, additions, designs, limits,
+  rules: {
+    kind: r => r.endpointType === "safety" ? "safety"
+      : r.subgroup || r.kind === "interaction-test" ? "rate" : "effect",
+  },
   readings: [
     ["41611341-os-hr", "lung", "overall-survival", "final", "In TASUKI-52 for untreated advanced or recurrent non-squamous lung cancer, adding nivolumab to carboplatin, paclitaxel and bevacizumab gave a hazard ratio for death of 0.71 versus adding placebo (95% confidence interval 0.58 to 0.88)."],
     ["41611341-pfs-hr", "lung", "progression-free-survival", "scan", "In TASUKI-52 for untreated advanced or recurrent non-squamous lung cancer, adding nivolumab to carboplatin, paclitaxel and bevacizumab gave a hazard ratio for investigator-assessed progression or death of 0.61 versus adding placebo (95% confidence interval 0.50 to 0.74)."],

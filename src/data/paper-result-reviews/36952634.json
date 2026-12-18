@@ -1,7 +1,18 @@
 {
   "pmid": "36952634",
   "reviewedBy": "gpt-6.2-sol",
-  "groups": {},
+  "groups": {
+    "Niraparib with abiraterone and prednisone": {
+      "decision": "same-as",
+      "sameAs": "Niraparib plus abiraterone and prednisone",
+      "evidence": "Patients were assigned 1:1 to receive niraparib + AAP or placebo + AAP."
+    },
+    "Placebo with abiraterone and prednisone": {
+      "decision": "same-as",
+      "sameAs": "Placebo plus abiraterone and prednisone",
+      "evidence": "Patients were assigned 1:1 to receive niraparib + AAP or placebo + AAP."
+    }
+  },
   "endpoints": {
     "Time to initiation of cytotoxic chemotherapy": {
       "decision": "none",
@@ -22,6 +33,11 @@
     "Partial response": {
       "decision": "none",
       "evidence": "B: ORRs in HRR+ cohort | CR: 21.7 (20 of 92) | 11.0 (9 of 82) | PR: 38.0 (35 of 92) | 17.1 (14 of 82) | RR, 2.13 | Nominal P < .001"
+    },
+    "Deaths during study treatment": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "A total of 38 patients died during study treatment, with 19 in each group (Data Supplement)."
     }
   }
 }

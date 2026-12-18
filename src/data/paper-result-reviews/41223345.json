@@ -13,6 +13,29 @@
       "record": "article",
       "arm": "SBRT Only",
       "evidence": "Parameter | SBRT Only (n = 42) | 177Lu + SBRT (n = 45)"
+    },
+    "Solitary metastasis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Four or five lesions": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Higher productive rearrangement counts": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Productive TCR rearrangements"
+    },
+    "Higher rearrangement counts": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Productive TCR rearrangements"
+    },
+    "Lower rearrangement counts": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Productive TCR rearrangements"
     }
   },
   "endpoints": {
@@ -55,6 +78,61 @@
     "Repeat SBRT without salvage hormonal therapy": {
       "decision": "none",
       "evidence": "Upon progression, salvage hormonal therapy alone was used in 16 (38%) patients in the SBRT group and nine patients (20%) in the 177Lu + SBRT group, and salvage hormonal therapy with repeat SBRT to all metastatic sites was used in 10 patients in both groups (24% and 22%, respectively). Repeat SBRT to all metastatic sites without hormonal therapy was delivered in eight (19%) patients in the SBRT group and nine (20%) patients in the 177Lu + SBRT group."
+    },
+    "Interval PSA change before SBRT: increase": {
+      "decision": "none"
+    },
+    "Median interval PSA increase": {
+      "decision": "none"
+    },
+    "Interval PSA change before SBRT: decrease": {
+      "decision": "none"
+    },
+    "Median interval PSA decrease": {
+      "decision": "none"
+    },
+    "Interval PSA change before SBRT: no change": {
+      "decision": "none"
+    },
+    "Reduction of at least 30% in the size of a target lesion": {
+      "decision": "none"
+    },
+    "Radiographic resolution of all disease": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "Seven (16%) patients had a ≥30% reduction in the size of at least one target lesion on the post–177Lu-PNT2002 interval PSMA PET/CT, prompting a reduction in target volume and a dose adjustment for SBRT. Two (4%) had a complete resolution of all disease radiographically. One (2%) patient had progressive disease on the post–177Lu-PNT2002 interval PSMA PET/CT, manifesting as multiple new lesions; this patient did not receive SBRT. The remaining 44 (98%) received SBRT after a median interval of 5.9 weeks (IQR, 5.0-7.1 weeks) from the second cycle of 177Lu-PNT2002."
+    },
+    "Interval progression precluding planned radiation": {
+      "decision": "none"
+    },
+    "Receipt of radiation after radioligand therapy": {
+      "decision": "none"
+    },
+    "Interval from second radioligand cycle to radiation": {
+      "decision": "none"
+    },
+    "Withdrew consent immediately after assignment to SBRT alone": {
+      "decision": "none"
+    },
+    "Progression events involving new lesions": {
+      "decision": "none"
+    },
+    "Patients with progression inside the radiation field": {
+      "decision": "none"
+    },
+    "Extrapelvic location among new lesions": {
+      "decision": "none"
+    },
+    "New lesions at start of salvage hormone therapy": {
+      "decision": "none"
+    },
+    "Any grade 3 adverse event, all lymphopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The only grade 3 adverse events observed were lymphopenia events, which affected two patients (4.8%) in the SBRT group and three patients (6.7%) in the 177Lu + SBRT group (Table 2)."
+    },
+    "Progression by productive rearrangement counts after SBRT": {
+      "decision": "none"
     }
   }
 }

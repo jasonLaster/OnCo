@@ -1,0 +1,52 @@
+{
+  "pmid": "24881730",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Enzalutamide": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "enzalutamide",
+      "evidence": "Methods In this double-blind, phase 3 study, we randomly assigned 1717 patients to receive either enzalutamide (at a dose of 160 mg) or placebo once daily."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Methods In this double-blind, phase 3 study, we randomly assigned 1717 patients to receive either enzalutamide (at a dose of 160 mg) or placebo once daily."
+    }
+  },
+  "endpoints": {
+    "Radiographic progression or death at the imaging cutoff": {
+      "decision": "none"
+    },
+    "Subsequent antineoplastic therapy with demonstrated benefit": {
+      "decision": "none"
+    },
+    "Objective soft-tissue response": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Objective response 233 (59) 19 (5) <0.001"
+    },
+    "Confirmed PSA decline of at least 50%": {
+      "decision": "none"
+    },
+    "Confirmed PSA decline of at least 90%": {
+      "decision": "none"
+    },
+    "Any grade ≥3 adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any grade ≥3 adverse event — no. (%) 374 (43) 313 (37)"
+    },
+    "Any serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any serious adverse event — no. (%) 279 (32) 226 (27)"
+    },
+    "Grade 3 or higher hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension 117 (13) 59 (7) 35 (4) 19 (2)"
+    }
+  }
+}

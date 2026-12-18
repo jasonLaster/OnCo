@@ -1,0 +1,52 @@
+{
+  "pmid": "22736790",
+  "reviewedBy": "Codex",
+  "groups": {
+    "ERG protein overexpression": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERG protein overexpression"
+    },
+    "No ERG protein overexpression": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERG protein overexpression"
+    },
+    "Fusion positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMPRSS2:ERG fusion"
+    },
+    "Fusion negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TMPRSS2:ERG fusion"
+    }
+  },
+  "endpoints": {
+    "Distant metastases or death from prostate cancer, adjusted for age at diagnosis and cohort": {
+      "decision": "none"
+    },
+    "Distant metastases or death from prostate cancer, adjusted for age at diagnosis, cohort, tumour stage and Gleason score": {
+      "decision": "none"
+    },
+    "Biochemical recurrence, adjusted for age at diagnosis and cohort": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "We used Cox models to examine associations of ERG overexpression with biochemical recurrence and lethal disease (distant metastases or cancer-specific mortality)."
+    },
+    "Biochemical recurrence, adjusted for age at diagnosis, cohort, tumour stage and Gleason score": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "We used Cox models to examine associations of ERG overexpression with biochemical recurrence and lethal disease (distant metastases or cancer-specific mortality)."
+    },
+    "Biochemical recurrence by TMPRSS2:ERG fusion status": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Figures 1C and D present the associations between fusion status and biochemical recurrence (RR: 1.02; 95% CI: 0.89-1.16) and lethal prostate cancer (RR: 1.12; 95% CI: 0.83-1.51)."
+    },
+    "Distant metastases or death from prostate cancer by TMPRSS2:ERG fusion status": {
+      "decision": "none"
+    }
+  }
+}

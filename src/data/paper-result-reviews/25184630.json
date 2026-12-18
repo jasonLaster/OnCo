@@ -1,0 +1,45 @@
+{
+  "pmid": "25184630",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Prior abiraterone": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "No prior abiraterone": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "AR-V7 mRNA detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "AR-V7 mRNA"
+    },
+    "AR-V7 mRNA undetectable": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "AR-V7 mRNA"
+    },
+    "Prior enzalutamide": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "No prior enzalutamide": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    }
+  },
+  "endpoints": {
+    "PSA response by baseline circulating tumour cell AR-V7 mRNA status": {
+      "decision": "none"
+    },
+    "PSA progression-free survival": {
+      "decision": "none"
+    },
+    "Clinical or radiographic progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "We examined associations between AR-V7 status (positive vs. negative) and prostate-specific antigen (PSA) response rates (the primary end point), freedom from PSA progression (PSA progression-free survival), clinical or radiographic progression-free survival, and overall survival."
+    }
+  }
+}

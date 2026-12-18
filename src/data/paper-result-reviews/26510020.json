@@ -1,0 +1,30 @@
+{
+  "pmid": "26510020",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Composite response by RECIST, PSA decline or confirmed circulating tumour cell conversion": {
+      "decision": "none"
+    },
+    "PSA decline of at least 50%": {
+      "decision": "none"
+    },
+    "Confirmed radiologic partial response": {
+      "decision": "none"
+    },
+    "Grade 3 or 4 drug-related anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or 4 drug-related events were primarily anemia (in 10 of the 50 patients [20%]), fatigue (in 6 patients [12%]), leukopenia (in 3 patients [6%]), thrombocytopenia (in 2 patients [4%]), and neutropenia (in 2 patients [4%])."
+    },
+    "Grade 3 or 4 drug-related fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or 4 drug-related events were primarily anemia (in 10 of the 50 patients [20%]), fatigue (in 6 patients [12%]), leukopenia (in 3 patients [6%]), thrombocytopenia (in 2 patients [4%]), and neutropenia (in 2 patients [4%])."
+    },
+    "Permanent discontinuation because of adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Olaparib was permanently discontinued in 3 patients (6%) because of adverse events."
+    }
+  }
+}

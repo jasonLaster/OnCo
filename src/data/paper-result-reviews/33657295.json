@@ -1,0 +1,40 @@
+{
+  "pmid": "33657295",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Nivolumab plus cabozantinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab (240 mg every 2 weeks) plus cabozantinib (40 mg once daily)",
+      "evidence": "Methods In this phase 3, randomized, open-label trial, we randomly assigned adults with previously untreated clear-cell, advanced renal-cell carcinoma to receive either nivolumab (240 mg every 2 weeks) plus cabozantinib (40 mg once daily) or sunitinib (50 mg once daily for 4 weeks of each 6-week cycle)."
+    },
+    "Sunitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "sunitinib",
+      "evidence": "Methods In this phase 3, randomized, open-label trial, we randomly assigned adults with previously untreated clear-cell, advanced renal-cell carcinoma to receive either nivolumab (240 mg every 2 weeks) plus cabozantinib (40 mg once daily) or sunitinib (50 mg once daily for 4 weeks of each 6-week cycle)."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher diarrhoea of any cause": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea 204 (63.8) 22 (6.9) 151 (47.2) 14 (4.4)"
+    },
+    "Grade 3 or higher hypertension of any cause": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension 111 (34.7) 40 (12.5) 119 (37.2) 42 (13.1)"
+    },
+    "Discontinuation of at least one trial drug because of adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Adverse events of any cause led to discontinuation of a trial drug in 19.7% of the patients treated with nivolumab plus cabozantinib (6.6% discontinued nivolumab only, 7.5% discontinued cabozantinib only, and 5.6% discontinued both nivolumab and cabozantinib) and in 16.9% of the patients treated with sunitinib."
+    },
+    "Investigator-attributed treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Overall, one death was considered by investigators to be treatment-related with nivolumab plus cabozantinib (small-intestine perforation), and two deaths were considered to be treatment-related with sunitinib (pneumonia and respiratory distress in one patient each)."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "pmid": "33798493",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Active symptom control alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ASC alone",
+      "evidence": "Adult patients (aged ≥18 years) who had histologically or cytologically verified locally advanced or metastatic biliary tract cancer (including cholangiocarcinoma and gallbladder or ampullary carcinoma) with documented radiological disease progression to first-line cisplatin and gemcitabine chemotherapy and an Eastern Cooperative Oncology Group performance status of 0-1 were randomly assigned (1:1) centrally to active symptom control (ASC) and FOLFOX or ASC alone."
+    },
+    "Active symptom control plus FOLFOX": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "active symptom control (ASC) and FOLFOX",
+      "evidence": "Adult patients (aged ≥18 years) who had histologically or cytologically verified locally advanced or metastatic biliary tract cancer (including cholangiocarcinoma and gallbladder or ampullary carcinoma) with documented radiological disease progression to first-line cisplatin and gemcitabine chemotherapy and an Eastern Cooperative Oncology Group performance status of 0-1 were randomly assigned (1:1) centrally to active symptom control (ASC) and FOLFOX or ASC alone."
+    },
+    "FOLFOX plus active symptom control": {
+      "decision": "same-as",
+      "sameAs": "Active symptom control plus FOLFOX",
+      "evidence": "Adult patients (aged ≥18 years) who had histologically or cytologically verified locally advanced or metastatic biliary tract cancer (including cholangiocarcinoma and gallbladder or ampullary carcinoma) with documented radiological disease progression to first-line cisplatin and gemcitabine chemotherapy and an Eastern Cooperative Oncology Group performance status of 0-1 were randomly assigned (1:1) centrally to active symptom control (ASC) and FOLFOX or ASC alone."
+    },
+    "Platinum sensitive": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Platinum refractory or resistant": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "High albumin at baseline": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Serum albumin"
+    },
+    "Low albumin at baseline": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Serum albumin"
+    },
+    "Metastatic disease": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Locally advanced disease": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    }
+  },
+  "endpoints": {
+    "Completed all 12 cycles of FOLFOX": {
+      "decision": "none"
+    },
+    "FOLFOX component dose reduced or omitted": {
+      "decision": "none"
+    },
+    "Early discontinuation of FOLFOX for intolerable toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "The main reasons for early discontinuation included radiological disease progression (24 patients), clinical disease progression (13 patients), intolerable toxicity (ten patients), intercurrent illness (five patients), patient decision (five patients), investigator decision (five patients), or other unspecified reason (three patients)."
+    },
+    "Chemotherapy-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Three chemotherapy-related deaths (one each due to infection, acute kidney injury, and febrile neutropenia) were reported in the ASC plus FOLFOX group."
+    },
+    "Chemotherapy-related neutropenia, grade 3 to 5": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently reported grade 3–5 chemotherapy-related adverse events were neutropenia (ten [12%] patients), fatigue or lethargy (nine [11%] patients), and infection (eight [10%] patients"
+    },
+    "Chemotherapy-related fatigue or lethargy, grade 3 to 5": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently reported grade 3–5 chemotherapy-related adverse events were neutropenia (ten [12%] patients), fatigue or lethargy (nine [11%] patients), and infection (eight [10%] patients"
+    },
+    "Chemotherapy-related infection, grade 3 to 5": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently reported grade 3–5 chemotherapy-related adverse events were neutropenia (ten [12%] patients), fatigue or lethargy (nine [11%] patients), and infection (eight [10%] patients"
+    },
+    "Fatigue or lethargy, grade 3, regardless of causality": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue or lethargy 47 (58%) 58 (72%) 47 (58%) 6 (7%) 15 (19%) 9 (11%) 0 0 0 0 0 0"
+    },
+    "Neutropenia, grade 3, regardless of causality": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia 0 13 (16%) 12 (15%) 1 (1%) 8 (10%) 8 (10%) 0 2 (2%) 2 (2%) 0 0 0"
+    },
+    "Infection, not liver or biliary, grade 3, regardless of causality": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection† 17 (21%) 19 (23%) 10 (12%) 3 (4%) 12 (15%) 6 (7%) 0 2 (2%) 1 (1%) 2 (2%) 1 (1%) 1 (1%)"
+    },
+    "Biliary event, grade 3, regardless of causality": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Biliary event‡ 2 (2%) 2 (2%) 1 (1%) 13 (16%) 13 (16%) 2 (2%) 2 (2%) 2 (2%) 0 2 (2%) 1 (1%) 0"
+    },
+    "Off-protocol chemotherapy in the control group": {
+      "decision": "none"
+    }
+  }
+}

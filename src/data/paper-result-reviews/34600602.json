@@ -1,0 +1,82 @@
+{
+  "pmid": "34600602",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Abiraterone-prednisone": {
+      "decision": "same-as",
+      "sameAs": "Placebo plus abiraterone and prednisone",
+      "evidence": "Patients were randomly assigned (1:1) via a centralised interactive web response system with a permuted block randomisation scheme (block size 4) to oral apalutamide 240 mg once daily plus oral abiraterone acetate 1000 mg once daily and oral prednisone 5 mg twice daily (apalutamide plus abiraterone-prednisone group) or placebo plus abiraterone acetate and prednisone (abiraterone-prednisone group), in 28-day treatment cycles."
+    },
+    "Apalutamide plus abiraterone and prednisone": {
+      "decision": "same-as",
+      "sameAs": "Apalutamide plus abiraterone-prednisone",
+      "evidence": "Patients were randomly assigned (1:1) via a centralised interactive web response system with a permuted block randomisation scheme (block size 4) to oral apalutamide 240 mg once daily plus oral abiraterone acetate 1000 mg once daily and oral prednisone 5 mg twice daily (apalutamide plus abiraterone-prednisone group) or placebo plus abiraterone acetate and prednisone (abiraterone-prednisone group), in 28-day treatment cycles."
+    },
+    "Apalutamide plus abiraterone-prednisone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "apalutamide plus abiraterone-prednisone group",
+      "evidence": "Patients were randomly assigned (1:1) via a centralised interactive web response system with a permuted block randomisation scheme (block size 4) to oral apalutamide 240 mg once daily plus oral abiraterone acetate 1000 mg once daily and oral prednisone 5 mg twice daily (apalutamide plus abiraterone-prednisone group) or placebo plus abiraterone acetate and prednisone (abiraterone-prednisone group), in 28-day treatment cycles."
+    },
+    "Placebo plus abiraterone and prednisone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo plus abiraterone acetate and prednisone",
+      "evidence": "Patients were randomly assigned (1:1) via a centralised interactive web response system with a permuted block randomisation scheme (block size 4) to oral apalutamide 240 mg once daily plus oral abiraterone acetate 1000 mg once daily and oral prednisone 5 mg twice daily (apalutamide plus abiraterone-prednisone group) or placebo plus abiraterone acetate and prednisone (abiraterone-prednisone group), in 28-day treatment cycles."
+    }
+  },
+  "endpoints": {
+    "Updated radiographic progression-free survival": {
+      "decision": "canonical",
+      "canonical": "rpfs",
+      "evidence": "With long-term follow-up after 587 rPFS events (257/492 [52%], apalutamide plus abiraterone-prednisone; 330/490 [67%], abiraterone-prednisone), results were consistent, with a 7·4-month difference in median rPFS between treatments (24·0 (95% CI 19·7–27·5) vs 16·6 (95% CI 13·9–19·3) months; HR 0·70 [95% CI 0·60–0·83]; p<0·0001) (figure 2A)."
+    },
+    "Time to initiation of cytotoxic chemotherapy": {
+      "decision": "none"
+    },
+    "Time to clinical progression": {
+      "decision": "canonical",
+      "canonical": "ttp",
+      "evidence": "Time to clinical progression 16·0 (14·3–17·3) 18·1 (16·4–19·8) 1·10 (0·96–1·27)* 0·18† 398 389"
+    },
+    "Time to second progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs2",
+      "evidence": "Time to second progression-free survival 31·8 (28·4–36·9) 30·2 (27·2–34·9) 0·92 (0·78–1·08)* 0·31† 288 290"
+    },
+    "Confirmed PSA decline of at least 50%": {
+      "decision": "none"
+    },
+    "PSA decline of at least 90%": {
+      "decision": "none"
+    },
+    "PSA below 0.2 ng/mL": {
+      "decision": "none"
+    },
+    "Grade 3 hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension 62 (13%) 82 (17%) 0 0 73 (15%) 49 (10%) 0 0"
+    },
+    "Grade 3 falls": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fall 90 (18%) 16 (3%) 0 0 90 (18%) 3 (1%) 0 0"
+    },
+    "Grade 3 skin rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin rash 79 (16%) 21 (4%) 1 (<1%) 0 47 (10%) 2 (<1%) 0 0"
+    },
+    "Grade 3 fracture or osteoporosis excluding fractures linked to bone metastases": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fracture (excluding bone metastasis–related fractures %) and osteoporosis 54 (11%) 20 (4%) 0 0 52 (11%) 7 (1%) 0 0"
+    },
+    "Grade 3 cardiac disorders": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac disorders† 43 (9%) 38 (8%) 6 (1%) 6 (1%) 48 (10%) 26 (5%) 2 (<1%) 18 (4%)"
+    }
+  }
+}

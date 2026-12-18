@@ -1,0 +1,164 @@
+{
+  "pmid": "32669708",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Non-squamous NSCLC": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Squamous-cell lung cancer (LUSC)": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    }
+  },
+  "endpoints": {
+    "Attrition reason: died before starting any anticancer treatment": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "To assess the reasons for attrition from screening to enrolment, a snapshot analysis of 1,433 molecularly eligible patients was undertaken (Extended Data Fig. 1a) and revealed that 25% were still on standard anticancer therapy, 7% died before starting any treatment, 15% died on or shortly after first-line standard therapy, 10% died on or shortly after second-line standard therapy, and 14% had ongoing toxicity, poor performance status or symptomatic brain metastases that precluded recruitment."
+    },
+    "Attrition reason: died on or shortly after first-line standard therapy": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "To assess the reasons for attrition from screening to enrolment, a snapshot analysis of 1,433 molecularly eligible patients was undertaken (Extended Data Fig. 1a) and revealed that 25% were still on standard anticancer therapy, 7% died before starting any treatment, 15% died on or shortly after first-line standard therapy, 10% died on or shortly after second-line standard therapy, and 14% had ongoing toxicity, poor performance status or symptomatic brain metastases that precluded recruitment."
+    },
+    "Attrition reason: died on or shortly after second-line standard therapy": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "To assess the reasons for attrition from screening to enrolment, a snapshot analysis of 1,433 molecularly eligible patients was undertaken (Extended Data Fig. 1a) and revealed that 25% were still on standard anticancer therapy, 7% died before starting any treatment, 15% died on or shortly after first-line standard therapy, 10% died on or shortly after second-line standard therapy, and 14% had ongoing toxicity, poor performance status or symptomatic brain metastases that precluded recruitment."
+    },
+    "Durable clinical benefit (progression-free survival at 24 weeks) across all four capivasertib cohorts (F1 to F4)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "durable clinical benefit (DCB, defined as progression-free survival at 24 weeks, the time of the fourth on-treatment CT assessment of response)"
+    },
+    "Observed durable clinical benefit at 24 weeks": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "durable clinical benefit (DCB, defined as progression-free survival at 24 weeks, the time of the fourth on-treatment CT assessment of response)"
+    },
+    "Bayesian estimated durable clinical benefit rate at 24 weeks": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "durable clinical benefit (DCB, defined as progression-free survival at 24 weeks, the time of the fourth on-treatment CT assessment of response)"
+    },
+    "Observed confirmed objective response": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "confirmed objective response (OR)"
+    },
+    "Bayesian estimated confirmed objective response rate": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "confirmed objective response (OR)"
+    },
+    "Adverse reaction of any grade (grades 1 to 4), AZD4547": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, AZD4547": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Adverse reaction of any grade (grades 1 to 4), Vistusertib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, Vistusertib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Adverse reaction of any grade (grades 1 to 4), Palbociclib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, Palbociclib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 4 adverse reaction, Palbociclib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Adverse reaction of any grade (grades 1 to 4), Crizotinib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, Crizotinib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Adverse reaction of any grade (grades 1 to 4), Selumetinib plus docetaxel": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, Selumetinib plus docetaxel": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 4 adverse reaction, Selumetinib plus docetaxel": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Adverse reaction of any grade (grades 1 to 4), Capivasertib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, Capivasertib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Adverse reaction of any grade (grades 1 to 4), Osimertinib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, Osimertinib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Adverse reaction of any grade (grades 1 to 4), Sitravatinib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Grade 3 or 4 adverse reaction, Sitravatinib": {
+      "decision": "unsure",
+      "note": "Extended Data Table 4 counts patients with adverse reactions across terms. The label describes reactions collectively, but the checker does not accept this wording for the aggregate adverse-events id.",
+      "evidence": "The table shows for each treatment arm, the number (and percentage) of patients with an adverse reaction reported at any grade (1-4), at grade 2 and above (2-4), at grade 3 and above (3-4) and at grade 4."
+    },
+    "Transition rate from screening to genotype-stratified trial enrolment": {
+      "decision": "none"
+    },
+    "Transition rate from molecular eligibility to genotype-stratified trial enrolment": {
+      "decision": "none"
+    },
+    "Patients receiving sufficient treatment to be analysed for primary outcome measures": {
+      "decision": "none"
+    },
+    "Documented smoking history available at baseline": {
+      "decision": "none"
+    },
+    "Attrition reason: still receiving standard anticancer therapy": {
+      "decision": "none"
+    },
+    "Attrition reason: ongoing toxicity, poor performance status or symptomatic brain metastases precluding recruitment": {
+      "decision": "none"
+    }
+  }
+}

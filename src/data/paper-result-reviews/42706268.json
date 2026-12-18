@@ -1,0 +1,172 @@
+{
+  "pmid": "42706268",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chemotherapy",
+      "evidence": "The EVIDENCE trial, a phase 3, multicenter, randomized study, compared adjuvant icotinib with chemotherapy"
+    },
+    "Icotinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "icotinib",
+      "evidence": "The EVIDENCE trial, a phase 3, multicenter, randomized study, compared adjuvant icotinib with chemotherapy"
+    },
+    "MRD positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "MRD negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "Landmark MRD": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "Any positive on therapy": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "Consistently negative on therapy": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "Both tests positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "Only tumour-informed test positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MRD"
+    },
+    "Stage III": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage II": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "N2": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "N0 or N1": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage IIIA": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Treatment groups": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Adjuvant therapy": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Clinical and molecular strata": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Week 24": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Landmark": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Week 12": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Week 36": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Higher concentration": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA concentration"
+    },
+    "Lower concentration": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA concentration"
+    }
+  },
+  "endpoints": {
+    "Contribution to predicting disease-free survival": {
+      "decision": "canonical",
+      "canonical": "dfs",
+      "evidence": "The primary endpoint was DFS, defined as the time from randomization to recurrence, metastasis, or death from any cause."
+    },
+    "Landmark ctDNA concentration and disease-free survival": {
+      "decision": "canonical",
+      "canonical": "dfs",
+      "evidence": "The primary endpoint was DFS, defined as the time from randomization to recurrence, metastasis, or death from any cause."
+    },
+    "Ability of MRD to distinguish disease-free survival": {
+      "decision": "canonical",
+      "canonical": "dfs",
+      "evidence": "The primary endpoint was DFS, defined as the time from randomization to recurrence, metastasis, or death from any cause."
+    },
+    "Deaths with negative on-treatment MRD": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Notably, none of the MRD-negative patients died (Supplementary Fig. 5A)."
+    },
+    "Late clinical recurrence in recontacted patients": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "18 of these 25 patients (72%) eventually manifested clinical recurrence"
+    },
+    "Clinical recurrence after positive week 24 MRD": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Moreover, 8 of 9 (89%) MRD-positive patients in the icotinib arm and 14 out of 15 (93%) in the chemotherapy arm experienced tumor recurrence within the follow-up period (Supplementary Fig. 11A)."
+    },
+    "Time from molecular detection to relapse": {
+      "decision": "canonical",
+      "canonical": "ttr",
+      "evidence": "lead time from molecular detection to clinical relapse"
+    },
+    "Negative predictive value for recurrence": {
+      "decision": "none"
+    },
+    "Longitudinal PPV for recurrence": {
+      "decision": "none"
+    },
+    "Dynamic PPV for recurrence": {
+      "decision": "none"
+    },
+    "Longitudinal NPV for recurrence": {
+      "decision": "none"
+    },
+    "Dynamic NPV for recurrence": {
+      "decision": "none"
+    },
+    "Negative predictive value on icotinib": {
+      "decision": "none"
+    },
+    "Updated positive predictive value including the landmark test": {
+      "decision": "none"
+    },
+    "Updated positive predictive value excluding the landmark test": {
+      "decision": "none"
+    }
+  }
+}

@@ -554,8 +554,12 @@ export function check(days: Day[], marginPct = 25) {
 
 // ---------------------------------------------------------------- privacy
 
-/** Every key and string must pass clean() unchanged; test paths are checked against the repository pattern instead. */
+/** Validate commit hashes and test paths by format. All other strings and keys must pass clean() unchanged. */
 export function assertPublic(value: unknown, clean: (s: string) => string, key = "") {
+  if (key === "commit") {
+    if (typeof value !== "string" || !/^[0-9a-f]{7,40}$/.test(value)) throw Error("Invalid commit hash in series");
+    return;
+  }
   if (Array.isArray(value)) value.forEach(v => assertPublic(v, clean, key));
   else if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) {
@@ -746,9 +750,9 @@ async function main() {
   try { timings = readJson(join(homedir(), ".onco-modal/test-timings.json")); } catch { /* none yet */ }
   const slowestNow = Object.entries(timings).filter(([f, s]) => TEST_PATH.test(f) && typeof s === "number")
     .sort((a, b) => (b[1] as number) - (a[1] as number)).slice(0, 10).map(([file, s]) => ({ file, seconds: round(s as number, 1) }));
-  let commit = "";
+  let commit: string | undefined;
   try { commit = execFileSync("git", ["rev-parse", "--short=9", "HEAD"], { cwd: REPO, encoding: "utf8" }).trim(); } catch { /* not a checkout */ }
-  const run = { atMs: Date.now(), commit, since, through, windowDays: windowDays.map(d => d.day), billing: billing !== null,
+  const run = { atMs: Date.now(), ...(commit ? { commit } : {}), since, through, windowDays: windowDays.map(d => d.day), billing: billing !== null,
     opportunities: opps.map(o => ({ title: o.title, basis: o.basis, perWeek: o.perWeek, sharePct: o.sharePct })),
     regressions: verdicts.filter(v => v.status === "regressed").map(v => v.label), slowestTestsNow: slowestNow };
   const series = mergeSeries(existsSync(SERIES) ? readJson(SERIES) : null, days, waves, notes, run);

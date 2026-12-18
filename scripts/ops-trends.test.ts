@@ -131,6 +131,15 @@ describe("ops trends", () => {
     expect(input.tests.map(t => t.file)).toEqual(["src/a.test.ts"]);
   });
 
+  it("allows seven consecutive digits in commit hashes only", () => {
+    expect(() => assertPublic({ runs: [{ commit: "7f9681276" }] }, clean)).not.toThrow();
+    expect(() => assertPublic({ gaps: ["7f9681276"] }, clean)).toThrow();
+  });
+
+  it("rejects ordinary text in a commit field even when it passes clean()", () => {
+    expect(() => assertPublic({ runs: [{ commit: "main" }] }, clean)).toThrow("Invalid commit hash");
+  });
+
   it("keeps older days, replaces recomputed ones, appends the run and draws every panel", () => {
     const days = computeDays(input, "2026-12-16", "2026-12-17");
     const prev = mergeSeries(null, [{ ...days[0], day: "2026-12-10" } as Day, days[1]], [], [], { atMs: 1 });

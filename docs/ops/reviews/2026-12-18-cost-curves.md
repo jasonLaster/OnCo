@@ -339,3 +339,24 @@ the reader to the wrong claims. Sent to the owner of the claim-search action.
 
 **Biggest open opportunity:** unchanged, the reasoning evaluation's graph copies, waiting on the owner. No new
 threads were launched; the claim-index thread waits for the 08:00 UTC Modal reset before its one targeted test.
+
+## Delta, 18 December 08:40 UTC
+
+| Curve | 05:40 run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no new full day; $0.11 spent today at 08:06 UTC | flat |
+| Full-suite runs | 0 | 0 | at target |
+| `--check` regressions | 4 | the same 4, same values | no new billing rows since 17 Dec |
+| Uncached input tokens per verified result, Codex pools | 1,911 (3-day, before routing) | median 1,339 over six pools in Waves 81 to 83 (375 to 2,644) | down 30% |
+| The same, Claude Fable comparison pools | 2,162 and 5,520 (Wave 80) | 7,650 (pool 454) and 22,382 (pool 457) | up |
+| Supplement-only quotations, pool 453 | 185 of 257 unchecked | all 186 checked in the Wave 81 audit (`a4907b61e`), all match | closed |
+| Open ops feedback | 3 open, 3 in progress | 2 open, 3 in progress | down |
+
+**Routing settled the token curve, not the prompt order.** Putting the shared instructions first (`b44586be1`) left
+the Wave 80 median at 2,158. Making Codex the default pool model from Wave 81 brought the Codex pools' median to
+1,339 uncached tokens per verified result, while each Fable comparison pool read 12 to 13 million input tokens for
+11 to 30 results. The feedback item is closed with that effect, and the queue manager was told the comparison has
+been made.
+
+**Biggest open opportunity:** unchanged, failed-job dollars (28.8% of the week) and the reasoning evaluation's graph
+copies behind them, which wait on the owner's choice. No new threads were launched.

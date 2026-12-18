@@ -294,3 +294,4 @@ import { pool466 } from "./ingestion-backfill-pool466-bwel-2026-12"; ingestionPo
 import { pool467 } from "./ingestion-backfill-pool467-trials-2026-12"; ingestionPools.push(pool467);
 import { pool468 } from "./ingestion-backfill-pool468-trials-2026-12"; ingestionPools.push(pool468);
 import { pool469 } from "./ingestion-backfill-pool469-trial-reports-2026-12"; ingestionPools.push(pool469);
+import { pool473 } from "./ingestion-backfill-pool473-gastric-breast-2026-12"; ingestionPools.push(pool473);

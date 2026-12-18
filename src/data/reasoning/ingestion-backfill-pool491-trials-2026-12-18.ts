@@ -1,5 +1,5 @@
 import batch from "../paper-results-fulltext-pool491-trials-2026-12-18.json";
-import { DEFAULT_RULES, definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
 
 const additions = {
   "soft-tissue-sarcoma": {
@@ -100,7 +100,7 @@ export const pool491 = definePool({
     kind: (r, c) => {
       if (r.endpointType === "safety") return "safety";
       if (c.limit === limits.marker) return "prognosis";
-      return c.limit === limits.conduct ? "rate" : "effect";
+      return r.subgroup || c.limit === limits.clearance || c.limit === limits.conduct ? "rate" : "effect";
     },
     inference: (r, c) => {
       if (c.limit === limits.marker) return "prognostic-association";
@@ -108,11 +108,6 @@ export const pool491 = definePool({
       if (r.endpointType === "safety" || c.limit === limits.conduct) return "rate-description";
       if (c.limit === limits.clearance) return "surrogate";
       return r.subgroup ? "randomized-subgroup" : "randomized-comparison";
-    },
-    applicability: (r, c) => {
-      const notes = DEFAULT_RULES.applicability(r, c);
-      if (c.limit === limits.selected) notes.confounded = c.limit;
-      return notes;
     },
   },
   readings: [
@@ -132,7 +127,7 @@ export const pool491 = definePool({
     ["42044466-mrd-interaction", "liso", "event-free-survival", "marker", "In TRANSFORM for second-line large B-cell lymphoma, the association of residual disease in blood with event-free survival did not clearly differ between lisocabtagene maraleucel and standard care (interaction hazard ratio 2.28, p = 0.21)."],
     ["42044466-efs", "transplant", "event-free-survival", "selected", "In TRANSFORM for second-line large B-cell lymphoma, among people with undetectable tumour DNA on day 126, the hazard ratio for event-free survival was 3.9 (95% confidence interval 1.4 to 10.6) after transplant versus lisocabtagene maraleucel."],
     ["42044466-pfs", "transplant", "progression-free-survival", "selected", "In TRANSFORM for second-line large B-cell lymphoma, among people with undetectable tumour DNA on day 126, the hazard ratio for progression-free survival was 4.6 (95% confidence interval 1.6 to 13.2) after transplant versus lisocabtagene maraleucel."],
-    ["42044466-cr-efs", "transplant", "event-free-survival", "selected", "In TRANSFORM for second-line large B-cell lymphoma, among people with undetectable tumour DNA and complete scan response on day 126, the hazard ratio for event-free survival was 6.7 (95% confidence interval 2.1 to 21.2) after transplant versus lisocabtagene maraleucel."],
+    ["42044466-cr-efs", "transplant", "event-free-survival", "selected", "In TRANSFORM for second-line large B-cell lymphoma, among people with undetectable tumour DNA and complete scan response on day 126, the hazard ratio for event-free survival measured from treatment initiation was 6.7 (95% confidence interval 2.1 to 21.2) after transplant versus lisocabtagene maraleucel."],
     ["42047965-jp-os", "jp", "overall-survival", "japan", "In the Japanese subgroup of KEYNOTE-590 for untreated advanced oesophageal cancer, the hazard ratio for overall survival was 0.65 (95% confidence interval 0.45 to 0.94) with pembrolizumab plus chemotherapy versus placebo plus chemotherapy."],
     ["42047965-jp-os-median", "jp", "overall-survival", "japan", "In the Japanese subgroup of KEYNOTE-590 for untreated advanced oesophageal cancer, median overall survival was 17.7 months with pembrolizumab plus chemotherapy (95% confidence interval 13.9 to 28.5) and 11.7 months with placebo plus chemotherapy (95% confidence interval 9.5 to 19)."],
     ["42047965-jp-os-60", "jp", "overall-survival", "japan", "In the Japanese subgroup of KEYNOTE-590 for untreated advanced oesophageal cancer, estimated overall survival at 60 months was 24% versus 8.5% with pembrolizumab plus chemotherapy versus placebo plus chemotherapy among 141 participants."],

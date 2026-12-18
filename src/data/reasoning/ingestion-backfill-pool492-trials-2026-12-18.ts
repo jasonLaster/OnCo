@@ -202,7 +202,7 @@ export const pool492 = definePool({
   pool: 492, results: batch, additions, designs, limits, readings,
   rules: {
     inference: r => r.endpointType === "safety" ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
-    kind: r => r.endpointType === "safety" ? "safety" : "effect",
+    kind: r => r.endpointType === "safety" ? "safety" : r.subgroup || r.kind === "interaction-test" ? "rate" : "effect",
     uncontrolled: {
       when: r => r.groupBasis === "measured-characteristic",
       note: "These are rates within one treatment arm.",

@@ -44,10 +44,11 @@
       "canonical": "adverse-event-term",
       "evidence": "This is in line with our findings of local skin reactions in MISTRAL: although 66% of patients in the mistletoe arm and just 1% of patients in the placebo arm experienced any local reaction (that in theory might have affected patients’ and clinicians belief on randomization to mistletoe extract or placebo), this did however not seem to have affected how participants precepted or reported their quality of life in this trial."
     },
-    "Severe events attributed to study drug": {
-      "decision": "unsure",
+    "Severe adverse events attributed to study drug": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
       "evidence": "Regarding safety data (for details see 21 ), event rates by time in study and severity of adverse events and serious adverse events were comparable in both treatment arms (46% of patients in the mistletoe and 45% in the placebo arm reported at least one adverse or serious adverse event). Two severe adverse events (one urticaria, one pseudo allergic reaction) were both assessed as related to the study drug (one of them leading to discontinuation of the study, Figure 1).",
-      "note": "The authors count two different severe reactions together. The label checker treats this as one named event, but the report gives an event count across both types without a patient denominator."
+      "note": "The authors counted two severe adverse events across two types of reaction. They did not give a patient denominator."
     }
   }
 }

@@ -104,9 +104,10 @@ const limits = {
 export const pool493 = definePool({
   pool: 493, results: batch, additions, designs, limits,
   rules: {
-    kind: (r, c) => r.endpointType === "safety" ? "safety" : c.limit === "selected" ? "rate" : "effect",
-    inference: (r, c) => r.endpointType === "safety" ? "rate-description" : c.limit === "selected" ? "single-arm" : c.limit === "high" ? "randomized-subgroup" : "randomized-comparison",
-    uncontrolled: { when: (_, c) => c.limit === "selected", note: "There was no concurrent control group after crossover." },
+    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "single-group" || r.subgroup ? "rate" : "effect",
+    inference: r => r.groupBasis === "single-group" ? "single-arm" : r.endpointType === "safety" ? "rate-description"
+      : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
+    uncontrolled: { when: r => r.groupBasis === "single-group", note: "There was no concurrent control group after crossover." },
   },
   readings: [
     ["42129521-doublet-pfs", "doublet", "progression-free-survival", "primary", "In the Peters trial for unresectable stage III lung cancer, nivolumab during chemoradiotherapy followed by nivolumab plus ipilimumab versus chemoradiotherapy followed by durvalumab gave a hazard ratio for progression or death of 0.95 (96% confidence interval 0.77 to 1.19). The interval crosses no effect."],

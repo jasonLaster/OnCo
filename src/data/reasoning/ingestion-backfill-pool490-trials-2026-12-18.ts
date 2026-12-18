@@ -83,12 +83,18 @@ const limits = {
 export const pool490 = definePool({
   pool: 490, prefix: "p490-", results: batch, additions, designs, limits,
   rules: {
+    kind: r => r.endpointType === "safety" ? "safety"
+      : r.subgroup || r.analysisSet === "per-protocol" ? "rate" : "effect",
     inference: (r, c) => r.endpointType === "safety" ? "rate-description"
       : c.design.slice === "aml-mds-treatment" || r.analysisSet === "per-protocol" ? "observational-comparison"
       : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
   },
   readings: [
     ["rez-pfs", "lung", "progression-free-survival", "lung", "In REZOR, among people with untreated EGFR-mutated lung cancer and central nervous system metastases, the hazard ratio for progression there or death with rezivertinib versus gefitinib was 0.58 (95% confidence interval 0.34 to 0.99)."],
+    ["rez-median", "lung", "progression-free-survival", "lung", "In REZOR, among people with untreated EGFR-mutated lung cancer and central nervous system metastases, median time to progression there or death was 24.9 months with rezivertinib and 15.2 months with gefitinib."],
+    ["rez-6", "lung", "progression-free-survival", "lung", "In REZOR, among people with untreated EGFR-mutated lung cancer and central nervous system metastases, an estimated 88.9% with rezivertinib and 77.4% with gefitinib were alive without progression there at 6 months."],
+    ["rez-12", "lung", "progression-free-survival", "lung", "In REZOR, among people with untreated EGFR-mutated lung cancer and central nervous system metastases, an estimated 71.7% with rezivertinib and 60.3% with gefitinib were alive without progression there at 12 months."],
+    ["rez-18", "lung", "progression-free-survival", "lung", "In REZOR, among people with untreated EGFR-mutated lung cancer and central nervous system metastases, an estimated 60.4% with rezivertinib and 41.3% with gefitinib were alive without progression there at 18 months."],
     ["rez-orr", "lung", "objective-response", "lung", "In REZOR, central nervous system metastases from untreated EGFR-mutated lung cancer responded in 31 of 81 people on rezivertinib and 20 of 78 on gefitinib."],
     ["rez-meas-orr", "lung", "objective-response", "small", "In REZOR, measurable central nervous system metastases from untreated EGFR-mutated lung cancer responded in 10 of 12 people on rezivertinib and 10 of 13 on gefitinib."],
     ["rez-severe", "lung", "adverse-event", "lung", "In REZOR, among people with EGFR-mutated lung cancer and central nervous system metastases, 39 of 81 on rezivertinib and 29 of 78 on gefitinib had adverse events of grade 3 or worse."],

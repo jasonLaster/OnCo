@@ -102,7 +102,7 @@ export const papersPool495: PaperInput[] = [
     journal: "Blood Advances", authors: "Leiders S, Ufton D, Kaul H, et al.", paperType: "observational", studyRole: "biomarker-substudy",
     trials: ["hd18", "hd21"], cancers: ["hodgkin-lymphoma"],
     tldr: "A small group had high tracer uptake on a scan after two cycles of chemotherapy. Their lymphoma was more likely to progress.",
-    summary: "The researchers rescored scans from two trials. A Deauville score of 5a meant uptake above twice the liver level without new lesions. They measured progression-free survival from the interim scan.",
+    summary: "In a post hoc analysis, the researchers rescored scans from two trials. A Deauville score of 5a meant uptake above twice the liver level without new lesions. They measured progression-free survival from the interim scan.",
     cohorts: [
       { name: "Standard treatment after amendment", from: "HD18", role: "reanalysis", n: 639, description: "Within the larger HD18 cohort, six cycles of escalated BEACOPP" },
       { name: "Intention-to-treat cohort with evaluable scans", from: "HD18", role: "reanalysis", n: 1745 },

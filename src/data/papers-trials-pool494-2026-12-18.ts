@@ -414,7 +414,7 @@ export const papersPool494: PaperInput[] = [
     ],
     "whatItMeans": "The study cannot tell us whether acting on a blood test improves survival. A normal result could miss a later recurrence.",
     "caveats": [
-      "The abstract lists 1,589, 655 and 464 people by subtype. Table 2 lists 1,613, 660 and 467 with paired measurements. The fitted model sizes are unclear.",
+      "The abstract lists 1,589, 655 and 464 people by subtype. Table 2 lists 1,613, 660 and 467 with paired measurements. The fitted model sizes are unclear. The authors describe a six-month landmark analysis without specifying the date from which they counted survival.",
       "The abstract gives nodal stages N0 to N1. The methods include N0 to N3 and Table 1 includes people with N2 and N3 disease.",
       "Predictive values assume a 5% event prevalence. The association with a newly elevated marker varied over time."
     ],

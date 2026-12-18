@@ -109,7 +109,7 @@ const limits = {
 export const pool494 = definePool({
   pool: 494, results: batch, additions, designs, limits,
   rules: {
-    kind: r => r.id.startsWith("42360727-") ? "prognosis" : r.endpointType === "safety" ? "safety" : "effect",
+    kind: r => r.id.startsWith("42360727-") ? "prognosis" : r.endpointType === "safety" ? "safety" : r.subgroup ? "rate" : "effect",
     inference: r => r.id.startsWith("42360727-") ? "prognostic-association" : r.endpointType === "safety" ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
   },
   readings: [

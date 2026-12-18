@@ -92,6 +92,7 @@ export const trialSubgroupPapers: PaperInput[] = [
     whatItMeans: "These estimates describe the participants in Japan. They cannot establish that the size of the benefit differs between countries.",
     caveats: [
       "The authors describe the Japanese analysis as post hoc. They set no threshold for statistical significance and made no adjustment for multiple comparisons.",
+      "The report measures follow-up from randomisation. It does not specify when the survival or response duration analyses start.",
       "The published correction gives 749 participants worldwide and revises the safety results. These figures come from the corrected full text.",
     ],
   },

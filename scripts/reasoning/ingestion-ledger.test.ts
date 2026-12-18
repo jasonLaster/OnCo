@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { brief, deal, duplicates, filterCandidates, preflight, openAssignments, report, resultDelta, summarizeRollout,
   spanReceipt, verificationYield, type LedgerEvent } from "./ingestion-ledger";
@@ -49,6 +50,26 @@ describe("ingestion ledger", () => {
   it("deals candidates in order and never gives a pool more than its share", () => {
     expect(deal(["a", "b", "c", "d", "e"], ["p", "q"], 2)).toEqual({ p: ["a", "c"], q: ["b", "d"] });
     expect(deal(["a"], ["p", "q"], 2)).toEqual({ p: ["a"], q: [] });
+  });
+
+  it("shares at least 90% of each rendered brief before the pool block", () => {
+    const template = readFileSync("docs/ingestion/POOL-BRIEF.md", "utf8");
+    const assignments = [
+      { POOL: "444", WAVE: "2026-12-w78", BASE: "44ca43252", PMIDS: "35036074 (PMC8757480), 33533487 (PMC8048810)",
+        BASELINE: "Shared wave baseline: `/tmp/wave-44ca43252.json`." },
+      { POOL: "501", WAVE: "2026-12-w90", BASE: "abcdef123", PMIDS: "11111111 (PMC1111111), 22222222 (PMC2222222)",
+        BASELINE: "No wave baseline supplied. Report the current score only." },
+    ];
+    const prefixes = assignments.map(fill => {
+      const rendered = Buffer.from(brief(template, fill));
+      const start = rendered.indexOf(`Pool ${fill.POOL} (wave ${fill.WAVE})`);
+      expect(start / rendered.length).toBeGreaterThanOrEqual(0.9);
+      const block = rendered.subarray(start).toString();
+      for (const value of Object.values(fill)) expect(block).toContain(value);
+      expect(block).toContain(`scripts/wave-${fill.BASE}.json`);
+      return rendered.subarray(0, start);
+    });
+    expect(prefixes[0].equals(prefixes[1])).toBe(true);
   });
 
   it("fills a brief and leaves an unknown placeholder visible", () => {
@@ -303,7 +324,6 @@ it("names every registered pool that is missing an assign, run or merge event", 
 
 it("has an assign, run and merge event for every pool in the registry", async () => {
   const { POOL_REGISTRY, readLedger, unrecordedPools } = await import("./ingestion-ledger");
-  const { readFileSync } = await import("node:fs");
   // A wave briefed or merged without the ledger fails here. Record it (record and merge, or plan/record/merge
   // with --reconstructed --at for a wave already merged) rather than editing this test.
   expect(unrecordedPools(readFileSync(POOL_REGISTRY, "utf8"), readLedger())).toEqual([]);

@@ -459,7 +459,12 @@ An assignment records the XML SHA-256 and counts of tables and listed supplement
 Use a single coordinator to assign unique pools and replace workers only when a slot opens.
 
 The pool brief is short on purpose because whatever a worker prints is re-sent
-on every later step. In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
+on every later step. Send the brief without the planner’s `===== POOL … =====` separator.
+The instructions come first so providers can cache the same prefix across pools. Only the final block
+varies by pool, wave, base commit, papers and baseline. `briefHash` identifies the template before substitution,
+so `report` keeps different versions separate.
+
+In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
 input tokens, 98.7 per cent of them cached, with peak context near the 258,000-token window, 455,000 input tokens per
 result, and 5.5 per cent of commands failing; six PMIDs went to more than one pool. Those are the numbers to beat.
 Compare each wave's `report` medians with the last wave on the same provider before changing the process again: `report`

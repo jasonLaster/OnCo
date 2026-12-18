@@ -187,7 +187,10 @@ export type TokenRow = {
   revision: string; day: string; provider: string; model: string; uncached: number; cacheRead: number; output: number;
   verifiedResults: number; pool?: string;
 };
-export type LedgerExtra = { minutes: number; commands: number; failedCommands: number };
+// verifiedKnown: the run recorded verification. Runs rebuilt after the fact (reconstructed) carry usage but claim no
+// verified results, so they count towards token totals and never towards a per-verified-result ratio.
+export type LedgerExtra = { minutes: number; commands: number; failedCommands: number; verifiedKnown: boolean; reconstructed: boolean };
+const NO_EXTRA: LedgerExtra = { minutes: 0, commands: 0, failedCommands: 0, verifiedKnown: false, reconstructed: false };
 
 /** Ledger facts tokenRows does not carry, keyed by the same revision hash (pool, kind, branch, commit). */
 export function readLedger(path: string) {
@@ -205,7 +208,8 @@ export function readLedger(path: string) {
     if (e.event === "run" && e.usage) {
       // JSON of an array of strings is what mirror.ts encode() produces for it.
       const revision = createHash("sha256").update(JSON.stringify([e.pool, e.kind ?? "pool", e.branch, e.commit])).digest("hex");
-      extras.set(revision, { minutes: Number(e.usage.minutes) || 0, commands: Number(e.usage.commands) || 0, failedCommands: Number(e.usage.failedCommands) || 0 });
+      extras.set(revision, { minutes: Number(e.usage.minutes) || 0, commands: Number(e.usage.commands) || 0,
+        failedCommands: Number(e.usage.failedCommands) || 0, verifiedKnown: Boolean(e.verification), reconstructed: Boolean(e.reconstructed) });
     }
   }
   return { extras, waveOfPool, assigned, merged };
@@ -215,13 +219,14 @@ export function readLedger(path: string) {
 
 function tokenFigures(rows: (TokenRow & LedgerExtra)[]) {
   if (!rows.length) return null;
-  const verified = sum(rows.map(r => r.verifiedResults));
-  const per = (k: "uncached" | "cacheRead" | "output") => (verified ? Math.round(sum(rows.map(r => r[k])) / verified) : null);
+  const known = rows.filter(r => r.verifiedKnown);
+  const verified = sum(known.map(r => r.verifiedResults));
+  const per = (k: "uncached" | "cacheRead" | "output") => (verified ? Math.round(sum(known.map(r => r[k])) / verified) : null);
   const pools = new Set(rows.map(r => r.pool).filter(Boolean)).size;
   const commands = sum(rows.map(r => r.commands)), failed = sum(rows.map(r => r.failedCommands));
   const minutes = sum(rows.map(r => r.minutes));
   return {
-    runs: rows.length, pools, verified, uncached: sum(rows.map(r => r.uncached)), cacheRead: sum(rows.map(r => r.cacheRead)),
+    runs: rows.length, reconstructedRuns: rows.filter(r => r.reconstructed).length, pools, verified: known.length ? verified : null, uncached: sum(rows.map(r => r.uncached)), cacheRead: sum(rows.map(r => r.cacheRead)),
     output: sum(rows.map(r => r.output)), uncachedPerVerified: per("uncached"), cacheReadPerVerified: per("cacheRead"),
     outputPerVerified: per("output"), commands, failedCommandPct: pct(failed, commands), minutes: round(minutes, 1),
     minutesPerPool: pools ? round(minutes / pools, 1) : null,
@@ -236,7 +241,7 @@ function byModel(rows: (TokenRow & LedgerExtra)[]) {
   }
   return [...groups.values()].map(g => {
     const f = tokenFigures(g)!;
-    return { provider: g[0].provider, model: g[0].model, runs: f.runs, verified: f.verified, uncachedPerVerified: f.uncachedPerVerified,
+    return { provider: g[0].provider, model: g[0].model, runs: f.runs, reconstructedRuns: f.reconstructedRuns, verified: f.verified ?? 0, uncachedPerVerified: f.uncachedPerVerified,
       cacheReadPerVerified: f.cacheReadPerVerified, outputPerVerified: f.outputPerVerified, failedCommandPct: f.failedCommandPct,
       minutesPerPool: f.minutesPerPool };
   }).sort((a, b) => b.runs - a.runs);
@@ -287,7 +292,7 @@ export type Inputs = {
 
 export function computeDays(input: Inputs, since: string, through: string) {
   const days = [];
-  const joined = input.tokens.map(t => ({ ...t, ...(input.ledger.extras.get(t.revision) ?? { minutes: 0, commands: 0, failedCommands: 0 }) }));
+  const joined = input.tokens.map(t => ({ ...t, ...(input.ledger.extras.get(t.revision) ?? NO_EXTRA) }));
   for (let ms = Date.parse(since); dayOf(ms) <= through; ms += DAY_MS) {
     const day = dayOf(ms);
     const jobs = input.modal.jobs.filter(j => j.day === day);
@@ -329,7 +334,7 @@ export function computeWaves(input: Inputs) {
   }
   for (const t of input.tokens) {
     const id = t.pool && waveOfPool.get(t.pool);
-    if (id) { const s = slot(id); s.tokens.push({ ...t, ...(extras.get(t.revision) ?? { minutes: 0, commands: 0, failedCommands: 0 }) }); s.pools.add(t.pool!); }
+    if (id) { const s = slot(id); s.tokens.push({ ...t, ...(extras.get(t.revision) ?? NO_EXTRA) }); s.pools.add(t.pool!); }
   }
   return [...byWave].map(([wave, g]) => {
     const poolPath = new Map<string, number>();
@@ -349,11 +354,12 @@ export function computeWaves(input: Inputs) {
       modalSpanMin: g.jobs.length ? round((Math.max(...g.jobs.map(j => j.endMs)) - Math.min(...g.jobs.map(j => j.startMs))) / 60000, 1) : null,
       assignToMergeMin: ledgerPools.length
         ? round((Math.max(...ledgerPools.map(p => merged.get(p)!)) - Math.min(...ledgerPools.map(p => assigned.get(p)!))) / 60000, 1) : null,
-      ledgerRuns: t?.runs ?? 0, verified: t?.verified ?? null, uncachedPerVerified: t?.uncachedPerVerified ?? null,
+      ledgerRuns: t?.runs ?? 0, reconstructedRuns: t?.reconstructedRuns ?? 0, verified: t?.verified ?? null, uncachedPerVerified: t?.uncachedPerVerified ?? null,
       cacheReadPerVerified: t?.cacheReadPerVerified ?? null, outputPerVerified: t?.outputPerVerified ?? null,
       failedCommandPct: t?.failedCommandPct ?? null, minutesPerPool: t?.minutesPerPool ?? null,
       poolPaths: pools.map(p => ({ pool: p, modalMin: poolPath.has(p) ? round(poolPath.get(p)! / 60, 1) : null, interrupted: interrupted.has(p),
-        agentMin: g.tokens.some(x => x.pool === p) ? round(sum(g.tokens.filter(x => x.pool === p).map(x => x.minutes)), 1) : null })),
+        agentMin: g.tokens.some(x => x.pool === p) ? round(sum(g.tokens.filter(x => x.pool === p).map(x => x.minutes)), 1) : null,
+        reconstructed: g.tokens.some(x => x.pool === p && x.reconstructed) })),
     };
   }).sort((a, b) => waveNumber(a.wave) - waveNumber(b.wave) || a.wave.localeCompare(b.wave));
 }
@@ -375,6 +381,8 @@ export function gaps(days: Day[], waves: Wave[]) {
   }
   const unledgered = waves.flatMap(w => w.poolPaths.filter(p => (p.modalMin !== null || p.interrupted) && p.agentMin === null).map(p => Number(p.pool)))
     .sort((a, b) => a - b);
+  const rebuilt = waves.flatMap(w => w.poolPaths.filter(p => p.reconstructed).map(p => Number(p.pool))).sort((a, b) => a - b);
+  if (rebuilt.length) notes.push(`Pools ${ranges(rebuilt)} have ledger runs rebuilt after the fact, so their tokens count but they claim no verified results`);
   if (unledgered.length) notes.push(`Pools ${ranges(unledgered)} have Modal traces but no ledger run event, so no tokens or verified results`);
   return notes;
 }
@@ -458,13 +466,14 @@ export function opportunities(input: Inputs, window: Day[], n = 5): Opportunity[
     const merged = new Map<string, { verified: number; uncached: number; runs: number }>();
     for (const m of models) {
       const k = `${m.provider} ${m.model}`, cur = merged.get(k) ?? { verified: 0, uncached: 0, runs: 0 };
-      merged.set(k, { verified: cur.verified + m.verified, uncached: cur.uncached + (m.uncachedPerVerified ?? 0) * m.verified, runs: cur.runs + m.runs });
+      merged.set(k, { verified: cur.verified + m.verified, uncached: cur.uncached + (m.uncachedPerVerified ?? 0) * m.verified, runs: cur.runs + m.runs - m.reconstructedRuns });
     }
     const rated = [...merged].filter(([, m]) => m.verified > 0 && m.runs >= 5);
     if (rated.length > 1) {
       const best = Math.min(...rated.map(([, m]) => m.uncached / m.verified));
       const saving = sum(rated.map(([, m]) => m.uncached - best * m.verified));
-      const total = sum(window.map(d => (d.tokens?.uncached ?? 0) + (d.tokens?.cacheRead ?? 0) + (d.tokens?.output ?? 0)));
+      // The saving is in uncached input, so its share is of uncached input, not of cache reads that dwarf it.
+      const total = sum(window.map(d => d.tokens?.uncached ?? 0));
       add("Route pools to the setting with the fewest uncached tokens per verified result", "tokens", saving, total,
         `${rated.map(([k, m]) => `${k} ${Math.round(m.uncached / m.verified)} per result over ${m.runs} runs`).join(", against ")}. Pools differ, so measure on matched pools first`);
     }
@@ -631,7 +640,7 @@ export function markdown(days: Day[], opps: Opportunity[]) {
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...rows, "",
     "| # | Opportunity | Saving a week | Share | Evidence |", "| --- | --- | ---: | ---: | --- |",
-    ...opps.map((o, i) => `| ${i + 1} | ${o.title} | ${o.basis === "dollars" ? "$" + o.perWeek.toFixed(2) : o.basis === "hours" ? o.perWeek.toFixed(1) + " job hours" : Math.round(o.perWeek).toLocaleString("en-GB") + " tokens"} | ${o.sharePct}% of ${o.basis} | ${o.evidence} |`),
+    ...opps.map((o, i) => `| ${i + 1} | ${o.title} | ${o.basis === "dollars" ? "$" + o.perWeek.toFixed(2) : o.basis === "hours" ? o.perWeek.toFixed(1) + " job hours" : Math.round(o.perWeek).toLocaleString("en-GB") + " uncached tokens"} | ${o.sharePct}% of ${o.basis === "tokens" ? "uncached tokens" : o.basis} | ${o.evidence} |`),
   ].join("\n");
 }
 

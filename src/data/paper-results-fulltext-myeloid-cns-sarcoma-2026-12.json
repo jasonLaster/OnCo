@@ -722,6 +722,287 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
     "text": "Overall, 52% of BAT-treated patients (45/87 patients) had at least one venesection versus 29% (27/93 patients) in the ruxolitinib arm (Data Supplement [Table S7B])."
    }
+  },
+  {
+   "id": "mpn-majic-adjusted",
+   "cohort": "mpn-majic-pv-itt",
+   "population": "MAJIC-PV modified intention-to-treat population with high-risk polycythaemia vera resistant to or intolerant of hydroxycarbamide",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "surrogate",
+   "analysisSet": "modified-intention-to-treat",
+   "endpoint": "Complete response within 12 months, multivariable analysis",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Ruxolitinib",
+   "referenceGroup": "Best available therapy",
+   "estimate": 2.03,
+   "confidenceInterval": {
+    "lower": 1.09,
+    "upper": 3.78,
+    "levelPercent": 90
+   },
+   "hypothesisTest": {
+    "pValue": 0.06,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
+    "location": "Results",
+    "text": "A multivariable logistic regression model (Data Supplement [Table S6B]) was fitted, including treatment arm, sex, and the following baseline characteristics: hemoglobin at baseline, the number of previous therapies, history of thrombosis, resistance or intolerance to hydroxycarbamide, and splenomegaly. This resulted in an OR of 2.03 (90% CI, 1.09 to 3.78; P = .06)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Primary outcome was complete response (CR) rate within 12 months by European LeukemiaNet (ELN) criteria: hematocrit <45% without venesection for 3 months; platelets ≤400 × 109/L; WBC count ≤10 × 109/L, and normal spleen size."
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Treatment arm",
+     "Sex",
+     "Baseline haemoglobin",
+     "Number of previous therapies",
+     "History of thrombosis",
+     "Resistance or intolerance to hydroxycarbamide",
+     "Splenomegaly"
+    ]
+   }
+  },
+  {
+   "id": "mpn-majic-thrombosis",
+   "cohort": "mpn-majic-pv-itt",
+   "population": "MAJIC-PV modified intention-to-treat population with high-risk polycythaemia vera resistant to or intolerant of hydroxycarbamide",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "clinical",
+   "analysisSet": "modified-intention-to-treat",
+   "endpoint": "Thromboembolic event-free survival",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "group": "Ruxolitinib",
+   "referenceGroup": "Best available therapy",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 1,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
+    "location": "Results",
+    "text": "Thromboembolic event-free, but not hemorrhage-free, survival was significantly improved with ruxolitinib (hazard ratio [HR], 0.56; 95% CI, 0.32 to 1.00; P = .05; Data Supplement [Figs S4A and S4B); time to the first thrombotic event within the first 3 years on trial significantly correlated with the average number of venesections (per year; sub-distribution HR, 1.20; 95% CI, 1.08 to 1.33; P < .001), after controlling for sex and treatment."
+   },
+   "context": {
+    "location": "Methods; Results",
+    "text": "P < .10 was considered significant for primary outcome and P < .05 (two-sided test) for other analyses. With the exception of analyses relating to molecular response at the last time point, time-to-event outcomes were analyzed using Kaplan-Meier survival analyses and Cox proportional hazards modeling adjusted for sex and treatment, where appropriate. … One hundred ninety patients were recruited between August 2012 and August 2016, with 180 eligible for the mITT analysis (93 and 87 patients in the ruxolitinib and BAT arms, respectively; Fig 1),"
+   },
+   "nAnalysed": 180
+  },
+  {
+   "id": "mpn-majic-symptoms",
+   "cohort": "p167-majic-symptoms-group",
+   "population": "MAJIC-PV participants with baseline and follow-up symptom scores",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "patient-reported",
+   "analysisSet": "evaluable",
+   "endpoint": "Reduction of at least 50% in total symptom score",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ruxolitinib",
+     "percent": 61,
+     "numerator": 36,
+     "denominator": 59
+    },
+    {
+     "group": "Best available therapy",
+     "percent": 30,
+     "numerator": 17,
+     "denominator": 56
+    }
+   ],
+   "assessment": "At any follow-up assessment",
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "nAnalysed": 115,
+   "subgroup": {
+    "definition": "Baseline and at least one later symptom score available",
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
+    "location": "Results",
+    "text": "Of the 115 patients with MPN-SAF TSS scores at baseline and at least one additional time point, 17/56 (30%) BAT and 36/59 (61%) ruxolitinib patients had TSS reduction of 50% or greater in at least one time point (P = .001)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Overall, 147 patients (76 ruxolitinib and 71 BAT) completed at least baseline symptom assessment and 39 patients completed 60 months (Data Supplement [Table S10])."
+   }
+  },
+  {
+   "id": "mpn-majic-year",
+   "cohort": "p167-majic-year-group",
+   "population": "MAJIC-PV participants with evaluable serial JAK2V617F measurements",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "biomarker",
+   "analysisSet": "evaluable",
+   "endpoint": "Reduction of more than 50% in JAK2V617F variant allele fraction",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ruxolitinib",
+     "percent": 14,
+     "numerator": 9,
+     "denominator": 63
+    },
+    {
+     "group": "Best available therapy",
+     "percent": 18,
+     "numerator": 9,
+     "denominator": 50
+    }
+   ],
+   "assessment": "At 12 months",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Serial JAK2V617F measurements available without crossover",
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
+    "location": "Results",
+    "text": "A >25% reduction in VAF at 12 months was observed in 32% (20 of 63) and 30% (15 of 50) for ruxolitinib and BAT, whereas >50% VAF reduction at 12 months was only observed in 14% (9 of 63) and 18% (9 of 50) patients, respectively (Data Supplement [Fig S5A])."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Longitudinal quantification of JAK2V617F was undertaken in 127/190 patients (70 ruxolitinib and 57 BAT), after excluding 63 patients: lack of samples (n = 8), no serial samples (n = 47), treatment arm crossover (n = 4), JAK2V617F negativity (n = 3), and nonreproducible <0.5% VAF at baseline (n = 1)."
+   }
+  },
+  {
+   "id": "mpn-majic-last",
+   "cohort": "p167-majic-last-group",
+   "population": "MAJIC-PV participants with evaluable serial JAK2V617F measurements",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "biomarker",
+   "analysisSet": "evaluable",
+   "endpoint": "Reduction of more than 50% in JAK2V617F variant allele fraction",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ruxolitinib",
+     "percent": 56,
+     "numerator": 39,
+     "denominator": 70
+    },
+    {
+     "group": "Best available therapy",
+     "percent": 25,
+     "numerator": 14,
+     "denominator": 57
+    }
+   ],
+   "assessment": "At last available assessment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Serial JAK2V617F measurements available without crossover",
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
+    "location": "Results",
+    "text": "By the final time point available, both more frequent and larger reductions in JAK2V617F VAF were observed with ruxolitinib (Fig 3A; Data Supplement [Fig S5B and S5C]), with >50% reduction observed in 56% (39 of 70, median FU 48 months) and 25% (14 of 57, median FU 36 months) of ruxolitinib and BAT, respectively (P < .001)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Longitudinal quantification of JAK2V617F was undertaken in 127/190 patients (70 ruxolitinib and 57 BAT), after excluding 63 patients: lack of samples (n = 8), no serial samples (n = 47), treatment arm crossover (n = 4), JAK2V617F negativity (n = 3), and nonreproducible <0.5% VAF at baseline (n = 1)."
+   }
+  },
+  {
+   "id": "mpn-majic-skin",
+   "cohort": "mpn-majic-pv-safety",
+   "population": "MAJIC-PV participants who started treatment",
+   "groupBasis": "received-treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "endpoint": "Squamous cell skin cancers",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Ruxolitinib",
+     "events": 11
+    },
+    {
+     "group": "Best available therapy",
+     "events": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
+    "location": "Results",
+    "text": "Adverse events are summarized in the Data Supplement (Tables S11A and S11B). Infections, GI disorders, and vascular disorders were most frequent. Overall, infections were more common for ruxolitinib-treated patients, in particular, respiratory, genitourinary, and cutaneous herpes zoster (27 v 12 grade 3/4 events in ruxolitinib and BAT, respectively). There were no infection-related deaths or atypical infections. Concerning malignancy, squamous cell skin cancer was reported more commonly in ruxolitinib-treated patients (11 v 0 events in ruxolitinib and BAT, respectively)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "A safety population (any patient starting treatment) was used to assess toxicity profile of treatments."
+   }
+  },
+  {
+   "id": "mpn-majic-drivers",
+   "cohort": "p167-majic-sequenced",
+   "population": "MAJIC-PV participants with baseline gene sequencing and time-to-event data",
+   "groupBasis": "measured-characteristic",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "endpoint": "Event-free survival",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "not-stated",
+   "analysis": "exploratory",
+   "group": "At least two driver mutations",
+   "referenceGroup": "One driver mutation",
+   "estimate": 1.92,
+   "confidenceInterval": {
+    "lower": 1.16,
+    "upper": 3.19,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "nAnalysed": 167,
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10306428/",
+    "location": "Results",
+    "text": "Individuals with gene panel sequencing and time-to-event data were dichotomized into single versus ≥2 driver mutations. Survival analysis demonstrated impaired EFS in patients with additional driver mutations (treatment, age- and sex-adjusted HR, 1.92; 95% CI, 1.16 to 3.19; n = 167; P = .01; Fig 3E)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Baseline samples underwent targeted sequencing for somatic mutations in 35 myeloid cancer–associated genes (Data Supplement)."
+   }
   }
  ],
  "40065169": [

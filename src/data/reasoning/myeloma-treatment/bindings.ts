@@ -45,7 +45,7 @@ export const bindings: ResultBindingInput[] = [
   ...bind(isa, pfs, "mm-imroz-pfs-hr", "mm-imroz-pfs-60m"),
   ...bind(isa, "mrd-negative-complete-response", "mm-imroz-mrd-cr"),
   ...bind(isa, ae, "mm-imroz-sae"),
-  ...bind(maia, pfs, "mm-maia-pfs-first", "mm-maia-pfs-updated", "mm-maia-pfs-median"),
+  ...bind(maia, pfs, "mm-maia-pfs-first", "mm-maia-pfs-updated", "mm-maia-pfs-median", "p174-maia-pfs-60m", "p174-maia-age"),
   ...bind(maia, os, "mm-maia-os-hr", "mm-maia-os-60m", "mm-maia-os-final", "mm-maia-os-median", "mm-maia-os-7y"),
   ...bind(maia, ae, "mm-maia-infection"),
   ...bind(cep, pfs, "mm-cepheus-pfs-hr"),

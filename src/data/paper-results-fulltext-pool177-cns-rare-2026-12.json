@@ -846,6 +846,36 @@
         "location": "Patients and methods, Neurocognitive Function and Quality of Life",
         "text": "In addition to the formal neurocognitive testing performed in patients who agreed to participate, the overall population of patients was evaluated for the development of neurotoxicity as deemed by the local investigators in routine clinical assessments. Specific consent was not necessary for this evaluation and all patients were included. To account for the competing risk of death, the cumulative incidence method and the Gray’s test were used to analyze time to neurotoxicity."
       }
+    },
+    {
+      "id": "p177-rtog-age",
+      "kind": "effect-modification-claim",
+      "cohort": "p177-rtog",
+      "population": "Eligible participants with newly diagnosed primary CNS lymphoma in RTOG 1114",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "contrast": "R-MPV-A with low-dose whole-brain radiotherapy versus R-MPV-A alone",
+      "modifier": "Age",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Older adults",
+        "Younger adults"
+      ],
+      "claim": "differs",
+      "support": "statement-only",
+      "numbersIn": "Figure 4",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12904153/",
+        "location": "Discussion",
+        "text": "It is also noteworthy that the benefits of LD-WBRT appeared more pronounced in the elderly population, which typically experiences a high rate of relapse and that, unlike younger patients, cannot be easily salvaged, as suggested by the PFS and OS curves in our study (Figure 4)21–25. However, our study was not designed to investigate this subgroup of patients, nor to detect statistically significant differences in OS, which remains confounded by potentially efficacious salvage treatments."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "Stratification was performed utilizing the MSKCC-RPA class and not age per se, which resulted in older patients enrolled in the ChemoRT arm (median age of 66 vs 60 in the Chemo arm, p=0.31)."
+      }
     }
   ]
 }

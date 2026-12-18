@@ -44,6 +44,8 @@ type Design = keyof typeof designs;
 type Limit = keyof typeof limits;
 
 const readings: PoolReading<Design, Limit>[] = [
+  ["pv-lymph", "rux", "adverse-event", "laboratory",
+    "In RESPONSE for polycythaemia vera after hydroxyurea, grade 3 lymphopenia occurred in 15.5% with ruxolitinib and 16.2% with standard therapy."],
   ["rux-durable-48w", "rux", "objective-response", "durable",
     "A primary response at week 32 that was still present at week 48 was seen in 21 of 110 patients given ruxolitinib and 1 of 112 given standard therapy."],
   ["rux-by-hydroxyurea", "ruxAlone", "objective-response", "byReason",
@@ -90,6 +92,7 @@ const readings: PoolReading<Design, Limit>[] = [
 
 const additions: Record<string, SliceAddition> = {
   "mpn-treatment": { bindings: [], claims: [], defeaters: [], cohorts: [
+    { id: "p171-pv-cross", n: 96, containedIn: "mpn-response-itt", description: "RESPONSE participants who switched from standard treatment to ruxolitinib by the initial cutoff." },
     { id: "p190-response-treated", trial: "response", n: 221, containedIn: "mpn-response-itt",
       description: "RESPONSE participants who received study treatment; one assigned to standard therapy withdrew consent first." },
   ] },

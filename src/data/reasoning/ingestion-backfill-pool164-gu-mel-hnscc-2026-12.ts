@@ -30,6 +30,9 @@ const additions: Record<string, SliceAddition> = {
       { id: "p164-hn-evaluable", trial: "checkmate-141", containedIn: "hn-cm141", n: 260,
         description: "CheckMate 141 participants with evaluable tumour PD-L1 expression.",
         overlapsWith: ["hn-cm141-pdl1-pos", "hn-cm141-pdl1-neg"] },
+      { id: "p171-hn-p16", containedIn: "hn-cm141", n: 178, description: "Participants with reported p16 status.", overlapsWith: ["p164-hn-evaluable"] },
+      { id: "p171-hn-p16-pos", containedIn: "p171-hn-p16", description: "Participants with p16-positive tumours." },
+      { id: "p171-hn-p16-neg", containedIn: "p171-hn-p16", description: "Participants with p16-negative tumours." },
       { id: "p164-hn-treated", trial: "checkmate-141", containedIn: "hn-cm141", n: 347,
         description: "CheckMate 141 participants who received at least one dose of assigned therapy.",
         overlapsWith: ["p164-hn-evaluable", "hn-cm141-pdl1-pos", "hn-cm141-pdl1-neg"] },
@@ -70,6 +73,24 @@ const early = "This interim analysis had short follow-up. A delay in recurrence 
 const outside = "This secondary endpoint excludes recurrences confined to the urothelial tract. A difference here cannot establish a benefit in overall survival.";
 const supportive = "This later analysis includes additional events in the original progression cohort. The same participants contributed to the primary analysis.";
 const readings: Record<string, [Endpoint, string, string]> = {
+  "p164-getug-salvage": ["treatment-received",
+    "In GETUG-13 for poor-risk germ cell cancer after an unfavourable marker decline, 6 of 105 patients assigned dose-dense chemotherapy and 16 of 98 assigned continued BEP needed high-dose salvage chemotherapy with stem cell rescue.",
+    "This records subsequent treatment and cannot establish how much it contributed to survival."],
+  "p164-getug-last": ["adverse-event",
+    "In GETUG-13 for poor-risk germ cell cancer after an unfavourable marker decline, toxicity prevented the last cycle for 6% on dose-dense chemotherapy and 1% on continued BEP.",
+    "Missing the last cycle captures only one consequence of toxicity."],
+  "p164-cm141-p16": [os,
+    "In CheckMate 141 for recurrent or metastatic head and neck cancer, the survival effect of nivolumab versus standard therapy showed no clear difference by p16 status among 178 participants (interaction P = 0.55).",
+    "This post hoc comparison excluded people without reported p16 status. It had limited power to detect a difference."],
+  "p164-274-dfs-median": [dfs,
+    "At the first CheckMate 274 analysis after surgery for high-risk urothelial cancer, median disease-free survival was 20.8 months with nivolumab and 10.8 months with placebo.",
+    "This was an interim analysis. Later follow-up updates the hazard ratio for the same comparison."],
+  "p164-274-dfs-6m": [dfs,
+    "In CheckMate 274 after surgery for high-risk urothelial cancer, estimated disease-free survival at 6 months was 74.9% with nivolumab and 60.3% with placebo.",
+    "This early time point cannot show how long the difference lasted."],
+  "p164-274-dfs-nac": [dfs,
+    "In CheckMate 274 after surgery for high-risk urothelial cancer, the authors reported that disease-free survival favoured nivolumab over placebo with or without prior neoadjuvant cisplatin.",
+    "The statement gives no interaction test and cannot establish equal effects in the groups."],
   "p164-getug-pfs": [pfs, "After an unfavourable marker decline, the primary hazard ratio for progression or death was 0.66 with dose-dense chemotherapy versus continued BEP.",
     "The paper prints P = 0.05 and a final threshold of 0.048. Rounding prevents a firm conclusion about whether the result crossed that boundary."],
   "p164-getug-os": [os, "In the original report, the hazard ratio for death was 0.78 with dose-dense chemotherapy versus continued BEP.",
@@ -130,6 +151,9 @@ const readings: Record<string, [Endpoint, string, string]> = {
 
 for (const [pmid, rows] of Object.entries(batch)) {
   for (const { id: result, cohort } of rows) {
+    // Keep the early PFS estimate for the update chain. The p16 subgroups
+    // differ in evaluability at follow-up, and first-event deaths are not OS.
+    if (result === "p164-hn-pfs" || result === "p164-getug-deaths" || result.startsWith("p164-hn-p16-")) continue;
     const r = paperResults[pmid].find(row => "id" in row && row.id === result);
     if (!r || !("endpointType" in r)) throw new Error("Missing Pool 164 result " + result);
     const { slice, situation, population, comparatorKind, ...arms } = design(pmid, cohort);
@@ -137,7 +161,7 @@ for (const [pmid, rows] of Object.entries(batch)) {
     const [endpoint, statement, limit] = readings[result];
     const harm = r.endpointType === "safety";
     const applicability: Record<string, string> = {};
-    if (r.analysis === "exploratory") applicability.analysis = limit;
+    if (r.analysis === "exploratory" || r.analysis === "post-hoc") applicability.analysis = limit;
     if (r.maturity?.final === false) applicability.immature = limit;
     if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
       applicability.imprecise = limit;
@@ -147,7 +171,7 @@ for (const [pmid, rows] of Object.entries(batch)) {
     extra.claims.push({
       id, statement, situation, ...arms, outcome: { endpoint, timeOrigin: r.timeOrigin }, kind: harm ? "safety" : "effect",
       evidence: [{ result, direction: "supports", applicability,
-        inference: harm ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison" }],
+        inference: harm ? "rate-description" : r.subgroup || r.kind === "interaction-test" || r.kind === "effect-modification-claim" ? "randomized-subgroup" : "randomized-comparison" }],
     });
     extra.defeaters.push({
       id: result + "-limit", target: { claim: id }, basis: { result },

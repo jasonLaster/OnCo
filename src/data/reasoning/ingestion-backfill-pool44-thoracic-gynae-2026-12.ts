@@ -50,6 +50,7 @@ function report(data: SliceAddition, prefix: string, design: Design) {
 }
 
 const lung = slice([
+  { id: "p50-m-symptoms", trial: "nct02716116", description: "Previously treated metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM participants with baseline and follow-up symptom scores", containedIn: "p44-m-x" },
   { id: "p44-m-p", trial: "nct02716116", n: 114, description: "Platinum-pretreated patients given mobocertinib across dose escalation, expansion and EXCLAIM" },
   { id: "p44-m-x", trial: "nct02716116", n: 96, overlapsWith: ["p44-m-p"], description: "EXCLAIM extension including 86 patients also in the platinum-pretreated cohort" },
   { id: "p44-h-enrolled", trial: "nct04619004", n: 277, description: "Patients enrolled in HERTHENA-Lung01 across both schedules" },
@@ -95,6 +96,16 @@ m("p-serious", ae, "Among platinum-pretreated patients, 49% experienced serious 
 m("p-diarrhoea", ae, "Among platinum-pretreated patients, 21% experienced grade 3 or higher treatment-related diarrhoea during mobocertinib treatment.", gut);
 m("p-rash", ae, "Among platinum-pretreated patients, 45% experienced treatment-related rash of any grade during mobocertinib treatment.", skin);
 m("p-reduce", ae, "Among platinum-pretreated patients, 25% had a dose reduction because of adverse events.", changes);
+m("p-pfs-local", "progression-free-survival", "In platinum-pretreated advanced lung cancer with EGFR exon 20 insertions, investigators estimated median progression-free survival on mobocertinib at 7.3 months (95% CI 5.6 to 8.8).", scanTiming);
+m("p-stop-diarrhoea", stop, "In the platinum-pretreated cohort with advanced lung cancer, 5 of 114 patients stopped mobocertinib because of diarrhoea.", changes);
+m("p-stop-nausea", stop, "In the platinum-pretreated cohort with advanced lung cancer, 4 of 114 patients stopped mobocertinib because of nausea.", changes);
+m("p-stop-vomiting", stop, "In the platinum-pretreated cohort with advanced lung cancer, 2 of 114 patients stopped mobocertinib because of vomiting.", changes);
+m("p-stop-decreased-appetite", stop, "In the platinum-pretreated cohort with advanced lung cancer, 2 of 114 patients stopped mobocertinib because of decreased appetite.", changes);
+m("p-stop-stomatitis", stop, "In the platinum-pretreated cohort with advanced lung cancer, 2 of 114 patients stopped mobocertinib because of stomatitis.", changes);
+m("p-death", ae, "In the platinum-pretreated cohort with advanced lung cancer, 12 of 114 patients had fatal adverse events within 30 days of the last mobocertinib dose.", "Both cohorts include the same treatment-related death from cardiac failure. Timing alone does not establish the cause of the other deaths.");
+m("x-stop-diarrhoea", stop, "In the EXCLAIM cohort with advanced lung cancer, 2 of 96 patients stopped mobocertinib because of diarrhoea.", changes);
+m("x-stop-nausea", stop, "In the EXCLAIM cohort with advanced lung cancer, 2 of 96 patients stopped mobocertinib because of nausea.", changes);
+m("x-death", ae, "In the EXCLAIM cohort with advanced lung cancer, 8 of 96 patients had fatal adverse events within 30 days of the last mobocertinib dose.", "Both cohorts include the same treatment-related death from cardiac failure. Timing alone does not establish the cause of the other deaths.");
 m("p-stop", stop, "Among platinum-pretreated patients, 17% stopped mobocertinib because of adverse events.", changes);
 m("x-orr", orr, "In EXCLAIM, independent reviewers confirmed a response to mobocertinib in 25% of patients.", overlap);
 m("x-local", orr, "In EXCLAIM, investigators confirmed a response to mobocertinib in 32% of patients.", localRead);
@@ -121,6 +132,10 @@ const herthena: Design = {
   noControl: "This estimate describes one schedule without a concurrent standard treatment control. The other dosing arm closed early.",
 };
 const h = report(lung, "p44-h-", herthena);
+h("ild-1", ae, "In HERTHENA-Lung01 for previously treated advanced lung cancer, 1 of 225 patients on fixed-dose patritumab deruxtecan had adjudicated grade 1 drug-related interstitial lung disease.", "The review committee assessed suspected cases. Small counts make each grade-specific estimate uncertain.");
+h("ild-2", ae, "In HERTHENA-Lung01 for previously treated advanced lung cancer, 8 of 225 patients on fixed-dose patritumab deruxtecan had adjudicated grade 2 drug-related interstitial lung disease.", "The review committee assessed suspected cases. Small counts make each grade-specific estimate uncertain.");
+h("ild-3", ae, "In HERTHENA-Lung01 for previously treated advanced lung cancer, 2 of 225 patients on fixed-dose patritumab deruxtecan had adjudicated grade 3 drug-related interstitial lung disease.", "The review committee assessed suspected cases. Small counts make each grade-specific estimate uncertain.");
+h("ild-5", ae, "In HERTHENA-Lung01 for previously treated advanced lung cancer, 1 of 225 patients on fixed-dose patritumab deruxtecan had adjudicated grade 5 drug-related interstitial lung disease.", "The review committee assessed suspected cases. Small counts make each grade-specific estimate uncertain.");
 const titrated = report(lung, "p44-h-", { ...herthena, regimen: "Uptitration from 3.2 to 4.8 to 6.4 mg/kg" });
 const genotype = report(lung, "p44-h-", { ...herthena, assay: "Oncomine Comprehensive Assay v3 in tissue and GuardantOMNI in blood" });
 const benchmark = "The response interval included the historical benchmark. The benchmark came from patients with different previous treatment and mutation profiles.";

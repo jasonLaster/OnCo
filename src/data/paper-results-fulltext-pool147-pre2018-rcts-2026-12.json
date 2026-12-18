@@ -323,6 +323,77 @@
         "location": "Cardiac Safety",
         "text": "Patients who received at least one dose of study treatment were included in safety analyses, according to the treatment that was actually received. The primary cardiac end point was defined as heart failure of New York Heart Association (NYHA) class III or IV and a substantial decrease in left ventricular ejection fraction, defined as a decrease of at least 10 percentage points from baseline and to below 50%, or cardiac death. Cardiac death was identified by the cardiac advisory board for the trial in accordance with a prospective definition."
       }
+    },
+    {
+      "id": "p147-aph-node-pos-3y",
+      "cohort": "aphinity-node-positive",
+      "population": "APHINITY participants with node-positive HER2-positive operable breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "endpoint": "Invasive disease-free survival",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Pertuzumab plus trastuzumab and chemotherapy",
+          "percent": 92
+        },
+        {
+          "group": "Placebo plus trastuzumab and chemotherapy",
+          "percent": 90.2
+        }
+      ],
+      "subgroup": {
+        "definition": "Node-positive disease",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "EFFICACY",
+        "text": "In the cohort of patients with node-positive disease, 139 patients (9.2%) in the pertuzumab group and 181 patients (12.1%) in the placebo group had invasive-disease events; the 3-year rate of invasive-disease–free survival was 92.0% in the pertuzumab group and 90.2% in the placebo group (hazard ratio for an invasive-disease event, 0.77; 95% CI, 0.62 to 0.96; P = 0.02) (Fig. 1C)."
+      },
+      "context": {
+        "location": "Primary End Point",
+        "text": "The primary end point, invasive-disease–free survival, was defined as the time from randomization until the date of the first occurrence of one of the following events (hereafter referred to as invasive-disease events): recurrence of ipsilateral invasive breast tumor, recurrence of ipsilateral locoregional invasive disease, a distant disease recurrence, contralateral invasive breast cancer, or death from any cause."
+      }
+    },
+    {
+      "id": "p147-aph-stop",
+      "cohort": "aphinity-itt",
+      "population": "APHINITY, operable HER2-positive breast cancer with involved nodes or high-risk node-negative disease after surgery",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation for safety reasons",
+      "groups": [
+        {
+          "group": "Pertuzumab plus trastuzumab and chemotherapy",
+          "percent": 7.8
+        },
+        {
+          "group": "Placebo plus trastuzumab and chemotherapy",
+          "percent": 6.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "PATIENT CHARACTERISTICS AND ADHERENCE TO ANTI-HER2 TREATMENT",
+        "text": "One year of treatment was completed by 84.5% of the patients in the pertuzumab group and 87.4% of the patients in the placebo group. Treatment was discontinued for safety reasons by 7.8% of the patients in the pertuzumab group and 6.4% of the patients in the placebo group (Table S5 in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "PATIENT CHARACTERISTICS AND ADHERENCE TO ANTI-HER2 TREATMENT",
+        "text": "From November 2011 through August 2013, a total of 4805 patients were randomly assigned to receive chemotherapy and trastuzumab plus either pertuzumab (2400 patients) or placebo (2405 patients) (Fig. S2 in the Supplementary Appendix)."
+      },
+      "assessment": "By the assessment of completion of adjuvant treatment"
     }
   ],
   "25495490": [

@@ -19306,6 +19306,201 @@
     "basis": "measured-characteristic",
     "containedIn": "PAOLA-1 intention to treat, all biomarker groups"
    }
+  },
+  {
+   "id": "p165-pa-risk",
+   "cohort": "paola-hrd",
+   "population": "PAOLA-1, advanced ovarian, fallopian tube or primary peritoneal cancer after response or no evidence of disease following platinum chemotherapy and bevacizumab, HRD-positive tumours",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "HRD-positive tumours",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "kind": "effect-modification-claim",
+   "contrast": "Olaparib plus bevacizumab versus Placebo plus bevacizumab",
+   "modifier": "Clinical risk",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Higher risk",
+    "Lower risk"
+   ],
+   "claim": "consistent",
+   "support": "stratum-estimates",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982633/",
+    "location": "Discussion",
+    "text": "In PAOLA-1, the addition of maintenance olaparib to bevacizumab provided a clinically meaningful overall survival benefit in patients with HRD-positive tumors irrespective of whether they were considered at higher or lower risk of disease progression."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "In this post hoc analysis, progression-free survival, time to first subsequent therapy or death, and overall survival were evaluated according to clinical risk and biomarker profile. HRD-positive was defined as a tumor BRCA mutation and/or a genomic instability score (GIS) ≥42 (MyChoice HRD Plus assay; Myriad Genetic Laboratories, Inc, Salt Lake City, UT), HRD-positive without a BRCAm was defined as GIS ≥42 and no tumor BRCA mutation, and HRD-negative was defined as GIS <42 and no tumor BRCA mutation."
+   }
+  },
+  {
+   "id": "p165-pa-high-parp",
+   "cohort": "paola-higher-risk-cohort",
+   "population": "PAOLA-1, advanced ovarian, fallopian tube or primary peritoneal cancer after response or no evidence of disease following platinum chemotherapy and bevacizumab, higher risk, HRD-positive",
+   "endpoint": "Subsequent PARP inhibitor therapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Higher risk and HRD-positive",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "kind": "reported-percentage",
+   "assessment": "During follow-up for overall survival",
+   "groups": [
+    {
+     "group": "Olaparib plus bevacizumab",
+     "percent": 19
+    },
+    {
+     "group": "Placebo plus bevacizumab",
+     "percent": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982633/",
+    "location": "Results",
+    "text": "Analysis did not account for subsequent PARP inhibitor therapy; 19% of olaparib plus bevacizumab patients versus 56% of placebo plus bevacizumab patients received subsequent PARP inhibitor therapy (figure 2A)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Overall survival analyses were unadjusted for subsequent therapy."
+   }
+  },
+  {
+   "id": "p165-pa-low-parp",
+   "cohort": "p165-pa-low",
+   "population": "PAOLA-1, advanced ovarian, fallopian tube or primary peritoneal cancer after response or no evidence of disease following platinum chemotherapy and bevacizumab, lower risk, HRD-positive",
+   "endpoint": "Subsequent PARP inhibitor therapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Lower risk and HRD-positive",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "kind": "reported-percentage",
+   "assessment": "During follow-up for overall survival",
+   "groups": [
+    {
+     "group": "Olaparib plus bevacizumab",
+     "percent": 14
+    },
+    {
+     "group": "Placebo plus bevacizumab",
+     "percent": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982633/",
+    "location": "Results",
+    "text": "Analysis did not account for subsequent PARP inhibitor therapy; 14% of olaparib plus bevacizumab patients versus 40% of placebo plus bevacizumab patients received subsequent PARP inhibitor therapy (figure 2B)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Overall survival analyses were unadjusted for subsequent therapy."
+   }
+  },
+  {
+   "id": "p165-pa-high-marrow",
+   "cohort": "p165-pa-high-safe",
+   "population": "PAOLA-1, advanced ovarian, fallopian tube or primary peritoneal cancer after response or no evidence of disease following platinum chemotherapy and bevacizumab, treated, higher risk, HRD-positive",
+   "endpoint": "Myelodysplastic syndrome, acute myeloid leukaemia or aplastic anaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Higher risk and HRD-positive",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "kind": "reported-percentage",
+   "assessment": "Through the final survival analysis",
+   "groups": [
+    {
+     "group": "Olaparib plus bevacizumab",
+     "percent": 2.3,
+     "numerator": 4,
+     "denominator": 177
+    },
+    {
+     "group": "Placebo plus bevacizumab",
+     "percent": 2.3,
+     "numerator": 2,
+     "denominator": 88
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982633/",
+    "location": "Table 2, higher risk, HRD-positive",
+    "text": "Patients with MDS/AML/AA, n (%) | 4 (2.3) | 2 (2.3) | 2 (2.6) | 2 (4.7)",
+    "tableHeader": "Olaparib + bevacizumab | Placebo + bevacizumab | Olaparib + bevacizumab | Placebo + bevacizumab"
+   },
+   "context": {
+    "location": "Table 2, HRD-positive denominators",
+    "text": "HRD-positive subgroup | n=177 | n=88 | n=78 | n=43"
+   }
+  },
+  {
+   "id": "p165-pa-low-marrow",
+   "cohort": "p165-pa-low-safe",
+   "population": "PAOLA-1, advanced ovarian, fallopian tube or primary peritoneal cancer after response or no evidence of disease following platinum chemotherapy and bevacizumab, treated, lower risk, HRD-positive",
+   "endpoint": "Myelodysplastic syndrome, acute myeloid leukaemia or aplastic anaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Lower risk and HRD-positive",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "kind": "reported-percentage",
+   "assessment": "Through the final survival analysis",
+   "groups": [
+    {
+     "group": "Olaparib plus bevacizumab",
+     "percent": 2.6,
+     "numerator": 2,
+     "denominator": 78
+    },
+    {
+     "group": "Placebo plus bevacizumab",
+     "percent": 4.7,
+     "numerator": 2,
+     "denominator": 43
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10982633/",
+    "location": "Table 2, lower risk, HRD-positive",
+    "text": "Patients with MDS/AML/AA, n (%) | 4 (2.3) | 2 (2.3) | 2 (2.6) | 2 (4.7)",
+    "tableHeader": "Olaparib + bevacizumab | Placebo + bevacizumab | Olaparib + bevacizumab | Placebo + bevacizumab"
+   },
+   "context": {
+    "location": "Table 2, HRD-positive denominators",
+    "text": "HRD-positive subgroup | n=177 | n=88 | n=78 | n=43"
+   }
   }
  ],
  "38245661": [

@@ -312,6 +312,73 @@
         "minimum": 3,
         "maximum": 4
       }
+    },
+    {
+      "id": "p190-pv-lymph",
+      "cohort": "p190-response-treated",
+      "population": "RESPONSE, phlebotomy-dependent polycythaemia vera with an enlarged spleen and intolerance or resistance to hydroxyurea, safety population",
+      "endpoint": "Grade 3 lymphopenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "kind": "reported-percentage",
+      "assessment": "Through week 32",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 15.5
+        },
+        {
+          "group": "Standard therapy",
+          "percent": 16.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4358820/",
+        "location": "Table 2, haematological abnormalities",
+        "text": "Lymphopenia | 48 (43.6) | 17 (15.5) | 1 (0.9) | 56 (50.5) | 18 (16.2) | 2 (1.8)",
+        "tableHeader": "Adverse Event | Ruxolitinib (N = 110) | Standard Therapy (N = 111)*"
+      },
+      "context": {
+        "location": "Table 2, grade headings",
+        "text": "| All Grades | Grade 3 | Grade 4 | All Grades | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "response-post-crossover-deaths",
+      "cohort": "p171-pv-cross",
+      "population": "RESPONSE, phlebotomy-dependent polycythaemia vera with an enlarged spleen and intolerance or resistance to hydroxyurea, patients who crossed over from standard therapy",
+      "endpoint": "All-cause mortality after crossover to ruxolitinib",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After crossover through data cutoff",
+      "maturity": {
+        "eventsObserved": 2,
+        "note": "Deaths after switching only. No randomised survival estimate in this report."
+      },
+      "groups": [
+        {
+          "group": "Ruxolitinib after standard therapy",
+          "numerator": 2,
+          "denominator": 96
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4358820/",
+        "location": "Results",
+        "text": "No patient died while receiving the randomly assigned treatment. Two patients died after crossing over: one owing to central nervous system hemorrhage in the context of long-standing, poorly controlled hypertension and the other owing to multiorgan failure and hypovolemic shock with a precipitous and unexplained drop in the hemoglobin level in association with a positive fecal occult-blood test."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Overall, 96 patients assigned to standard therapy (85.7%) crossed over to ruxolitinib at or after week 32, with most crossovers occurring at or immediately after the week-32 visit."
+      }
     }
   ],
   "29365083": [

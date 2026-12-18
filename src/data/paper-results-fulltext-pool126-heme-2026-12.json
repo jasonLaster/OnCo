@@ -819,6 +819,34 @@
         "text": "Serious adverse events and reasons for the discontinuation of study treatment were documented throughout follow-up. Information about other adverse events, biochemical evaluations, and concomitant medication use was not collected after 5.5 years.",
         "location": "Methods"
       }
+    },
+    {
+      "id": "p126-iris-progress",
+      "cohort": "cml-iris-imatinib",
+      "population": "Newly diagnosed chronic-phase CML assigned to imatinib",
+      "endpoint": "Progression to accelerated phase or blast crisis",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Imatinib",
+          "numerator": 38,
+          "denominator": 553
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5901965/",
+        "location": "Results",
+        "text": "In the imatinib group in the intention-to-treat population, 38 of 553 patients (6.9%) had progression to the accelerated phase or blast crisis17 during study treatment, and the estimated rate of freedom from progression to the accelerated phase or blast crisis at 10 years was 92.1% (95% CI, 89.6 to 94.5)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Because of the high rate of crossover and the subsequent closing of the group of patients receiving interferon alfa plus cytarabine, most long-term analyses (including safety, response rates, and landmark analyses) included only patients who had been randomly assigned to imatinib."
+      }
     }
   ],
   "30522922": [
@@ -1219,6 +1247,37 @@
       "context": {
         "text": " | A+CHP (N=223) | CHOP (N=226)",
         "location": "Table 3, safety population"
+      }
+    },
+    {
+      "id": "p126-ec-histology",
+      "cohort": "tcl-echelon",
+      "population": "Previously untreated CD30-positive peripheral T-cell lymphoma",
+      "endpoint": "Progression-free survival by histology",
+      "endpointType": "surrogate",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Brentuximab vedotin plus CHP versus CHOP",
+      "modifier": "Lymphoma subtype",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "ALK-positive sALCL",
+        "ALK-negative sALCL",
+        "PTCL-NOS",
+        "AITL"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 2B",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6436818/",
+        "location": "Results",
+        "text": "The PFS analyses for important subgroups were generally consistent with the overall study results. Among the different histologic subtypes, ALK-positive sALCL had the lowest hazard ratio point estimate, ALK-negative sALCL and PTCL-NOS were similar to the ITT population, and the AITL hazard ratio point estimate for PFS was above unity. Importantly, this study was not powered to compare efficacy between individual histologic subtypes (Figure 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The study enrolled subjects with advanced disease (Stage III, 124 subjects [27%] and Stage IV, 240 subjects [53%]; IPI ≥2, 351 subjects [78%]) and most subjects (316 subjects [70%]) had sALCL (218 subjects [48%] ALK-negative and 98 subjects [22%] ALK-positive)."
       }
     }
   ],

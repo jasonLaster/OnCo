@@ -924,6 +924,423 @@
     "location": "Results, treatment outcomes",
     "text": "Responses were observed in all prespecified subgroups, with no significant differences (overlapping 95% CIs) in ORR between subgroups (eFigure 3 in Supplement 3). Confirmed ORRs by IRC were: 24% (95% CI, 13%-39%) and 31% (95% CI, 20%-43%) in patients with and without prior immunotherapy, respectively; 21% (95% CI, 8%-40%) and 31% (95% CI, 21%-42%) in patients with and without prior EGFR TKI treatment, respectively, and 18% (95% CI, 7%-33%) and 34% (95% CI, 23%-46%) in patients with and without baseline brain metastases, respectively."
    }
+  },
+  {
+   "id": "p44-m-p-pfs-local",
+   "kind": "median-time-to-event",
+   "endpoint": "Investigator-assessed median progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "median": 7.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 8.8
+     }
+    }
+   ],
+   "estimator": "kaplan-meier",
+   "reader": "local",
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 14.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the platinum-pretreated cohort survival",
+    "text": "Median investigator-assessed PFS was 7.3 months (95% CI, 5.6-8.8)."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "the PPP cohort included these 114 patients (Figure 1). … At data cutoff, 26 patients (23%) in the PPP cohort and 25 patients (26%) in the EXCLAIM cohort remained on mobocertinib treatment, with median (range) time on treatment of 7.4 (0.0-34.0) months and 6.8 (0.0-18.8) months, respectively. Median (range) follow-up was 14.2 (0.7-35.8) months and 13.0 (0.7-18.8) months, respectively."
+   },
+   "nAnalysed": 114
+  },
+  {
+   "id": "p44-m-p-stop-diarrhoea",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "nAnalysed": 114,
+   "assessment": "During study treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 4,
+     "numerator": 5,
+     "denominator": 114
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the platinum-pretreated cohort safety",
+    "text": "Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 5 [4%]), nausea (n = 4 [4%]), vomiting (n = 2 [2%]), decreased appetite (n = 2 [2%]), and stomatitis (n = 2 [2%])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients"
+   }
+  },
+  {
+   "id": "p44-m-p-stop-nausea",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of nausea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "nAnalysed": 114,
+   "assessment": "During study treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 4,
+     "numerator": 4,
+     "denominator": 114
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the platinum-pretreated cohort safety",
+    "text": "Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 5 [4%]), nausea (n = 4 [4%]), vomiting (n = 2 [2%]), decreased appetite (n = 2 [2%]), and stomatitis (n = 2 [2%])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients"
+   }
+  },
+  {
+   "id": "p44-m-p-stop-vomiting",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of vomiting",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "nAnalysed": 114,
+   "assessment": "During study treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 2,
+     "numerator": 2,
+     "denominator": 114
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the platinum-pretreated cohort safety",
+    "text": "Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 5 [4%]), nausea (n = 4 [4%]), vomiting (n = 2 [2%]), decreased appetite (n = 2 [2%]), and stomatitis (n = 2 [2%])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients"
+   }
+  },
+  {
+   "id": "p44-m-p-stop-decreased-appetite",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of decreased appetite",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "nAnalysed": 114,
+   "assessment": "During study treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 2,
+     "numerator": 2,
+     "denominator": 114
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the platinum-pretreated cohort safety",
+    "text": "Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 5 [4%]), nausea (n = 4 [4%]), vomiting (n = 2 [2%]), decreased appetite (n = 2 [2%]), and stomatitis (n = 2 [2%])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients"
+   }
+  },
+  {
+   "id": "p44-m-p-stop-stomatitis",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of stomatitis",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "nAnalysed": 114,
+   "assessment": "During study treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 2,
+     "numerator": 2,
+     "denominator": 114
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the platinum-pretreated cohort safety",
+    "text": "Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 5 [4%]), nausea (n = 4 [4%]), vomiting (n = 2 [2%]), decreased appetite (n = 2 [2%]), and stomatitis (n = 2 [2%])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients"
+   }
+  },
+  {
+   "id": "p44-m-p-death",
+   "kind": "observed-proportion",
+   "endpoint": "Adverse events leading to death within 30 days of the last dose",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "nAnalysed": 114,
+   "analysisSet": "safety",
+   "assessment": "Through 30 days after the last dose",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "numerator": 12,
+     "denominator": 114
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the platinum-pretreated cohort safety",
+    "text": "Twelve patients had AEs leading to death within 30 days after last dose; 1 event, cardiac failure, in a platinum-pretreated patient (from EXCLAIM) was deemed by the investigators to be treatment related."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients"
+   }
+  },
+  {
+   "id": "p44-m-x-stop-diarrhoea",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "nAnalysed": 96,
+   "assessment": "During study treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 2,
+     "numerator": 2,
+     "denominator": 96
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the EXCLAIM cohort safety",
+    "text": "Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 2 [2%]) and nausea (n = 2 [2%])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   }
+  },
+  {
+   "id": "p44-m-x-stop-nausea",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of nausea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "nAnalysed": 96,
+   "assessment": "During study treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 2,
+     "numerator": 2,
+     "denominator": 96
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the EXCLAIM cohort safety",
+    "text": "Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 2 [2%]) and nausea (n = 2 [2%])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   }
+  },
+  {
+   "id": "p44-m-x-death",
+   "kind": "observed-proportion",
+   "endpoint": "Adverse events leading to death within 30 days of the last dose",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, the EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "nAnalysed": 96,
+   "analysisSet": "safety",
+   "assessment": "Through 30 days after the last dose",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "numerator": 8,
+     "denominator": 96
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, the EXCLAIM cohort safety",
+    "text": "Eight patients (8%) had AEs leading to death within 30 days of last dose; 1 event (the same patient with cardiac failure described previously for the PPP cohort) was considered treatment related."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   }
+  },
+  {
+   "id": "p44-m-dyspnoea",
+   "kind": "reported-percentage",
+   "endpoint": "Clinically meaningful improvement in breathlessness",
+   "endpointType": "patient-reported",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM participants with baseline and follow-up symptom scores",
+   "cohort": "p50-m-symptoms",
+   "assessment": "Change from baseline during treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 54,
+     "numerator": 49
+    }
+   ],
+   "patientReported": {
+    "instrument": "EORTC QLQ-LC13",
+    "domain": "breathlessness",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "improvement"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, EXCLAIM, patient-reported symptoms",
+    "text": "The proportion of patients with clinically meaningful improvement (≥10-point decrease) from baseline in QLQ-LC13 core lung cancer symptoms was 54% for dyspnea (n = 49), 47% for coughing (n = 42), and 39% for pain in chest (n = 35)."
+   },
+   "context": {
+    "location": "Methods, symptom analysis",
+    "text": "Core lung cancer symptoms (eg, dyspnea, cough, pain in chest) measured by EORTC QLQ-LC13 were analyzed in patients from the EXCLAIM cohort who had baseline and at least 1 postbaseline measurements."
+   }
+  },
+  {
+   "id": "p44-m-cough",
+   "kind": "reported-percentage",
+   "endpoint": "Clinically meaningful improvement in cough",
+   "endpointType": "patient-reported",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM participants with baseline and follow-up symptom scores",
+   "cohort": "p50-m-symptoms",
+   "assessment": "Change from baseline during treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 47,
+     "numerator": 42
+    }
+   ],
+   "patientReported": {
+    "instrument": "EORTC QLQ-LC13",
+    "domain": "cough",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "improvement"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, EXCLAIM, patient-reported symptoms",
+    "text": "The proportion of patients with clinically meaningful improvement (≥10-point decrease) from baseline in QLQ-LC13 core lung cancer symptoms was 54% for dyspnea (n = 49), 47% for coughing (n = 42), and 39% for pain in chest (n = 35)."
+   },
+   "context": {
+    "location": "Methods, symptom analysis",
+    "text": "Core lung cancer symptoms (eg, dyspnea, cough, pain in chest) measured by EORTC QLQ-LC13 were analyzed in patients from the EXCLAIM cohort who had baseline and at least 1 postbaseline measurements."
+   }
+  },
+  {
+   "id": "p44-m-pain",
+   "kind": "reported-percentage",
+   "endpoint": "Clinically meaningful improvement in chest pain",
+   "endpointType": "patient-reported",
+   "groupBasis": "single-group",
+   "population": "Previously treated metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM participants with baseline and follow-up symptom scores",
+   "cohort": "p50-m-symptoms",
+   "assessment": "Change from baseline during treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 39,
+     "numerator": 35
+    }
+   ],
+   "patientReported": {
+    "instrument": "EORTC QLQ-LC13",
+    "domain": "chest pain",
+    "higherIsBetter": false,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "improvement"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, EXCLAIM, patient-reported symptoms",
+    "text": "The proportion of patients with clinically meaningful improvement (≥10-point decrease) from baseline in QLQ-LC13 core lung cancer symptoms was 54% for dyspnea (n = 49), 47% for coughing (n = 42), and 39% for pain in chest (n = 35)."
+   },
+   "context": {
+    "location": "Methods, symptom analysis",
+    "text": "Core lung cancer symptoms (eg, dyspnea, cough, pain in chest) measured by EORTC QLQ-LC13 were analyzed in patients from the EXCLAIM cohort who had baseline and at least 1 postbaseline measurements."
+   }
   }
  ],
  "36716407": [
@@ -2009,6 +2426,138 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
     "location": "Results, safety",
     "text": "TEAE rates were numerically higher in patients who received previous immunotherapy (90/225) versus those who did not (135/225), although the differences were generally small (Data Supplement, Table S7). The rate of adjudicated ILD (all events were adjudicated as drug-related) was lower in patients with no previous immunotherapy (4%) than in patients with previous immunotherapy (8%; Data Supplement, Table S8)."
+   }
+  },
+  {
+   "id": "p44-h-ild-1",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 1 adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after an EGFR inhibitor and platinum chemotherapy, 5.6 mg/kg arm, all treated patients",
+   "cohort": "p44-h-fixed",
+   "nAnalysed": 225,
+   "analysisSet": "safety",
+   "assessment": "Safety review of suspected interstitial lung disease",
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 1
+   },
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "numerator": 1,
+     "denominator": 225
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety at the primary cutoff",
+    "text": "The potential occurrence of ILD was identified in the safety data for 19 patients from the safety population (N = 225), of whom 12 (5.3%) were adjudicated to have had ILD (Data Supplement, Table S6; all were adjudicated as drug-related [one grade 1, eight grade 2, two grade 3, and one grade 5])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   }
+  },
+  {
+   "id": "p44-h-ild-2",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 2 adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after an EGFR inhibitor and platinum chemotherapy, 5.6 mg/kg arm, all treated patients",
+   "cohort": "p44-h-fixed",
+   "nAnalysed": 225,
+   "analysisSet": "safety",
+   "assessment": "Safety review of suspected interstitial lung disease",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "numerator": 8,
+     "denominator": 225
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety at the primary cutoff",
+    "text": "The potential occurrence of ILD was identified in the safety data for 19 patients from the safety population (N = 225), of whom 12 (5.3%) were adjudicated to have had ILD (Data Supplement, Table S6; all were adjudicated as drug-related [one grade 1, eight grade 2, two grade 3, and one grade 5])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   }
+  },
+  {
+   "id": "p44-h-ild-3",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after an EGFR inhibitor and platinum chemotherapy, 5.6 mg/kg arm, all treated patients",
+   "cohort": "p44-h-fixed",
+   "nAnalysed": 225,
+   "analysisSet": "safety",
+   "assessment": "Safety review of suspected interstitial lung disease",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "numerator": 2,
+     "denominator": 225
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety at the primary cutoff",
+    "text": "The potential occurrence of ILD was identified in the safety data for 19 patients from the safety population (N = 225), of whom 12 (5.3%) were adjudicated to have had ILD (Data Supplement, Table S6; all were adjudicated as drug-related [one grade 1, eight grade 2, two grade 3, and one grade 5])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   }
+  },
+  {
+   "id": "p44-h-ild-5",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 5 adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after an EGFR inhibitor and platinum chemotherapy, 5.6 mg/kg arm, all treated patients",
+   "cohort": "p44-h-fixed",
+   "nAnalysed": 225,
+   "analysisSet": "safety",
+   "assessment": "Safety review of suspected interstitial lung disease",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "numerator": 1,
+     "denominator": 225
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety at the primary cutoff",
+    "text": "The potential occurrence of ILD was identified in the safety data for 19 patients from the safety population (N = 225), of whom 12 (5.3%) were adjudicated to have had ILD (Data Supplement, Table S6; all were adjudicated as drug-related [one grade 1, eight grade 2, two grade 3, and one grade 5])."
+   },
+   "context": {
+    "location": "Results, study population and follow-up",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
    }
   }
  ],

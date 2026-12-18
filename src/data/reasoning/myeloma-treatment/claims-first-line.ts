@@ -55,9 +55,15 @@ export const firstLine: ClaimInput[] = [
     evidence: [rate("mm-imroz-sae")],
   },
   {
+    id: "mm-maia-age", ...maia, kind: "effect", outcome: pfs,
+    statement: "In MAIA for newly diagnosed myeloma in patients ineligible for transplant, progression-free survival estimates favoured adding daratumumab to lenalidomide and dexamethasone in each age group examined.",
+    evidence: [{ result: "p174-maia-age", direction: "supports", inference: "randomized-subgroup" }],
+  },
+  {
     id: "mm-maia-pfs", ...maia, kind: "effect", outcome: pfs,
     statement: "In MAIA, adding daratumumab to lenalidomide and dexamethasone extended median progression-free survival to 61.9 months from 34.4 months (updated hazard ratio 0.55).",
-    evidence: [assigned("mm-maia-pfs-updated"), rate("mm-maia-pfs-median", "Medians from the same long-term analysis.")],
+    evidence: [assigned("mm-maia-pfs-updated"), rate("mm-maia-pfs-median", "Medians from the same long-term analysis."),
+      rate("p174-maia-pfs-60m", "Five-year estimates from the same participants.")],
   },
   {
     id: "mm-maia-os", ...maia, kind: "effect", outcome: os,

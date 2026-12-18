@@ -70,7 +70,7 @@ const brain: Design = {
   regimen: "Postoperative cavity radiosurgery versus whole-brain radiotherapy, with radiosurgery to unresected lesions in both arms",
 };
 
-const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
+const results = new Map([...Object.keys(batch), "29863451"].flatMap(pmid => paperResults[pmid])
   .flatMap(r => "id" in r && r.id && "endpointType" in r ? [[r.id, r] as const] : []));
 
 type HeadLine = NonNullable<SliceAddition["claims"][number]["evidence"]>[number];
@@ -143,6 +143,11 @@ cite("p147-aph-positive", { ...aph, population: { ...aph.population, axillaryNod
 cite("p147-aph-negative", { ...aph, population: { ...aph.population, axillaryNodes: ["none"] } }, idfs,
   "In high-risk node-negative disease the hazard ratio for an invasive disease event or death with pertuzumab was 1.13.",
   "Few events occurred and the interval includes benefit and harm. The subgroup estimate cannot establish a different effect by nodal status.");
+cite("p147-aph-node-pos-3y", { ...aph, population: { ...aph.population, axillaryNodes: ["1-3", "4-or-more"] } }, idfs,
+  "In APHINITY for node-positive HER2-positive breast cancer, estimated three-year invasive disease-free survival was 92.0% with pertuzumab and 90.2% with placebo, both alongside trastuzumab and chemotherapy.", nodes);
+cite("p147-aph-stop", aph, "treatment-discontinuation",
+  "In APHINITY, 7.8% of patients assigned pertuzumab and 6.4% assigned placebo stopped treatment for safety reasons.",
+  "The one-year treatment course included other drugs. The reason for stopping does not establish which drug caused the problem.");
 cite("p147-aph-severe", aph, ae,
   "Grade 3 or higher adverse events affected 1518 of 2364 patients given pertuzumab and 1379 of 2405 given study medication without it.", exposure);
 cite("p147-aph-diarrhoea", aph, ae,
@@ -155,7 +160,25 @@ cite("p147-aph-cardiac", aph, "cardiac-event",
 const softEarly = "The trial enrolled more women at low risk than expected. This early analysis had limited power and the interval for the primary comparison includes no difference.";
 const softSurvival = "Few deaths had occurred and the interval includes no difference. The authors described the survival analysis as premature.";
 cite("p147-soft-dfs", soft, dfs,
-  "At the primary analysis, adding ovarian suppression to tamoxifen gave a hazard ratio of 0.83 for recurrence, second invasive cancer or death.", softEarly);
+  "At the primary analysis, adding ovarian suppression to tamoxifen gave a hazard ratio of 0.83 for recurrence, second invasive cancer or death.", softEarly,
+  "The eight-year and final SOFT reports update the same comparison.",
+  {
+    result: "p118-soft-dfs-hr", direction: "supports", inference: "randomized-comparison",
+    overlapNote: "The final SOFT analysis follows the same participants for fifteen years.",
+  });
+cite("p172-soft-dfs", soft, dfs,
+  "At eight years in SOFT, the hazard ratio for recurrence, a second invasive cancer or death with ovarian suppression plus tamoxifen versus tamoxifen alone was 0.76 (95% CI 0.62 to 0.93).",
+  "The composite includes events other than distant recurrence.", "The final SOFT report follows the same comparison for longer.",
+  {
+    result: "p118-soft-dfs-hr", direction: "supports", inference: "randomized-comparison",
+    overlapNote: "The final SOFT analysis follows the same participants for fifteen years.",
+  });
+cite("p172-soft-her2", soft, dfs,
+  "The eight-year SOFT analysis suggested a larger disease-free survival benefit from adding ovarian suppression to tamoxifen in HER2-positive than HER2-negative disease (interaction P = 0.04).",
+  "The researchers examined several subgroups. This analysis alone cannot establish that HER2 status predicts benefit.");
+cite("p172-soft-distant", soft, "distant-metastasis",
+  "In SOFT, the hazard ratio for distant recurrence with ovarian suppression plus tamoxifen versus tamoxifen alone was 0.86 (95% CI 0.66 to 1.13).",
+  "The interval for this secondary endpoint includes both fewer and more distant recurrences with ovarian suppression.");
 cite("p147-soft-dfs-5y", soft, dfs,
   "Estimated five-year disease-free survival was 86.6% with ovarian suppression plus tamoxifen and 84.7% with tamoxifen alone.", softEarly);
 cite("p147-soft-adjusted", soft, dfs,

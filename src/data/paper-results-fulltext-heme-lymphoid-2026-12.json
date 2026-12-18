@@ -435,6 +435,209 @@
         "minimum": 3,
         "maximum": 3
       }
+    },
+    {
+      "id": "p167-ec-pfs",
+      "cohort": "tcl-echelon",
+      "population": "ECHELON-2 participants with untreated CD30-positive peripheral T-cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "group": "Brentuximab vedotin plus CHP",
+      "referenceGroup": "CHOP",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0077,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "Results",
+        "text": "The PFS HR was 0.70 (95% CI: 0.53–0.91, P = 0.0077), for a 30% reduction in progression events with A+CHP versus CHOP (Figure 1)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From 24 January 2013 to 07 November 2016, a total of 452 patients in 17 countries were randomly assigned to receive A+CHP (N = 226) or CHOP (N = 226) and followed for a median of 66.8 months (range: 0–90 months) to last contact (Supplementary Figure S1, available at https://doi.org/10.1016/j.annonc.2021.12.002)."
+      },
+      "nAnalysed": 452,
+      "reader": "local"
+    },
+    {
+      "id": "p167-ec-pfs-rate",
+      "cohort": "tcl-echelon",
+      "population": "ECHELON-2 participants with untreated CD30-positive peripheral T-cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus CHP",
+          "percent": 51.4,
+          "confidenceInterval": {
+            "lower": 42.8,
+            "upper": 59.4,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "CHOP",
+          "percent": 43,
+          "confidenceInterval": {
+            "lower": 35.8,
+            "upper": 50.0,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "Results",
+        "text": "The estimated 5-year PFS was 51.4% (95% CI: 42.8% to 59.4%) for the A+CHP arm versus 43.0% (95% CI: 35.8% to 50.0%) for the CHOP arm."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From 24 January 2013 to 07 November 2016, a total of 452 patients in 17 countries were randomly assigned to receive A+CHP (N = 226) or CHOP (N = 226) and followed for a median of 66.8 months (range: 0–90 months) to last contact (Supplementary Figure S1, available at https://doi.org/10.1016/j.annonc.2021.12.002)."
+      },
+      "nAnalysed": 452,
+      "reader": "local"
+    },
+    {
+      "id": "p167-ec-salcl-pfs",
+      "cohort": "p167-ec-salcl",
+      "population": "ECHELON-2 participants with systemic anaplastic large cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "group": "Brentuximab vedotin plus CHP",
+      "referenceGroup": "CHOP",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "lower": 0.39,
+        "upper": 0.79,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "Systemic anaplastic large cell lymphoma at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0009,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "Results",
+        "text": "The PFS HR was 0.55 (95% CI: 0.39–0.79; P = 0.0009) in the subset of patients with sALCL (Figure 1), and the estimated 5-year PFS was 60.6% (95% CI: 49.5% to 69.9%) for A+CHP and 48.4% (95% CI: 39.6% to 56.7%) for CHOP."
+      },
+      "context": {
+        "location": "Methods; Results",
+        "text": "This update at 5 years is exploratory as it was not prespecified in the protocol. The analysis was conducted per investigator following the closure of the blinded independent central reader after completion of the primary analysis. PFS per investigator was defined as the time from the date of randomization to the date of first documentation of relapse or progressive disease,17 death due to any cause, or receipt of subsequent systemic chemotherapy to treat residual or progressive PTCL as determined by the investigator, whichever came first. … As expected, given the target enrollment, most patients [316/452 (70%)] had sALCL, including 218 (48%) ALK− and 98 (22%) ALK+."
+      },
+      "reader": "local",
+      "nAnalysed": 316
+    },
+    {
+      "id": "p167-ec-salcl-os",
+      "cohort": "p167-ec-salcl",
+      "population": "ECHELON-2 participants with systemic anaplastic large cell lymphoma",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "group": "Brentuximab vedotin plus CHP",
+      "referenceGroup": "CHOP",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 1.01,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "Systemic anaplastic large cell lymphoma at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0529,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "Results",
+        "text": "In patients with sALCL, the OS HR was 0.66 (95% CI: 0.43–1.01, P = 0.0529) (Figure 3), and 5-year OS was 75.8% (95% CI: 68.2% to 81.9%) for the A+CHP arm versus 68.7% (95% CI: 60.5% to 75.6%) for the CHOP arm."
+      },
+      "context": {
+        "location": "Methods; Results",
+        "text": "Hazard ratios (HRs) (A+CHP/CHOP) and 95% CIs were based on a stratified Cox’s proportional hazard regression model with treatment as the explanatory variable. Efficacy evaluations were carried out in the ITT population unless otherwise specified. P values are nominal and not adjusted for multiplicity. … As expected, given the target enrollment, most patients [316/452 (70%)] had sALCL, including 218 (48%) ALK− and 98 (22%) ALK+."
+      },
+      "nAnalysed": 316
+    },
+    {
+      "id": "p167-ec-recovery",
+      "cohort": "p167-ec-pn",
+      "population": "ECHELON-2 patients who developed peripheral neuropathy",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "endpoint": "Peripheral neuropathy resolved or improved",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus CHP",
+          "percent": 72,
+          "numerator": 84,
+          "denominator": 117
+        },
+        {
+          "group": "CHOP",
+          "percent": 78,
+          "numerator": 97,
+          "denominator": 124
+        }
+      ],
+      "assessment": "At last follow-up",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "Results",
+        "text": "Most events of PN had improved or resolved in both arms, including 72% of patients (84 of 117) with PN in the A+CHP arm and 78% of patients (97 of 124) in the CHOP arm."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Assessment of PN outcome of grade 2 or 3 events was confounded in 19 of 29 patients by death (N = 12), withdrawal from the study (N = 6), and loss to follow-up (N = 1)."
+      }
     }
   ],
   "37478390": [

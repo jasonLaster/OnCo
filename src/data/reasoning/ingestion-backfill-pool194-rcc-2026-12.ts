@@ -64,6 +64,14 @@ const limits = {
 };
 
 const readings: PoolReading<keyof typeof designs, keyof typeof limits>[] = [
+  ["p194-214-itt-os90", "all", "overall-survival", "survival",
+    "In CheckMate 214 for untreated advanced kidney cancer, estimated survival at 90 months among 1096 participants was 35.1% with nivolumab plus ipilimumab and 24.9% with sunitinib."],
+  ["p194-214-ip-os90", "ip", "overall-survival", "survival",
+    "In CheckMate 214 for untreated advanced kidney cancer of intermediate or poor risk, estimated survival at 90 months was 32.9% with nivolumab plus ipilimumab and 22% with sunitinib."],
+  ["p194-214-fav-os90", "fav", "overall-survival", "favSurvival",
+    "In CheckMate 214 for untreated advanced kidney cancer of favourable risk, estimated survival at 90 months was 42.8% with nivolumab plus ipilimumab and 34.4% with sunitinib."],
+  ["p194-214-itt-pfs90", "all", "progression-free-survival", "review",
+    "In CheckMate 214 for untreated advanced kidney cancer, independent review estimated progression-free survival at 90 months among 1096 participants at 22.8% with nivolumab plus ipilimumab and 10.8% with sunitinib."],
   ["p194-cm-os-itt", "all", "overall-survival", "survival",
     "At the eight-year update, median overall survival was 52.7 months with nivolumab plus ipilimumab and 37.8 months with sunitinib."],
   ["p194-cm-os-ip", "ip", "overall-survival", "survival",

@@ -107,12 +107,22 @@ limit(sarcoma, "bone-sarcoma-mapie-severe", "Similar rates across all severe sid
 const myeloid: SliceAddition = {
   bindings: [], claims: [], defeaters: [],
   cohorts: [
+    { id: "p167-majic-symptoms-group", trial: "majic-pv", n: 115, overlapsWith: ["mpn-majic-pv-itt"], description: "MAJIC-PV participants with symptom scores at baseline and at least once later." },
+    { id: "p167-majic-last-group", trial: "majic-pv", n: 127, overlapsWith: ["mpn-majic-pv-itt"], description: "MAJIC-PV serial molecular analysis after exclusions including crossover and missing samples." },
+    { id: "p167-majic-year-group", trial: "majic-pv", containedIn: "p167-majic-last-group", n: 113, description: "MAJIC-PV participants with evaluable molecular response at one year, 63 and 50 by arm." },
+    { id: "p167-majic-sequenced", trial: "majic-pv", n: 167, overlapsWith: ["mpn-majic-pv-itt"], description: "MAJIC-PV participants with baseline gene panel and time-to-event data." },
     // MAJIC-PV required a response assessment for efficacy. Starting treatment alone qualified for safety.
     { id: "mpn-majic-pv-safety", description: "All patients starting treatment in MAJIC-PV", trial: "majic-pv", overlapsWith: ["mpn-majic-pv-itt"] },
     { id: "mpn-manifest-2-safety", description: "Received at least one dose, 212 with pelabresib and 214 with placebo", n: 426, trial: "manifest-2", containedIn: "mpn-manifest-2-itt" },
   ],
 };
 const majic = report(myeloid, { ...mpn.response, comparatorKind: "active", population: afterHydroxyurea }, afterHydroxyurea, "mpn-majic-");
+majic("adjusted", "complete-response",
+  "After adjustment for baseline characteristics, the odds ratio for complete response within 12 months in MAJIC-PV was 2.03 with ruxolitinib versus best available therapy (90% CI 1.09 to 3.78).", "randomized-comparison");
+limit(myeloid, "mpn-majic-adjusted", "This model reanalyses the same response data using a 90% interval. Some participants lacked a response assessment.");
+majic("skin", "adverse-event",
+  "MAJIC-PV recorded 11 squamous cell skin cancer events with ruxolitinib and none with best available therapy.");
+limit(myeloid, "mpn-majic-skin", "One patient could have several events. The count alone cannot establish causation.");
 majic("cr-odds", "complete-response",
   "The odds of complete response within a year were higher with ruxolitinib than with best available therapy (odds ratio 2.12, 90% confidence interval 1.25 to 3.60).", "randomized-comparison");
 majic("os", "overall-survival",

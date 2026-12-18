@@ -1246,6 +1246,366 @@
         "location": "Results, Safety",
         "text": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
       }
+    },
+    {
+      "id": "p70-r-efs",
+      "cohort": "iml-relevance",
+      "kind": "stated-comparison",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab"
+        },
+        {
+          "group": "Rituximab plus chemotherapy"
+        }
+      ],
+      "direction": "No significant difference",
+      "numbersIn": "Data Supplement",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Similarly, event-free survival and time to next antilymphoma treatment did not differ significantly between the groups (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-next",
+      "cohort": "iml-relevance",
+      "kind": "stated-comparison",
+      "endpoint": "Time to next lymphoma treatment",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab"
+        },
+        {
+          "group": "Rituximab plus chemotherapy"
+        }
+      ],
+      "direction": "No significant difference",
+      "numbersIn": "Data Supplement",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Similarly, event-free survival and time to next antilymphoma treatment did not differ significantly between the groups (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-backbone-irc",
+      "cohort": "p73-r-chemo",
+      "kind": "stated-comparison",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma, chemotherapy arm",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "R-CHOP"
+        },
+        {
+          "group": "R-CVP"
+        },
+        {
+          "group": "Rituximab plus bendamustine"
+        }
+      ],
+      "direction": "No statistical difference",
+      "numbersIn": "Data Supplement",
+      "context": {
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "From December 2011 through November 2014, 1,030 patients were randomly assigned: 513 to R2 and 517 to R-chemo (rituximab + cyclophosphamide, vincristine, and prednisone = 28, rituximab + bendamustine = 117, rituximab + cyclophosphamide, doxorubicin, vincristine, and prednisone = 372)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Exploratory analysis on the three different R-chemo groups showed no statistical difference in PFS, by IRC and investigator, nor OS (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-backbone-site",
+      "cohort": "p73-r-chemo",
+      "kind": "stated-comparison",
+      "endpoint": "Progression-free survival by investigator review",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma, chemotherapy arm",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "R-CHOP"
+        },
+        {
+          "group": "R-CVP"
+        },
+        {
+          "group": "Rituximab plus bendamustine"
+        }
+      ],
+      "direction": "No statistical difference",
+      "numbersIn": "Data Supplement",
+      "context": {
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "From December 2011 through November 2014, 1,030 patients were randomly assigned: 513 to R2 and 517 to R-chemo (rituximab + cyclophosphamide, vincristine, and prednisone = 28, rituximab + bendamustine = 117, rituximab + cyclophosphamide, doxorubicin, vincristine, and prednisone = 372)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Exploratory analysis on the three different R-chemo groups showed no statistical difference in PFS, by IRC and investigator, nor OS (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-backbone-os",
+      "cohort": "p73-r-chemo",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma, chemotherapy arm",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "R-CHOP"
+        },
+        {
+          "group": "R-CVP"
+        },
+        {
+          "group": "Rituximab plus bendamustine"
+        }
+      ],
+      "direction": "No statistical difference",
+      "numbersIn": "Data Supplement",
+      "context": {
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "From December 2011 through November 2014, 1,030 patients were randomly assigned: 513 to R2 and 517 to R-chemo (rituximab + cyclophosphamide, vincristine, and prednisone = 28, rituximab + bendamustine = 117, rituximab + cyclophosphamide, doxorubicin, vincristine, and prednisone = 372)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Exploratory analysis on the three different R-chemo groups showed no statistical difference in PFS, by IRC and investigator, nor OS (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-modifiers",
+      "cohort": "iml-relevance",
+      "kind": "effect-modification-claim",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma",
+      "contrast": "Lenalidomide plus rituximab versus rituximab plus chemotherapy",
+      "modifier": "Stage, Follicular Lymphoma International Prognostic Index score, bulky disease and age",
+      "strata": [
+        "Disease stages",
+        "Prognostic score groups",
+        "Bulky disease categories",
+        "Age groups"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Data Supplement",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Subgroup analyses of PFS were consistent with the first interim analysis. The efficacy of R2 continued to be independent of conventional prognostic factors including disease stage, Follicular Lymphoma International Prognostic Index score, bulky disease, and age (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-pod-risk",
+      "cohort": "iml-relevance",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival from risk-defining event",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Early progression",
+          "percent": 59.5,
+          "confidenceInterval": {
+            "lower": 49.9,
+            "upper": 67.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "No early progression",
+          "percent": 95.2,
+          "confidenceInterval": {
+            "lower": 93.3,
+            "upper": 96.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "endpointDefinition": "From progression for early progressors and from two years after randomisation for the reference group",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Patients and methods",
+        "text": "Post hoc exploratory analyses on survival from a risk-defining event (Landmark approach) according to progression of disease within 2 years of first-line therapy (POD24) were performed. Survival from a risk-defining event was from time of POD24 or from 2 years after random assignment for the non-POD24 reference group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Early POD (ie, POD24) was associated with worsened 5-year survival of 59.5% (95% CI, 49.9 to 67.8) versus 95.2% (95% CI, 93.3 to 96.6) for the reference group (P < .0001, Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-post-os",
+      "cohort": "p73-r-progression",
+      "kind": "stated-comparison",
+      "endpoint": "Survival after progression",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma, after progression",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab"
+        },
+        {
+          "group": "Rituximab plus chemotherapy"
+        }
+      ],
+      "direction": "No significant difference",
+      "numbersIn": "Data Supplement",
+      "subgroup": {
+        "definition": "Progression",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Survival after progression did not differ significantly between groups (Data Supplement)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Overall response after progression was 61% and 59%, and 5-year estimated survival rate after progression was 69% and 74% in the R2 and R-chemo groups, respectively."
+      }
+    },
+    {
+      "id": "p70-r-transform-year",
+      "cohort": "iml-relevance",
+      "kind": "reported-percentage",
+      "endpoint": "Annual transformation rate",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 0.68
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 0.45
+        }
+      ],
+      "assessment": "Per year",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "The cumulative incidence of transformation at 6 years in the R2 and R-chemo groups was 4.4% and 3.3%, and transformation rates per year were 0.68% and 0.45%."
+      }
+    },
+    {
+      "id": "p70-r-fatal-copd",
+      "cohort": "iml-relevance-safety",
+      "kind": "event-count",
+      "endpoint": "New grade 5 treatment-emergent events from chronic obstructive pulmonary disease",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma, both treatment groups",
+      "groups": [
+        {
+          "group": "Both treatment groups combined",
+          "events": 1
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Fifteen patients (v 12 patients in 2017) reported ≥ 1 grade 5 treatment emergent adverse event: nine (v six reported in 2017) in the R2 group and six patients (no change) in the R-chemo group. New grade 5 treatment emergent adverse events included chronic obstructive pulmonary disease (n = 1) and adenocarcinoma of the colon (n = 2)."
+      }
+    },
+    {
+      "id": "p70-r-fatal-colon",
+      "cohort": "iml-relevance-safety",
+      "kind": "event-count",
+      "endpoint": "New grade 5 treatment-emergent events from colon adenocarcinoma",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma, both treatment groups",
+      "groups": [
+        {
+          "group": "Both treatment groups combined",
+          "events": 2
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results",
+        "text": "Fifteen patients (v 12 patients in 2017) reported ≥ 1 grade 5 treatment emergent adverse event: nine (v six reported in 2017) in the R2 group and six patients (no change) in the R-chemo group. New grade 5 treatment emergent adverse events included chronic obstructive pulmonary disease (n = 1) and adenocarcinoma of the colon (n = 2)."
+      }
+    },
+    {
+      "id": "p70-r-deaths-other",
+      "cohort": "iml-relevance-safety",
+      "kind": "event-count",
+      "endpoint": "Deaths from other causes",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "RELEVANCE, previously untreated advanced follicular lymphoma, treated patients",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 6
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 13
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Safety",
+        "text": "Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+      }
     }
   ],
   "42539439": [

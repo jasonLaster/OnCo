@@ -231,6 +231,7 @@ pooled("pool-nonsquamous-os", os, "Among patients with nonsquamous histology, me
 
 // LUMINOSITY added patients at this cut. The high-expression cohort overlaps the original report but grew from 78 to 84.
 const teliso = report(lung, "p53-l-", nsclc, ["telisotuzumab-vedotin"]);
+teliso("off", "treatment-discontinuation", "By the updated LUMINOSITY cutoff, 167 of 172 patients with advanced lung cancer had stopped telisotuzumab vedotin.", "This includes all reasons for stopping treatment. It does not measure how often side effects caused discontinuation.");
 const review = "Central review counted patients without a postbaseline assessment as nonresponders. The efficacy analysis required c-Met protein overexpression.";
 const updated = "The updated population includes patients from the original report. The article gives no explicit survival time origin and excludes active brain metastases.";
 const previous = "The prior-treatment groups overlap. Their outcomes cannot establish whether earlier treatment changed the effect of telisotuzumab vedotin.";

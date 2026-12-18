@@ -41,6 +41,9 @@ const liver = "All severe liver test abnormalities occurred in the same woman. C
 // Keep screening and best-response categories in the paper data. There is no matching
 // endpoint for clinical benefit including stable disease. No objective response was confirmed.
 const readings: PoolReading<never, string>[] = [
+  ["z-morbidity", surgery, "adverse-event",
+    "The follow-up report gives no numerical rates or severity grades for this comparison.",
+    "In Z0011 for early breast cancer, the authors described avoiding the additional morbidity of axillary dissection with sentinel node surgery alone."],
   ["z-deaths", surgery, "overall-survival",
     "The study closed early with fewer deaths than planned. The authors did not prespecify this follow-up analysis.",
     "At a median follow-up of 9.3 years, Z0011 recorded 51 deaths after assignment to sentinel surgery alone and 59 after assignment to axillary dissection."],

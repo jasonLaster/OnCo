@@ -400,6 +400,94 @@
         "location": "Methods",
         "text": "Arm A, CbP→AC (carboplatin AUC 6 every 3 weeks x 4 + paclitaxel 80 mg/m2 every week x 12, followed by doxorubicin 60 mg/m2 + cyclophosphamide 600 mg/m2 every 2 weeks x 4); or Arm B, CbD (carboplatin AUC 6 + docetaxel 75 mg/m2 every 21 days x 6)."
       }
+    },
+    {
+      "id": "p163-neo-adjuvant",
+      "kind": "reported-percentage",
+      "cohort": "p168-neo-residual",
+      "population": "NeoSTOP participants with residual cancer burden class I–III after neoadjuvant chemotherapy",
+      "endpoint": "Receipt of adjuvant chemotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "assessment": "After surgery",
+      "groups": [
+        {
+          "group": "Carboplatin and paclitaxel followed by doxorubicin and cyclophosphamide",
+          "percent": 30
+        },
+        {
+          "group": "Carboplatin and docetaxel",
+          "percent": 38
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.752
+      },
+      "subgroup": {
+        "definition": "Residual cancer burden class I–III at surgery",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7887017/",
+        "location": "Results",
+        "text": "Among patients with RCB I-III disease, 30% of patients in Arm A and 38% in Arm B received adjuvant chemotherapy (P=0.752)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Subsequent irradiation and postoperative adjuvant chemotherapy were also determined by the treating physician, and patients were followed for recurrence and survival."
+      }
+    },
+    {
+      "id": "p163-neo-efs",
+      "kind": "landmark-rate",
+      "cohort": "wave11i-neostop-itt",
+      "population": "NeoSTOP analysis population with stage I–III triple-negative breast cancer",
+      "endpoint": "Event-free survival by pathologic response",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "followUp": {
+        "statistic": "median",
+        "value": 38,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "pValue": 0.003,
+        "relation": "less-than"
+      },
+      "timeOrigin": "diagnosis",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Pathologic complete response",
+          "percent": 100
+        },
+        {
+          "group": "No pathologic complete response",
+          "percent": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 69,
+            "upper": 93
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7887017/",
+        "location": "Results",
+        "text": "At a median follow-up of 38 months (range: 6-59 months) EFS and OS appeared similar in the two arms (panels A–B). Arm A and B are combined for assessment of pCR and survival outcomes. Patients achieving pCR demonstrated numerically better EFS and OS compared to patients without pCR (Figure 2, panel C–D). Estimated 3-year EFS was 100% and 81% (95% CI: 69–93%) in patients with and without pCR, respectively (log-rank P<0.003)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Event-free survival (EFS) was defined as the time from diagnosis to first recurrence (invasive ipsilateral breast, invasive local/regional, or distant) or to breast cancer-related death. Overall survival (OS) was defined as time from diagnosis to death as a result of any cause."
+      }
     }
   ],
   "36493792": [
@@ -625,6 +713,128 @@
       },
       "context": {
         "location": "Methods",
+        "text": "Updated safety was assessed in all participants who received at least one study treatment administration and summarised by means of descriptive statistics."
+      }
+    },
+    {
+      "id": "p163-me-drfs-4y",
+      "cohort": "monarche-itt",
+      "population": "monarchE, high-risk node-positive hormone receptor-positive, HER2-negative early breast cancer",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Abemaciclib plus endocrine therapy",
+          "percent": 88.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 86.9,
+            "upper": 89.7
+          }
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 82.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.7,
+            "upper": 84.1
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11200328/",
+        "location": "Results",
+        "text": "The estimated 4-year distant relapse-free survival rates were 88·4% (95% CI 86·9–89·7) in the abemaciclib plus endocrine therapy group versus 82·5% (80·7–84·1) in the endocrine therapy alone group, reflecting an absolute difference of 5·9%, compared with a 2·5% difference at 2 years (94·0% [93·1–94·9] vs 91·6% [90·4%–92·5]) and a 4·1% difference at 3 years (90·8% [89·7–91·9] vs 86·8% [85·4–88·0])."
+      },
+      "context": {
+        "location": "Methods, Outcomes; Results",
+        "text": "Secondary endpoints were invasive disease-free survival in patients with high Ki-67 index (≥20%), distant relapse-free survival (defined as time from randomisation to the first occurrence of distant recurrence or death attributable to any cause), overall survival (defined as time from randomisation to the date of death due to any cause), patient-reported outcomes, and safety. … Between July 17, 2017, and Aug 12, 2019, 5637 patients were randomly assigned to receive abemaciclib plus endocrine therapy (n=2808) or endocrine therapy alone (n=2829; figure 1)."
+      },
+      "nAnalysed": 5637
+    },
+    {
+      "id": "p163-me-deaths",
+      "cohort": "monarche-itt",
+      "population": "monarchE, high-risk node-positive hormone receptor-positive, HER2-negative early breast cancer",
+      "endpoint": "Overall survival, deaths from any cause",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "At the prespecified interim analysis",
+      "groups": [
+        {
+          "group": "Abemaciclib plus endocrine therapy",
+          "numerator": 157,
+          "denominator": 2808
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "numerator": 173,
+          "denominator": 2829
+        }
+      ],
+      "analysis": "interim",
+      "maturity": {
+        "final": false
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 42,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11200328/",
+        "location": "Results",
+        "text": "At this prespecified overall survival analysis, overall survival data were immature and significance between the groups was not reached. 157 (5·6%) of 2808 patients in the abemaciclib plus endocrine therapy group died compared with 173 (6·1%) of 2829 patients in the endocrine therapy alone group (HR 0·929, 95% CI 0·748–1·153; log-rank p=0·50; figure 2C)."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "At the data cutoff date for the overall survival interim analysis (July 1, 2022), median follow-up time for the overall ITT population was 42 months (IQR 37–47), and all treated patients were no longer on abemaciclib (figure 1)."
+      }
+    },
+    {
+      "id": "p163-me-serious",
+      "cohort": "monarche-safety",
+      "population": "monarchE participants who received at least one study treatment administration",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "During treatment or within 30 days of discontinuation",
+      "groups": [
+        {
+          "group": "Abemaciclib plus endocrine therapy",
+          "numerator": 433,
+          "denominator": 2791
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "numerator": 256,
+          "denominator": 2800
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11200328/",
+        "location": "Results",
+        "text": "A higher frequency of grade 3 or worse adverse events and serious adverse events was observed with abemaciclib plus endocrine therapy versus endocrine therapy alone during treatment or within 30 days of study treatment discontinuation (1393 [49·9%] of 2791 patients vs 472 [16·9%] of 2800 patients and 433 [15·5%] of 2791 patients vs 256 [9·1%] of 2800 patients, respectively)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
         "text": "Updated safety was assessed in all participants who received at least one study treatment administration and summarised by means of descriptive statistics."
       }
     }

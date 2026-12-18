@@ -9236,6 +9236,70 @@
     "location": "Results",
     "text": "of these, 325 (82.1%) underwent in-study surgery\nof these, 317 (79.4%) underwent in-study surgery"
    }
+  },
+  {
+   "id": "p174-kn671-histology",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "kind": "effect-modification-claim",
+   "modifierBasis": "measured-characteristic",
+   "cohort": "keynote-671-itt",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer",
+   "endpoint": "Event-free survival",
+   "contrast": "Perioperative pembrolizumab versus placebo with preoperative chemotherapy in both groups",
+   "analysis": "interim",
+   "modifier": "Tumour histology",
+   "strata": [
+    "Squamous",
+    "Nonsquamous"
+   ],
+   "claim": "consistent",
+   "support": "stratum-estimates",
+   "numbersIn": "Figure 1B",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11074923/",
+    "location": "Discussion",
+    "text": "The benefit of pembrolizumab appeared similar in participants with squamous and nonsquamous histology."
+   },
+   "context": {
+    "location": "Results, Efficacy",
+    "text": "The event-free survival benefit for pembrolizumab was generally consistent across all subgroups examined but some subgroups were small with a low number of events (Fig. 1B)."
+   }
+  },
+  {
+   "id": "p174-kn671-pdl1",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "kind": "effect-modification-claim",
+   "modifierBasis": "measured-characteristic",
+   "cohort": "keynote-671-itt",
+   "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer",
+   "endpoint": "Event-free survival",
+   "contrast": "Perioperative pembrolizumab versus placebo with preoperative chemotherapy in both groups",
+   "analysis": "interim",
+   "modifier": "PD-L1 tumour proportion score",
+   "strata": [
+    "At least 50%",
+    "1–49%",
+    "Below 1%"
+   ],
+   "claim": "differs",
+   "support": "stratum-estimates",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11074923/",
+    "location": "Discussion",
+    "text": "The relative benefit in the pembrolizumab group increased with increasing PD-L1 expression (hazard ratio for event-free survival of 0.42 for PD-L1 tumor proportion score ≥50%, 0.51 for tumor proportion score 1–49%, and 0.77 for tumor proportion score <1%), but in all cases, the hazard ratio favored the pembrolizumab group and the 95% confidence intervals overlapped one another."
+   },
+   "context": {
+    "location": "Methods, Trial Design and Treatments",
+    "text": "Participants were stratified by stage (II vs III), PD-L1 tumor proportion score (<50% vs ≥50% based on PD-L1 IHC 22C3 pharmDx [Agilent Technologies]), histology (squamous vs nonsquamous), and geographic region (east Asia vs not east Asia) and randomized (1:1) to receive pembrolizumab or placebo."
+   }
   }
  ],
  "40450142": [

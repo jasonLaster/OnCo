@@ -1898,6 +1898,86 @@
         "location": "Results, patient disposition",
         "text": "A total of 88 patients were enrolled and treated with avelumab (Table 1)."
       }
+    },
+    {
+      "id": "p68-a-stop-response",
+      "cohort": "csccm-jav-a",
+      "kind": "reported-percentage",
+      "endpoint": "Protocol discontinuation for sustained complete response",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part A, avelumab after chemotherapy for metastatic Merkel cell carcinoma",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 5.7,
+          "numerator": 5,
+          "denominator": 88
+        }
+      ],
+      "context": {
+        "location": "Results, Patient disposition",
+        "text": "A total of 88 patients were enrolled and treated with avelumab (Table 1)."
+      },
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8564559/",
+        "location": "Results",
+        "text": "Reasons for discontinuing treatment were disease progression [n = 45 (51.1%)], adverse event [AE; n = 11 (12.5%)], death [n = 10 (11.4%)], withdrawal of consent [n = 9 (10.2%)], and other reasons [n = 10 (11.4%), including complete response for ≥6 months on treatment (per protocol) in five patients (5.7%) and switch to commercial avelumab for patient convenience in two (2.3%); Table 1]."
+      }
+    },
+    {
+      "id": "p68-a-ongoing",
+      "cohort": "p73-a-ongoing",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of ongoing response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part A, avelumab after chemotherapy for metastatic Merkel cell carcinoma, ongoing response",
+      "measure": "Duration of response",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "summary": {
+            "statistic": "observed",
+            "value": 64.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8564559/",
+        "location": "Results, Patient disposition",
+        "text": "At data cut-off, one patient (1.1%) remained on treatment; this patient's first dose was in September 2014 and the patient initially had a partial response that deepened to a complete response and was ongoing at data cut-off (duration of response, 64.9 months)."
+      }
+    },
+    {
+      "id": "p68-a-retreated",
+      "cohort": "p73-a-retreated",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of response before restarting avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part A, avelumab after chemotherapy for metastatic Merkel cell carcinoma, response before restarting avelumab",
+      "measure": "Duration of response",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "summary": {
+            "statistic": "observed",
+            "value": 47.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8564559/",
+        "location": "Results, Patient disposition",
+        "text": "After disease progression was confirmed in November 2019 (duration of response, 47.5 months), this patient reinitiated avelumab in December 2019 and is currently still on treatment (last visit to receive avelumab, 10 September 2021). After reinitiating avelumab treatment, the best response was reported as a partial response."
+      }
     }
   ],
   "35026411": [
@@ -6251,6 +6331,1735 @@
         "definition": "received subsequent systemic therapy",
         "basis": "received-treatment",
         "containedIn": "JAVELIN Merkel 200 Part B, metastatic Merkel cell carcinoma without prior systemic therapy for metastatic disease"
+      }
+    },
+    {
+      "id": "p68-b-post-any-duration",
+      "cohort": "p68-jb-next",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with any systemic regimen",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "any systemic regimen",
+          "summary": {
+            "statistic": "median",
+            "value": 5.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Discontinued avelumab and received any systemic anticancer regimen | 48 | 5.60 | 6 (12.5) | 10 (20.8) | 3 (6.3) | 13 (27.1) | 16 (33.3)"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-etoposide-duration",
+      "cohort": "p73-b-post-carboplatin-etoposide",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin + etoposide",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Carboplatin + etoposide",
+          "summary": {
+            "statistic": "median",
+            "value": 6.19
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin + etoposide | 14 | 6.19 | — | 6 (42.9) | 1 (7.1) | 3 (21.4) | 4 (28.6)"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-etoposide-pr",
+      "cohort": "p73-b-post-carboplatin-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, partial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin + etoposide",
+      "groups": [
+        {
+          "group": "Carboplatin + etoposide",
+          "percent": 42.9,
+          "numerator": 6,
+          "denominator": 14
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin + etoposide | 14 | 6.19 | — | 6 (42.9) | 1 (7.1) | 3 (21.4) | 4 (28.6)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-etoposide-sd",
+      "cohort": "p73-b-post-carboplatin-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, stable disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin + etoposide",
+      "groups": [
+        {
+          "group": "Carboplatin + etoposide",
+          "percent": 7.1,
+          "numerator": 1,
+          "denominator": 14
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin + etoposide | 14 | 6.19 | — | 6 (42.9) | 1 (7.1) | 3 (21.4) | 4 (28.6)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-etoposide-pd",
+      "cohort": "p73-b-post-carboplatin-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin + etoposide",
+      "groups": [
+        {
+          "group": "Carboplatin + etoposide",
+          "percent": 21.4,
+          "numerator": 3,
+          "denominator": 14
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin + etoposide | 14 | 6.19 | — | 6 (42.9) | 1 (7.1) | 3 (21.4) | 4 (28.6)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-etoposide-missing",
+      "cohort": "p73-b-post-carboplatin-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin + etoposide",
+      "groups": [
+        {
+          "group": "Carboplatin + etoposide",
+          "percent": 28.6,
+          "numerator": 4,
+          "denominator": 14
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin + etoposide | 14 | 6.19 | — | 6 (42.9) | 1 (7.1) | 3 (21.4) | 4 (28.6)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-avelumab-duration",
+      "cohort": "p73-b-post-avelumab",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Avelumab",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "summary": {
+            "statistic": "median",
+            "value": 19.47
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Avelumab | 10 | 19.47 | 4 (40.0) | — | 1 (10.0) | — | 5 (50.0)"
+      }
+    },
+    {
+      "id": "p68-b-post-avelumab-cr",
+      "cohort": "p73-b-post-avelumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, complete response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Avelumab",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 40.0,
+          "numerator": 4,
+          "denominator": 10
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Avelumab | 10 | 19.47 | 4 (40.0) | — | 1 (10.0) | — | 5 (50.0)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-avelumab-sd",
+      "cohort": "p73-b-post-avelumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, stable disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Avelumab",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 10.0,
+          "numerator": 1,
+          "denominator": 10
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Avelumab | 10 | 19.47 | 4 (40.0) | — | 1 (10.0) | — | 5 (50.0)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-avelumab-missing",
+      "cohort": "p73-b-post-avelumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Avelumab",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 50.0,
+          "numerator": 5,
+          "denominator": 10
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Avelumab | 10 | 19.47 | 4 (40.0) | — | 1 (10.0) | — | 5 (50.0)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-pembrolizumab-duration",
+      "cohort": "p73-b-post-pembrolizumab",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Pembrolizumab",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "summary": {
+            "statistic": "median",
+            "value": 6.97
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 6 | 6.97 | 1 (16.7) | — | — | 4 (66.7) | 1 (16.7)"
+      }
+    },
+    {
+      "id": "p68-b-post-pembrolizumab-cr",
+      "cohort": "p73-b-post-pembrolizumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, complete response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Pembrolizumab",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 16.7,
+          "numerator": 1,
+          "denominator": 6
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 6 | 6.97 | 1 (16.7) | — | — | 4 (66.7) | 1 (16.7)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-pembrolizumab-pd",
+      "cohort": "p73-b-post-pembrolizumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Pembrolizumab",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 66.7,
+          "numerator": 4,
+          "denominator": 6
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 6 | 6.97 | 1 (16.7) | — | — | 4 (66.7) | 1 (16.7)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-pembrolizumab-missing",
+      "cohort": "p73-b-post-pembrolizumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Pembrolizumab",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 16.7,
+          "numerator": 1,
+          "denominator": 6
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 6 | 6.97 | 1 (16.7) | — | — | 4 (66.7) | 1 (16.7)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-cisplatin-etoposide-duration",
+      "cohort": "p73-b-post-cisplatin-etoposide",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Cisplatin + etoposide",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Cisplatin + etoposide",
+          "summary": {
+            "statistic": "median",
+            "value": 3.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Cisplatin + etoposide | 4 | 3.10 | 1 (25.0) | 2 (50.0) | — | 1 (25.0) | —"
+      }
+    },
+    {
+      "id": "p68-b-post-cisplatin-etoposide-cr",
+      "cohort": "p73-b-post-cisplatin-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, complete response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Cisplatin + etoposide",
+      "groups": [
+        {
+          "group": "Cisplatin + etoposide",
+          "percent": 25.0,
+          "numerator": 1,
+          "denominator": 4
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Cisplatin + etoposide | 4 | 3.10 | 1 (25.0) | 2 (50.0) | — | 1 (25.0) | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-cisplatin-etoposide-pr",
+      "cohort": "p73-b-post-cisplatin-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, partial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Cisplatin + etoposide",
+      "groups": [
+        {
+          "group": "Cisplatin + etoposide",
+          "percent": 50.0,
+          "numerator": 2,
+          "denominator": 4
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Cisplatin + etoposide | 4 | 3.10 | 1 (25.0) | 2 (50.0) | — | 1 (25.0) | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-cisplatin-etoposide-pd",
+      "cohort": "p73-b-post-cisplatin-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Cisplatin + etoposide",
+      "groups": [
+        {
+          "group": "Cisplatin + etoposide",
+          "percent": 25.0,
+          "numerator": 1,
+          "denominator": 4
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Cisplatin + etoposide | 4 | 3.10 | 1 (25.0) | 2 (50.0) | — | 1 (25.0) | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-duration",
+      "cohort": "p73-b-post-carboplatin",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "summary": {
+            "statistic": "median",
+            "value": 21.54
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin | 2 | 21.54 | — | — | — | — | 2 (100)"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-missing",
+      "cohort": "p73-b-post-carboplatin",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "percent": 100.0,
+          "numerator": 2,
+          "denominator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin | 2 | 21.54 | — | — | — | — | 2 (100)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-etoposide-duration",
+      "cohort": "p73-b-post-etoposide",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Etoposide",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Etoposide",
+          "summary": {
+            "statistic": "median",
+            "value": 1.05
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Etoposide | 2 | 1.05 | — | — | — | 1 (50.0) | 1 (50.0)"
+      }
+    },
+    {
+      "id": "p68-b-post-etoposide-pd",
+      "cohort": "p73-b-post-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Etoposide",
+      "groups": [
+        {
+          "group": "Etoposide",
+          "percent": 50.0,
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Etoposide | 2 | 1.05 | — | — | — | 1 (50.0) | 1 (50.0)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-etoposide-missing",
+      "cohort": "p73-b-post-etoposide",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Etoposide",
+      "groups": [
+        {
+          "group": "Etoposide",
+          "percent": 50.0,
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Etoposide | 2 | 1.05 | — | — | — | 1 (50.0) | 1 (50.0)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-ipilimumab-duration",
+      "cohort": "p73-b-post-ipilimumab",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Ipilimumab",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "median",
+            "value": 1.41
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Ipilimumab | 2 | 1.41 | — | — | — | 2 (100) | —"
+      }
+    },
+    {
+      "id": "p68-b-post-ipilimumab-pd",
+      "cohort": "p73-b-post-ipilimumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Ipilimumab",
+      "groups": [
+        {
+          "group": "Ipilimumab",
+          "percent": 100.0,
+          "numerator": 2,
+          "denominator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Ipilimumab | 2 | 1.41 | — | — | — | 2 (100) | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-nivolumab-ipilimumab-duration",
+      "cohort": "p73-b-post-nivolumab-ipilimumab",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Nivolumab + ipilimumab",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Nivolumab + ipilimumab",
+          "summary": {
+            "statistic": "median",
+            "value": 3.96
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Nivolumab + ipilimumab | 2 | 3.96 | — | 1 (50.0) | 1 (50.0) | — | —"
+      }
+    },
+    {
+      "id": "p68-b-post-nivolumab-ipilimumab-pr",
+      "cohort": "p73-b-post-nivolumab-ipilimumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, partial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Nivolumab + ipilimumab",
+      "groups": [
+        {
+          "group": "Nivolumab + ipilimumab",
+          "percent": 50.0,
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Nivolumab + ipilimumab | 2 | 3.96 | — | 1 (50.0) | 1 (50.0) | — | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-nivolumab-ipilimumab-sd",
+      "cohort": "p73-b-post-nivolumab-ipilimumab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, stable disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Nivolumab + ipilimumab",
+      "groups": [
+        {
+          "group": "Nivolumab + ipilimumab",
+          "percent": 50.0,
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Nivolumab + ipilimumab | 2 | 3.96 | — | 1 (50.0) | 1 (50.0) | — | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-alrn-6924-duration",
+      "cohort": "p73-b-post-alrn-6924",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with ALRN-6924",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "ALRN-6924",
+          "summary": {
+            "statistic": "median",
+            "value": 0.72
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "ALRN-6924 | 1 | 0.72 | — | — | — | 1 (100) | —"
+      }
+    },
+    {
+      "id": "p68-b-post-alrn-6924-pd",
+      "cohort": "p73-b-post-alrn-6924",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with ALRN-6924",
+      "groups": [
+        {
+          "group": "ALRN-6924",
+          "percent": 100.0,
+          "numerator": 1,
+          "denominator": 1
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "ALRN-6924 | 1 | 0.72 | — | — | — | 1 (100) | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-paclitaxel-duration",
+      "cohort": "p73-b-post-carboplatin-paclitaxel",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin + paclitaxel",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Carboplatin + paclitaxel",
+          "summary": {
+            "statistic": "median",
+            "value": 0.03
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin + paclitaxel | 1 | 0.03 | — | 1 (100) | — | — | —"
+      }
+    },
+    {
+      "id": "p68-b-post-carboplatin-paclitaxel-pr",
+      "cohort": "p73-b-post-carboplatin-paclitaxel",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, partial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Carboplatin + paclitaxel",
+      "groups": [
+        {
+          "group": "Carboplatin + paclitaxel",
+          "percent": 100.0,
+          "numerator": 1,
+          "denominator": 1
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Carboplatin + paclitaxel | 1 | 0.03 | — | 1 (100) | — | — | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-folfox-duration",
+      "cohort": "p73-b-post-folfox",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with FOLFOX",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "FOLFOX",
+          "summary": {
+            "statistic": "median",
+            "value": 49.77
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "FOLFOX | 1 | 49.77 | — | — | — | — | 1 (100)"
+      }
+    },
+    {
+      "id": "p68-b-post-folfox-missing",
+      "cohort": "p73-b-post-folfox",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with FOLFOX",
+      "groups": [
+        {
+          "group": "FOLFOX",
+          "percent": 100.0,
+          "numerator": 1,
+          "denominator": 1
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "FOLFOX | 1 | 49.77 | — | — | — | — | 1 (100)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-pegylated-liposomal-doxorubicin-hydrochloride-duration",
+      "cohort": "p73-b-post-pegylated-liposomal-doxorubicin-hydrochloride",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Pegylated liposomal doxorubicin hydrochloride",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Pegylated liposomal doxorubicin hydrochloride",
+          "summary": {
+            "statistic": "median",
+            "value": 0.03
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Pegylated liposomal doxorubicin hydrochloride | 1 | 0.03 | — | — | — | — | 1 (100)"
+      }
+    },
+    {
+      "id": "p68-b-post-pegylated-liposomal-doxorubicin-hydrochloride-missing",
+      "cohort": "p73-b-post-pegylated-liposomal-doxorubicin-hydrochloride",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Pegylated liposomal doxorubicin hydrochloride",
+      "groups": [
+        {
+          "group": "Pegylated liposomal doxorubicin hydrochloride",
+          "percent": 100.0,
+          "numerator": 1,
+          "denominator": 1
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Pegylated liposomal doxorubicin hydrochloride | 1 | 0.03 | — | — | — | — | 1 (100)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-paclitaxel-duration",
+      "cohort": "p73-b-post-paclitaxel",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Paclitaxel",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Paclitaxel",
+          "summary": {
+            "statistic": "median",
+            "value": 1.54
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Paclitaxel | 1 | 1.54 | — | — | — | — | 1 (100)"
+      }
+    },
+    {
+      "id": "p68-b-post-paclitaxel-missing",
+      "cohort": "p73-b-post-paclitaxel",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Paclitaxel",
+      "groups": [
+        {
+          "group": "Paclitaxel",
+          "percent": 100.0,
+          "numerator": 1,
+          "denominator": 1
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Paclitaxel | 1 | 1.54 | — | — | — | — | 1 (100)",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-sabatolimab-duration",
+      "cohort": "p73-b-post-sabatolimab",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Sabatolimab",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Sabatolimab",
+          "summary": {
+            "statistic": "median",
+            "value": 0.39
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Sabatolimab | 1 | 0.39 | — | — | — | 1 (100) | —"
+      }
+    },
+    {
+      "id": "p68-b-post-sabatolimab-pd",
+      "cohort": "p73-b-post-sabatolimab",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to first subsequent regimen, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment with Sabatolimab",
+      "groups": [
+        {
+          "group": "Sabatolimab",
+          "percent": 100.0,
+          "numerator": 1,
+          "denominator": 1
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Table 3",
+        "text": "Sabatolimab | 1 | 0.39 | — | — | — | 1 (100) | —",
+        "tableHeader": "CR | PR | SD | PD | NR/NE"
+      }
+    },
+    {
+      "id": "p68-b-post-pd-duration",
+      "cohort": "p73-b-post-pd",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of first subsequent treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, first subsequent treatment after progression",
+      "measure": "Treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "summary": {
+            "statistic": "median",
+            "value": 2.14
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 32 patients who discontinued avelumab as a result of PD, the best response to the first poststudy treatment was CR in 1 (3.1%), PR in 8 (25.0%), SD in 2 (6.3%), PD in 12 (37.5%), and not reported/not evaluable in 9 (28.1%), and the median duration of the first subsequent treatment was 2.14 months (Supplementary Table S2, available at https://doi.org/10.1016/j.esmoop.2024.103461)."
+      }
+    },
+    {
+      "id": "p68-b-post-pd-cr",
+      "cohort": "p73-b-post-pd",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, complete response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients who stopped avelumab for progression and received further therapy",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 3.1,
+          "numerator": 1,
+          "denominator": 32
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 32 patients who discontinued avelumab as a result of PD, the best response to the first poststudy treatment was CR in 1 (3.1%), PR in 8 (25.0%), SD in 2 (6.3%), PD in 12 (37.5%), and not reported/not evaluable in 9 (28.1%), and the median duration of the first subsequent treatment was 2.14 months (Supplementary Table S2, available at https://doi.org/10.1016/j.esmoop.2024.103461)."
+      }
+    },
+    {
+      "id": "p68-b-post-pd-pr",
+      "cohort": "p73-b-post-pd",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, partial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients who stopped avelumab for progression and received further therapy",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 25,
+          "numerator": 8,
+          "denominator": 32
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 32 patients who discontinued avelumab as a result of PD, the best response to the first poststudy treatment was CR in 1 (3.1%), PR in 8 (25.0%), SD in 2 (6.3%), PD in 12 (37.5%), and not reported/not evaluable in 9 (28.1%), and the median duration of the first subsequent treatment was 2.14 months (Supplementary Table S2, available at https://doi.org/10.1016/j.esmoop.2024.103461)."
+      }
+    },
+    {
+      "id": "p68-b-post-pd-sd",
+      "cohort": "p73-b-post-pd",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, stable disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients who stopped avelumab for progression and received further therapy",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 6.3,
+          "numerator": 2,
+          "denominator": 32
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 32 patients who discontinued avelumab as a result of PD, the best response to the first poststudy treatment was CR in 1 (3.1%), PR in 8 (25.0%), SD in 2 (6.3%), PD in 12 (37.5%), and not reported/not evaluable in 9 (28.1%), and the median duration of the first subsequent treatment was 2.14 months (Supplementary Table S2, available at https://doi.org/10.1016/j.esmoop.2024.103461)."
+      }
+    },
+    {
+      "id": "p68-b-post-pd-pd",
+      "cohort": "p73-b-post-pd",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients who stopped avelumab for progression and received further therapy",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 37.5,
+          "numerator": 12,
+          "denominator": 32
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 32 patients who discontinued avelumab as a result of PD, the best response to the first poststudy treatment was CR in 1 (3.1%), PR in 8 (25.0%), SD in 2 (6.3%), PD in 12 (37.5%), and not reported/not evaluable in 9 (28.1%), and the median duration of the first subsequent treatment was 2.14 months (Supplementary Table S2, available at https://doi.org/10.1016/j.esmoop.2024.103461)."
+      }
+    },
+    {
+      "id": "p68-b-post-pd-missing",
+      "cohort": "p73-b-post-pd",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients who stopped avelumab for progression and received further therapy",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 28.1,
+          "numerator": 9,
+          "denominator": 32
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 32 patients who discontinued avelumab as a result of PD, the best response to the first poststudy treatment was CR in 1 (3.1%), PR in 8 (25.0%), SD in 2 (6.3%), PD in 12 (37.5%), and not reported/not evaluable in 9 (28.1%), and the median duration of the first subsequent treatment was 2.14 months (Supplementary Table S2, available at https://doi.org/10.1016/j.esmoop.2024.103461)."
+      }
+    },
+    {
+      "id": "p68-b-post-rt-cr",
+      "cohort": "p73-b-post-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, complete response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients also receiving radiotherapy before or during the next regimen",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 8.3,
+          "numerator": 1,
+          "denominator": 12
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 12 patients who received subsequent radiotherapy before or during their first poststudy drug treatment, the best response to the first poststudy drug treatment was CR in 1 (8.3%), PR in 3 (25.0%), PD in 6 (50.0%), and not reported in 2 (16.7%)."
+      }
+    },
+    {
+      "id": "p68-b-post-rt-pr",
+      "cohort": "p73-b-post-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, partial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients also receiving radiotherapy before or during the next regimen",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 25,
+          "numerator": 3,
+          "denominator": 12
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 12 patients who received subsequent radiotherapy before or during their first poststudy drug treatment, the best response to the first poststudy drug treatment was CR in 1 (8.3%), PR in 3 (25.0%), PD in 6 (50.0%), and not reported in 2 (16.7%)."
+      }
+    },
+    {
+      "id": "p68-b-post-rt-pd",
+      "cohort": "p73-b-post-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients also receiving radiotherapy before or during the next regimen",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 50,
+          "numerator": 6,
+          "denominator": 12
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 12 patients who received subsequent radiotherapy before or during their first poststudy drug treatment, the best response to the first poststudy drug treatment was CR in 1 (8.3%), PR in 3 (25.0%), PD in 6 (50.0%), and not reported in 2 (16.7%)."
+      }
+    },
+    {
+      "id": "p68-b-post-rt-missing",
+      "cohort": "p73-b-post-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Best response to next treatment, unreported or unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, patients also receiving radiotherapy before or during the next regimen",
+      "groups": [
+        {
+          "group": "First subsequent regimen",
+          "percent": 16.7,
+          "numerator": 2,
+          "denominator": 12
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 12 patients who received subsequent radiotherapy before or during their first poststudy drug treatment, the best response to the first poststudy drug treatment was CR in 1 (8.3%), PR in 3 (25.0%), PD in 6 (50.0%), and not reported in 2 (16.7%)."
+      }
+    },
+    {
+      "id": "p68-b-next-chemotherapy-rt",
+      "cohort": "p73-b-next-chemotherapy-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response to subsequent chemotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, chemotherapy as the first subsequent treatment with prior or concurrent radiotherapy",
+      "groups": [
+        {
+          "group": "chemotherapy",
+          "percent": 50,
+          "numerator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 12 patients who received subsequent radiotherapy before or during their first poststudy drug treatment, the best response to the first poststudy drug treatment was CR in 1 (8.3%), PR in 3 (25.0%), PD in 6 (50.0%), and not reported in 2 (16.7%). Of these patients, objective responses were reported in two patients (50%) who received chemotherapy and two patients (25.0%) who received immunotherapy."
+      }
+    },
+    {
+      "id": "p68-b-next-immunotherapy-rt",
+      "cohort": "p73-b-next-immunotherapy-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response to subsequent immunotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, immunotherapy as the first subsequent treatment with prior or concurrent radiotherapy",
+      "groups": [
+        {
+          "group": "immunotherapy",
+          "percent": 25,
+          "numerator": 2
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Of the 12 patients who received subsequent radiotherapy before or during their first poststudy drug treatment, the best response to the first poststudy drug treatment was CR in 1 (8.3%), PR in 3 (25.0%), PD in 6 (50.0%), and not reported in 2 (16.7%). Of these patients, objective responses were reported in two patients (50%) who received chemotherapy and two patients (25.0%) who received immunotherapy."
+      }
+    },
+    {
+      "id": "p68-b-next-chemotherapy",
+      "cohort": "p73-b-next-chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response to subsequent chemotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, chemotherapy as the first subsequent treatment",
+      "groups": [
+        {
+          "group": "chemotherapy",
+          "percent": 38.5,
+          "numerator": 10,
+          "denominator": 26
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In patients who received chemotherapy (n = 26; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2024.103461) or immunotherapy (n = 20) as their first poststudy treatment, an objective response (CR or PR) was reported in 10 (38.5%) and 6 (30.0%), respectively."
+      }
+    },
+    {
+      "id": "p68-b-next-immunotherapy",
+      "cohort": "p73-b-next-immunotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response to subsequent immunotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, immunotherapy as the first subsequent treatment",
+      "groups": [
+        {
+          "group": "immunotherapy",
+          "percent": 30,
+          "numerator": 6,
+          "denominator": 20
+        }
+      ],
+      "assessment": "At data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In patients who received chemotherapy (n = 26; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2024.103461) or immunotherapy (n = 20) as their first poststudy treatment, an objective response (CR or PR) was reported in 10 (38.5%) and 6 (30.0%), respectively."
+      }
+    },
+    {
+      "id": "p68-b-commercial-prior-cr",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Complete response at study discontinuation among those receiving later avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, at study discontinuation among those receiving later avelumab",
+      "groups": [
+        {
+          "group": "Study avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Investigator-assessed responses at the time when avelumab was discontinued in these 14 patients were CR in 1, PR in 6, PD in 6, and not evaluable in 1 (Supplementary Table S3, available at https://doi.org/10.1016/j.esmoop.2024.103461 and Figure 2)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-prior-pr",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Partial response at study discontinuation among those receiving later avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, at study discontinuation among those receiving later avelumab",
+      "groups": [
+        {
+          "group": "Study avelumab",
+          "events": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Investigator-assessed responses at the time when avelumab was discontinued in these 14 patients were CR in 1, PR in 6, PD in 6, and not evaluable in 1 (Supplementary Table S3, available at https://doi.org/10.1016/j.esmoop.2024.103461 and Figure 2)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-prior-pd",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Progressive disease at study discontinuation among those receiving later avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, at study discontinuation among those receiving later avelumab",
+      "groups": [
+        {
+          "group": "Study avelumab",
+          "events": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Investigator-assessed responses at the time when avelumab was discontinued in these 14 patients were CR in 1, PR in 6, PD in 6, and not evaluable in 1 (Supplementary Table S3, available at https://doi.org/10.1016/j.esmoop.2024.103461 and Figure 2)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-prior-missing",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Unreported or unevaluable response at study discontinuation among those receiving later avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, at study discontinuation among those receiving later avelumab",
+      "groups": [
+        {
+          "group": "Study avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "Investigator-assessed responses at the time when avelumab was discontinued in these 14 patients were CR in 1, PR in 6, PD in 6, and not evaluable in 1 (Supplementary Table S3, available at https://doi.org/10.1016/j.esmoop.2024.103461 and Figure 2)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-all-cr",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Complete response with subsequent avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "The best response to subsequent avelumab was CR in five patients, SD in one, PD in two, and not reported in six."
+      }
+    },
+    {
+      "id": "p68-b-commercial-all-sd",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Stable disease with subsequent avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "The best response to subsequent avelumab was CR in five patients, SD in one, PD in two, and not reported in six."
+      }
+    },
+    {
+      "id": "p68-b-commercial-all-pd",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Progressive disease with subsequent avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "The best response to subsequent avelumab was CR in five patients, SD in one, PD in two, and not reported in six."
+      }
+    },
+    {
+      "id": "p68-b-commercial-all-missing",
+      "cohort": "p73-b-commercial",
+      "kind": "event-count",
+      "endpoint": "Unreported or unevaluable response with subsequent avelumab",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "The best response to subsequent avelumab was CR in five patients, SD in one, PD in two, and not reported in six."
+      }
+    },
+    {
+      "id": "p68-b-commercial-responders-cr",
+      "cohort": "p73-b-commercial-responders",
+      "kind": "event-count",
+      "endpoint": "Complete response with subsequent avelumab after initial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab after initial response",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In seven patients who had CR or PR when avelumab was discontinued, the best response to subsequent avelumab was CR in three, SD in one, and not reported in three (none of these seven patients received any other systemic therapy before poststudy avelumab)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-responders-sd",
+      "cohort": "p73-b-commercial-responders",
+      "kind": "event-count",
+      "endpoint": "Stable disease with subsequent avelumab after initial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab after initial response",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In seven patients who had CR or PR when avelumab was discontinued, the best response to subsequent avelumab was CR in three, SD in one, and not reported in three (none of these seven patients received any other systemic therapy before poststudy avelumab)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-responders-missing",
+      "cohort": "p73-b-commercial-responders",
+      "kind": "event-count",
+      "endpoint": "Unreported or unevaluable response with subsequent avelumab after initial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab after initial response",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In seven patients who had CR or PR when avelumab was discontinued, the best response to subsequent avelumab was CR in three, SD in one, and not reported in three (none of these seven patients received any other systemic therapy before poststudy avelumab)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-progression-cr",
+      "cohort": "p73-b-commercial-progression",
+      "kind": "event-count",
+      "endpoint": "Complete response with subsequent avelumab after initial progression",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab after initial progression",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In six patients who had PD when avelumab was discontinued, the best response to subsequent avelumab was CR in one, PD in two, and not reported in three (5/6 patients received ≥1 different drug therapy and/or radiotherapy before subsequent avelumab)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-progression-pd",
+      "cohort": "p73-b-commercial-progression",
+      "kind": "event-count",
+      "endpoint": "Progressive disease with subsequent avelumab after initial progression",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab after initial progression",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In six patients who had PD when avelumab was discontinued, the best response to subsequent avelumab was CR in one, PD in two, and not reported in three (5/6 patients received ≥1 different drug therapy and/or radiotherapy before subsequent avelumab)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-progression-missing",
+      "cohort": "p73-b-commercial-progression",
+      "kind": "event-count",
+      "endpoint": "Unreported or unevaluable response with subsequent avelumab after initial progression",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab after initial progression",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In six patients who had PD when avelumab was discontinued, the best response to subsequent avelumab was CR in one, PD in two, and not reported in three (5/6 patients received ≥1 different drug therapy and/or radiotherapy before subsequent avelumab)."
+      }
+    },
+    {
+      "id": "p68-b-commercial-unevaluable-cr",
+      "cohort": "p73-b-commercial-unevaluable",
+      "kind": "event-count",
+      "endpoint": "Complete response with subsequent avelumab after an unevaluable response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, with subsequent avelumab after an unevaluable response",
+      "groups": [
+        {
+          "group": "Commercial avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results, Subsequent treatment",
+        "text": "In one patient whose response was not evaluable when avelumab was discontinued, the best response to subsequent avelumab was CR (the patient did not receive any other therapy before poststudy avelumab)."
+      }
+    },
+    {
+      "id": "p68-b-ongoing-pr",
+      "cohort": "p73-b-ongoing",
+      "kind": "event-count",
+      "endpoint": "Partial response while still on treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, still on treatment",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "events": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results",
+        "text": "Of the seven patients (6.0%) who remained on avelumab treatment, five had a partial response (PR), one had stable disease (SD), and one had progressive disease (PD), which occurred shortly before the data cutoff."
+      }
+    },
+    {
+      "id": "p68-b-ongoing-sd",
+      "cohort": "p73-b-ongoing",
+      "kind": "event-count",
+      "endpoint": "Stable disease while still on treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, still on treatment",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results",
+        "text": "Of the seven patients (6.0%) who remained on avelumab treatment, five had a partial response (PR), one had stable disease (SD), and one had progressive disease (PD), which occurred shortly before the data cutoff."
+      }
+    },
+    {
+      "id": "p68-b-ongoing-pd",
+      "cohort": "p73-b-ongoing",
+      "kind": "event-count",
+      "endpoint": "Progressive disease while still on treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "JAVELIN Merkel 200 Part B, avelumab as first-line therapy for metastatic Merkel cell carcinoma, still on treatment",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108812/",
+        "location": "Results",
+        "text": "Of the seven patients (6.0%) who remained on avelumab treatment, five had a partial response (PR), one had stable disease (SD), and one had progressive disease (PD), which occurred shortly before the data cutoff."
       }
     }
   ]

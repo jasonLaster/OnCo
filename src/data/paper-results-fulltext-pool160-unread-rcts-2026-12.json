@@ -415,6 +415,109 @@
         "location": "Table 5, column headings",
         "text": "n | Any grade | Grade 3 | n | Any grade | Grade 3"
       }
+    },
+    {
+      "id": "p160-patch-docetaxel",
+      "cohort": "p162-patch-doc",
+      "population": "Men with metastatic disease and planned upfront docetaxel",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Cardiovascular event by two years with planned upfront docetaxel",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Transdermal oestradiol",
+          "n": 96,
+          "percent": 7.9,
+          "confidenceInterval": {
+            "lower": 3,
+            "upper": 20,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "LHRH agonist",
+          "n": 90,
+          "percent": 7,
+          "confidenceInterval": {
+            "lower": 2.2,
+            "upper": 21.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Metastatic disease with planned upfront docetaxel",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614681/",
+        "location": "Results",
+        "text": "Similarly, among 186 patients with metastatic disease (90 LHRHa, 96 tE2) who were planned to receive upfront docetaxel as part of first-line treatment, 7·0% (95% CI 2·2–21·1) assigned LHRHa and 7·9% (3·0–20·0) assigned tE2 had a cardiovascular event by 24 months, and among 626 patients with metastatic disease not receiving docetaxel (301 LHRHa, 325 tE2), 7·8% (95% CI 3·3–17·8) assigned LHRHa and 6·1% (2·3–15·4) allocated tE2 had a cardiovascular event by 24 months, suggesting no evidence of increased cardiovascular toxicity with tE2 when administered with docetaxel (appendix p 4)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Kaplan-Meier methods were used to describe time to first cardiovascular event by treatment group, based on intention to treat. Follow-up of each patient was considered up to the date of first cardiovascular event, date of death, or last follow-up for those without an event."
+      }
+    },
+    {
+      "id": "p160-patch-no-docetaxel",
+      "cohort": "p162-patch-no-doc",
+      "population": "Men with metastatic disease not receiving upfront docetaxel",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Cardiovascular event by two years without upfront docetaxel",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Transdermal oestradiol",
+          "n": 325,
+          "percent": 6.1,
+          "confidenceInterval": {
+            "lower": 2.3,
+            "upper": 15.4,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "LHRH agonist",
+          "n": 301,
+          "percent": 7.8,
+          "confidenceInterval": {
+            "lower": 3.3,
+            "upper": 17.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Metastatic disease without upfront docetaxel",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614681/",
+        "location": "Results",
+        "text": "Similarly, among 186 patients with metastatic disease (90 LHRHa, 96 tE2) who were planned to receive upfront docetaxel as part of first-line treatment, 7·0% (95% CI 2·2–21·1) assigned LHRHa and 7·9% (3·0–20·0) assigned tE2 had a cardiovascular event by 24 months, and among 626 patients with metastatic disease not receiving docetaxel (301 LHRHa, 325 tE2), 7·8% (95% CI 3·3–17·8) assigned LHRHa and 6·1% (2·3–15·4) allocated tE2 had a cardiovascular event by 24 months, suggesting no evidence of increased cardiovascular toxicity with tE2 when administered with docetaxel (appendix p 4)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Kaplan-Meier methods were used to describe time to first cardiovascular event by treatment group, based on intention to treat. Follow-up of each patient was considered up to the date of first cardiovascular event, date of death, or last follow-up for those without an event."
+      }
     }
   ]
 }

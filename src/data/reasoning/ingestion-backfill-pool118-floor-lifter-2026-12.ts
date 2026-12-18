@@ -192,6 +192,7 @@ const dfsDefinition = "The primary endpoint in both trials was DFS, defined as t
 const dfsSpan = "In this final SOFT analysis, there were 815 DFS events reported, of these 655 (80.4%) were breast cancer events (Supplementary Table S2A). A moderate DFS benefit persisted for tamoxifen plus OFS versus tamoxifen [HR, 0.85 (95% CI 0.72–1.00) P=0.05]. DFS events were further reduced with exemestane plus OFS as compared with tamoxifen [HR, 0.73 (95% CI 0.61–0.86)]. The 15-year DFS was 73.5% with exemestane plus OFS, 70.5% with tamoxifen plus OFS and 67.0% with tamoxifen";
 record(soft, {
   ...softITT, id: "p118-soft-dfs-hr", kind: "relative-effect", measure: "hazard-ratio", endpoint: "Disease-free survival",
+  supersedes: "p172-soft-dfs",
   analysis: "primary", group: plus, referenceGroup: alone, estimate: 0.85, confidenceInterval: ci(0.72, 1),
   hypothesisTest: { pValue: 0.05 }, sourceSpan: dfsSpan, sourceContext: dfsDefinition,
 }, "disease-free-survival", "effect", "randomized-comparison",

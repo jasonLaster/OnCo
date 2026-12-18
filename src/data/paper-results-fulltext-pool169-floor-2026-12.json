@@ -205,6 +205,43 @@
         "location": "Methods, End Points and Assessments",
         "text": "Tumor response was assessed according to RECIST, version 1.1. Disease control is defined as complete response, partial response, or stable disease for at least 12 weeks, and objective response is defined as complete response or partial response."
       }
+    },
+    {
+      "id": "p169-um-landmark",
+      "cohort": "p173-um-progressed",
+      "population": "Metastatic uveal melanoma with progressive disease as best response by day 100 after randomisation.",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "endpoint": "Overall survival after the day 100 landmark",
+      "kind": "relative-effect",
+      "group": "Tebentafusp",
+      "referenceGroup": "Investigator’s choice of pembrolizumab, ipilimumab or dacarbazine",
+      "measure": "hazard-ratio",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.89
+      },
+      "endpointDefinition": "Survival measured from day 100 after randomisation among patients meeting the response criterion at that landmark.",
+      "subgroup": {
+        "definition": "Progressive disease as best response by day 100",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11188986/",
+        "location": "Results",
+        "text": "In a 100-day landmark analysis involving the patients who had a best overall response of progressive disease by day 100 after randomization, postlandmark overall survival was longer in the tebentafusp group than in the control group (Fig. 2, Table S6, and Figs. S8 and S9). The hazard ratio for death in this analysis was 0.62 (95% CI, 0.44 to 0.89) in favor of tebentafusp."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "At the 3-year minimum follow-up, exploratory analyses included updated data on efficacy and safety outcomes in the intention-to-treat and safety populations, respectively."
+      },
+      "timeOrigin": "not-stated"
     }
   ]
 }

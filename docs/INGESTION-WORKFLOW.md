@@ -343,12 +343,19 @@ uv run --script $R run --worktree "$PWD" --label "integrated evaluation" \
   --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
   --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
   --cmd "eval=npx tsx scripts/reasoning/eval.ts --strict --trace" \
-  --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict"
+  --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict" \
+  --cmd "span-ledger=npx tsx scripts/reasoning/verify-spans.ts --check" \
+  --cmd "consistency=npx tsx scripts/reasoning/eval-corpus-consistency.ts --check"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
 uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts \
   src/lib/tone.test.ts src/lib/corpus-rules.test.ts \
   src/data/paper-identity.test.ts src/data/orphans.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/eval-v<newest>.test.ts"
 ```
+
+Give each check its own `--cmd`. A job reports only the exit of its command line, so `a && b` never runs `b`
+when `a` fails: in Wave 77 Pool 441 one stale span receipt (`verify-spans.ts --check`) hid the corpus consistency
+eval, and the worker reported the failure as pre-existing. When the span ledger says a span has changed since it
+was checked, confirm the new span against the source and run the `--pmid <id,id> --write` command it prints.
 
 Review the integrated wave with `npx tsx scripts/reasoning/wave-review.ts --last 4` or `--wave <id> --json`.
 The report uses recorded workers, drops superseded observations of the same revision, and excludes rescues

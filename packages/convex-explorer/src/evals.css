@@ -589,6 +589,8 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 }
 .ev-model-sets a {
   color: var(--muted);
+  justify-content: center;
+  min-width: 44px;
   min-height: 48px;
   display: flex;
   align-items: center;
@@ -668,7 +670,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-scenarios .ev-toolbar { width: 100%; }
 }
 @media (max-width: 355px) {
-  .ev-model-sets { padding-inline: 9px; font-size: 11px; }
+  .ev-model-sets { padding-inline: 8px; gap: 5px; }
   .ev-scenario-line { padding-inline: 10px; }
   .ev-scenarios .ev-toolbar :is(.search, select) { width: 100%; }
 }

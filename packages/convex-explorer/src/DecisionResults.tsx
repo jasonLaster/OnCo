@@ -14,7 +14,7 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
     ["adjuvant", decisionTopics.adjuvant, "Adjuvant"], ["core", "Original benchmark", "Original"],
   ] as const;
   return (
-    <nav className="ev-model-sets" aria-label="Model comparison questions">
+    <div role="navigation" className="ev-model-sets" aria-label="Model comparison questions">
       {pages.map(([key, name, short]) => {
         const core = key === "core";
         const active = core ? !current : current && (key ? topic === name : !topic);
@@ -26,7 +26,7 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
           compare: selected ? params.get("compare") ?? undefined : undefined,
         })}><span>{short}<span className="ev-set-long">{name.slice(short.length)}</span></span></a>;
       })}
-    </nav>
+    </div>
   );
 }
 

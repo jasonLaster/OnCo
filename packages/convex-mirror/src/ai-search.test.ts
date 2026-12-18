@@ -347,3 +347,31 @@ test("a generic HPV query keeps its subject without assuming the bivalent vaccin
   const specific = await parseWithGateway("bivalent HPV vaccine", hpvFacets, { AI_GATEWAY_API_KEY: "k" }, fetchImpl);
   expect(specific.filters.drug).toBe("hpv-bivalent-vaccine");
 });
+
+const vaccineFacets = {
+  ...facets,
+  cancers: [opt("cervical", "Cervical cancer")],
+  endpoints: [...facets.endpoints, opt("objective-response", "Objective response (ORR)")],
+};
+
+test("vaccine effectiveness against precancer does not imply objective response", async () => {
+  const expected = { cancer: "cervical", signal: "efficacy", q: "HPV vaccine CIN2+ in Africa" };
+  const fetchImpl = gateway(reply({ ...expected, endpoint: "objective-response", explanation: "Objective response (ORR)." }));
+  const out = await parseWithGateway("HPV vaccine effectiveness against CIN2+ in Africa", vaccineFacets,
+    { AI_GATEWAY_API_KEY: "k" }, fetchImpl);
+  expect(out.mode).toBe("ai-gateway");
+  expect(out.filters).toEqual(expected);
+  expect(out.appliedCount).toBe(3);
+  expect(out.explanation).not.toMatch(/objective response|ORR/i);
+});
+
+test("vaccination alone cannot justify ORR, but explicit vaccine response endpoints survive", async () => {
+  const fetchImpl = gateway(reply({ endpoint: "objective-response" }));
+  const parse = (q: string) => parseWithGateway(q, vaccineFacets, { AI_GATEWAY_API_KEY: "k" }, fetchImpl);
+  const out = await parse("Does HPV vaccination prevent CIN3?");
+  expect(out.mode).toBe("fallback");
+  expect(out.filters.endpoint).toBeUndefined();
+  for (const query of ["therapeutic HPV vaccine ORR", "objective response after vaccination", "tumour response to cancer vaccines"]) {
+    expect((await parse(query)).filters.endpoint).toBe("objective-response");
+  }
+});

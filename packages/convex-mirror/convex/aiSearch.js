@@ -307,6 +307,12 @@ function mentioned(key, query, facets) {
 
 const SMALL_ENUMS = ["subtype", "setting", "stage", "rcb", "target", "payload", "endpoint", "claimKind"];
 
+// Vaccine protection and immune responses do not imply a tumour response.
+function vaccineWithoutTumourResponse(phrase) {
+  return /\bvaccin(?:es?|ations?)\b/.test(phrase) &&
+    !/\b(?:orr|objective (?:tumou?r )?responses?|tumou?r responses?|overall response rates?)\b/.test(phrase);
+}
+
 export function buildPrompt(query, facets) {
   const lines = [];
   for (const key of Object.keys(FACET_KEYS)) {
@@ -329,6 +335,9 @@ export function buildPrompt(query, facets) {
     "Reply with a single JSON object and nothing else. Use ONLY the allowed slugs below, exactly as written. Never invent a slug.",
     "If part of the phrase has no matching slug, put the words in `q` as free text. Omit any key you are not sure about.",
     "Only set rcb-any for explicit RCB or residual cancer burden. Never infer it from residual disease, MRD or ctDNA.",
+    ...(vaccineWithoutTumourResponse(norm(query))
+      ? ["Vaccine effectiveness is not objective-response. Keep the vaccine, condition and location in q. Use the specific cancer site if known."]
+      : []),
     "Keys: cancer, subtype, setting, stage, rcb, drug, target, payload, endpoint, claimKind, signal, onlyDecisions, onlyConflicts, hideZero, sort, q.",
     `signal is one of: ${SIGNALS.join(", ")} (safety = toxicity / adverse events; efficacy = survival and response).`,
     "onlyDecisions, onlyConflicts and hideZero are booleans: onlyDecisions for claims used in decision models, onlyConflicts for conflicting or contradictory sources.",
@@ -347,6 +356,10 @@ export function buildPrompt(query, facets) {
 function removeUnrequestedFilters(filters, text) {
   const phrase = norm(text);
   let corrected = false;
+  if (filters.endpoint === "objective-response" && vaccineWithoutTumourResponse(phrase)) {
+    delete filters.endpoint;
+    corrected = true;
+  }
   if (filters.rcb === "rcb-any" && !/\b(?:rcb|residual cancer burden)\b/.test(phrase)) {
     delete filters.rcb;
     corrected = true;

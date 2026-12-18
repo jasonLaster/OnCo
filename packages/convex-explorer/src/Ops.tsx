@@ -18,6 +18,7 @@ type Metric = typeof metrics[number][0];
 type Point = { start: string } & Record<Metric, number | null>;
 export type Data = {
   generatedAt: string;
+  latestJobAt?: string | null;
   check: { key: Metric; median24: number | null; samples: number; status: "ok" | "regressed" | "insufficient" }[];
   hours: Point[];
   days: Point[];
@@ -75,6 +76,8 @@ function Curve({ rows, metric, unit, color }: { rows: Series; metric: Metric; un
 
 export function OpsView({ data }: { data: Data }) {
   const { hours, days, now, start } = periods(data);
+  const latest = data.latestJobAt ? Date.parse(data.latestJobAt) : null;
+  const stale = latest !== null && now - latest > hour / 2;
   const cap = data.budget.modalDailyUsd, spend = days.at(-1)?.point?.estUsd;
   const current = hours.at(-1)?.point;
   const checks = new Map(data.check.map(v => [v.key, v]));
@@ -102,7 +105,14 @@ export function OpsView({ data }: { data: Data }) {
       }
     `}</style>
     <div className="heading"><div><h1>Operations</h1>Modal jobs and ingestion efficiency</div>
-      <div className="meta">Queried {dayLabel(now)} · {hourLabel(now)}</div>
+      <div className="meta">
+        <div style={{color: stale ? "var(--amber)" : undefined}}>
+          {latest === null ? "Latest job time unavailable" : "Data as of " + hourLabel(latest)
+            + (dayKey.format(latest) === dayKey.format(now) ? "" : " · " + dayLabel(latest))}
+          {stale && " · Stale"}
+        </div>
+        Queried {dayLabel(now)} · {hourLabel(now)}
+      </div>
     </div>
     <div className="ops-top">
       <div className="panel pad">
@@ -151,12 +161,16 @@ export function OpsView({ data }: { data: Data }) {
 }
 
 export default function Ops() {
-  // Resubscribe at the next hour even if there were no writes to invalidate the cached query.
-  const [refreshHour, setHour] = useState(() => Math.floor(Date.now() / hour));
+  // Recheck freshness during quiet hours. Retain the last reading across subscriptions.
+  const interval = hour / 12;
+  const [previous, setPrevious] = useState<Data>();
+  const [refreshHour, setHour] = useState(() => Math.floor(Date.now() / interval));
   useEffect(() => {
-    const timer = setTimeout(() => setHour(Math.floor(Date.now() / hour)), hour - Date.now() % hour + 1000);
+    const timer = setTimeout(() => setHour(Math.floor(Date.now() / interval)), interval - Date.now() % interval + 1000);
     return () => clearTimeout(timer);
   }, [refreshHour]);
   const data = useQuery(dashboard, { curves: true, refreshHour });
-  return data ? <OpsView data={data}/> : <Skeleton/>;
+  useEffect(() => { if (data) setPrevious(data); }, [data]);
+  const reading = data ?? previous;
+  return reading ? <OpsView data={reading}/> : <Skeleton/>;
 }

@@ -24,10 +24,11 @@ test("Explorer's partial hour and the CLI after that hour closes agree on all ni
   const hourly = [...buckets].map(([start, bucket]) => ({start, ...bucket}));
   const db = { query: (table: string) => ({ withIndex: () => ({
     take: async () => table === "opsHourly" ? hourly : [],
-    order: () => ({take: async () => []}), unique: async () => null,
+    order: () => ({take: async () => [], first: async () => ({finishedAt: new Date(now).toISOString()})}), unique: async () => null,
   }) }) };
-  const handler = (dashboard as unknown as { _handler: (ctx: unknown, args: unknown) => Promise<{check: unknown[]}> })._handler;
+  const handler = (dashboard as unknown as { _handler: (ctx: unknown, args: unknown) => Promise<{check: unknown[]; latestJobAt: string}> })._handler;
   const page = await handler({db}, {curves: true});
+  expect(page.latestJobAt).toBe(new Date(now).toISOString());
   const cli = checkHours(computeHours(rows, 25, now + HOUR));
   expect(page.check).toEqual(cli.map(({key, median24, samples, status}) => ({key, median24, samples, status})));
   expect(page.check).toHaveLength(9);

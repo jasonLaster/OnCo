@@ -110,6 +110,37 @@ Sync also defaults to 14 days. Use an earlier start to refresh older corrections
   It includes checks outside ingestion and excludes subscription pricing. No verified
   results means no ratio.
 
+### Keep Explorer up to date on macOS
+
+Deploy the mirror schema, index and ops functions first, then the Explorer. The shared
+`~/.claude/skills/onco-modal-runner/scripts/onco_modal.py` starts
+`bun run packages/convex-mirror/src/ops.ts sync-modal --auto` in the run checkout on
+exit. Ledger `record` and `merge` writes start `sync-tokens --auto`. These detached
+processes discard output. Install one five-minute backstop from a persistent checkout
+that receives ledger updates, with Bun and the mirror dependencies installed.
+
+```sh
+python3 scripts/ops-sync-agent.py install
+launchctl print "gui/$(id -u)/io.jlast.onco-ops-sync" | grep 'last exit code'
+```
+
+The user agent runs `sync-telemetry --auto` at load and every 300 seconds while logged
+in. It uses the registered store and skips billing. It recovers dead runner PIDs as
+interrupted runs without inventing job costs. Automatic scans start at the current
+Pacific date for Modal (UTC buckets include part of the previous evening) and cover
+14 UTC days for tokens. They save hashes under the ops home after queueing changed
+rows and retry pending writes even on an unchanged scan. Use manual sync without
+`--auto` to replay after a store reset or recover older history.
+
+Run `python3 scripts/ops-sync-agent.py remove` to unload the timer and delete
+`~/Library/LaunchAgents/io.jlast.onco-ops-sync.plist`. This leaves the hooks and
+queue intact. Remove before moving the checkout, then reinstall from its new path.
+
+Explorer's “Data as of” uses the latest synced command end, falling back to run
+completion for older traces. An idle runner can show “Stale” after 30 minutes even
+if sync is healthy. The query time is displayed separately. A replay keeps the
+original completion time.
+
 ## Triage
 
 Start with high severity and recurring, measurable waste. Check the evidence, name one

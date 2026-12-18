@@ -16,6 +16,18 @@ const data: Data = {
 };
 
 describe("Ops", () => {
+  it("shows job freshness in PT and keeps readings beyond the 30-minute threshold", () => {
+    const render = (generatedAt: string) => renderToStaticMarkup(<OpsView data={{
+      ...data, generatedAt, latestJobAt: "2026-12-18T20:16:00Z",
+    }}/>);
+    const fresh = render("2026-12-18T20:46:00Z");
+    expect(fresh).toContain("Data as of 12:16 PM PT");
+    expect(fresh).not.toContain("Stale");
+    const stale = render("2026-12-18T20:46:01Z");
+    expect(stale).toContain("Stale");
+    expect(stale).toContain("$9.00");
+    expect(renderToStaticMarkup(<OpsView data={data}/>)).toContain("Latest job time unavailable");
+  });
   it("shows a partial hour separately from the preceding 24 with midnight Pacific boundaries", () => {
     const { hours, days } = periods(data);
     expect(hours).toHaveLength(25);

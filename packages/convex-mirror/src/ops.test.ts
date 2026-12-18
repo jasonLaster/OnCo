@@ -8,7 +8,7 @@ import * as convexOps from "../convex/ops.js";
 import router from "../convex/http.js";
 import { atomicJson, config, encode, HttpError, pending, type Client } from "./mirror";
 import {
-  billingRows, clean, deliver, enqueueStamped, exportJobs, feedbackList, importQueues, ingest, listFeedback, localDashboard,
+  autoSync, billingRows, clean, deliver, enqueueStamped, exportJobs, feedbackList, importQueues, ingest, listFeedback, localDashboard,
   modalRows, opsConfig, opsPaths, queueStatus, register, resolution, snapshot, statuses, submit, tokenRows,
 } from "./ops";
 
@@ -158,10 +158,15 @@ test("modal prices, UTC dates, interrupted runs, unique repeated jobs and idempo
   trace("skip", "/tmp/local", "local");
   trace("running", "/tmp/active", "modal", process.pid);
   const row = { job: "private", cpu: 1, memory_mb: 1024, user_s: 18, sys_s: 2, max_rss_mb: 2048, where: "modal", exit: 1, wall_s: 10 };
-  atomicJson(join(path, "summary.json"), { jobs: [row, { ...row, est_usd: 0.5 }] });
-  writeFileSync(join(path, "events.jsonl"), encode({phase: "command", event: "start", job: "private", at: "2026-12-12T04:10:00Z"}));
+  atomicJson(join(path, "summary.json"), { finished: "2026-12-12T04:11:12Z", jobs: [row, { ...row, est_usd: 0.5 }] });
+  writeFileSync(join(path, "events.jsonl"), [
+    encode({phase: "command", event: "start", job: "private", at: "2026-12-12T04:10:00Z"}),
+    encode({phase: "command", event: "end", job: "private", at: "2026-12-12T04:10:10Z"}),
+  ].join("\n"));
   const data = modalRows(since, root);
   expect(data.run[0].hour).toBe("2026-12-12T03:00:00.000Z");
+  expect(data.job[0].finishedAt).toBe("2026-12-12T04:10:10.000Z");
+  expect(data.job[1].finishedAt).toBe("2026-12-12T04:11:12.000Z");
   expect(data.job[0].hour).toBe("2026-12-12T04:00:00.000Z");
   expect(data.run.filter(r => r.interrupted)).toHaveLength(1);
   expect(data.run).toHaveLength(2);
@@ -511,4 +516,16 @@ test("backfill preserves daily counts and reverses hour and Pacific day correcti
   expect(tables("opsPacificDaily").map(r => r.start)).toEqual(["2026-12-18"]);
   expect(tables("opsDaily")[0].interruptedRuns).toBe(1);
   await expect(put({ ...first, hour: "2026-12-18T08:01:00.000Z" })).rejects.toThrow("hour");
+});
+
+test("automatic sync queues once offline and drains unchanged rows on registration", async () => {
+  const rows = {run: [{runId: "a", interrupted: true}]};
+  const sync = (target: Client | null) => autoSync(target, "sync-modal", () => rows, root);
+  expect(await sync(null)).toMatchObject({pending: 1});
+  expect(await sync(null)).toMatchObject({pending: 1});
+  remote.site = hosted;
+  expect(await sync(remote)).toMatchObject({pending: 0, sent: 1, changed: 1});
+  expect(await sync(remote)).toMatchObject({sent: 0});
+  rows.run[0].interrupted = false;
+  expect(await sync(remote)).toMatchObject({sent: 1, changed: 1});
 });

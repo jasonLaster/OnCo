@@ -173,12 +173,17 @@ export const ingest = mutation({
       }
       if (row.hour !== undefined && (!iso.test(row.hour) || hourOf(Date.parse(row.hour)) !== row.hour ||
           row.hour.slice(0, 10) !== row.day)) throw Error("Invalid telemetry hour");
-      if (type === "job") row.failed = row.exit !== 0;
+      if (type === "job") {
+        row.failed = row.exit !== 0;
+        if (row.finishedAt !== undefined && (!iso.test(row.finishedAt) ||
+            new Date(row.finishedAt).toISOString() !== row.finishedAt)) throw Error("Invalid job completion");
+      }
       for (const key of ["kind", "provider", "model", "taskKind"]) if (key in row) row[key] = label(key, row[key]);
       const prev = await ctx.db.query(table).withIndex("identity",
         q => keys.reduce((index, key) => index.eq(key, row[key]), q)).unique();
       // A delayed legacy queue entry cannot improve an already timestamped row.
       if (prev?.hour && !row.hour) continue;
+      if (prev?.finishedAt && !row.finishedAt) row.finishedAt = prev.finishedAt;
       if (prev && Object.keys(row).every(key => row[key] === prev[key]) && row.pool === prev.pool) continue;
       if (prev) {
         await apply(prev, -1);
@@ -248,6 +253,7 @@ async function curves(ctx, now) {
   const items = await ctx.db.query("feedback").withIndex("status", q => q.eq("status", "open")).order("desc").take(10);
   const days = (await series("opsPacificDaily", since, today, 14)).map(row => ({start: row.start, ...figures(row)}));
   const observed = await series("opsHourly", hourOf(now - 24 * HOUR), hourOf(now), 25);
+  const latest = await ctx.db.query("opsModalJobs").withIndex("finishedAt").order("desc").first();
   const hours = [], slots = [];
   for (let i = 24; i >= 0; i--) {
     const at = now - i * HOUR, start = hourOf(at);
@@ -261,7 +267,7 @@ async function curves(ctx, now) {
   // Activity counts are inputs to the comparison, not additional chart series.
   const chartPoint = ({jobs, runs, ...point}) => point;
   return {
-    generatedAt: new Date(now).toISOString(), budget: {modalDailyUsd: 10},
+    generatedAt: new Date(now).toISOString(), latestJobAt: latest?.finishedAt ?? null, budget: {modalDailyUsd: 10},
     hours: hours.map(chartPoint), days: days.map(chartPoint),
     check: checkHours(slots).map(({key, median24, samples, status}) => ({key, median24, samples, status})),
     feedback: {open: (await counter(ctx, "open"))?.count ?? 0,

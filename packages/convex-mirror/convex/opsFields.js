@@ -17,7 +17,7 @@ export const resolution = {
 const hour = v.optional(text); // legacy rows have daily precision only
 export const rollup = {start: text, ...Object.fromEntries(Object.keys(totals()).map(k => [k, k === "runs" ? v.optional(number) : number]))};
 export const job = {
-  hour,
+  hour, finishedAt: v.optional(text),
   runId: text, job: text, day: text, kind: text, branchClass: choices("coordinator", "worker", "other"),
   cpu: number, memoryMb: number, wallS: number, usedCoreS: number, maxRssMb: number,
   exit: number, estUsd: number, failed: v.boolean(),

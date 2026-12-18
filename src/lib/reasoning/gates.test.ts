@@ -797,6 +797,10 @@ describe("wave 2 engine", () => {
     }
   });
 
+  it("pairs decision surrogates with available survival evidence from the same comparison", () => {
+    expect(g.surrogateClosure(decisionModels)).toEqual([]);
+  });
+
   it("reports applicability notes that name neither a live gap nor a live doubt", () => {
     const stale = g.staleNotes();
     expect(stale.length, JSON.stringify(stale.slice(0, 5))).toBeLessThanOrEqual(15);

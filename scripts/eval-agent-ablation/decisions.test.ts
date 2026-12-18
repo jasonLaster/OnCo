@@ -4,7 +4,7 @@ import { replayDecisions } from "./decision-replay";
 import type { Run } from "../evals/model";
 import { selectTasks } from "./run";
 import { summarizeRun } from "./grader";
-import { arms, graphOnly, listTools } from "./mcp-server";
+import { arms, graphOnly, handle, listTools, readPage } from "./mcp-server";
 import { tasks } from "./tasks";
 import { project } from "../evals/score";
 import { byId } from "../evals/catalog";
@@ -211,4 +211,45 @@ test("a registry regrade can change only citation checks, and preserves the task
   for (const broken of [undefined, { ...taskGrade, figurePass: false }, { ...taskGrade, overallPass: true }]) {
     expect(() => project("agent-ablation", { ...raw, results: [{ ...item, taskGrade: broken }] })).toThrow();
   }
+});
+
+test("long projected results page without splitting Unicode or losing text", () => {
+  const long = "a".repeat(11_999) + "🩺" + "long ".repeat(31_000) + "end";
+  expect(readPage("unchanged", {})).toBe("unchanged");
+  let offset = 0, reconstructed = "";
+  for (let i = 0; i < 20; i++) {
+    const page = readPage(long, { offset });
+    expect(page).toMatch(/^\[Text offset=\d+, (nextOffset=\d+|end of result)\]\n/);
+    const body = page.slice(page.indexOf("\n") + 1);
+    expect(body.length).toBeLessThanOrEqual(12_000);
+    expect(Buffer.from(body).toString()).toBe(body);
+    reconstructed += body;
+    const next = /nextOffset=(\d+)/.exec(page);
+    if (!next) break;
+    offset = Number(next[1]);
+    expect(offset).toBe(reconstructed.length);
+  }
+  expect(reconstructed).toBe(long);
+  expect(() => readPage(long, { offset: long.length })).toThrow("Invalid arguments");
+  const passage = "Confidence (95%) [1.2–2.1] +.*$";
+  expect(readPage(long + passage, { find: passage.toUpperCase() })).toContain(passage);
+  expect(readPage(long, { find: ".*" })).toMatch(/No literal match/);
+  expect(readPage("old evidence " + long + "new evidence", { find: "evidence", offset: 15 })).toContain("new evidence");
+});
+
+test("only projected read tools allow window controls and malformed requests never reach the lookup", async () => {
+  const names = listTools("full-graph").concat(listTools("paper-rag")).filter(t => {
+    const fields = t.inputSchema.properties as Record<string, unknown>;
+    return fields.offset && fields.find;
+  }).map(t => t.name);
+  expect(names.sort()).toEqual(["get_entity", "get_paper_results", "read_paper"]);
+  const call = (name: string, args: unknown) => handle("entities", JSON.stringify({
+    id: 1, jsonrpc: "2.0", method: "tools/call", params: { name, arguments: args },
+  }));
+  for (const patch of [{ offset: -1 }, { offset: 0.5 }, { offset: "1" }, { find: " " },
+    { find: "x".repeat(161) }, { path: "/tmp" }, { arm: "full-graph" }]) {
+    expect(await call("get_entity", { id: "paper", ...patch })).toMatchObject({ result: { isError: true } });
+  }
+  expect(await call("search_entities", { query: "paper", offset: 1 })).toMatchObject({ result: { isError: true } });
+  expect(await call("get_claim", { id: "test", find: "trial" })).toMatchObject({ result: { isError: true } });
 });

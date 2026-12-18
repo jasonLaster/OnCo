@@ -12,15 +12,23 @@ const pmid = z.string().regex(/^\d{1,9}$/);
 const entity = ["entities", "full-graph"];
 const paper = ["paper-rag"];
 const full = ["full-graph"];
-function tool(allowed: string[], description: string, shape: z.ZodRawShape) {
-  return { allowed, description, schema: z.strictObject(shape) };
+const range = z.object({
+  offset: z.number().int().nonnegative().optional(),
+  find: z.string().trim().min(1).max(160).optional(),
+});
+function tool(allowed: string[], description: string, shape: z.ZodRawShape, paged = false) {
+  return {
+    allowed, paged,
+    description: description + (paged ? " Long responses are paged. Use offset=nextOffset for more or find for a literal, case-insensitive passage." : ""),
+    schema: z.strictObject(paged ? { ...shape, ...range.shape } : shape),
+  };
 }
 const spec = new Map([
   ["search_papers", tool(paper, "Find papers by title, author, text or PMID.", { query: key, limit })],
-  ["read_paper", tool(paper, "Read one paper's available excerpts.", { pmid })],
+  ["read_paper", tool(paper, "Read one paper's available excerpts.", { pmid }, true)],
   ["search_entities", tool(entity, "Find records by name, text, PMID or NCT. Optional kind e.g. paper, trial, drug.", { query: key, kind: key.optional(), limit })],
-  ["get_entity", tool(entity, "Read an entity by ID.", { id: key })],
-  ["get_paper_results", tool(entity, "Read extracted numeric results and source passages by PMID.", { pmid })],
+  ["get_entity", tool(entity, "Read an entity by ID.", { id: key }, true)],
+  ["get_paper_results", tool(entity, "Read extracted numeric results and source passages by PMID.", { pmid }, true)],
   ["search_claims", tool(full, "Find claims, cohort IDs and decision models by keywords. Filter by cancer or drug ID or kind (including absence, cohort, model).", { query: key.optional(), cancer: key.optional(), drug: key.optional(), kind: key.optional(), limit })],
   ["get_claim", tool(full, "Read evidence, premises, applicability, defeaters and searches for a claim.", { id: key })],
   ["get_cohort", tool(full, "Read population relationships and protocol eligibility.", { id: key })],
@@ -55,6 +63,30 @@ export async function invoke(arm: Arm, name: string, args: unknown) {
   return lookup(arm, name, parsed.data);
 }
 
+// Oversized MCP replies can be moved to a file by the CLI. The isolated model
+// has no file reader. Window the *already projected* output, never the source
+// records, so a text search cannot reveal fields hidden from this arm.
+export function readPage(text: string, options: z.infer<typeof range>) {
+  const size = 12_000, { find, offset = 0 } = options;
+  if (!offset && !find && text.length <= size) return text;
+  if (offset > 0 && offset >= text.length) throw Error("Invalid arguments");
+  let start = offset;
+  if (find) {
+    const exact = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu");
+    const index = text.slice(offset).search(exact);
+    if (index < 0) return "No literal match in the requested text range.";
+    start += Math.max(0, index - 1500);
+  }
+  // Keep surrogate pairs together. Repeating each returned nextOffset must
+  // reconstruct the original text byte for byte, including JSON punctuation.
+  const low = (i: number) => /[\uD800-\uDBFF]/.test(text.charAt(i - 1)) && /[\uDC00-\uDFFF]/.test(text.charAt(i));
+  if (low(start)) start--;
+  let end = Math.min(start + size, text.length);
+  if (low(end)) end--;
+  const more = end < text.length ? ", nextOffset=" + end : ", end of result";
+  return "[Text offset=" + start + more + "]\n" + text.slice(start, end);
+}
+
 const request = z.object({
   jsonrpc: z.literal("2.0"), id: z.union([z.string(), z.number(), z.null()]).optional(),
   method: z.string(), params: z.record(z.string(), z.unknown()).optional(),
@@ -82,17 +114,22 @@ export async function handle(arm: Arm, line: string, log?: string) {
     case "tools/call": {
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};
-      let text: string, isError = false;
+      let text: string, originalBytes: number | undefined, isError = false;
       try {
         const value = await invoke(arm, tool, args);
         text = typeof value === "string" ? value : JSON.stringify(value ?? null);
+        if (spec.get(tool)?.paged) {
+          const page = readPage(text, range.parse(args));
+          if (page !== text) originalBytes = Buffer.byteLength(text);
+          text = page;
+        }
       } catch (error) {
         isError = true;
         text = error instanceof Error && ["Tool unavailable", "Invalid arguments"].includes(error.message)
           ? error.message : "Lookup failed. Check IDs and input schema.";
       }
       if (log) appendFileSync(log, JSON.stringify({
-        ts: new Date().toISOString(), arm, tool, args, resultBytes: Buffer.byteLength(text), isError,
+        ts: new Date().toISOString(), arm, tool, args, resultBytes: Buffer.byteLength(text), originalBytes, isError,
       }) + "\n");
       return ok({ content: [{ type: "text", text }], isError });
     }

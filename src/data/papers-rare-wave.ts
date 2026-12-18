@@ -388,14 +388,30 @@ export const papersRareWave: PaperInput[] = [
     cancers: ["lch-single-system", "lch-multisystem"], journals: ["blood"] }),
 
   p({ id: "paper-donadieu-vemurafenib-refractory-multisystem-lch-jco-2019", name: "Vemurafenib for refractory multisystem Langerhans cell histiocytosis in children: an international observational study",
-    tldr: "In children with life-threatening Langerhans cell histiocytosis that had not responded to chemotherapy, the BRAF inhibitor vemurafenib brought the disease under control in nearly all of them, though it usually returned when the drug was stopped.",
-    summary: "International observational study of 54 children with BRAF V600E-mutant multisystem LCH refractory to chemotherapy, most with risk-organ involvement, treated with vemurafenib.\n\nAll children responded and 38 (70 percent) had a complete response at eight weeks; no deaths occurred on treatment. Among those who stopped vemurafenib, about 80 percent relapsed, so most resumed treatment. Skin toxicity was common.",
+    asOf: "2026-12-17",
+    tldr: "All 54 children with refractory multisystem Langerhans cell histiocytosis responded to vemurafenib by eight weeks. The disease returned in 24 of the 30 who stopped without maintenance treatment.",
+    summary: "Donadieu and colleagues followed children from 12 countries whose disease carried the BRAF V600E mutation and had resisted chemotherapy. The study had no comparison group. Median follow-up from the start of vemurafenib was 22.1 months.\n\nAt eight weeks, 38 children had a complete response and 16 had a partial response. Among the 24 children whose disease returned after they stopped vemurafenib without maintenance treatment, the median time to its return was 0.9 months.",
     journal: "Journal of Clinical Oncology", year: 2019, doi: "10.1200/JCO.19.00456", pmid: "31513482",
-    authors: "Donadieu J, Larabi IA, Tardieu M, et al.", paperType: "observational", participants: 54, changedPractice: true,
-    findings: ["Complete response at eight weeks in 38 of 54 children (70 percent) with no on-treatment deaths.", "Relapse in about 80 percent of children after stopping vemurafenib."],
-    whatItMeans: "Vemurafenib rescues children with refractory BRAF-mutant multisystem LCH, but it controls rather than cures, and how to stop it safely is an open question.",
-    caveats: ["Observational compassionate-use series without a comparator.", "Long-term effects of BRAF inhibition in children are unknown."],
-    links: [{ label: "J Clin Oncol 2019", url: "https://doi.org/10.1200/JCO.19.00456" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/31513482/" }],
+    authors: "Donadieu J, Larabi IA, Tardieu M, et al.", paperType: "observational", studyRole: "primary-report", participants: 54, changedPractice: true,
+    analysisTiming: { dataCutoff: "2018-12-31", medianFollowUpMonths: 22.1, population: "From starting vemurafenib to the last examination" },
+    cohorts: [
+      { name: "International vemurafenib series", role: "study-cohort", n: 54, unit: "patients", subgroups: [{ label: "With risk organ involvement", n: 44 }, { label: "Without risk organ involvement", n: 10 }] },
+      { name: "Children who stopped without maintenance treatment", role: "study-cohort", n: 30, unit: "patients", from: "International vemurafenib series", subgroups: [{ label: "With risk organ involvement", n: 22 }, { label: "Without risk organ involvement", n: 8 }] },
+    ],
+    findings: [
+      "The estimated chance of being alive two years after starting vemurafenib was 98% (95% confidence interval 88% to 100%).",
+      "Of 54 children, 40 had an adverse event. The full report counts 37 children with a rash. One child died of sepsis and low blood cell counts while receiving clofarabine with vemurafenib after the disease returned.",
+      "The researchers observed no secondary cancers during follow-up.",
+      "In nine of 12 children tested after more than six months on treatment, the researchers could still detect the BRAF mutation in blood.",
+    ],
+    whatItMeans: "The disease often returned soon after treatment stopped. This study leaves open how long children should take vemurafenib and which treatment might keep the disease under control afterwards.",
+    caveats: [
+      "This uncontrolled study cannot compare vemurafenib with other treatments or establish long-term safety.",
+      "The abstract reports rash in 74% of children. The count in the Results gives a different proportion. The Results and the figure caption also disagree on the statistical tests for reactivation.",
+      "The data supplement was unavailable for this review.",
+    ],
+    studyLimitations: [{ kind: "unblinded-or-unrandomized", detail: "Observational series without a control group." }, { kind: "short-follow-up" }],
+    links: [{ label: "J Clin Oncol 2019", url: "https://doi.org/10.1200/JCO.19.00456" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/31513482/" }, { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823889/" }],
     cancers: ["lch-multisystem"], drugs: ["vemurafenib"], journals: ["jco"] }),
 
   // ---------------------------------------------------------------------------------------------------------------------

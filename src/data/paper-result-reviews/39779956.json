@@ -1,0 +1,221 @@
+{
+  "pmid": "39779956",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Four-replicate ensemble": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "One model replicate": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "All genes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Top 20% highest-variance genes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "All held-out genes": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Long transcripts or genes with 20 or more exons": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Scores from DNase tracks": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi ensemble, L2 score": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Enformer, original sum score": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi single model, L2 score": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi ensemble, sum score": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Enformer with L2 score": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi, only the track types Enformer has": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi, RNA-seq tracks only": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi ensemble": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Borzoi single model": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Enformer": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Out-of-window genes scored as zero": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Out-of-window examples removed": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Distance to start site": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "CADD": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Scores combined": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Variants at 2,000 bp": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Variants at 50 bp": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Within 10,000 bp, Pangolin ahead": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Within 200 bp of a junction, Borzoi ahead": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Canonical donors (GT)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Non-canonical donors (GC)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Replicate 0 against replicate 1, median": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Gradients against in-silico mutagenesis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Predicted differential coverage": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Difference in gradient saliency": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Bin-level RNA-seq coverage prediction": {
+      "decision": "none"
+    },
+    "Gene-level expression prediction": {
+      "decision": "none"
+    },
+    "Gene-level expression beyond the gene mean": {
+      "decision": "none"
+    },
+    "Coverage within the gene span: all genes and most variable genes": {
+      "decision": "none"
+    },
+    "Gene-level prediction on long or many-exon transcripts": {
+      "decision": "none"
+    },
+    "Tissue-specific gene expression fold change": {
+      "decision": "none"
+    },
+    "Transcription start site usage ratio": {
+      "decision": "none"
+    },
+    "Tissue-specific start site usage fold change": {
+      "decision": "none"
+    },
+    "Distal-to-proximal polyadenylation coverage ratio": {
+      "decision": "none"
+    },
+    "Tissue-specific polyadenylation ratio fold change": {
+      "decision": "none"
+    },
+    "Activity of integrated promoters across genomic positions": {
+      "decision": "none"
+    },
+    "Telling fine-mapped expression variants from matched negatives": {
+      "decision": "none"
+    },
+    "Expression variant discrimination, sensitivity analyses": {
+      "decision": "none"
+    },
+    "Expression variant discrimination by training track type": {
+      "decision": "none"
+    },
+    "Agreement with fine-mapped expression variant effect sizes": {
+      "decision": "none"
+    },
+    "Whole-blood effect size agreement by handling of genes outside the window": {
+      "decision": "none"
+    },
+    "Picking the affected gene near an expression variant": {
+      "decision": "none"
+    },
+    "Telling common variants from singletons in regulatory elements": {
+      "decision": "none"
+    },
+    "Gene-coverage saliency against reporter assay measurements": {
+      "decision": "none"
+    },
+    "Telling fine-mapped polyadenylation variants from matched negatives": {
+      "decision": "none"
+    },
+    "Lead over an ensemble of two specialised models by distance to the polyadenylation site": {
+      "decision": "none"
+    },
+    "Splicing variant classification against a splicing-specialised model by distance to a splice site": {
+      "decision": "none"
+    },
+    "Telling intronic polyadenylation variants from matched negatives": {
+      "decision": "none"
+    },
+    "Telling annotated splice donors from negatives, compared with Pangolin": {
+      "decision": "none"
+    },
+    "Agreement of attribution scores between replicates and methods": {
+      "decision": "none"
+    },
+    "Tissue-specific fold change from predicted coverage": {
+      "decision": "none"
+    },
+    "Tissue-specific fold change from attribution scores": {
+      "decision": "none"
+    }
+  }
+}

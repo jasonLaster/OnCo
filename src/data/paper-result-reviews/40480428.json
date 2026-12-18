@@ -1,0 +1,119 @@
+{
+  "pmid": "40480428",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Prior immunotherapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "No prior immunotherapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Treatment-naive": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Previously treated": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    }
+  },
+  "endpoints": {
+    "Response lasting at least 24 months": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "The median DOR was 40.0 months (95% CI: 23.1-NE) (Figure 1A), with responses lasting at least 24 months"
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any-grade and grade 3/4 treatment-related AEs (TRAEs) occurred in 92 (94%) and 45 (46%) patients, respectively."
+    },
+    "Treatment-related nausea, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently reported (≥30%) any-grade TRAEs were nausea (52%), diarrhea (44%), fatigue (33%), and vomiting (30%)"
+    },
+    "Treatment-related diarrhea, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently reported (≥30%) any-grade TRAEs were nausea (52%), diarrhea (44%), fatigue (33%), and vomiting (30%)"
+    },
+    "Treatment-related fatigue, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently reported (≥30%) any-grade TRAEs were nausea (52%), diarrhea (44%), fatigue (33%), and vomiting (30%)"
+    },
+    "Treatment-related vomiting, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequently reported (≥30%) any-grade TRAEs were nausea (52%), diarrhea (44%), fatigue (33%), and vomiting (30%)"
+    },
+    "Fever from any cause, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-causality and treatment-related pyrexia of any grade occurred in 22% and 8% of patients, respectively, with no grade ≥3 events."
+    },
+    "Treatment-related fever, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-causality and treatment-related pyrexia of any grade occurred in 22% and 8% of patients, respectively, with no grade ≥3 events."
+    },
+    "Treatment-related event leading to dose reduction of both drugs": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "TRAEs led to dose reduction of both encorafenib and binimetinib in 25 (26%) patients and permanent discontinuation of both encorafenib and binimetinib in 16 (16%) patients"
+    },
+    "Treatment-related event leading to permanent discontinuation of both drugs": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TRAEs led to dose reduction of both encorafenib and binimetinib in 25 (26%) patients and permanent discontinuation of both encorafenib and binimetinib in 16 (16%) patients"
+    },
+    "Treatment-related fatigue by prior immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "While overall TRAE profiles were comparable, occurrences of fatigue (54% vs 7%), pruritus (25% vs 0%), and maculopapular rash (17% vs 0%) were higher (≥15%) in patients who received prior immunotherapy than in those who had not."
+    },
+    "Treatment-related pruritus by prior immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "While overall TRAE profiles were comparable, occurrences of fatigue (54% vs 7%), pruritus (25% vs 0%), and maculopapular rash (17% vs 0%) were higher (≥15%) in patients who received prior immunotherapy than in those who had not."
+    },
+    "Treatment-related maculopapular rash by prior immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "While overall TRAE profiles were comparable, occurrences of fatigue (54% vs 7%), pruritus (25% vs 0%), and maculopapular rash (17% vs 0%) were higher (≥15%) in patients who received prior immunotherapy than in those who had not."
+    },
+    "Treatment-related acute pancreatitis after prior immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of immune-related TRAEs was low; acute pancreatitis and pneumonitis each occurred in one (4%) patient who had received prior immunotherapy"
+    },
+    "Treatment-related pneumonitis after prior immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of immune-related TRAEs was low; acute pancreatitis and pneumonitis each occurred in one (4%) patient who had received prior immunotherapy"
+    },
+    "Received the combination for at least 2 years": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "41% and 10% of patients, respectively, received the combination for at least 2 years"
+    },
+    "Still receiving treatment at the data cutoff": {
+      "decision": "none"
+    },
+    "Time to onset of treatment-related nausea": {
+      "decision": "none"
+    },
+    "Time to onset of treatment-related diarrhea": {
+      "decision": "none"
+    },
+    "Time to onset of treatment-related fatigue": {
+      "decision": "none"
+    },
+    "Time to onset of treatment-related vomiting": {
+      "decision": "none"
+    }
+  }
+}

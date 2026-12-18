@@ -25,7 +25,7 @@ export const surgeryClaims: ClaimInput[] = [
   },
   {
     id: "igbc-t1b-os", kind: "effect", situation: T1B, outcome: { endpoint: "overall-survival" }, regimen: "re-resection-vs-none",
-    statement: "The Dutch incidental T1b comparison found no significant overall survival difference, although pooled T1b cohorts associated extended surgery with better overall survival.",
+    statement: "In the Dutch registry study by de Savornin Lohman and colleagues, re-resection for incidental T1b gallbladder cancer showed no significant overall survival difference (median 56.0 versus 60.0 months, P = 0.705), whereas the meta-analysis of 26 cohorts (1,316 patients) by Cho and colleagues associated extended versus simple cholecystectomy with better 5-year overall survival (hazard ratio 0.48, 95% CI 0.33 to 0.70, P = 0.0001).",
     evidence: [
       { ...observation, result: "igbc-dutch-t1b", applicability: { confounded: selection } },
       { ...observation, result: "igbc-cho-os", direction: "disputes", applicability: { ...allT1b,
@@ -60,7 +60,7 @@ export const surgeryClaims: ClaimInput[] = [
   },
   {
     id: "igbc-deep-os", kind: "effect", situation: DEEP, outcome: { endpoint: "overall-survival", timeOrigin: "diagnosis" },
-    statement: "In the Dutch registry, median survival from diagnosis was longer with re-resection for both T2 (60 versus 18.1 months) and the group labelled T3/Tx in the figure (23.1 versus 12.1 months).",
+    statement: "In the Dutch registry study by de Savornin Lohman and colleagues, median overall survival from diagnosis was longer with re-resection than without for both T2 disease (60.0 versus 18.1 months, P < 0.001) and the group labelled T3/Tx in the figure (23.1 versus 12.1 months, P < 0.015).",
     evidence: [
       { ...observation, result: "igbc-dutch-t2", applicability: { confounded: selection } },
       { ...observation, result: "igbc-dutch-t3", applicability: { confounded: selection, gallbladderT: "The text says T3 but the methods and figure include Tx, where depth could not be assigned." } },
@@ -69,7 +69,7 @@ export const surgeryClaims: ClaimInput[] = [
   {
     id: "igbc-window", kind: "effect", situation: INVASIVE, outcome: { endpoint: "overall-survival", timeOrigin: "surgery" },
     regimen: "under-four-vs-four-to-eight-vs-over-eight",
-    statement: "The US series included 207 reoperations and excluded early postoperative deaths from the survival analysis, which found the longest median survival from reoperation at 4 to 8 weeks (40.4 months versus 17.4 earlier and 22.4 later, log-rank P = 0.03).",
+    statement: "In the US Extrahepatic Biliary Malignancy Consortium cohort by Ethun and colleagues (207 reoperations, excluding early postoperative deaths), median overall survival from reoperation was longest at 4 to 8 weeks (40.4 months versus 17.4 months under 4 weeks and 22.4 months over 8 weeks, log-rank P = 0.03).",
     evidence: [{ ...observation, result: "igbc-ethun-os", applicability: { gallbladderT: stageMix, confounded: selection } }],
   },
   {

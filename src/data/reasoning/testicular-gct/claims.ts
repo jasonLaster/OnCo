@@ -42,7 +42,7 @@ function benchmark(key: string, statement: string): ClaimInput {
 export const claims: ClaimInput[] = [
   effect("te19-rfr-hr", "For stage I seminoma, one dose of carboplatin was non-inferior to radiotherapy for relapse: at five years 94.7% and 96.0% of people were relapse-free.",
     {}, [["te19-rfr-5y"]]),
-  effect("te19-contralateral-hr", "Fewer new germ cell tumours appeared in the other testicle after carboplatin than after radiotherapy."),
+  effect("te19-contralateral-hr", "In MRC TE19 (EORTC 30982) for stage I seminoma (573 carboplatin versus 904 radiotherapy), fewer contralateral germ cell tumours occurred after single-dose carboplatin than after radiotherapy (2 versus 15 events; hazard ratio 0.22, 95% CI 0.05 to 0.95, P = 0.03)."),
   {
     id: tgctId("te19-wellbeing"), kind: "safety", situation: s.stageOneSeminoma, intervention: ["carboplatin"],
     comparator: [{ kind: "radiotherapy", id: "para-aortic-radiotherapy" }],
@@ -50,27 +50,27 @@ export const claims: ClaimInput[] = [
     evidence: [quoted("MRC TE19 first report", "16039331", "Patients given carboplatin were less lethargic and less likely to take time off work than those given radiotherapy.")],
   },
 
-  series("surv-seminoma-relapse", "In a pooled series of people with stage I seminoma on active surveillance, 13% relapsed."),
-  series("surv-nsgct-relapse", "In a pooled series of people with stage I non-seminoma on active surveillance, 19% relapsed."),
+  series("surv-seminoma-relapse", "In the pooled retrospective series by Kollmannsberger and colleagues (1,344 stage I seminoma patients on active surveillance), 13% (173 patients) relapsed."),
+  series("surv-nsgct-relapse", "In the pooled retrospective series by Kollmannsberger and colleagues (1,139 stage I non-seminoma patients on active surveillance), 19% (221 patients) relapsed."),
   series("surv-dss-5y", "Across stage I seminoma and non-seminoma managed by active surveillance, five-year disease-specific survival was 99.7%."),
 
-  single("111-recurrence-2y", "After one cycle of BEP for high-risk stage I non-seminoma, the two-year rate of malignant recurrence was 1.3%."),
-  safety("111-febrile-neutropenia", "Fever with a low white cell count of grade 3 or 4 occurred in 6.8% of people given one cycle of BEP."),
+  single("111-recurrence-2y", "In the single-arm trial by Cullen and colleagues at 49 months median follow-up after one cycle of BEP for high-risk stage I non-seminoma, the 2-year malignant recurrence rate was 1.3% (95% CI 0.3 to 3.7)."),
+  safety("111-febrile-neutropenia", "In the single-arm trial by Cullen and colleagues for high-risk stage I non-seminoma, grade 3 or 4 febrile neutropenia occurred in 6.8% (16 of 233) after 1 cycle of BEP."),
 
-  single("sems-rfs-2y", "After lymph node surgery alone for seminoma with small retroperitoneal nodes, 81% were free of recurrence at two years."),
-  safety("sems-short-complications", "Short-term complications of the surgery occurred in 7% of patients."),
+  single("sems-rfs-2y", "In SEMS (Daneshmand and colleagues) at 33 months median follow-up after primary retroperitoneal lymph node dissection for early metastatic seminoma, 2-year recurrence-free survival was 81% (12 recurrences, 22%)."),
+  safety("sems-short-complications", "In SEMS (Daneshmand and colleagues), short-term surgical complications occurred in 7% (4 patients) after primary retroperitoneal lymph node dissection."),
   single("sakk-pfs-3y", "With one dose of carboplatin then involved-node radiotherapy for stage IIA or IIB seminoma, three-year progression-free survival was 93.7%."),
-  safety("sakk-neutropenia", "Grade 3 or 4 low neutrophil counts occurred in five of 116 patients."),
+  safety("sakk-neutropenia", "In the phase 2 trial by Papachristofilou and colleagues (116 patients with stage IIA or IIB seminoma given carboplatin then involved-node radiotherapy), grade 3 or 4 neutropenia occurred in 5 of 116 patients (4%)."),
 
-  effect("dewit-pfs-2y", "In good-prognosis disease, three cycles of BEP were equivalent to four: two-year progression-free survival was 90.4% and 89.4%."),
+  effect("dewit-pfs-2y", "In the EORTC/MRC trial by de Wit and colleagues (812 patients with good-prognosis germ cell cancer), 2-year progression-free survival was 90.4% with 3 cycles of BEP versus 89.4% with 4 cycles (difference -1.0%, 80% CI -3.8% to 1.8%)."),
   {
     id: tgctId("dewit-quality-of-life"), kind: "safety", situation: s.good, intervention: ["bleomycin", "etoposide", "cisplatin"],
     comparator: ["bleomycin", "etoposide", "cisplatin"], regimen: "3-cycles-vs-4-cycles",
     statement: "Quality of life was maintained better with three cycles of BEP than with four.",
     evidence: [quoted("EORTC and MRC BEP cycles trial", "11250991", "Quality of life was maintained better in patients receiving three cycles; no differences were detected between 3 and 5 days of treatment.")],
   },
-  effect("culine-efs-4y", "In good-risk non-seminoma, four-year event-free survival was 91% with three cycles of BEP and 86% with four cycles of EP, a difference that was not significant."),
-  effect("culine-os", "Deaths numbered five with three cycles of BEP and 12 with four cycles of EP, and survival was not significantly different."),
+  effect("culine-efs-4y", "In GETUG T93BP (Culine and colleagues) at 53 months median follow-up in good-risk metastatic non-seminoma, 4-year event-free survival was 91% with 3 cycles of BEP versus 86% with 4 cycles of EP (P = 0.135)."),
+  effect("culine-os", "In GETUG T93BP (Culine and colleagues) for good-risk metastatic non-seminoma, 4-year overall survival did not differ significantly between 3 cycles of BEP and 4 cycles of EP (5 versus 12 deaths, P = 0.096)."),
   {
     id: tgctId("bleomycin-lung"), kind: "safety", situation: s.tgct, intervention: ["bleomycin"],
     statement: "In a series of 835 patients given bleomycin for germ cell tumours, 6.8% had lung toxicity and eight died of it. Risk was higher with poorer kidney function, age over 40, stage IV disease and a total dose above 300,000 IU.",
@@ -89,10 +89,10 @@ export const claims: ClaimInput[] = [
   safety("getug13-neurotoxicity", "Grade 3 or 4 nerve toxicity occurred in 7% with dose-dense chemotherapy and 1% with BEP."),
 
   benchmark("igcccg-ns-good", "In a pooled modern series, five-year survival for good-prognosis metastatic non-seminoma was 96%, and 90% were free of progression."),
-  benchmark("igcccg-ns-int", "For intermediate-prognosis non-seminoma in the same series, five-year survival was 89%, and 78% were free of progression."),
-  benchmark("igcccg-ns-poor", "For poor-prognosis non-seminoma in the same series, five-year survival was 67%, and 54% were free of progression."),
+  benchmark("igcccg-ns-int", "In the IGCCCG Update Consortium series by Gillessen and colleagues (9,728 men with metastatic non-seminoma), 5-year overall survival for intermediate-prognosis disease was 89% (CI 88% to 91%) and 5-year progression-free survival was 78% (CI 76% to 80%)."),
+  benchmark("igcccg-ns-poor", "In the IGCCCG Update Consortium series by Gillessen and colleagues (9,728 men with metastatic non-seminoma), 5-year overall survival for poor-prognosis disease was 67% (95% CI 65% to 69%) and 5-year progression-free survival was 54% (95% CI 52% to 56%)."),
   benchmark("igcccg-sem-good", "For good-prognosis metastatic seminoma in the pooled modern series, five-year survival was 95%, and 89% were free of progression."),
-  benchmark("igcccg-sem-int", "For intermediate-prognosis metastatic seminoma, five-year survival was 88%, and 79% were free of progression."),
+  benchmark("igcccg-sem-int", "In the IGCCCG Update Consortium series by Beyer and colleagues (2,451 men with metastatic seminoma), 5-year overall survival for intermediate-prognosis disease was 88% (95% CI 80% to 93%) and 5-year progression-free survival was 79% (95% CI 70% to 85%)."),
 
   single("tip-cr", "Second-line paclitaxel, ifosfamide and cisplatin cleared all signs of cancer in 32 of 46 selected patients."),
   single("tip-pfs-2y", "Two-year progression-free survival in that selected group was 65%."),

@@ -232,7 +232,7 @@ const tnbcResidual: SliceAddition = {
     {
       id: "geparsixto-carboplatin-os", kind: "effect", situation: TN_NEOADJUVANT, intervention: ["carboplatin"], outcome: { endpoint: "overall-survival" },
       regimen: "carboplatin-added-to-paclitaxel-and-liposomal-doxorubicin",
-      statement: "In GeparSixto, the improvement in overall survival with carboplatin in triple-negative breast cancer was not statistically significant.",
+      statement: "In GeparSixto at 47.3 months median follow-up, adding carboplatin to neoadjuvant paclitaxel plus liposomal doxorubicin in triple-negative breast cancer did not yield a statistically significant overall survival improvement (no numeric overall survival estimate was printed in the abstract).",
       evidence: [{ result: "geparsixto-os-tnbc", direction: "supports", inference: "randomized-comparison", applicability: {} }],
     },
     {

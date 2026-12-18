@@ -41,7 +41,7 @@ export const claims: ClaimInput[] = [
   practice("total", s.extensive, "penectomy",
     "A large invasive tumour that cannot be removed by partial surgery may require total removal and a new opening for urine.",
     "Offer total penectomy with perineal urethrostomy to patients with large invasive tumours not amenable to partial amputation."),
-  measured("local", "In retrospective records, local recurrence was 27.7% after penile preservation and 5.3% after partial or total amputation.", "observational-comparison"),
+  measured("local", "In the two-centre retrospective series by Leijte and colleagues, local recurrence was 27.7% after penile-preserving therapy and 5.3% after partial or total amputation.", "observational-comparison"),
   {
     id: pscc("function"), kind: "rate", situation: s.primary, intervention: arms.preserve, comparator: arms.penectomy,
     outcome: { endpoint: "quality-of-life" },
@@ -83,8 +83,8 @@ export const claims: ClaimInput[] = [
     "Offer surgery to patients responding to NAC in whom resection is feasible."),
   measured("tip-response", "In the TIP study, 15 of 30 people (50%) had a response and 22 completed treatment and went on to surgery."),
   measured("tip-pcr", "After TIP, the rate of complete response under the microscope was 10% of all enrolled."),
-  measured("tip-os", "Median overall survival in the TIP study was 17.1 months. There was no group treated with surgery first."),
-  measured("tip-toxicity", "The study recorded one grade 4 event of very low infection-fighting white cells during the last course of TIP.", "rate-description"),
+  measured("tip-os", "In the single-arm phase 2 study of neoadjuvant TIP by Pagliaro and colleagues (30 patients, 20 deaths), median overall survival was 17.1 months (95% CI 10.3 to 60+); there was no upfront surgery comparator."),
+  measured("tip-toxicity", "In the neoadjuvant TIP study by Pagliaro and colleagues, 1 grade 4 neutropenia event occurred during the fourth course of treatment.", "rate-description"),
   practice("palliative-tip", s.distantFirst, "tip",
     "TIP is among the platinum combinations used for distant spread, where direct evidence is limited.",
     "Choices include triplet regimens (TPF, TIP) and doublets (PF, paclitaxel/carboplatin), where doublets appear to have less toxicity."),
@@ -107,5 +107,5 @@ export const claims: ClaimInput[] = [
   practice("tmb", s.tmb, "pembrolizumab",
     "For high tumour mutational burden the guideline discusses treatment across tumour types, including pembrolizumab where available.",
     "While enrolment into clinical trials is preferred, in some jurisdictions, tumour-agnostic, molecularly-selected therapy is available, such as pembrolizumab or dostarlimab for mismatch repair-deficient tumours (or high tumour mutational burden) or trastuzumab deruxtecan for HER2-positive solid tumours."),
-  measured("basket", "The patient with an MSI-H tumour in a small penile cancer series had a partial response and went on to surgery."),
+  measured("basket", "In the rare-tumour pembrolizumab trial by Hahn and colleagues, 1 patient with MSI-H penile cancer had a durable partial response, underwent surgical consolidation and remained disease-free at 38.7 months."),
 ];

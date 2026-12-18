@@ -1244,7 +1244,7 @@ function bound(name: string, result: string, reading: Reading, statement: string
 }
 
 bound("neuroendocrine-treatment", "net-radiant4-os-interim", "comparison",
-  "The planned interim analysis in progressive nonfunctioning neuroendocrine tumours did not establish an overall survival benefit for everolimus over placebo.",
+  "In the first pre-planned interim overall survival analysis of RADIANT-4 for advanced non-functional neuroendocrine tumours, everolimus versus placebo had a hazard ratio of 0.64 (95% CI 0.40 to 1.05, one-sided P = 0.037 against a prespecified significance boundary of 0.0002), not establishing a survival benefit.",
   "The interim result did not cross the prespecified statistical boundary.", { ...uncertain, ...immature });
 bound("metastatic-nsclc", "keynote-024-os-hr-5y", "comparison",
   "In KEYNOTE-024, the lower hazard of death with pembrolizumab than chemotherapy persisted with longer follow-up.",

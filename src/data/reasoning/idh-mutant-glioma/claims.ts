@@ -53,7 +53,7 @@ export const claims: ClaimInput[] = [
     "In grade 2 IDH-mutant astrocytoma, radiotherapy delayed progression longer than temozolomide alone in an exploratory molecular analysis of the EORTC low-grade glioma trial.",
     [line("e22033-pfs-noncodel-hr", "randomized-subgroup", posthoc)]),
   claim("effect", "e22033-pfs-oligodendroglioma", s.grade2Now("oligodendroglioma"), "e22033", "progression-free-survival",
-    "The EORTC low-grade glioma trial found no significant difference in progression-free survival between temozolomide alone and radiotherapy alone, overall or in the codeleted group. That does not show the two are equivalent.",
+    "In EORTC 22033 (Baumert and colleagues, 477 randomised patients, 48 months median follow-up), temozolomide alone did not significantly differ in progression-free survival from radiotherapy alone across high-risk grade 2 glioma: median 39 months (95% CI 35 to 44) versus 46 months (95% CI 40 to 56), unadjusted hazard ratio 1.16 (95% CI 0.9 to 1.5, P = 0.22). That does not show equivalence.",
     [line("e22033-pfs-hr", "randomized-comparison", { ...pooled, imprecise: "The interval includes no difference, which is what the claim says." })]),
 
   claim("effect", "catnon-adjuvant-os", s.grade3("idh-mutant-astrocytoma"), "catnonAdjuvant", "overall-survival",

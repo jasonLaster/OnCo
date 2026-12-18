@@ -287,3 +287,4 @@ import { pool458 } from "./ingestion-backfill-pool458-liquid-biopsy-2026-12"; in
 import { pool457 } from "./ingestion-backfill-pool457-w82-2026-12"; ingestionPools.push(pool457);
 import { pool459 } from "./ingestion-backfill-pool459-breast-cfdna-2026-12"; ingestionPools.push(pool459);
 import { pool461 } from "./ingestion-backfill-pool461-mced-2026-12"; ingestionPools.push(pool461);
+import { pool462 } from "./ingestion-backfill-pool462-rna-diagnostics-2026-12"; ingestionPools.push(pool462);

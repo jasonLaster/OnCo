@@ -17,7 +17,7 @@ const calendar = (date?: string | null) => date && date.length >= 10 ?
   new Date(date).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "UTC" }) : date ?? "Date unknown";
 const dayOf = (value: string) => new Date(endOfPeriod(value)).toISOString().slice(0, 10);
 const heading = (title: string) => title.replaceAll("-", "‑");
-const dimensions = { technical: "Delivery", "clinical-efficacy": "Clinical benefit", "clinical-safety": "Safety",
+const dimensions = { technical: "Feasibility", "clinical-efficacy": "Clinical benefit", "clinical-safety": "Safety",
   "manufacturing-access": "Access & production", "commercial-adoption": "Commercial backing" };
 const label = { supported: "Supported in scope", contradicted: "Contradicted in scope", contested: "Contested",
   indirect: "Indirect", open: "Open", untested: "Untested", cleared: "Cleared", stopped: "Stopped", varies: "Varies by product" };
@@ -274,7 +274,7 @@ function Leaderboard({ current, visit, book, choose }: { current: ResearchView; 
           <span className="numeric">{r.total ? r.met + " / " + r.total : "—"}</span>
           <span className="rate">{r.rate !== null ? <><span className="bar"><i style={{ width: r.rate * 100 + "%" }} /></span>{Math.round(r.rate * 100)}%</> : "Unranked"}</span>
           <span className="wide">{r.pending + r.unresolved ? r.pending + " pending · " + r.unresolved + " for review" :
-            r.total ? "Reviewed" : scoreReason(item.hypothesis)}</span>
+            r.total ? "Reviewed" : r.unscored > 1 ? r.unscored + " unscored statements" : scoreReason(item.hypothesis)}</span>
         </button>;
       })}
     </div>}
@@ -297,13 +297,22 @@ function Board() {
   const [mode, setMode] = useState<ReplayMode>("public");
   const [date, setDate] = useState(latest);
   const [selected, select] = useState("");
+  const [query, setQuery] = useState("");
   const [omitted, omit] = useState<string>();
   const view = researchAsOf(snapshot.editorial, date, mode, { omitBridgeFrom: omitted });
-  const entries = choices(view);
+  const normalize = (s: string) => s.toLowerCase().replace(/\belliot\b/g, "eliot");
+  const terms = normalize(query.trim()).split(/\s+/);
+  const entries = choices(view).filter(e => {
+    const text = normalize([e.title, ...e.names, e.bet?.bet.question, ...e.items.map(i => i.hypothesis.statement)].join(" "));
+    return terms.every(t => text.includes(t));
+  });
   const current = selected ? entries.find(e => e.caseId === selected) : entries[0];
   const known = new Map(snapshot.editorial.map(r => [r.node.id, r.knownAt]));
   function jump(day: string) { if (/^\d{4}-\d\d-\d\d$/.test(day)) { setDate(day > latest ? latest : day); omit(undefined); } }
-  function visit(id: string) { select(id); setTab("arguments"); omit(undefined); window.scrollTo(0, 0); }
+  function visit(id: string) {
+    if (tab === "leaderboard") setQuery("");
+    select(id); setTab("arguments"); omit(undefined); window.scrollTo(0, 0);
+  }
   const history = current ? caseHistory(current, { view, known, mode }) : new Map<string, string[]>();
   const review: Review = { view, date, known, jump, omitted, mode, history, toggleBridge: id => omit(omitted === id ? undefined : id) };
   const previous = [...history.keys()].filter(d => d < date).at(-1);
@@ -326,21 +335,26 @@ function Board() {
     </div>}
     {tab === "leaderboard" ? <Leaderboard current={view} visit={visit} book={book} choose={choose} /> :
       <div className="layout">
-        <aside><div className="picker"><label>Viewing <select value={current?.caseId ?? ""} onChange={e => visit(e.target.value)}>
+        <aside>
+          <input type="search" aria-label="Find arguments or authors" placeholder="Find arguments or authors"
+            value={query} onChange={e => { setQuery(e.target.value); select(""); omit(undefined); }} />
+          <div className="picker"><label>Viewing <select value={current?.caseId ?? ""} onChange={e => visit(e.target.value)}>
           {!current && <option value="">Choose an argument</option>}
           {entries.map(c => <option key={c.caseId} value={c.caseId}>{c.title}</option>)}</select></label></div>
           <div className="cases">{[true, false].map(isBet => {
             const list = entries.filter(c => Boolean(c.bet) === isBet);
             return list.length ? <section key={String(isBet)}><h3>{isBet ? "Bets" : "Hypotheses"} <span>{list.length}</span></h3>
               {list.map(c => <button key={c.caseId} aria-pressed={c.caseId === current?.caseId} onClick={() => visit(c.caseId)}>
-                <b>{c.title}</b><small>{c.bet ? c.bet.routes.length + " routes · " + c.bet.bet.gates.length + " tests" : c.names.join(" · ")}</small>
+                <b>{c.title}</b><small>{c.bet ? c.bet.routes.length + (c.bet.routes.length === 1 ? " route · " : " routes · ") + c.bet.bet.gates.length + " tests" : c.names.join(" · ")}</small>
               </button>)}</section> : null;
           })}</div>
         </aside>
         <div className="detail" key={current?.caseId}>
           {omitted && <div className="notice" role="status"><span>What if the assumption fails? The source stays on record.</span><button onClick={() => omit(undefined)}>Reset</button></div>}
           {current?.bet ? <BetView entry={current.bet} review={review} /> : current ?
-            <Statements group={current} review={review} /> : <div><h1>{entries.length ? "This argument isn’t visible yet" : "No entries at this date"}</h1>
+            <Statements group={current} review={review} /> : query && !entries.length ? <div><h1>No matching arguments</h1>
+              <button className="action" onClick={() => { setQuery(""); select(""); }}>Clear search</button></div> :
+            <div><h1>{entries.length ? "This argument isn’t visible yet" : "No entries at this date"}</h1>
               <p>Choose a later date or another argument. Public sources can also reconstruct an earlier record.</p>
               <button className="action" onClick={() => jump(latest)}>Return to latest</button></div>}
         </div>

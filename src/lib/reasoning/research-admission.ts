@@ -34,15 +34,28 @@ export async function researchDigest(bytes: Uint8Array | string): Promise<string
 }
 
 /** Visual transcriptions pin the image and the recorded text separately. Never claim OCR verified it. */
-export async function verifyResearchCapture(s: ResearchSource, bytes: Uint8Array) {
+export async function verifyResearchCapture(s: ResearchSource, bytes: Uint8Array, byline?: string) {
   requireThat(await researchDigest(bytes) === s.artifactSha256, "Source bytes changed");
   requireThat(await researchDigest(s.span) === s.spanSha256, "Source span changed");
   if (s.method === "verbatim") {
     const raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     // A quoted post, a linked abstract and a search result may appear in the same response.
-    // Bind the span to the named field for the two structured capture formats we admit.
+    // Bind the span to the named field for each structured capture format we admit.
     const { hostname, pathname } = new URL(s.url);
-    if (s.medium === "post" && /(^|\.)(x|twitter)\.com$/.test(hostname)) {
+    if (s.format === "substack-post") {
+      const post = JSON.parse(raw);
+      // Formatting can split one sentence. Remove emphasis alone, preserving every printed
+      // character. Never join paragraphs or match a link target, script or preview metadata.
+      const inBody = typeof post.body_html === "string" && post.body_html
+        .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "<br>")
+        .replace(/<\/?(?:strong|em|i|b)>/gi, "")
+        .split(/<[^>]+>/).some((part: string) => part.includes(s.span));
+      requireThat(post.audience === "everyone" && post.canonical_url === s.url && post.title === s.title &&
+        post.post_date === s.published && inBody &&
+        (s.medium === "release" || (byline && Array.isArray(post.publishedBylines) &&
+          post.publishedBylines.some((person: { name?: string }) => person?.name === byline))),
+      "Wrong publisher post, date, byline or body text");
+    } else if (s.medium === "post" && /(^|\.)(x|twitter)\.com$/.test(hostname)) {
       const { tweet } = JSON.parse(raw);
       requireThat(tweet?.url === s.url && typeof tweet.text === "string" && tweet.text.includes(s.span) &&
         s.published && Date.parse(tweet.created_at) === Date.parse(s.published), "Wrong post, date or author text");

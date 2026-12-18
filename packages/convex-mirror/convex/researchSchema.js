@@ -1,7 +1,7 @@
 import { defineTable } from "convex/server";
 import { v } from "convex/values";
 
-// Kept out of KINDS, heads, bodies and editions. No public Explorer function reads these tables.
+// Kept out of KINDS, heads, bodies and clinical editions. Only the reviewed release is public.
 export const book = v.union(v.literal("editorial"), v.literal("sandbox"));
 export const researchTables = {
   researchArtifacts: defineTable({
@@ -10,4 +10,6 @@ export const researchTables = {
   researchJournal: defineTable({
     book, seq: v.number(), key: v.string(), kind: v.string(), knownAt: v.string(), json: v.string(), rev: v.string(),
   }).index("by_sequence", ["book", "seq"]),
+  researchReleases: defineTable({ slot: v.literal("current"), hash: v.string(), json: v.string() })
+    .index("by_slot", ["slot"]),
 };

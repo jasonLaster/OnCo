@@ -108,6 +108,26 @@ describe("research admission and the clinical boundary", () => {
       access: "abstract-only" }, bytes)).rejects.toThrow("abstract");
   });
 
+  it("binds an essay to the public byline, date, URL and exact text inside a paragraph", async () => {
+    const base = source("A title", "essay");
+    const post = { title: base.title, canonical_url: base.url, post_date: base.published, audience: "everyone",
+      publishedBylines: [{ name: "Iris" }], description: "Preview only",
+      body_html: '<p>Keep <em>these</em> words.</p><p>Next.</p><a href="private">Link</a><script>secret</script>' };
+    async function check(span: string, name = "Iris", changes = {}) {
+      const bytes = new TextEncoder().encode(JSON.stringify({ ...post, ...changes }));
+      return verifyResearchCapture({ ...base, format: "substack-post", span, spanSha256: await researchDigest(span),
+        artifactSha256: await researchDigest(bytes) }, bytes, name);
+    }
+    await check("Keep these words.");
+    for (const span of ["Keep those words.", "Preview only", "words.Next.", "private", "secret"]) {
+      await expect(check(span)).rejects.toThrow("body text");
+    }
+    await expect(check("Keep", "Another author")).rejects.toThrow("byline");
+    for (const changes of [{ audience: "only_paid" }, { canonical_url: "https://other.example" }, { post_date: date }]) {
+      await expect(check("Keep", "Iris", changes)).rejects.toThrow("publisher post");
+    }
+  });
+
   it("does not mix editorial and fictional books or allow insecure sources", () => {
     expect(() => checkResearchBook(hypothesis(), "editorial")).toThrow("separate");
     const h = hypothesis();

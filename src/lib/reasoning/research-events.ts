@@ -7,6 +7,12 @@ export function sourceOf(n: ResearchNode): ResearchSource | undefined {
   return "source" in n ? n.source : undefined;
 }
 
+export function bylineOf(n: ResearchNode) {
+  const attribution = n.kind === "bet" && n.owner.role === "attributed" ? n.owner.attribution :
+    "attribution" in n ? n.attribution : undefined;
+  return (attribution?.reportedBy ?? attribution?.speaker)?.name;
+}
+
 /** Use the last possible instant for a coarse date. Reject calendar rollover and local timestamps. */
 export function endOfPeriod(value: string): number {
   if (/^\d{4}$/.test(value)) return Date.parse(value + "-12-31T23:59:59.999Z");

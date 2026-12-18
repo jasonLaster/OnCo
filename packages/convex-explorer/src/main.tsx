@@ -1,10 +1,11 @@
-import { Component, useEffect, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useConvexConnectionState, useQuery } from "convex/react";
 import {
   BookOpen,
   ChartNoAxesCombined,
   CircleAlert,
+  Compass,
   GitFork,
   Layers3,
   LayoutGrid,
@@ -35,12 +36,14 @@ import { Editions, RevisionDrawer } from "./Editions";
 
 const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const evalUrl = import.meta.env.VITE_EVAL_CONVEX_URL || url;
+const Research = lazy(() => import("./Research"));
 const tabs = [
   ["", "Overview", LayoutGrid],
   ["catalog", "Catalog", BookOpen],
   ["claims", "Claims", Quote],
   ["ask", "Ask", Sparkles],
   ["slices", "Slices", GitFork],
+  ["research", "Research", Compass],
   ["conflicts", "Conflicts", CircleAlert],
   ["ingest", "Ingest", Workflow],
   ["editions", "Editions", Layers3],
@@ -90,13 +93,22 @@ function Header({ page }: { page: Page }) {
 }
 function focusSearch() {
   const field = document.querySelector<HTMLInputElement>('input[type="search"]');
-  field?.focus();
-  field?.select();
+  if (!field) return;
+  const focus = () => { field.focus(); field.select(); };
+  if (!field.getClientRects().length && field.id) {
+    const toggle = document.querySelector<HTMLButtonElement>(`button[aria-controls="${CSS.escape(field.id)}"][aria-expanded="false"]`);
+    if (toggle) {
+      toggle.click();
+      requestAnimationFrame(focus);
+      return;
+    }
+  }
+  focus();
 }
 function DataView({ route }: { route: Route }) {
   const isEval = route.page === "evals";
   const activeUrl = isEval ? evalUrl : url;
-  const data = useQuery(api.overview, isEval ? "skip" : {});
+  const data = useQuery(api.overview, isEval || route.page === "research" ? "skip" : {});
   const { isWebSocketConnected: connected } = useConvexConnectionState();
   const [waiting, setWaiting] = useState(false);
   useEffect(() => {
@@ -126,7 +138,9 @@ function DataView({ route }: { route: Route }) {
           {data ? "Displayed data may be stale." : "Check the backend and VITE_CONVEX_URL."}
         </div>
       )}
-      {isEval ? (
+      {page === "research" ? (
+        <Suspense fallback={<Skeleton />}><Research id={id} params={params} /></Suspense>
+      ) : isEval ? (
         <Evals key={id} id={id} params={params} />
       ) : !data ? (
         !waiting && <Skeleton />

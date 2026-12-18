@@ -42,6 +42,11 @@ nav button[aria-pressed=true] { color:var(--teal); border-color:var(--teal) }
 .date button:disabled { color:#677a74 }
 .layout { display:grid; grid-template-columns:minmax(208px,24%) minmax(0,1fr); gap:clamp(26px,4vw,64px); min-height:62vh }
 aside { border-right:1px solid var(--line); padding:32px clamp(12px,2vw,28px) 0 0 }
+aside input { width:100%; border:1px solid #bdcbc3; border-radius:7px; padding:9px; margin-bottom:15px; font-size:14px }
+@media(min-width:831px) {
+  aside { align-self:start; position:sticky; top:0; max-height:95vh; display:flex; flex-direction:column }
+  .cases { overflow:auto; padding:5px; scrollbar-width:thin }
+}
 h3, .eyebrow, .columns, .atom small:first-child, .stamp span { font-size:11px; font-weight:650; text-transform:uppercase; letter-spacing:1.2px; color:var(--muted) }
 .eyebrow { color:var(--teal); letter-spacing:1.45px; display:flex; gap:9px }
 .cases h3 { margin:0 0 8px 12px }

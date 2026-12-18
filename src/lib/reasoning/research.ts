@@ -129,7 +129,8 @@ export function forecastBoard(items: { hypothesis: Hypothesis; forecast: Forecas
   const scores = [...speakers.values()].map(row => {
     const total = row.met + row.missed;
     return { ...row, total, rate: total ? row.met / total : null, rank: null as number | null };
-  }).sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.total - a.total || a.name.localeCompare(b.name));
+  }).sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.total - a.total ||
+    b.ids.length - a.ids.length || a.name.localeCompare(b.name));
   for (const [i, score] of scores.entries()) {
     if (score.rate !== null) score.rank = i && scores[i - 1].rate === score.rate ? scores[i - 1].rank : i + 1;
   }

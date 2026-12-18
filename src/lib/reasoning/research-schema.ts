@@ -31,6 +31,9 @@ export const ResearchSourceSchema = z.strictObject({
   // Includes authored words only. Never trim, normalise punctuation or add ellipses.
   span: z.string().max(1200).refine(s => s.trim().length > 0),
   method: z.enum(["verbatim", "visual-transcription"]),
+  // Public publisher API responses include recommendations, comments and several bylines.
+  // Keep older raw HTML captures readable without assuming they use the same format.
+  format: z.literal("substack-post").optional(),
   access: z.enum(["full-primary", "abstract-only", "preview-excerpt", "secondary-summary"]),
   medium: z.enum(["post", "essay", "slide", "paper", "filing", "release", "register", "catalogue", "search"]),
 }).superRefine((s, ctx) => {
@@ -44,6 +47,9 @@ export const ResearchSourceSchema = z.strictObject({
   }
   if (s.method === "visual-transcription" && s.medium !== "slide") {
     ctx.addIssue({ code: "custom", message: "Only slides can carry a visual transcription" });
+  }
+  if (s.format && (!["essay", "release"].includes(s.medium) || s.method !== "verbatim" || s.access !== "full-primary")) {
+    ctx.addIssue({ code: "custom", message: "A publisher export must be a full original essay or announcement" });
   }
 });
 export type ResearchSource = z.infer<typeof ResearchSourceSchema>;

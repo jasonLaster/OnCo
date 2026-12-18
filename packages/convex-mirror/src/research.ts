@@ -7,6 +7,7 @@ import { z } from "zod";
 import { canonical } from "../convex/lib/canonical.js";
 import { MIRROR_DIR, REPO_ROOT } from "./client";
 import { sandbox } from "./research-sandbox";
+import { bylineOf } from "../../../src/lib/reasoning/research-events";
 import { checkResearchBook, researchByEntity, researchDigest, validateResearch, verifyResearchCapture } from "../../../src/lib/reasoning/research-admission";
 import { ResearchNodeSchema, ResearchRefSchema, sourceOf, type ResearchRow } from "../../../src/lib/reasoning/research-schema";
 
@@ -72,7 +73,7 @@ async function load(file: string, catalogue: string) {
     outsideRepo(artifact);
     const bytes = readFileSync(artifact);
     if (!bytes.length || bytes.length > 512 * 1024) throw Error("Expected a 1–524288 byte capture");
-    await verifyResearchCapture(source, bytes);
+    await verifyResearchCapture(source, bytes, bylineOf(n));
     artifacts.set(source.artifactSha256, bytes);
   }
   const knownAt = new Date().toISOString();
@@ -108,6 +109,20 @@ async function main() {
     return ingest("editorial", await load(file, catalogue), action === "check");
   }
   if (action === "verify") return [await read("verify", "editorial"), await read("verify", "sandbox")];
+  if (action === "prepare" && file && catalogue?.endsWith(".json")) {
+    outsideRepo(realpathSync(file));
+    outsideRepo(catalogue);
+    const { prepareRelease } = await import("./research-release");
+    const before = await read<{ sha256: string }>("verify", "editorial");
+    const rows = await read<ResearchRow[]>("read", "editorial");
+    const after = await read<{ sha256: string }>("verify", "editorial");
+    if (before.sha256 !== after.sha256) throw Error("Journal changed during review");
+    const edition = prepareRelease(rows, JSON.parse(readFileSync(file, "utf8")), new Date().toISOString().slice(0, 10));
+    const json = canonical(edition);
+    const hash = await researchDigest(json);
+    writeFileSync(catalogue, JSON.stringify({ hash, json }), { mode: 0o600, flag: "wx" });
+    return { questions: edition.cards.length, hash, bytes: Buffer.byteLength(json), journal: after.sha256 };
+  }
   if (action === "report" && file?.endsWith(".html")) {
     outsideRepo(file);
     const { report } = await import("./research-report");
@@ -115,7 +130,7 @@ async function main() {
     writeFileSync(file, result, { mode: 0o600, flag: "wx" });
     return { file, bytes: Buffer.byteLength(result) };
   }
-  throw Error("Usage: bun run research [check FILE REFS | import FILE REFS | sandbox | verify | report NEW.html]");
+  throw Error("Usage: bun run research [check FILE REFS | import FILE REFS | sandbox | verify | report NEW.html | prepare PLAN NEW.json]");
 }
 
 if (import.meta.main) console.log(JSON.stringify(await main(), null, 2));

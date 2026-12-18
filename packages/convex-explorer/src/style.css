@@ -820,13 +820,13 @@ dialog::backdrop {
 .signal-pill.decision:hover {
   text-decoration: underline;
 }
-/* Nine tabs and the two header buttons fit on one row between the two-row breakpoint and here once the icons go. */
-@media (max-width: 1450px) {
+/* Ten destinations share the header with the brand, search and theme controls. */
+@media (max-width: 1600px) {
   nav a svg {
     display: none;
   }
 }
-@media (max-width: 1220px) {
+@media (max-width: 1360px) {
   .bar {
     gap: 20px;
   }
@@ -842,7 +842,7 @@ dialog::backdrop {
     padding: 0 10px;
   }
 }
-@media (max-width: 998px) {
+@media (max-width: 1120px) {
   .bar {
     flex-wrap: wrap;
     padding-top: 12px;
@@ -887,7 +887,7 @@ dialog::backdrop {
 }
 /* Keep all nine destinations readable, including the last one, without clipping
    labels at either edge of a horizontally scrolled bar. */
-@media (max-width: 740px) {
+@media (max-width: 810px) {
   nav {
     flex-wrap: wrap;
     height: auto;

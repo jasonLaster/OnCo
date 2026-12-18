@@ -22,16 +22,22 @@ A standalone, read-only React + Vite client for the public Convex explorer queri
    bun install
    bun run dev
    ```
-   Open [http://127.0.0.1:4173/#/](http://127.0.0.1:4173/#/).
+   Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/).
 
 ## Navigating
+
+Open **Research** at [`/research`](http://127.0.0.1:4173/research) to browse bets and hypotheses,
+check the original sources and replay the evidence by date. The [author leaderboard](http://127.0.0.1:4173/research?view=authors)
+lists unranked statements separately from scored outcomes. The board subscribes only to
+`researchBoard:current` on `VITE_CONVEX_URL`. See [research publication](../../docs/convex/RESEARCH.md)
+for the public fields and private journal boundary.
 
 Open **Evals** at [`/evals`](http://127.0.0.1:4173/evals) to inspect suites, run history, input versions,
 case comparisons and test outcomes. This view can read a separate deployment via `VITE_EVAL_CONVEX_URL`
 (public client origin, defaulting to `VITE_CONVEX_URL`). It does not require a catalogue sync. See the
 [evaluation archive guide](../../docs/evals/ARCHIVE.md) for setup and data visibility.
 
-Press `/` to focus the search box or jump to Catalog. The hash URL preserves the view, catalogue filters,
+Press `/` to focus the search box or jump to Catalog. The URL preserves the view, catalogue filters,
 slice tab, evidence search and revision inspector. Paper selection and filters within an entity stay in
 the current view. Click **Revision History** to inspect the current head and up to 25 revisions.
 

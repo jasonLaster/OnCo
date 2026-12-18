@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const pages = ["", "catalog", "entity", "claims", "ask", "slices", "conflicts", "ingest", "editions", "evals"] as const;
+const pages = ["", "catalog", "entity", "claims", "ask", "slices", "research", "conflicts", "ingest", "editions", "evals"] as const;
 export type Page = (typeof pages)[number];
 export type Route = { page: Page; id: string; params: URLSearchParams };
 type Params = Record<string, string | undefined>;
@@ -28,7 +28,7 @@ export function parseUrl(input: string): Route {
   const [path = "", query = ""] = raw.replace(/^#\/?|^\/+/, "").split(/\?(.*)/);
   const [name = "", ...rest] = path.split("/");
   const page = pages.find(item => item === name) ?? "";
-  const encodedId = page === "entity" || page === "slices" || page === "evals" ? rest.join("/") : "";
+  const encodedId = page === "entity" || page === "slices" || page === "evals" || page === "research" ? rest.join("/") : "";
   let id = encodedId;
   try {
     id = decodeURIComponent(encodedId);

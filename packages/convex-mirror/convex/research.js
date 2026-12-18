@@ -4,6 +4,7 @@ import { v } from "convex/values";
 import { canonical, sha256, utf8 } from "./lib/canonical.js";
 import { book } from "./researchSchema.js";
 import { sourceOf } from "../../../src/lib/reasoning/research-schema";
+import { bylineOf } from "../../../src/lib/reasoning/research-events";
 import { checkResearchBook, validateResearch, verifyResearchCapture } from "../../../src/lib/reasoning/research-admission";
 
 // The pilot reads one bounded journal in a transaction. Fail closed rather than replaying a prefix.
@@ -63,7 +64,7 @@ export const append = mutation({
       if (source) {
         const doc = await artifact(ctx, book, source.artifactSha256);
         if (!doc) throw Error("Missing research artifact");
-        await verifyResearchCapture(source, new Uint8Array(doc.bytes));
+        await verifyResearchCapture(source, new Uint8Array(doc.bytes), bylineOf(node));
       }
       await ctx.db.insert("researchJournal", row);
     }
@@ -90,7 +91,7 @@ export const verify = query({
       if (!s) continue;
       const doc = await artifact(ctx, book, s.artifactSha256);
       if (!doc) throw Error("Missing source bytes");
-      await verifyResearchCapture(s, new Uint8Array(doc.bytes));
+      await verifyResearchCapture(s, new Uint8Array(doc.bytes), bylineOf(parsed[i]));
       sources.add(s.artifactSha256);
     }
     return { book, records: rows.length, artifacts: sources.size,

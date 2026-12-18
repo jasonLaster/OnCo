@@ -1,11 +1,17 @@
 # Bets and hypotheses
 
-The private research board tracks what a person said, which claims would have to hold, and what
-new evidence changes. It reads two small journals in a dedicated, anonymous **local Convex**
-deployment. The editorial journal holds the real records and original captures. The sandbox
-contains only fictional forecasts. Git holds the software, tests and a generator for that exercise.
+The [Explorer research board](https://onco.jlast.io/research) tracks editorial bets and attributed
+hypotheses. It shows named authors, paraphrases, original links, claims, evidence and limitations.
+Filter by author, topic or kind. Select a date to reconstruct what the sources showed then.
+Later retractions stay visible as warnings. The [leaderboard](https://onco.jlast.io/research?view=authors)
+shows how many statements each author made and ranks only independently resolved forecasts.
 
-## Open the board
+Production Convex holds a reviewed release in its own table. A separate anonymous **local Convex**
+deployment holds the full editorial journal, original captures and a fictional practice book.
+Git holds the software, tests and a generator for that exercise. A new journal entry never goes
+live automatically.
+
+## Open the private reader
 
 Run commands from the root of the research worktree with Bun, Node and the dependencies installed
 (`npm ci` and `npm ci --prefix packages/convex-mirror`). Use an existing local research deployment
@@ -90,6 +96,35 @@ For the pilot bet, one product in one route and indication has to pass delivery,
 safety, manufacturing and access, and commercial backing. A financing event can speak only to
 commercial questions. A safety stop applies to its own product. A search with no hits supplies
 context and leaves the claim open.
+
+## Publish a reviewed selection
+
+Keep the selection file alongside the private export, outside Git. Its JSON object maps approved
+root IDs to a short `question`, a `topic` and optional `scope` and `related` root IDs. Keys determine
+the public order. Select each author separately when several statements share one question.
+For each author's correction or withdrawal, put an approved paraphrase under that author's
+`revisions` map keyed by update ID. Preparation refuses to omit a correction or copy a review note.
+
+1. Run `bun run research prepare "$review_dir/selection.json" "$review_dir/release.json"`.
+   This verifies the journal before and after the read, then writes a new file containing a hash
+   and canonical JSON. Inspect the complete payload, including every linked study, attribution,
+   limitation and original URL. Check the public wording against original sources. The automatic
+   quotation check can catch a copied span but cannot assess a paraphrase.
+2. With approval to publish, use the deployment's authenticated Convex CLI to read
+   `researchBoard:current` with no arguments. Pass only `json`, `hash` and `expected` to the internal
+   mutation `researchBoard:publish` on that same deployment. Set `expected` to the reviewed
+   previous hash, or null for the first release. A conflicting change requires another review.
+   Never import the private ZIP, journal, plan or HTML into production.
+3. Confirm the public query matches the reviewed JSON and digest, then check the Explorer's
+   question, author, date and leaderboard links. Repeating the same publish should report no
+   change. To withdraw the board, call the internal `researchBoard:unpublish` with the current
+   `expected` hash. To restore a previous release, republish the retained, reviewed file.
+
+The [public query](../../packages/convex-mirror/convex/researchBoard.js) reads a single bounded
+document and accepts no filters or journal selectors. The [release schema](../../src/lib/reasoning/research-release.ts)
+checks the allowed fields, source URL shape and dates. The [builder](../../packages/convex-mirror/src/research-release.ts)
+replays each change date with the same rules as the private reader. The payload is capped at
+750,000 UTF-8 bytes. Clinical editions, catalogue sync and the fictional demo are separate.
 
 ## What a score means
 

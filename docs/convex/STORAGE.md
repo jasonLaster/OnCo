@@ -158,7 +158,7 @@ supplies the privacy patterns and allowed categories.
 | `opsTokenUsage` | Requests, tokens and result counts attributed to a revision. | `identity(revision)` |
 | `opsDaily` | Daily compute, billing, interruption and token aggregates. | `day(day)` |
 
-## Private research journals
+## Research journals and public board
 
 [Bets and hypotheses](RESEARCH.md) use two tables in a dedicated local deployment. Only
 [internal functions](../../packages/convex-mirror/convex/research.js) read and write them.
@@ -168,6 +168,10 @@ The editorial and fictional books have separate sequences and source captures.
 | --- | --- | --- |
 | `researchJournal` | Immutable typed node, canonical JSON, revision hash, sequence and admission time. | `by_sequence(book, seq)` |
 | `researchArtifacts` | Captured bytes pinned by SHA-256 within a book. | `by_hash(book, sha256)` |
+
+The separate `researchReleases` table stores one reviewed public document at `by_slot("current")`.
+[The board query](../../packages/convex-mirror/convex/researchBoard.js) reads only this document.
+Only an internal mutation can replace or withdraw it. Production does not need either private book.
 
 ## Access scopes
 

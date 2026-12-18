@@ -4,17 +4,19 @@ import { connection, restore, rpc } from "../evals/store";
 import { query } from "../evals/sync";
 import type { Run } from "../evals/model";
 import { arms } from "./mcp-server";
+import { models } from "./models";
 import { decisions } from "./decisions";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
 import { summarizeRun } from "./grader";
 
 const archived = z.object({
-  set: z.literal("decisions"), model: z.enum(["haiku", "sonnet", "opus"]),
+  set: z.literal("decisions"), model: z.enum(models),
   revision: z.string().regex(/^[a-f0-9]{40}$/),
   planned: z.number().int(),
   results: z.array(z.object({
-    model: z.string(), arm: z.enum(arms), id: z.string(), question: z.string(),
+    model: z.string(), modelIds: z.array(z.string()).optional(), arm: z.enum(arms), id: z.string(), question: z.string(),
     result: z.string().min(1), error: z.undefined().optional(),
+    toolNames: z.array(z.string()).optional(), graphCalls: z.number().int().nonnegative().optional(),
     toolCalls: z.number().int().nonnegative(), toolErrors: z.number().int().nonnegative(),
     duration_ms: z.number().nonnegative(),
   })),

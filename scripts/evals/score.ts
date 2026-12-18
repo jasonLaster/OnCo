@@ -283,8 +283,16 @@ export function project(id: string, data: unknown): Score {
     score.gate = bool(r.accepted);
   } else if (id === "agent-ablation") {
     const decisions = r.set === "decisions";
+    const dual = !decisions && r.citationPolicy === "corpus-and-task";
     for (const arm of list(s.table)) {
       pair(a, (r.citationPolicy === "task-allowlist" ? "Task allowlist · " : "") + arm.arm, arm.passed, arm.total);
+      if (dual) {
+        const responses = list(r.results).filter(x => x.arm === arm.arm);
+        if (responses.length !== arm.total || responses.some(x => typeof obj(x.taskGrade).overallPass !== "boolean")) {
+          throw Error("Missing per-task grade in dual citation report");
+        }
+        pair(a, "Task allowlist · " + arm.arm, responses.filter(x => !x.error && obj(x.taskGrade).overallPass).length, responses.length);
+      }
       value(a, arm.arm + " errors", arm.errors);
       value(a, arm.arm + " calls", arm.calls);
       if (decisions) {
@@ -313,6 +321,12 @@ export function project(id: string, data: unknown): Score {
       const grade = obj(x.grade);
       const metrics: Metric[] = [];
       value(metrics, "Tool calls", x.toolCalls);
+      // Older runs captured a total only. Never assume all graph-arm calls
+      // reached the graph, or infer zero when the split wasn't recorded.
+      if (x.arm === "full-graph" && numeric(x.toolCalls) && numeric(x.graphCalls) &&
+        Number.isInteger(x.graphCalls) && x.graphCalls >= 0 && x.graphCalls <= x.toolCalls) {
+        value(metrics, "Graph-only calls", x.graphCalls);
+      }
       if (numeric(x.duration_ms)) metrics.push(metric("Time", x.duration_ms, "ms"));
       if (decisions) {
         value(metrics, "Tool errors", x.toolErrors);
@@ -332,6 +346,16 @@ export function project(id: string, data: unknown): Score {
         const group = [safe(x.category), safe(x.arm)].join(" · ");
         add({ id: String(x.id), title: safe(x.title), group, state: state(!x.error && !!grade.overallPass), metrics, detail: safe(detail) });
         continue;
+      }
+      if (dual) {
+        const task = obj(x.taskGrade);
+        // Regrading citations must leave every other criterion unchanged.
+        const keys = ["figurePass", "caveatPass", "trapAvoided"];
+        if (keys.some(key => typeof grade[key] !== "boolean" || grade[key] !== task[key]) ||
+            [grade, task].some(g => typeof g.citationPass !== "boolean" ||
+              g.overallPass !== (keys.every(k => g[k]) && g.citationPass)) ||
+            (task.citationPass && !grade.citationPass)) throw Error("Inconsistent citation regrade");
+        pair(metrics, "Task citation", task.citationPass ? 1 : 0, 1);
       }
       add({ id: String(x.id), title: safe(x.question), group: safe(x.arm), state: state(!x.error && !!grade.overallPass), metrics,
         detail: safe(x.error ? "Invocation failed" : Object.keys(grade).filter(k => grade[k] === false && k !== "overallPass").join(" · ")) });

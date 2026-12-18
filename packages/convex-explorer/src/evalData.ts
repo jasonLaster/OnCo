@@ -77,7 +77,7 @@ export function evalName(suite: Suite) {
 export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
-    fields.push("compare models side by side Claude without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph",
+    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph",
       "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
@@ -87,7 +87,11 @@ export function matchesEval(suite: Suite, search: string) {
   return normalize(search).trim().split(/\s+/).every(word => word === "rag" ? /\brag\b/.test(text) : text.includes(word));
 }
 
-export const modelName = (run: Run) => run.variant?.split(" · ")[0] || date(run.at);
+export function modelName(run: Run) {
+  const name = run.variant?.split(" · ")[0];
+  return name?.replace(/^(opus|sonnet|haiku)$/i, s => s[0]!.toUpperCase() + s.slice(1).toLowerCase()) || date(run.at);
+}
+export const isOpus = (run: Run) => run.suite === modelSuite && modelName(run) === "Opus";
 
 export const modelTools = [
   ["bare", "No tools", "Model alone"],
@@ -100,31 +104,88 @@ export const scenarioTopic = (key: string | null) => key === "nipple" || key ===
 export function decisionRun(r?: Run) {
   return r?.suite === modelSuite && /^Decision scenarios(?:$| · )/.test(r.mode ?? "");
 }
+export const taskPrefix = "Task allowlist · ";
+// These studies add per-tool counts from the original logs. Their source IDs
+// distinguish them from another set of independent model invocations.
+export function toolAudit(run: Run) {
+  if (run.suite !== modelSuite || run.source !== "study" ||
+      !/^(Decision scenarios|Original benchmark) · tool audit$/.test(run.mode ?? "")) return;
+  const refs = /^Tool audit ([a-f0-9]{64})(?: ([a-f0-9]{64}))?$/.exec(run.reference ?? "");
+  if (!refs || refs[1] === refs[2] || refs.slice(1).includes(run.key)) return;
+  return { original: refs[1]!, retry: refs[2] };
+}
+
+export function modelTitle(run: Run) {
+  const version = / · (\d+\.\d+)$/.exec(run.variant ?? "");
+  return modelName(run) + (version ? " " + version[1] : "");
+}
+
+// Earlier CLI runs have no mode and use a lowercase alias. Published studies
+// have their own grading policies and aggregate rows, not a row per invocation.
+export function coreRun(run: Run) {
+  if (toolAudit(run)) return run.mode === "Original benchmark · tool audit";
+  return run.suite === modelSuite && run.source === "command" && (run.mode === "Original benchmark" ||
+    run.mode === "Original benchmark · sample" || (!run.mode && run.metrics.some(m => m.name.startsWith(taskPrefix))));
+}
+
 export function scoreScope(run: Run) {
+  if (toolAudit(run)) return decisionRun(run) ? "Decisions · tool audit" : "Original · tool audit";
+  if (coreRun(run)) return sample(run) ? "Original sample" : "Original benchmark";
   if (!decisionRun(run)) return run.mode;
   if (sample(run)) return "Decision sample";
   return run.reference?.startsWith("Regraded ") ? "Decisions · regrade" : "Decision scenarios";
 }
 
+export function hasCorpusGrade(r: Run) {
+  return modelTools.every(([arm]) => r.metrics.some(m => m.name === arm && m.unit === "fraction"));
+}
+
 function completeMatrix(r: Run) {
-  if (!decisionRun(r) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
-    r.exclusion || r.status !== "complete" || r.exit !== 0 || !r.cases || r.cases % modelTools.length) return false;
-  return modelTools.every(([arm]) =>
-    r.metrics.some(m => m.name === arm && m.unit === "fraction" && m.total === r.cases / modelTools.length));
+  const core = coreRun(r);
+  const audit = toolAudit(r);
+  if (r.source === "study" && !audit) return false;
+  if ((!decisionRun(r) && !core) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
+    r.exclusion || r.status !== "complete" || (r.exit !== 0 && !(audit && r.exit === undefined)) || !r.cases || r.cases % modelTools.length) return false;
+  // A legacy subset could be missing a sample label. The original bank is frozen at 24 questions.
+  if (core && (!r.mode || audit) && r.cases !== 24 * modelTools.length) return false;
+  const prefixes = core ? (hasCorpusGrade(r) ? [taskPrefix, ""] : [taskPrefix]) : [""];
+  return prefixes.every(prefix => modelTools.every(([arm]) => {
+    const scores = r.metrics.filter(m => m.name === prefix + arm);
+    const m = scores[0];
+    return scores.length === 1 && m?.unit === "fraction" && m.total === r.cases / modelTools.length &&
+      Number.isInteger(m.value) && m.value >= 0 && m.value <= m.total &&
+      !r.metrics.some(metric => metric.name === arm + " errors" && metric.value !== 0);
+  }));
+}
+
+// History is newest first. Default to a single full run so tools are the only
+// changing condition. A direct link can still request any run or matched pair.
+export function opusRun(runs: Run[], core: boolean) {
+  return runs.find(r => isOpus(r) && coreRun(r) === core && completeMatrix(r));
 }
 
 // The lightweight catalog intentionally omits hashes. Pair decision runs only
 // from full history/detail responses, with the same evaluator and question set.
 export function compatibleRuns(a: Run, b: Run) {
+  if (coreRun(a) || coreRun(b)) {
+    return coreRun(a) && coreRun(b) && completeMatrix(a) && completeMatrix(b) && a.key !== b.key &&
+      a.cases === b.cases && a.commit === b.commit && a.inputs === b.inputs &&
+      hasCorpusGrade(a) === hasCorpusGrade(b) && modelName(a) !== modelName(b);
+  }
   if (!decisionRun(a) && !decisionRun(b)) return true;
-  return completeMatrix(a) && completeMatrix(b) && a.key !== b.key && a.source === b.source &&
-    a.mode === b.mode && a.cases === b.cases && a.commit === b.commit && a.inputs === b.inputs &&
+  // An audit without retries preserves all the original answers and grades.
+  const sameMode = (x: Run) => {
+    const audit = toolAudit(x);
+    return audit && !audit.retry ? "command/Decision scenarios" : x.source + "/" + x.mode;
+  };
+  return decisionRun(a) && decisionRun(b) && completeMatrix(a) && completeMatrix(b) && a.key !== b.key &&
+    sameMode(a) === sameMode(b) && a.cases === b.cases && a.commit === b.commit && a.inputs === b.inputs &&
     a.metrics.some(m => m.name.startsWith("Strict · ")) === b.metrics.some(m => m.name.startsWith("Strict · ")) &&
     modelName(a).toLowerCase() !== modelName(b).toLowerCase();
 }
 export function decisionPair(runs: Run[]) {
   for (const run of runs) {
-    if (!completeMatrix(run)) continue;
+    if (!decisionRun(run) || !completeMatrix(run)) continue;
     const other = runs.find(candidate => compatibleRuns(run, candidate));
     if (other) return modelName(other) === "Sonnet" ? { run: other, other: run } : { run, other };
   }
@@ -145,7 +206,7 @@ export function scenarioRows(rows: EvalCase[], topic: string, strict: boolean) {
 // Study rows are models. The two citation grades are metrics on those same answers.
 // Never pick a different study, a repeat of the same model or an excluded record.
 export function studyPeer(run: Run | undefined, candidates: Run[]) {
-  if (!run || run.suite !== modelSuite || run.source !== "study" || !run.reference || !run.variant ||
+  if (!run || run.suite !== modelSuite || run.source !== "study" || toolAudit(run) || !run.reference || !run.variant ||
     run.exclusion || run.status !== "complete" || !run.metrics.length) return;
   return candidates.find(r => r.suite === run.suite && r.key !== run.key && r.source === "study" &&
     r.at === run.at && r.reference === run.reference && r.inputs === run.inputs && r.mode === run.mode &&
@@ -269,7 +330,7 @@ export function chartWindow(runs: Run[], active: Run, width: number) {
 // Each bar is one recorded measurement. Use the full 0–100% scale for rates. Counts
 // start at zero, with their own local maximum. An absent score is a gap, never zero.
 export function sample(run: Run) {
-  return run.mode === "Decision scenarios · sample" || ["Selected checks", "Selected papers", "Selected batches", "Limited sample", "Index exclusion", "Custom inputs"].includes(run.variant ?? "") ||
+  return run.mode === "Decision scenarios · sample" || run.mode === "Original benchmark · sample" || ["Selected checks", "Selected papers", "Selected batches", "Limited sample", "Index exclusion", "Custom inputs"].includes(run.variant ?? "") ||
     (run.suite === "ingestion-audit" && !!run.variant) || (run.suite === "phase3-parity-surfaces" && !!run.variant);
 }
 export function trend(runs: Run[], metric: Metric, active = runs[0]) {
@@ -277,7 +338,7 @@ export function trend(runs: Run[], metric: Metric, active = runs[0]) {
     // Two subsets can contain entirely different probes. A shared metric name
     // cannot make their rates comparable to the full suite or to one another.
     const comparable = !active || r.key === active.key || (!sample(active) && !sample(r) &&
-      (!decisionRun(active) && !decisionRun(r) || active.mode === r.mode && active.variant === r.variant &&
+      (active.suite !== modelSuite || active.mode === r.mode && active.variant === r.variant &&
         !!active.inputs && r.inputs === active.inputs));
     const m = r.exclusion || !comparable ? undefined : r.metrics.find(item => item.name === metric.name && item.unit === metric.unit);
     return { run: r, metric: m, y: !m ? undefined : m.unit === "fraction" || m.unit === "percent" ? fraction(m) : m.value };

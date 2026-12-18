@@ -7,26 +7,27 @@ uses the signed-in account's quota. Use only the supplied synthetic questions.
 
 ```sh
 bun test scripts/eval-agent-ablation/ablation.test.ts
-bun run scripts/eval-agent-ablation/run.ts --limit 1 --model haiku --arms bare,full-graph
-bun run scripts/eval-agent-ablation/run.ts --model sonnet --arms bare,paper-rag,entities,full-graph --concurrency 3
+bun run scripts/eval-agent-ablation/run.ts --limit 1 --arms bare,full-graph
+bun run scripts/eval-agent-ablation/run.ts --model opus --arms bare,paper-rag,entities,full-graph --concurrency 2
 ```
 
-Choose haiku, sonnet or opus. The default run uses Haiku and the original 24 questions
+The default run uses Claude Opus and the original 24 questions
 in each of the four arms, for 96 independent invocations. A limit takes the
 first N questions in file order. Reduce concurrency on memory-constrained machines.
+Use `--model sonnet` or `--model haiku` to reproduce an older setting. Both sets record the selected
+model family and keep the CLI's reported model IDs with the restricted responses when available.
 The CLI needs the restricted mode and strict MCP flags available in Claude Code 2.1.346.
 
 ## Decision scenarios
 
 ```sh
-bun run scripts/eval-agent-ablation/run.ts --set decisions --model haiku --concurrency 1
-bun run scripts/eval-agent-ablation/run.ts --set decisions --model sonnet --concurrency 1
+bun run scripts/eval-agent-ablation/run.ts --set decisions --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --set decisions --case nipple-calendar --arms bare,full-graph --concurrency 1
 ```
 
 Use `--set decisions` for 18 synthetic cases per arm. `--set core` (the default) preserves the original benchmark.
-Run both models at the same clean commit for a paired comparison. A case, limit or arm subset marks a decision
-run as a sample. Each command gets a Convex run record with one case per model invocation. The [design and sources](../../docs/evals/DECISIONS.md)
+Run Opus once to compare all four tool sets. For an optional cross-model comparison, use the same
+clean commit and complete question set. A case, limit or arm subset marks either set as a sample. Each command gets a Convex run record with one case per model invocation. The [design and sources](../../docs/evals/DECISIONS.md)
 explain the assumptions, scoring and limits. Each complete decision run uses 72 calls to the local Claude CLI.
 
 To rescore the same complete matrix of answers, use
@@ -55,7 +56,9 @@ persistent destination. Each completion updates results.json and REPORT.md.
 The JSON includes the checkout revision, questions, answers, Claude usage, grades
 and failed patterns. Per-invocation JSONL files record tool calls, including
 rejected requests. A zero call count can mean the model skipped retrieval.
-Check the audit before attributing a difference to an evidence source.
+Check the audit before attributing a difference to an evidence source. The restricted report
+retains the names of the tools called. The public case row counts calls exclusive to the graph arm
+separately. It does not expose the tool arguments, raw responses or local paths.
 
 On the original benchmark, scores count a pass only when every required figure and caveat is present,
 no forbidden pattern appears and any explicit PMIDs and NCTs are on the task's
@@ -63,6 +66,13 @@ corpus-verified allowlist. Unlisted citations fail even if real. Tasks grounded
 only in decision-engine probes have no allowed paper or trial IDs. Run the tests
 before benchmarking a new revision to check the answer key against that checkout.
 The two absence questions use the recorded December 11, 2026 searches.
+
+The [Explorer](https://onco.jlast.io/evals?suite=agent-ablation&set=core) also has a study
+with both the CLI grade and the [historical registry rule](../../docs/evals/AGENT-ABLATION.md).
+The latter admits additional PMIDs in paper results or on entities, registry IDs and NCT numbers
+in entities, and ongoing trial IDs from claim searches. A matching identifier does not establish that
+a paper supports the answer. A missing identifier need not be fabricated. The CLI keeps its fixed
+per-task rule. Changing the rule in Explorer never reruns the model.
 
 Deltas are signed differences in passes over paired questions. Missing arms
 have no delta. CLI errors count as failures and set a nonzero exit status.

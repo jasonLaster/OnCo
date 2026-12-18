@@ -10,6 +10,15 @@ estimates a person's prognosis or establishes that a treatment is appropriate.
 [Original benchmark](https://onco.jlast.io/evals?suite=agent-ablation&set=core) ·
 [Run instructions](../../scripts/eval-agent-ablation/README.md)
 
+## Reading the comparison
+
+The default view holds the model fixed at Claude Opus and varies access to tools. Each topic has
+nine questions. Select **Tool sets differ** to see any question where a pass became a miss in another
+condition. Select **Used graph-only tools** to see when an answer used a capability beyond entity
+lookup. The header still shows the entire selected topic. Expanding a question shows its assumptions,
+the required fields, each outcome and the number of tool calls. Some prompts supply enough information
+to answer without retrieval. A pass in the graph condition alone cannot show that the graph helped.
+
 ## What changes between scenarios
 
 | Question | What a useful answer must do |

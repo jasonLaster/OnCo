@@ -1,10 +1,10 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { AgentScores, EvalTabs, InputList, runUrl } from "./Evals";
-import { ModelSets, ScenarioPrompt, ScenarioTable, groupDecisions } from "./DecisionResults";
+import { ModelSets, ScenarioPrompt, ScenarioTable, groupDecisions, toolOutcomes } from "./DecisionResults";
 import {
   compatibleRuns, decisionPair, decisionTopics, matchesEval, modelSuite, modelTools, scenarioGrade, scenarioRows,
-  scoreScope, trend, type EvalCase, type EvalInput, type Metric, type Run, type Suite,
+  coreRun, modelName, modelTitle, opusRun, sample, toolAudit, scoreScope, trend, type EvalCase, type EvalInput, type Metric, type Run, type Suite,
 } from "./evalData";
 
 const page = (params = "") => new URLSearchParams("suite=agent-ablation&set=decisions&" + params);
@@ -154,5 +154,129 @@ describe("decision detail", () => {
     expect(absent).toContain("no published question");
     expect(absent).toContain("1 / 1");
     expect(absent).not.toContain("Models differ");
+  });
+});
+
+describe("one model across tools", () => {
+  const opus = make("Opus", { mode: "Decision scenarios", reference: undefined, cases: 8, metrics: [
+    ...scores("", 2, 2), ...scores("Strict · ", 2, 2),
+  ] });
+  const original = make("opus", { mode: undefined, cases: 96, reference: undefined, metrics: scores("Task allowlist · ", 10, 24) });
+
+  it("opens Opus alone even behind a newer pair and skips broken or partial runs", () => {
+    expect(opusRun([sonnet, haiku, original, opus], false)).toBe(opus);
+    expect(opusRun([sonnet, haiku, opus, original], true)).toBe(original);
+    expect(opusRun([sonnet, haiku, original], false)).toBeUndefined();
+    for (const patch of [{ dirty: true }, { status: "running" as const }, { source: "study" as const, mode: undefined },
+      { exit: 1 }, { variant: "Opus preview" }, { mode: "Decision scenarios · sample" }, { inputs: undefined },
+      { exclusion: { at: "", reason: "duplicate" } }, { metrics: scores("", 3, 2) },
+      { metrics: [...opus.metrics, ...scores("", 2, 2)] },
+      { metrics: [...opus.metrics, { name: "bare errors", unit: "number" as const, value: 1 }] }]) {
+      expect(opusRun([{ ...opus, ...patch }, opus], false)).toBe(opus);
+    }
+    const small = { ...original, mode: "Original benchmark · sample" };
+    expect(sample(small)).toBe(true);
+    expect(opusRun([small, { ...original, cases: 8, metrics: scores("Task allowlist · ", 2, 2) }], true)).toBeUndefined();
+    expect(compatibleRuns(original, core)).toBe(false);
+    expect(compatibleRuns(original, opus)).toBe(false);
+    expect(compatibleRuns(original, { ...original, key: "b", variant: "Sonnet" })).toBe(true);
+  });
+
+  it("matches question IDs through shuffled results and separates new passes, new misses and use", () => {
+    const varied = changed.map(item => item.id === "meds" && item.group?.endsWith("full-graph") ?
+      { ...item, state: "miss" as const } : item);
+    const data = [{ run: opus, rows: varied }];
+    const all = toolOutcomes(opus, varied, page("outcome=issues&case=timing"));
+    expect(all?.[3]).toEqual({ total: 2, used: 2, gained: 1, lost: 1 });
+    expect(toolOutcomes(opus, varied, page("topic=nipple"))?.[3]).toEqual({ total: 1, used: 1, gained: 1, lost: 0 });
+    expect(toolOutcomes(opus, varied, page("grade=strict"))?.[2]?.lost).toBe(1);
+    expect(toolOutcomes(opus, varied.slice(1), page())).toBeUndefined();
+    expect(toolOutcomes(opus, [...varied.slice(1), varied[1]!], page())).toBeUndefined();
+    expect(toolOutcomes(opus, varied.map(r => ({ ...r, metrics: [] })), page())?.[1]?.used).toBeUndefined();
+    for (const [key, expected] of Object.entries({ tools: ["timing", "meds"], gained: ["timing"], lost: ["meds"],
+      rag: ["meds"], entities: ["meds"] })) {
+      expect(groupDecisions(data, inputs, page("outcome=" + key)).map(q => q.id)).toEqual(expected);
+    }
+    const table = html(<ScenarioTable models={data} inputs={inputs} params={page()} />);
+    expect(table).toContain("Opus by tool set");
+    expect(table).toContain("OnCo graph · Miss");
+    expect(table).not.toMatch(/Sonnet|Haiku|Models differ/);
+    const view = html(<AgentScores selected={opus} rows={varied} />);
+    expect(view).toContain("1 new passes, 1 new misses");
+    expect(view).toContain("Used tools");
+  });
+
+  it("keeps derived tool logs linked to the originating run and separates genuinely missing counts", () => {
+    const key = "a".repeat(64), retry = "b".repeat(64);
+    const audit: Run = { ...opus, source: "study", exit: undefined, mode: "Decision scenarios · tool audit",
+      variant: "Opus · 5.5", reference: "Tool audit " + key };
+    expect(toolAudit(audit)).toEqual({ original: key, retry: undefined });
+    expect(opusRun([audit, opus], false)).toBe(audit);
+    expect(opusRun([{ ...audit, reference: "Tool audit bad" }], false)).toBeUndefined();
+    expect(opusRun([{ ...audit, reference: "Tool audit " + key + " " + key }], false)).toBeUndefined();
+    expect(modelTitle(audit)).toBe("Opus 5.5");
+    expect(compatibleRuns(audit, { ...opus, variant: "Sonnet", key: "other" })).toBe(true);
+    expect(compatibleRuns(audit, opus)).toBe(false);
+    const study: Run = { ...original, source: "study", exit: undefined, mode: "Original benchmark · tool audit",
+      variant: "Opus · 5.5", reference: "Tool audit " + key + " " + retry };
+    expect(toolAudit(study)?.retry).toBe(retry);
+    expect(opusRun([study, original], true)).toBe(study);
+    expect(compatibleRuns(study, audit)).toBe(false);
+    expect(decisionPair([original, { ...original, variant: "Sonnet", key: "other" }])).toBeUndefined();
+
+    const logged = rows.map(r => !r.group?.endsWith("full-graph") ? r : { ...r,
+      metrics: [...r.metrics, { name: "Graph-only calls", unit: "number" as const, value: r.id === "meds" ? 1 : 0 }] });
+    const data = [{ run: audit, rows: logged }];
+    expect(toolOutcomes(audit, logged, page())?.[3]?.graphUsed).toBe(1);
+    expect(toolOutcomes(audit, logged, page("topic=nipple"))?.[3]?.graphUsed).toBe(0);
+    expect(toolOutcomes(audit, rows, page())?.[3]?.graphUsed).toBeUndefined();
+    expect(groupDecisions(data, inputs, page("outcome=graph")).map(q => q.id)).toEqual(["meds"]);
+    expect(html(<AgentScores selected={audit} rows={logged} />)).toContain("1 of 2 answers");
+    expect(html(<AgentScores selected={opus} rows={rows} />)).not.toContain("tools unique");
+    expect(html(<ScenarioTable models={data} inputs={inputs} params={page()} />)).toContain("1 graph-only");
+  });
+
+  it("switches a single set of original answers between registry and task citation rules", () => {
+    const strict = scores("Task allowlist · ", 1, 1);
+    strict[3]!.value = 0;
+    const rich = { ...original, cases: 4, metrics: [...scores("", 1, 1), ...strict] };
+    const block = modelTools.map(([arm], i): EvalCase => ({
+      group: arm, id: "a", state: "pass", title: "A",
+      metrics: [{ name: "Task citation", unit: "fraction", value: i === 3 ? 0 : 1, total: 1 }],
+    }));
+    const params = new URLSearchParams("set=core&grade=task");
+    const data = [{ run: rich, rows: block }];
+    const corpus = new URLSearchParams("set=core");
+    expect(toolOutcomes(rich, block, corpus)?.[3]?.checks).toEqual([1, 1, 1, 1]);
+    expect(toolOutcomes(rich, block, params)?.[3]).toMatchObject({ gained: 0, lost: 1, checks: [1, 1, 1, 0] });
+    expect(groupDecisions(data, [], new URLSearchParams("outcome=citationPass"))).toHaveLength(0);
+    expect(groupDecisions(data, [], new URLSearchParams("grade=task&outcome=citationPass"))).toHaveLength(1);
+    const taskPage = html(<ScenarioTable models={data} inputs={[]} params={params} />);
+    expect(taskPage).toContain("Citation outside task list");
+    expect(taskPage).toContain("case=a&amp;grade=task");
+    const view = html(<AgentScores selected={rich} rows={block} params={corpus} />);
+    expect(view).toContain("Corpus citations");
+    expect(view).toContain("Passes by criterion");
+    expect(view).toContain("1 / 1");
+    expect(html(<AgentScores selected={rich} rows={block} params={params} taskGrade />)).toContain("0 / 1");
+    expect(block[3]?.state).toBe("pass");
+  });
+
+  it("displays the original Opus run using its actual task citation rule and question groups", () => {
+    expect(coreRun(original)).toBe(true);
+    expect(modelName(original)).toBe("Opus");
+    const view = html(<AgentScores selected={original} />);
+    expect(view.split("<strong>10 / 24</strong>")).toHaveLength(5);
+    expect(view).not.toMatch(/Corpus citations|Grading rule|Synthetic/);
+    const single = rows.slice(0, 4).map(r => ({ ...r, group: r.group!.split(" · ")[1] }));
+    const task = [{ id: "timing", title: "An original question", group: "overlap" }];
+    const bank = [{ run: original, rows: single }];
+    const data = groupDecisions(bank, task, page("topic=nipple"))[0]!;
+    expect(data.byModel[0]).toEqual(single);
+    expect(data.topic).toBe("overlap");
+    const result = html(<ScenarioTable models={bank} inputs={task} params={page()} />);
+    expect(result).toContain("An original question");
+    expect(result).toContain("set=core");
+    expect(result).not.toContain("Synthetic exercise");
   });
 });

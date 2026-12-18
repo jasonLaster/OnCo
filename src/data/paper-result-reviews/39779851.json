@@ -1,0 +1,42 @@
+{
+  "pmid": "39779851",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Low risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "High risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "High model risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Low model risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Melanoma relapse within five years": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "predicting the 5-year risk of relapse in a cohort of 1,342 melanoma patients"
+    },
+    "Disease-specific survival, average across cancer types": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "The clinical outcome endpoint is disease-specific survival."
+    },
+    "Disease-specific survival in renal cell carcinoma": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "The clinical outcome endpoint is disease-specific survival."
+    },
+    "HER2 status from breast histology slides": {
+      "decision": "none"
+    }
+  }
+}

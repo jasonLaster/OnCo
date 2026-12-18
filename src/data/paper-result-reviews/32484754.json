@@ -1,0 +1,38 @@
+{
+  "pmid": "32484754",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Standard care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "palliative standard-of-care (SOC) treatments (arm 1)",
+      "evidence": "randomized in a 1:2 ratio between palliative standard-of-care (SOC) treatments (arm 1) and SOC plus SABR (arm 2)."
+    },
+    "Standard care plus SABR": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SOC plus SABR (arm 2)",
+      "evidence": "randomized in a 1:2 ratio between palliative standard-of-care (SOC) treatments (arm 1) and SOC plus SABR (arm 2)."
+    }
+  },
+  "endpoints": {
+    "Deaths at least possibly related to treatment in the SABR arm": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "there were 3 deaths (4.5%) in the SABR arm that were possibly, probably, or definitely related to treatment."
+    },
+    "Receipt of palliative systemic therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "After random assignment, 57 (58%) of 99 patients received palliative systemic therapy"
+    },
+    "Receipt of palliative radiotherapy": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "39 (39%) of the 99 received palliative radiotherapy."
+    },
+    "Long-term control of assessable lesions": {
+      "decision": "none"
+    }
+  }
+}

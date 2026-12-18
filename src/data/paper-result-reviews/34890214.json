@@ -1,0 +1,75 @@
+{
+  "pmid": "34890214",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "AC-KP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "AC-KP",
+      "evidence": "Postsurgery, patients were randomly assigned 1:1 to anthracycline-based chemotherapy (three-four cycles) and then 18 cycles of T-DM1 plus pertuzumab (AC-KP) or taxane (three-four cycles) plus trastuzumab plus pertuzumab (AC-THP)."
+    },
+    "AC-THP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "AC-THP",
+      "evidence": "Postsurgery, patients were randomly assigned 1:1 to anthracycline-based chemotherapy (three-four cycles) and then 18 cycles of T-DM1 plus pertuzumab (AC-KP) or taxane (three-four cycles) plus trastuzumab plus pertuzumab (AC-THP)."
+    }
+  },
+  "endpoints": {
+    "Deaths at the immature overall survival analysis": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "OS data were immature with event rates of 3.6% and 4.7% in patients receiving AC-THP and AC-KP, respectively."
+    },
+    "Stopping trastuzumab emtansine or trastuzumab because of an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs leading to discontinuation of trastuzumab or T-DM1"
+    },
+    "A fatal adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Deaths related to an AE occurred in two (0.2%) patients receiving AC-THP"
+    },
+    "An adjudicated primary cardiac event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary adjudicated cardiac safety end point comprised severe heart failure (New York Heart Association [NYHA] classification III or IV) and significant LVEF decline (decline of ≥ 10 percentage points to a value < 50%) or cardiac death."
+    },
+    "A secondary cardiac event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Secondary cardiac event end points were symptomatic left ventricular systolic dysfunction (LVSD; NYHA II) with significant LVEF decline and asymptomatic LVSD."
+    },
+    "Liver toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "any-grade hepatotoxicity (47.6% v 15.6%), any-grade thrombocytopenia (32.3% v 4.0%), and any-grade hemorrhage (45.9% v 25.9%)."
+    },
+    "Thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "any-grade hepatotoxicity (47.6% v 15.6%), any-grade thrombocytopenia (32.3% v 4.0%), and any-grade hemorrhage (45.9% v 25.9%)."
+    },
+    "Bleeding": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "any-grade hepatotoxicity (47.6% v 15.6%), any-grade thrombocytopenia (32.3% v 4.0%), and any-grade hemorrhage (45.9% v 25.9%)."
+    },
+    "Pulmonary toxicity of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Any-grade pulmonary toxicity occurred in 2.2% of patients receiving AC-THP and 3.3% receiving AC-KP"
+    },
+    "Radiation-related pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Radiation-related pneumonitis occurred in 1.4% of patients receiving AC-THP and 2.3% receiving AC-KP."
+    },
+    "Completion of assigned trastuzumab or trastuzumab emtansine": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "All 18 cycles of trastuzumab or T-DM1 were completed by 819 (88.4%) patients receiving AC-THP and 593 (65.0%) receiving AC-KP"
+    }
+  }
+}

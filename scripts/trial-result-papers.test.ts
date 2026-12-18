@@ -1,5 +1,8 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { classifyPaper, endOfDate, isClosed, isRecommended, parsePubmedXml, priorityFor, readingRoute } from "./trial-result-papers";
+import { classifyPaper, corpusPmids, endOfDate, isClosed, isRecommended, parsePubmedXml, priorityFor, readingRoute } from "./trial-result-papers";
 
 const XML = `<PubmedArticleSet>
 <PubmedArticle><MedlineCitation><PMID Version="1">111</PMID>
@@ -69,6 +72,13 @@ describe("trial-result-papers", () => {
     expect(isRecommended({ confidence: "high", linkedBy: ["pubmed-secondary-source"] })).toBe(true);
     expect(isRecommended({ confidence: "medium", linkedBy: ["ctgov-result-reference"] })).toBe(true);
     expect(isRecommended({ confidence: "medium", linkedBy: ["pubmed-secondary-source"] })).toBe(false);
+  });
+
+  it("finds PMIDs that already have extracted results, in one pass", () => {
+    const dir = mkdtempSync(join(tmpdir(), "corpus-"));
+    writeFileSync(join(dir, "paper-results-a.json"), JSON.stringify({ "111": [{ id: "r1" }], "222": [] }));
+    writeFileSync(join(dir, "other.json"), JSON.stringify({ "333": [] }));
+    expect([...corpusPmids(new Set(["111", "333", "444"]), dir)]).toEqual(["111"]);
   });
 
   it("reads full text only when S3 has the open copy for the same PMID", () => {

@@ -26,7 +26,7 @@
  * Nothing is written to Convex: the queue's bucket list is closed (`packages/convex-mirror/convex/ingestSchema.js`),
  * so the output is a candidates file until a `trial-result` bucket exists there.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -362,6 +362,18 @@ async function stageQueue() {
   write("queue.json", keys);
 }
 
+/**
+ * PMIDs that already carry extracted results. Same rule as `corpusFiles` in scripts/reasoning/fulltext-digest.ts (a
+ * `"<pmid>":` key in a paper-results file), read in one pass instead of one scan per PMID.
+ */
+export function corpusPmids(wanted: Set<string>, dir = join(process.cwd(), "src", "data")): Set<string> {
+  const found = new Set<string>();
+  for (const file of readdirSync(dir).filter(f => /^paper-results.*\.json$|-paper-results.*\.json$/.test(f))) {
+    for (const m of readFileSync(join(dir, file), "utf8").matchAll(/"(\d{1,9})":/g)) if (wanted.has(m[1]!)) found.add(m[1]!);
+  }
+  return found;
+}
+
 // --- build ------------------------------------------------------------------------------------------------------
 
 export type Candidate = {
@@ -429,10 +441,7 @@ async function stageBuild() {
   }
 
   // corpus and queue
-  const { corpusFiles } = await import("./reasoning/fulltext-digest");
-  const inCorpus = new Set<string>();
-  const ids = kept.map(c => c.pmid);
-  for (let i = 0; i < ids.length; i += 2000) for (const [p, files] of corpusFiles(ids.slice(i, i + 2000))) if (files.length) inCorpus.add(p);
+  const inCorpus = corpusPmids(new Set(kept.map(c => c.pmid)));
   const fresh: Candidate[] = [];
   let alreadyInCorpus = 0, alreadyQueued = 0;
   for (const c of kept) {

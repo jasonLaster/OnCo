@@ -91,6 +91,15 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "TRITON3 is an open-label phase 3 trial in chemotherapy-naive men with metastatic castration-resistant prostate cancer carrying a BRCA or ATM mutation whose disease had progressed after one androgen receptor pathway inhibitor. It randomised 405 patients (302 with BRCA mutations) 2:1 to rucaparib or physician's choice of docetaxel or an androgen receptor pathway inhibitor. Patients on physician's choice could cross over to rucaparib after confirmed radiographic progression. The primary endpoint, radiographic progression-free survival, was reported earlier and favoured rucaparib in patients with BRCA mutations. Overall survival was a key secondary endpoint, and this paper is its final analysis.\n\nAt a median follow-up of 44 months, median overall survival in the BRCA subgroup was 23.2 months with rucaparib and 21.2 months with physician's choice (hazard ratio 0.91, 95% CI 0.68 to 1.20). In the intention-to-treat population it was 22.8 against 21.7 months (hazard ratio 0.99, 95% CI 0.78 to 1.26). Both intervals include no difference, and results were similar against docetaxel alone and against an androgen receptor pathway inhibitor alone.\n\nIn the BRCA subgroup, prostate-specific antigen response rates were 54.7 percent with rucaparib and 26.7 percent with physician's choice. Among 53 patients in the BRCA subgroup of the control arm who started rucaparib after progression (described in the abstract as the 76 percent eligible to cross over), median radiographic progression-free survival from the start of rucaparib was 6.2 months in the 30 first treated with docetaxel and 18.1 months in the 23 first treated with an androgen receptor pathway inhibitor. With long-term follow-up, the incidence of acute myeloid leukaemia or myelodysplastic syndrome was 1 percent.",
     journal: "Annals of Oncology", year: 2026, doi: "10.1016/j.annonc.2026.11.009", pmid: "43098296",
     authors: "Bryce AH, Chowdhury S, McDermott R, et al.", paperType: "rct", changedPractice: false, participants: 405,
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "2:1", masking: "open-label" },
+      arms: [
+        { name: "Rucaparib", role: "experimental" },
+        { name: "Docetaxel or an androgen receptor pathway inhibitor", role: "active-comparator", crossover: { allowed: true, trigger: "Confirmed radiographic progression" } },
+      ],
+    },
+    studyRole: "updated-analysis",
+    analysisTiming: { medianFollowUpMonths: 44, population: "BRCA subgroup" },
     findings: [
       "Overall survival, BRCA subgroup (median follow-up 44 months): median 23.2 months with rucaparib against 21.2 months with physician's choice; hazard ratio 0.91 (95% CI 0.68 to 1.20).",
       "Overall survival, intention to treat: median 22.8 against 21.7 months; hazard ratio 0.99 (95% CI 0.78 to 1.26).",
@@ -101,10 +110,12 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "Rucaparib had already been shown to hold BRCA-altered prostate cancer in check for longer than docetaxel or a second hormone drug. This final analysis asks whether men also lived longer, and the answer is that survival was similar in the two groups. The authors point out that most men in the comparison group went on to receive rucaparib once their cancer progressed, so the trial compares rucaparib earlier with rucaparib later more than rucaparib with none. They conclude that it remains a safe and beneficial option for BRCA-altered disease. A small risk of blood cancers (1 percent) was seen with long follow-up.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The abstract gives no death counts, starting point for overall survival or treatment breakdown for the reported blood cancers.",
       "No overall survival benefit was shown: both confidence intervals include no difference, and the abstract gives no p values.",
       "Crossover from physician's choice to rucaparib was allowed, which makes a survival difference hard to detect.",
       "The trial was open label.",
-      "The abstract does not give overall survival for the ATM subgroup, where the earlier report found no benefit in progression-free survival.",
+      "The abstract gives no separate overall survival estimates for the ATM subgroup or for people who switched treatments.",
     ],
     links: [doi("Annals of Oncology 2026", "10.1016/j.annonc.2026.11.009"), pubmed("43098296"), ct("NCT02975934")],
     cancers: ["prostate-mcrpc", "prostate"], drugs: ["rucaparib", "docetaxel"], trials: ["triton3"], targets: ["brca", "atm", "parp"],
@@ -118,6 +129,15 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "NRG-LU002 is a randomised phase 2 trial of local consolidative therapy (radiation, surgery or both) added to maintenance systemic therapy in oligometastatic non-small-cell lung cancer. Patients had metastatic disease with up to three residual extracranial metastatic sites, not counting the primary, and stable disease or a partial response after four courses of first-line therapy. They were assigned 1:2 to maintenance systemic therapy alone or to local consolidative therapy followed by maintenance systemic therapy, stratified by histology and by use of immunotherapy. Permitted local treatments were stereotactic body radiation therapy, hypofractionated radiation and surgery. The primary endpoint was progression-free survival.\n\nFrom April 2017 to November 2021, 215 patients were enrolled at 68 sites, 81 to maintenance therapy alone and 134 to local consolidative therapy plus maintenance. Median age was 65 years, 78 percent had non-squamous histology and 90 percent had immunotherapy-based treatment. Median follow-up was 21.9 months.\n\nProgression-free survival at one and two years was 48.0 and 35.9 percent with maintenance therapy alone against 51.5 and 40.1 percent with added local therapy, a hazard ratio of 0.93 (p=0.66), which was not statistically significant. Among patients treated with immunotherapy the hazard ratio was 0.90. The hazard ratio for overall survival was 1.05 in all patients and in the immunotherapy subgroup. Adverse events of grade 2 or worse were more frequent with local therapy (84 against 73 percent, p=0.05), including grade 3 or worse pneumonitis (10 against 1 percent, p=0.02). Early pneumonitis was linked to worse progression-free and overall survival, and maintenance therapy lasting longer than six months was associated with better outcomes in landmark analyses.",
     journal: "Journal of Clinical Oncology", year: 2026, doi: "10.1200/jco-25-02395", pmid: "43071915",
     authors: "Iyengar P, Hu C, Gomez D, et al.", paperType: "rct", changedPractice: false, participants: 215,
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:2", stratifiedBy: ["Histology", "Immunotherapy use"], sites: 68 },
+      arms: [
+        { name: "Maintenance systemic therapy alone", role: "active-comparator", n: 81 },
+        { name: "Local consolidation then maintenance systemic therapy", role: "experimental", n: 134 },
+      ],
+    },
+    studyRole: "primary-report",
+    analysisTiming: { medianFollowUpMonths: 21.9 },
     findings: [
       "Progression-free survival at 1 and 2 years: 48.0 and 35.9 percent with maintenance systemic therapy alone against 51.5 and 40.1 percent with local consolidative therapy added; hazard ratio 0.93 (p=0.66).",
       "Among patients treated with immunotherapy, the hazard ratio for progression-free survival was 0.90.",
@@ -128,6 +148,8 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "The idea tested here is that when lung cancer has spread to only a few places and drug treatment is holding it, treating each remaining spot with focused radiotherapy or surgery might hold the disease back for longer. In this trial, where nine in ten patients had immunotherapy as part of first treatment, adding local treatment did not improve outcomes and caused more harm, chiefly inflammation of the lungs. The authors report that this toxicity reduced how much maintenance drug treatment patients received. The authors do not rule the approach out for everyone; they say better ways of choosing who might benefit are needed.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The abstract does not state the number in the immunotherapy subgroup, the safety denominators or which arm served as the reference for the hazard ratios.",
       "This is a negative trial: neither progression-free nor overall survival was improved.",
       "It is a phase 2 trial with 215 patients; the abstract gives no confidence intervals for the hazard ratios.",
       "The links between pneumonitis, length of maintenance therapy and outcome come from secondary and landmark analyses.",
@@ -141,10 +163,24 @@ export const papersLandmark202612: PaperInput[] = [
   p({ id: "paper-qin-rafutrombopag-chemotherapy-thrombocytopenia-lancet-oncol-2026",
     name: "Rafutrombopag for chemotherapy-induced thrombocytopenia in patients with solid tumours: a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial",
     aka: ["Rafutrombopag phase 3 trial in chemotherapy-induced thrombocytopenia", "SHR8735-301"],
-    tldr: "Low platelet counts after chemotherapy can force the next cycle to be delayed. In a trial of 213 adults in China, 76 in 100 people who took rafutrombopag pills before and during chemotherapy recovered their platelets and completed the next cycle without rescue treatment, against 39 in 100 on placebo. Stopping the pills when chemotherapy restarted was no better than placebo.",
-    summary: "This randomised, double-blind, placebo-controlled phase 3 trial at 43 sites in China tested rafutrombopag, an oral thrombopoietin receptor agonist, in adults aged 18 to 75 with solid tumours, a platelet count below 75 × 10⁹ per litre and a chemotherapy delay of at least 7 days caused by thrombocytopenia during platinum-based combination chemotherapy. Patients were assigned 1:1:1 to continuous rafutrombopag, switch rafutrombopag or placebo. Before chemotherapy resumed, the continuous and switch groups took rafutrombopag 7.5 mg once daily; the switch group changed to placebo when chemotherapy began, and the continuous group carried on with platelet-guided dosing (up to 15 mg daily) through two further 3-week cycles.\n\nThe primary endpoint was a composite: a platelet count of at least 100 × 10⁹ per litre within 14 days, completion of the first on-study chemotherapy cycle with the same regimen as before, a platelet count of at least 75 × 10⁹ per litre on day 21 of that cycle, and no platelet-raising rescue therapy before then. Between 27 April 2023 and 3 March 2025, 213 patients were randomised (70 continuous, 72 switch, 71 placebo); median age was 61 years.\n\nThe primary endpoint was met by 53 of 70 patients (76 percent) in the continuous group, 35 of 72 (49 percent) in the switch group and 28 of 71 (39 percent) on placebo. Against placebo the difference was 36.2 percentage points for continuous rafutrombopag (95% CI 21.0 to 51.3; p<0.0001), which was statistically significant, and 9.0 percentage points for switch rafutrombopag (95% CI 7.2 fewer to 25.1 more; p=0.28), which was not. Grade 3 or worse adverse events occurred in 18 (26 percent), 26 (37 percent) and 22 (31 percent) patients, and serious adverse events in five (7 percent), eight (11 percent) and ten (14 percent). Liver enzyme-related adverse events occurred in 16 (23 percent), 13 (18 percent) and 18 (26 percent). No fatal adverse events occurred during the double-blind phase. The trial is registered as NCT05864014, where the drug is listed under the name hetrombopag.",
+    tldr: "Low platelet counts after chemotherapy can force the next cycle to be delayed. In a trial of 213 adults in China, 76 in 100 people who took rafutrombopag pills before and during chemotherapy recovered their platelets and completed the next cycle without rescue treatment, against 39 in 100 on placebo. The trial did not show a clear benefit from stopping the pills when chemotherapy restarted.",
+    summary: "This randomised, double-blind, placebo-controlled phase 3 trial at 43 sites in China tested rafutrombopag, an oral thrombopoietin receptor agonist, in adults aged 18 to 75 with solid tumours, a platelet count below 75 × 10⁹ per litre and a chemotherapy delay of at least 7 days caused by thrombocytopenia during platinum-based combination chemotherapy. Patients were assigned 1:1:1 to continuous rafutrombopag, switch rafutrombopag or placebo. Before chemotherapy resumed, the continuous and switch groups took rafutrombopag 7.5 mg once daily; the switch group changed to placebo when chemotherapy began, and the continuous group carried on with platelet-guided dosing (up to 15 mg daily) through two further 3-week cycles.\n\nThe primary endpoint was a composite: a platelet count of at least 100 × 10⁹ per litre within 14 days, completion of the first on-study chemotherapy cycle with the same regimen as before, a platelet count of at least 75 × 10⁹ per litre on day 21 of that cycle, and no platelet-raising rescue therapy before then. Between 27 April 2023 and 3 March 2025, 213 patients were randomised (70 continuous, 72 switch, 71 placebo); median age was 61 years.\n\nThe primary endpoint was met by 53 of 70 patients (76 percent) in the continuous group, 35 of 72 (49 percent) in the switch group and 28 of 71 (39 percent) on placebo. Against placebo the difference was 36.2 percentage points for continuous rafutrombopag (95% CI 21.0 to 51.3; p<0.0001), which was statistically significant, and 9.0 percentage points for switch rafutrombopag (95% CI 7.2 fewer to 25.1 more; p=0.28), which was not. Grade 3 or worse adverse events occurred in 18 (26 percent), 26 (37 percent) and 22 (31 percent) patients, and serious adverse events in five (7 percent), eight (11 percent) and ten (14 percent). Liver enzyme-related adverse events occurred in 16 (23 percent), 13 (18 percent) and 18 (26 percent). No fatal adverse events occurred during the double-blind phase. The trial is registered as NCT05864014, whose registry title names hetrombopag.",
     journal: "The Lancet Oncology", year: 2026, doi: "10.1016/s1470-2045(26)00456-0", pmid: "43098165",
     authors: "Qin S, Ma J, Zhang Y, et al.", paperType: "rct", changedPractice: false, participants: 213,
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1:1", masking: "double-blind", country: "China", sites: 43 },
+      arms: [
+        { name: "Continuous rafutrombopag", role: "experimental", n: 70 },
+        { name: "Rafutrombopag switched to placebo at chemotherapy restart", role: "experimental", n: 72 },
+        { name: "Placebo", role: "placebo-comparator", n: 71 },
+      ],
+    },
+    sampleFlow: [
+      { stage: "Randomised", n: 213 },
+      { stage: "Received at least one dose", n: 211 },
+    ],
+    studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT05864014", url: "https://clinicaltrials.gov/study/NCT05864014", relation: "primary-study", statedIn: "abstract" }],
     findings: [
       "Composite primary endpoint met by 53 of 70 patients (76 percent) on continuous rafutrombopag, 35 of 72 (49 percent) on switch rafutrombopag and 28 of 71 (39 percent) on placebo.",
       "Continuous rafutrombopag against placebo: difference 36.2 percentage points (95% CI 21.0 to 51.3; p<0.0001).",
@@ -152,8 +188,10 @@ export const papersLandmark202612: PaperInput[] = [
       "Grade 3 or worse adverse events: 18 of 70 (26 percent) continuous, 26 of 71 (37 percent) switch and 22 of 70 (31 percent) placebo; serious adverse events in five (7 percent), eight (11 percent) and ten (14 percent).",
       "Liver enzyme-related adverse events: 16 (23 percent), 13 (18 percent) and 18 (26 percent). No fatal adverse events occurred during the double-blind treatment phase.",
     ],
-    whatItMeans: "When platelets fall too low after chemotherapy, the next cycle may be delayed, the dose lowered, the treatment stopped or rescue therapy given. This trial tested a daily pill that prompts the bone marrow to make platelets. Taken before chemotherapy restarted and continued through it, the pill let about three in four people get back on schedule, against about four in ten on placebo. Taking it only until chemotherapy restarted did not help. The trial measured platelet counts and chemotherapy delivery over the next cycles; it did not test whether keeping chemotherapy on schedule this way improves cancer outcomes.",
+    whatItMeans: "When platelets fall too low after chemotherapy, the next cycle may be delayed, the dose lowered, the treatment stopped or rescue therapy given. This trial tested a daily pill that prompts the bone marrow to make platelets. Taken before chemotherapy restarted and continued through it, the pill let about three in four people get back on schedule, against about four in ten on placebo. The effect of taking it only until chemotherapy restarted was uncertain. The trial measured platelet counts and chemotherapy delivery over the next cycles; it did not test whether keeping chemotherapy on schedule this way improves cancer outcomes.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The abstract names rafutrombopag and gives the registration linked below. The registry title names hetrombopag. The abstract does not explain the difference or name the statistical test for the comparison after switching to placebo.",
       "The trial ran only in China, and 96 percent of patients were Han Chinese.",
       "The primary endpoint is a composite of platelet counts and chemotherapy delivery over one cycle; the abstract reports no bleeding, transfusion or survival outcomes.",
       "The authors note that safety findings should be read in the context of cancer and ongoing chemotherapy.",
@@ -166,10 +204,22 @@ export const papersLandmark202612: PaperInput[] = [
   p({ id: "paper-pdigree-induction-ipilimumab-nivolumab-lancet-oncol-2026",
     name: "Population characteristics and induction treatment outcomes of patients with metastatic clear-cell renal cell carcinoma treated with ipilimumab plus nivolumab (A031704/PDIGREE): an adaptive, randomised, open-label, phase 3 trial",
     aka: ["PDIGREE induction report", "Alliance A031704"],
-    tldr: "PDIGREE gave 1,111 people with advanced kidney cancer the immunotherapy pair ipilimumab and nivolumab, then chose the next treatment by how the cancer responded at 12 weeks. This first report covers the opening stage only: about a third stopped treatment during it, and the authors saw no new safety signals. Whether the response-guided approach lengthens life is not yet known.",
-    summary: "A031704/PDIGREE is an adaptive, randomised, open-label phase 3 trial at 258 academic, regional and community sites in the United States in adults with metastatic clear-cell renal cell carcinoma of intermediate or poor risk by the International Metastatic Renal Cell Carcinoma Database Consortium criteria. In step 1, all participants received up to four cycles of ipilimumab 1 mg/kg and nivolumab 3 mg/kg every 3 weeks. At 12 weeks, step 2 treatment was set by response: patients with a partial response or stable disease were randomised to nivolumab alone or nivolumab plus cabozantinib 40 mg daily, those with progressive disease received cabozantinib, and those with a complete response received nivolumab. The primary outcome is event-driven three-year overall survival and has not been reported. This paper is a prespecified report of demographics, treatment withdrawals and adverse events during step 1.\n\nFrom 7 June 2019 to 15 May 2024, 1,111 patients were enrolled, of whom 1,093 received at least one dose and were evaluable for adverse events. Median age was 64.0 years and 73.7 percent were male. During step 1, 365 patients discontinued and 746 went on to step 2: 141 with progressive disease received cabozantinib, nine with a complete response received nivolumab, and 596 with a partial response or stable disease were randomised, 298 to each group. Patients reaching step 2 less often had poor-risk disease (21.0 against 27.6 percent; p=0.014) or bone metastases (24.4 against 34.1 percent; p=0.0007) than the step 1 population as a whole.\n\nThe most common treatment-related adverse events of grade 3 or worse in step 1 were diarrhoea (53 of 1,093, 4.8 percent) and raised alanine aminotransferase (39, 3.6 percent). There were 44 deaths, 15 of them (34.1 percent) attributed as possibly related to treatment. The authors report no new safety signals compared with earlier trials.",
+    tldr: "PDIGREE enrolled 1,111 people with advanced kidney cancer. Of these, 1,093 started ipilimumab and nivolumab. Doctors chose the next treatment by how the cancer responded at 12 weeks. This first report covers the opening stage only: about a third stopped treatment during it, and the authors saw no new safety signals. Whether the response-guided approach lengthens life is not yet known.",
+    summary: "A031704/PDIGREE is an adaptive, randomised, open-label phase 3 trial at 258 academic, regional and community sites in the United States in adults with metastatic clear-cell renal cell carcinoma of intermediate or poor risk by the International Metastatic Renal Cell Carcinoma Database Consortium criteria. In step 1, the plan was to give up to four cycles of ipilimumab 1 mg/kg and nivolumab 3 mg/kg every 3 weeks. At 12 weeks, step 2 treatment was set by response: patients with a partial response or stable disease were randomised to nivolumab alone or nivolumab plus cabozantinib 40 mg daily, those with progressive disease received cabozantinib, and those with a complete response received nivolumab. The primary outcome is event-driven three-year overall survival and has not been reported. This paper is a prespecified report of demographics, treatment withdrawals and adverse events during step 1.\n\nFrom 7 June 2019 to 15 May 2024, 1,111 patients were enrolled, of whom 1,093 received at least one dose and were evaluable for adverse events. Median age was 64.0 years and 73.7 percent were male. During step 1, 365 patients discontinued and 746 went on to step 2: 141 with progressive disease received cabozantinib, nine with a complete response received nivolumab, and 596 with a partial response or stable disease were randomised, 298 to each group. Patients reaching step 2 less often had poor-risk disease (21.0 against 27.6 percent; p=0.014) or bone metastases (24.4 against 34.1 percent; p=0.0007) than the step 1 population as a whole.\n\nThe most common treatment-related adverse events of grade 3 or worse in step 1 were diarrhoea (53 of 1,093, 4.8 percent) and raised alanine aminotransferase (39, 3.6 percent). There were 44 deaths, 15 of them (34.1 percent) attributed as possibly related to treatment. The authors report no new safety signals compared with earlier trials.",
     journal: "The Lancet Oncology", year: 2026, doi: "10.1016/s1470-2045(26)00431-6", pmid: "43085380",
     authors: "Zhang T, Ballman KV, McGregor BA, et al.", paperType: "rct", changedPractice: false, participants: 1111,
+    studyDesign: {
+      allocation: { method: "partly-randomized", masking: "open-label", sites: 258, country: "USA", assignmentNote: "This report covers induction. After induction, only patients with partial response or stable disease underwent randomisation to nivolumab alone or with cabozantinib, 298 per arm." },
+      arms: [
+        { name: "Induction with ipilimumab and nivolumab", role: "single-arm", n: 1093 },
+      ],
+    },
+    sampleFlow: [
+      { stage: "Enrolled in step one", n: 1111 },
+      { stage: "Received induction and evaluable for toxicity", n: 1093 },
+    ],
+    studyRole: "secondary-analysis",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03793166", url: "https://clinicaltrials.gov/study/NCT03793166", relation: "primary-study", statedIn: "abstract" }],
     findings: [
       "1,111 patients were enrolled to step 1 at 258 United States sites between 7 June 2019 and 15 May 2024; 1,093 received at least one dose of ipilimumab and nivolumab.",
       "365 patients discontinued treatment during step 1 and 746 were enrolled to step 2.",
@@ -180,8 +230,10 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "Two first treatments are widely used for advanced kidney cancer: two immunotherapy drugs together, or one immunotherapy drug with a targeted pill. PDIGREE asks whether starting with the immunotherapy pair and adding the pill, cabozantinib, only for people whose cancer has responded partly or held steady does better than continuing immunotherapy alone. That answer is still to come. What this report shows is how the opening twelve weeks went across 258 academic, regional and community sites: roughly a third of people did not continue to the next stage, those who did continue less often had poor-risk disease or cancer in the bones than the group that started, and the authors saw no new safety signals compared with earlier trials.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The safety analysis covers 1,093 people who received at least one dose. The 1,111 enrolled include people who never started the combination.",
       "The primary outcome, three-year overall survival, is not reported; nothing here compares nivolumab with nivolumab plus cabozantinib.",
-      "Step 1 was a single treatment given to everyone, so its results have no comparison group.",
+      "Step 1 offered the same combination to everyone, so its results have no comparison group.",
       "The abstract does not give the reasons for the 365 discontinuations during step 1.",
       "The trial was open label and ran only in the United States.",
       "The statement that this is the largest population with this cancer treated with ipilimumab and nivolumab is the authors' own, made to their knowledge.",
@@ -193,10 +245,16 @@ export const papersLandmark202612: PaperInput[] = [
   p({ id: "paper-choueiri-nkt2152-first-in-human-clear-cell-rcc-nat-cancer-2026",
     name: "First-in-human results of NKT2152 monotherapy, an oral HIF-2α inhibitor, in advanced clear cell renal cell carcinoma: an open-label, multicenter, phase 1/2 study",
     aka: ["NKT2152 (imdatifan) first-in-human study"],
-    tldr: "NKT2152 (imdatifan) is a pill that blocks HIF-2α, a protein that drives the commonest kind of kidney cancer. In its first trial, in people whose advanced cancer had already had several treatments, tumours shrank in 22 percent, and responses lasted a median of 28.6 months. Anaemia, tiredness and low blood oxygen were the most common side effects. There was no comparison group.",
+    tldr: "NKT2152 (imdatifan) is a pill that blocks HIF-2α, a protein that drives the commonest kind of kidney cancer. In its first trial, in people whose advanced cancer had already had several treatments, tumours shrank in 22 percent, and responses lasted a median of 28.6 months. Anaemia, tiredness and low blood oxygen were the most common side effects. The authors report a pooled response rate across dosing schedules.",
     summary: "This first-in-human, open-label, multicentre phase 1/2 study tested NKT2152 (imdatifan), an oral selective inhibitor of hypoxia-inducible factor-2α, in heavily pretreated patients with advanced clear cell renal cell carcinoma; 93 percent had intermediate- or poor-risk disease by the International Metastatic Renal Cell Carcinoma Database Consortium criteria. It comprised phase 1 dose finding, phase 2 dose expansion and pharmacology substudies. The primary endpoints were dose-limiting toxicities in phase 1 and objective response rate in phase 2.\n\nSixty patients received eight dose-escalation regimens, including continuous schedules and loading-and-maintenance schedules made necessary by the drug's long half-life. Sustained suppression of erythropoietin confirmed that HIF-2α was inhibited. The maximum tolerated dose was not reached, and two regimens were taken into a randomised expansion in 40 patients. Anaemia, fatigue and hypoxia were the most common adverse events.\n\nThe pooled objective response rate was 22 percent, the median duration of response 28.6 months and the median progression-free survival 9.2 months, with no notable differences in efficacy or safety by drug exposure. Lower circulating kidney injury molecule-1 at baseline, and early falls in it, correlated with higher response rates and longer survival, which the authors put forward as a candidate response biomarker. The abstract states that the study met all prespecified primary and secondary endpoints. On ClinicalTrials.gov the study (NCT05119335) is listed as terminated by the sponsor, NiKang Therapeutics.",
     journal: "Nature Cancer", year: 2026, doi: "10.1038/s43018-026-01282-4", pmid: "43104112",
-    authors: "Choueiri TK, Xu W, Msaouel P, et al.", paperType: "observational", changedPractice: false, participants: 100,
+    authors: "Choueiri TK, Xu W, Msaouel P, et al.", paperType: "rct", changedPractice: false,
+    studyDesign: {
+      allocation: { method: "partly-randomized", designType: "dose-escalation", assignmentNote: "Sixty patients in dose escalation. Two regimens selected for randomised expansion in 40 patients. The efficacy figures are pooled." },
+    },
+    cohorts: [{ name: "Dose escalation", role: "study-cohort", n: 60 }, { name: "Randomised dose expansion", role: "study-cohort", n: 40 }],
+    studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT05119335", url: "https://clinicaltrials.gov/study/NCT05119335", relation: "primary-study", statedIn: "abstract" }],
     findings: [
       "Sixty patients received eight dose-escalation regimens; the maximum tolerated dose was not reached, and two regimens went into a randomised expansion in 40 patients.",
       "93 percent of patients had intermediate- or poor-risk disease.",
@@ -204,9 +262,11 @@ export const papersLandmark202612: PaperInput[] = [
       "Anaemia, fatigue and hypoxia were the most common adverse events.",
       "Lower baseline circulating kidney injury molecule-1 and early reductions in it correlated with higher response rates and prolonged survival.",
     ],
-    whatItMeans: "Most clear cell kidney cancers lose a gene called VHL, which leaves the HIF-2α switch stuck on. One drug that blocks it, belzutifan, is already licensed. This paper reports the first trial in people of a second such drug. About one in five people whose cancer had already been through several treatments saw their tumours shrink, and half of those responses lasted more than two years. Anaemia, tiredness and low blood oxygen were the most common side effects. The trial had no comparison group, and the registry lists it as terminated by the company, so where the drug goes next is unclear.",
+    whatItMeans: "Most clear cell kidney cancers lose a gene called VHL, which leaves the HIF-2α switch stuck on. One drug that blocks it, belzutifan, is already licensed. This paper reports the first trial in people of a second such drug. About one in five people whose cancer had already been through several treatments saw their tumours shrink, and half of those responses lasted more than two years. Anaemia, tiredness and low blood oxygen were the most common side effects. The abstract pools results across doses. It cannot tell us how imdatifan compares with another treatment.",
     caveats: [
-      "There was no comparison group, so the trial cannot say how NKT2152 compares with belzutifan or with other treatments.",
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The response rate pools regimens. The abstract gives neither the phase 2 response rate separately nor the count of dose-limiting toxicities in phase 1. It also omits the overall survival estimate.",
+      "There was no comparison with another drug, so the trial cannot say how NKT2152 compares with belzutifan or with other treatments.",
       "The abstract gives no confidence intervals, no rates for individual adverse events and no count of patients behind the pooled response rate.",
       "The link between kidney injury molecule-1 and response is exploratory and needs testing in other patients.",
       "ClinicalTrials.gov lists the study as terminated, with the sponsor citing portfolio reprioritisation (see the NKT2152 record).",
@@ -221,7 +281,21 @@ export const papersLandmark202612: PaperInput[] = [
     tldr: "Some tumours contain organised clusters of immune cells called tertiary lymphoid structures. In this small trial, 38 people with advanced cancers of different kinds that contained mature clusters were given regorafenib with the immunotherapy avelumab. About a third had no cancer growth at six months, and tumours shrank in about a quarter. There was no comparison group.",
     summary: "REGOMUNE is a prospective, multicentre, open-label, single-arm phase 2 trial of regorafenib with the anti-PD-L1 antibody avelumab in advanced solid tumours. This paper reports its cohort of patients whose tumours contained mature tertiary lymphoid structures. The primary endpoint was the 6-month progression-free rate; secondary endpoints included best overall response, objective response rate, progression-free and overall survival, growth modulation index and safety.\n\nOf 132 patients screened, 38 were treated and 34 were assessable for efficacy. The prespecified primary endpoint was met: 10 of the first 29 eligible and assessable patients were progression free at 6 months, above the success boundary of 8. In all 34 assessable patients the 6-month progression-free rate was 35.3 percent (95% CI 19.8 to 53.5) and the objective response rate was 26.5 percent. Median progression-free survival was 3.6 months and median overall survival 8.6 months.\n\nGrade 3 or 4 treatment-related adverse events occurred in 23 of 38 patients, and there were no treatment-related deaths. Exploratory profiling of tumour and blood associated benefit with antigen-presentation programmes, niches of TCF1-7-positive T cells and early systemic immune remodelling; the authors say these features need independent prospective validation.",
     journal: "Nature Cancer", year: 2026, doi: "10.1038/s43018-026-01275-3", pmid: "43104111",
-    authors: "Cousin S, Guegan JP, Haefliger S, et al.", paperType: "observational", changedPractice: false, participants: 38,
+    authors: "Cousin S, Guegan JP, Haefliger S, et al.", paperType: "nonrandomized-trial", changedPractice: false, participants: 38,
+    studyDesign: {
+      allocation: { method: "non-randomized", masking: "open-label", designType: "single-arm", assignmentNote: "Cohort with mature tertiary lymphoid structures." },
+      arms: [
+        { name: "Regorafenib plus avelumab", role: "single-arm", n: 38 },
+      ],
+    },
+    sampleFlow: [
+      { stage: "Screened", n: 132 },
+      { stage: "Treated", n: 38 },
+      { stage: "Assessable for efficacy", n: 34 },
+      { stage: "First eligible and assessable patients in the primary test", n: 29 },
+    ],
+    studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03475953", url: "https://clinicaltrials.gov/study/NCT03475953", relation: "primary-study", statedIn: "abstract" }],
     findings: [
       "Of 132 patients screened, 38 were treated and 34 were assessable for efficacy.",
       "Primary endpoint met: 10 of the first 29 eligible and assessable patients were progression free at 6 months, against a success boundary of 8.",
@@ -231,6 +305,8 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "Tertiary lymphoid structures organise local immune responses inside a tumour, but, as the authors note, having them does not guarantee benefit from immunotherapy. This trial picked patients by that feature instead of by where the cancer started, and reached its preset bar for activity. The gains were modest: half of patients had seen their cancer grow or had died by about three and a half months, and 23 of 38 had severe side effects from treatment. Without a comparison group it cannot show that the combination did better than either drug alone, or that choosing patients this way is what made the difference.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The primary test used the first 29 eligible and assessable patients. The estimate in all 34 assessable patients includes that first group.",
       "Single-arm trial with 34 assessable patients and no comparison group.",
       "The abstract does not list the tumour types included or how many of each.",
       "Grade 3 or 4 treatment-related adverse events occurred in 23 of 38 patients.",
@@ -247,6 +323,15 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "This double-blind, placebo-controlled, randomised phase 2 trial at two tertiary cancer centres in India tested whether prophylactic sodium copper chlorophyllin reduces acute side effects of intensified total neoadjuvant therapy for locally advanced rectal cancer. Adults with non-metastatic, locally advanced adenocarcinoma of the mid or low rectum received chlorophyllin 750 mg a day or placebo, started 10 to 14 days before treatment and continued until 3 months after it. Treatment comprised short-course radiotherapy, 18 weeks of chemotherapy and a brachytherapy boost. The primary outcome was the incidence of acute gastrointestinal, haematological or genitourinary toxic effects of grade 2 or higher.\n\nOf 73 patients included (median age 53 years; 63 percent male), 36 were assigned to placebo and 37 to chlorophyllin; 71 percent had T3 disease and 79 percent had node-positive disease. All 73 completed radiation. Chemotherapy dose reductions were needed in 10 patients (28 percent) on placebo and 4 (11 percent) on chlorophyllin (p=0.07).\n\nGrade 2 or higher toxic effects occurred in 34 patients (94 percent) on placebo and 24 (65 percent) on chlorophyllin, an absolute reduction of 29.6 percentage points (90% CI 15.2 to 43.9; risk ratio 0.69, 90% CI 0.56 to 0.86; p=0.003), which was statistically significant. Grade 3 or higher toxic effects occurred in 19 (53 percent) and 10 (27 percent), an absolute reduction of 25.8 percentage points (90% CI 7.5 to 44.0; risk ratio 0.51, 90% CI 0.30 to 0.86; p=0.03). Grade 3 gastrointestinal toxic effects occurred in 8 patients (22 percent) on placebo and 1 (3 percent) on chlorophyllin (p=0.01). No unexpected serious drug-related adverse events were noted.",
     journal: "JAMA Oncology", year: 2026, doi: "10.1001/jamaoncol.2026.4843", pmid: "43084277",
     authors: "Krishnatry R, Gota V, Gundapuneedi BS, et al.", paperType: "rct", changedPractice: false, participants: 73,
+    studyDesign: {
+      allocation: { method: "randomized", masking: "double-blind", country: "India", sites: 2 },
+      arms: [
+        { name: "Chlorophyllin with total neoadjuvant therapy", role: "experimental", n: 37 },
+        { name: "Placebo with total neoadjuvant therapy", role: "placebo-comparator", n: 36 },
+      ],
+    },
+    studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT05856305", url: "https://clinicaltrials.gov/study/NCT05856305", relation: "primary-study", statedIn: "abstract" }],
     findings: [
       "Grade 2 or higher acute toxic effects: 34 of 36 patients (94 percent) on placebo against 24 of 37 (65 percent) on chlorophyllin; absolute reduction 29.6 percentage points (90% CI 15.2 to 43.9); risk ratio 0.69 (90% CI 0.56 to 0.86; p=0.003).",
       "Grade 3 or higher toxic effects: 19 (53 percent) against 10 (27 percent); absolute reduction 25.8 percentage points (90% CI 7.5 to 44.0); risk ratio 0.51 (90% CI 0.30 to 0.86; p=0.03).",
@@ -256,6 +341,8 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "Giving all the radiotherapy and chemotherapy before rectal cancer surgery carries a heavy load of side effects in the bowel, bladder and blood counts. Sodium copper chlorophyllin was tested because it may protect normal cells from radiation and chemotherapy. In this trial, people who took it had fewer and milder side effects than those who took a dummy tablet. That is promising, and it is one small trial at two centres using a particular treatment schedule. The trial did not report whether chlorophyllin affects how well the cancer treatment works. The authors say a larger phase 3 trial is the next step.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The authors report no evidence of variation by sex, performance status, histology or tumour or nodal stage. The abstract gives no subgroup estimates or interaction tests.",
       "A phase 2 trial with 73 patients at two centres in India.",
       "The confidence intervals reported are 90 percent intervals, which are narrower than the usual 95 percent.",
       "The treatment schedule (short-course radiotherapy, 18 weeks of chemotherapy and a brachytherapy boost) differs from schedules used elsewhere, so the result may not carry over.",
@@ -822,6 +909,21 @@ export const papersLandmark202612: PaperInput[] = [
     summary: "ScreenTrustMRI is a pragmatic randomised controlled trial at Karolinska University Hospital, Sweden. Women aged 40 to 74 with negative mammograms in the national screening programme underwent risk stratification with AISmartDensity, an image-based artificial intelligence tool; the tool was used only to choose who was eligible, not to localise findings. Women with a high risk score were invited and randomised 1:1 to supplemental MRI or no MRI. The primary endpoint was early detection failure: a composite of interval cancer, invasive cancer larger than 15 mm or node-positive disease within 27 months, ascertained through the Swedish National Breast Cancer Registry, analysed by modified intention to treat.\n\nBetween 1 April 2021 and 7 April 2023, 59,810 women were screened; 4,555 (7.6 percent) were deemed high risk and 4,103 (6.9 percent of those screened) remained eligible and were invited. 1,315 agreed: 663 were assigned to supplemental MRI, of whom 559 (84 percent) had it, and 652 to no MRI.\n\nEarly detection failure occurred in 4.8 (95% CI 1.0 to 13.9) per 1,000 women in the MRI group and 26.1 (95% CI 15.3 to 41.4) per 1,000 in the no-MRI group, an absolute risk difference of 21.3 fewer per 1,000 women (95% CI 7.7 to 34.9 fewer; p=0.0021). The authors conclude that the findings support considering AI-guided selection for supplemental MRI in population screening, so that MRI resources go to the women most likely to benefit.",
     journal: "The Lancet", year: 2026, doi: "10.1016/s0140-6736(26)01728-9", pmid: "43112877",
     authors: "Salim M, Crippa A, Azizpour H, et al.", paperType: "rct", changedPractice: false, participants: 1315,
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", country: "Sweden", assignmentNote: "High risk on image analysis after negative mammography. No stratification or blocking." },
+      arms: [
+        { name: "Supplemental MRI", role: "experimental", n: 663 },
+        { name: "No supplemental MRI", role: "no-intervention", n: 652 },
+      ],
+    },
+    sampleFlow: [
+      { stage: "Screened", n: 59810 },
+      { stage: "High risk", n: 4555 },
+      { stage: "Eligible and invited", n: 4103 },
+      { stage: "Randomised", n: 1315 },
+    ],
+    studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT04832594", url: "https://clinicaltrials.gov/study/NCT04832594", relation: "primary-study", statedIn: "abstract" }],
     findings: [
       "Early detection failure within 27 months: 4.8 (95% CI 1.0 to 13.9) per 1,000 women with supplemental MRI against 26.1 (95% CI 15.3 to 41.4) per 1,000 without; absolute difference 21.3 fewer per 1,000 (95% CI 7.7 to 34.9 fewer; p=0.0021).",
       "Of 59,810 women screened, 4,555 (7.6 percent) were classed as high risk by the AI tool.",
@@ -829,6 +931,8 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "Mammography misses some cancers, including some that are already large or have reached the lymph nodes, and MRI finds more but costs more and has limited capacity. This trial tested using artificial intelligence on a normal mammogram to decide who should be offered MRI. Among the women it flagged, an extra MRI meant fewer cancers were found late. The trial measured that composite outcome over 27 months, not deaths from breast cancer, and it did not report false alarms or extra biopsies in the abstract.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The methods exclude women diagnosed at baseline from the primary analysis. The results call it intention to treat and give no analysed arm counts.",
       "The outcome is a composite of interval cancers and larger or node-positive cancers, not breast cancer deaths.",
       "Fewer than a third of invited women (1,315 of 4,103) took part, at a single hospital in Sweden.",
       "The confidence intervals are wide, reflecting the small number of events.",
@@ -1039,7 +1143,16 @@ export const papersLandmark202612: PaperInput[] = [
     tldr: "Daromun is a pair of targeted immune-signalling proteins injected straight into a tumour. In a trial in 71 people with large or high-risk basal cell skin cancer who could not have or did not want surgery or radiotherapy, tumours shrank in 57.9 percent of 57 assessed and disappeared in 43.8 percent. There was no comparison group.",
     summary: "DUNCAN (NCT04362722) was an open-label, multicentre phase 2 trial of intratumoral daromun (L19IL2 and L19TNF) in patients with basal cell carcinoma or cutaneous squamous cell carcinoma who were ineligible for or refused surgery or radiotherapy; this report covers the basal cell carcinoma cohort. After the first 12 patients, the protocol added an expanded cohort with confirmed best overall response rate by RECIST v1.1 as the primary endpoint. Secondary endpoints included pathological complete response, disease control, time to and duration of response, progression-free survival and safety.\n\nTwelve patients with locally advanced basal cell carcinoma entered the exploratory cohort and 59 the expanded cohort. At a median follow-up of 32 weeks (data cutoff June 2025), the best overall response rate was 57.9 percent (33 of 57), with complete response in 43.8 percent (25 of 57) and partial response in 14.0 percent (8 of 57); disease control was 87.7 percent (50 of 57). Median time to response was 7.14 weeks, and 6 of 33 responders (18 percent) progressed. Median progression-free survival was 12 months (95% CI 11.7 to not estimable).\n\nPathological complete response was seen in 8 of 12 exploratory-cohort patients and, by local assessment, in 30 of 57 (52.6 percent) in the expanded cohort; central review confirmed it in 22 of 57 (38.6 percent), 73 percent of the locally assessed cases. Among expanded-cohort patients with a pathological complete response, 96 percent remained recurrence free at a median of 36 weeks. Treatment-related adverse events were mostly transient and grade 1 or 2, with no treatment-related deaths.",
     journal: "Journal of Clinical Oncology", year: 2026, doi: "10.1200/jco-26-00413", pmid: "43112535",
-    authors: "Amaral T, Cozzio A, Haferkamp S, et al.", paperType: "observational", changedPractice: false, participants: 71,
+    authors: "Amaral T, Cozzio A, Haferkamp S, et al.", paperType: "nonrandomized-trial", changedPractice: false, participants: 71,
+    studyDesign: {
+      allocation: { method: "non-randomized", masking: "open-label", designType: "single-arm", assignmentNote: "This report covers basal cell carcinoma only. An exploratory cohort preceded expansion." },
+      arms: [
+        { name: "Intratumoral daromun", role: "single-arm" },
+      ],
+    },
+    cohorts: [{ name: "Exploratory basal cell cohort", role: "study-cohort", n: 12 }, { name: "Expanded basal cell cohort", role: "study-cohort", n: 59 }],
+    studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT04362722", url: "https://clinicaltrials.gov/study/NCT04362722", relation: "primary-study", statedIn: "abstract" }],
     findings: [
       "Best overall response rate 57.9 percent (33 of 57): complete response 43.8 percent (25 of 57), partial response 14.0 percent (8 of 57).",
       "Disease control rate 87.7 percent (50 of 57); median progression-free survival 12 months (95% CI 11.7 to not estimable).",
@@ -1048,6 +1161,8 @@ export const papersLandmark202612: PaperInput[] = [
     ],
     whatItMeans: "This trial was for people with basal cell skin cancer who could not have surgery or radiotherapy, or chose not to. Injecting daromun into the tumour made it shrink in more than half of people and disappear in more than four in ten, with mostly mild side effects. Follow-up was short, a median of 32 weeks, and there was no comparison group, so how long the effect lasts and how it compares with other treatments are open questions; the authors call for further development.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The expanded cohort enrolled 59 people. The response results cover 57 and the abstract does not explain the difference. The printed complete response rate of 43.8 percent for 25 of 57 differs slightly from conventional rounding.",
       "Single-arm trial with no comparison group, and a median follow-up of 32 weeks.",
       "Central review confirmed fewer pathological complete responses (22) than local assessment (30).",
       "Several authors are affiliated with Philogen, which ClinicalTrials.gov lists as the trial's sponsor.",

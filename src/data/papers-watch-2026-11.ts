@@ -45,6 +45,16 @@ export const papersWatch202611: PaperInput[] = [
     summary: "PACE-NODES is a phase 3, open-label, randomised trial at 47 hospitals in the UK, Ireland and New Zealand in men with high-risk localised prostate cancer (Gleason score 8 to 10, stage T3a to T4, or prostate-specific antigen above 20 ng/mL) who were planned for at least 12 months of hormone therapy. Men were assigned 1:1 to stereotactic body radiotherapy to the prostate alone (36.25 Gy) or to the prostate and pelvic lymph nodes (36.25 Gy to the prostate and 25 Gy to the nodes), each in five fractions on alternate days. The primary endpoint, time to biochemical or clinical failure, is not yet mature. This paper is the preplanned safety analysis of secondary endpoints, analysed by the treatment men received.\n\nBetween 9 September 2022 and 31 July 2025, 1,166 men were randomised, 583 to each group, at a median age of 72.7 years. Eighteen did not receive radiotherapy, and a further 60 (17 assigned to prostate-only treatment and 43 to prostate and nodal treatment) did not receive the radiotherapy they were allocated, mostly where planning constraints were not met. The analysis covers 555 men who received prostate-only treatment and 511 who received prostate and nodal treatment and had completed acute follow-up, at a median follow-up of 13.8 months.\n\nGrade 2 or worse gastrointestinal events within 12 weeks occurred in 118 of 555 men (21.3 percent) after prostate-only treatment and 143 of 511 (28.0 percent) after prostate and nodal treatment, a difference of 6.7 percentage points (95% CI 1.6 to 11.9; p=0.011; odds ratio 1.44, 95% CI 1.09 to 1.91). Grade 2 or worse genitourinary events occurred in 223 (40.2 percent) and 183 (35.8 percent), 4.4 percentage points fewer with nodal treatment (95% CI 10.2 fewer to 1.5 more; p=0.14). Both kinds of event peaked at 2 weeks and were low and similar between groups at 12 weeks, and there were no treatment-related deaths. Follow-up continues for late side effects and cancer control.",
     journal: "The Lancet Oncology", year: 2026, doi: "10.1016/s1470-2045(26)00465-1", pmid: "43063962",
     authors: "Pathmanathan A, Jain S, Cafferty FH, et al.", paperType: "rct", changedPractice: false, participants: 1166,
+    studyDesign: {
+      allocation: { method: "randomized", masking: "open-label", ratio: "1:1", sites: 47, assignmentNote: "Acute safety by treatment received among those completing acute follow-up." },
+      arms: [
+        { name: "Prostate-only stereotactic radiotherapy", role: "active-comparator", n: 583 },
+        { name: "Prostate and pelvic nodal stereotactic radiotherapy", role: "experimental", n: 583 },
+      ],
+    },
+    studyRole: "secondary-analysis",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT05613023", url: "https://clinicaltrials.gov/study/NCT05613023", relation: "primary-study", statedIn: "abstract" }],
+    analysisTiming: { medianFollowUpMonths: 13.8 },
     findings: [
       "Grade 2 or worse gastrointestinal events within 12 weeks: 118 of 555 (21.3 percent) with prostate-only stereotactic radiotherapy against 143 of 511 (28.0 percent) with prostate and pelvic nodal treatment; difference 6.7 percentage points (95% CI 1.6 to 11.9; p=0.011), odds ratio 1.44 (1.09 to 1.91).",
       "Grade 3 gastrointestinal events: 8 men (1.4 percent) with prostate-only treatment and 11 (2.2 percent) with nodal treatment; one grade 4 event (0.2 percent), in the prostate-only group.",
@@ -55,6 +65,8 @@ export const papersWatch202611: PaperInput[] = [
     ],
     whatItMeans: "Radiotherapy for high-risk prostate cancer usually takes several weeks. PACE-NODES tests a five-session course, and asks whether the pelvic lymph nodes should be treated as well as the prostate. This first report is about safety only. Treating the nodes meant more bowel side effects in the first weeks, about 28 men in 100 against 21 in 100 having moderate or worse problems, and urinary side effects were no more common. In both groups side effects peaked at two weeks and had settled to low, similar levels by twelve weeks. The trial has not yet reported how well either approach controls the cancer, so it does not yet settle whether five-session treatment, with or without the nodes, should be used for high-risk disease.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The bowel and urinary questionnaires had different numbers of respondents. The abstract gives no denominator for the overall health scores.",
       "The primary endpoint, time to biochemical or clinical failure, is not mature; this report cannot say whether nodal treatment improves cancer control.",
       "Only side effects within 12 weeks are reported. Late bowel and urinary effects, which can appear months or years after radiotherapy, need the longer follow-up the authors say is continuing.",
       "The analysis is by treatment received, not by assigned group: 43 men assigned to nodal treatment and 17 assigned to prostate-only treatment did not receive their allocated radiotherapy, mostly because planning constraints could not be met.",
@@ -123,6 +135,16 @@ export const papersWatch202611: PaperInput[] = [
     summary: "IRMA is a randomised phase 3 trial at 35 centres that asked whether external beam accelerated partial-breast irradiation gives local control that is non-inferior to whole-breast irradiation. Patients aged 49 or over with invasive breast cancer, resection margins of at least 2 mm, a tumour of 3 cm or less and pN0 to pN1 nodal status were assigned 1:1 to whole-breast irradiation or to partial-breast irradiation of 38.5 Gy in 10 fractions given twice daily. Neither patients nor investigators were masked. The primary endpoint was ipsilateral breast tumour recurrence in a modified intention-to-treat analysis. The design assumed a five-year recurrence rate of 4 percent with whole-breast treatment and aimed to exclude a 2 percent increase, with a non-inferiority margin for the hazard ratio of 1.5.\n\nBetween 2007 and 2019, 3,309 patients were randomised, 1,652 to partial-breast and 1,657 to whole-breast irradiation; 84 were excluded from the analysis. At a median follow-up of 97.5 months, the five-year cumulative incidence of recurrence in the treated breast was 1.0 percent (95% CI 0.6 to 1.6) with partial-breast irradiation and 0.8 percent (95% CI 0.5 to 1.4) with whole-breast irradiation. The hazard ratio was 1.18 (90% CI 0.63 to 2.20), and the upper confidence limit crossed the prespecified margin.\n\nThe authors conclude that formal statistical non-inferiority was not demonstrated, that the absolute difference was less than 0.2 percent, and that external beam partial-breast irradiation is a reasonable clinical alternative to whole-breast irradiation for low-risk patients.",
     journal: "Journal of Clinical Oncology", year: 2026, doi: "10.1200/jco-26-00969", pmid: "43044095",
     authors: "Meduri B, Baldissera A, Iotti C, et al.", paperType: "rct", changedPractice: false, participants: 3309,
+    studyDesign: {
+      allocation: { method: "randomized", ratio: "1:1", masking: "open-label", sites: 35 },
+      arms: [
+        { name: "Accelerated partial-breast irradiation", role: "experimental", n: 1652 },
+        { name: "Whole-breast irradiation", role: "active-comparator", n: 1657 },
+      ],
+    },
+    studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT01803958", url: "https://clinicaltrials.gov/study/NCT01803958", relation: "primary-study", statedIn: "abstract" }],
+    analysisTiming: { medianFollowUpMonths: 97.5 },
     findings: [
       "3,309 patients were randomised between 2007 and 2019 (1,652 to accelerated partial-breast irradiation, 1,657 to whole-breast irradiation); 84 were excluded from the analysis; median follow-up was 97.5 months.",
       "Five-year cumulative incidence of ipsilateral breast tumour recurrence: 1.0 percent (95% CI 0.6 to 1.6) with partial-breast irradiation against 0.8 percent (95% CI 0.5 to 1.4) with whole-breast irradiation.",
@@ -131,6 +153,8 @@ export const papersWatch202611: PaperInput[] = [
     ],
     whatItMeans: "After a lumpectomy for a small, low-risk breast cancer, radiotherapy can be given to the whole breast or only to the area around where the tumour was. In this large trial the cancer came back in the treated breast in about 1 in 100 patients within five years whichever was used. Recurrences were far rarer than the trial had planned for (it assumed 4 percent with whole-breast treatment), and its statistical test did not formally confirm that partial-breast treatment is no worse; the authors still judge it a reasonable alternative for low-risk patients. The schedule tested was twice a day for ten treatments, and this abstract does not report how the breast looked or felt afterwards, which is where an earlier trial of the same schedule found a disadvantage.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The abstract reports 84 exclusions without giving the numbers left in each arm. The rounded recurrence rates cannot establish the exact absolute difference.",
       "Non-inferiority was not formally demonstrated: the upper limit of the 90% confidence interval for the hazard ratio (2.20) exceeds the prespecified margin of 1.5.",
       "The observed recurrence rate was far below the 4 percent the design assumed, and the confidence interval for the hazard ratio is wide (0.63 to 2.20).",
       "The abstract reports no late toxicity, cosmetic or patient-reported outcomes. RAPID, which used the same twice-daily 38.5 Gy schedule, found worse late toxicity and cosmesis than whole-breast treatment.",
@@ -197,7 +221,20 @@ export const papersWatch202611: PaperInput[] = [
     tldr: "Eight weeks of alectinib tablets before surgery were tested in 33 people with stage III ALK-positive non-small-cell lung cancer that might be removable. In 14 of them (42 percent) a tenth or less of the tumour was still alive at surgery, including 4 with none, and 28 went on to have the operation. There was no comparison group, and it is too early to know the effect on survival.",
     summary: "ALNEO is an open-label, single-arm, multicentre phase 2 study in treatment-naive patients with potentially resectable stage III ALK-positive non-small-cell lung cancer. Patients received neoadjuvant alectinib 600 mg twice daily for 8 weeks, then surgery, then adjuvant alectinib for up to 96 weeks. The primary endpoint was major pathological response, defined as 10 percent or less residual viable tumour cells, assessed by blinded independent central review.\n\nFrom May 2021 to July 2024, 33 patients were enrolled; the median age was 62 years, 70 percent were female and 52 percent had never smoked. Clinical stage was IIIA in 64 percent and IIIB in 36 percent. All completed neoadjuvant treatment and 28 (85 percent) underwent surgery, most commonly lobectomy (75 percent), with complete (R0) resection in 24 (86 percent). A major pathological response was seen in 14 patients (42 percent; 95% CI 26 to 61), including four pathological complete responses (12 percent; 95% CI 3 to 28). The objective response rate was 67 percent. Adjuvant treatment was started in 26 patients (79 percent).\n\nAfter a median follow-up of 26.8 months, median event-free, disease-free and overall survival were not reached, and six patients (18 percent) had a recurrence. Grade 3 or worse adverse events occurred in 9 percent during neoadjuvant treatment and 27 percent during adjuvant treatment. The authors report that the study met its primary endpoint.",
     journal: "Journal of Clinical Oncology", year: 2026, doi: "10.1200/jco-26-00854", pmid: "43063368",
-    authors: "Leonetti A, Boni L, Gnetti L, et al.", paperType: "observational", changedPractice: false, participants: 33,
+    authors: "Leonetti A, Boni L, Gnetti L, et al.", paperType: "nonrandomized-trial", changedPractice: false, participants: 33,
+    studyDesign: {
+      allocation: { method: "non-randomized", masking: "open-label", designType: "single-arm" },
+      arms: [
+        { name: "Neoadjuvant alectinib followed by surgery and adjuvant alectinib", role: "single-arm", n: 33 },
+      ],
+    },
+    sampleFlow: [
+      { stage: "Enrolled", n: 33 },
+      { stage: "Underwent surgery", n: 28 },
+      { stage: "Started adjuvant treatment", n: 26 },
+    ],
+    studyRole: "primary-report",
+    analysisTiming: { medianFollowUpMonths: 26.8 },
     findings: [
       "33 treatment-naive patients with potentially resectable stage III ALK-positive non-small-cell lung cancer (64 percent stage IIIA, 36 percent stage IIIB) received alectinib 600 mg twice daily for 8 weeks before surgery; all completed neoadjuvant treatment.",
       "Major pathological response, the primary endpoint: 14 of 33 patients (42 percent; 95% CI 26 to 61), including four pathological complete responses (12 percent; 95% CI 3 to 28).",
@@ -208,6 +245,8 @@ export const papersWatch202611: PaperInput[] = [
     ],
     whatItMeans: "Alectinib is already given after surgery for ALK-positive lung cancer. This small trial asked whether giving it first, for eight weeks, can shrink a stage III tumour before the operation. In about four in ten patients little living tumour was left, and most patients went on to surgery. Five of the 33 did not have an operation. With no comparison group and survival results still immature, the trial shows that the approach is feasible and active, in the authors' words, and does not show that it is better than surgery followed by alectinib or than chemoradiotherapy.",
     caveats: [
+      "We reviewed the abstract only. The full text was not available to us.",
+      "The abstract gives no separate safety denominators for treatment before and after surgery. It does not state how many people contributed to each survival analysis.",
       "Single-arm phase 2 trial of 33 patients; there is no comparison with surgery followed by adjuvant alectinib, with chemotherapy and immunotherapy before surgery, or with chemoradiotherapy.",
       "Major pathological response is a surrogate endpoint; median event-free, disease-free and overall survival had not been reached at 26.8 months.",
       "Five patients (15 percent) did not undergo surgery; the abstract does not say why.",

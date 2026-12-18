@@ -220,12 +220,7 @@ triton("triton-atm-median", "radiographic-progression-free-survival",
   "In the ATM subgroup, median radiographic progression-free survival was 8.1 months with rucaparib and 6.8 months with physician’s choice.", exploratoryAtm, "randomized-subgroup", { analysis, subgroup });
 triton("triton-atm-response", "objective-response",
   "In the ATM subgroup with measurable disease, 0 of 24 patients responded to rucaparib and 2 of 14 to physician’s choice.", testingSequence, "randomized-subgroup", { analysis, subgroup });
-triton("triton-os-hr", "overall-survival",
-  "In the BRCA subgroup, the interim hazard ratio for death with rucaparib versus physician’s choice was 0.81.",
-  "The survival analysis was interim. Patients could cross over after progression and the interval includes no difference.", "randomized-subgroup", { immature, imprecise });
-triton("triton-os-median", "overall-survival",
-  "In the BRCA subgroup, interim median overall survival was 24.3 months with rucaparib and 20.8 months with physician’s choice.",
-  "The interim survival test was inconclusive. Patients could cross over after progression.", "randomized-subgroup", { immature });
+// Pool 468 cites final BRCA survival. Its rows supersede both interim estimates retained in this batch.
 taxane("triton-taxane-hr", "radiographic-progression-free-survival",
   "In the BRCA subgroup, the exploratory hazard ratio for progression on scans or death with rucaparib versus docetaxel was 0.53.", drugSelection, "randomized-subgroup", { analysis });
 taxane("triton-taxane-median", "radiographic-progression-free-survival",

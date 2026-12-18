@@ -3,8 +3,10 @@ import type { PaperInput } from "@/lib/schema";
 /**
  * Two open-access papers read in full from PubMed Central JATS XML for pool 445 (wave 2026-12-w79). Identifiers were
  * resolved through Europe PMC and NCBI PubMed before use, each summary reproduces the indexed PubMed abstract, and
- * every extracted figure sits in src/data/paper-results-fulltext-pool445-w79-2026-12.json. The two papers link to each
- * other only so that neither is an orphan record; they study different questions.
+ * every extracted figure sits in src/data/paper-results-fulltext-pool445-w79-2026-12.json. The two papers study
+ * different questions and do not link to each other: the microsatellite-stable term (src/data/terms-jargon.ts) lists
+ * the CO.26 report among its key papers, and the whole-genome sequencing technology (src/data/technologies.ts) lists
+ * the Netherlands Cancer Institute cohort.
  */
 export const papersWave79Pool445: PaperInput[] = [
   {
@@ -117,9 +119,6 @@ export const papersWave79Pool445: PaperInput[] = [
       "europepmc-ingest",
       "immunotherapy",
       "randomized-phase-2"
-    ],
-    "related": [
-      "paper-van-putten-nki-routine-whole-genome-sequencing-nat-med-2026"
     ]
   },
   {
@@ -264,9 +263,6 @@ export const papersWave79Pool445: PaperInput[] = [
       "europepmc-ingest",
       "genomics",
       "real-world"
-    ],
-    "related": [
-      "paper-chen-cctg-co26-durvalumab-tremelimumab-colorectal-jama-oncol-2020"
     ]
   },
 ];

@@ -1,0 +1,76 @@
+{
+  "pmid": "25505230",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "POLE wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "POLE"
+    },
+    "POLE proofreading mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "POLE"
+    }
+  },
+  "endpoints": {
+    "Observed recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Women with POLE-mutant ECs had fewer recurrences (6.2% vs 14.1%) and EC deaths (2.3% vs 9.7%), though, in the total PORTEC cohort, differences in RFS and CSS were not statistically significant (multivariable-adjusted HR = 0.43, 95% CI = 0.13 to 1.37, P = .15; HR = 0.19, 95% CI = 0.03 to 1.44, P = .11 respectively)."
+    },
+    "Cumulative recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Women with POLE-mutant ECs had fewer recurrences (6.2% vs 14.1%) and EC deaths (2.3% vs 9.7%), though, in the total PORTEC cohort, differences in RFS and CSS were not statistically significant (multivariable-adjusted HR = 0.43, 95% CI = 0.13 to 1.37, P = .15; HR = 0.19, 95% CI = 0.03 to 1.44, P = .11 respectively)."
+    },
+    "Observed death from endometrial cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Women with POLE-mutant ECs had fewer recurrences (6.2% vs 14.1%) and EC deaths (2.3% vs 9.7%), though, in the total PORTEC cohort, differences in RFS and CSS were not statistically significant (multivariable-adjusted HR = 0.43, 95% CI = 0.13 to 1.37, P = .15; HR = 0.19, 95% CI = 0.03 to 1.44, P = .11 respectively)."
+    },
+    "Observed death from any cause": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "OS was measured as the time from random assignment to death from any cause, with censoring at date of last contact in patients still alive."
+    },
+    "Observed recurrence in Leuven": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "In the two series with RFS data—Leuven and TCGA—no POLE-mutant EC recurred with median follow-up of 28 months, compared with 31.6% and 19.0% of other tumors, respectively (Supplementary Figures 1A and 2, Supplementary Tables 13 and 14, available online)."
+    },
+    "Observed recurrence in TCGA": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "In the two series with RFS data—Leuven and TCGA—no POLE-mutant EC recurred with median follow-up of 28 months, compared with 31.6% and 19.0% of other tumors, respectively (Supplementary Figures 1A and 2, Supplementary Tables 13 and 14, available online)."
+    },
+    "Observed death from endometrial cancer in Leuven": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Similarly, for the two series in which CSS was documented—Leuven and Zurich/Basel (median follow-up 46 months)—there were no EC deaths in women with POLE-mutant tumors, compared with 18.6% and 10.8% of the remaining patients (Supplementary Figures 1B and 3, Supplementary Tables 13 and 15, available online)."
+    },
+    "Observed death from endometrial cancer in Zurich/Basel": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Similarly, for the two series in which CSS was documented—Leuven and Zurich/Basel (median follow-up 46 months)—there were no EC deaths in women with POLE-mutant tumors, compared with 18.6% and 10.8% of the remaining patients (Supplementary Figures 1B and 3, Supplementary Tables 13 and 15, available online)."
+    },
+    "Recurrence-free and cancer-specific survival by individual series": {
+      "decision": "none"
+    },
+    "Pooled hazard of recurrence": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "In the PORTEC studies, RFS was defined as the time from random assignment to relapse, with censoring at last contact or death in case of no recurrence."
+    },
+    "Pooled hazard of cancer death": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "CSS was measured as the time from random assignment to death from EC, with censoring at date of last contact or noncancer death."
+    },
+    "Pooled hazard of recurrence excluding wild-type nonendometrioid cancers": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "In the PORTEC studies, RFS was defined as the time from random assignment to relapse, with censoring at last contact or death in case of no recurrence."
+    }
+  }
+}

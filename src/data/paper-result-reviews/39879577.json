@@ -1,0 +1,45 @@
+{
+  "pmid": "39879577",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Mobocertinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "mobocertinib",
+      "evidence": "Patients with treatment-naive EGFR ex20ins+ locally advanced/metastatic NSCLC were randomly assigned 1:1 to mobocertinib 160 mg once daily or pemetrexed plus cisplatin or carboplatin every 3 weeks for four cycles followed by maintenance pemetrexed."
+    },
+    "Platinum-pemetrexed chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pemetrexed plus cisplatin or carboplatin",
+      "evidence": "Patients with treatment-naive EGFR ex20ins+ locally advanced/metastatic NSCLC were randomly assigned 1:1 to mobocertinib 160 mg once daily or pemetrexed plus cisplatin or carboplatin every 3 weeks for four cycles followed by maintenance pemetrexed."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea 172 (96) 36 (20) 30 (18) 2 (1)"
+    },
+    "Grade 3 or higher anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia 52 (29) 10 (6) 68 (42) 16 (10)"
+    },
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia 2 (1) 1 (1) 27 (17) 14 (9)"
+    },
+    "Grade 3 or higher increased lipase": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Increased lipase 53 (30) 11 (6) 8 (5) 0"
+    },
+    "Grade 3 or higher QT prolongation on electrocardiogram": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "QT-interval prolonged on ECG 28 (16) 5 (3) 2 (1) 1 (1)"
+    }
+  }
+}

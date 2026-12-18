@@ -1,0 +1,25 @@
+{
+  "pmid": "24637997",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Bevacizumab plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Bevacizumab combined with chemotherapy",
+      "evidence": "After investigators selected chemotherapy (pegylated liposomal doxorubicin, weekly paclitaxel, or topotecan), patients were randomly assigned to single-agent chemotherapy alone or with bevacizumab (10 mg/kg every 2 weeks or 15 mg/kg every 3 weeks) until progression, unacceptable toxicity, or consent withdrawal."
+    },
+    "Chemotherapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "single-agent chemotherapy alone",
+      "evidence": "After investigators selected chemotherapy (pegylated liposomal doxorubicin, weekly paclitaxel, or topotecan), patients were randomly assigned to single-agent chemotherapy alone or with bevacizumab (10 mg/kg every 2 weeks or 15 mg/kg every 3 weeks) until progression, unacceptable toxicity, or consent withdrawal."
+    }
+  },
+  "endpoints": {
+    "Gastrointestinal perforation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "GI perforation occurred in 2.2% of bevacizumab-treated patients."
+    }
+  }
+}

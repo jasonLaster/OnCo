@@ -171,6 +171,22 @@ describe("lineage: figures", () => {
     expect(walkLineage(t.root).some(n => n.data.kind === "evidence-line" || n.data.kind === "figure" && n !== t.root || n.data.kind === "search")).toBe(true);
   });
 
+  it("traces an arm size to the table heading quoted beside the result", () => {
+    // POUT's event counts: the cited span prints 50 and 67 events, and the arm sizes are in the quoted Table 1 heading.
+    const claim = g.claims.get("p440-pout-dfs-events-claim")!;
+    const r = g.results.get(claim.evidence.find(l => l.result)!.result!)!.result;
+    const header = "contextHeader" in r ? r.contextHeader?.text : undefined;
+    expect(header).toContain("n = 131");
+    expect(r.source.text).not.toContain("131");
+    for (const n of ["131", "129"]) {
+      const t = trace({ kind: "figure", claimId: claim.id, number: n });
+      expect(t.summary.broken, n).toEqual([]);
+      expect((t.root.data as D<"figure">).verbatim, n).toBe(true);
+    }
+    // A number the heading does not quote is still refused.
+    expect(trace({ kind: "figure", claimId: claim.id, number: "133" }).summary.broken.map(i => i.code)).toContain("unverified-figure");
+  });
+
   it("flags a number no source carries", () => {
     const t = trace({ kind: "figure", claimId: hrClaim.id, number: "987654.321" });
     expect(t.summary.broken.map(i => i.code)).toContain("unverified-figure");

@@ -678,7 +678,12 @@ class Tracer {
         const r = this.g.results.get(l.result)?.result;
         if (!r) return;
         const ctx = "context" in r ? r.context?.text : undefined;
-        const inSpan = inText(value, r.source.text) || inText(value, ctx);
+        // A table heading quoted beside the result (`contextHeader`, "Surveillance (n = 129) | Chemotherapy (n = 131)")
+        // is a quotation checked against the source like the span itself, and `allowedNumbers` has let a statement
+        // print a number from it since 15 December 2026. This check did not read it, so it reported an arm size
+        // quoted there as a figure no source carries: 22 such hops by 18 December, none of them a missing source.
+        const header = "contextHeader" in r ? r.contextHeader?.text : undefined;
+        const inSpan = inText(value, r.source.text) || inText(value, ctx) || inText(value, header);
         // The record's own fields: its figures, the confidence level an interval is read at, and the unit a per-unit
         // estimate is per ("each four week delay"), as `allowedNumbers` reads them.
         const levels: number[] = [];

@@ -58,6 +58,29 @@ describe("review evidence", () => {
     expect(checkEvidence(review, [...sources, { ...sources[0], text: "1·2–4%" }]).map(r => r.status)).toEqual(["found", "not-found"]);
   });
 
+  it("looks up missing article IDs in PubMed only for unresolved quotes and checks the PMID", async () => {
+    const calls: string[] = [];
+    const request = (pmid: string) => async (url: string) => {
+      calls.push(url);
+      if (url.includes("search?")) return Response.json({ resultList: { result: [
+        { pmid: "123", source: "MED", abstractText: "Drug A" },
+      ] } });
+      if (url.includes("db=pubmed")) return new Response(`<PubmedArticleSet><PubmedArticle>
+        <MedlineCitation><PMID>${pmid}</PMID></MedlineCitation>
+        <PubmedData><ArticleIdList><ArticleId IdType="pmc">PMC456</ArticleId></ArticleIdList></PubmedData>
+      </PubmedArticle></PubmedArticleSet>`);
+      return xml();
+    };
+    await reviewSources("123", request("123"), { ...review, endpoints: {} });
+    expect(calls).toHaveLength(1);
+    const full = await reviewSources("123", request("123"), review);
+    expect(full.pmcid).toBe("PMC456");
+    expect(checkEvidence(review, full.sources)[1]).toMatchObject({ status: "found", section: "full-text" });
+    const wrong = await reviewSources("123", request("999"), review);
+    expect(wrong.pmcid).toBeUndefined();
+    expect(checkEvidence(review, wrong.sources)[1].status).toBe("not-found");
+  });
+
   it("distinguishes missing text from a mismatch and can use XML even when the abstract is empty", async () => {
     const unavailable = await reviewSources("123", async () => new Response("", { status: 404 }));
     expect(checkEvidence(review, unavailable.sources).map(r => r.status)).toEqual(["no-text-available", "no-text-available"]);

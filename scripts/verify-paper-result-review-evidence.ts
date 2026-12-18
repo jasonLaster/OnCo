@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { PaperReview } from "../src/lib/paper-result-v2";
 import { readReviews } from "./migrate-paper-results-v2";
-import { fetchAbstract, sha256 as digest } from "./reasoning/abstract-source";
+import { fetchAbstract, pubmedPmcid, sha256 as digest } from "./reasoning/abstract-source";
 import { fetchArticle, matchesLiteralSpan } from "./reasoning/verify-fulltext-spans";
 
 const whitespace = (s: string) => s.replace(/\s+/gu, " ").trim();
@@ -26,11 +26,20 @@ export async function reviewSources(pmid: string, request: Request = fetch, revi
   } catch (error) {
     errors.push(String(error));
   }
-  const { pmcid, headedText } = metadata;
+  let { pmcid } = metadata;
+  const { headedText } = metadata;
   if (headedText) sources.push({ section: "abstract", provider: "europepmc", withHeadings: true,
     text: headedText, sha256: digest(headedText) });
   // Only request the full article when the indexed abstract leaves a quote unresolved.
-  if (pmcid && (!review || checkEvidence(review, sources).some(r => r.status !== "found"))) {
+  const needsArticle = !review || checkEvidence(review, sources).some(r => r.status !== "found");
+  if (needsArticle && !pmcid && sources[0]?.provider === "europepmc") {
+    try {
+      pmcid = await pubmedPmcid(pmid, request);
+    } catch (error) {
+      errors.push(String(error));
+    }
+  }
+  if (needsArticle && pmcid) {
     const full = await fetchArticle({ pmid, pmcid }, request);
     if (full.article) {
       const { provider, sha256, article } = full;

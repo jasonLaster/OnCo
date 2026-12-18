@@ -74,6 +74,14 @@ async function readAbstract(pmid: string, provider: Provider, request: Request, 
   } finally { dom.window.close(); }
 }
 
+/** Europe PMC can omit the PMCID even when PubMed links the paper to a full article. */
+export async function pubmedPmcid(pmid: string, request: Request = fetch) {
+  if (!/^[1-9]\d*$/.test(pmid)) throw Error("Invalid PMID");
+  const metadata: Metadata = {};
+  await readAbstract(pmid, "pubmed", request, metadata);
+  return metadata.pmcid;
+}
+
 export async function fetchAbstract(pmid: string, request: Request = fetch, pin?: Pin, review?: ReviewMetadata) {
   if (!/^[1-9]\d*$/.test(pmid)) throw Error("Invalid PMID");
   const metadata: Metadata = {}, errors: string[] = [];

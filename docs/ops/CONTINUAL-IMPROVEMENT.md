@@ -156,6 +156,14 @@ Modal job rows. `feedback list` then showed 100 items: 88 restored and 12 new su
 which carry a queued status change. The store's 1,026 ledger events match
 `docs/ingestion/ledger.jsonl` line for line, so the ledger's own import covers them.
 
+The same night `ops:restore` and the ops token were deployed to the hosted deployment
+`expert-gazelle-103` from `main` at `d41ea9662`, using a deploy key made for that one push and then
+deleted. The first drain delivered all 198 queued jobs with none rejected, and the 10,860 telemetry
+rows it changed are exactly the 255 token-usage rows plus 10,605 Modal job rows. `feedback list` then
+read 102 items from the store, with the restored items keeping their original dates. The 15
+originals still in two worktrees were pruned against their delivered receipts. The third worktree
+had already been removed, and its 2 jobs had been copied first.
+
 ## Cost curves
 
 The loop's tracked series of what building OnCo costs, one row per UTC day and one per wave, lives in

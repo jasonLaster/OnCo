@@ -25,8 +25,7 @@ jobs:
       - run: npm ci
       - run: npm run validate
       # Node 22 defaults to a 4 GiB heap here. TypeScript loading the full corpus
-      # has peaked above 8 GiB on the project runner. Keep room for the OS and
-      # leave Vitest's worker settings alone.
+      # has peaked above 8 GiB on the project runner.
       - run: npm run typecheck
         env:
           NODE_OPTIONS: --max-old-space-size=10240
@@ -36,6 +35,9 @@ jobs:
       # Use the existing ship-chain wall-clock allowance.
       - run: npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000
         env:
+          # CI workers have aborted at 4 GiB while loading the graph, before the
+          # scorers can run. Split 12 GiB across the two forks on the same runner.
+          NODE_OPTIONS: --max-old-space-size=6144
           SLOW_TEST_MS: 600000
       # Freshness gate: fails when critical stale records (approved products over 90 days, open trials
       # over 120, cancer pages over 180, past calendar events over 30) exceed FRESHNESS_LIMIT. See /freshness/.

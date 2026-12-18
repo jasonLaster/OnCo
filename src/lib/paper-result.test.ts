@@ -7,6 +7,8 @@ import { PaperSchema, TrialSchema } from "./schema";
 import { paperResults } from "../data/paper-results";
 import { applyFulltextReview, lungReviews } from "../data/fulltext-reviews-lung";
 import pool207Reviews from "../data/fulltext-reviews-pool207-2026-12.json";
+import fulltextPapers from "../data/papers-fulltext-2026-12.json";
+import reviewedResults from "../data/paper-results.json";
 
 const all = Object.entries(paperResults).flatMap(([pmid, results]) => results.map(r => ({ pmid, r })));
 const pick = <K extends PaperResult["kind"]>(pmid: string, kind: K) =>
@@ -1576,5 +1578,36 @@ describe("bare flattened powers of ten and multiplicative words", () => {
       source: { section: "full-text", location: "Results", text: "Burden doubled across 10 patients." },
     });
     expect(unsourcedNumbers(count)).toEqual([2]);
+  });
+});
+
+describe("publication results read from the article's own text", () => {
+  const counted = {
+    kind: "observed-proportion", endpoint: "Pathological complete response", population: "Arm A", groupBasis: "single-group",
+    assessment: "At surgery",
+    source: { section: "full-text" as const, text: "A pCR was obtained in 34 of 63 patients (54%)." },
+  };
+
+  it("keeps the percentage a publication prints beside its counts, and never one it does not print", () => {
+    const printed = PaperResultSchema.parse({ ...counted, groups: [{ group: "Arm A", numerator: 34, denominator: 63, percent: 54 }] });
+    expect(unsourcedNumbers(printed)).toEqual([]);
+    // 34 of 63 is 53.97%: a computed figure the article does not print is not sourced.
+    const computed = PaperResultSchema.parse({ ...counted, groups: [{ group: "Arm A", numerator: 34, denominator: 63, percent: 53.97 }] });
+    expect(unsourcedNumbers(computed)).toEqual([53.97]);
+    const kept = all.filter(({ r }) => r.kind === "observed-proportion" && r.groups.some(g => g.percent !== undefined));
+    expect(kept.length).toBeGreaterThan(100);
+  });
+
+  it("links a result to a biomarker definition its paper holds, and says which text was read when known", () => {
+    const results = reviewedResults as unknown as Record<string, { biomarker?: string }[]>;
+    for (const paper of fulltextPapers as unknown as { id: string; pmid: string; biomarkerDefinitions?: { name: string }[] }[]) {
+      if (!paper.biomarkerDefinitions) continue;
+      const names = new Set(paper.biomarkerDefinitions.map(b => b.name));
+      for (const { biomarker } of results[paper.pmid] ?? []) {
+        if (biomarker) expect(names.has(biomarker), `${paper.id}: ${biomarker}`).toBe(true);
+      }
+    }
+    // PMID 42291245 was first read as a bioRxiv preprint whose figures differ from the published article.
+    expect(graph().kind("paper").find(p => p.pmid === "42291245")?.reading?.version).toBe("published");
   });
 });

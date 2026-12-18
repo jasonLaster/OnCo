@@ -536,6 +536,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       group: label,
       numerator: count,
       denominator: z.number().int().positive(),
+      /** The percentage the publication prints beside the counts, kept as printed. Never computed from the counts. */
+      percent: percent.optional(),
       confidenceInterval: percentInterval.optional(),
     }).refine(g => g.numerator <= g.denominator, "Numerator exceeds denominator")),
     difference: difference.optional(),

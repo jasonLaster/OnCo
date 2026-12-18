@@ -687,6 +687,20 @@ export const PaperSchema = Base.extend({
     /** Follow-up printed only in weeks or years with no cutoff. Months are never converted from it. */
     z.strictObject({ additionalFollowUp: additionalPaperFollowUp.unwrap() }),
   ]).optional(),
+  /**
+   * Which text the findings and results were read from, when that is known. A preprint or an accepted manuscript can
+   * differ from the published article that the DOI and PubMed id name, so the version read is stated, not assumed.
+   */
+  reading: z.strictObject({
+    version: z.enum(["published", "accepted-manuscript", "preprint"]),
+    /** Where the text was read: "PubMed Central", "bioRxiv", the publisher's site. */
+    source: z.string().min(1),
+    pmcid: z.string().regex(/^PMC\d+$/).optional(),
+    url: url.optional(),
+    /** When the text was read. */
+    accessed: isoDate,
+    note: z.string().min(1).optional(),
+  }).optional(),
   /** Controlled publication types and registry accessions indexed by PubMed for this article. */
   pubmedIndex: z.object({
     pmid: z.string().regex(/^\d+$/),

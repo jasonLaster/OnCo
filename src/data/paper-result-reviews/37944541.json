@@ -1,0 +1,30 @@
+{
+  "pmid": "37944541",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Chlorambucil plus obinutuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chlorambucil-obinutuzumab",
+      "evidence": "the presence of del11q aberration to the ibrutinib-venetoclax group (three cycles of ibrutinib lead-in [420 mg/day, orally], followed by 12 cycles of ibrutinib plus venetoclax [400 mg/day, orally, including a 5-week dose ramp-up]) or the chlorambucil-obinutuzumab group (six cycles of chlorambucil [0·5 mg/kg, orally, on days 1 and 15 of each cycle], and obinutuzumab [1000 mg, intravenously, on days 1 (or 100 mg on day 1 and 900 mg on day 2), 8, and 15 of cycle 1 and day 1 of cycles"
+    },
+    "Ibrutinib plus venetoclax": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ibrutinib-venetoclax",
+      "evidence": "Oncology Group performance status of 2 or less were randomly assigned (1:1) via an interactive web system with permuted blocks (block size of four) and stratified by IGHV mutational status and the presence of del11q aberration to the ibrutinib-venetoclax group (three cycles of ibrutinib lead-in [420 mg/day, orally], followed by 12 cycles of ibrutinib plus venetoclax [400 mg/day, orally, including a 5-week dose ramp-up]) or the chlorambucil-obinutuzumab group (six cycles of chlorambucil [0·5 mg/kg, orally, on days 1 and 15 of each cycle], and obinutuzumab [1000 mg,"
+    }
+  },
+  "endpoints": {
+    "Treatment-related death": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Treatment-related deaths were reported in one patient receiving ibrutinib-venetoclax (cardiac failure, pneumonia, and sinus node dysfunction) and in one patient receiving chlorambucil-obinutuzumab (pneumonia)."
+    },
+    "All-cause death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "There were 15 deaths in the ibrutinib-venetoclax group (of which three were due to post-treatment infections) and 30 deaths in the chlorambucil-obinutuzumab group (of which 10 were due to post-treatment infections)."
+    }
+  }
+}

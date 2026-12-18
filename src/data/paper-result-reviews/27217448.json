@@ -1,0 +1,28 @@
+{
+  "pmid": "27217448",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Dasatinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "dasatinib",
+      "evidence": "Patients and methods Patients with newly diagnosed CML-CP were randomly assigned to receive dasatinib 100 mg once daily (n = 259) or imatinib 400 mg once daily (n = 260)."
+    },
+    "Imatinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "imatinib",
+      "evidence": "Patients and methods Patients with newly diagnosed CML-CP were randomly assigned to receive dasatinib 100 mg once daily (n = 259) or imatinib 400 mg once daily (n = 260)."
+    }
+  },
+  "endpoints": {
+    "Major molecular response": {
+      "decision": "none"
+    },
+    "Drug-related pleural effusion": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were no new or unexpected adverse events identified in either treatment arm, and pleural effusion was the only drug-related, nonhematologic adverse event reported more frequently with dasatinib (28% v 0.8% with imatinib)."
+    }
+  }
+}

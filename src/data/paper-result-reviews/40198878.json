@@ -1,0 +1,182 @@
+{
+  "pmid": "40198878",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Acalabrutinib alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "acalabrutinib",
+      "evidence": "Overall, 535 patients were randomized (acalabrutinib-obinutuzumab, n = 179; acalabrutinib, n = 179; chlorambucil-obinutuzumab, n = 177)."
+    },
+    "Acalabrutinib plus obinutuzumab or acalabrutinib alone": {
+      "decision": "not-an-arm"
+    },
+    "Obinutuzumab plus chlorambucil": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chlorambucil-obinutuzumab",
+      "evidence": "Overall, 535 patients were randomized (acalabrutinib-obinutuzumab, n = 179; acalabrutinib, n = 179; chlorambucil-obinutuzumab, n = 177)."
+    },
+    "Age at least 70": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age below 70": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "ECOG performance status at least 2": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "ECOG performance status 0 or 1": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    }
+  },
+  "endpoints": {
+    "Death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Death or disease progression"
+    },
+    "Disease progression": {
+      "decision": "none"
+    },
+    "Progression or death": {
+      "decision": "none"
+    },
+    "Grade 3 or worse Diarrhea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea"
+    },
+    "Grade 3 or worse Neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "Grade 3 or worse COVID-19": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "COVID-19"
+    },
+    "Grade 3 or worse Anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "Grade 3 or worse Thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Grade 3 or worse Pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonia"
+    },
+    "Grade 3 or worse Syncope": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Syncope"
+    },
+    "Grade 3 or worse atrial fibrillation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "and grade ≥3 events of clinical interest for acalabrutinib had similar rates between the acalabrutinib-obinutuzumab and acalabrutinib monotherapy arms for atrial fibrillation (any grade, 7.3% and 8.9%, respectively; grade ≥3, 1.7% in each arm), hypertension (any grade, 11.2% in each arm; grade ≥3, 4.5% and 5.0%, respectively), major hemorrhage (any grade, 9.0% and 5.6%, respectively; grade ≥3, 6.7% and 4.5%, respectively), second primary malignancies (SPMs; any grade, 20.2% and 19.6%,"
+    },
+    "Grade 3 or worse hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "≥3 events of clinical interest for acalabrutinib had similar rates between the acalabrutinib-obinutuzumab and acalabrutinib monotherapy arms for atrial fibrillation (any grade, 7.3% and 8.9%, respectively; grade ≥3, 1.7% in each arm), hypertension (any grade, 11.2% in each arm; grade ≥3, 4.5% and 5.0%, respectively), major hemorrhage (any grade, 9.0% and 5.6%, respectively; grade ≥3, 6.7% and 4.5%, respectively), second primary malignancies (SPMs; any grade, 20.2% and 19.6%, respectively; grade ≥3, 9.6% and 5.0%, respectively), and SPMs excluding nonmelanoma skin"
+    },
+    "Grade 3 or worse major haemorrhage": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "and acalabrutinib monotherapy arms for atrial fibrillation (any grade, 7.3% and 8.9%, respectively; grade ≥3, 1.7% in each arm), hypertension (any grade, 11.2% in each arm; grade ≥3, 4.5% and 5.0%, respectively), major hemorrhage (any grade, 9.0% and 5.6%, respectively; grade ≥3, 6.7% and 4.5%, respectively), second primary malignancies (SPMs; any grade, 20.2% and 19.6%, respectively; grade ≥3, 9.6% and 5.0%, respectively), and SPMs excluding nonmelanoma skin cancer (NMSC; any grade, 13.5% and 12.3%, respectively; grade ≥3, 7.3% and 3.9%,"
+    },
+    "Grade 3 or worse second primary cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "and 8.9%, respectively; grade ≥3, 1.7% in each arm), hypertension (any grade, 11.2% in each arm; grade ≥3, 4.5% and 5.0%, respectively), major hemorrhage (any grade, 9.0% and 5.6%, respectively; grade ≥3, 6.7% and 4.5%, respectively), second primary malignancies (SPMs; any grade, 20.2% and 19.6%, respectively; grade ≥3, 9.6% and 5.0%, respectively), and SPMs excluding nonmelanoma skin cancer (NMSC; any grade, 13.5% and 12.3%, respectively; grade ≥3, 7.3% and 3.9%, respectively; supplemental Table"
+    },
+    "Grade 3 or worse second cancer excluding nonmelanoma skin cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "and 8.9%, respectively; grade ≥3, 1.7% in each arm), hypertension (any grade, 11.2% in each arm; grade ≥3, 4.5% and 5.0%, respectively), major hemorrhage (any grade, 9.0% and 5.6%, respectively; grade ≥3, 6.7% and 4.5%, respectively), second primary malignancies (SPMs; any grade, 20.2% and 19.6%, respectively; grade ≥3, 9.6% and 5.0%, respectively), and SPMs excluding nonmelanoma skin cancer (NMSC; any grade, 13.5% and 12.3%, respectively; grade ≥3, 7.3% and 3.9%, respectively; supplemental Table"
+    },
+    "Study discontinuation of acalabrutinib": {
+      "decision": "none"
+    },
+    "Discontinuation of acalabrutinib for adverse events in the disposition analysis": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "When assessing discontinuation by study drug, the most common reasons for discontinuation of acalabrutinib were AEs/serious AEs (n = 36 [20.1%] for acalabrutinib-obinutuzumab, and n = 32 [17.9%] for acalabrutinib monotherapy), followed by progressive disease in 11 patients (6.1%) in the acalabrutinib-obinutuzumab arm and 25 patients (14.0%) in the acalabrutinib monotherapy arm."
+    },
+    "Discontinuation for progression": {
+      "decision": "none"
+    },
+    "Discontinuation owing to death": {
+      "decision": "none"
+    },
+    "Permanent discontinuation of acalabrutinib": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "The proportions of patients in the acalabrutinib-obinutuzumab and acalabrutinib monotherapy arms with permanent dose reduction of acalabrutinib were 3.9% and 1.7%, respectively, and the proportions of patients who permanently discontinued acalabrutinib treatment were 44.4% and 53.1.%, respectively."
+    },
+    "Permanent dose reduction of acalabrutinib": {
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "The proportions of patients in the acalabrutinib-obinutuzumab and acalabrutinib monotherapy arms with permanent dose reduction of acalabrutinib were 3.9% and 1.7%, respectively, and the proportions of patients who permanently discontinued acalabrutinib treatment were 44.4% and 53.1.%, respectively."
+    },
+    "Discontinuation of acalabrutinib for adverse events in the safety analysis": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs led to discontinuation of acalabrutinib in 38 patients (21.2%) in the acalabrutinib-obinutuzumab arm and 32 (17.9%) in the monotherapy arm."
+    },
+    "Death from progression including crossover": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths owing to disease progression were reported in 5 of 178 patients (2.8%) in the acalabrutinib-obinutuzumab arm, 4 of 179 patients (2.2%) in the acalabrutinib monotherapy arm, and 4 of 169 patients (2.4%) in the chlorambucil-obinutuzumab arm including the crossover period."
+    },
+    "Death within 30 days of last dose": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Death within 30 days of the last dose occurred in 14 (7.9%), 18 (10.1%), and 9 patients (5.3%) in the acalabrutinib-obinutuzumab, acalabrutinib monotherapy, and chlorambucil-obinutuzumab arms, respectively; deaths within 30 days of the last dose, excluding the crossover period, were reported in 2 patients (1.2%) in the chlorambucil-obinutuzumab arm. All deaths within 30 days of the last dose were caused by AEs."
+    },
+    "Obinutuzumab discontinuation for adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of patients treated with acalabrutinib-obinutuzumab, 164 of 178 patients (92.1%) completed the obinutuzumab treatment regimen, whereas 10 patients (5.6%) discontinued the drug owing to AE/serious AEs."
+    },
+    "Grade 3 or worse second primary cancer after crossover": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The rates of any-grade and grade ≥3 SPMs in the 79 patients who crossed over from chlorambucil-obinutuzumab to acalabrutinib monotherapy were 13.9% and 2.5%, respectively; the rates of any-grade and grade ≥3 SPMs excluding NMSC were 8.9% and 2.5%, respectively (only adenocarcinoma of the colon occurred in ≥2 patients [n = 2 (2.5%)])."
+    },
+    "Grade 3 or worse second cancer excluding nonmelanoma skin cancer after crossover": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The rates of any-grade and grade ≥3 SPMs in the 79 patients who crossed over from chlorambucil-obinutuzumab to acalabrutinib monotherapy were 13.9% and 2.5%, respectively; the rates of any-grade and grade ≥3 SPMs excluding NMSC were 8.9% and 2.5%, respectively (only adenocarcinoma of the colon occurred in ≥2 patients [n = 2 (2.5%)])."
+    },
+    "Death excluding crossover": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Deaths owing to any cause, excluding the crossover period, were reported in 26 of 169 patients (15.4%) in the chlorambucil-obinutuzumab arm."
+    },
+    "Death within 30 days excluding crossover": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Death within 30 days of the last dose occurred in 14 (7.9%), 18 (10.1%), and 9 patients (5.3%) in the acalabrutinib-obinutuzumab, acalabrutinib monotherapy, and chlorambucil-obinutuzumab arms, respectively; deaths within 30 days of the last dose, excluding the crossover period, were reported in 2 patients (1.2%) in the chlorambucil-obinutuzumab arm."
+    },
+    "Infections among deaths leading to discontinuation": {
+      "decision": "none"
+    },
+    "Discontinuation for COVID-19": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs led to discontinuation of acalabrutinib in 38 patients (21.2%) in the acalabrutinib-obinutuzumab arm and 32 (17.9%) in the monotherapy arm. COVID-19 was the most frequently reported cause for AE-related discontinuation among acalabrutinib-treated patients, with 3 instances in the acalabrutinib-obinutuzumab arm and 5 instances in the acalabrutinib monotherapy arm."
+    }
+  }
+}

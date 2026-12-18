@@ -1,0 +1,58 @@
+{
+  "pmid": "34599139",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Placebo plus low-dose cytarabine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "This randomized, double-blind, placebo-controlled, multicenter phase 3 study (NCT03069352) evaluated the efficacy and safety of venetoclax plus LDAC combination therapy (subsequently referred to as simply venetoclax) compared with placebo plus LDAC (subsequently referred to as simply placebo) in patients with AML who had not received prior AML treatment and were ineligible for intensive chemotherapy."
+    },
+    "Venetoclax plus low-dose cytarabine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "venetoclax",
+      "evidence": "This randomized, double-blind, placebo-controlled, multicenter phase 3 study (NCT03069352) evaluated the efficacy and safety of venetoclax plus LDAC combination therapy (subsequently referred to as simply venetoclax) compared with placebo plus LDAC (subsequently referred to as simply placebo) in patients with AML who had not received prior AML treatment and were ineligible for intensive chemotherapy."
+    }
+  },
+  "endpoints": {
+    "Complete remission or complete remission with incomplete hematologic recovery": {
+      "decision": "none"
+    },
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia"
+    },
+    "Grade 3 or higher thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia"
+    },
+    "Grade 3 or higher febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "Fatal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatal AEs occurred at similar frequencies in the venetoclax and placebo arms (23% vs."
+    },
+    "Fatal infections and infestations": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "AEs categorized under the MedDRA system organ class preferred term of infections and infestations were linked to the highest incidence of death in both study arms (15% in venetoclax arm vs."
+    },
+    "Death within 30 days of first study dose": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "The rate of death occurring within 30 days of study drug initiation was 13% in the venetoclax arm and 16% in the placebo arm."
+    },
+    "Discontinuation of venetoclax or placebo for any reason": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Overall, 180 patients (85.3%) discontinued either venetoclax (N = 117 [81.8%]) or placebo (N = 63 [92.6%]) treatment. Reasons for study drug discontinuation are described in Supplementary Information Table S1. The most common reasons for treatment discontinuation in the placebo arm were treatment failure and disease progression. Within the venetoclax arm morphologic relapse was the most common reason."
+    }
+  }
+}

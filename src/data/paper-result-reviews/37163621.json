@@ -1,0 +1,37 @@
+{
+  "pmid": "37163621",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Chemoimmunotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chemoimmunotherapy",
+      "evidence": "In a phase 3, open-label trial, we randomly assigned, in a 1:1:1:1 ratio, fit patients with CLL who did not have TP53 aberrations to receive six cycles of chemoimmunotherapy (fludarabine-cyclophosphamide-rituximab or bendamustine-rituximab) or 12 cycles of venetoclax-rituximab, venetoclax-obinutuzumab, or venetoclax-obinutuzumab-ibrutinib."
+    },
+    "Venetoclax, obinutuzumab and ibrutinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "venetoclax-obinutuzumab-ibrutinib",
+      "evidence": "In a phase 3, open-label trial, we randomly assigned, in a 1:1:1:1 ratio, fit patients with CLL who did not have TP53 aberrations to receive six cycles of chemoimmunotherapy (fludarabine-cyclophosphamide-rituximab or bendamustine-rituximab) or 12 cycles of venetoclax-rituximab, venetoclax-obinutuzumab, or venetoclax-obinutuzumab-ibrutinib."
+    },
+    "Venetoclax plus obinutuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "venetoclax-obinutuzumab",
+      "evidence": "In a phase 3, open-label trial, we randomly assigned, in a 1:1:1:1 ratio, fit patients with CLL who did not have TP53 aberrations to receive six cycles of chemoimmunotherapy (fludarabine-cyclophosphamide-rituximab or bendamustine-rituximab) or 12 cycles of venetoclax-rituximab, venetoclax-obinutuzumab, or venetoclax-obinutuzumab-ibrutinib."
+    },
+    "Venetoclax plus rituximab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "venetoclax-rituximab",
+      "evidence": "In a phase 3, open-label trial, we randomly assigned, in a 1:1:1:1 ratio, fit patients with CLL who did not have TP53 aberrations to receive six cycles of chemoimmunotherapy (fludarabine-cyclophosphamide-rituximab or bendamustine-rituximab) or 12 cycles of venetoclax-rituximab, venetoclax-obinutuzumab, or venetoclax-obinutuzumab-ibrutinib."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or 4 infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 and grade 4 infections were more common with chemoimmunotherapy (18.5%) and venetoclax-obinutuzumab-ibrutinib (21.2%) than with venetoclax-rituximab (10.5%) or venetoclax-obinutuzumab (13.2%)."
+    }
+  }
+}

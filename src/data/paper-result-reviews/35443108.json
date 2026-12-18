@@ -1,0 +1,35 @@
+{
+  "pmid": "35443108",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Ivosidenib plus azacitidine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ivosidenib",
+      "evidence": "In this phase 3 trial, we randomly assigned patients with newly diagnosed IDH1-mutated acute myeloid leukemia who were ineligible for intensive induction chemotherapy to receive oral ivosidenib (500 mg once daily) and subcutaneous or intravenous azacitidine (75 mg per square meter of body-surface area for 7 days in 28-day cycles) or to receive matched placebo and azacitidine."
+    },
+    "Placebo plus azacitidine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "matched placebo",
+      "evidence": "In this phase 3 trial, we randomly assigned patients with newly diagnosed IDH1-mutated acute myeloid leukemia who were ineligible for intensive induction chemotherapy to receive oral ivosidenib (500 mg once daily) and subcutaneous or intravenous azacitidine (75 mg per square meter of body-surface area for 7 days in 28-day cycles) or to receive matched placebo and azacitidine."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Common adverse events of grade 3 or higher included febrile neutropenia (28% with ivosidenib and azacitidine and 34% with placebo and azacitidine) and neutropenia (27% and 16%, respectively); the incidence of bleeding events of any grade was 41% and 29%, respectively."
+    },
+    "Grade 3 or higher febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Common adverse events of grade 3 or higher included febrile neutropenia (28% with ivosidenib and azacitidine and 34% with placebo and azacitidine) and neutropenia (27% and 16%, respectively); the incidence of bleeding events of any grade was 41% and 29%, respectively."
+    },
+    "Differentiation syndrome of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Differentiation syndrome of any grade occurred in 14% of the patients receiving ivosidenib and azacitidine and 8% of those receiving placebo and azacitidine."
+    }
+  }
+}

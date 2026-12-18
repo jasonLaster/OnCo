@@ -1026,7 +1026,9 @@ const pathways: PathwayInput[] = [
     tags: ["mechanism"],
   }),
   p({
-    id: "clonal-haematopoiesis", related: [
+    id: "clonal-haematopoiesis",
+    keyPapers: ["paper-munzur-clonal-haematopoiesis-2025", "paper-mitchell-chemotherapy-normal-blood-2025"],
+    related: [
   "ageing-tissue-field-theory",
   "ctdna-imaging-discordance"
 ], name: "Clonal haematopoiesis (CHIP)", wikipedia: W("Clonal_hematopoiesis"),

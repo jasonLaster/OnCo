@@ -55,8 +55,8 @@ export const bindings: B[] = [
   ...bind(s1801, "event-free-survival", ["pembrolizumab"], ["pembrolizumab"], "active", S1801_REGIMEN)(["s1801-efs-2y-2023", "s1801-efs-logrank-2023"]),
   ...bind(s1801, "adverse-event", ["pembrolizumab"], ["pembrolizumab"], "active", S1801_REGIMEN)(["s1801-grade3-trae-2023"]),
 
-  ...bind(keynote054, "recurrence-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-054-rfs-hr-2018", "keynote-054-rfs-hr-7y-2024", "keynote-054-rfs-7y-2024"]),
-  ...bind(keynote054, "adverse-event", ["pembrolizumab"], [], "placebo")(["keynote-054-grade3-trae-2018"]),
+  ...bind(keynote054, "recurrence-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-054-rfs-hr-2018", "32946353-rfs-hr", "32946353-rfs-3y", "keynote-054-rfs-hr-7y-2024", "keynote-054-rfs-7y-2024"]),
+  ...bind(keynote054, "adverse-event", ["pembrolizumab"], [], "placebo")(["keynote-054-grade3-trae-2018", "32946353-grade3-trae"]),
 
   ...bind(checkmate238, "recurrence-free-survival", ["nivolumab"], ["ipilimumab"], "active")(["checkmate-238-rfs-hr-2017", "checkmate-238-rfs-hr-5y-2023", "checkmate-238-rfs-hr-9y", "checkmate-238-rfs-9y"]),
   ...bind(checkmate238, "overall-survival", ["nivolumab"], ["ipilimumab"], "active")(["checkmate-238-os-hr-9y", "checkmate-238-os-9y"]),

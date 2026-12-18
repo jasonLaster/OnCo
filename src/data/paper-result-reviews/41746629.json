@@ -1,0 +1,113 @@
+{
+  "pmid": "41746629",
+  "reviewedBy": "OpenAI Codex",
+  "groups": {
+    "Both arms": {
+      "decision": "not-an-arm",
+      "note": "The estimate pools the two randomised groups."
+    },
+    "Low": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "15-year cumulative incidence of disease progression or death due to lymphoma by FLIPI score levels were low (0-1; 46%; 95% CI, 38%-54%), intermediate (2; 47%; 95% CI, 40%-53%), and high (3-5; 63%; 95% CI, 54%-71%).",
+      "note": "Follicular Lymphoma International Prognostic Index risk group."
+    },
+    "Intermediate": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "15-year cumulative incidence of disease progression or death due to lymphoma by FLIPI score levels were low (0-1; 46%; 95% CI, 38%-54%), intermediate (2; 47%; 95% CI, 40%-53%), and high (3-5; 63%; 95% CI, 54%-71%).",
+      "note": "Follicular Lymphoma International Prognostic Index risk group."
+    },
+    "High": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "15-year cumulative incidence of disease progression or death due to lymphoma by FLIPI score levels were low (0-1; 46%; 95% CI, 38%-54%), intermediate (2; 47%; 95% CI, 40%-53%), and high (3-5; 63%; 95% CI, 54%-71%).",
+      "note": "Follicular Lymphoma International Prognostic Index risk group."
+    },
+    "Normal": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Beta-2 microglobulin",
+      "evidence": "The estimates for within normal range serum β2M levels were 45% (95% CI, 39%-52%), and elevated β2M levels were 55% (95% CI, 49%-61%) (Figure 2, B and C)."
+    },
+    "Elevated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Beta-2 microglobulin",
+      "evidence": "The estimates for within normal range serum β2M levels were 45% (95% CI, 39%-52%), and elevated β2M levels were 55% (95% CI, 49%-61%) (Figure 2, B and C)."
+    }
+  },
+  "endpoints": {
+    "Second cancers": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Fifty-nine patients (22.1%) receiving R-CHOP and 52 patients (19.7%) receiving CHOP-RIT developed secondary cancers. The most common nonhematologic cancers were nonmelanoma skin cancers (26 [4.9%]), genitourinary cancer (18 [3.4%]), and gastrointestinal cancers (14 [2.6%]). Six patients (2.2%) from the R-CHOP arm and 14 patients (5.3%) from the CHOP-RIT arm developed myeloid malignant neoplasms (acute myeloid leukemia [AML] or myelodysplastic syndromes [MDS]) (eTable 2 in Supplement 2)."
+    },
+    "Acute myeloid leukaemia or myelodysplastic syndrome": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "Fifty-nine patients (22.1%) receiving R-CHOP and 52 patients (19.7%) receiving CHOP-RIT developed secondary cancers. The most common nonhematologic cancers were nonmelanoma skin cancers (26 [4.9%]), genitourinary cancer (18 [3.4%]), and gastrointestinal cancers (14 [2.6%]). Six patients (2.2%) from the R-CHOP arm and 14 patients (5.3%) from the CHOP-RIT arm developed myeloid malignant neoplasms (acute myeloid leukemia [AML] or myelodysplastic syndromes [MDS]) (eTable 2 in Supplement 2)."
+    },
+    "Death from a second cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Fifteen patients (5.6%) in the R-CHOP arm and 19 patients (7.2%) in the CHOP-RIT arm died of secondary cancers, with an estimated 15-year cumulative incidence of death of 5.4% (95% CI, 3.3%-8.9%) in R-CHOP and 7.0% (95% CI, 4.6%-10.8%) in CHOP-RIT (sHR, 1.3; 95 CI%, 0.66–2.55; P = .45), (eTable 4 and eFigure 2 in Supplement 2)."
+    },
+    "Death from a second cancer (subdistribution hazard)": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Fifteen patients (5.6%) in the R-CHOP arm and 19 patients (7.2%) in the CHOP-RIT arm died of secondary cancers, with an estimated 15-year cumulative incidence of death of 5.4% (95% CI, 3.3%-8.9%) in R-CHOP and 7.0% (95% CI, 4.6%-10.8%) in CHOP-RIT (sHR, 1.3; 95 CI%, 0.66–2.55; P = .45), (eTable 4 and eFigure 2 in Supplement 2)."
+    },
+    "Death from acute myeloid leukaemia or myelodysplastic syndrome": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Estimated 15-year cumulative incidences of death for AML/MDS were 1.2% (95% CI, 0.4%-3.7%) in R-CHOP and 4.4% (95% CI, 2.4%-8.0%) in CHOP-RIT (sHR, 3.8; 95% CI, 1.1-13.5; P = .03) (eTable 5 and eFigure 3 in Supplement 2). The few AML/MDS events limited the strength of treatment arm comparisons."
+    },
+    "Death from acute myeloid leukaemia or myelodysplastic syndrome (subdistribution hazard)": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Estimated 15-year cumulative incidences of death for AML/MDS were 1.2% (95% CI, 0.4%-3.7%) in R-CHOP and 4.4% (95% CI, 2.4%-8.0%) in CHOP-RIT (sHR, 3.8; 95% CI, 1.1-13.5; P = .03) (eTable 5 and eFigure 3 in Supplement 2). The few AML/MDS events limited the strength of treatment arm comparisons."
+    },
+    "Death, medical issues other than cancer": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Medical issues other than cancer  23  8.6%  17  6.4%"
+    },
+    "Death, transplant complications": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Transplant complications  3  1.1%  0  0"
+    },
+    "Death, lymphoma": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Lymphoma  31  11.6%  40  15.2%"
+    },
+    "Death, second malignancies": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Second malignancies  15  5.6%  19  7.2%"
+    },
+    "Death, unknown": {
+      "decision": "none",
+      "note": "A death of unknown cause cannot be assigned a specific cause."
+    },
+    "Death, total": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Total  84  31.5%  87  32.9%"
+    },
+    "Progression or lymphoma death by Follicular Lymphoma International Prognostic Index": {
+      "decision": "none",
+      "note": "This composite excludes deaths unrelated to lymphoma. Progression-free survival counts deaths from any cause."
+    },
+    "Progression or lymphoma death by beta-2 microglobulin": {
+      "decision": "none",
+      "note": "This composite excludes deaths unrelated to lymphoma. Progression-free survival counts deaths from any cause."
+    },
+    "Modelled cure fraction": {
+      "decision": "none",
+      "note": "An estimated cure fraction is a model parameter without a matching endpoint."
+    }
+  }
+}

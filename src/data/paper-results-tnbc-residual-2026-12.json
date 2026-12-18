@@ -131,7 +131,8 @@
    "subgroup": {
     "definition": "Triple-negative disease (definition and size not given in the abstract)",
     "basis": "measured-characteristic",
-    "containedIn": "create-x-itt"
+    "containedIn": "create-x-itt",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Control (standard postsurgical treatment without capecitabine)",
@@ -158,7 +159,8 @@
    "subgroup": {
     "definition": "Triple-negative disease (definition and size not given in the abstract)",
     "basis": "measured-characteristic",
-    "containedIn": "create-x-itt"
+    "containedIn": "create-x-itt",
+    "formedAt": "before-randomization"
    },
    "landmark": "time-not-stated",
    "groups": [
@@ -189,7 +191,8 @@
    "subgroup": {
     "definition": "Triple-negative disease (definition and size not given in the abstract)",
     "basis": "measured-characteristic",
-    "containedIn": "create-x-itt"
+    "containedIn": "create-x-itt",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Control (standard postsurgical treatment without capecitabine)",
@@ -216,7 +219,8 @@
    "subgroup": {
     "definition": "Triple-negative disease (definition and size not given in the abstract)",
     "basis": "measured-characteristic",
-    "containedIn": "create-x-itt"
+    "containedIn": "create-x-itt",
+    "formedAt": "before-randomization"
    },
    "landmark": "time-not-stated",
    "groups": [
@@ -470,7 +474,8 @@
     "definition": "Non-basal phenotype: no staining for CK5/6 or EGFR on central immunohistochemistry",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-itt"
+    "containedIn": "geicam-ciboma-itt",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -503,7 +508,8 @@
     "definition": "Non-basal phenotype: no staining for CK5/6 or EGFR on central immunohistochemistry",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-itt"
+    "containedIn": "geicam-ciboma-itt",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -536,7 +542,8 @@
     "definition": "Non-basal phenotype: no staining for CK5/6 or EGFR on central immunohistochemistry",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-itt"
+    "containedIn": "geicam-ciboma-itt",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 5,
@@ -580,7 +587,8 @@
     "definition": "Non-basal phenotype: no staining for CK5/6 or EGFR on central immunohistochemistry",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-itt"
+    "containedIn": "geicam-ciboma-itt",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 5,
@@ -678,7 +686,8 @@
     "definition": "Basal phenotype: any staining for CK5/6 or EGFR on central immunohistochemistry",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-itt"
+    "containedIn": "geicam-ciboma-itt",
+    "formedAt": "before-randomization"
    },
    "analysis": "exploratory",
    "analysisSet": "intention-to-treat",
@@ -714,7 +723,9 @@
    "subgroup": {
     "definition": "Prior chemotherapy given before surgery (neoadjuvant); whether these patients had residual disease is not reported",
     "basis": "received-treatment",
-    "containedIn": "geicam-ciboma-itt"
+    "containedIn": "geicam-ciboma-itt",
+    "formedAt": "before-randomization",
+    "prespecified": false
    },
    "analysis": "exploratory",
    "analysisSet": "intention-to-treat",
@@ -750,7 +761,9 @@
    "subgroup": {
     "definition": "Prior chemotherapy given after surgery (adjuvant)",
     "basis": "received-treatment",
-    "containedIn": "geicam-ciboma-itt"
+    "containedIn": "geicam-ciboma-itt",
+    "formedAt": "before-randomization",
+    "prespecified": false
    },
    "analysis": "exploratory",
    "analysisSet": "intention-to-treat",
@@ -868,7 +881,8 @@
     "definition": "PAM50 non-basal subtype",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-pam50-evaluable"
+    "containedIn": "geicam-ciboma-pam50-evaluable",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -920,7 +934,8 @@
     "definition": "PAM50 basal-like subtype",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-pam50-evaluable"
+    "containedIn": "geicam-ciboma-pam50-evaluable",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -1006,7 +1021,8 @@
     "definition": "Non-basal-like by FOXC1 immunohistochemistry (VFOXC1 score below 4)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-foxc1-evaluable"
+    "containedIn": "geicam-ciboma-foxc1-evaluable",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -1060,7 +1076,8 @@
     "definition": "Non-basal-like by FOXC1 immunohistochemistry (VFOXC1 score below 4)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-foxc1-evaluable"
+    "containedIn": "geicam-ciboma-foxc1-evaluable",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -1113,7 +1130,8 @@
     "definition": "Non-basal-like by FOXC1 immunohistochemistry (VFOXC1 score below 4)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-foxc1-evaluable"
+    "containedIn": "geicam-ciboma-foxc1-evaluable",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -1166,7 +1184,8 @@
     "definition": "Non-basal-like by FOXC1 immunohistochemistry (VFOXC1 score below 4)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-foxc1-evaluable"
+    "containedIn": "geicam-ciboma-foxc1-evaluable",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -1220,7 +1239,8 @@
     "definition": "Basal-like by FOXC1 immunohistochemistry (VFOXC1 score 4 or more)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "geicam-ciboma-foxc1-evaluable"
+    "containedIn": "geicam-ciboma-foxc1-evaluable",
+    "formedAt": "before-randomization"
    },
    "group": "Capecitabine",
    "referenceGroup": "Observation",
@@ -5939,7 +5959,8 @@
     "definition": "Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -5992,7 +6013,8 @@
     "definition": "Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -6045,7 +6067,8 @@
     "definition": "Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -6098,7 +6121,8 @@
     "definition": "Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -6151,7 +6175,8 @@
     "definition": "Previous chemotherapy given neoadjuvantly (eligibility required residual invasive disease, no pathological complete response)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -6204,7 +6229,8 @@
     "definition": "Triple-negative breast cancer (hormone-receptor negative and HER2 negative)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "olympia-itt"
+    "containedIn": "olympia-itt",
+    "formedAt": "before-randomization"
    },
    "context": {
     "location": "Results, Patients",
@@ -7887,7 +7913,8 @@
    "subgroup": {
     "definition": "Pathological complete response at surgery",
     "basis": "observed-outcome",
-    "containedIn": "GeparNuevo randomised patients"
+    "containedIn": "GeparNuevo randomised patients",
+    "formedAt": "after-randomization"
    },
    "groupBasis": "assigned-treatment",
    "timeOrigin": "not-stated",
@@ -7930,7 +7957,8 @@
    "subgroup": {
     "definition": "Pathological complete response at surgery",
     "basis": "observed-outcome",
-    "containedIn": "GeparNuevo randomised patients"
+    "containedIn": "GeparNuevo randomised patients",
+    "formedAt": "after-randomization"
    },
    "groupBasis": "assigned-treatment",
    "timeOrigin": "not-stated",
@@ -7966,7 +7994,8 @@
    "subgroup": {
     "definition": "No pathological complete response at surgery (non-pCR cohort)",
     "basis": "observed-outcome",
-    "containedIn": "GeparNuevo randomised patients"
+    "containedIn": "GeparNuevo randomised patients",
+    "formedAt": "after-randomization"
    },
    "groupBasis": "assigned-treatment",
    "timeOrigin": "not-stated",
@@ -8009,7 +8038,8 @@
    "subgroup": {
     "definition": "No pathological complete response at surgery (non-pCR cohort)",
     "basis": "observed-outcome",
-    "containedIn": "GeparNuevo randomised patients"
+    "containedIn": "GeparNuevo randomised patients",
+    "formedAt": "after-randomization"
    },
    "groupBasis": "assigned-treatment",
    "timeOrigin": "not-stated",
@@ -8161,7 +8191,8 @@
     "definition": "Stratum B: invasive residual disease after neoadjuvant chemotherapy",
     "basis": "observed-outcome",
     "prespecified": true,
-    "containedIn": "A-BRAVE intention-to-treat population"
+    "containedIn": "A-BRAVE intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "groupBasis": "assigned-treatment",
    "analysis": "co-primary",
@@ -8355,7 +8386,8 @@
     "definition": "Baseline stromal TILs 30% or more, stratum B",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "A-BRAVE stratum B with baseline TILs assessed"
+    "containedIn": "A-BRAVE stratum B with baseline TILs assessed",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 3,
@@ -8402,7 +8434,8 @@
     "definition": "Baseline stromal TILs below 30%, stratum B",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "A-BRAVE stratum B with baseline TILs assessed"
+    "containedIn": "A-BRAVE stratum B with baseline TILs assessed",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 3,
@@ -8445,6 +8478,12 @@
    "cohort": "a-brave-stratum-b-baseline-til",
    "endpoint": "Distant disease-free survival",
    "population": "A-BRAVE stratum B patients with baseline TILs assessed",
+   "subgroup": {
+    "definition": "Stratum B: invasive residual disease after neoadjuvant chemotherapy",
+    "basis": "observed-outcome",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "analysis": "exploratory",
    "timeOrigin": "randomization",
@@ -8496,7 +8535,8 @@
     "definition": "Baseline stromal TILs 30% or more, both strata",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "A-BRAVE patients with baseline TILs assessed"
+    "containedIn": "A-BRAVE patients with baseline TILs assessed",
+    "formedAt": "before-randomization"
    },
    "group": "Avelumab",
    "referenceGroup": "Observation",
@@ -8545,7 +8585,8 @@
     "definition": "Baseline stromal TILs below 30%, both strata",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "A-BRAVE patients with baseline TILs assessed"
+    "containedIn": "A-BRAVE patients with baseline TILs assessed",
+    "formedAt": "before-randomization"
    },
    "group": "Avelumab",
    "referenceGroup": "Observation",
@@ -8583,6 +8624,11 @@
    "cohort": "a-brave-stratum-b-low-baseline-til",
    "endpoint": "Distant disease-free survival",
    "population": "A-BRAVE stratum B patients with baseline TILs below 30% and residual-disease TILs assessed",
+   "subgroup": {
+    "definition": "Stratum B with baseline stromal TILs below 30%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
    "groupBasis": "assigned-treatment",
    "analysis": "exploratory",
    "timeOrigin": "randomization",

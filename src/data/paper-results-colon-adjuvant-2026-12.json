@@ -87,7 +87,8 @@
     "definition": "Treated with CAPOX, chosen by patient and physician and not randomized",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
    "group": "3 months of adjuvant chemotherapy",
@@ -118,7 +119,8 @@
     "definition": "Treated with FOLFOX, chosen by patient and physician and not randomized",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
    "group": "3 months of adjuvant chemotherapy",
@@ -148,7 +150,8 @@
     "definition": "Treated with CAPOX, chosen by patient and physician and not randomized",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 3,
@@ -184,7 +187,8 @@
     "definition": "Treated with FOLFOX, chosen by patient and physician and not randomized",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "difference": {
     "percentagePoints": 2.4
@@ -223,7 +227,9 @@
    "subgroup": {
     "definition": "T1, T2 or T3 and N1 (low risk)",
     "basis": "measured-characteristic",
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
    "group": "3 months of adjuvant chemotherapy",
@@ -252,7 +258,9 @@
    "subgroup": {
     "definition": "T1, T2 or T3 and N1 (low risk)",
     "basis": "measured-characteristic",
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 3,
@@ -287,7 +295,9 @@
    "subgroup": {
     "definition": "T4, N2 or both (high risk)",
     "basis": "measured-characteristic",
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "endpointDefinition": "Time from randomization to first relapse, a second colorectal cancer, or death from any cause",
    "hypothesisTest": {
@@ -321,7 +331,9 @@
    "subgroup": {
     "definition": "T4, N2 or both (high risk)",
     "basis": "measured-characteristic",
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "difference": {
     "percentagePoints": 1.7
@@ -370,7 +382,9 @@
    "subgroup": {
     "definition": "T1 to T3 and N1, treated with CAPOX",
     "basis": "received-treatment",
-    "containedIn": "IDEA patients with T1, T2 or T3 and N1 cancers"
+    "containedIn": "IDEA patients with T1, T2 or T3 and N1 cancers",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "group": "3 months of adjuvant chemotherapy",
    "referenceGroup": "6 months of adjuvant chemotherapy",
@@ -399,7 +413,9 @@
    "subgroup": {
     "definition": "T1 to T3 and N1, treated with CAPOX",
     "basis": "received-treatment",
-    "containedIn": "IDEA patients with T1, T2 or T3 and N1 cancers"
+    "containedIn": "IDEA patients with T1, T2 or T3 and N1 cancers",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 3,
@@ -435,7 +451,9 @@
    "subgroup": {
     "definition": "T4, N2 or both, treated with CAPOX",
     "basis": "received-treatment",
-    "containedIn": "IDEA patients with T4, N2 or both"
+    "containedIn": "IDEA patients with T4, N2 or both",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "group": "3 months of adjuvant chemotherapy",
    "referenceGroup": "6 months of adjuvant chemotherapy",
@@ -464,7 +482,9 @@
    "subgroup": {
     "definition": "T4, N2 or both, treated with CAPOX",
     "basis": "received-treatment",
-    "containedIn": "IDEA patients with T4, N2 or both"
+    "containedIn": "IDEA patients with T4, N2 or both",
+    "prespecified": false,
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 3,
@@ -501,7 +521,8 @@
     "definition": "Treated with FOLFOX, chosen by patient and physician and not randomized",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "assessment": "During active therapy and in the month after cessation of treatment",
    "groups": [
@@ -535,7 +556,8 @@
     "definition": "Treated with CAPOX, chosen by patient and physician and not randomized",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "IDEA stage III modified intention-to-treat population"
+    "containedIn": "IDEA stage III modified intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "assessment": "During active therapy and in the month after cessation of treatment",
    "groups": [
@@ -635,7 +657,9 @@
    "subgroup": {
     "definition": "Treated with CAPOX, by clinician and/or patient choice",
     "basis": "received-treatment",
-    "containedIn": "IDEA high-risk stage II population"
+    "containedIn": "IDEA high-risk stage II population",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "group": "3 months of adjuvant chemotherapy",
    "referenceGroup": "6 months of adjuvant chemotherapy",
@@ -664,7 +688,9 @@
    "subgroup": {
     "definition": "Treated with FOLFOX, by clinician and/or patient choice",
     "basis": "received-treatment",
-    "containedIn": "IDEA high-risk stage II population"
+    "containedIn": "IDEA high-risk stage II population",
+    "prespecified": true,
+    "formedAt": "before-randomization"
    },
    "group": "3 months of adjuvant chemotherapy",
    "referenceGroup": "6 months of adjuvant chemotherapy",
@@ -918,7 +944,8 @@
    "subgroup": {
     "definition": "Stage III disease",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC intention-to-treat population"
+    "containedIn": "MOSAIC intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
    "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
@@ -946,7 +973,8 @@
    "subgroup": {
     "definition": "Stage III disease",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC intention-to-treat population"
+    "containedIn": "MOSAIC intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 6,
@@ -1065,7 +1093,8 @@
    "subgroup": {
     "definition": "Stage II disease",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC intention-to-treat population"
+    "containedIn": "MOSAIC intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
    "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
@@ -1087,7 +1116,8 @@
    "subgroup": {
     "definition": "Stage II disease",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC intention-to-treat population"
+    "containedIn": "MOSAIC intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 10,
@@ -1125,7 +1155,8 @@
    "subgroup": {
     "definition": "Stage III disease",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC intention-to-treat population"
+    "containedIn": "MOSAIC intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "supersedes": "mosaic-os-hr-stage3-2009",
    "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
@@ -1148,7 +1179,8 @@
    "subgroup": {
     "definition": "Stage III disease",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC intention-to-treat population"
+    "containedIn": "MOSAIC intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 10,
@@ -1182,7 +1214,8 @@
    "subgroup": {
     "definition": "Mismatch repair-deficient tumour (95 of 1,008 tumours tested)",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC patients with tissue tested"
+    "containedIn": "MOSAIC patients with tissue tested",
+    "formedAt": "before-randomization"
    },
    "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
    "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
@@ -1213,7 +1246,8 @@
    "subgroup": {
     "definition": "Mismatch repair-deficient tumour (95 of 1,008 tumours tested)",
     "basis": "measured-characteristic",
-    "containedIn": "MOSAIC patients with tissue tested"
+    "containedIn": "MOSAIC patients with tissue tested",
+    "formedAt": "before-randomization"
    },
    "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
    "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
@@ -1246,7 +1280,8 @@
    "subgroup": {
     "definition": "Age 70 years or older",
     "basis": "measured-characteristic",
-    "containedIn": "Patients in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil"
+    "containedIn": "Patients in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil",
+    "formedAt": "before-randomization"
    },
    "adjustment": "adjusted",
    "group": "Oxaliplatin-based chemotherapy",
@@ -1289,7 +1324,8 @@
    "subgroup": {
     "definition": "Age 70 years or older",
     "basis": "measured-characteristic",
-    "containedIn": "Patients in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil"
+    "containedIn": "Patients in three ACCENT trials comparing oxaliplatin-based chemotherapy with intravenous fluorouracil",
+    "formedAt": "before-randomization"
    },
    "adjustment": "adjusted",
    "group": "Oxaliplatin-based chemotherapy",
@@ -1384,7 +1420,8 @@
    "subgroup": {
     "definition": "Age 70 years or older",
     "basis": "measured-characteristic",
-    "containedIn": "IDEA stage III population"
+    "containedIn": "IDEA stage III population",
+    "formedAt": "before-randomization"
    },
    "hypothesisTest": {
     "pValue": 0.012,
@@ -1521,7 +1558,8 @@
    "subgroup": {
     "definition": "T4, tumour perforation or fewer than ten lymph nodes examined",
     "basis": "measured-characteristic",
-    "containedIn": "Stage II patients of MOSAIC and NSABP C-07"
+    "containedIn": "Stage II patients of MOSAIC and NSABP C-07",
+    "formedAt": "before-randomization"
    },
    "hypothesisTest": {
     "pValue": 0.349,
@@ -1561,7 +1599,8 @@
    "subgroup": {
     "definition": "Mismatch repair proficient (387 of 457)",
     "basis": "measured-characteristic",
-    "containedIn": "457 patients with MMR status"
+    "containedIn": "457 patients with MMR status",
+    "formedAt": "before-randomization"
    },
    "hypothesisTest": {
     "pValue": 0.02,
@@ -1593,7 +1632,8 @@
    "subgroup": {
     "definition": "Mismatch repair deficient (70 of 457)",
     "basis": "measured-characteristic",
-    "containedIn": "457 patients with MMR status"
+    "containedIn": "457 patients with MMR status",
+    "formedAt": "before-randomization"
    },
    "hypothesisTest": {
     "pValue": 0.85,
@@ -1628,7 +1668,8 @@
    "subgroup": {
     "definition": "Stage II and mismatch repair deficient",
     "basis": "measured-characteristic",
-    "containedIn": "Pooled data set of 1,027 patients"
+    "containedIn": "Pooled data set of 1,027 patients",
+    "formedAt": "before-randomization"
    },
    "hypothesisTest": {
     "pValue": 0.04,
@@ -1663,7 +1704,8 @@
    "subgroup": {
     "definition": "Microsatellite instability",
     "basis": "measured-characteristic",
-    "containedIn": "Patients of the two trials with MSI status"
+    "containedIn": "Patients of the two trials with MSI status",
+    "formedAt": "before-randomization"
    },
    "group": "Fluoropyrimidine plus oxaliplatin",
    "referenceGroup": "Fluoropyrimidine alone",
@@ -1706,7 +1748,8 @@
    "subgroup": {
     "definition": "N1",
     "basis": "measured-characteristic",
-    "containedIn": "4,250 patients treated with FP plus oxaliplatin"
+    "containedIn": "4,250 patients treated with FP plus oxaliplatin",
+    "formedAt": "before-randomization"
    },
    "group": "Microsatellite instability",
    "referenceGroup": "Microsatellite stable",
@@ -1735,7 +1778,8 @@
    "subgroup": {
     "definition": "N2",
     "basis": "measured-characteristic",
-    "containedIn": "4,250 patients treated with FP plus oxaliplatin"
+    "containedIn": "4,250 patients treated with FP plus oxaliplatin",
+    "formedAt": "before-randomization"
    },
    "group": "Microsatellite instability",
    "referenceGroup": "Microsatellite stable",
@@ -1798,7 +1842,8 @@
     "definition": "ctDNA negative after surgery",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "DYNAMIC-III evaluable patients"
+    "containedIn": "DYNAMIC-III evaluable patients",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 3,
@@ -1834,7 +1879,8 @@
     "definition": "ctDNA negative after surgery",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "DYNAMIC-III evaluable patients"
+    "containedIn": "DYNAMIC-III evaluable patients",
+    "formedAt": "before-randomization"
    },
    "assessment": "Adjuvant treatment given",
    "groups": [
@@ -1864,7 +1910,8 @@
     "definition": "ctDNA negative after surgery",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "DYNAMIC-III evaluable patients"
+    "containedIn": "DYNAMIC-III evaluable patients",
+    "formedAt": "before-randomization"
    },
    "assessment": "During adjuvant treatment",
    "groups": [
@@ -1896,7 +1943,8 @@
     "definition": "ctDNA positive after surgery",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "DYNAMIC-III evaluable patients"
+    "containedIn": "DYNAMIC-III evaluable patients",
+    "formedAt": "before-randomization"
    },
    "landmark": {
     "value": 2,

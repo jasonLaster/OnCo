@@ -13,7 +13,8 @@
     "definition": "brain metastases at baseline or a history of brain metastases",
     "basis": "measured-characteristic",
     "formedAt": "before-randomization",
-    "containedIn": "mher2-climb"
+    "containedIn": "mher2-climb",
+    "prespecified": true
    },
    "timeOrigin": "randomization",
    "kind": "relative-effect",
@@ -53,7 +54,8 @@
     "definition": "brain metastases at baseline or a history of brain metastases",
     "basis": "measured-characteristic",
     "formedAt": "before-randomization",
-    "containedIn": "mher2-climb"
+    "containedIn": "mher2-climb",
+    "prespecified": true
    },
    "timeOrigin": "not-stated",
    "kind": "relative-effect",
@@ -91,7 +93,8 @@
     "definition": "brain metastases at baseline or a history of brain metastases",
     "basis": "measured-characteristic",
     "formedAt": "before-randomization",
-    "containedIn": "mher2-climb"
+    "containedIn": "mher2-climb",
+    "prespecified": true
    },
    "timeOrigin": "randomization",
    "kind": "median-time-to-event",
@@ -139,7 +142,8 @@
     "definition": "brain metastases at baseline or a history of brain metastases",
     "basis": "measured-characteristic",
     "formedAt": "before-randomization",
-    "containedIn": "mher2-climb"
+    "containedIn": "mher2-climb",
+    "prespecified": true
    },
    "timeOrigin": "not-stated",
    "kind": "median-time-to-event",
@@ -185,7 +189,8 @@
     "definition": "brain metastases at baseline or a history of brain metastases",
     "basis": "measured-characteristic",
     "formedAt": "before-randomization",
-    "containedIn": "mher2-climb"
+    "containedIn": "mher2-climb",
+    "prespecified": true
    },
    "timeOrigin": "randomization",
    "kind": "landmark-rate",
@@ -230,7 +235,8 @@
     "definition": "brain metastases at baseline or a history of brain metastases",
     "basis": "measured-characteristic",
     "formedAt": "before-randomization",
-    "containedIn": "mher2-climb"
+    "containedIn": "mher2-climb",
+    "prespecified": true
    },
    "timeOrigin": "not-stated",
    "kind": "landmark-rate",
@@ -277,6 +283,7 @@
    "subgroup": {
     "definition": "active brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -325,6 +332,7 @@
    "subgroup": {
     "definition": "active brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -371,6 +379,7 @@
    "subgroup": {
     "definition": "active brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -416,6 +425,7 @@
    "subgroup": {
     "definition": "active brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -464,6 +474,7 @@
    "subgroup": {
     "definition": "stable brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -504,6 +515,7 @@
    "subgroup": {
     "definition": "stable brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -542,6 +554,7 @@
    "subgroup": {
     "definition": "stable brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -590,6 +603,7 @@
    "subgroup": {
     "definition": "stable brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -636,6 +650,7 @@
    "subgroup": {
     "definition": "stable brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -681,6 +696,7 @@
    "subgroup": {
     "definition": "stable brain metastases",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-brain"
    },
@@ -803,6 +819,7 @@
    "subgroup": {
     "definition": "Active brain metastases with measurable intracranial disease at baseline",
     "basis": "measured-characteristic",
+    "prespecified": false,
     "formedAt": "before-randomization",
     "containedIn": "mher2-climb-active"
    },
@@ -892,6 +909,7 @@
    "analysis": "exploratory",
    "subgroup": {
     "basis": "observed-outcome",
+    "prespecified": true,
     "formedAt": "after-randomization",
     "definition": "Isolated brain progression followed by local therapy and continued assigned therapy",
     "containedIn": "mher2-climb-brain"
@@ -935,6 +953,7 @@
    "analysis": "exploratory",
    "subgroup": {
     "basis": "observed-outcome",
+    "prespecified": true,
     "formedAt": "after-randomization",
     "definition": "Isolated brain progression followed by local therapy and continued assigned therapy",
     "containedIn": "mher2-climb-brain"
@@ -986,6 +1005,7 @@
    "analysis": "exploratory",
    "subgroup": {
     "basis": "observed-outcome",
+    "prespecified": true,
     "formedAt": "after-randomization",
     "definition": "Isolated brain progression followed by local therapy and continued assigned therapy",
     "containedIn": "mher2-climb-brain"
@@ -1028,6 +1048,7 @@
    "analysis": "exploratory",
    "subgroup": {
     "basis": "observed-outcome",
+    "prespecified": true,
     "formedAt": "after-randomization",
     "definition": "Isolated brain progression followed by local therapy and continued assigned therapy",
     "containedIn": "mher2-climb-brain"
@@ -2644,7 +2665,8 @@
     "definition": "primary endocrine resistance",
     "basis": "measured-characteristic",
     "formedAt": "before-randomization",
-    "containedIn": "p17-br-bright-itt"
+    "containedIn": "p17-br-bright-itt",
+    "prespecified": true
    },
    "timeOrigin": "randomization",
    "kind": "relative-effect",

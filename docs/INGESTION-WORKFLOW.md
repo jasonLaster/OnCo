@@ -314,6 +314,8 @@ For a standalone backfill outside a pool, register the results in the `batches` 
 ### 5. Run the gates, on Modal
 
 **Assigned pool.** Run `check-results.ts <file>` and `fulltext-digest.ts --check-batch <file>` locally first.
+[Review result labels](ingestion/README.md#review-result-labels) on Modal after registration.
+Use space-separated PMIDs with results for the reviews job. Skip that job if there are none.
 Then run only these jobs in one Modal batch, with a second batch only for fixes. Add an audit for each PMID.
 Copy the supplied file into your worktree under `scripts/` so the runner includes it in the overlay. Remove
 your temporary copy before committing. Omit `--baseline-json` if no file was supplied. Never rerun the base.
@@ -321,6 +323,7 @@ For supplement quotes follow the strict local verification procedure in [the poo
 
 ```sh
 uv run --script $R run --worktree "$PWD" --label "pool <id>" \
+  --cmd "reviews=npx tsx scripts/check-paper-result-reviews.ts <pmids> && npx tsx scripts/check-paper-result-reviews.ts --unanswered <pmids>" \
   --cmd "validate=npm run validate && npm run typecheck" \
   --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --strict --json --cloud-first --no-supplement" \
   --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid> --baseline-json scripts/wave-<base>.json" \

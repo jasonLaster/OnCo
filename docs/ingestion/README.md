@@ -8,6 +8,33 @@ This folder holds the briefs, protocols, dated measurements and append-only data
 - [ingest-oncology-article SKILL.md](../../.claude/skills/ingest-oncology-article/SKILL.md): compact worker checklist read once at pool startup. Maintained to a token budget.
 - [COHORT-DEPTH.md](COHORT-DEPTH.md): analysis-preserving cohort protocol and worker review checklist for denominators, subgroup families, omnibus tests, shared bounds and interaction tests.
 
+## Review result labels
+
+After registering the results, run one Modal lookup for the pool with
+`npx tsx scripts/check-paper-result-reviews.ts --open <pmids>`. Use space-separated PMIDs for papers
+with result rows, including upgrades. Omit papers without results. Skip the lookup and both checks if
+the list is empty.
+
+1. Create or extend `src/data/paper-result-reviews/<pmid>.json` for each paper. Keep existing decisions.
+   Include `pmid` as a string and `reviewedBy` naming the reviewer or model even if no labels need decisions.
+2. Use the exact labels in `questions` as keys in `groups` or `endpoints`. Also decide every label in
+   `endpointsWithoutId`. Use [PaperReviewSchema](../../src/lib/paper-result-v2.ts) for the allowed fields.
+   For groups, check the arms on record and distinguish an assigned arm from a measured characteristic.
+   For endpoints, choose `canonical` only for the outcome the article defines. Use `none` if the list
+   has no such outcome.
+3. For `arm`, `same-as` and `canonical`, copy supporting `evidence` verbatim and find it again in the
+   assigned article, or only the pinned abstract for an abstract-only pool. Use `unsure` with a `note`
+   explaining what is unclear. A decision changes registry links only. Leave result numbers and quotes alone.
+4. Include both checks below in one job in the final Modal batch. Repeat after a review or result edit.
+   Commit the review files with the pool. The coordinator checks both success lines before merging.
+
+```sh
+npx tsx scripts/check-paper-result-reviews.ts <pmids> && npx tsx scripts/check-paper-result-reviews.ts --unanswered <pmids>
+```
+
+The first prints "Every review file checks." The second prints "Every question and endpoint has a decision."
+A documented `unsure` counts as a decision.
+
 ## Abstract-only pools
 
 Use this route for reports whose full text was unavailable to us. Check access first. A PMCID alone
@@ -55,6 +82,11 @@ Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run o
 | `scripts/reasoning/wave-baseline.ts` | Single Modal audit emitting shared wave score baseline and candidate queue | `--out`, `--base`, `--queue-out`, `--known-json` |
 | `scripts/reasoning/ingestion-ledger.ts` and `ledger-mirror.ts` | Append-only wave planning, recording, reporting, diagnosis, improvement tracking and Convex mirror sync | `plan`, `record`, `disposition`, `merge`, `replay`, `brief-replay`, `report`, `diagnose`, `improve`, `import`, `export`, `parity`, `drain`, `pending`, `expired` |
 | `scripts/reasoning/wave-review.ts` | Per-wave and per-setting efficiency, context residency sinks and Modal cost estimates | `--last`, `--wave`, `--json` |
+| `scripts/check-paper-result-reviews.ts` | Review decisions and coverage for papers with results | `--open`, `--unanswered`, space-separated PMIDs |
+
+Before changing a pool brief, save its original bytes under `docs/ingestion/briefs/<sha256>/` with
+the same filename. The planner hashes the current template before filling it. Replay checks the
+assigned hash against the current or archived template. Leave old ledger events unchanged.
 
 ## Dated measurements and research notes
 

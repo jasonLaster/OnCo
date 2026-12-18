@@ -36,7 +36,7 @@ import { closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, s
 import { setTimeout as delay } from "node:timers/promises";
 import { abstractQuotes, fetchAbstract, sha256, type AbstractRow } from "./abstract-source";
 import { homedir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import holdout from "../../docs/ingestion/cohort-holdout.json";
 import { parseArgs } from "node:util";
@@ -233,9 +233,16 @@ function abstractOnly(a: Assign) {
 export function poolBrief(a: Assign, baseline?: string, replayHash?: string) {
   if (!a.base) throw Error("Missing assignment base");
   const isAbstract = abstractOnly(a);
-  const template = readFileSync(isAbstract ? ABSTRACT_BRIEF : BRIEF, "utf8");
+  const path = isAbstract ? ABSTRACT_BRIEF : BRIEF;
+  const pinned = a.briefHash ?? replayHash;
+  let template = readFileSync(path, "utf8");
+  // A saved assignment must use the exact template bytes it was given, including the source mode.
+  if (pinned !== undefined && pinned !== sha256(template) && /^[a-f0-9]{64}$/.test(pinned)) {
+    const archived = join(dirname(path), "briefs", pinned, basename(path));
+    if (existsSync(archived)) template = readFileSync(archived, "utf8");
+  }
   const briefHash = sha256(template);
-  if ((a.briefHash ?? replayHash ?? briefHash) !== briefHash) throw Error("Brief template differs from the assigned version");
+  if (pinned !== undefined && pinned !== briefHash) throw Error("Brief template differs from the assigned version");
   const pins: string[] = [];
   const papers = a.pmids.map(id => {
     const source = a.sources?.[id];

@@ -13,8 +13,13 @@ Before Modal, fix all failures from both local checks on the final JSON.
 - `npx tsx scripts/reasoning/fulltext-digest.ts --check-batch <file>` checks locations, rows and headings
   against cached XML. Check appendices separately. The independent verification below still applies.
 
+After registration, follow the skill's review step for each paper with results. Run `--open` on Modal
+before the gate batch. Use space-separated result PMIDs for both review checks below, skipping them
+only if there are no results. Include each review file in the commit.
+
 Run only these pool gates on Modal with the onco-modal-runner skill. Use one batch, at most two if fixing a failure.
 Keep each bullet in its own job. Use the runner defaults.
+- `npx tsx scripts/check-paper-result-reviews.ts <pmids> && npx tsx scripts/check-paper-result-reviews.ts --unanswered <pmids>`
 - `npm run validate && npm run typecheck`
 - Name the job `spans` and run `npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --cloud-first --strict --json --no-supplement` (comma-separated, or repeat `--pmid`).
   For supplement quotes, omit `--strict` in this job and run the complete strict check locally with pdftotext,

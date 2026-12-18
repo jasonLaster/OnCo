@@ -76,6 +76,28 @@ describe("ingestion ledger", () => {
     expect(brief("Pool {{POOL}}: {{PMIDS}} {{NOPE}}", { POOL: "9", PMIDS: "1, 2" })).toBe("Pool 9: 1, 2 {{NOPE}}");
   });
 
+  it("adds review checks to new pools and reproduces both pre-review briefs byte for byte", async () => {
+    const { poolBrief, readLedger } = await import("./ingestion-ledger");
+    const { sha256 } = await import("./abstract-source");
+    const events = readLedger();
+    // Rendered before the template change, without an optional baseline.
+    for (const [pool, hash] of [
+      ["479", "a9fccf42acc850e59a2d2b74c59068e721169d9001bc7dd60059915e2535c769"],
+      ["478", "6efd7373b26bfd128d1cc0e4692cfb1c2e121e5445f5597a98afa929f1789465"],
+    ]) {
+      const saved = events.find(e => e.event === "assign" && e.pool === pool);
+      if (saved?.event !== "assign") throw Error("Missing assignment " + pool);
+      expect(sha256(poolBrief(saved).rendered)).toBe(hash);
+      const fresh = { ...saved, briefHash: undefined };
+      expect(sha256(poolBrief(fresh, undefined, saved.briefHash).rendered)).toBe(hash);
+      const current = poolBrief(fresh);
+      expect(current.briefHash).not.toBe(saved.briefHash);
+      expect(current.rendered).toContain("check-paper-result-reviews.ts <pmids>");
+      expect(current.rendered).toContain("check-paper-result-reviews.ts --unanswered <pmids>");
+      expect(() => poolBrief({ ...saved, briefHash: "0".repeat(64) })).toThrow("template differs");
+    }
+  });
+
   it("reads cost from a Codex rollout: last cumulative token count, peak context, calls and failed commands", () => {
     const line = (o: object) => JSON.stringify(o);
     const usage = summarizeRollout([

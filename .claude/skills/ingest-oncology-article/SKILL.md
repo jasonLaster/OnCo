@@ -148,3 +148,11 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
   (`kind: "safety"`), never mere trial conduct.
 - Keep signs in claims and avoid loose digits in labels, names and summaries. Follow house style outside
   quotations, including “to” for ranges and glossary-defined abbreviations in summaries. Flag gaps and reasons.
+
+## Review result labels
+
+After registration, run `npx tsx scripts/check-paper-result-reviews.ts --open <pmids>` on Modal
+(space-separated PMIDs with results). Create or extend `src/data/paper-result-reviews/<pmid>.json`
+for each, even with no open labels. Follow [the review steps](../../../docs/ingestion/README.md#review-result-labels).
+Decide every questioned label and endpoint without an id. Quote the assigned source verbatim. Use
+`unsure` with a note for ambiguity. Keep results unchanged. Run both review checks in the pool batch.

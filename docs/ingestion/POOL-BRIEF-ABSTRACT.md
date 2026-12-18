@@ -24,8 +24,13 @@ Before Modal run both checks on the final batch and fix every failure.
 - `npx tsx scripts/reasoning/check-results.ts <file>`
 - `npx tsx scripts/reasoning/abstract-source.ts --pins "$PINS" --check-batch <file>`
 
+After registration, follow the skill's review step for each paper with results. Run `--open` on Modal
+before the gate batch. Use space-separated result PMIDs for both review checks below, skipping them
+only if there are no results. Quote only the pinned abstract in review evidence.
+
 Use onco-modal-runner for one batch with the following jobs. In spans, expand PINS into the command
 before submitting it. List only PMIDs with result rows. Skip spans and batch checks if there are none.
+- `npx tsx scripts/check-paper-result-reviews.ts <pmids> && npx tsx scripts/check-paper-result-reviews.ts --unanswered <pmids>`
 - `npm run validate && npm run typecheck`
 - Name the job `spans` and run `npx tsx scripts/reasoning/verify-fulltext-spans.ts --abstract-only --pmid <ids> --pins "$PINS" --strict --json`.
 - Run `npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>` for each assigned paper.

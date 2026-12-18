@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ExternalLinks } from "@/components/ExternalLinks";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ThemeScript } from "@/components/ThemeToggle";
@@ -20,10 +20,9 @@ import { ChipTitles } from "@/components/ChipTitles";
 import { AnalyticsConsentBar } from "@/components/AnalyticsConsent";
 import { NavProgress } from "@/components/NavProgress";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Above the fold every page sets in Geist Sans (preloaded, display swap, the next/font defaults); the mono face is for
-// identifiers and years further down, so it is not preloaded: on a slow line that was a second woff2 fetched before the
-// body, and swap shows the fallback until it arrives anyway.
+// Text sets in the system UI face (San Francisco, Segoe UI, Roboto), as the oncobase reader does: no font download
+// before the body. The mono face is for identifiers and years further down, so it is not preloaded: on a slow line
+// that was a woff2 fetched before the body, and swap shows the fallback until it arrives anyway.
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
 
 /**
@@ -59,7 +58,7 @@ export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme
  */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <RegionProvider>
         <ThemeScript />

@@ -121,14 +121,14 @@ const TYPE: Array<{ name: string; spec: string; el: ReactNode }> = [
   { name: "Section", spec: "h2, 18 to 24 px, 600", el: <p className="text-xl font-semibold tracking-tight">Standard of care</p> },
   { name: "Subsection", spec: "h3, 17 px, 600", el: <p className="text-[17px] font-semibold">First line</p> },
   { name: "Lede", spec: "17 to 18 px, foreground at 85%", el: <p className="text-[17px] sm:text-lg text-foreground/85 leading-relaxed">What a reader will find here, in a sentence.</p> },
-  { name: "Body", spec: "15 to 16 px, line height 1.55", el: <p className="text-body">Every claim carries a source, and a missing figure is named as missing rather than guessed.</p> },
+  { name: "Body", spec: "System UI face, 15 to 16 px, line height 1.55", el: <p className="text-body">Every claim carries a source, and a missing figure is named as missing rather than guessed.</p> },
   { name: "Small", spec: "13 px, muted", el: <p className="text-small text-muted">Checked against the FDA label, 12 December 2026.</p> },
   { name: "Kicker", spec: ".kicker, 11 px caps, tracked 0.14em", el: <p className="kicker">Treatments</p> },
   { name: "Mono", spec: "Geist Mono, identifiers", el: <p className="font-mono text-sm">NCT02574455 · 10.1056/NEJMoa2028485</p> },
 ];
 
 const OPEN: Array<{ q: string; note: string }> = [
-  { q: "Typeface", note: "oncobase sets its reader in the system UI face (San Francisco, Segoe UI). OnCo still loads Geist Sans. Moving to the system face would match the reader and drop one font download from every page; Geist would stay for mono only, or go too." },
+  { q: "Mono face", note: "Text now sets in the system UI face, as oncobase does. Identifiers still use Geist Mono, loaded late. The system mono (SF Mono, Consolas) would drop the last font download." },
   { q: "Garden line art", note: "The fronds behind page titles and the footer grass are OnCo's own and have no oncobase counterpart. They are now drawn in a quiet slate. Keep, simplify, or remove." },
   { q: "Raster icons", note: "src/app/icon.svg, the manifest and the header mark are indigo. apple-icon.png, favicon.ico and the Open Graph images are still the pink mark and need redrawing." },
   { q: "Corner radius", note: "OnCo cards round at 14 px; oncobase panels at 8 to 12 px and buttons at 8 px. Cards could come down to 10 px." },

@@ -52,7 +52,7 @@
   --color-garden-1: var(--garden-1);
   --color-garden-2: var(--garden-2);
   --color-garden-3: var(--garden-3);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --text-small: 0.8125rem;
   --text-small--line-height: 1.25rem;
@@ -661,8 +661,8 @@ html[data-spacing=relaxed] main :is(p, li, dd, dt, blockquote, figcaption):lang(
    Languages. The layer writes the site language to <html lang>, <html dir> and `data-lang`; TldrText sets `lang`
    on each TL;DR for the language it is actually in. Right-to-left scripts flip direction and alignment; when the
    whole site is Arabic, <html dir="rtl"> flips the chrome too (components use logical utilities: ps-/pe-/ms-/me-,
-   start/end). CJK, Devanagari and Arabic get system font stacks with the glyphs, since Geist has none. On <html>
-   itself Geist stays first so Latin names, codes and numbers keep the site face.
+   start/end). CJK, Devanagari and Arabic get system font stacks with the glyphs. On <html> itself the site face
+   stays first so Latin names, codes and numbers keep it.
    ------------------------------------------------------------------------------------------------ */
 [lang="ar"], [lang="he"], [lang="fa"], [lang="ur"] { direction: rtl; unicode-bidi: isolate; text-align: start; }
 [lang="ar"] { font-family: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, var(--font-sans); line-height: 1.8; }

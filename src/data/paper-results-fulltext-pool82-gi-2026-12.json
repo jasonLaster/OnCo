@@ -2866,7 +2866,12 @@
       "id": "p82-ap-best",
       "cohort": "apollon-cohort",
       "analysis": "secondary",
-      "endpointType": "clinical"
+      "endpointType": "clinical",
+      "sourceConflict": {
+        "text": "Disease control rate | 44 (81.5%, 68.6–90.8)",
+        "location": "Table 2",
+        "note": "Table 2 prints 11 (18.5%) for progressive disease, but 18.5% of 54 is 10 patients, the four response counts sum to 55 against 54 analysed, and disease control in 44 leaves 10. The printed count is kept."
+      }
     },
     {
       "kind": "dose-escalation",
@@ -3079,7 +3084,12 @@
           "denominator": 54
         }
       ],
-      "endpointType": "clinical"
+      "endpointType": "clinical",
+      "sourceConflict": {
+        "text": "Early tumour shrinkage, n (%) 21 (38.9) 33 (61.1)",
+        "location": "Online Resource 7",
+        "note": "The supplement table counts 21 patients with early tumour shrinkage and 33 without; the Results text gives 19 of 54. The text count is kept."
+      }
     },
     {
       "id": "p82-ap-right-pr",

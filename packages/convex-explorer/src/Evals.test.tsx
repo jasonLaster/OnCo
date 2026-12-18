@@ -1,10 +1,14 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { getFunctionName } from "convex/server";
 import { describe, expect, it } from "vitest";
-import { AgentScores, CheckRow, Directory, HistoryFilters, InputList, Measurements, MiniTrend, Provenance } from "./Evals";
+import {
+  AgentScores, CheckRow, Directory, EvalTabs, EvalTypeFilter, HistoryFilters, InputList, Measurements, MiniTrend,
+  Provenance, runUrl,
+} from "./Evals";
 import {
   attention, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, source, status, trend, value,
-  chartWindow, filterInputs, historyFilter, type EvalCase, type Metric, type Run, type Suite,
+  chartWindow, filterInputs, historyFilter, matchesEval, modelPair, modelSuite, studyPeer,
+  type EvalCase, type Metric, type Run, type Suite,
 } from "./evalData";
 
 const probes = (n: number, total = 10): Metric => ({ name: "Probes", value: n, total, unit: "fraction" });
@@ -16,6 +20,83 @@ const suite = (patch: Partial<Suite> = {}): Suite => ({
   id: "demo", name: "Safety demo", family: "Safety", description: "Synthetic cases", entry: "scripts/demo.ts",
   files: ["scripts/demo.ts"], version: "abc", count: 2, testCount: 1, inputCount: 2, restricted: false,
   recent: [run(), run({ key: "b", metrics: [probes(5)] })], ...patch,
+});
+
+describe("eval type shortcuts", () => {
+  const study = (name: string, patch: Partial<Run> = {}) => run({
+    suite: modelSuite, key: name, source: "study", reference: "study.md", variant: name + " · corpus citations",
+    metrics: [{ ...probes(4), name: "bare" }], ...patch,
+  });
+  const selected = study("Example one"), other = study("Example two");
+  const models = suite({ id: modelSuite, name: "Agent benchmark", family: "Agents", recent: [selected, other] });
+  it("groups types by family, includes the model shortcut, and keeps a selected type with no tests", () => {
+    const catalog = [suite({ testCount: 0 }), models];
+    const all = html(<EvalTypeFilter catalog={catalog} />);
+    expect(all).toContain('aria-label="Filter by eval type"');
+    expect(all).toContain('optgroup label="Agents"');
+    expect(all).toContain('value="agent-ablation">Model comparison</option>');
+    expect(all).toContain("Model comparison</button>");
+    expect(all).toContain("Safety demo");
+    expect(html(<EvalTypeFilter catalog={catalog} tests />)).not.toContain("Safety demo");
+    const active = html(<EvalTypeFilter catalog={catalog} selected="demo" tests />);
+    expect(active).toContain("Safety demo");
+    expect(active).toContain("Clear type");
+  });
+  it("uses the selected type on each tab, in a comparison and on the return from history", () => {
+    const out = html(<EvalTabs selected={modelSuite} view="tests" />);
+    for (const q of ["", "view=history&amp;", "view=tests&amp;"]) {
+      expect(out).toContain('href="/evals?' + q + 'suite=agent-ablation"');
+    }
+    const context = new URLSearchParams("suite=agent-ablation&case=old&p=2");
+    expect(runUrl(selected, other.key, context)).toBe("/evals?suite=agent-ablation&run=Example+one&compare=Example+two");
+    context.set("view", "history");
+    context.set("source", "study");
+    expect(runUrl(selected, undefined, context)).toBe("/evals/agent-ablation?view=history&suite=agent-ablation&source=study&run=Example+one");
+    expect(runUrl(selected)).toBe("/evals/agent-ablation?run=Example+one");
+  });
+  it("finds models by the experiment, tool names and model labels without matching RAG in coverage", () => {
+    for (const term of ["model comparison", "simple RAG", "No Tools", "onco-graph", "paper-rag", "side-by-side", "Example two", "agent benchmark"]) {
+      expect(matchesEval(models, term), term).toBe(true);
+    }
+    expect(matchesEval(suite({ family: "Coverage" }), "RAG")).toBe(false);
+    expect(matchesEval(models, "simple rag unrelated")).toBe(false);
+  });
+  it("automatically pairs only distinct scored models in the same archived study", () => {
+    const skipped = [
+      { key: selected.key }, { reference: "older.md" }, { at: "2026-09-11" }, { inputs: "other" },
+      { mode: "sample" }, { variant: "Example one · different rule" }, { source: "command" as const },
+      { exclusion: { at: "2026-09-12", reason: "Fixture" } }, { metrics: [] }, { status: "error" as const },
+      { suite: "unrelated" },
+    ].map(patch => study("Example two", patch));
+    expect(studyPeer(selected, [selected, ...skipped])).toBeUndefined();
+    expect(studyPeer(selected, [selected, ...skipped, other])).toBe(other);
+    expect(studyPeer(study("Missing", { reference: undefined }), [other])).toBeUndefined();
+    expect(studyPeer(run(), [other])).toBeUndefined();
+  });
+  it("keeps the paired study available behind new single-model measurements", () => {
+    const latest = study("Latest", { source: "command" });
+    const unpaired = study("New report", { reference: "newer.md" });
+    expect(modelPair([latest, unpaired, selected])).toBeUndefined();
+    expect(modelPair([latest, unpaired, selected, other])).toEqual({ run: selected, other });
+  });
+  it("labels all setups, grades the same answers twice, and leaves a missing score blank", () => {
+    const scores = ["bare", "paper-rag", "entities", "full-graph"].map((name, index) => ({ ...probes(index), name }));
+    const original = { ...probes(8), name: "Task allowlist · bare" };
+    const out = html(<AgentScores selected={{ ...selected, metrics: [...scores, original] }}
+      baseline={{ ...other, metrics: [...scores.slice(1), original] }} />);
+    expect(out).toContain('aria-label="Grading rule"');
+    expect(out.match(/scope="col"/g)).toHaveLength(3);
+    expect(out.match(/scope="row"/g)).toHaveLength(4);
+    for (const label of ["Example one", "Example two", "No tools", "Simple RAG", "Entities", "OnCo graph", "0 / 10", "30%", "<td>—</td>"]) {
+      expect(out).toContain(label);
+    }
+    expect(out).not.toContain("8 / 10");
+    const task = html(<AgentScores selected={{ ...selected, metrics: [...scores, original] }} taskGrade />);
+    expect(task).toContain("8 / 10");
+    expect(task).not.toContain("0 / 10");
+    expect(runUrl(selected, other.key, new URLSearchParams("grade=task"))).toContain("grade=task");
+    expect(runUrl(run(), undefined, new URLSearchParams("grade=task"))).not.toContain("grade=");
+  });
 });
 
 describe("evaluation queries and labels", () => {
@@ -32,7 +113,7 @@ describe("evaluation queries and labels", () => {
   it("bounds the history query, preserves source and date and ignores invalid URL fields", () => {
     const filters = historyFilter(new URLSearchParams("suite=demo&source=github&through=2026-09-30"), true);
     expect(filters).toEqual({ suite: "demo", source: "github", through: "2026-09-30" });
-    const fields = html(<HistoryFilters filters={filters} catalog={[suite()]} tests />);
+    const fields = html(<HistoryFilters filters={filters} tests />);
     expect(fields).toContain("GitHub Actions");
     expect(fields).not.toContain("Snapshot");
     expect(fields).toContain("Clear filters");

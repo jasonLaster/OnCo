@@ -68,6 +68,44 @@ export type Suite = {
   inputCount: number;
   recent: Run[];
 };
+
+export const modelSuite = "agent-ablation";
+export function evalName(suite: Suite) {
+  return suite.id === modelSuite ? "Model comparison" : suite.name;
+}
+
+export function matchesEval(suite: Suite, search: string) {
+  const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
+  if (suite.id === modelSuite) {
+    fields.push("compare models side by side Claude without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph",
+      ...suite.recent.map(r => r.variant ?? ""));
+  }
+  const normalize = (text: string) => text.toLowerCase().replace(/[-_]+/g, " ");
+  const text = normalize(fields.join(" "));
+  // A substring match for RAG also finds every suite in the Coverage family.
+  return normalize(search).trim().split(/\s+/).every(word => word === "rag" ? /\brag\b/.test(text) : text.includes(word));
+}
+
+export const modelName = (run: Run) => run.variant?.split(" · ")[0] || date(run.at);
+
+// Study rows are models. The two citation grades are metrics on those same answers.
+// Never pick a different study, a repeat of the same model or an excluded record.
+export function studyPeer(run: Run | undefined, candidates: Run[]) {
+  if (!run || run.suite !== modelSuite || run.source !== "study" || !run.reference || !run.variant ||
+    run.exclusion || run.status !== "complete" || !run.metrics.length) return;
+  return candidates.find(r => r.suite === run.suite && r.key !== run.key && r.source === "study" &&
+    r.at === run.at && r.reference === run.reference && r.inputs === run.inputs && r.mode === run.mode &&
+    r.variant && modelName(r).toLowerCase() !== modelName(run).toLowerCase() &&
+    r.status === "complete" && !r.exclusion && r.metrics.length);
+}
+
+export function modelPair(runs: Run[]) {
+  for (const run of runs) {
+    const other = studyPeer(run, runs);
+    if (other) return { run, other };
+  }
+}
+
 export type EvalInput = {
   id: string; title: string; group: string; topic?: string; records?: string[]; rubric?: string[][];
 };

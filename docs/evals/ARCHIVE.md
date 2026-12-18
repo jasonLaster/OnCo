@@ -6,6 +6,8 @@ directly, independently of a catalogue edition or a static site build. It works 
 | To inspect | Explorer path |
 | --- | --- |
 | Suites by family, latest results and checks needing attention | `/evals` |
+| Compare models with no tools, simple paper RAG, entities and the OnCo graph | `/evals?suite=agent-ablation` |
+| Same answers with the original task citation allowlist | `/evals?suite=agent-ablation&grade=task` |
 | Runs, old reports, studies, failures and interruptions | `/evals?view=history` |
 | Published Ask results through a UTC date | `/evals?view=history&suite=benchmark-ask&source=public&through=2026-09-10` |
 | Indirect comparison back-test | `/evals?view=history&suite=indirect-backtest` |
@@ -15,6 +17,11 @@ directly, independently of a catalogue edition or a static site build. It works 
 | A safety evaluation with challenges and controls | `/evals/v18` |
 | A particular run and a comparison | `/evals/v18?run=<key>&compare=<other-key>` |
 | Registered questions, expected answers or rubric where public | `/evals/benchmark-ask?view=inputs` |
+
+Use **All eval types** to pick a suite, or select **Model comparison** for the paired study.
+The selection follows you across **Suites**, **Run history** and **Tests**. Clear the type to
+return to the full list. A link with a specific `run` keeps that selection. The comparison
+uses two models from the same recorded study. Both grading rules score the same answers.
 
 The [evaluation registry](README.md) explains the underlying checks and the floors they enforce.
 The [catalogue](../../scripts/evals/catalog.ts) maps each suite to its executable, data, grading code

@@ -1,0 +1,196 @@
+{
+  "pmid": "34379443",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Fluorouracil and cisplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "fluorouracil plus cisplatin",
+      "evidence": "362 patients were randomly assigned to receive GP (n = 181) or FP (n = 181)"
+    },
+    "Gemcitabine and cisplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Gemcitabine plus cisplatin",
+      "evidence": "362 patients were randomly assigned to receive GP (n = 181) or FP (n = 181)"
+    },
+    "better performance status": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "Other baseline category": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "absence of liver metastasis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "low baseline EBV DNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EBV DNA"
+    },
+    "Baseline sex": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Reference category": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Baseline smoking status": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Baseline performance status": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "Baseline number of metastatic sites": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Baseline liver metastasis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Baseline bone metastasis": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Baseline baseline EBV DNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EBV DNA"
+    }
+  },
+  "endpoints": {
+    "Immature overall survival at the original progression analysis": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Updated progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "PFS was defined as the time from random assignment until objective tumor progression (independent image committee assessment) or death (any cause)"
+    },
+    "Deaths at final analysis": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "A total of 314 deaths (86.7%) had occurred"
+    },
+    "Difference in median overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Median survival censored at second-line therapy": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "First subsequent systemic treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "started a first subsequent systemic therapy after discontinuation of study treatment"
+    },
+    "Subsequent use of the alternate drug class": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Forty-two (23.2%) of 181 patients assigned to GP had poststudy treatment with fluorouracil, capecitabine, tegafur, or S-1; whereas in the FP arm, 47 (26.0%) of 181 patients received gemcitabine after discontinuation of study treatment"
+    },
+    "Subsequent checkpoint inhibitors": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "A total of 10 patients in the GP arm and 10 patients in the FP arm received ICIs"
+    },
+    "Subsequent therapy, platinum combination chemotherapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "first subsequent systemic therapy after discontinuation of study treatment (Table 2). Among them, 64 of 94 (68.1%) in the GP group and 83 of 100 (83.0%) in the FP group received platinum-based combination chemotherapy"
+    },
+    "Subsequent therapy, overall response in the original gemcitabine group and partial response in the fluorouracil group": {
+      "decision": "unsure",
+      "note": "The two arms report different response categories. A partial response alone does not establish the overall response rate."
+    },
+    "Subsequent therapy, stable disease": {
+      "decision": "none"
+    },
+    "Subsequent therapy, progressive disease": {
+      "decision": "none"
+    },
+    "Subsequent therapy, a further line of treatment": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "patients who received a first subsequent therapy, the number of those who received a second subsequent therapy was 35 of 94 (37.2%) in the GP arm and 47 of 100 (47.0%) in the FP arm"
+    },
+    "Checkpoint inhibitors, partial response": {
+      "decision": "none"
+    },
+    "Checkpoint inhibitors, stable disease": {
+      "decision": "none"
+    },
+    "Checkpoint inhibitors, progression": {
+      "decision": "none"
+    },
+    "Observed survival of at least five years": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Five-year survivors, progression": {
+      "decision": "none"
+    },
+    "Five-year survivors, censoring for progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "PFS was defined as the time from random assignment until objective tumor progression (independent image committee assessment) or death (any cause)"
+    },
+    "No progression by five years among observed survivors": {
+      "decision": "none"
+    },
+    "Checkpoint inhibitor exposure among five-year survivors": {
+      "decision": "none"
+    },
+    "Checkpoint inhibitor response beyond two years": {
+      "decision": "none"
+    },
+    "Univariable survival association with sex": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Univariable survival association with smoking status": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Univariable survival association with performance status": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Univariable survival association with number of metastatic sites": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Univariable survival association with liver metastasis": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Univariable survival association with bone metastasis": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    },
+    "Univariable survival association with baseline EBV DNA": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the time from random assignment until death (any cause) or censored at the last date of known survival."
+    }
+  }
+}

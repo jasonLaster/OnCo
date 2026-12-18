@@ -1,0 +1,30 @@
+{
+  "pmid": "22025146",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Patients with advanced MTC were randomly assigned in a 2:1 ratio to receive vandetanib 300 mg/d or placebo"
+    },
+    "Vandetanib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Vandetanib",
+      "evidence": "Patients with advanced MTC were randomly assigned in a 2:1 ratio to receive vandetanib 300 mg/d or placebo"
+    }
+  },
+  "endpoints": {
+    "Diarrhea, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Common adverse events (any grade) occurred more frequently with vandetanib compared with placebo, including diarrhea"
+    },
+    "Protocol-defined QTc prolongation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nineteen patients (8%) developed protocol-defined QTc prolongation"
+    }
+  }
+}

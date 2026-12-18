@@ -37,6 +37,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { exactGroups, type Measure, type Measurement, type Denom } from "./registry-measures";
 import { graph } from "../src/lib/graph";
 import { GLOBOCAN_MAP } from "../src/data/globocan-map";
 import { TRIAL_REGISTRY_OUTCOMES } from "../src/data/trial-registry-outcomes";
@@ -65,15 +66,6 @@ const today = new Date().toISOString().slice(0, 10);
 // ---------------------------------------------------------------------------------------------------------------------
 // Registry record types (the slice of the v2 schema this script reads)
 // ---------------------------------------------------------------------------------------------------------------------
-type Measurement = { groupId: string; value?: string; lowerLimit?: string; upperLimit?: string; spread?: string; comment?: string };
-type Category = { title?: string; measurements?: Measurement[] };
-type Denom = { units?: string; counts?: Array<{ groupId: string; value?: string }> };
-type MeasureClass = { title?: string; denoms?: Denom[]; categories?: Category[] };
-type Analysis = { groupIds?: string[]; pValue?: string; paramType?: string; paramValue?: string; ciPctValue?: string; ciLowerLimit?: string; ciUpperLimit?: string; nonInferiorityType?: string };
-type Measure = {
-  type?: string; title?: string; reportingStatus?: string; paramType?: string; dispersionType?: string; unitOfMeasure?: string;
-  groups?: Array<{ id: string; title?: string }>; denoms?: Denom[]; classes?: MeasureClass[]; analyses?: Analysis[];
-};
 type Study = {
   hasResults?: boolean;
   protocolSection?: {
@@ -205,8 +197,7 @@ export function measureToOutcome(m: Measure, nct: string, posted: string | undef
 
   const out: Outcome = { endpoint, ...(primary ? { primary: true } : {}), ...(unit ? { unit } : {}), arms, source: `https://clinicaltrials.gov/study/${nct}?tab=results` };
   // Statistical analysis: only when it covers exactly the arms shown (so a pairwise HR is not attached to a three-arm row).
-  const sameGroups = (a: Analysis) => !!a.groupIds && a.groupIds.length === armIds.length && armIds.every((id) => a.groupIds!.includes(id));
-  const analyses = (m.analyses ?? []).filter(sameGroups);
+  const analyses = (m.analyses ?? []).filter(a => exactGroups(armIds, a.groupIds));
   const hrA = analyses.find((a) => /hazard ratio/i.test(a.paramType ?? "") && num(a.paramValue) !== undefined);
   if (hrA) {
     out.hr = num(hrA.paramValue);

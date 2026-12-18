@@ -1,0 +1,49 @@
+{
+  "pmid": "34161051",
+  "reviewedBy": "claude-fable-5-2",
+  "groups": {
+    "Standard care": {
+      "decision": "arm",
+      "record": "vision",
+      "arm": "Best supportive/best standard of care (BS/BSOC) alone",
+      "evidence": "Patients were randomly assigned in a 2:1 ratio to receive either 177Lu-PSMA-617 (7.4 GBq every 6 weeks for four to six cycles) plus protocol-permitted standard care or standard care alone."
+    },
+    "Standard care alone": {
+      "decision": "same-as",
+      "sameAs": "Standard care",
+      "evidence": "Patients were randomly assigned in a 2:1 ratio to receive either 177Lu-PSMA-617 (7.4 GBq every 6 weeks for four to six cycles) plus protocol-permitted standard care or standard care alone."
+    },
+    "177Lu-PSMA-617 plus standard care": {
+      "decision": "arm",
+      "record": "vision",
+      "arm": "177Lu-PSMA-617 plus best supportive/best standard of care (BS/BSOC)",
+      "evidence": "Patients were randomly assigned in a 2:1 ratio to receive either 177Lu-PSMA-617 (7.4 GBq every 6 weeks for four to six cycles) plus protocol-permitted standard care or standard care alone."
+    }
+  },
+  "endpoints": {
+    "Imaging-based progression-free survival": {
+      "decision": "canonical",
+      "canonical": "rpfs",
+      "evidence": "Imaging-based progression-free survival was defined as the time from randomization to independently centrally reviewed disease progression"
+    },
+    "Time to first symptomatic skeletal event or death": {
+      "decision": "none",
+      "evidence": "the median time to the first symptomatic skeletal event or death was 11.5 months in the 177Lu-PSMA-617 group, as compared with 6.8 months in the control group"
+    },
+    "Grade 3 or higher anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 168 (31.8) | 68 (12.9) | 27 (13.2) | 10 (4.9)"
+    },
+    "Grade 3 or higher thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia | 91 (17.2) | 42 (7.9) | 9 (4.4) | 2 (1.0)"
+    },
+    "Grade 3 or higher fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue | 228 (43.1) | 31 (5.9) | 47 (22.9) | 3 (1.5)"
+    }
+  }
+}

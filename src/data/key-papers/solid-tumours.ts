@@ -765,9 +765,9 @@ export const papersSolidTumours: PaperInput[] = [
       { label: "ClinicalTrials.gov NCT03511664", url: "https://clinicaltrials.gov/study/NCT03511664" },
     ],
     cancers: ["prostate"], drugs: ["pluvicto"], targets: ["psma"], technologies: ["radioligand-therapy", "psma-pet", "pet-ct"],
-    trials: ["vision", "psmafore"], terms: ["theranostics", "alpha-vs-beta", "dosimetry", "os", "pfs"], companies: ["novartis"],
+    trials: ["vision"], terms: ["theranostics", "alpha-vs-beta", "dosimetry", "os", "pfs"], companies: ["novartis"],
     people: ["johann-de-bono", "karim-fizazi", "michael-morris"], bottlenecks: ["b-global-access", "b-workforce", "b-trial-design"],
-    related: ["psma-pet-to-rlt"], journals: ["nejm"] }),
+    related: ["psma-pet-to-rlt", "psmafore"], journals: ["nejm"] }),
 
   p({ id: "paper-stampede-abiraterone-nejm-2017", name: "STAMPEDE: adding abiraterone to hormone therapy at diagnosis of advanced prostate cancer",
     tldr: "Giving the hormone-pathway drug abiraterone from the start, alongside standard testosterone suppression, cut deaths by more than a third in men newly diagnosed with high-risk or metastatic prostate cancer.",
@@ -1176,7 +1176,7 @@ export const papersSolidTumours: PaperInput[] = [
       { label: "ClinicalTrials.gov NCT03897881", url: "https://clinicaltrials.gov/study/NCT03897881" },
     ],
     cancers: ["melanoma"], drugs: ["intismeran-autogene", "pembrolizumab"], targets: ["pd1"], technologies: ["neoantigen-mrna-vaccine", "checkpoint-inhibitor", "wes-wgs"],
-    trials: ["interpath-001"], terms: ["neoantigen", "tmb", "neoadjuvant-adjuvant"], companies: ["moderna", "merck"],
+    trials: ["nct03897881"], related: ["interpath-001"], terms: ["neoantigen", "tmb", "neoadjuvant-adjuvant"], companies: ["moderna", "merck"],
     people: ["ryan-sullivan"], bottlenecks: ["b-immunotherapy-response", "b-manufacturing-cell-therapy", "b-trial-design"], journals: ["lancet"] }),
 
   // ---------------------------------------------------------------- Brain

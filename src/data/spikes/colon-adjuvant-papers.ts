@@ -29,7 +29,7 @@ export const colonAdjuvantPilotPapers: PaperInput[] = [
     links: [doi("10.1200/JCO.20.01330", "J Clin Oncol 2021"), pubmed("33439695")],
     cancers: [CRC, "colon-cancer"],
     drugs: ["capox", "folfox", "oxaliplatin", "capecitabine", "fluorouracil"],
-    trials: ["idea-collaboration", "scot"] }),
+    trials: ["idea-collaboration"], related: ["scot"] }),
 
   p({ id: "paper-andre-mosaic-6-year-os-jco-2009",
     name: "Improved overall survival with oxaliplatin, fluorouracil, and leucovorin as adjuvant treatment in stage II or III colon cancer in the MOSAIC trial",
@@ -208,5 +208,5 @@ export const colonAdjuvantPilotPapers: PaperInput[] = [
     links: [doi("10.1016/S1470-2045(18)30093-7", "Lancet Oncol 2018"), pubmed("29611518")],
     cancers: [CRC, "colon-cancer", "rectal-cancer"],
     drugs: ["capox", "folfox", "oxaliplatin", "capecitabine", "fluorouracil"],
-    trials: ["scot", "idea-collaboration"] }),
+    trials: ["scot"], related: ["idea-collaboration"] }),
 ];

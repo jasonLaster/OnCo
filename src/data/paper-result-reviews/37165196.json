@@ -1,11 +1,13 @@
 {
   "pmid": "37165196",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol, claude-fable-5-2",
   "groups": {
     "Atezolizumab and autogene cevumeran": {
-      "decision": "unsure",
-      "note": "The study used a sequential regimen including mFOLFIRINOX after atezolizumab and autogene cevumeran. The abbreviated label only names the earlier treatments.",
-      "evidence": "We treated 16 patients with atezolizumab and autogene cevumeran, then 15 patients with mFOLFIRINOX."
+      "decision": "arm",
+      "record": "autogene-cevumeran-phase-1",
+      "arm": "Pancreatic Cancer",
+      "evidence": "We treated 16 patients with atezolizumab and autogene cevumeran, then 15 patients with mFOLFIRINOX.",
+      "note": "The registry's one arm is the whole sequence: atezolizumab, RO7198457 (autogene cevumeran), then mFOLFIRINOX. The label names the first two."
     },
     "Responders with vaccine-expanded T cells": {
       "decision": "characteristic",

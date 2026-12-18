@@ -18,8 +18,8 @@ import { PaperResultsV2Schema } from "../src/lib/paper-result-v2";
 import { migratePaper } from "../src/lib/paper-result-v2-migrate";
 import { paperContexts, readAllResults, readReviews } from "./migrate-paper-results-v2";
 
-/** A label that speaks of adverse events, toxicity or complications as a whole, not one named event. */
-export const ANY_ADVERSE_EVENT = /adverse events?|\bAEs?\b|toxic|complications?\b/i;
+/** A label that speaks of adverse events, adverse reactions, toxicity or complications as a whole, not one named event. */
+export const ANY_ADVERSE_EVENT = /adverse (?:events?|reactions?)|\bAEs?\b|toxic|complications?\b/i;
 
 export async function checkReviews(pmids?: string[]): Promise<string[]> {
   const problems: string[] = [];

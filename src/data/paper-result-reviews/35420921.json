@@ -1,0 +1,39 @@
+{
+  "pmid": "35420921",
+  "reviewedBy": "claude-fable-5-2",
+  "groups": {
+    "Enzalutamide plus ADT": {
+      "decision": "arm",
+      "record": "arches",
+      "arm": "Enzalutamide plus androgen deprivation therapy",
+      "evidence": "1,150 patients with mHSPC were randomly assigned 1:1 to enzalutamide (160 mg once daily) plus ADT or placebo plus ADT, stratified by disease volume and prior docetaxel use."
+    },
+    "Placebo plus ADT": {
+      "decision": "arm",
+      "record": "arches",
+      "arm": "Placebo plus androgen deprivation therapy",
+      "evidence": "1,150 patients with mHSPC were randomly assigned 1:1 to enzalutamide (160 mg once daily) plus ADT or placebo plus ADT, stratified by disease volume and prior docetaxel use."
+    },
+    "Enzalutamide plus androgen deprivation": {
+      "decision": "same-as",
+      "sameAs": "Enzalutamide plus ADT",
+      "evidence": "At 24, 36, and 48 months, 86%, 78%, and 71% of patients randomly assigned to enzalutamide plus ADT were estimated to be alive, respectively, compared with 82%, 69%, and 57% of patients randomly assigned to placebo plus ADT."
+    },
+    "Placebo plus androgen deprivation": {
+      "decision": "same-as",
+      "sameAs": "Placebo plus ADT",
+      "evidence": "At 24, 36, and 48 months, 86%, 78%, and 71% of patients randomly assigned to enzalutamide plus ADT were estimated to be alive, respectively, compared with 82%, 69%, and 57% of patients randomly assigned to placebo plus ADT."
+    }
+  },
+  "endpoints": {
+    "Time to first subsequent antineoplastic therapy": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "Enzalutamide plus ADT delayed time to first subsequent antineoplastic therapy; median was not reached for enzalutamide plus ADT versus 40.5 months for placebo plus ADT"
+    },
+    "Receipt of subsequent life-prolonging therapy excluding crossover": {
+      "decision": "none",
+      "evidence": "After treatment discontinuation, 131 patients (23%) randomly assigned to enzalutamide plus ADT and 221 patients (38%) randomly assigned to placebo plus ADT received subsequent life-prolonging therapy"
+    }
+  }
+}

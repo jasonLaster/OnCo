@@ -7119,7 +7119,7 @@
    "sourceConflict": {
     "text": "with an OR of achieving a pCR of 0.14 (95% CI 0.32-0.64)",
     "location": "Results, response according to Lehmann subtype",
-    "note": "The printed interval lies entirely above the printed point estimate of 0.14, so one of the two values is likely a typographical error."
+    "note": "The printed interval, 0.32 to 0.64, lies entirely above the printed estimate of 0.14. Table 4 prints the pCR counts: 3 of 14 (21.4%) for LAR and 21 of 32 (65.6%) for BL1, which give an odds ratio of 0.14, so the estimate agrees with the table and the interval does not. The abstract prints neither value."
    },
    "biomarker": "Lehmann subtype (TNBCtype-4)"
   },
@@ -19668,7 +19668,7 @@
    "measure": "odds-ratio",
    "endpoint": "Pathologic complete response",
    "population": "105 patients with stage I to III triple-negative breast cancer",
-   "groupBasis": "single-group",
+   "groupBasis": "measured-characteristic",
    "group": "PD-L1 positive (immune cell staining 1% or more, 22C3)",
    "referenceGroup": "PD-L1 negative",
    "adjustment": "unadjusted",
@@ -19694,7 +19694,7 @@
    "measure": "odds-ratio",
    "endpoint": "Pathologic complete response",
    "population": "105 patients with stage I to III triple-negative breast cancer",
-   "groupBasis": "single-group",
+   "groupBasis": "measured-characteristic",
    "group": "Clinical stage III",
    "referenceGroup": "Clinical stage I",
    "adjustment": "unadjusted",
@@ -19719,7 +19719,7 @@
    "measure": "odds-ratio",
    "endpoint": "Pathologic complete response",
    "population": "105 patients with stage I to III triple-negative breast cancer",
-   "groupBasis": "single-group",
+   "groupBasis": "measured-characteristic",
    "group": "High Ki-67 (above 35%)",
    "referenceGroup": "Low or moderate Ki-67",
    "adjustment": "unadjusted",
@@ -26918,7 +26918,6 @@
     }
    ],
    "analysisUnit": "patients",
-   "endpointDefinition": "Metastatic relapse within 2 years of surgery",
    "nAnalysed": 200,
    "context": {
     "text": "RCB status at surgery (n = 200)"

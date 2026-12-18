@@ -1,6 +1,6 @@
 {
   "pmid": "34253579",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol; claude-fable-5-2",
   "groups": {
     "Higher clinical TNM stage": {
       "decision": "characteristic",
@@ -18,6 +18,40 @@
       "characteristic": "biomarker",
       "biomarker": "PD-L1",
       "evidence": "among the 102 tumor biospecimens subject to mIF, PD-L1-positive tumor cells were found in 46 samples (45%)."
+    },
+    "PD-L1 positive (immune cell staining 1% or more, 22C3)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 positivity",
+      "evidence": "patients with PD-L1-positive tumors were more likely to experience pCR than patients with PD-L1-negative tumors (OR: 2.91, 95% CI: 1.18–7.16, p=0.02, Figure 1D)"
+    },
+    "PD-L1 negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1 positivity",
+      "evidence": "patients with PD-L1-positive tumors were more likely to experience pCR than patients with PD-L1-negative tumors (OR: 2.91, 95% CI: 1.18–7.16, p=0.02, Figure 1D)"
+    },
+    "Clinical stage III": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "patients with a higher clinical stage at diagnosis (stage III vs. stage I, odds ratio [OR]: 0.10, 95% CI: 0.02–0.54, p=0.008) were less likely to experience a pCR"
+    },
+    "Clinical stage I": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "patients with a higher clinical stage at diagnosis (stage III vs. stage I, odds ratio [OR]: 0.10, 95% CI: 0.02–0.54, p=0.008) were less likely to experience a pCR"
+    },
+    "High Ki-67 (above 35%)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Ki-67 high",
+      "evidence": "patients who had tumors with high Ki-67 (Ki-67 high vs. Ki-67 low/moderate, OR: 4.54, 95% CI: 1.41–14.62, p=0.01) were more likely to experience pCR following NAT"
+    },
+    "Low or moderate Ki-67": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Ki-67 high",
+      "evidence": "patients who had tumors with high Ki-67 (Ki-67 high vs. Ki-67 low/moderate, OR: 4.54, 95% CI: 1.41–14.62, p=0.01) were more likely to experience pCR following NAT"
     }
   },
   "endpoints": {

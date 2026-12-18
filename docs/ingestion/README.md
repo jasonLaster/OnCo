@@ -26,7 +26,11 @@ the list is empty.
    assigned article, or only the pinned abstract for an abstract-only pool. Use `unsure` with a `note`
    explaining what is unclear. A decision changes registry links only. Leave result numbers and quotes alone.
 4. Include both checks below in one job in the final Modal batch. Repeat after a review or result edit.
-   Commit the review files with the pool. The coordinator checks both success lines before merging.
+   Commit the review files with the pool. After adding or changing review files, run
+   `npx tsx scripts/build-paper-result-review-index.ts` and commit the regenerated
+   `src/data/paper-result-reviews/index.ts`; the checker fails while the index is stale. On a merge
+   conflict in that file, take either side and rerun the script. The coordinator checks both success
+   lines before merging.
 
 ```sh
 npx tsx scripts/check-paper-result-reviews.ts <pmids> && npx tsx scripts/check-paper-result-reviews.ts --unanswered <pmids>

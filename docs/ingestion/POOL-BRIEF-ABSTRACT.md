@@ -27,6 +27,8 @@ Before Modal run both checks on the final batch and fix every failure.
 After registration, follow the skill's review step for each paper with results. Run `--open` on Modal
 before the gate batch. Use space-separated result PMIDs for both review checks below, skipping them
 only if there are no results. Quote only the pinned abstract in review evidence.
+After writing review files, run `npx tsx scripts/build-paper-result-review-index.ts` and commit the regenerated
+`src/data/paper-result-reviews/index.ts` with them; the review checks fail while it is stale.
 
 Use onco-modal-runner for one batch with the following jobs. In spans, expand PINS into the command
 before submitting it. List only PMIDs with result rows. Skip spans and batch checks if there are none.

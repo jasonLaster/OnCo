@@ -16,6 +16,8 @@ Before Modal, fix all failures from both local checks on the final JSON.
 After registration, follow the skill's review step for each paper with results. Run `--open` on Modal
 before the gate batch. Use space-separated result PMIDs for both review checks below, skipping them
 only if there are no results. Include each review file in the commit.
+After writing review files, run `npx tsx scripts/build-paper-result-review-index.ts` and commit the regenerated
+`src/data/paper-result-reviews/index.ts` with them; the review checks fail while it is stale.
 
 Run only these pool gates on Modal with the onco-modal-runner skill. Use one batch, at most two if fixing a failure.
 Keep each bullet in its own job. Use the runner defaults.

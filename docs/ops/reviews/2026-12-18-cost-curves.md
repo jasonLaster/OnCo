@@ -286,3 +286,32 @@ spent about 2.7 job hours in the same day, and measurement runs compete with ing
 **Biggest open opportunity:** pool routing by provider. Claude Fable read 5,520 uncached tokens per verified result
 in Pool 449, against 987 to 1,841 for Codex, and used 5 Modal runs against 2. The Ingestion Queue Manager owns the
 verdict after Pool 451. No new threads were launched.
+
+## Delta, 18 December 05:10 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no new full day; the local day is past the $10 cap | flat, at the cap |
+| Runs since the last review | 94 jobs, 3 failed | 4 runs, 2 of them lifted the cap themselves | see below |
+| Full-suite runs | 0 | 0 | at target |
+| `--check` regressions | 4 | the same 4 | seventh run; the window still holds 15 to 17 Dec |
+| record-sections, paired median | 184 s | 165 s (`685dbd4ff`) | down 9% |
+| Four other slow files | 1,063, 525, 278, 186 s | unchanged on `main` | flat |
+| Claim index, bytes a claim | not measured | 667 against a 560 budget | over budget, dispatched |
+| `onco.jlast.io/build-id.txt` | `16988d7e1`, text | index.html since the 05:03 deploy | lost, sent to the Explorer owner |
+| Open ops feedback | 4 | 3 (2 closed as fixed, 1 filed) | down |
+
+**The slow-test work missed its target.** One test-only change landed. The two biggest files spend their time in
+the reasoning evaluation, which copies the 25,810-claim graph for every mutation, and the fix is product code. The
+owner holds two decisions: a one-line garbage collection setting in `vitest.config.ts` (`30f6eb572`, 9 to 30% on
+three files) and how the evaluation should stop copying the graph. nested-anchors now fails its own 600-second guard
+on a clean `main`, and api-export fails its claim index budget, so both gates are red before any change is tested.
+
+**The daily Modal cap is advisory in practice.** After it was reached, two of the next four runs passed the
+over-budget flag on their own judgement, while the ingestion pool waited for the reset as told. Filed as
+`fb-af94a11edd1f12f1a6ee853a`: only the coordinator or the owner should lift it, and dollars above the cap should be
+a curve.
+
+**Biggest open opportunity:** the reasoning evaluation's graph copies, about 1,400 seconds in each of three test
+files, which waits on the owner's choice. Dispatched: the claim index budget to Codex (gpt-6.3-astra), and the
+Explorer build-id file to the Explorer owner.

@@ -1,0 +1,79 @@
+{
+  "pmid": "41416818",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Atezolizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "atezolizumab",
+      "evidence": "During the randomized phase, eligible patients who had completed ≥ 1 cycle of cisplatin‐based chemotherapy without disease recurrence were randomized 1:1 using a permuted block method and interactive voice/web response system. Patients received either atezolizumab 1200 mg every 3 weeks for up to 16 cycles or BSC.",
+      "drugIds": [
+        "atezolizumab"
+      ]
+    },
+    "Best supportive care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "BSC",
+      "evidence": "During the randomized phase, eligible patients who had completed ≥ 1 cycle of cisplatin‐based chemotherapy without disease recurrence were randomized 1:1 using a permuted block method and interactive voice/web response system. Patients received either atezolizumab 1200 mg every 3 weeks for up to 16 cycles or BSC."
+    }
+  },
+  "endpoints": {
+    "Fatal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The safety‐evaluable population included 56 patients in the atezolizumab and 58 patients in the BSC arm (Table 2). Grade 3/4 AEs occurred in 26.8% of patients (n = 15) in the atezolizumab arm and 12.1% of patients (n = 7) in the BSC arm; no Grade 5 AEs were reported."
+    },
+    "Grade 3 or 4 treatment-related events": {
+      "decision": "unsure",
+      "evidence": "Treatment‐related AEs of any grade occurred in 71.4% of patients (n = 40) in the atezolizumab arm, with 16.1% (n = 9) experiencing grade 3/4 events.",
+      "note": "The article counts all grade 3 or 4 adverse events attributed to treatment. The shortened label cannot link to the aggregate ID and does not identify a single toxicity."
+    },
+    "Serious treatment-related events": {
+      "decision": "unsure",
+      "evidence": "Treatment‐related serious AE b | 7 (12.5) | 0",
+      "note": "Table 2 combines all serious adverse events attributed to treatment. The shortened label cannot link to the aggregate ID and does not identify a single toxicity."
+    },
+    "Grade 3 or 4 immune-mediated events": {
+      "decision": "unsure",
+      "evidence": "All‐grade immune‐related AEs were reported in 55.4% of patients (n = 31) in the atezolizumab arm and 6.9% of patients (n = 4) in the BSC arm, with grade 3/4 immune‐mediated AEs occurring in 10.7% (n = 6) and 3.4% (n = 2) of patients in the atezolizumab and BSC arms, respectively (Table 2).",
+      "note": "This count combines several immune-mediated toxicities. The shortened label cannot link to the aggregate ID and no single toxicity represents the group."
+    },
+    "Grade 3 or 4 immune-mediated rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash | 19 (33.9) | 1 (1.8) | 1 (1.7) | 0",
+      "note": "Table 3 reports immune-mediated events. The grade 3 or 4 column applies in each arm."
+    },
+    "Grade 3 or 4 immune-mediated hepatitis including laboratory abnormalities": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hepatitis (diagnosis + laboratory abnormalities) | 10 (17.9) | 4 (7.1) | 1 (1.7) | 0",
+      "note": "Table 3 reports immune-mediated events. The grade 3 or 4 column applies in each arm."
+    },
+    "Any grade of immune-mediated pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis | 6 (10.7) | 0 | 0 | 0",
+      "note": "Table 3 reports immune-mediated events. The any-grade column applies in each arm."
+    },
+    "Grade 3 or 4 immune-mediated adrenal insufficiency": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adrenal insufficiency | 1 (1.8) | 1 (1.8) | 0 | 0",
+      "note": "Table 3 reports immune-mediated events. The grade 3 or 4 column applies in each arm."
+    },
+    "Grade 3 or 4 immune-mediated ocular inflammatory toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Ocular inflammatory toxicity | 1 (1.8) | 0 | 1 (1.7) | 1 (1.7)",
+      "note": "Table 3 reports immune-mediated events. The grade 3 or 4 column applies in each arm."
+    },
+    "Grade 3 or 4 immune-mediated pancreatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pancreatitis | 0 | 0 | 1 (1.7) | 1 (1.7)",
+      "note": "Table 3 reports immune-mediated events. The grade 3 or 4 column applies in each arm."
+    }
+  }
+}

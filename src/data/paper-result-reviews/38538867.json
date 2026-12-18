@@ -1,6 +1,6 @@
 {
   "pmid": "38538867",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol, claude-fable-5-2",
   "groups": {
     "SLATEv1 cassette (20×1)": {
       "decision": "arm",
@@ -54,6 +54,13 @@
       "characteristic": "biomarker",
       "biomarker": "neoantigens",
       "evidence": "The overall response rate was 0%, and median progression-free survival and overall survival were 1.9 months and 7.9 months, respectively. T cell responses were biased toward human leukocyte antigen-matched TP53 neoantigens encoded in the vaccine relative to KRAS neoantigens expressed by the patients' tumors"
+    },
+    "All phase 1 patients": {
+      "decision": "arm",
+      "record": "nct03953235",
+      "arm": "Phase 1",
+      "evidence": "The vaccine regimen, consisting of a chimp adenovirus (ChAd68) and self-amplifying mRNA (samRNA) in combination with the immune checkpoint inhibitors ipilimumab and nivolumab, was shown to be well tolerated",
+      "note": "The article reports phase 1 of the registered phase 1/2 study."
     }
   },
   "endpoints": {

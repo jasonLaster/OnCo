@@ -550,7 +550,7 @@ export const papersBloodImmuneCell: PaperInput[] = [
     "url": "https://doi.org/10.1038/s41586-023-06063-y"
   }
 ],
-    cancers: ["pancreatic", "melanoma"], drugs: ["autogene-cevumeran", "atezolizumab", "intismeran-autogene"], targets: ["pd1"], technologies: ["neoantigen-mrna-vaccine"], trials: ["interpath-001"], terms: ["neoantigen", "tmb"], institutions: ["mskcc"], companies: ["biontech", "roche-genentech"], related: ["vaccine-plus-pd1"], bottlenecks: ["b-immunotherapy-response", "b-manufacturing-cell-therapy", "b-tme-immunosuppression"], journals: ["nature"] }),
+    cancers: ["pancreatic", "melanoma"], drugs: ["autogene-cevumeran", "atezolizumab", "intismeran-autogene"], targets: ["pd1"], technologies: ["neoantigen-mrna-vaccine"], trials: ["autogene-cevumeran-phase-1"], terms: ["neoantigen", "tmb"], institutions: ["mskcc"], companies: ["biontech", "roche-genentech"], related: ["vaccine-plus-pd1", "interpath-001"], bottlenecks: ["b-immunotherapy-response", "b-manufacturing-cell-therapy", "b-tme-immunosuppression"], journals: ["nature"] }),
 
   // paper-checkmate-067-ten-year-nejm-2025 merged into paper-checkmate-067-10-year-nejm-2025 on 2026-09-25: see src/data/merged-records.ts.
 

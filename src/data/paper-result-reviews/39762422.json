@@ -1,18 +1,21 @@
 {
   "pmid": "39762422",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol, claude-fable-5-2",
   "groups": {
     "Monotherapy": {
-      "decision": "not-an-arm",
-      "evidence": "In the dose escalation cohorts, individual patients showed durable clinical benefit: a complete response (CR; gastric cancer) as best overall response (BOR) in the 50 µg autogene cevumeran monotherapy cohort and one partial response (PR) and a CR (breast and rectal cancer) in the 38 µg combination cohort (Fig. 4 and Supplementary Table 6).Fig."
+      "decision": "arm",
+      "record": "nct03289962",
+      "arm": "Phase 1a Flat Dose Escalation: Autogene Cevumeran",
+      "evidence": "Patients in phase 1a received autogene cevumeran as monotherapy in dose escalation cohorts ranging from 25 µg to 100 µg"
     },
     "Combination with atezolizumab": {
       "decision": "not-an-arm",
       "evidence": "In the dose escalation cohorts, individual patients showed durable clinical benefit: a complete response (CR; gastric cancer) as best overall response (BOR) in the 50 µg autogene cevumeran monotherapy cohort and one partial response (PR) and a CR (breast and rectal cancer) in the 38 µg combination cohort (Fig. 4 and Supplementary Table 6).Fig."
     },
     "Monotherapy, all patients": {
-      "decision": "not-an-arm",
-      "evidence": "In the dose escalation cohorts, individual patients showed durable clinical benefit: a complete response (CR; gastric cancer) as best overall response (BOR) in the 50 µg autogene cevumeran monotherapy cohort and one partial response (PR) and a CR (breast and rectal cancer) in the 38 µg combination cohort (Fig. 4 and Supplementary Table 6).Fig."
+      "decision": "same-as",
+      "sameAs": "Monotherapy",
+      "evidence": "Nine (30.0%) of the 30 patients treated with autogene cevumeran monotherapy and 47 (25.7%) of the 183 patients treated in combination with atezolizumab discontinued study treatment"
     },
     "Combination with atezolizumab, all patients": {
       "decision": "not-an-arm",

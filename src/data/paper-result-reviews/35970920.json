@@ -1,6 +1,6 @@
 {
   "pmid": "35970920",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol, claude-fable-5-2",
   "groups": {
     "With subcutaneous ipilimumab": {
       "decision": "arm",
@@ -31,6 +31,18 @@
       "characteristic": "biomarker",
       "biomarker": "ctDNA",
       "evidence": "Most notably, these decreases in ctDNA were more frequent in patients with prolonged OS (median OS not reached versus 7.8 months; Fig. 5d)."
+    },
+    "All treated patients": {
+      "decision": "arm",
+      "record": "nct03639714",
+      "arm": "Phase 1",
+      "evidence": "Safety, tolerability and recommended phase 2 dose (RP2D) of an individualized, heterologous chimpanzee adenovirus (ChAd68) and self-amplifying mRNA (samRNA)-based neoantigen vaccine in combination with nivolumab and ipilimumab were assessed as primary endpoints in an ongoing phase 1/2 study in patients with advanced metastatic solid tumors (NCT03639714).",
+      "note": "The article reports phase 1 of the registered phase 1/2 study. The registry's arm lists ipilimumab; another label in this paper says nivolumab with or without ipilimumab."
+    },
+    "All treated patients (ChAd68 prime, samRNA boost, nivolumab with or without ipilimumab)": {
+      "decision": "same-as",
+      "sameAs": "All treated patients",
+      "evidence": "The median age of the 14 phase 1 patients was 59 years"
     }
   },
   "endpoints": {

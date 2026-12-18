@@ -123,6 +123,7 @@ import { papersCitedWave7 } from "./papers-cited-wave7";
 import { citedPaperLinksWave7 } from "./cited-paper-links-wave7";
 import { TRIAL_REGISTRY_OUTCOMES } from "./trial-registry-outcomes";
 import { TRIAL_REGISTRY_STATUS } from "./trial-registry-status";
+import { TRIAL_REGISTRY_ARMS, withRegistryArms } from "./trial-registry-arms";
 import { applyRegistryStatus } from "@/lib/registry-status";
 import { papersPeopleWave6 } from "./papers-people-wave6";
 import { personPapersWave6 } from "./person-papers-wave6";
@@ -1053,6 +1054,8 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
       }
       t = { ...t, links };
     }
+    // Arms read from the registry for trials whose record held none a paper's groups could name (./trial-registry-arms.ts).
+    if (TRIAL_REGISTRY_ARMS[t.id]) t = { ...t, arms: withRegistryArms(t.id, t.arms) };
     // Key papers found for trials by scripts/fetch-trial-papers.ts (wave 1), kept in one file rather than edited into every trial file.
     if (t.id === "idea-collaboration") t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...wave11cPapers.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
     if (trialKeyPapersWave1[t.id]) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...trialKeyPapersWave1[t.id].filter((id) => !(t.keyPapers ?? []).includes(id))] };

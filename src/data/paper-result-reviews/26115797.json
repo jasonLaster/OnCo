@@ -1,12 +1,37 @@
 {
   "pmid": "26115797",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol, claude-fable-5-2",
   "groups": {},
   "endpoints": {
     "Deaths": {
       "decision": "canonical",
       "canonical": "all-cause-mortality",
       "evidence": "Deaths | 352 (46%) | 362 (47%) | 174 (69%) | 158 (64%); Standard therapy (n=254) | Bevacizumab (n=248)"
+    },
+    "Deaths at the final overall survival analysis": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "In total, 714 patients (47%) died during the study: 352 (46%) of those in the chemotherapy group and 362 (47%) of those in the chemotherapy plus bevacizumab group (table 1)."
+    },
+    "Grade 3 or worse thromboembolic events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "bevacizumab was associated with an increase in grade 1–2 mucocutaneous bleeding (271 [36%] patients in the bevacizumab group vs 55 [7%] patients in the standard chemotherapy group), grade 2 or worse hypertension (136 [18%] vs 16 [2%]), grade 3 or worse thromboembolic events (51 [7%] vs 23 [3%]), and grade 3 or worse gastrointestinal perforations (ten [1%] vs three [<1%])."
+    },
+    "Grade 2 or worse hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "bevacizumab was associated with an increase in grade 1–2 mucocutaneous bleeding (271 [36%] patients in the bevacizumab group vs 55 [7%] patients in the standard chemotherapy group), grade 2 or worse hypertension (136 [18%] vs 16 [2%]), grade 3 or worse thromboembolic events (51 [7%] vs 23 [3%]), and grade 3 or worse gastrointestinal perforations (ten [1%] vs three [<1%])."
+    },
+    "Grade 1 to 2 mucocutaneous bleeding": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "bevacizumab was associated with an increase in grade 1–2 mucocutaneous bleeding (271 [36%] patients in the bevacizumab group vs 55 [7%] patients in the standard chemotherapy group), grade 2 or worse hypertension (136 [18%] vs 16 [2%]), grade 3 or worse thromboembolic events (51 [7%] vs 23 [3%]), and grade 3 or worse gastrointestinal perforations (ten [1%] vs three [<1%])."
+    },
+    "Grade 3 or worse gastrointestinal perforations": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "bevacizumab was associated with an increase in grade 1–2 mucocutaneous bleeding (271 [36%] patients in the bevacizumab group vs 55 [7%] patients in the standard chemotherapy group), grade 2 or worse hypertension (136 [18%] vs 16 [2%]), grade 3 or worse thromboembolic events (51 [7%] vs 23 [3%]), and grade 3 or worse gastrointestinal perforations (ten [1%] vs three [<1%])."
     }
   }
 }

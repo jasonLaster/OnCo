@@ -1606,9 +1606,9 @@ export const papersSubtypesWave: PaperInput[] = [
     authors: "Riely GJ, Smit EF, Ahn MJ, et al.", paperType: "nonrandomized-trial", studyRole: "primary-report", participants: 98,
     findings: ["Median response duration could not be estimated in the untreated group and was 16.7 months in the previously treated group.", "Treatment-related adverse events led to dose reductions in 24 people and permanent discontinuation of both medicines in 15. The investigators reported one fatal treatment-related brain haemorrhage."],
     whatItMeans: "Responses occurred in both groups. The study cannot establish the effect of prior treatment on response.",
-    caveats: ["Abstract only. The full text was not available to us.", "The study had no comparison arm. The abstract gives no overall survival estimate or follow-up duration."],
+    caveats: ["Abstract only. The full text was not available to us.", "The study had no comparison arm. The abstract gives no overall survival estimate or follow-up duration.", "A correction was published in the Journal of Clinical Oncology in 2024. Its text was not retrieved for this record."],
     changedPractice: true,
-    links: [{ label: "J Clin Oncol 2023", url: "https://doi.org/10.1200/JCO.23.00774" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/37270692/" }],
+    links: [{ label: "J Clin Oncol 2023", url: "https://doi.org/10.1200/JCO.23.00774" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/37270692/" }, { label: "Correction, J Clin Oncol 2024", url: "https://doi.org/10.1200/jco.23.02518" }],
     cancers: ["braf-v600e-nsclc"], drugs: ["binimetinib", "encorafenib"], trials: ["pharos"], journals: ["jco"], people: ["gregory-riely"] }),
 
   p({ id: "paper-destiny-lung01-nejm-2022", name: "DESTINY-Lung01: trastuzumab deruxtecan in HER2-mutant non-small-cell lung cancer",

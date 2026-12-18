@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { baseline, OpsView, periods, type Data } from "./Ops";
+import { OpsView, periods, type Data } from "./Ops";
 
-const point = { start: "2026-12-18T07:00:00.000Z", estUsd: 1, failedUsd: 0, cpuUtilPct: 75,
+const point = { start: "2026-12-18T07:00:00.000Z", estUsd: 1, usdPerJob: 0.01, failedUsdPct: 0, failedUsd: 0, cpuUtilPct: 75,
   memOverPct: 10, meanWallS: 12, tokensPerVerified: null, fullSuiteRuns: 0 };
 const data: Data = {
   generatedAt: "2026-12-18T08:12:00Z", budget: {modalDailyUsd: 10},
+  check: [
+    {key: "estUsd", median24: 1, samples: 1, status: "insufficient"},
+    {key: "usdPerJob", median24: 0.01, samples: 4, status: "regressed"},
+  ],
   hours: [point, {...point, start: "2026-12-18T08:00:00.000Z", estUsd: 9}],
   days: [{...point, start: "2026-12-18", estUsd: 9}],
   feedback: {open: 1, items: [{id: "a", area: "gate", severity: "low", title: "Check job timing"}]},
@@ -17,8 +21,6 @@ describe("Ops", () => {
     expect(hours).toHaveLength(25);
     expect(hours.at(-2)?.label).toBe("Thu 17 Dec 11:00 PM PT");
     expect(hours.at(-1)?.label).toBe("Fri 18 Dec 12:00 AM PT");
-    expect(baseline(hours, "estUsd")).toBe(1);
-    expect(baseline(hours, "tokensPerVerified")).toBeNull();
     expect(days).toHaveLength(14);
     expect(days.at(-1)?.point?.estUsd).toBe(9);
   });
@@ -29,6 +31,12 @@ describe("Ops", () => {
     expect(html).toContain("$10.00");
     expect(html).toContain("No readings");
     expect(html).not.toMatch(/NaN|T08:|UTC/);
-    expect(html.match(/<svg/g)).toHaveLength(12);
+    expect(html.match(/<svg/g)).toHaveLength(16);
+    expect(html).toContain("Median, active hours in prior 24");
+    expect(html).toContain("Failed share of Modal spend");
+    expect(html).toContain("Modal $ per job");
+    expect(html).toContain("regressed");
+    expect(html).toContain("4 active hours");
+    expect(html).toContain("prior 24</span>—<div class=\"meta\">1 active hour</div>");
   });
 });

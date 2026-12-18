@@ -5,7 +5,9 @@ import { Skeleton } from "./ui";
 
 const metrics = [
   ["estUsd", "Modal estimate", "$"],
+  ["usdPerJob", "Modal $ per job", "$"],
   ["failedUsd", "Failed jobs", "$"],
+  ["failedUsdPct", "Failed share of Modal spend", "%"],
   ["cpuUtilPct", "CPU used vs requested", "%"],
   ["memOverPct", "Jobs over memory request", "%"],
   ["meanWallS", "Mean job wall time", " s"],
@@ -16,6 +18,7 @@ type Metric = typeof metrics[number][0];
 type Point = { start: string } & Record<Metric, number | null>;
 export type Data = {
   generatedAt: string;
+  check: { key: Metric; median24: number | null; samples: number; status: "ok" | "regressed" | "insufficient" }[];
   hours: Point[];
   days: Point[];
   budget: { modalDailyUsd: number };
@@ -30,7 +33,7 @@ const dayLabel = (ms: number) => date.format(ms).replace(",", "");
 const hourLabel = (ms: number) => clock.format(ms) + " PT";
 const hour = 3600000;
 const format = (n: number | undefined | null, unit: string) => n == null ? "—"
-  : unit === "$" ? "$" + n.toFixed(n > 0 && n < .01 ? 4 : 2)
+  : unit === "$" ? "$" + n.toFixed(n > 0 && n < .1 ? 4 : 2)
   : n.toLocaleString("en-US", { maximumFractionDigits: 1 }) + unit;
 
 export function periods(data: Data) {
@@ -50,12 +53,6 @@ export function periods(data: Data) {
 }
 
 type Series = ReturnType<typeof periods>["hours"];
-export function baseline(hours: Series, key: Metric) {
-  const values = hours.slice(0, -1).map(h => h.point?.[key]).filter((v): v is number => v != null).sort((a,b) => a-b);
-  const mid = Math.floor(values.length / 2);
-  return values.length ? (values[mid]! + values[Math.floor((values.length - 1) / 2)]!) / 2 : null;
-}
-
 function Curve({ rows, metric, unit, color }: { rows: Series; metric: Metric; unit: string; color: string }) {
   const values = rows.map(r => r.point?.[metric]);
   const max = Math.max(0, ...values.map(v => v ?? 0));
@@ -80,9 +77,10 @@ export function OpsView({ data }: { data: Data }) {
   const { hours, days, now, start } = periods(data);
   const cap = data.budget.modalDailyUsd, spend = days.at(-1)?.point?.estUsd;
   const current = hours.at(-1)?.point;
+  const checks = new Map(data.check.map(v => [v.key, v]));
   return <div className="ops">
     <style>{`
-      .ops .ops-grid { display:grid; grid-template-columns: 1.3fr .75fr .75fr 2fr 2fr; align-items:center; gap:18px; padding:14px 20px }
+      .ops .ops-grid { display:grid; grid-template-columns: 1.3fr .85fr 1fr 2fr 2fr; align-items:center; gap:18px; padding:14px 20px }
       .ops .ops-grid + .ops-grid { border-top:1px solid var(--border) }
       .ops .ops-curve { display:flex; align-items:center; gap:8px }
       .ops .ops-curve svg { flex:1; width:0; min-width:0; overflow:visible }
@@ -124,21 +122,30 @@ export function OpsView({ data }: { data: Data }) {
     <div className="panel">
       <div className="ops-grid ops-head">
         <b>Metric</b><div>Current hour<div className="meta">{hourLabel(start)} · partial</div></div>
-        <div>Median<div className="meta">Prior 24 hours</div></div>
+        <div>Median, active hours in prior 24</div>
         <div>Last 24 hours<div className="meta">{hourLabel(start-23*hour)} – {hourLabel(start)}</div></div>
         <div>Last 14 days<div className="meta">{days[0]!.label} – {days.at(-1)!.label}</div></div>
       </div>
-      {metrics.map(([key,label,unit]) => <div key={key} className="ops-grid">
-        <b>{label}</b>
-        <div><span className="ops-small meta">{hourLabel(start)} · partial</span><b>{format(current?.[key],unit)}</b></div>
-        <div><span className="ops-small meta">Prior 24h median</span>{format(baseline(hours,key),unit)}</div>
-        <div className="ops-plot"><span className="ops-small meta">Last 24 hours · PT</span>
-          <Curve rows={hours.slice(1)} metric={key} unit={unit} color="var(--accent)"/></div>
-        <div className="ops-plot"><span className="ops-small meta">{days[0]!.label} – {days.at(-1)!.label}</span>
-          <Curve rows={days} metric={key} unit={unit} color="var(--blue)"/></div>
-      </div>)}
+      {metrics.map(([key,label,unit]) => {
+        const check = checks.get(key);
+        const median = check && check.samples >= 4 ? check.median24 : null;
+        return <div key={key} className="ops-grid">
+          <b>{label}</b>
+          <div><span className="ops-small meta">{hourLabel(start)} · partial</span><b>{format(current?.[key],unit)}</b>
+            {check && <div className="meta" style={{color: check.status === "regressed" ? "var(--amber)" : undefined}}>{check.status}</div>}
+          </div>
+          <div><span className="ops-small meta">Median, active hours in prior 24</span>{format(median,unit)}
+            {check && <div className="meta">{check.samples} active {check.samples === 1 ? "hour" : "hours"}</div>}
+          </div>
+          <div className="ops-plot"><span className="ops-small meta">Last 24 hours · PT</span>
+            <Curve rows={hours.slice(1)} metric={key} unit={unit} color="var(--accent)"/></div>
+          <div className="ops-plot"><span className="ops-small meta">{days[0]!.label} – {days.at(-1)!.label}</span>
+            <Curve rows={days} metric={key} unit={unit} color="var(--blue)"/></div>
+        </div>;
+      })}
     </div>
-    <p className="meta">Each chart starts at zero and uses its own peak. Gaps indicate missing readings. Medians exclude missing values.
+    <p className="meta">Each chart starts at zero and uses its own peak. Gaps indicate missing readings. Medians require four active hours.
+      A dollar total is flagged only when both the total and its rate exceed their medians by more than 25%.
       Tokens include cache reads for runs with verification records. Sources are runner traces and the ingestion ledger.</p>
   </div>;
 }

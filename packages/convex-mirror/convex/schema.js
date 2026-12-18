@@ -42,7 +42,7 @@ export default defineSchema({
   }).index("history", ["id", "at"]).index("event", ["id", "eventId"]),
   opsFeedbackCounts: defineTable({status: ops.status, count: v.number()}).index("status", ["status"]),
   opsModalJobs: defineTable(ops.job).index("identity", ["runId", "job"]),
-  opsModalRuns: defineTable(ops.run).index("identity", ["runId"]),
+  opsModalRuns: defineTable(ops.run).index("identity", ["runId"]).index("hour", ["hour"]),
   opsModalBilling: defineTable(ops.billing).index("identity", ["day", "app", "resource"]),
   opsTokenUsage: defineTable(ops.usage).index("identity", ["revision"]),
   opsHourly: defineTable(ops.rollup).index("start", ["start"]),

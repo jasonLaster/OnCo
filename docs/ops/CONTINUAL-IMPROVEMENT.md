@@ -167,19 +167,21 @@ had already been removed, and its 2 jobs had been copied first.
 ## Cost curves
 
 The [Explorer operations page](https://onco.jlast.io/ops) shows the partial current hour beside the
-median of the previous 24 hours and charts the last 14 Pacific days. The CLI checks the last **complete**
+median of active hours in the previous 24 and charts the last 14 Pacific days. The CLI checks the last **complete**
 hour. Both use runner command start times (run start when unavailable) and ledger record times.
 Failed dollars count nonzero exits. Memory shows the share of sized jobs above their request, wall time
 is the mean per job, and each sharded Vitest suite counts once per runner invocation. Idle hours count
 zero traced dollars and suites. Ratios without denominators are missing. Billing is daily only.
 
-The CLI compares the last complete hour with the median of the preceding 24 hours for each metric.
+The CLI and Explorer share the same comparison for each metric. The partial and complete hours have different windows.
 The baseline includes hours with jobs for dollar totals and hours with runner records for suite counts.
 An active hour with no failures or no full suites contributes zero. Rates use hours with a denominator.
 The check reports each sample count and returns `insufficient` below four samples. Estimated dollars
 per job and the percentage of estimated dollars spent on failed jobs are checked independently.
 A dollar total regresses only if both it and its corresponding rate exceed their medians by more
-than the margin (25% by default). Explorer computes its partial-hour comparison separately.
+than the margin (25% by default). When upgrading older rollups, run the internal Convex mutation
+`ops:backfillHourlyRuns` once after deploying the functions and before publishing Explorer.
+It counts runner records for the current and preceding 24 hours. New rollups track this during ingest.
 
 Hourly writes save [the latest complete hours](trends/hours.json) and redraw [the chart](trends/curves.svg).
 Daily writes update [the billing-day and wave history](trends/series.json) and redraw the same chart.

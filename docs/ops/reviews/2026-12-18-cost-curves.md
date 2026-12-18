@@ -241,3 +241,23 @@ run (about $2.60 a week) went to one runner thread, since both change the same f
 (3.98 job hours a week; nested-anchors alone has a median of 1,063 seconds) went to a second thread. The pool prompt
 cache item (1,911 uncached tokens per verified result against a 1,223 median) went to the Ingestion Queue Manager.
 Failed jobs are still the biggest opportunity.
+
+## Delta, 18 December 04:07 UTC
+
+| Curve | Previous run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Modal billed, onco-gates, per UTC day | $9.03 (17 Dec) | no new full day | flat |
+| Runs since the last review | 7, 4 failed | 27 in 24 minutes, 12 failed jobs | more work, see below |
+| Full-suite runs | 0 | 0 | at target |
+| `--check` regressions | 4 | the same 4 | fifth run; the trailing window still holds 15 to 17 Dec |
+| Ledger events on `fork/main` | 1,074 | 1,082; Pools 448 and 450 have assign, run and merge | up, complete for merged pools |
+| Commits on one line only | 0 and 0 | 8 on `main` only, 0 on the branch only | sent to the coordinator |
+| `onco.cc/build-id.txt` | 404 | 404 | waits on the owner |
+
+**The failed-jobs opportunity is fixed.** `656e4ac90` makes the runner refuse a rerun of a failure already recorded
+on the same tree, stop named-file Vitest at the first failure, and end any sandbox whose runner stops sending
+heartbeats. Its effect shows in the curves only once a full UTC day has passed. Of the 12 failed jobs this window, two
+were the slow-test thread's own 1,500-second baselines at HEAD and five were a first gate pass in Pool 450 that
+passed on retry. The two feedback items for claim-search fallbacks and the hosted ops store were still marked in
+progress after their fixes went live; both are now done. Slow test files remain the biggest open opportunity
+(4.0 job hours a week), and their thread is still running. No new threads were launched.

@@ -278,3 +278,4 @@ import { pool450 } from "./ingestion-backfill-pool450-biomarkers-2026-12"; inges
 import { pool448 } from "./ingestion-backfill-pool448-surgery-2026-12"; ingestionPools.push(pool448);
 import { pool449 } from "./ingestion-backfill-pool449-w80-2026-12"; ingestionPools.push(pool449);
 import { pool451 } from "./ingestion-backfill-pool451-w80-2026-12"; ingestionPools.push(pool451);
+import { pool453 } from "./ingestion-backfill-pool453-diagnostics-2026-12"; ingestionPools.push(pool453);

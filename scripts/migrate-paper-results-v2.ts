@@ -31,25 +31,14 @@ export function readReviews(dir = REVIEW_DIR): Record<string, PaperReview> {
   return out;
 }
 
-type Arm = { name: string; regimen?: { drugId?: string }[] };
-type PaperRecord = Omit<PaperContext, "arms"> & {
-  pmid?: string; pubmedIndex?: { pmid: string }; trials?: string[]; studyDesign?: { arms?: Arm[] };
-};
-
-/** What each paper's record says about its arms, trials, endpoints, cohorts and biomarkers, with its review. */
+/**
+ * What each paper's record says about its arms, trials, endpoints, cohorts and biomarkers, with its review. The
+ * same contexts `paperResultsV2()` in src/data/paper-results-v2.ts converts with, but with the review files read
+ * from the folder, so a file the index does not list yet is checked too.
+ */
 export async function paperContexts(reviews: Record<string, PaperReview> = readReviews()): Promise<Record<string, PaperContext>> {
-  const { graph } = await import("../src/lib/graph");
-  const out: Record<string, PaperContext> = {};
-  for (const p of graph().kind("paper") as unknown as PaperRecord[]) {
-    const pmid = p.pmid ?? p.pubmedIndex?.pmid;
-    if (!pmid) continue;
-    const arms: NonNullable<PaperContext["arms"]> = (p.studyDesign?.arms ?? []).map(a => ({ record: "paper", name: a.name, regimen: a.regimen }));
-    for (const trialId of p.trials ?? []) {
-      for (const a of (graph().get(trialId) as { arms?: Arm[] } | undefined)?.arms ?? []) arms.push({ record: trialId, name: a.name, regimen: a.regimen });
-    }
-    out[pmid] = { endpoints: p.endpoints, cohorts: p.cohorts, biomarkerDefinitions: p.biomarkerDefinitions, arms, trials: p.trials, review: reviews[pmid] };
-  }
-  return out;
+  const { paperContexts: contexts } = await import("../src/data/paper-results-v2");
+  return contexts(reviews);
 }
 
 /** Every paper's version 1 results as the site reads them. */

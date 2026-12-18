@@ -1063,22 +1063,25 @@ const nameOf = (r: PaperResult): string | undefined => "id" in r ? r.id : undefi
  * equal a name in the same paper.
  */
 export function resultIds(results: PaperResult[]): string[] {
+  const names = results.map(nameOf);
+  for (const name of names) if (name !== undefined && isContentId(name)) throw new Error(`Result name ${name} looks like a content id`);
+  // A paper whose every result has a name needs no content ids, and hashing them is most of the cost.
+  if (names.every(name => name !== undefined)) return names as string[];
   const content = contentIds(results);
-  const names = new Set(results.map(nameOf).filter((n): n is string => n !== undefined));
-  return results.map((r, i) => {
-    const name = nameOf(r);
-    if (name !== undefined && isContentId(name)) throw new Error(`Result name ${name} looks like a content id`);
-    if (name === undefined && names.has(content[i])) throw new Error(`Content id ${content[i]} is also a result name`);
+  const named = new Set(names.filter((n): n is string => n !== undefined));
+  return names.map((name, i) => {
+    if (name === undefined && named.has(content[i])) throw new Error(`Content id ${content[i]} is also a result name`);
     return name ?? content[i];
   });
 }
 
-export function migratePaper(results: PaperResult[], context: PaperContext = {}): PaperResultsV2 {
+/** One paper's results in version 2. `ids` is `resultIds(results)`, passed by a caller that has worked them out already. */
+export function migratePaper(results: PaperResult[], context: PaperContext = {}, ids = resultIds(results)): PaperResultsV2 {
+  if (ids.length !== results.length) throw new Error(`${ids.length} ids for ${results.length} results`);
   // First pass collects every name; keys are assigned once all are known; the second pass uses them.
   const reg = new Registries();
   results.forEach(r => convertResult(r, reg));
   reg.assign();
-  const ids = resultIds(results);
   const converted = results.map((r, i) => ordered({ id: ids[i], ...convertResult(r, reg) }) as PaperResultV2);
   return { ...reg.build(converted, context), results: converted };
 }

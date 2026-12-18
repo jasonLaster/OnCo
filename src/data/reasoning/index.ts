@@ -12,6 +12,8 @@ import { incidentalGallbladder } from "./incidental-gallbladder";
 import { rccTreatment } from "./rcc-treatment";
 import { z } from "zod";
 import { paperResults } from "@/data/paper-results";
+import { paperResultIdsV2 } from "@/data/paper-result-ids-v2";
+import { isContentId } from "@/lib/paper-result-v2";
 import { ALL_INPUTS } from "@/data";
 import { graph } from "@/lib/graph";
 import {
@@ -472,16 +474,25 @@ const decisionsOf = (s: (typeof slices)[number]): DecisionModelInput[] =>
 export const reasoningSlices: readonly { slice: string; decisionIds: readonly string[] }[] =
   selectedSlices.map(([slice, s]) => ({ slice, decisionIds: decisionsOf(s).map(d => d.id) }));
 
-/** Every publication result that carries an id, by id. */
+/**
+ * Every publication result that carries a name, by that name. Ids come from the version 2 layer
+ * (src/data/paper-result-ids-v2.ts), where a name is a result's id for good and an unnamed result has a content id,
+ * which no claim can cite. The result handed to the graph is still the version 1 result at the same place, which every
+ * reader of the graph reads; src/data/paper-results-v2.test.ts proves each binding reaches the same paper, and that
+ * the version 2 result with its id carries the same values.
+ */
 export function citableResults(): Map<string, CitedResult> {
   const out = new Map<string, CitedResult>();
+  const ids = paperResultIdsV2();
   for (const [pmid, results] of Object.entries(paperResults)) {
-    for (const result of results) {
-      const rid = "id" in result ? result.id : undefined;
-      if (!rid) continue;
+    const rids = ids[pmid];
+    if (rids?.length !== results.length) throw new Error(`Version 2 ids of ${pmid} do not match its results`);
+    results.forEach((result, i) => {
+      const rid = rids[i];
+      if (isContentId(rid)) return;
       if (out.has(rid)) throw new Error(`Result id ${rid} is used by ${out.get(rid)!.pmid} and ${pmid}`);
       out.set(rid, { pmid, result });
-    }
+    });
   }
   return out;
 }

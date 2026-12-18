@@ -22,7 +22,7 @@ const archived = z.object({
 
 export function replayDecisions(run: Run, raw: unknown) {
   if (run.suite !== "agent-ablation" || run.mode !== "Decision scenarios" || run.status !== "complete" ||
-    run.exclusion || run.dirty || run.exit || !run.inputs || !run.commit || !run.report ||
+    run.exclusion || run.dirty !== false || run.exit !== 0 || !run.inputs || !run.commit || !run.report ||
     run.cases !== decisions.length * arms.length) throw Error("Select one full, clean decision run without invocation errors");
   const parsed = archived.safeParse(raw);
   if (!parsed.success) throw Error("Invalid decision report");

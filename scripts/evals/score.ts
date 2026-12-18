@@ -315,6 +315,7 @@ export function project(id: string, data: unknown): Score {
       value(metrics, "Tool calls", x.toolCalls);
       if (numeric(x.duration_ms)) metrics.push(metric("Time", x.duration_ms, "ms"));
       if (decisions) {
+        value(metrics, "Tool errors", x.toolErrors);
         // These names are fixed by the rubric. Never publish generated explanations,
         // identifiers from the response, or raw tool output in the public case list.
         const missed = (key: string) => Array.isArray(grade[key]) ? grade[key].filter(n =>

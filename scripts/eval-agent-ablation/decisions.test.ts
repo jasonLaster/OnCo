@@ -135,7 +135,7 @@ test("only complete and identical question matrices can be replayed", () => {
     inputs: "a".repeat(64), report: "b".repeat(64), cases: 64, metrics: [], misses: 0 };
   const results = decisions.flatMap((t, i) => arms.map(arm => ({ arm, model: "haiku", id: t.id,
     question: decisionPrompt(t), result: (i || arm !== "bare" ? "" : "Explanation. ") + JSON.stringify(answer(t)),
-    toolCalls: 0, toolErrors: 0, duration_ms: 500 })));
+    toolCalls: arm === "paper-rag" ? 2 : 0, toolErrors: arm === "paper-rag" ? 1 : 0, duration_ms: 500 })));
   const raw = { revision: run.commit, model: "haiku", planned: 64, set: "decisions", results };
   const replay = replayDecisions(run, raw);
   expect(replay.replayOf).toBe(run.key);
@@ -147,11 +147,13 @@ test("only complete and identical question matrices can be replayed", () => {
   expect(score.metrics.find(m => m.name === "Strict · Nipple margin · bare")).toMatchObject({ value: 7, total: 8 });
   expect(score.metrics.find(m => m.name === "Strict · Adjuvant planning · bare")).toMatchObject({ value: 8, total: 8 });
   expect(score.cases[0].detail).toBe("Extra text outside JSON");
+  expect(score.cases.find(x => x.group === "Nipple margin · paper-rag")?.metrics)
+    .toContainEqual(expect.objectContaining({ name: "Tool errors", value: 1 }));
   for (const first of [results[1], { ...results[0], question: "Changed" }, { ...results[0], model: "sonnet" },
     { ...results[0], error: "timed out" }]) {
     expect(() => replayDecisions(run, { ...raw, results: [first, ...results.slice(1)] })).toThrow();
   }
-  for (const patch of [{ dirty: true }, { commit: "c".repeat(40) }, { status: "running" as const }, { cases: 63 },
+  for (const patch of [{ dirty: true }, { dirty: undefined }, { exit: undefined }, { commit: "c".repeat(40) }, { status: "running" as const }, { cases: 63 },
     { exit: 1 }, { variant: "Sonnet" }, { mode: "Decision scenarios · sample" }, { mode: "Decision scenarios · regrade" }]) {
     expect(() => replayDecisions({ ...run, ...patch }, raw)).toThrow();
   }

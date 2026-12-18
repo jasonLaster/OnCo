@@ -406,3 +406,24 @@ until that deploy is verified.
 **Biggest open opportunity:** keeping the deployment under its plan's read limits, since another disable would again
 take away every reader's content. After that, failed-job dollars (44% of the trailing three days), which wait on the
 owner's choice about the reasoning evaluation. No new threads were launched.
+
+## Delta, 18 December 16:40 UTC
+
+| Curve | 16:07 run | Now | Direction |
+| --- | ---: | ---: | --- |
+| Hosted claim search bytes read, uncached `pembrolizumab` | not measured | 6.0 MB, 1,939 documents | new baseline |
+| Hosted claim search bytes read, breast cancer, safety, rate | not measured | 0.35 MB, 48 documents | new baseline |
+| Hosted Convex calls that succeed | 5 of 5 | 5 of 5, after the deploy at 16:08:48 UTC | flat |
+| Modal runs traced since the last review | none since 01:20 UTC | 9 runs, no job exited non-zero | resumed, clean |
+| `--check` regressions | 4 | the same 4, same values | flat |
+| Full-suite runs | 0 | 0 | at target |
+| Wave 85 pools with ledger events | 1 of 3 | 3 of 3 | complete |
+
+**The outage is closed.** The coordinator deployed the claim search read cut (`b009150e1`) with `main` at `c009b9c9c`
+and published Explorer edition 21. The deployment's plan tier cannot be read from the command line, so whether
+another broad search burst would disable it again waits on the owner. The two design commits on `main`
+(`4a5e61911`, `450b6a239`) change the static site, not the Explorer, so the live build check is unaffected; they
+are product-class and wait for the owner before any ship to the static site.
+
+**Biggest open opportunity:** unchanged. A slim search projection for claim search, if the plan stays Free; failing
+that, failed-job dollars. No new threads were launched.

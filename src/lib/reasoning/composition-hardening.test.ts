@@ -128,27 +128,41 @@ describe("2 and 3. a hazard ratio that does not hold across follow-up is not an 
     expect(codes(g, late)).not.toContain("non-proportional-hazards");
   });
 
+  /** The stored composition as it stood before Phase 1B named a hazard-shape assumption for its ratio. */
+  const SHAPE = "create-x-ratio-constant-over-follow-up";
+  const unshaped = variant(TNBC, c => { c.modifiers![0]!.via = c.modifiers![0]!.via!.filter(v => v.assumption !== SHAPE); });
+
   it("counts a ratio with no stated hazard shape and no assumption about it as a gap, without refusing", () => {
-    const est = g.composeEstimate(TNBC);
+    const est = g.composeEstimate(unshaped);
+    expect(est.errors).toEqual([]);
+    expect(one(est.central!)).toBe("85.1");
     expect(est.evaluation.caps.map(x => [x.code, x.severity, x.component, x.key])).toEqual([["hazard-shape-unstated", "cap", "create-x-dfs-hr-tnbc", "hazardShape"]]);
-    const open = [TNBC, TDM1, TDXD, CDK].flatMap(i => g.composeEstimate(i).evaluation.caps.filter(x => x.code === "hazard-shape-unstated"));
-    expect(open).toHaveLength(5);
   });
 
-  it("lets a hazard-shape assumption meet the obligation, and calls it stale until a composition names it", () => {
+  it("names a hazard-shape assumption for each of the five ratios the live compositions use, carried from that ratio's own claim", () => {
+    const named: string[] = [];
+    for (const i of [TNBC, TDM1, TDXD, CDK]) {
+      expect(g.composeEstimate(i).evaluation.caps, i.id).toEqual([]);
+      for (const part of compositionParts(i.composition!).filter(x => x.role !== "baseline")) {
+        const shapes = part.via.map(ref => ({ ref, a: g.claims.get(ref.claim)?.assumptions?.find(x => x.id === ref.assumption) })).filter(x => x.a?.kind === "hazard-shape");
+        expect(shapes.map(x => [x.a!.from, x.a!.bridges, x.a!.carries, x.ref.claim]), part.result).toEqual([[[part.claim], ["hazardShape"], "hazard-shape", i.claim]]);
+        named.push(part.result);
+      }
+    }
+    expect(named).toEqual(["create-x-dfs-hr-tnbc", "katherine-idfs-hr-itt-2025", "db05-idfs-hr-itt", "olympia-idfs-hr-neoadjuvant-2026", "monarche-idfs-hr-nac-2022"]);
+  });
+
+  it("lets a hazard-shape assumption meet the obligation, and calls it stale when no composition names it", () => {
     expect(OPERATOR_OBLIGATIONS).toContain("hazardShape");
     const holder = g.claims.get(COMPOSITION_HOLDER)!;
-    const shape = { id: "create-x-hazards-proportional", kind: "hazard-shape" as const, statement: "Test only.", from: ["capecitabine-dfs-residual-tnbc-without-io"], bridges: ["hazardShape"], carries: "hazard-shape" as const, failsTo: "unknown-direction" as const };
-    const unnamed = edit(g, d => { d.claims = d.claims.map(x => (x.id === holder.id ? { ...x, assumptions: [...x.assumptions!, shape] } : x)); });
-    expect(unnamed.assumptionAudit(holder.id).map(x => [x.code, x.key])).toEqual([["stale-bridge", "hazardShape"]]);
-    const named = edit(unnamed, d => {
-      d.inputs = d.inputs!.map(i => (i.id === TNBC.id ? { ...i, composition: variant(TNBC, c => { c.modifiers![0]!.via!.push({ claim: holder.id, assumption: shape.id }); }) as ModelInput["composition"] } : i));
-    });
-    expect(named.assumptionAudit(holder.id)).toEqual([]);
-    const est = named.composeEstimate(named.inputs.find(i => i.id === TNBC.id)!);
+    expect(holder.assumptions!.find(x => x.id === SHAPE)).toMatchObject({ kind: "hazard-shape", failsTo: "unknown-direction" });
+    expect(g.assumptionAudit(holder.id)).toEqual([]);
+    const est = g.composeEstimate(TNBC);
     expect(est.errors).toEqual([]);
     expect(est.evaluation.caps).toEqual([]);
     expect(one(est.central!)).toBe("85.1");
+    const unnamed = edit(g, d => { d.inputs = d.inputs!.map(i => (i.id === TNBC.id ? { ...i, composition: unshaped as ModelInput["composition"] } : i)); });
+    expect(unnamed.assumptionAudit(holder.id).map(x => [x.code, x.key])).toEqual([["stale-bridge", "hazardShape"]]);
   });
 });
 
@@ -350,8 +364,8 @@ describe("10. one accessor for a composition's shape", () => {
   it("lists the operands in order, with the assumptions on each", () => {
     expect(compositionParts(CDK.composition!).map(p => [p.component, p.role, p.claim, p.via.length])).toEqual([
       ["baseline", "baseline", "hrpos-abemaciclib-idfs-node-positive", 1],
-      ["olympia-idfs-hr-neoadjuvant-2026", "treatment-effect", "olaparib-idfs-gbrca-residual-without-io", 2],
-      ["monarche-idfs-hr-nac-2022", "treatment-effect", "hrpos-abemaciclib-idfs-residual-after-nac", 3],
+      ["olympia-idfs-hr-neoadjuvant-2026", "treatment-effect", "olaparib-idfs-gbrca-residual-without-io", 3],
+      ["monarche-idfs-hr-nac-2022", "treatment-effect", "hrpos-abemaciclib-idfs-residual-after-nac", 4],
     ]);
     // The stored form, where `via` and `modifiers` may be left out.
     expect(compositionParts({ estimand: TNBC.composition!.estimand, baseline: { claim: "a", result: "b", group: "g" }, operator: "proportional-hazards" }))

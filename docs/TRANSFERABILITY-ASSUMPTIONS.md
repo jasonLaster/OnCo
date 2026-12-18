@@ -164,7 +164,15 @@ difference between two groups of people, so no premise "differs" on it. `OPERATO
 
 A modifier whose result does not say `hazards: "proportional"` and whose `via` holds no `hazard-shape` assumption
 is reported as `hazard-shape-unstated`, a `cap`. In Phase 1 this is counted and does not change the input's
-standing. Five ratios across the four live compositions have the gap today.
+standing. Five ratios across the four live compositions had the gap. Each now has a `hazard-shape` assumption on
+its holder claim, carried from that ratio's own claim, and `gates.test.ts` holds the count at none.
+
+Such an assumption is not evidence that the hazards were proportional. It says the composition relies on it, and
+what the source says about it: for CREATE-X, KATHERINE and DESTINY-Breast05 only the abstract has been read, and it
+does not say; OlympiA's and monarchE's reports estimate their ratios with a Cox proportional hazards model and
+report no test of it in their text. Each fails to `unknown-direction`, so no figure follows if it is false. Where
+a publication does report that hazards were not proportional, the result is marked `hazards: "non-proportional"`
+and the composition is refused, whatever is assumed.
 
 `compositionParts(composition)` in `argument-schema.ts` is the one accessor of a composition's operands. Lineage,
 `impactOfAssumption`, `whatIfResolved` and the engine read through it, so a second operator is taught to one

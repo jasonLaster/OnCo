@@ -927,6 +927,60 @@ describe("cuts, provenance, grading and crossover", () => {
   });
 });
 
+describe("composed estimates say only what the engine supports", () => {
+  const composed = g.inputs.filter(i => i.composition);
+  const estimates = composed.map(i => ({ input: i, est: g.composeEstimate(i) }));
+  const one = (n: number) => n.toFixed(1);
+
+  it("composes every stored composition, and leaves no ratio without a hazard-shape assumption", () => {
+    expect(estimates.filter(x => !x.est.valid).map(x => [x.input.id, x.est.errors.map(e => e.code)])).toEqual([]);
+    // One ratio used as an exponent assumes its hazards kept one proportion across follow-up. Where the publication
+    // does not say so, a typed `hazard-shape` assumption has to. Five ratios lacked one on 17 December 2026; never raise.
+    const unstated = estimates.flatMap(x => x.est.evaluation.caps.filter(c => c.code === "hazard-shape-unstated").map(c => `${x.input.id}: ${c.component}`));
+    expect(unstated).toEqual([]);
+  });
+
+  it("prints no confidence interval, and no percentage, that composeEstimate did not produce", () => {
+    // The engine gives a composed rate as a central figure and named scenarios. It produces no confidence interval for
+    // the composed rate itself: a ratio's own interval moves one operand and leaves the baseline's sampling error out.
+    // Two derivations called that span a "95% CI" on 17 December 2026; never raise.
+    const claimsInterval = composed.filter(i => /\d(?:\.\d+)?%\s+(?:CI|confidence interval)\b/i.test(i.derivation ?? "")).map(i => i.id);
+    expect(claimsInterval).toEqual([]);
+    const strays = estimates.flatMap(({ input, est }) => {
+      const produced = new Set<string>();
+      const add = (n: number | undefined) => { if (typeof n === "number") produced.add(one(n)); };
+      add(est.baseline);
+      add(est.central);
+      if (est.evaluation.status === "estimated" || est.evaluation.status === "scenarios-only") {
+        for (const s of est.evaluation.scenarios) {
+          add((s as { value?: number }).value);
+          for (const n of (s as { range?: [number, number] }).range ?? []) add(n);
+        }
+      }
+      return [...(input.derivation ?? "").matchAll(/(\d+\.\d)%/g)].map(m => m[1]!).filter(n => !produced.has(n)).map(n => `${input.id}: ${n}%`);
+    });
+    expect(strays).toEqual([]);
+  });
+
+  it("pins the cross-trial inputs that have neither a checked composition nor a checked refusal", () => {
+    // docs/proposals/10x-composition-algebra.md, section 2.1: the eight judgment and six unsourced inputs that compare
+    // or carry figures across trials. Each leaves this count when it gains a composition the engine checks or, from
+    // Phase 2, a typed refusal. Fourteen on 17 December 2026; never raise, and never drop an id to lower it.
+    const CROSS_TRIAL = [
+      "mel-relatlimab-vs-ipi-nivo", "rcc-input-checkpoint-tki-versus-checkpoint-pair", "mel-adjuvant-dt-vs-pd1", "hrpos-input-head-to-head-abemaciclib-vs-ribociclib",
+      "mel-dreamseq-os-hr", "mel-s1801-efs-hr",
+      "mel-neoadjuvant-ipi-nivo-vs-pembro", "mel-sequence-after-adjuvant-pd1", "mhrpos-input-dual", "mhrpos-input-adc-order", "mher2-active-comparison",
+      "mher2-next-line-effect", "dlbcl-input-car-t-versus-bispecific",
+      "plan-adjuvant-phase-after-neoadjuvant-io",
+    ];
+    const byId = new Map(g.inputs.map(i => [i.id, i]));
+    expect(CROSS_TRIAL.filter(id => !byId.has(id))).toEqual([]);
+    const open = CROSS_TRIAL.filter(id => { const i = byId.get(id)!; return i.basis !== "claim" && !i.composition; });
+    expect(open.length, `open: ${open.join(", ")}`).toBeLessThanOrEqual(14);
+    expect(CROSS_TRIAL.filter(id => byId.get(id)!.basis === "judgment")).toHaveLength(8);
+  });
+});
+
 describe("statement completeness, sample-size and design ratchets", () => {
   const trialNames = new Set<string>();
   for (const t of corpus.kind("trial")) {

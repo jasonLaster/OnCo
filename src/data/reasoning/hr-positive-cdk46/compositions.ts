@@ -59,6 +59,24 @@ export const compositionClaims: ClaimInput[] = [
         carries: "relative-effect",
         failsTo: "unknown-direction",
       },
+      {
+        id: "olympia-ratio-constant-to-7y",
+        kind: "hazard-shape",
+        statement: "OlympiA's neoadjuvant-subgroup hazard ratio (0.648), estimated at a median follow-up of 6.1 years, is used as one exponent on a 7-year rate, which assumes the hazards in its two groups kept one proportion to 7 years; the report estimates its hazard ratios with a Cox proportional hazards model, and its text reports no test of that assumption.",
+        from: ["olaparib-idfs-gbrca-residual-without-io"],
+        bridges: ["hazardShape"],
+        carries: "hazard-shape",
+        failsTo: "unknown-direction",
+      },
+      {
+        id: "monarche-nac-ratio-constant-to-7y",
+        kind: "hazard-shape",
+        statement: "monarchE's post-neoadjuvant hazard ratio (0.61), estimated at a median follow-up of 19 months, is used as one exponent on a 7-year rate, which assumes the hazards in its two groups kept one proportion to 7 years; the report estimates its hazard ratios with a Cox proportional hazards model, and its text reports no test of that assumption.",
+        from: ["hrpos-abemaciclib-idfs-residual-after-nac"],
+        bridges: ["hazardShape"],
+        carries: "hazard-shape",
+        failsTo: "unknown-direction",
+      },
     ],
   },
 ];
@@ -71,7 +89,7 @@ export const composedInputs: ModelInputInput[] = [
     values: [87.3],
     basis: "claim",
     claim: HRPOS_OLAPARIB_ABEMACICLIB_HOLDER,
-    derivation: "Under proportional hazards with multiplicative independence, 100 × 0.709 ^ (0.648 × 0.61) = 87.3%; if effects do not add, the estimate lies between single-agent addition (80.0% to 81.1%) and 87.3% (no RCT exists: hrpos-no-cdk46-after-olaparib-gbrca).",
+    derivation: "Under proportional hazards with the two effects multiplying, 100 × 0.709 ^ (0.648 × 0.61) = 87.3%. If the two effects do not multiply, no bound follows, and the figure is given as three scenarios: olaparib's ratio alone 80.0%, abemaciclib's ratio alone 81.1%, and both 87.3% (no RCT exists: hrpos-no-cdk46-after-olaparib-gbrca).",
     composition: {
       estimand: {
         situation: RESIDUAL_GBRCA_NODE_POSITIVE,
@@ -93,6 +111,7 @@ export const composedInputs: ModelInputInput[] = [
           via: [
             { claim: "hrpos-cdk46-after-olaparib-gbrca", assumption: "olaparib-and-cdk46-effects-add" },
             { claim: HRPOS_OLAPARIB_ABEMACICLIB_HOLDER, assumption: "olympia-and-monarche-ratios-hold-across-nodes" },
+            { claim: HRPOS_OLAPARIB_ABEMACICLIB_HOLDER, assumption: "olympia-ratio-constant-to-7y" },
           ],
         },
         {
@@ -103,6 +122,7 @@ export const composedInputs: ModelInputInput[] = [
             { claim: "hrpos-cdk46-after-olaparib-gbrca", assumption: "olaparib-and-cdk46-effects-add" },
             { claim: HRPOS_OLAPARIB_ABEMACICLIB_HOLDER, assumption: "olympia-and-monarche-ratios-hold-across-nodes" },
             { claim: HRPOS_OLAPARIB_ABEMACICLIB_HOLDER, assumption: "monarche-nac-clock-from-randomization" },
+            { claim: HRPOS_OLAPARIB_ABEMACICLIB_HOLDER, assumption: "monarche-nac-ratio-constant-to-7y" },
           ],
         },
       ],

@@ -63,6 +63,15 @@ export const compositionClaims: ClaimInput[] = [
         carries: "relative-effect",
         failsTo: "unknown-direction",
       },
+      {
+        id: "create-x-ratio-constant-over-follow-up",
+        kind: "hazard-shape",
+        statement: "CREATE-X's triple-negative hazard ratio (0.58) is used as one exponent on a 36-month rate, which assumes the hazards in its two groups kept one proportion across that follow-up; the abstract, which is all that has been read for this ratio, does not say whether they did.",
+        from: ["capecitabine-dfs-residual-tnbc-without-io"],
+        bridges: ["hazardShape"],
+        carries: "hazard-shape",
+        failsTo: "unknown-direction",
+      },
     ],
   },
 ];
@@ -99,6 +108,7 @@ export const composedInputs: ModelInputInput[] = [
             { claim: COMPOSITION_HOLDER, assumption: "ratio-holds-in-rcb2" },
             { claim: COMPOSITION_HOLDER, assumption: "ratio-reads-as-efs" },
             { claim: COMPOSITION_HOLDER, assumption: "ratio-holds-from-randomization" },
+            { claim: COMPOSITION_HOLDER, assumption: "create-x-ratio-constant-over-follow-up" },
           ],
         },
       ],

@@ -608,6 +608,52 @@ record. It is a comparison in a script's report: no claim, input or page cites i
 this work alike: a paper record missing for PMID 42743832 and five figures in two Wave 77 claims. Both are
 data, and the paper record is already on the fork's main branch.
 
+### 8.1.2 Phase 1B as built, 17 December 2026
+
+Approved after 1A and 1C reached the fork's main branch. One data commit with its tests. No `src/lib` code
+changes, and the four central figures are unchanged (85.1, 66.5, 94.3, 87.3).
+
+**Five hazard-shape assumptions.** Each sits on the composition's holder claim, carries from the ratio's own
+claim, names the `hazardShape` obligation and fails to `unknown-direction`, so no figure follows if it is false.
+Each is `unchallenged`, and no input's standing changed. An assumption of this kind is not evidence that the
+hazards were proportional. It records that the composition relies on it and what the source says.
+
+| Ratio | Assumption | Estimated at | Used at | What the source says |
+| --- | --- | --- | --- | --- |
+| `create-x-dfs-hr-tnbc` | `create-x-ratio-constant-over-follow-up` | not stated in the abstract | 36 months | Abstract only; it does not say (PMID 28564564) |
+| `katherine-idfs-hr-itt-2025` | `katherine-ratio-constant-to-10y` | median 8.4 years | 10 years | Abstract only; it does not say (PMID 39813643) |
+| `db05-idfs-hr-itt` | `db05-ratio-constant-to-3y` | median about 30 months | 3 years | Abstract only; it does not say (PMID 41370739) |
+| `olympia-idfs-hr-neoadjuvant-2026` | `olympia-ratio-constant-to-7y` | median 6.1 years | 7 years | "The stratified Cox proportional hazards model was used to estimate HRs and CIs." No test of the assumption in the text (PMID 42636977, PMC13729705) |
+| `monarche-idfs-hr-nac-2022` | `monarche-nac-ratio-constant-to-7y` | median 19 months | 7 years | Evaluated "using the Cox proportional hazard model and Kaplan-Meier method". No test of the assumption in the text (PMID 35653145, PMC9164117) |
+
+The full texts of the three New England Journal reports are not open and were not read. The two open reports
+were searched for any statement about proportionality, a Schoenfeld test, a piecewise or time-varying effect; the
+sentences quoted are all they hold. Supplements were not read.
+
+The last row is the weakest of the five. A ratio estimated at a median of 19 months is carried more than five
+years past its follow-up. The claim it comes from already carries the open defeater
+`hrpos-monarche-nac-exploratory-early-cut`, which is why that input stands as contested.
+
+**Three derivation strings.** The two HER2 strings no longer call the ratio-only span a confidence interval of
+the composed rate. They give the figure at each end of the ratio's own interval and say that the span leaves the
+baseline's sampling error out. One figure was also wrong by rounding: the upper end for T-DM1 is 60.8%
+(60.755), where the string said 60.7%. The CDK4/6 string gives the three scenarios as scenarios (80.0%, 81.1%,
+87.3%) and says that no bound follows when the two effects do not multiply.
+
+**Three ratchets** in `src/lib/reasoning/gates.test.ts`, each checked to fail on the data as it stood before:
+
+- Ratios without a hazard-shape assumption: 5 before, held at 0. Every stored composition must also compose.
+- Derivations that state a confidence interval for the composed rate: 2 before, held at 0. The same test checks
+  that every percentage with a decimal in a derivation is one `composeEstimate` produced: the baseline, the
+  central figure or a scenario.
+- Cross-trial inputs with neither a checked composition nor a checked refusal: the fourteen of section 2.1 by id,
+  held at 14 or fewer. Phase 2 lowers it.
+
+**Left as found.** `packages/convex-mirror/src/explorer-sync.test.ts` fails one assertion with and without this
+work: it expects the capecitabine holder claim to be absent from the live graph, and the holder has been live
+since the four compositions were wired as planning inputs. The mirror itself handles both cases. The Explorer
+will show one more assumption on each holder claim after its next data sync.
+
 ### 8.2 Phase 2: the indirect operator and typed refusals
 
 **2A. Product pull request.** `bucher-indirect`, `landmark-difference`, `unanchored`, `expect`,

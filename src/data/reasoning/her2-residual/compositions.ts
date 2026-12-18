@@ -64,6 +64,15 @@ export const compositionClaims: ClaimInput[] = [
         carries: "relative-effect",
         failsTo: "unknown-direction",
       },
+      {
+        id: "katherine-ratio-constant-to-10y",
+        kind: "hazard-shape",
+        statement: "KATHERINE's final hazard ratio (0.54), estimated at a median follow-up of 8.4 years, is used as one exponent on a 10-year rate, which assumes the hazards in its two groups kept one proportion to 10 years; the abstract, which is all that has been read for this ratio, does not say whether they did.",
+        from: ["her2-tdm1-idfs-residual"],
+        bridges: ["hazardShape"],
+        carries: "hazard-shape",
+        failsTo: "unknown-direction",
+      },
     ],
   },
   {
@@ -101,6 +110,15 @@ export const compositionClaims: ClaimInput[] = [
         carries: "relative-effect",
         failsTo: "unknown-direction",
       },
+      {
+        id: "db05-ratio-constant-to-3y",
+        kind: "hazard-shape",
+        statement: "DESTINY-Breast05's hazard ratio (0.47), estimated at a median follow-up of about 30 months, is used as one exponent on a 3-year rate, which assumes the hazards in its two groups kept one proportion to 3 years; the abstract, which is all that has been read for this ratio, does not say whether they did.",
+        from: ["her2-tdxd-idfs-vs-tdm1"],
+        bridges: ["hazardShape"],
+        carries: "hazard-shape",
+        failsTo: "unknown-direction",
+      },
     ],
   },
 ];
@@ -113,7 +131,7 @@ export const composedInputs: ModelInputInput[] = [
     values: [66.5],
     basis: "claim",
     claim: HER2_TDM1_RCB2_HOLDER,
-    derivation: "Under proportional hazards, 100 × 0.47 ^ 0.54 = 66.5% (95% CI 60.7% to 71.7%; 47.0% if T-DM1 has no effect in RCB-II); no RCB-specific KATHERINE estimate has been read.",
+    derivation: "Under proportional hazards, 100 × 0.47 ^ 0.54 = 66.5%. At the two ends of KATHERINE's 95% interval for the ratio (0.44 to 0.66) the figure is 71.7% and 60.8%; that span holds the ratio's sampling error only, not the baseline's, and is not a confidence interval for the composed rate. 47.0% if T-DM1 has no effect in RCB-II; no RCB-specific KATHERINE estimate has been read.",
     composition: {
       estimand: {
         situation: HER2_RCB2_ON_TRASTUZUMAB,
@@ -136,6 +154,7 @@ export const composedInputs: ModelInputInput[] = [
             { claim: HER2_TDM1_RCB2_HOLDER, assumption: "katherine-ratio-holds-in-rcb2-single-blockade" },
             { claim: HER2_TDM1_RCB2_HOLDER, assumption: "katherine-idfs-reads-as-rfs" },
             { claim: HER2_TDM1_RCB2_HOLDER, assumption: "katherine-ratio-holds-from-diagnosis" },
+            { claim: HER2_TDM1_RCB2_HOLDER, assumption: "katherine-ratio-constant-to-10y" },
           ],
         },
       ],
@@ -149,7 +168,7 @@ export const composedInputs: ModelInputInput[] = [
     values: [94.3],
     basis: "claim",
     claim: HER2_TDXD_YPN0_HOLDER,
-    derivation: "Under proportional hazards, 100 × 0.883 ^ 0.47 = 94.3% (95% CI 92.1% to 95.9%; 88.3% if T-DXd adds no benefit outside DESTINY-Breast05's ypN+ or inoperable eligibility).",
+    derivation: "Under proportional hazards, 100 × 0.883 ^ 0.47 = 94.3%. At the two ends of DESTINY-Breast05's 95% interval for the ratio (0.34 to 0.66) the figure is 95.9% and 92.1%; that span holds the ratio's sampling error only, not the baseline's, and is not a confidence interval for the composed rate. 88.3% if T-DXd adds no benefit outside DESTINY-Breast05's ypN+ or inoperable eligibility.",
     composition: {
       estimand: {
         situation: HER2_OPERABLE_YPN0,
@@ -171,6 +190,7 @@ export const composedInputs: ModelInputInput[] = [
           via: [
             { claim: HER2_TDXD_YPN0_HOLDER, assumption: "db05-ratio-holds-in-operable-ypn0" },
             { claim: HER2_TDXD_YPN0_HOLDER, assumption: "db05-ratio-clock-from-randomization" },
+            { claim: HER2_TDXD_YPN0_HOLDER, assumption: "db05-ratio-constant-to-3y" },
           ],
         },
       ],

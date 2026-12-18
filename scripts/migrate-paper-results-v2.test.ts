@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
 import { z } from "zod";
 import { PaperResultSchema, resultNumbers, type PaperResult } from "../src/lib/paper-result";
 import {
@@ -8,7 +9,7 @@ import {
 import {
   canonicalEndpoint, contentIds, migrateAll, migratePaper, misplaced, parseEndpoint, resultIds, uncovered,
 } from "../src/lib/paper-result-v2-migrate";
-import { paperContexts, readAllResults } from "./migrate-paper-results-v2";
+import { paperContexts, readAllResults, readReviews } from "./migrate-paper-results-v2";
 
 /**
  * The version 2 layer over the whole corpus as the site reads it (docs/proposals/paper-result-schema-v2-reconciled.md).
@@ -223,6 +224,29 @@ describe("paper result schema v2", () => {
     const { checkReviews } = await import("./check-paper-result-reviews");
     expect(await checkReviews()).toEqual([]);
   });
+
+  it("says what a review file leaves undecided, and names each backfill slice's papers", async () => {
+    const { SLICES, expandSlices, openQuestions, unanswered } = await import("./check-paper-result-reviews");
+    const { slices } = JSON.parse(fs.readFileSync(SLICES, "utf8")) as { slices: { id: string; pmids: string[] }[] };
+    // Any decision answers a label; every label it lists is an open question or an endpoint without an id.
+    for (const pmid of ["19269519", ...slices.find(s => s.id === "D1")!.pmids]) {
+      const review = readReviews()[pmid];
+      const decided = new Set([...Object.keys(review?.groups ?? {}), ...Object.keys(review?.endpoints ?? {})]);
+      const open = await openQuestions(pmid);
+      const asked = new Set([...open.questions.flatMap(q => q.labels ?? []), ...open.endpointsWithoutId.map(e => e.label)]);
+      for (const line of await unanswered(pmid)) {
+        const label = line.slice(line.indexOf(": ") + 2);
+        expect(decided.has(label), `${pmid} ${line}`).toBe(false);
+        expect(asked.has(label), `${pmid} ${line}`).toBe(true);
+      }
+    }
+    // Every slice names papers the corpus holds, and no paper is in two slices.
+    const pmids = slices.flatMap(s => s.pmids);
+    expect(pmids.filter(p => !raw[p])).toEqual([]);
+    expect(new Set(pmids).size).toBe(pmids.length);
+    expect(expandSlices(["--unanswered", "--slice", "D1"])).toEqual(["--unanswered", ...slices.find(s => s.id === "D1")!.pmids]);
+    expect(() => expandSlices(["--slice", "R0"])).toThrow(/No backfill slice R0/);
+  }, 120_000);
 
   it("rejects what version 1 rejected, in its new shape", () => {
     expect(QuantitySchema.safeParse({ scale: "months", value: 3, printed: "not-reached" }).success).toBe(false);

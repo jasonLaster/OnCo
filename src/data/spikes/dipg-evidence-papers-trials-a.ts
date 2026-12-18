@@ -500,7 +500,7 @@ export const dipgTrialPapersA: PaperInput[] = [
     tldr: "This dose-finding study gave oral panobinostat to children with diffuse intrinsic pontine glioma or diffuse midline glioma, either after the tumour had progressed or before. It established the highest tolerated dose on two schedules; low blood counts were the commonest side effect. The abstract reports no results on whether it worked.",
     summary: "A Pediatric Brain Tumor Consortium phase 1 trial of panobinostat, an oral inhibitor of several histone deacetylases that had shown activity in laboratory models of diffuse intrinsic pontine glioma. Its objectives were safety, tolerability, the maximum tolerated dose, the toxicity profile and drug levels. In stratum 1, children with progressive disease took panobinostat 3 days a week for 3 weeks on and 1 week off. The study was then amended to add stratum 2, children with non-progressive diffuse intrinsic pontine glioma or diffuse midline glioma, on an alternative schedule of 3 days a week every other week, in an effort to raise the dose.\n\nIn stratum 1, 19 subjects enrolled and 17 were evaluable for dose finding; the maximum tolerated dose was 10 mg per square metre per dose. Dose-limiting toxicities included low platelets and neutropenia, and posterior reversible encephalopathy syndrome was reported in one patient. In stratum 2, 34 eligible subjects enrolled and 29 were evaluable; the maximum tolerated dose on that schedule was 22 mg per square metre per dose, with dose-limiting toxicities of low platelets, neutropenia, prolonged intolerable nausea and a rise in the liver enzyme ALT. Suppression of the bone marrow was the most common toxicity on both schedules.",
     journal: "Neuro-Oncology", year: 2023, doi: "10.1093/neuonc/noad141", pmid: "37526549",
-    authors: "Monje M, Cooney T, Glod J, et al.", paperType: "observational",
+    authors: "Monje M, Cooney T, Glod J, et al.", paperType: "nonrandomized-trial",
     findings: [
       "In children with progressive disease (19 enrolled, 17 evaluable for dose finding), the maximum tolerated dose was 10 mg per square metre per dose, 3 times a week for 3 weeks on and 1 week off.",
       "In children treated before progression (34 eligible, 29 evaluable), the maximum tolerated dose was 22 mg per square metre per dose, 3 times a week for 1 week on and 1 week off.",
@@ -508,7 +508,7 @@ export const dipgTrialPapersA: PaperInput[] = [
       "The most common toxicity for both schedules was myelosuppression.",
     ],
     whatItMeans: "The trial establishes how much oral panobinostat children with diffuse intrinsic pontine glioma can take and what limits the dose. The abstract gives no response or survival results, so it does not say whether the drug works when given by mouth.",
-    caveats: [
+    studyRole: "primary-report", caveats: ["Abstract only. The full text was not available to us. The abstract lists dose-limiting toxicities but gives no counts by dose level or trial registration number.",
       "A phase 1 dose-finding study with no comparison group and no efficacy results in the abstract.",
       "The two strata used different schedules in different populations, so their doses are not directly comparable.",
     ],

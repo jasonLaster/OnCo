@@ -576,3 +576,99 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-input-row summary { display: grid; gap: 8px; }
   .ev-inputs select { max-width: 100%; min-width: 0; }
 }
+
+/* The model comparison separates the archived study from the synthetic scenarios. */
+.ev-model-sets {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 34px);
+  padding-inline: 22px;
+  border-bottom: var(--ev-rule);
+  background: var(--ev-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ev-model-sets a {
+  color: var(--muted);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  box-shadow: inset 0 -2px transparent;
+}
+.ev-model-sets a:last-child { margin-left: auto; }
+.ev-model-sets a:hover { color: var(--ink); }
+.ev-model-sets a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.ev-history-mode, .ev-scenario-topic { font-size: 12px; color: var(--muted); }
+.ev-metrics-expanded > summary, .ev-fields > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+}
+.ev-metrics-expanded > summary { border-bottom: var(--ev-rule); }
+.ev-metrics-expanded > summary::after, .ev-fields > summary::after { content: "+"; margin-left: 10px; font-size: 16px; }
+.ev-metrics-expanded[open] > summary::after, .ev-fields[open] > summary::after { content: "−"; }
+.ev-scenarios { --ev-who: minmax(50px, 12%); }
+.ev-scenario-line {
+  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ev-who) 16px;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: var(--ev-rule);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ev-scenarios[data-paired="true"] .ev-scenario-line {
+  grid-template-columns: minmax(0, 1fr) repeat(2, var(--ev-who)) 16px;
+}
+.ev-scenario-line.ev-columns { background: var(--ev-soft); padding-block: 10px; font-size: 12px; }
+.ev-scenario-line > :is(strong, span):nth-child(2) { color: var(--accent); }
+.ev-scenario-line > :is(strong, span):nth-child(3) { color: var(--blue); }
+.ev-scenario-line > :not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.ev-scenario-topic { display: block; margin-bottom: 3px; }
+.ev-scenario summary { cursor: pointer; list-style: none; }
+.ev-scenario summary::-webkit-details-marker, .ev-metrics-expanded summary::-webkit-details-marker { display: none; }
+.ev-scenario summary:hover, .ev-scenario[open] { background: var(--ev-soft); }
+.ev-scenario[open] > summary svg { transform: rotate(180deg); }
+.ev-scenario-content { padding-bottom: 16px; }
+.ev-scenario-content table { width: 100%; text-align: left; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+.ev-scenario-content :is(th, td) {
+  padding-block: 10px;
+  padding-right: 10px;
+  vertical-align: top;
+  border-top: var(--ev-rule);
+  overflow-wrap: anywhere;
+}
+.ev-scenario-content th:first-child { width: 23%; }
+.ev-scenario-content small { font-size: 12px; display: block; margin-top: 3px; color: var(--muted); }
+.ev-good { color: var(--accent); }
+.ev-miss { color: var(--ev-bad); }
+.ev-prompt { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.ev-prompt p { max-width: 88ch; margin: 0 0 8px; }
+.ev-prompt ul { margin: 0; padding: 0 0 14px 20px; font-size: 13px; }
+.ev-prompt li + li { margin-top: 6px; }
+.ev-sources { color: var(--muted); display: flex; align-items: center; gap: 0 16px; flex-wrap: wrap; font-size: 13px; }
+.ev-sources a { min-height: 44px; display: inline-flex; align-items: center; }
+.ev :is(.ev-model-sets a, .ev-scenario summary, .ev-metrics-expanded > summary):focus-visible { outline-offset: -3px; }
+@media (max-width: 730px), (min-width: 936px) and (max-width: 1030px) {
+  .ev-set-long { display: none; }
+  .ev-model-sets { justify-content: space-between; font-size: 12px; gap: 6px; padding-inline: 14px; }
+  .ev-model-sets a { min-height: 44px; }
+  .ev-model-sets a:last-child { margin: 0; }
+  .ev-scenario-line { padding-inline: 14px; gap: 7px; font-size: 13px; }
+  .ev-scenario-content :is(th, td) { padding-right: 7px; font-size: 12px; }
+  .ev-scenario-content :is(th, td):last-child { padding-right: 0; }
+  .ev-scenarios { --ev-who: minmax(46px, 14%); }
+  .ev-scenarios .ev-toolbar { width: 100%; }
+}
+@media (max-width: 355px) {
+  .ev-model-sets { padding-inline: 9px; font-size: 11px; }
+  .ev-scenario-line { padding-inline: 10px; }
+  .ev-scenarios .ev-toolbar :is(.search, select) { width: 100%; }
+}

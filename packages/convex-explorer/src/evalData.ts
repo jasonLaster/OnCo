@@ -78,6 +78,7 @@ export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
     fields.push("compare models side by side Claude without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph",
+      "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
   const normalize = (text: string) => text.toLowerCase().replace(/[-_]+/g, " ");
@@ -87,6 +88,59 @@ export function matchesEval(suite: Suite, search: string) {
 }
 
 export const modelName = (run: Run) => run.variant?.split(" · ")[0] || date(run.at);
+
+export const modelTools = [
+  ["bare", "No tools", "Model alone"],
+  ["paper-rag", "Simple RAG", "Paper search and excerpts"],
+  ["entities", "Entities", "Catalog and extracted results"],
+  ["full-graph", "OnCo graph", "Full graph and entities"],
+] as const;
+export const decisionTopics = { nipple: "Nipple margin", adjuvant: "Adjuvant planning" } as const;
+export const scenarioTopic = (key: string | null) => key === "nipple" || key === "adjuvant" ? decisionTopics[key] : "";
+export function decisionRun(r?: Run) {
+  return r?.suite === modelSuite && /^Decision scenarios(?:$| · )/.test(r.mode ?? "");
+}
+export function scoreScope(run: Run) {
+  if (!decisionRun(run)) return run.mode;
+  if (sample(run)) return "Decision sample";
+  return run.reference?.startsWith("Regraded ") ? "Decisions · regrade" : "Decision scenarios";
+}
+
+function completeMatrix(r: Run) {
+  if (!decisionRun(r) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
+    r.exclusion || r.status !== "complete" || r.exit !== 0 || !r.cases || r.cases % modelTools.length) return false;
+  return modelTools.every(([arm]) =>
+    r.metrics.some(m => m.name === arm && m.unit === "fraction" && m.total === r.cases / modelTools.length));
+}
+
+// The lightweight catalog intentionally omits hashes. Pair decision runs only
+// from full history/detail responses, with the same evaluator and question set.
+export function compatibleRuns(a: Run, b: Run) {
+  if (!decisionRun(a) && !decisionRun(b)) return true;
+  return completeMatrix(a) && completeMatrix(b) && a.key !== b.key && a.source === b.source &&
+    a.mode === b.mode && a.cases === b.cases && a.commit === b.commit && a.inputs === b.inputs &&
+    a.metrics.some(m => m.name.startsWith("Strict · ")) === b.metrics.some(m => m.name.startsWith("Strict · ")) &&
+    modelName(a).toLowerCase() !== modelName(b).toLowerCase();
+}
+export function decisionPair(runs: Run[]) {
+  for (const run of runs) {
+    if (!completeMatrix(run)) continue;
+    const other = runs.find(candidate => compatibleRuns(run, candidate));
+    if (other) return modelName(other) === "Sonnet" ? { run: other, other: run } : { run, other };
+  }
+}
+
+export function scenarioGrade(run: Run, params: URLSearchParams) {
+  const dual = run.metrics.some(m => m.name.startsWith("Strict · "));
+  return { dual, strict: dual && params.get("grade") === "strict", topic: scenarioTopic(params.get("topic")) };
+}
+
+export function scenarioRows(rows: EvalCase[], topic: string, strict: boolean) {
+  return rows.filter(r => !topic || r.group?.startsWith(topic + " · ")).map(item => {
+    if (!strict || item.state !== "pass" || item.metrics.find(m => m.name === "Strict response")?.value !== 0) return item;
+    return { ...item, state: "miss" as const };
+  });
+}
 
 // Study rows are models. The two citation grades are metrics on those same answers.
 // Never pick a different study, a repeat of the same model or an excluded record.
@@ -215,14 +269,16 @@ export function chartWindow(runs: Run[], active: Run, width: number) {
 // Each bar is one recorded measurement. Use the full 0–100% scale for rates. Counts
 // start at zero, with their own local maximum. An absent score is a gap, never zero.
 export function sample(run: Run) {
-  return ["Selected checks", "Selected papers", "Selected batches", "Limited sample", "Index exclusion", "Custom inputs"].includes(run.variant ?? "") ||
+  return run.mode === "Decision scenarios · sample" || ["Selected checks", "Selected papers", "Selected batches", "Limited sample", "Index exclusion", "Custom inputs"].includes(run.variant ?? "") ||
     (run.suite === "ingestion-audit" && !!run.variant) || (run.suite === "phase3-parity-surfaces" && !!run.variant);
 }
 export function trend(runs: Run[], metric: Metric, active = runs[0]) {
   const series = runs.slice().reverse().map(r => {
     // Two subsets can contain entirely different probes. A shared metric name
     // cannot make their rates comparable to the full suite or to one another.
-    const comparable = !active || r.key === active.key || (!sample(active) && !sample(r));
+    const comparable = !active || r.key === active.key || (!sample(active) && !sample(r) &&
+      (!decisionRun(active) && !decisionRun(r) || active.mode === r.mode && active.variant === r.variant &&
+        !!active.inputs && r.inputs === active.inputs));
     const m = r.exclusion || !comparable ? undefined : r.metrics.find(item => item.name === metric.name && item.unit === metric.unit);
     return { run: r, metric: m, y: !m ? undefined : m.unit === "fraction" || m.unit === "percent" ? fraction(m) : m.value };
   });

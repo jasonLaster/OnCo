@@ -378,14 +378,15 @@
    "tests": null,
    "tokens": {
     "runs": 86,
+    "reconstructedRuns": 0,
     "pools": 83,
     "verified": 5907,
     "uncached": 10283856,
     "cacheRead": 657702056,
     "output": 1961098,
-    "uncachedPerVerified": 1741,
-    "cacheReadPerVerified": 111343,
-    "outputPerVerified": 332,
+    "uncachedPerVerified": 1223,
+    "cacheReadPerVerified": 75743,
+    "outputPerVerified": 231,
     "commands": 5384,
     "failedCommandPct": 6,
     "minutes": 1317.5,
@@ -396,6 +397,7 @@
      "provider": "codex",
      "model": "gpt-6.3-astra",
      "runs": 70,
+     "reconstructedRuns": 0,
      "verified": 5907,
      "uncachedPerVerified": 1223,
      "cacheReadPerVerified": 75743,
@@ -407,6 +409,7 @@
      "provider": "unknown",
      "model": "gpt-6.3-astra",
      "runs": 10,
+     "reconstructedRuns": 0,
      "verified": 0,
      "uncachedPerVerified": null,
      "cacheReadPerVerified": null,
@@ -418,6 +421,7 @@
      "provider": "claude",
      "model": "claude-opus-5-5",
      "runs": 6,
+     "reconstructedRuns": 0,
      "verified": 0,
      "uncachedPerVerified": null,
      "cacheReadPerVerified": null,
@@ -533,6 +537,7 @@
    "tests": null,
    "tokens": {
     "runs": 115,
+    "reconstructedRuns": 0,
     "pools": 115,
     "verified": 22737,
     "uncached": 17267141,
@@ -551,6 +556,7 @@
      "provider": "claude",
      "model": "claude-sonnet-5-5",
      "runs": 79,
+     "reconstructedRuns": 0,
      "verified": 12663,
      "uncachedPerVerified": 1023,
      "cacheReadPerVerified": 26866,
@@ -562,6 +568,7 @@
      "provider": "codex",
      "model": "gpt-6.3-astra",
      "runs": 36,
+     "reconstructedRuns": 0,
      "verified": 10074,
      "uncachedPerVerified": 428,
      "cacheReadPerVerified": 28414,
@@ -705,6 +712,7 @@
    "tests": null,
    "tokens": {
     "runs": 56,
+    "reconstructedRuns": 0,
     "pools": 56,
     "verified": 6005,
     "uncached": 11475467,
@@ -723,6 +731,7 @@
      "provider": "antigravity",
      "model": "gemini-4-neon",
      "runs": 51,
+     "reconstructedRuns": 0,
      "verified": 5939,
      "uncachedPerVerified": 1848,
      "cacheReadPerVerified": 31304,
@@ -734,6 +743,7 @@
      "provider": "antigravity",
      "model": "claude-sonnet-5-5",
      "runs": 5,
+     "reconstructedRuns": 0,
      "verified": 66,
      "uncachedPerVerified": 7561,
      "cacheReadPerVerified": 110683,
@@ -857,8 +867,60 @@
      }
     ]
    },
-   "tokens": null,
-   "tokensByModel": []
+   "tokens": {
+    "runs": 9,
+    "reconstructedRuns": 9,
+    "pools": 9,
+    "verified": null,
+    "uncached": 2377231,
+    "cacheRead": 99717855,
+    "output": 678201,
+    "uncachedPerVerified": null,
+    "cacheReadPerVerified": null,
+    "outputPerVerified": null,
+    "commands": 688,
+    "failedCommandPct": 1.7,
+    "minutes": 161.4,
+    "minutesPerPool": 17.9
+   },
+   "tokensByModel": [
+    {
+     "provider": "codex",
+     "model": "gpt-6.3-astra",
+     "runs": 3,
+     "reconstructedRuns": 3,
+     "verified": 0,
+     "uncachedPerVerified": null,
+     "cacheReadPerVerified": null,
+     "outputPerVerified": null,
+     "failedCommandPct": 3.7,
+     "minutesPerPool": 13.1
+    },
+    {
+     "provider": "antigravity",
+     "model": "gemini-4-neon",
+     "runs": 3,
+     "reconstructedRuns": 3,
+     "verified": 0,
+     "uncachedPerVerified": null,
+     "cacheReadPerVerified": null,
+     "outputPerVerified": null,
+     "failedCommandPct": 0.7,
+     "minutesPerPool": 20.3
+    },
+    {
+     "provider": "claude",
+     "model": "claude-sonnet-5-5",
+     "runs": 3,
+     "reconstructedRuns": 3,
+     "verified": 0,
+     "uncachedPerVerified": null,
+     "cacheReadPerVerified": null,
+     "outputPerVerified": null,
+     "failedCommandPct": 1.6,
+     "minutesPerPool": 20.4
+    }
+   ]
   }
  ],
  "waves": [
@@ -879,7 +941,8 @@
    "modalSpanMin": null,
    "assignToMergeMin": 77.8,
    "ledgerRuns": 3,
-   "verified": 0,
+   "reconstructedRuns": 0,
+   "verified": null,
    "uncachedPerVerified": null,
    "cacheReadPerVerified": null,
    "outputPerVerified": null,
@@ -890,19 +953,22 @@
      "pool": "188",
      "modalMin": null,
      "interrupted": false,
-     "agentMin": 18.5
+     "agentMin": 18.5,
+     "reconstructed": false
     },
     {
      "pool": "189",
      "modalMin": null,
      "interrupted": false,
-     "agentMin": 18.1
+     "agentMin": 18.1,
+     "reconstructed": false
     },
     {
      "pool": "190",
      "modalMin": null,
      "interrupted": false,
-     "agentMin": 76.8
+     "agentMin": 76.8,
+     "reconstructed": false
     }
    ]
   },
@@ -926,6 +992,7 @@
    "modalSpanMin": 17.5,
    "assignToMergeMin": 30.4,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 249,
    "uncachedPerVerified": 2595,
    "cacheReadPerVerified": 171905,
@@ -937,37 +1004,43 @@
      "pool": "191",
      "modalMin": 16.6,
      "interrupted": false,
-     "agentMin": 22.5
+     "agentMin": 22.5,
+     "reconstructed": false
     },
     {
      "pool": "192",
      "modalMin": 6.2,
      "interrupted": false,
-     "agentMin": 12.7
+     "agentMin": 12.7,
+     "reconstructed": false
     },
     {
      "pool": "193",
      "modalMin": 28.6,
      "interrupted": false,
-     "agentMin": 23.3
+     "agentMin": 23.3,
+     "reconstructed": false
     },
     {
      "pool": "194",
      "modalMin": 4.8,
      "interrupted": false,
-     "agentMin": 11.2
+     "agentMin": 11.2,
+     "reconstructed": false
     },
     {
      "pool": "195",
      "modalMin": 6,
      "interrupted": false,
-     "agentMin": 13.3
+     "agentMin": 13.3,
+     "reconstructed": false
     },
     {
      "pool": "196",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 12.4
+     "agentMin": 12.4,
+     "reconstructed": false
     }
    ]
   },
@@ -991,6 +1064,7 @@
    "modalSpanMin": 50.6,
    "assignToMergeMin": 59.1,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 312,
    "uncachedPerVerified": 1924,
    "cacheReadPerVerified": 117495,
@@ -1002,37 +1076,43 @@
      "pool": "197",
      "modalMin": 23.5,
      "interrupted": false,
-     "agentMin": 19.5
+     "agentMin": 19.5,
+     "reconstructed": false
     },
     {
      "pool": "198",
      "modalMin": 85,
      "interrupted": false,
-     "agentMin": 54.6
+     "agentMin": 54.6,
+     "reconstructed": false
     },
     {
      "pool": "199",
      "modalMin": 4.7,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     },
     {
      "pool": "200",
      "modalMin": 3.6,
      "interrupted": false,
-     "agentMin": 10.2
+     "agentMin": 10.2,
+     "reconstructed": false
     },
     {
      "pool": "201",
      "modalMin": 2.5,
      "interrupted": false,
-     "agentMin": 8.5
+     "agentMin": 8.5,
+     "reconstructed": false
     },
     {
      "pool": "202",
      "modalMin": 2.4,
      "interrupted": false,
-     "agentMin": 8.6
+     "agentMin": 8.6,
+     "reconstructed": false
     }
    ]
   },
@@ -1056,6 +1136,7 @@
    "modalSpanMin": 20,
    "assignToMergeMin": 34.7,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 270,
    "uncachedPerVerified": 2507,
    "cacheReadPerVerified": 168145,
@@ -1067,37 +1148,43 @@
      "pool": "203",
      "modalMin": 5.7,
      "interrupted": false,
-     "agentMin": 11.9
+     "agentMin": 11.9,
+     "reconstructed": false
     },
     {
      "pool": "204",
      "modalMin": 6,
      "interrupted": false,
-     "agentMin": 13.4
+     "agentMin": 13.4,
+     "reconstructed": false
     },
     {
      "pool": "205",
      "modalMin": 3.4,
      "interrupted": true,
-     "agentMin": 19.5
+     "agentMin": 19.5,
+     "reconstructed": false
     },
     {
      "pool": "206",
      "modalMin": 5.5,
      "interrupted": false,
-     "agentMin": 12.3
+     "agentMin": 12.3,
+     "reconstructed": false
     },
     {
      "pool": "207",
      "modalMin": 6,
      "interrupted": false,
-     "agentMin": 11.6
+     "agentMin": 11.6,
+     "reconstructed": false
     },
     {
      "pool": "208",
      "modalMin": 5.7,
      "interrupted": false,
-     "agentMin": 14
+     "agentMin": 14,
+     "reconstructed": false
     }
    ]
   },
@@ -1121,6 +1208,7 @@
    "modalSpanMin": 22.1,
    "assignToMergeMin": 32.5,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 473,
    "uncachedPerVerified": 1296,
    "cacheReadPerVerified": 81252,
@@ -1132,37 +1220,43 @@
      "pool": "209",
      "modalMin": 5.2,
      "interrupted": false,
-     "agentMin": 11.9
+     "agentMin": 11.9,
+     "reconstructed": false
     },
     {
      "pool": "210",
      "modalMin": null,
      "interrupted": true,
-     "agentMin": 19.1
+     "agentMin": 19.1,
+     "reconstructed": false
     },
     {
      "pool": "211",
      "modalMin": 27.3,
      "interrupted": false,
-     "agentMin": 23.1
+     "agentMin": 23.1,
+     "reconstructed": false
     },
     {
      "pool": "212",
      "modalMin": 7,
      "interrupted": false,
-     "agentMin": 12
+     "agentMin": 12,
+     "reconstructed": false
     },
     {
      "pool": "213",
      "modalMin": 5,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     },
     {
      "pool": "214",
      "modalMin": 4.4,
      "interrupted": false,
-     "agentMin": 12.1
+     "agentMin": 12.1,
+     "reconstructed": false
     }
    ]
   },
@@ -1186,6 +1280,7 @@
    "modalSpanMin": 13.7,
    "assignToMergeMin": 24.3,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 252,
    "uncachedPerVerified": 2226,
    "cacheReadPerVerified": 117471,
@@ -1197,37 +1292,43 @@
      "pool": "215",
      "modalMin": 7.2,
      "interrupted": false,
-     "agentMin": 12.2
+     "agentMin": 12.2,
+     "reconstructed": false
     },
     {
      "pool": "216",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 10.8
+     "agentMin": 10.8,
+     "reconstructed": false
     },
     {
      "pool": "217",
      "modalMin": 4.1,
      "interrupted": false,
-     "agentMin": 8.6
+     "agentMin": 8.6,
+     "reconstructed": false
     },
     {
      "pool": "218",
      "modalMin": 3.2,
      "interrupted": false,
-     "agentMin": 9.4
+     "agentMin": 9.4,
+     "reconstructed": false
     },
     {
      "pool": "219",
      "modalMin": 4,
      "interrupted": false,
-     "agentMin": 11
+     "agentMin": 11,
+     "reconstructed": false
     },
     {
      "pool": "220",
      "modalMin": 3.7,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     }
    ]
   },
@@ -1251,6 +1352,7 @@
    "modalSpanMin": 13.6,
    "assignToMergeMin": 22.4,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 505,
    "uncachedPerVerified": 1182,
    "cacheReadPerVerified": 71901,
@@ -1262,37 +1364,43 @@
      "pool": "221",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 12.5
+     "agentMin": 12.5,
+     "reconstructed": false
     },
     {
      "pool": "222",
      "modalMin": 5.7,
      "interrupted": false,
-     "agentMin": 13.2
+     "agentMin": 13.2,
+     "reconstructed": false
     },
     {
      "pool": "223",
      "modalMin": 4.3,
      "interrupted": false,
-     "agentMin": 12
+     "agentMin": 12,
+     "reconstructed": false
     },
     {
      "pool": "224",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 12.4
+     "agentMin": 12.4,
+     "reconstructed": false
     },
     {
      "pool": "225",
      "modalMin": 5,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     },
     {
      "pool": "226",
      "modalMin": 4.4,
      "interrupted": false,
-     "agentMin": 11.5
+     "agentMin": 11.5,
+     "reconstructed": false
     }
    ]
   },
@@ -1318,6 +1426,7 @@
    "modalSpanMin": 20.2,
    "assignToMergeMin": 31.4,
    "ledgerRuns": 8,
+   "reconstructedRuns": 0,
    "verified": 1079,
    "uncachedPerVerified": 714,
    "cacheReadPerVerified": 40748,
@@ -1329,49 +1438,57 @@
      "pool": "227",
      "modalMin": 2.6,
      "interrupted": false,
-     "agentMin": 7.7
+     "agentMin": 7.7,
+     "reconstructed": false
     },
     {
      "pool": "228",
      "modalMin": 4.4,
      "interrupted": false,
-     "agentMin": 11.5
+     "agentMin": 11.5,
+     "reconstructed": false
     },
     {
      "pool": "229",
      "modalMin": 7.2,
      "interrupted": false,
-     "agentMin": 13.5
+     "agentMin": 13.5,
+     "reconstructed": false
     },
     {
      "pool": "230",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 8.5
+     "agentMin": 8.5,
+     "reconstructed": false
     },
     {
      "pool": "231",
      "modalMin": 3.6,
      "interrupted": false,
-     "agentMin": 10.5
+     "agentMin": 10.5,
+     "reconstructed": false
     },
     {
      "pool": "232",
      "modalMin": 5.5,
      "interrupted": false,
-     "agentMin": 11.3
+     "agentMin": 11.3,
+     "reconstructed": false
     },
     {
      "pool": "233",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 11.3
+     "agentMin": 11.3,
+     "reconstructed": false
     },
     {
      "pool": "234",
      "modalMin": 6.6,
      "interrupted": false,
-     "agentMin": 14.2
+     "agentMin": 14.2,
+     "reconstructed": false
     }
    ]
   },
@@ -1395,6 +1512,7 @@
    "modalSpanMin": 14.9,
    "assignToMergeMin": 24.4,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 576,
    "uncachedPerVerified": 1055,
    "cacheReadPerVerified": 63843,
@@ -1406,37 +1524,43 @@
      "pool": "235",
      "modalMin": 5.2,
      "interrupted": false,
-     "agentMin": 13.4
+     "agentMin": 13.4,
+     "reconstructed": false
     },
     {
      "pool": "236",
      "modalMin": 6,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     },
     {
      "pool": "237",
      "modalMin": 6.6,
      "interrupted": false,
-     "agentMin": 12.1
+     "agentMin": 12.1,
+     "reconstructed": false
     },
     {
      "pool": "238",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 9.7
+     "agentMin": 9.7,
+     "reconstructed": false
     },
     {
      "pool": "239",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 13.2
+     "agentMin": 13.2,
+     "reconstructed": false
     },
     {
      "pool": "240",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     }
    ]
   },
@@ -1462,6 +1586,7 @@
    "modalSpanMin": 20.2,
    "assignToMergeMin": 29,
    "ledgerRuns": 8,
+   "reconstructedRuns": 0,
    "verified": 743,
    "uncachedPerVerified": 1192,
    "cacheReadPerVerified": 78438,
@@ -1473,49 +1598,57 @@
      "pool": "241",
      "modalMin": 6.1,
      "interrupted": false,
-     "agentMin": 13
+     "agentMin": 13,
+     "reconstructed": false
     },
     {
      "pool": "242",
      "modalMin": 4.6,
      "interrupted": false,
-     "agentMin": 11.3
+     "agentMin": 11.3,
+     "reconstructed": false
     },
     {
      "pool": "243",
      "modalMin": 6.3,
      "interrupted": false,
-     "agentMin": 14.1
+     "agentMin": 14.1,
+     "reconstructed": false
     },
     {
      "pool": "244",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 15.3
+     "agentMin": 15.3,
+     "reconstructed": false
     },
     {
      "pool": "245",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 13.4
+     "agentMin": 13.4,
+     "reconstructed": false
     },
     {
      "pool": "246",
      "modalMin": 5.9,
      "interrupted": false,
-     "agentMin": 14.6
+     "agentMin": 14.6,
+     "reconstructed": false
     },
     {
      "pool": "247",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 13.1
+     "agentMin": 13.1,
+     "reconstructed": false
     },
     {
      "pool": "248",
      "modalMin": 6.1,
      "interrupted": false,
-     "agentMin": 13.5
+     "agentMin": 13.5,
+     "reconstructed": false
     }
    ]
   },
@@ -1537,6 +1670,7 @@
    "modalSpanMin": 16.3,
    "assignToMergeMin": 23.2,
    "ledgerRuns": 4,
+   "reconstructedRuns": 0,
    "verified": 274,
    "uncachedPerVerified": 1644,
    "cacheReadPerVerified": 105231,
@@ -1548,25 +1682,29 @@
      "pool": "249",
      "modalMin": 4.4,
      "interrupted": false,
-     "agentMin": 10.6
+     "agentMin": 10.6,
+     "reconstructed": false
     },
     {
      "pool": "250",
      "modalMin": 5.4,
      "interrupted": false,
-     "agentMin": 14.1
+     "agentMin": 14.1,
+     "reconstructed": false
     },
     {
      "pool": "251",
      "modalMin": 6.3,
      "interrupted": false,
-     "agentMin": 12.9
+     "agentMin": 12.9,
+     "reconstructed": false
     },
     {
      "pool": "252",
      "modalMin": 8,
      "interrupted": false,
-     "agentMin": 14.8
+     "agentMin": 14.8,
+     "reconstructed": false
     }
    ]
   },
@@ -1596,6 +1734,7 @@
    "modalSpanMin": 41.4,
    "assignToMergeMin": 48.7,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 1985,
    "uncachedPerVerified": 636,
    "cacheReadPerVerified": 39858,
@@ -1607,73 +1746,85 @@
      "pool": "253",
      "modalMin": 4.8,
      "interrupted": false,
-     "agentMin": 11.7
+     "agentMin": 11.7,
+     "reconstructed": false
     },
     {
      "pool": "254",
      "modalMin": 7.7,
      "interrupted": false,
-     "agentMin": 14.3
+     "agentMin": 14.3,
+     "reconstructed": false
     },
     {
      "pool": "255",
      "modalMin": 5.4,
      "interrupted": false,
-     "agentMin": 12.1
+     "agentMin": 12.1,
+     "reconstructed": false
     },
     {
      "pool": "256",
      "modalMin": 5.4,
      "interrupted": false,
-     "agentMin": 10.7
+     "agentMin": 10.7,
+     "reconstructed": false
     },
     {
      "pool": "257",
      "modalMin": 4.8,
      "interrupted": false,
-     "agentMin": 11.4
+     "agentMin": 11.4,
+     "reconstructed": false
     },
     {
      "pool": "258",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 9.1
+     "agentMin": 9.1,
+     "reconstructed": false
     },
     {
      "pool": "259",
      "modalMin": 4.9,
      "interrupted": false,
-     "agentMin": 9.9
+     "agentMin": 9.9,
+     "reconstructed": false
     },
     {
      "pool": "260",
      "modalMin": 6,
      "interrupted": false,
-     "agentMin": 13
+     "agentMin": 13,
+     "reconstructed": false
     },
     {
      "pool": "261",
      "modalMin": 6.1,
      "interrupted": false,
-     "agentMin": 12
+     "agentMin": 12,
+     "reconstructed": false
     },
     {
      "pool": "262",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 10
+     "agentMin": 10,
+     "reconstructed": false
     },
     {
      "pool": "263",
      "modalMin": 4.1,
      "interrupted": false,
-     "agentMin": 9.9
+     "agentMin": 9.9,
+     "reconstructed": false
     },
     {
      "pool": "264",
      "modalMin": 5.9,
      "interrupted": false,
-     "agentMin": 14
+     "agentMin": 14,
+     "reconstructed": false
     }
    ]
   },
@@ -1703,6 +1854,7 @@
    "modalSpanMin": 34.5,
    "assignToMergeMin": 43.2,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 3729,
    "uncachedPerVerified": 364,
    "cacheReadPerVerified": 22986,
@@ -1714,73 +1866,85 @@
      "pool": "265",
      "modalMin": 5.5,
      "interrupted": false,
-     "agentMin": 13.3
+     "agentMin": 13.3,
+     "reconstructed": false
     },
     {
      "pool": "266",
      "modalMin": 6.4,
      "interrupted": false,
-     "agentMin": 12.2
+     "agentMin": 12.2,
+     "reconstructed": false
     },
     {
      "pool": "267",
      "modalMin": 5.2,
      "interrupted": false,
-     "agentMin": 11
+     "agentMin": 11,
+     "reconstructed": false
     },
     {
      "pool": "268",
      "modalMin": 5.2,
      "interrupted": false,
-     "agentMin": 11.9
+     "agentMin": 11.9,
+     "reconstructed": false
     },
     {
      "pool": "269",
      "modalMin": 5.8,
      "interrupted": false,
-     "agentMin": 13.4
+     "agentMin": 13.4,
+     "reconstructed": false
     },
     {
      "pool": "270",
      "modalMin": 6.6,
      "interrupted": false,
-     "agentMin": 13.4
+     "agentMin": 13.4,
+     "reconstructed": false
     },
     {
      "pool": "271",
      "modalMin": 6.2,
      "interrupted": false,
-     "agentMin": 11.5
+     "agentMin": 11.5,
+     "reconstructed": false
     },
     {
      "pool": "272",
      "modalMin": 5.9,
      "interrupted": false,
-     "agentMin": 12.3
+     "agentMin": 12.3,
+     "reconstructed": false
     },
     {
      "pool": "273",
      "modalMin": 5.9,
      "interrupted": false,
-     "agentMin": 12
+     "agentMin": 12,
+     "reconstructed": false
     },
     {
      "pool": "274",
      "modalMin": 4,
      "interrupted": false,
-     "agentMin": 11.1
+     "agentMin": 11.1,
+     "reconstructed": false
     },
     {
      "pool": "275",
      "modalMin": 5,
      "interrupted": false,
-     "agentMin": 10.9
+     "agentMin": 10.9,
+     "reconstructed": false
     },
     {
      "pool": "276",
      "modalMin": 7.3,
      "interrupted": false,
-     "agentMin": 15.3
+     "agentMin": 15.3,
+     "reconstructed": false
     }
    ]
   },
@@ -1810,6 +1974,7 @@
    "modalSpanMin": 32.7,
    "assignToMergeMin": 44.7,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 3967,
    "uncachedPerVerified": 400,
    "cacheReadPerVerified": 27736,
@@ -1821,73 +1986,85 @@
      "pool": "277",
      "modalMin": 5.9,
      "interrupted": false,
-     "agentMin": 12.2
+     "agentMin": 12.2,
+     "reconstructed": false
     },
     {
      "pool": "278",
      "modalMin": 6,
      "interrupted": false,
-     "agentMin": 14
+     "agentMin": 14,
+     "reconstructed": false
     },
     {
      "pool": "279",
      "modalMin": 6.5,
      "interrupted": false,
-     "agentMin": 12.9
+     "agentMin": 12.9,
+     "reconstructed": false
     },
     {
      "pool": "280",
      "modalMin": 6.9,
      "interrupted": false,
-     "agentMin": 18
+     "agentMin": 18,
+     "reconstructed": false
     },
     {
      "pool": "281",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 15
+     "agentMin": 15,
+     "reconstructed": false
     },
     {
      "pool": "282",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 12.6
+     "agentMin": 12.6,
+     "reconstructed": false
     },
     {
      "pool": "283",
      "modalMin": 5.4,
      "interrupted": false,
-     "agentMin": 12.8
+     "agentMin": 12.8,
+     "reconstructed": false
     },
     {
      "pool": "284",
      "modalMin": 7.3,
      "interrupted": false,
-     "agentMin": 15.6
+     "agentMin": 15.6,
+     "reconstructed": false
     },
     {
      "pool": "285",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 15.4
+     "agentMin": 15.4,
+     "reconstructed": false
     },
     {
      "pool": "286",
      "modalMin": 4.8,
      "interrupted": false,
-     "agentMin": 13.7
+     "agentMin": 13.7,
+     "reconstructed": false
     },
     {
      "pool": "287",
      "modalMin": 6.5,
      "interrupted": false,
-     "agentMin": 13.2
+     "agentMin": 13.2,
+     "reconstructed": false
     },
     {
      "pool": "288",
      "modalMin": 3.9,
      "interrupted": true,
-     "agentMin": 17.4
+     "agentMin": 17.4,
+     "reconstructed": false
     }
    ]
   },
@@ -1917,6 +2094,7 @@
    "modalSpanMin": 28.1,
    "assignToMergeMin": 40.8,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 2389,
    "uncachedPerVerified": 675,
    "cacheReadPerVerified": 34016,
@@ -1928,73 +2106,85 @@
      "pool": "289",
      "modalMin": 6.1,
      "interrupted": false,
-     "agentMin": 14.6
+     "agentMin": 14.6,
+     "reconstructed": false
     },
     {
      "pool": "290",
      "modalMin": 7.5,
      "interrupted": false,
-     "agentMin": 15.9
+     "agentMin": 15.9,
+     "reconstructed": false
     },
     {
      "pool": "291",
      "modalMin": 6.7,
      "interrupted": false,
-     "agentMin": 13.5
+     "agentMin": 13.5,
+     "reconstructed": false
     },
     {
      "pool": "292",
      "modalMin": 5.4,
      "interrupted": false,
-     "agentMin": 13.3
+     "agentMin": 13.3,
+     "reconstructed": false
     },
     {
      "pool": "293",
      "modalMin": 7.2,
      "interrupted": false,
-     "agentMin": 14.1
+     "agentMin": 14.1,
+     "reconstructed": false
     },
     {
      "pool": "294",
      "modalMin": 6.1,
      "interrupted": false,
-     "agentMin": 15.8
+     "agentMin": 15.8,
+     "reconstructed": false
     },
     {
      "pool": "295",
      "modalMin": 7.1,
      "interrupted": false,
-     "agentMin": 15.6
+     "agentMin": 15.6,
+     "reconstructed": false
     },
     {
      "pool": "296",
      "modalMin": 5.3,
      "interrupted": false,
-     "agentMin": 10.2
+     "agentMin": 10.2,
+     "reconstructed": false
     },
     {
      "pool": "297",
      "modalMin": 6.4,
      "interrupted": false,
-     "agentMin": 15.9
+     "agentMin": 15.9,
+     "reconstructed": false
     },
     {
      "pool": "298",
      "modalMin": 7,
      "interrupted": false,
-     "agentMin": 16.6
+     "agentMin": 16.6,
+     "reconstructed": false
     },
     {
      "pool": "299",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 13
+     "agentMin": 13,
+     "reconstructed": false
     },
     {
      "pool": "300",
      "modalMin": null,
      "interrupted": false,
-     "agentMin": 8
+     "agentMin": 8,
+     "reconstructed": false
     }
    ]
   },
@@ -2024,6 +2214,7 @@
    "modalSpanMin": 45.3,
    "assignToMergeMin": 51.8,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 2834,
    "uncachedPerVerified": 732,
    "cacheReadPerVerified": 19854,
@@ -2035,73 +2226,85 @@
      "pool": "301",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 11.1
+     "agentMin": 11.1,
+     "reconstructed": false
     },
     {
      "pool": "302",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 8
+     "agentMin": 8,
+     "reconstructed": false
     },
     {
      "pool": "303",
      "modalMin": 5.6,
      "interrupted": false,
-     "agentMin": 13.2
+     "agentMin": 13.2,
+     "reconstructed": false
     },
     {
      "pool": "304",
      "modalMin": 3.7,
      "interrupted": false,
-     "agentMin": 12
+     "agentMin": 12,
+     "reconstructed": false
     },
     {
      "pool": "305",
      "modalMin": 4,
      "interrupted": false,
-     "agentMin": 8
+     "agentMin": 8,
+     "reconstructed": false
     },
     {
      "pool": "306",
      "modalMin": 4,
      "interrupted": false,
-     "agentMin": 7.8
+     "agentMin": 7.8,
+     "reconstructed": false
     },
     {
      "pool": "307",
      "modalMin": 4.6,
      "interrupted": false,
-     "agentMin": 40.6
+     "agentMin": 40.6,
+     "reconstructed": false
     },
     {
      "pool": "308",
      "modalMin": 6.8,
      "interrupted": false,
-     "agentMin": 14
+     "agentMin": 14,
+     "reconstructed": false
     },
     {
      "pool": "309",
      "modalMin": 2.7,
      "interrupted": false,
-     "agentMin": 10.3
+     "agentMin": 10.3,
+     "reconstructed": false
     },
     {
      "pool": "310",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 15.9
+     "agentMin": 15.9,
+     "reconstructed": false
     },
     {
      "pool": "311",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 8.3
+     "agentMin": 8.3,
+     "reconstructed": false
     },
     {
      "pool": "312",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 10.6
+     "agentMin": 10.6,
+     "reconstructed": false
     }
    ]
   },
@@ -2131,6 +2334,7 @@
    "modalSpanMin": 29.8,
    "assignToMergeMin": 39.8,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 1581,
    "uncachedPerVerified": 1265,
    "cacheReadPerVerified": 33668,
@@ -2142,73 +2346,85 @@
      "pool": "313",
      "modalMin": 2.4,
      "interrupted": false,
-     "agentMin": 11.4
+     "agentMin": 11.4,
+     "reconstructed": false
     },
     {
      "pool": "314",
      "modalMin": 3.8,
      "interrupted": false,
-     "agentMin": 9.2
+     "agentMin": 9.2,
+     "reconstructed": false
     },
     {
      "pool": "315",
      "modalMin": 4.5,
      "interrupted": false,
-     "agentMin": 10.5
+     "agentMin": 10.5,
+     "reconstructed": false
     },
     {
      "pool": "316",
      "modalMin": 7.2,
      "interrupted": false,
-     "agentMin": 15.7
+     "agentMin": 15.7,
+     "reconstructed": false
     },
     {
      "pool": "317",
      "modalMin": 3.2,
      "interrupted": false,
-     "agentMin": 11.3
+     "agentMin": 11.3,
+     "reconstructed": false
     },
     {
      "pool": "318",
      "modalMin": 4,
      "interrupted": false,
-     "agentMin": 8.3
+     "agentMin": 8.3,
+     "reconstructed": false
     },
     {
      "pool": "319",
      "modalMin": 4.6,
      "interrupted": false,
-     "agentMin": 6.6
+     "agentMin": 6.6,
+     "reconstructed": false
     },
     {
      "pool": "320",
      "modalMin": 8.2,
      "interrupted": false,
-     "agentMin": 14.6
+     "agentMin": 14.6,
+     "reconstructed": false
     },
     {
      "pool": "321",
      "modalMin": 4.5,
      "interrupted": false,
-     "agentMin": 11.1
+     "agentMin": 11.1,
+     "reconstructed": false
     },
     {
      "pool": "322",
      "modalMin": 2.6,
      "interrupted": false,
-     "agentMin": 8.8
+     "agentMin": 8.8,
+     "reconstructed": false
     },
     {
      "pool": "323",
      "modalMin": 6.5,
      "interrupted": false,
-     "agentMin": 13.4
+     "agentMin": 13.4,
+     "reconstructed": false
     },
     {
      "pool": "324",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 9.1
+     "agentMin": 9.1,
+     "reconstructed": false
     }
    ]
   },
@@ -2238,6 +2454,7 @@
    "modalSpanMin": 25,
    "assignToMergeMin": 31.2,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 2564,
    "uncachedPerVerified": 792,
    "cacheReadPerVerified": 22549,
@@ -2249,73 +2466,85 @@
      "pool": "325",
      "modalMin": 4.1,
      "interrupted": false,
-     "agentMin": 11.3
+     "agentMin": 11.3,
+     "reconstructed": false
     },
     {
      "pool": "326",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 8
+     "agentMin": 8,
+     "reconstructed": false
     },
     {
      "pool": "327",
      "modalMin": 3.4,
      "interrupted": false,
-     "agentMin": 8.3
+     "agentMin": 8.3,
+     "reconstructed": false
     },
     {
      "pool": "328",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 8.8
+     "agentMin": 8.8,
+     "reconstructed": false
     },
     {
      "pool": "329",
      "modalMin": 6.6,
      "interrupted": false,
-     "agentMin": 11.7
+     "agentMin": 11.7,
+     "reconstructed": false
     },
     {
      "pool": "330",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 9.3
+     "agentMin": 9.3,
+     "reconstructed": false
     },
     {
      "pool": "331",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 9.1
+     "agentMin": 9.1,
+     "reconstructed": false
     },
     {
      "pool": "332",
      "modalMin": 2.6,
      "interrupted": false,
-     "agentMin": 9.8
+     "agentMin": 9.8,
+     "reconstructed": false
     },
     {
      "pool": "333",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 7.7
+     "agentMin": 7.7,
+     "reconstructed": false
     },
     {
      "pool": "334",
      "modalMin": 3.8,
      "interrupted": false,
-     "agentMin": 11
+     "agentMin": 11,
+     "reconstructed": false
     },
     {
      "pool": "335",
      "modalMin": 3.1,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     },
     {
      "pool": "336",
      "modalMin": 2.7,
      "interrupted": false,
-     "agentMin": 7.6
+     "agentMin": 7.6,
+     "reconstructed": false
     }
    ]
   },
@@ -2344,6 +2573,7 @@
    "modalSpanMin": 21.9,
    "assignToMergeMin": 28.4,
    "ledgerRuns": 11,
+   "reconstructedRuns": 0,
    "verified": 1512,
    "uncachedPerVerified": 1243,
    "cacheReadPerVerified": 33833,
@@ -2355,67 +2585,78 @@
      "pool": "337",
      "modalMin": 6.6,
      "interrupted": false,
-     "agentMin": 15.4
+     "agentMin": 15.4,
+     "reconstructed": false
     },
     {
      "pool": "338",
      "modalMin": 4.2,
      "interrupted": false,
-     "agentMin": 11.1
+     "agentMin": 11.1,
+     "reconstructed": false
     },
     {
      "pool": "339",
      "modalMin": 5,
      "interrupted": false,
-     "agentMin": 11.6
+     "agentMin": 11.6,
+     "reconstructed": false
     },
     {
      "pool": "340",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 11
+     "agentMin": 11,
+     "reconstructed": false
     },
     {
      "pool": "341",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 9.4
+     "agentMin": 9.4,
+     "reconstructed": false
     },
     {
      "pool": "342",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 8.8
+     "agentMin": 8.8,
+     "reconstructed": false
     },
     {
      "pool": "343",
      "modalMin": 4.3,
      "interrupted": false,
-     "agentMin": 9.1
+     "agentMin": 9.1,
+     "reconstructed": false
     },
     {
      "pool": "345",
      "modalMin": 3,
      "interrupted": false,
-     "agentMin": 8
+     "agentMin": 8,
+     "reconstructed": false
     },
     {
      "pool": "346",
      "modalMin": 3,
      "interrupted": false,
-     "agentMin": 7.4
+     "agentMin": 7.4,
+     "reconstructed": false
     },
     {
      "pool": "347",
      "modalMin": 3.6,
      "interrupted": false,
-     "agentMin": 9.3
+     "agentMin": 9.3,
+     "reconstructed": false
     },
     {
      "pool": "348",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 10.2
+     "agentMin": 10.2,
+     "reconstructed": false
     }
    ]
   },
@@ -2445,6 +2686,7 @@
    "modalSpanMin": 31.2,
    "assignToMergeMin": 34.3,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 2149,
    "uncachedPerVerified": 906,
    "cacheReadPerVerified": 23345,
@@ -2456,73 +2698,85 @@
      "pool": "349",
      "modalMin": 7.6,
      "interrupted": false,
-     "agentMin": 12.8
+     "agentMin": 12.8,
+     "reconstructed": false
     },
     {
      "pool": "350",
      "modalMin": 7.4,
      "interrupted": false,
-     "agentMin": 12.5
+     "agentMin": 12.5,
+     "reconstructed": false
     },
     {
      "pool": "351",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 7.3
+     "agentMin": 7.3,
+     "reconstructed": false
     },
     {
      "pool": "352",
      "modalMin": 4.5,
      "interrupted": false,
-     "agentMin": 10.9
+     "agentMin": 10.9,
+     "reconstructed": false
     },
     {
      "pool": "353",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 9.4
+     "agentMin": 9.4,
+     "reconstructed": false
     },
     {
      "pool": "354",
      "modalMin": 5.2,
      "interrupted": false,
-     "agentMin": 10.3
+     "agentMin": 10.3,
+     "reconstructed": false
     },
     {
      "pool": "355",
      "modalMin": 7.4,
      "interrupted": false,
-     "agentMin": 15
+     "agentMin": 15,
+     "reconstructed": false
     },
     {
      "pool": "356",
      "modalMin": 4.3,
      "interrupted": false,
-     "agentMin": 9.9
+     "agentMin": 9.9,
+     "reconstructed": false
     },
     {
      "pool": "357",
      "modalMin": 3.6,
      "interrupted": false,
-     "agentMin": 10.1
+     "agentMin": 10.1,
+     "reconstructed": false
     },
     {
      "pool": "358",
      "modalMin": 2.6,
      "interrupted": false,
-     "agentMin": 8.8
+     "agentMin": 8.8,
+     "reconstructed": false
     },
     {
      "pool": "359",
      "modalMin": 2.7,
      "interrupted": false,
-     "agentMin": 8.1
+     "agentMin": 8.1,
+     "reconstructed": false
     },
     {
      "pool": "360",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 11.4
+     "agentMin": 11.4,
+     "reconstructed": false
     }
    ]
   },
@@ -2552,6 +2806,7 @@
    "modalSpanMin": 29.4,
    "assignToMergeMin": 51.6,
    "ledgerRuns": 12,
+   "reconstructedRuns": 0,
    "verified": 984,
    "uncachedPerVerified": 1787,
    "cacheReadPerVerified": 40531,
@@ -2563,73 +2818,85 @@
      "pool": "361",
      "modalMin": 3.4,
      "interrupted": false,
-     "agentMin": 9.1
+     "agentMin": 9.1,
+     "reconstructed": false
     },
     {
      "pool": "362",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 8.2
+     "agentMin": 8.2,
+     "reconstructed": false
     },
     {
      "pool": "363",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 9.1
+     "agentMin": 9.1,
+     "reconstructed": false
     },
     {
      "pool": "364",
      "modalMin": 8.1,
      "interrupted": false,
-     "agentMin": 14.2
+     "agentMin": 14.2,
+     "reconstructed": false
     },
     {
      "pool": "365",
      "modalMin": 4.1,
      "interrupted": false,
-     "agentMin": 11.2
+     "agentMin": 11.2,
+     "reconstructed": false
     },
     {
      "pool": "366",
      "modalMin": 7,
      "interrupted": false,
-     "agentMin": 16.9
+     "agentMin": 16.9,
+     "reconstructed": false
     },
     {
      "pool": "367",
      "modalMin": 3.3,
      "interrupted": false,
-     "agentMin": 8.4
+     "agentMin": 8.4,
+     "reconstructed": false
     },
     {
      "pool": "368",
      "modalMin": 3.4,
      "interrupted": false,
-     "agentMin": 9.6
+     "agentMin": 9.6,
+     "reconstructed": false
     },
     {
      "pool": "369",
      "modalMin": 4.1,
      "interrupted": false,
-     "agentMin": 7.8
+     "agentMin": 7.8,
+     "reconstructed": false
     },
     {
      "pool": "370",
      "modalMin": 3.3,
      "interrupted": false,
-     "agentMin": 7.9
+     "agentMin": 7.9,
+     "reconstructed": false
     },
     {
      "pool": "371",
      "modalMin": 3.1,
      "interrupted": false,
-     "agentMin": 9.1
+     "agentMin": 9.1,
+     "reconstructed": false
     },
     {
      "pool": "372",
      "modalMin": 6.6,
      "interrupted": false,
-     "agentMin": 9.4
+     "agentMin": 9.4,
+     "reconstructed": false
     }
    ]
   },
@@ -2651,6 +2918,7 @@
    "modalSpanMin": 8.3,
    "assignToMergeMin": 26.2,
    "ledgerRuns": 4,
+   "reconstructedRuns": 0,
    "verified": 217,
    "uncachedPerVerified": 2667,
    "cacheReadPerVerified": 56002,
@@ -2662,25 +2930,29 @@
      "pool": "373",
      "modalMin": 3,
      "interrupted": false,
-     "agentMin": 8.6
+     "agentMin": 8.6,
+     "reconstructed": false
     },
     {
      "pool": "374",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 7.7
+     "agentMin": 7.7,
+     "reconstructed": false
     },
     {
      "pool": "375",
      "modalMin": 5.8,
      "interrupted": false,
-     "agentMin": 10.2
+     "agentMin": 10.2,
+     "reconstructed": false
     },
     {
      "pool": "376",
      "modalMin": 3.2,
      "interrupted": false,
-     "agentMin": 7
+     "agentMin": 7,
+     "reconstructed": false
     }
    ]
   },
@@ -2704,6 +2976,7 @@
    "modalSpanMin": 46.1,
    "assignToMergeMin": 2773.4,
    "ledgerRuns": 6,
+   "reconstructedRuns": 0,
    "verified": 122,
    "uncachedPerVerified": 5708,
    "cacheReadPerVerified": 87131,
@@ -2715,37 +2988,43 @@
      "pool": "377",
      "modalMin": 4.5,
      "interrupted": false,
-     "agentMin": 6.3
+     "agentMin": 6.3,
+     "reconstructed": false
     },
     {
      "pool": "378",
      "modalMin": 3.8,
      "interrupted": false,
-     "agentMin": 6.3
+     "agentMin": 6.3,
+     "reconstructed": false
     },
     {
      "pool": "379",
      "modalMin": 3.2,
      "interrupted": false,
-     "agentMin": 5.3
+     "agentMin": 5.3,
+     "reconstructed": false
     },
     {
      "pool": "380",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 5.4
+     "agentMin": 5.4,
+     "reconstructed": false
     },
     {
      "pool": "381",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 5.9
+     "agentMin": 5.9,
+     "reconstructed": false
     },
     {
      "pool": "382",
      "modalMin": 5.9,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     }
    ]
   },
@@ -2767,6 +3046,7 @@
    "modalSpanMin": 6,
    "assignToMergeMin": 27.2,
    "ledgerRuns": 4,
+   "reconstructedRuns": 0,
    "verified": 360,
    "uncachedPerVerified": 1938,
    "cacheReadPerVerified": 33765,
@@ -2778,25 +3058,29 @@
      "pool": "383",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 12
+     "agentMin": 12,
+     "reconstructed": false
     },
     {
      "pool": "384",
      "modalMin": 3,
      "interrupted": false,
-     "agentMin": 11
+     "agentMin": 11,
+     "reconstructed": false
     },
     {
      "pool": "385",
      "modalMin": 3.4,
      "interrupted": false,
-     "agentMin": 12.4
+     "agentMin": 12.4,
+     "reconstructed": false
     },
     {
      "pool": "386",
      "modalMin": 4.9,
      "interrupted": false,
-     "agentMin": 14
+     "agentMin": 14,
+     "reconstructed": false
     }
    ]
   },
@@ -2818,6 +3102,7 @@
    "modalSpanMin": 9.4,
    "assignToMergeMin": 18.8,
    "ledgerRuns": 4,
+   "reconstructedRuns": 0,
    "verified": 509,
    "uncachedPerVerified": 1378,
    "cacheReadPerVerified": 20559,
@@ -2829,25 +3114,29 @@
      "pool": "387",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 12
+     "agentMin": 12,
+     "reconstructed": false
     },
     {
      "pool": "388",
      "modalMin": 7.2,
      "interrupted": false,
-     "agentMin": 16.3
+     "agentMin": 16.3,
+     "reconstructed": false
     },
     {
      "pool": "389",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 11
+     "agentMin": 11,
+     "reconstructed": false
     },
     {
      "pool": "390",
      "modalMin": 8.3,
      "interrupted": false,
-     "agentMin": 16.3
+     "agentMin": 16.3,
+     "reconstructed": false
     }
    ]
   },
@@ -2869,6 +3158,7 @@
    "modalSpanMin": 7.8,
    "assignToMergeMin": 17.9,
    "ledgerRuns": 4,
+   "reconstructedRuns": 0,
    "verified": 329,
    "uncachedPerVerified": 2019,
    "cacheReadPerVerified": 26223,
@@ -2880,25 +3170,29 @@
      "pool": "391",
      "modalMin": 3.1,
      "interrupted": false,
-     "agentMin": 15.8
+     "agentMin": 15.8,
+     "reconstructed": false
     },
     {
      "pool": "392",
      "modalMin": 3,
      "interrupted": false,
-     "agentMin": 14.2
+     "agentMin": 14.2,
+     "reconstructed": false
     },
     {
      "pool": "393",
      "modalMin": 3.1,
      "interrupted": false,
-     "agentMin": 12.2
+     "agentMin": 12.2,
+     "reconstructed": false
     },
     {
      "pool": "394",
      "modalMin": 2.7,
      "interrupted": false,
-     "agentMin": 10.4
+     "agentMin": 10.4,
+     "reconstructed": false
     }
    ]
   },
@@ -2920,6 +3214,7 @@
    "modalSpanMin": 8.6,
    "assignToMergeMin": 15.6,
    "ledgerRuns": 4,
+   "reconstructedRuns": 0,
    "verified": 237,
    "uncachedPerVerified": 2504,
    "cacheReadPerVerified": 33867,
@@ -2931,25 +3226,29 @@
      "pool": "395",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 6.9
+     "agentMin": 6.9,
+     "reconstructed": false
     },
     {
      "pool": "396",
      "modalMin": 4.1,
      "interrupted": false,
-     "agentMin": 10.6
+     "agentMin": 10.6,
+     "reconstructed": false
     },
     {
      "pool": "397",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 12.9
+     "agentMin": 12.9,
+     "reconstructed": false
     },
     {
      "pool": "398",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 12.9
+     "agentMin": 12.9,
+     "reconstructed": false
     }
    ]
   },
@@ -2969,6 +3268,7 @@
    "modalSpanMin": 5.2,
    "assignToMergeMin": 16.4,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 314,
    "uncachedPerVerified": 1265,
    "cacheReadPerVerified": 20869,
@@ -2980,13 +3280,15 @@
      "pool": "399",
      "modalMin": 3.8,
      "interrupted": false,
-     "agentMin": 14.7
+     "agentMin": 14.7,
+     "reconstructed": false
     },
     {
      "pool": "400",
      "modalMin": 3.6,
      "interrupted": false,
-     "agentMin": 13.2
+     "agentMin": 13.2,
+     "reconstructed": false
     }
    ]
   },
@@ -3006,6 +3308,7 @@
    "modalSpanMin": 11.6,
    "assignToMergeMin": 22.4,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 143,
    "uncachedPerVerified": 4116,
    "cacheReadPerVerified": 49788,
@@ -3017,13 +3320,15 @@
      "pool": "401",
      "modalMin": 6.9,
      "interrupted": false,
-     "agentMin": 20.4
+     "agentMin": 20.4,
+     "reconstructed": false
     },
     {
      "pool": "402",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 11.8
+     "agentMin": 11.8,
+     "reconstructed": false
     }
    ]
   },
@@ -3043,6 +3348,7 @@
    "modalSpanMin": 3.7,
    "assignToMergeMin": 15.6,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 254,
    "uncachedPerVerified": 1527,
    "cacheReadPerVerified": 24694,
@@ -3054,13 +3360,15 @@
      "pool": "403",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 13.4
+     "agentMin": 13.4,
+     "reconstructed": false
     },
     {
      "pool": "404",
      "modalMin": 3.3,
      "interrupted": false,
-     "agentMin": 13
+     "agentMin": 13,
+     "reconstructed": false
     }
    ]
   },
@@ -3080,6 +3388,7 @@
    "modalSpanMin": 3.5,
    "assignToMergeMin": 15.6,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 186,
    "uncachedPerVerified": 1967,
    "cacheReadPerVerified": 31007,
@@ -3091,13 +3400,15 @@
      "pool": "405",
      "modalMin": 3.2,
      "interrupted": false,
-     "agentMin": 12.9
+     "agentMin": 12.9,
+     "reconstructed": false
     },
     {
      "pool": "406",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 13
+     "agentMin": 13,
+     "reconstructed": false
     }
    ]
   },
@@ -3117,6 +3428,7 @@
    "modalSpanMin": 14.2,
    "assignToMergeMin": 25.9,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 186,
    "uncachedPerVerified": 2391,
    "cacheReadPerVerified": 56506,
@@ -3128,13 +3440,15 @@
      "pool": "407",
      "modalMin": 8.4,
      "interrupted": false,
-     "agentMin": 23.7
+     "agentMin": 23.7,
+     "reconstructed": false
     },
     {
      "pool": "408",
      "modalMin": 4.9,
      "interrupted": false,
-     "agentMin": 14.8
+     "agentMin": 14.8,
+     "reconstructed": false
     }
    ]
   },
@@ -3154,6 +3468,7 @@
    "modalSpanMin": 9.9,
    "assignToMergeMin": 20.7,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 183,
    "uncachedPerVerified": 2348,
    "cacheReadPerVerified": 39928,
@@ -3165,13 +3480,15 @@
      "pool": "409",
      "modalMin": 4.3,
      "interrupted": false,
-     "agentMin": 12.7
+     "agentMin": 12.7,
+     "reconstructed": false
     },
     {
      "pool": "410",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 18.5
+     "agentMin": 18.5,
+     "reconstructed": false
     }
    ]
   },
@@ -3191,6 +3508,7 @@
    "modalSpanMin": 8.7,
    "assignToMergeMin": 22.9,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 243,
    "uncachedPerVerified": 2508,
    "cacheReadPerVerified": 67005,
@@ -3202,13 +3520,15 @@
      "pool": "411",
      "modalMin": 7.2,
      "interrupted": false,
-     "agentMin": 21.1
+     "agentMin": 21.1,
+     "reconstructed": false
     },
     {
      "pool": "412",
      "modalMin": 3.8,
      "interrupted": false,
-     "agentMin": 18.2
+     "agentMin": 18.2,
+     "reconstructed": false
     }
    ]
   },
@@ -3228,6 +3548,7 @@
    "modalSpanMin": 9.7,
    "assignToMergeMin": 23.1,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 374,
    "uncachedPerVerified": 1394,
    "cacheReadPerVerified": 31412,
@@ -3239,13 +3560,15 @@
      "pool": "413",
      "modalMin": 8.2,
      "interrupted": false,
-     "agentMin": 21
+     "agentMin": 21,
+     "reconstructed": false
     },
     {
      "pool": "414",
      "modalMin": 3.2,
      "interrupted": false,
-     "agentMin": 15.4
+     "agentMin": 15.4,
+     "reconstructed": false
     }
    ]
   },
@@ -3265,6 +3588,7 @@
    "modalSpanMin": 7.7,
    "assignToMergeMin": 25.1,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 168,
    "uncachedPerVerified": 3820,
    "cacheReadPerVerified": 63835,
@@ -3276,13 +3600,15 @@
      "pool": "415",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 22.7
+     "agentMin": 22.7,
+     "reconstructed": false
     },
     {
      "pool": "416",
      "modalMin": 3.2,
      "interrupted": false,
-     "agentMin": 17.8
+     "agentMin": 17.8,
+     "reconstructed": false
     }
    ]
   },
@@ -3302,6 +3628,7 @@
    "modalSpanMin": 14.6,
    "assignToMergeMin": 27.7,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 393,
    "uncachedPerVerified": 1876,
    "cacheReadPerVerified": 22479,
@@ -3313,13 +3640,15 @@
      "pool": "417",
      "modalMin": 3.6,
      "interrupted": false,
-     "agentMin": 17.2
+     "agentMin": 17.2,
+     "reconstructed": false
     },
     {
      "pool": "418",
      "modalMin": 3.9,
      "interrupted": false,
-     "agentMin": 14.8
+     "agentMin": 14.8,
+     "reconstructed": false
     }
    ]
   },
@@ -3339,6 +3668,7 @@
    "modalSpanMin": 4.6,
    "assignToMergeMin": 14.9,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 218,
    "uncachedPerVerified": 1855,
    "cacheReadPerVerified": 32763,
@@ -3350,13 +3680,15 @@
      "pool": "419",
      "modalMin": 3.4,
      "interrupted": false,
-     "agentMin": 10.6
+     "agentMin": 10.6,
+     "reconstructed": false
     },
     {
      "pool": "420",
      "modalMin": 3.7,
      "interrupted": false,
-     "agentMin": 12.3
+     "agentMin": 12.3,
+     "reconstructed": false
     }
    ]
   },
@@ -3376,6 +3708,7 @@
    "modalSpanMin": 5,
    "assignToMergeMin": 16.1,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 337,
    "uncachedPerVerified": 1094,
    "cacheReadPerVerified": 16577,
@@ -3387,13 +3720,15 @@
      "pool": "421",
      "modalMin": 4.3,
      "interrupted": false,
-     "agentMin": 11.6
+     "agentMin": 11.6,
+     "reconstructed": false
     },
     {
      "pool": "422",
      "modalMin": 3.8,
      "interrupted": false,
-     "agentMin": 13
+     "agentMin": 13,
+     "reconstructed": false
     }
    ]
   },
@@ -3413,6 +3748,7 @@
    "modalSpanMin": 5.1,
    "assignToMergeMin": 18.3,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 396,
    "uncachedPerVerified": 1004,
    "cacheReadPerVerified": 15120,
@@ -3424,13 +3760,15 @@
      "pool": "423",
      "modalMin": 2.9,
      "interrupted": false,
-     "agentMin": 13.2
+     "agentMin": 13.2,
+     "reconstructed": false
     },
     {
      "pool": "424",
      "modalMin": 4.5,
      "interrupted": false,
-     "agentMin": 15.3
+     "agentMin": 15.3,
+     "reconstructed": false
     }
    ]
   },
@@ -3450,6 +3788,7 @@
    "modalSpanMin": 3.7,
    "assignToMergeMin": 17.7,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 312,
    "uncachedPerVerified": 1291,
    "cacheReadPerVerified": 22392,
@@ -3461,13 +3800,15 @@
      "pool": "425",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": 14.5
+     "agentMin": 14.5,
+     "reconstructed": false
     },
     {
      "pool": "426",
      "modalMin": 3.3,
      "interrupted": false,
-     "agentMin": 13.7
+     "agentMin": 13.7,
+     "reconstructed": false
     }
    ]
   },
@@ -3487,6 +3828,7 @@
    "modalSpanMin": 8.2,
    "assignToMergeMin": 24.5,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 232,
    "uncachedPerVerified": 2052,
    "cacheReadPerVerified": 32370,
@@ -3498,13 +3840,15 @@
      "pool": "427",
      "modalMin": 4.1,
      "interrupted": false,
-     "agentMin": 16.4
+     "agentMin": 16.4,
+     "reconstructed": false
     },
     {
      "pool": "428",
      "modalMin": 7.7,
      "interrupted": false,
-     "agentMin": 20.5
+     "agentMin": 20.5,
+     "reconstructed": false
     }
    ]
   },
@@ -3524,6 +3868,7 @@
    "modalSpanMin": 10,
    "assignToMergeMin": 20.2,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 235,
    "uncachedPerVerified": 1640,
    "cacheReadPerVerified": 30436,
@@ -3535,13 +3880,15 @@
      "pool": "429",
      "modalMin": 2.8,
      "interrupted": false,
-     "agentMin": 16.7
+     "agentMin": 16.7,
+     "reconstructed": false
     },
     {
      "pool": "430",
      "modalMin": 4,
      "interrupted": false,
-     "agentMin": 10.4
+     "agentMin": 10.4,
+     "reconstructed": false
     }
    ]
   },
@@ -3561,6 +3908,7 @@
    "modalSpanMin": 9.2,
    "assignToMergeMin": 24.9,
    "ledgerRuns": 2,
+   "reconstructedRuns": 0,
    "verified": 274,
    "uncachedPerVerified": 2057,
    "cacheReadPerVerified": 43188,
@@ -3572,13 +3920,15 @@
      "pool": "431",
      "modalMin": 7.6,
      "interrupted": false,
-     "agentMin": 20.4
+     "agentMin": 20.4,
+     "reconstructed": false
     },
     {
      "pool": "432",
      "modalMin": 6.2,
      "interrupted": false,
-     "agentMin": 21.6
+     "agentMin": 21.6,
+     "reconstructed": false
     }
    ]
   },
@@ -3597,32 +3947,36 @@
    "modalUsdPerVerified": null,
    "criticalPathMin": 7.4,
    "modalSpanMin": 10.8,
-   "assignToMergeMin": null,
-   "ledgerRuns": 0,
+   "assignToMergeMin": 22.4,
+   "ledgerRuns": 3,
+   "reconstructedRuns": 3,
    "verified": null,
    "uncachedPerVerified": null,
    "cacheReadPerVerified": null,
    "outputPerVerified": null,
-   "failedCommandPct": null,
-   "minutesPerPool": null,
+   "failedCommandPct": 1.6,
+   "minutesPerPool": 17.9,
    "poolPaths": [
     {
      "pool": "433",
      "modalMin": 7.4,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 21,
+     "reconstructed": true
     },
     {
      "pool": "434",
      "modalMin": 3.1,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 15.3,
+     "reconstructed": true
     },
     {
      "pool": "435",
      "modalMin": 3.6,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 17.5,
+     "reconstructed": true
     }
    ]
   },
@@ -3641,32 +3995,36 @@
    "modalUsdPerVerified": null,
    "criticalPathMin": 7,
    "modalSpanMin": 8,
-   "assignToMergeMin": null,
-   "ledgerRuns": 0,
+   "assignToMergeMin": 23.6,
+   "ledgerRuns": 3,
+   "reconstructedRuns": 3,
    "verified": null,
    "uncachedPerVerified": null,
    "cacheReadPerVerified": null,
    "outputPerVerified": null,
-   "failedCommandPct": null,
-   "minutesPerPool": null,
+   "failedCommandPct": 0.9,
+   "minutesPerPool": 17.9,
    "poolPaths": [
     {
      "pool": "436",
      "modalMin": 3,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 21.2,
+     "reconstructed": true
     },
     {
      "pool": "437",
      "modalMin": null,
      "interrupted": true,
-     "agentMin": null
+     "agentMin": 11.5,
+     "reconstructed": true
     },
     {
      "pool": "438",
      "modalMin": 7,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 21,
+     "reconstructed": true
     }
    ]
   },
@@ -3685,32 +4043,36 @@
    "modalUsdPerVerified": null,
    "criticalPathMin": 3.5,
    "modalSpanMin": 13.1,
-   "assignToMergeMin": null,
-   "ledgerRuns": 0,
+   "assignToMergeMin": 333.7,
+   "ledgerRuns": 3,
+   "reconstructedRuns": 3,
    "verified": null,
    "uncachedPerVerified": null,
    "cacheReadPerVerified": null,
    "outputPerVerified": null,
-   "failedCommandPct": null,
-   "minutesPerPool": null,
+   "failedCommandPct": 2.6,
+   "minutesPerPool": 18,
    "poolPaths": [
     {
      "pool": "439",
      "modalMin": 3.5,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 19,
+     "reconstructed": true
     },
     {
      "pool": "440",
      "modalMin": 3.3,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 12.5,
+     "reconstructed": true
     },
     {
      "pool": "441",
      "modalMin": 3.3,
      "interrupted": false,
-     "agentMin": null
+     "agentMin": 22.4,
+     "reconstructed": true
     }
    ]
   }
@@ -3726,12 +4088,12 @@
   "2026-12-16, 13 trace directories with no meta, so runs that died before starting a sandbox",
   "2026-12-17, 23 jobs in interrupted runs, priced at request from creation to the last traced event, at least 1.1 and at most 1.65 dollars",
   "2026-12-17, billed 9.03 dollars, 34% above the 6.73 the traces explain",
-  "Pools 433 to 441 have Modal traces but no ledger run event, so no tokens or verified results"
+  "Pools 433 to 441 have ledger runs rebuilt after the fact, so their tokens count but they claim no verified results"
  ],
  "runs": [
   {
-   "atMs": 1797559694832,
-   "commit": "2b8c32ff9",
+   "atMs": 1797559814020,
+   "commit": "efca30633",
    "since": "2026-12-11",
    "through": "2026-12-17",
    "windowDays": [
@@ -3760,21 +4122,22 @@
      "sharePct": 5.3
     },
     {
-     "title": "Lower the audit memory request",
-     "basis": "dollars",
-     "perWeek": 0.07,
-     "sharePct": 0.2
-    },
-    {
      "title": "Route pools to the setting with the fewest uncached tokens per verified result",
      "basis": "tokens",
      "perWeek": 879802,
+     "sharePct": 2.7
+    },
+    {
+     "title": "Lower the audit memory request",
+     "basis": "dollars",
+     "perWeek": 0.07,
      "sharePct": 0.2
     }
    ],
    "regressions": [
     "Failed-job share of dollars",
     "Jobs above 90% of their memory",
+    "Uncached tokens per verified result",
     "Output tokens per verified result"
    ],
    "slowestTestsNow": [

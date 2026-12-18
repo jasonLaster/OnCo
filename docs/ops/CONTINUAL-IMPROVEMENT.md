@@ -174,7 +174,11 @@ opportunities (default 3), `--margin` percent for `--check` (default 25), `--bil
   test files, and uncached, cache-read and output tokens per verified result by provider and model, failed agent
   commands and agent minutes per pool. **Per wave:** Modal dollars, failed dollars, the critical path (the slowest
   pool's Modal time, runs end to end), assignment to merge, and the same token figures.
-- **Opportunities** are ranked by the share of the resource they would save (Modal dollars, job hours or tokens)
+- **Tokens per verified result** divide only the runs that recorded verification. Ledger runs rebuilt after the
+  fact (`reconstructed`, such as Pools 433 to 441) count towards token totals, commands and minutes, never towards
+  a ratio, and are counted in `reconstructedRuns`.
+- **Opportunities** are ranked by the share of the resource they would save (Modal dollars, job hours or uncached
+  input tokens)
   over the window, scaled to a week. Each is an upper bound and says what it assumes.
 - **`--check`** compares the mean of the last 3 UTC days with the median of the last 7, over days with a figure, and
   flags a metric only when it is worse by more than the margin and by more than a per-metric minimum (for example

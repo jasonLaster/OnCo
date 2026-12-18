@@ -80,16 +80,17 @@ instead of the process tree. That is backlog item 3.
 
 ## The curves, 11 to 17 December
 
-From `bun run scripts/ops-trends.ts --markdown` at commit `2b8c32ff9`. Interrupted dollars are the floor.
+From `bun run scripts/ops-trends.ts --write` at commit `efca30633`. Interrupted dollars are the floor. Tokens per
+verified result count only runs that recorded verification.
 
 | UTC day | Billed $ | Traced $ | Interrupted $ | Billed ÷ accounted | Jobs | Failed $ | CPU used | Memory used | Jobs >90% memory | Typecheck p90 s | Uncached tokens per verified | Output tokens per verified | Failed commands % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-12-11 | 19.16 | 18.93 | 0 | 1.01 | 414 | 5.34 | 40% | 16% | 0% | 135 | — | — | — |
 | 2026-12-12 | 186.83 | 154.36 | 6.58 | 1.16 | 3136 | 40.68 | 30% | 15% | 0% | 145 | — | — | — |
-| 2026-12-13 | 187.91 | 161.74 | 3.08 | 1.14 | 4862 | 39.78 | 17% | 16% | 0% | 194 | 1741 | 332 | 6 |
+| 2026-12-13 | 187.91 | 161.74 | 3.08 | 1.14 | 4862 | 39.78 | 17% | 16% | 0% | 194 | 1223 | 231 | 6 |
 | 2026-12-14 | 75.84 | 70.74 | 1.5 | 1.05 | 1526 | 16.69 | 20% | 17% | 0% | 238 | 759 | 165 | 4.7 |
 | 2026-12-16 | 8.87 | 8.49 | 0.03 | 1.04 | 707 | 0.64 | 131% | 149% | 45% | 246 | 1911 | 658 | 0.3 |
-| 2026-12-17 | 9.03 | 5.6 | 1.1 | 1.34 | 109 | 4.51 | 104% | 100% | 36% | 238 | — | — | — |
+| 2026-12-17 | 9.03 | 5.6 | 1.1 | 1.34 | 109 | 4.51 | 104% | 100% | 36% | 238 | — | — | 1.7 |
 
 - Used above 100% of requested is the runner's design since 15 December: requests are billing floors and a job
   bursts above them. Before then, jobs used 15 to 40% of what they reserved.
@@ -106,47 +107,53 @@ From `bun run scripts/ops-trends.ts --markdown` at commit `2b8c32ff9`. Interrupt
 | w72 | 2 | 0.126 | 0.011 | 7.7 | 8.2 | 24.5 | 232 | 2052 | 864 | 18.4 |
 | w73 | 2 | 0.079 | 0 | 4 | 10 | 20.2 | 235 | 1640 | 585 | 13.5 |
 | w74 | 2 | 0.159 | 0.041 | 7.6 | 9.2 | 24.9 | 274 | 2057 | 746 | 21 |
-| w75 | 3 | 0.184 | 0.076 | 7.4 | 10.8 | — | — | — | — | — |
-| w76 | 3 | 0.168 | 0.002 | 7 | 8 | — | — | — | — | — |
-| w77 | 3 | 0.188 | 0.07 | 3.5 | 13.1 | — | — | — | — | — |
+| w75 | 3 | 0.184 | 0.076 | 7.4 | 10.8 | 22.4 | — | — | — | 17.9 |
+| w76 | 3 | 0.168 | 0.002 | 7 | 8 | 23.6 | — | — | — | 17.9 |
+| w77 | 3 | 0.188 | 0.07 | 3.5 | 13.1 | 333.7 | — | — | — | 18 |
 
-The critical path is the slowest pool's Modal time with its runs laid end to end. Agent assignment to merge took 15
-to 25 minutes a wave, against 4 to 8 minutes of Modal on the critical path, so wall time is spent mostly in the
+Waves 75 to 77 come from ledger events rebuilt on 18 December (`9f34738d1`): their tokens and minutes count, and
+they claim no verified results. Wave 77's assignment to merge includes three first attempts lost to the
+17 December kernel panics. The critical path is the slowest pool's Modal time with its runs laid end to end.
+Agent assignment to merge took 15 to 25 minutes a wave, against 4 to 8 minutes of Modal on the critical path, so wall time is spent mostly in the
 agents, not the gates.
 
 ## Top five opportunities
 
-Over the trailing three UTC days (15 to 17 December), scaled to a week, ranked by the share of the resource saved.
+Over the trailing three UTC days (15 to 17 December), scaled to a week, ranked by the share of the resource saved
+(Modal dollars, job hours or uncached input tokens).
 
 | # | Opportunity | Saving a week | Share | Evidence |
 | --- | --- | ---: | ---: | --- |
 | 1 | Stop paying for failed jobs | $12.03 | 28.8% of dollars | 77 of 816 jobs exited non-zero, costing $5.15 estimated, $4.18 of it vitest. An upper bound, as it assumes each failure reproduced a known baseline. $3.32 of it is the 15 failed shards of the two full 8-shard runs on 17 December, which the runner has refused since the owner's decision of 18 December |
 | 2 | Close sandboxes when a run is interrupted | $2.64 | 6.3% of dollars | 27 sandboxes in interrupted runs billed at least $1.13. A dead run is reaped only when another run starts on the same machine |
 | 3 | Speed up the five slowest test files | 4.0 job hours | 5.3% of hours | `src/app/nested-anchors.test.ts` (median 1,064 s), `src/lib/reasoning/eval-v4-bias.test.ts` (525 s), `src/app/a11y.test.ts` (278 s), `src/lib/record-sections.test.ts` (256 s) and `src/lib/reasoning/api-export.test.ts` (186 s) |
-| 4 | Lower the audit memory request | $0.07 | 0.2% of dollars | 94 audit jobs request 4 GiB and peak at 1.7 GiB at the 95th percentile, so 3 GiB keeps a fifth in reserve |
-| 5 | Route pools to the setting with fewer uncached tokens per verified result | 879,802 tokens | 0.2% of tokens | Gemini 4 Neon 1,848 per result over 51 runs, against Claude Sonnet 5.5 7,561 over 5 runs. Pools differ, so measure on matched pools first |
+| 4 | Route pools to the setting with fewer uncached tokens per verified result | 879,802 uncached tokens | 2.7% of uncached tokens | Gemini 4 Neon 1,848 per result over 51 runs, against Claude Sonnet 5.5 7,561 over 5 runs. Pools differ, so measure on matched pools first |
+| 5 | Lower the audit memory request | $0.07 | 0.2% of dollars | 94 audit jobs request 4 GiB and peak at 1.7 GiB at the 95th percentile, so 3 GiB keeps a fifth in reserve |
 
-Below the top five, by construction: CPU requests (no gate kind used under 75% of its requested core-seconds) and
+Below the top five: the lineage memory request ($0.04 a week). Not found at all: CPU requests (no gate kind used under 75% of its requested core-seconds) and
 repeated identical commands (none on the same commit with a clean tree in the window).
 
 ## `--check` on 18 December
 
-Three metrics are flagged against their 7-day medians:
+Four metrics are flagged against their 7-day medians:
 
 - **Failed-job share of dollars:** 44% against 25.5%. This is real. It comes from the two full-suite runs on
   17 December.
-- **Output tokens per verified result:** 658 against 332. This is real, or a change of model mix. 16 December's
-  pools ran mostly Gemini 4 Neon. It needs matched pools before anyone calls it a regression.
+- **Uncached and output tokens per verified result:** 1,911 against 1,223, and 658 against 231. 16 December is the
+  only recent day with verified results (17 December's pools were rebuilt without them), so this compares one day's
+  pools, mostly Gemini 4 Neon, with 13 and 14 December's. It needs matched pools before anyone calls it a regression.
 - **Jobs above 90% of their memory request:** 40% against 0%. This is the resize of 15 December, not a cost
   regression. The flag clears once the 7-day window lies wholly after the resize, on 22 December.
 
 ## Where the data is missing
 
-- **Pools 433 to 441 (Waves 75 to 77) have Modal traces but no ledger run event,** so no tokens, verified results,
-  agent minutes or assignment-to-merge times. An earlier search found no record of them in any worktree, any commit or
-  the Convex ledger. On 18 December at 01:46 UTC the hosted deployment's public `ingestQueue:summary` still reported
-  0 ledger events, and its `ops:dashboard` returned empty Modal, token and feedback lists. The curves for those
-  waves stop at Modal.
+- **Pools 433 to 441 (Waves 75 to 77) were missing from the ledger** when this cycle began. `9f34738d1` rebuilt
+  their events from worker sessions, traces and git, without verification. The series counts their tokens, commands
+  and minutes and gives them no tokens-per-verified-result figure. It marks every rebuilt run
+  (`reconstructedRuns`), and the script lists the pools among its gaps.
+- **The hosted Convex deployment, the source of record, holds no operations data yet.** On 18 December at 01:46 UTC
+  its public `ingestQueue:summary` reported 0 ledger events, and `ops:dashboard` returned empty Modal, token and
+  feedback lists. The series reads the local traces, billing and ledger file until the sync reaches it.
 - **Interrupted runs** are priced between a floor and a ceiling, never exactly. On 12 to 14 December that range is
   $6.58 to $26.05, $3.08 to $24.39 and $1.50 to $4.95.
 - **19 trace directories have no `meta.json`** (13 on 16 December): runs that died before starting a sandbox. They
@@ -165,4 +172,4 @@ Three metrics are flagged against their 7-day medians:
 | 2 | Reap a dead run's sandboxes when its process dies, not when the next run starts, for example from a shell `trap` or a watchdog | Interrupted-run dollars | Up to $2.64 a week at the 15 to 17 December rate |
 | 3 | Have the runner sample the sandbox's `/proc/stat` and summed RSS each second, and price jobs from that | Billed over accounted on vitest days | From 1.34 to near 1 |
 | 4 | Measure 8 against 4 vitest workers per 4-core shard for cost and wall time, now that worker memory is known to dominate | Dollars and minutes per shard | Unknown until measured |
-| 5 | Restore ledger run events for ingestion pools (Pool 442 onward) | Pools with token telemetry | Every pool from Wave 78 |
+| 5 | Recover verification counts for the rebuilt Pools 433 to 441 from their merged commits, if the commits hold them | Pools with tokens per verified result | 9 pools of Waves 75 to 77 |

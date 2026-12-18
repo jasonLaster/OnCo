@@ -1,0 +1,382 @@
+{
+  "pmid": "23641039",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    ">30%": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Tamoxifen use": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "No tamoxifen": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Postmenopause": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Premenopause": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Tumour size 6 to 10 mm": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "5 mm or less": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Tumour size over 10 mm": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Margin 5 to 9 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Under 5 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Margin at least 10 mm or no tumour on re-excision": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "High-grade entry cohort": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Low or intermediate grade entry cohort": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Intermediate grade": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Low grade": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "High grade": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Comedo necrosis up to 30%": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "None": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Comedo necrosis above 30%": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Intermediate Van Nuys risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Low Van Nuys risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "≤5 mm": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "6–10 mm": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    ">10 mm": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "<5 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "5–9 mm": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "≥10 mm or no residual tumour": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Low": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Intermediate": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "High": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "1%–30%": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Low DCIS Score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DCIS Score"
+    },
+    "Intermediate DCIS Score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DCIS Score"
+    },
+    "High DCIS Score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DCIS Score"
+    },
+    "Higher DCIS Score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DCIS Score"
+    },
+    "Lower DCIS Score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DCIS Score"
+    },
+    "Higher Recurrence Score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Recurrence Score"
+    },
+    "Lower Recurrence Score": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Recurrence Score"
+    },
+    "Higher proliferation gene expression": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Proliferation gene expression"
+    },
+    "Lower proliferation gene expression": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Proliferation gene expression"
+    }
+  },
+  "endpoints": {
+    "Ipsilateral breast event by DCIS Score adjusted for tamoxifen use": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by DCIS Score without adjustment": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Invasive ipsilateral breast event by DCIS Score without adjustment": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by DCIS Score adjusted for tumour size and menopause": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by Recurrence Score in hormone receptor-positive DCIS, adjusted for tamoxifen use": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Tamoxifen use versus no tamoxifen, adjusted for DCIS Score": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Tamoxifen use versus no tamoxifen, adjusted for Recurrence Score in hormone receptor-positive disease": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, 10-year increase in age, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Postmenopause versus premenopause, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, 5-mm increase in tumour size, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Tumour size 6 to 10 mm versus 5 mm or less, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Tumour size over 10 mm versus 5 mm or less, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Tamoxifen use versus no tamoxifen, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Margin 5 to 9 mm versus under 5 mm, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Margin at least 10 mm or no tumour on re-excision versus under 5 mm, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, High-grade entry cohort versus low or intermediate grade entry cohort, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Intermediate grade versus low grade, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, High grade versus low grade, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Comedo necrosis up to 30% versus none, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Comedo necrosis above 30% versus none, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Intermediate Van Nuys risk versus low van nuys risk, unadjusted": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Postmenopause versus premenopause, adjusted for size": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, 5-mm increase in tumour size, adjusted for menopause": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, Postmenopause versus premenopause, adjusted for size and DCIS Score": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event, 5-mm increase in tumour size, adjusted for menopause and DCIS Score": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by tumour size categories": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by margin categories": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by central grade": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by comedo necrosis extent": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "DCIS-only ipsilateral event": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Invasive ipsilateral breast event": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by DCIS Score group": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Invasive ipsilateral breast event by DCIS Score group": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event in the parent entry cohort": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Contralateral breast cancer by DCIS Score": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "In contrast with the DCIS Score, the Recurrence Score was not statistically significantly associated with developing an IBE (Supplementary Figure 4, available online). No statistically significant association was seen for developing a contralateral breast cancer for either the DCIS Score or the Recurrence Score (Supplementary Figure 5, available online)."
+    },
+    "Contralateral breast cancer by Recurrence Score": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "In contrast with the DCIS Score, the Recurrence Score was not statistically significantly associated with developing an IBE (Supplementary Figure 4, available online). No statistically significant association was seen for developing a contralateral breast cancer for either the DCIS Score or the Recurrence Score (Supplementary Figure 5, available online)."
+    },
+    "Ipsilateral breast event and DCIS Score according to tamoxifen use": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by proliferation gene expression": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Invasive ipsilateral breast event by proliferation gene expression": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    },
+    "Ipsilateral breast event by grade at local and central review": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary objective was to determine whether the continuous DCIS Score was statistically significantly associated with the risk of an IBE (defined as local recurrence of DCIS or invasive carcinoma in the ipsilateral breast) using a Cox proportional hazards regression model."
+    }
+  }
+}

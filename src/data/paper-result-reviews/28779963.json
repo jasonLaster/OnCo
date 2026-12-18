@@ -1,0 +1,67 @@
+{
+  "pmid": "28779963",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Partial-breast radiotherapy": {
+      "decision": "arm",
+      "arm": "partial-breast radiotherapy",
+      "record": "article",
+      "evidence": "Women were randomly assigned (in a 1:1:1 ratio) to receive conventional whole-breast radiotherapy or one of the two experimental schedules (reduced-dose or partial-breast radiotherapy)."
+    },
+    "Reduced-dose radiotherapy": {
+      "decision": "arm",
+      "arm": "reduced-dose",
+      "record": "article",
+      "evidence": "Women were randomly assigned (in a 1:1:1 ratio) to receive conventional whole-breast radiotherapy or one of the two experimental schedules (reduced-dose or partial-breast radiotherapy)."
+    },
+    "Whole-breast radiotherapy": {
+      "decision": "arm",
+      "arm": "conventional whole-breast radiotherapy",
+      "record": "article",
+      "evidence": "Women were randomly assigned (in a 1:1:1 ratio) to receive conventional whole-breast radiotherapy or one of the two experimental schedules (reduced-dose or partial-breast radiotherapy)."
+    }
+  },
+  "endpoints": {
+    "Local-regional relapse": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Local-regional relapse"
+    },
+    "Distant relapse": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Distant relapse"
+    },
+    "Any breast-cancer-related event": {
+      "decision": "none"
+    },
+    "Invasive contralateral breast primary cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "32 (2%) of 2016 patients developed invasive contralateral breast primary cancers: ten (1%) of 674 in the whole-breast group, 11 (2%) of 673 in the reduced-dose group, and 11 (2%) of 669 in the partial-breast group (table 3)."
+    },
+    "Worst clinician-assessed normal-tissue effect, moderate or marked": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Worst normal-tissue effects"
+    },
+    "Any moderate or marked clinician-assessed effect": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Worst normal-tissue effects"
+    },
+    "Clinician-assessed breast shrinkage": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Breast shrinkage"
+    },
+    "Clinician-assessed breast oedema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Breast oedema"
+    },
+    "Mild or marked change in breast appearance on photographs": {
+      "decision": "none"
+    }
+  }
+}

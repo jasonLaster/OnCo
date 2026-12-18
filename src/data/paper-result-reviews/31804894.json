@@ -1,0 +1,30 @@
+{
+  "pmid": "31804894",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Capecitabine": {
+      "decision": "arm",
+      "arm": "capecitabine",
+      "record": "article",
+      "evidence": "Eight hundred seventy-six patients were randomly assigned to capecitabine (n = 448) or observation (n = 428)."
+    },
+    "Observation": {
+      "decision": "arm",
+      "arm": "observation",
+      "record": "article",
+      "evidence": "Eight hundred seventy-six patients were randomly assigned to capecitabine (n = 448) or observation (n = 428)."
+    }
+  },
+  "endpoints": {
+    "Hand and foot syndrome, grade 3 (CTCAE v3.0)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hand and foot syndrome"
+    },
+    "Completed all 8 planned cycles of capecitabine": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Of patients who were assigned to capecitabine, 75.2% (n = 337) completed 8 cycles of treatment."
+    }
+  }
+}

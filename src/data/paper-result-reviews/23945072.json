@@ -1,0 +1,81 @@
+{
+  "pmid": "23945072",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Lipegfilgrastim": {
+      "decision": "arm",
+      "arm": "lipegfilgrastim",
+      "record": "article",
+      "evidence": "Methods Patients with high-risk stage II, III, or IV breast cancer and an absolute neutrophil count ≥1.5 × 109 cells/L were randomized to a single 6-mg subcutaneous injection of lipegfilgrastim (n = 101) or pegfilgrastim (n = 101) on day 2 of each 21-day chemotherapy cycle (4 cycles maximum)."
+    },
+    "Pegfilgrastim": {
+      "decision": "arm",
+      "arm": "pegfilgrastim",
+      "record": "article",
+      "evidence": "Methods Patients with high-risk stage II, III, or IV breast cancer and an absolute neutrophil count ≥1.5 × 109 cells/L were randomized to a single 6-mg subcutaneous injection of lipegfilgrastim (n = 101) or pegfilgrastim (n = 101) on day 2 of each 21-day chemotherapy cycle (4 cycles maximum)."
+    }
+  },
+  "endpoints": {
+    "Duration of severe neutropenia in the first cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the PP population, the mean (±SD) duration of severe neutropenia, the primary efficacy endpoint, was comparable in both treatment groups: 0.8 ± 0.9 days in the active control pegfilgrastim group and 0.7 ± 0.9 days in the lipegfilgrastim group (Table 2). As a result, the study met its primary endpoint and lipegfilgrastim was noninferior to pegfilgrastim, with a 95% two-sided CI of −0.498%, 0.062% days (p = 0.1260)."
+    },
+    "Grade 4 neutropenia during the first cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Incidence of severe neutropenia in cycles 1 to 4"
+    },
+    "Grade 4 neutropenia during the second cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Incidence of severe neutropenia in cycles 1 to 4"
+    },
+    "Grade 4 neutropenia during the third cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Incidence of severe neutropenia in cycles 1 to 4"
+    },
+    "Grade 4 neutropenia during the fourth cycle": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Incidence of severe neutropenia in cycles 1 to 4"
+    },
+    "Grade 4 neutropenia during the full course": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Incidence of severe neutropenia in cycles 1 to 4"
+    },
+    "Febrile neutropenia under the strict protocol definition": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the PP population, three patients (3.2%) who received pegfilgrastim and none who received lipegfilgrastim developed FN (according to the strict definition) during cycle 1."
+    },
+    "Very severe neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of very severe neutropenia over all cycles in the PP population was low in both groups (11.7% of pegfilgrastim patients and 6.4% of lipegfilgrastim patients; p = 0.2066)."
+    },
+    "Serious drug-related event": {
+      "decision": "none"
+    },
+    "Severe adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Severe TEAE"
+    },
+    "Severe drug-related event": {
+      "decision": "none"
+    },
+    "Discontinuation due to a drug-related event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinued due to TEADR"
+    },
+    "Death during the study": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Death"
+    }
+  }
+}

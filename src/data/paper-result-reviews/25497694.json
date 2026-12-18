@@ -1,0 +1,78 @@
+{
+  "pmid": "25497694",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "arm": "matching placebo",
+      "record": "article",
+      "evidence": "In the IBIS-I randomised controlled trial, premenopausal and postmenopausal women 35–70 years of age deemed to be at an increased risk of developing breast cancer were randomly assigned (1:1) to receive oral tamoxifen 20 mg daily or matching placebo for 5 years."
+    },
+    "Tamoxifen": {
+      "decision": "arm",
+      "arm": "oral tamoxifen",
+      "record": "article",
+      "evidence": "In the IBIS-I randomised controlled trial, premenopausal and postmenopausal women 35–70 years of age deemed to be at an increased risk of developing breast cancer were randomly assigned (1:1) to receive oral tamoxifen 20 mg daily or matching placebo for 5 years."
+    }
+  },
+  "endpoints": {
+    "First breast cancer diagnosis including ductal carcinoma in situ": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The primary endpoint was the occurrence of breast cancer (invasive breast cancer and ductal carcinoma in situ), analysed by intention to treat."
+    },
+    "Breast cancer diagnosed during follow-up": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The primary endpoint was the occurrence of breast cancer (invasive breast cancer and ductal carcinoma in situ), analysed by intention to treat."
+    },
+    "Estimated cumulative incidence of breast cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The primary endpoint was the occurrence of breast cancer (invasive breast cancer and ductal carcinoma in situ), analysed by intention to treat."
+    },
+    "Prevention of one breast cancer": {
+      "decision": "none"
+    },
+    "Ductal carcinoma in situ incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The primary endpoint was the occurrence of breast cancer (invasive breast cancer and ductal carcinoma in situ), analysed by intention to treat."
+    },
+    "Invasive breast cancer incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The primary endpoint was the occurrence of breast cancer (invasive breast cancer and ductal carcinoma in situ), analysed by intention to treat."
+    },
+    "Invasive oestrogen receptor-positive breast cancer incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The greatest reduction in risk was seen in invasive oestrogen receptor-positive breast cancer (HR 0.66 [95% CI 0.54-0.81], p<0.0001) and ductal carcinoma in situ (0.65 [0.43-1.00], p=0.05), but no effect was noted for invasive oestrogen receptor-negative breast cancer (HR 1.05 [95% CI 0.71-1.57], p=0.8)."
+    },
+    "Invasive oestrogen receptor-negative breast cancer incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The greatest reduction in risk was seen in invasive oestrogen receptor-positive breast cancer (HR 0.66 [95% CI 0.54-0.81], p<0.0001) and ductal carcinoma in situ (0.65 [0.43-1.00], p=0.05), but no effect was noted for invasive oestrogen receptor-negative breast cancer (HR 1.05 [95% CI 0.71-1.57], p=0.8)."
+    },
+    "Invasive oestrogen receptor-positive cancer incidence by menopausal hormone therapy use": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The greatest reduction in risk was seen in invasive oestrogen receptor-positive breast cancer (HR 0.66 [95% CI 0.54-0.81], p<0.0001) and ductal carcinoma in situ (0.65 [0.43-1.00], p=0.05), but no effect was noted for invasive oestrogen receptor-negative breast cancer (HR 1.05 [95% CI 0.71-1.57], p=0.8)."
+    },
+    "Endometrial cancer during active treatment": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "No new late toxicity has been identified, although the early excess of endometrial cancer in the tamoxifen group has translated into an increased number of deaths, which, although not significant in our study, has been reported in adjuvant trials of tamoxifen and therefore is important in making the decision to use the drug."
+    },
+    "Deep vein thrombosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "At last data cutoff (May, 2014), there was a significantly higher incidence of deep vein thrombosis in women receiving tamoxifen than those receiving placebo (50 [1·4%] of 3579 women receiving tamoxifen vs 29 [0·8%] of 3575 women receiving placebo; OR 1·73 [95% CI 1·07–2·85], p=0·02; appendix p 3)."
+    },
+    "Major cardiovascular events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "No significant differences between treatment groups were recorded for major cardiovascular events (13 [<1%] of 3579 women in the tamoxifen group vs 17 [<1%] of 3575 women in the placebo group; OR 0·76 [95% CI 0·34–1·67], p=0·46) or cerebrovascular accidents (30 [1%] tamoxifen vs 28 [1%] placebo; 1·07 [0·62–1·86], p=0·80)."
+    }
+  }
+}

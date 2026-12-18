@@ -1,0 +1,34 @@
+{
+  "pmid": "34023129",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Control arms": {
+      "decision": "not-an-arm",
+      "note": "The comparison pools multiple studies."
+    },
+    "PARP inhibitor arms": {
+      "decision": "not-an-arm",
+      "note": "The comparison pools multiple studies."
+    }
+  },
+  "endpoints": {
+    "Pneumonitis events (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Compared with control arms, PARPis showed a significant increase in the risk of pneumonitis events (Peto OR 2.68 [95% CI 1.31-5.47], p = 0.007) with no heterogeneity (I 2 = 0%, χ 2 p = 0.70)."
+    },
+    "Pneumonitis (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of pneumonitis across treatment arms was 0.79% (28/3551)."
+    },
+    "Death among reported PARP inhibitor pneumonitis cases": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the FAERS database, we identified 84 cases of PARPi-pneumonitis with a fatality rate of 16% (13/79)."
+    },
+    "Time to pneumonitis onset": {
+      "decision": "none"
+    }
+  }
+}

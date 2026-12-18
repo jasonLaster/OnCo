@@ -96,6 +96,26 @@
       "decision": "unsure",
       "note": "The source table prints a negative sign before 5.26 for the lower group. The exact comparison behind the result label needs clarification.",
       "evidence": "|  Baseline dNLR (>5.26 vs. ≤-5.26) | 0.18 (0.05, 0.65) | 0.009 |"
+    },
+    "platelet-to-lymphocyte ratio above 140.24": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Platelet-to-lymphocyte ratio"
+    },
+    "platelet-to-lymphocyte ratio at or below 140.24": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Platelet-to-lymphocyte ratio"
+    },
+    "systemic inflammation response index above 2.03": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Systemic inflammation response index"
+    },
+    "systemic inflammation response index at or below 2.03": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Systemic inflammation response index"
     }
   },
   "endpoints": {
@@ -122,6 +142,12 @@
     "Cycles of neoadjuvant chemoimmunotherapy": {
       "decision": "none",
       "evidence": "|  Doses of nCIT (2~4/5~6/7~9) | 39 (34.8)/30 (26.8)/43 (38.4) |"
+    },
+    "Failure to achieve pathological complete response": {
+      "decision": "none"
+    },
+    "Disease progression during follow-up": {
+      "decision": "none"
     }
   }
 }

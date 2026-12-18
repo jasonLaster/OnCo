@@ -1,0 +1,53 @@
+{
+  "pmid": "41369677",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Placebo plus trastuzumab and pertuzumab": {
+      "decision": "arm",
+      "arm": "placebo",
+      "record": "article",
+      "evidence": "Patients were randomly assigned 1:1 to receive either tucatinib 300 mg or placebo twice daily, in combination with either trastuzumab (6 mg/kg intravenous [IV] or 600 mg subcutaneous [SC]) and pertuzumab (420 mg IV) or a SC fixed-dose combination of trastuzumab (600 mg), pertuzumab (600 mg), and hyaluronidase (20,000 units) administered once every 21 days."
+    },
+    "Tucatinib plus trastuzumab and pertuzumab": {
+      "decision": "arm",
+      "arm": "tucatinib",
+      "record": "article",
+      "evidence": "Patients were randomly assigned 1:1 to receive either tucatinib 300 mg or placebo twice daily, in combination with either trastuzumab (6 mg/kg intravenous [IV] or 600 mg subcutaneous [SC]) and pertuzumab (420 mg IV) or a SC fixed-dose combination of trastuzumab (600 mg), pertuzumab (600 mg), and hyaluronidase (20,000 units) administered once every 21 days."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher diarrhea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea"
+    },
+    "Grade 3 or higher ALT elevation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "ALT increased"
+    },
+    "Grade 3 or higher AST elevation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "AST increased"
+    },
+    "Discontinuation of any study treatment due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TEAEs leading to any study treatment discontinuation occurred in 45 (13.8%) and 15 (4.6%) patients in the tucatinib and control arms, respectively (Appendix Table A3)."
+    },
+    "Tucatinib or placebo discontinuation due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "In the tucatinib arm, 13.5% discontinued tucatinib because of TEAEs."
+    },
+    "Tucatinib or placebo discontinuation due to hepatic adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "The median time to onset was 34.5 days, and the median time to resolution was 25.0 days; patients with tucatinib discontinuation/dose hold/reduction due to hepatic events were 25 (7.7%; 4.0% [n = 13] elevated ALT)/63 (19.3%)/53 (16.3%), respectively."
+    },
+    "CNS progression-free survival": {
+      "decision": "none"
+    }
+  }
+}

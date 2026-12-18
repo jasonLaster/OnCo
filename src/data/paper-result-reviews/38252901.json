@@ -1,0 +1,51 @@
+{
+  "pmid": "38252901",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Palbociclib plus letrozole": {
+      "decision": "arm",
+      "arm": "palbociclib plus letrozole",
+      "record": "article",
+      "evidence": "Postmenopausal women (N = 666) with ER+/HER2- ABC without previous systemic therapy for ABC were randomly assigned 2:1 to palbociclib plus letrozole or placebo plus letrozole."
+    },
+    "Placebo plus letrozole": {
+      "decision": "arm",
+      "arm": "placebo plus letrozole",
+      "record": "article",
+      "evidence": "Postmenopausal women (N = 666) with ER+/HER2- ABC without previous systemic therapy for ABC were randomly assigned 2:1 to palbociclib plus letrozole or placebo plus letrozole."
+    }
+  },
+  "endpoints": {
+    "Study treatment discontinuation for any reason": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "A total of 399 (89.9%) patients in the palbociclib plus letrozole arm and 217 (97.7%) in the placebo plus letrozole arm discontinued treatment (Data Supplement, Table S1). Of these, 322 (80.7%) and 190 (87.6%) received ≥1 poststudy systemic therapy, respectively. Of the 399 and 217 patients who discontinued treatment, 262 (65.7%) and 161 (74.2%) patients in the palbociclib plus letrozole and placebo plus letrozole arms received ET and 221 (55.4%) and 134 (61.8%) patients received chemotherapy, respectively."
+    },
+    "Subsequent endocrine therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "A total of 399 (89.9%) patients in the palbociclib plus letrozole arm and 217 (97.7%) in the placebo plus letrozole arm discontinued treatment (Data Supplement, Table S1). Of these, 322 (80.7%) and 190 (87.6%) received ≥1 poststudy systemic therapy, respectively. Of the 399 and 217 patients who discontinued treatment, 262 (65.7%) and 161 (74.2%) patients in the palbociclib plus letrozole and placebo plus letrozole arms received ET and 221 (55.4%) and 134 (61.8%) patients received chemotherapy, respectively."
+    },
+    "Subsequent chemotherapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "A total of 399 (89.9%) patients in the palbociclib plus letrozole arm and 217 (97.7%) in the placebo plus letrozole arm discontinued treatment (Data Supplement, Table S1). Of these, 322 (80.7%) and 190 (87.6%) received ≥1 poststudy systemic therapy, respectively. Of the 399 and 217 patients who discontinued treatment, 262 (65.7%) and 161 (74.2%) patients in the palbociclib plus letrozole and placebo plus letrozole arms received ET and 221 (55.4%) and 134 (61.8%) patients received chemotherapy, respectively."
+    },
+    "Subsequent CDK4/6 inhibitor therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Forty-seven (11.8%) and 58 (26.7%) patients received a CDK4/6 inhibitor(s) poststudy, respectively; of these, the majority received palbociclib (74.5% in the palbociclib plus letrozole arm and 89.7% in the placebo plus letrozole arm)."
+    },
+    "Time to first subsequent chemotherapy": {
+      "decision": "none"
+    },
+    "Time to first subsequent chemotherapy, deaths censored": {
+      "decision": "none"
+    },
+    "Neutropenia, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia was the most frequent adverse event with palbociclib plus letrozole (82.2% v 6.3% with placebo plus letrozole)."
+    }
+  }
+}

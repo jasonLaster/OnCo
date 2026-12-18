@@ -1,0 +1,54 @@
+{
+  "pmid": "41320342",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Nonsteroidal aromatase inhibitor alone": {
+      "decision": "arm",
+      "arm": "NSAI alone",
+      "record": "article",
+      "evidence": "Patients were randomized 1 : 1 to ribociclib 400 mg/day (3 weeks on/1 week off for 3 years) + NSAI (letrozole 2.5 mg/day or anastrozole 1 mg/day for 5 years) or NSAI alone."
+    },
+    "Ribociclib plus a nonsteroidal aromatase inhibitor": {
+      "decision": "arm",
+      "arm": "ribociclib",
+      "record": "article",
+      "evidence": "Patients were randomized 1 : 1 to ribociclib 400 mg/day (3 weeks on/1 week off for 3 years) + NSAI (letrozole 2.5 mg/day or anastrozole 1 mg/day for 5 years) or NSAI alone."
+    }
+  },
+  "endpoints": {
+    "Completed five years of aromatase inhibitor treatment": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "In the ribociclib + NSAI arm, 36.5% of patients completed 5 years of NSAI treatment versus 34.4% in the NSAI-alone arm, and 27.1% had NSAI treatment ongoing versus 23.7% in the NSAI-alone arm."
+    },
+    "Ongoing aromatase inhibitor treatment": {
+      "decision": "none"
+    },
+    "Discontinuation of aromatase inhibitor treatment": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "The percentage of patients who discontinued NSAI treatment was similar across arms (ribociclib + NSAI, 35.5%; NSAI alone, 37.6%)."
+    },
+    "Censored for loss to follow-up or consent withdrawal in the invasive disease-free survival analysis": {
+      "decision": "none"
+    },
+    "Withdrawal of consent at randomisation in the invasive disease-free survival analysis": {
+      "decision": "none"
+    },
+    "Death related to breast cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "Deaths related to breast cancer occurred in 101 patients (4.0%) in the ribociclib + NSAI arm and 133 (5.4%) in the NSAI-alone arm (Supplementary Table S5, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+    },
+    "Second primary malignancy": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "The proportion of patients who developed secondary primary malignancies was similar between the two arms [ribociclib + NSAI: 67 patients (2.7%); NSAI alone: 74 (3.0%)]."
+    },
+    "New deaths from adverse events since the prior analysis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "With 12.9 months of additional follow-up, five new deaths due to AEs occurred since the prior 4-year analysis. These deaths were not considered related to study treatment and occurred in three patients in the ribociclib + NSAI arm (brain hemorrhage, myocardial infarction, gastric adenocarcinoma) and two in the NSAI-alone arm (rectal adenocarcinoma, aortic aneurysm rupture)."
+    }
+  }
+}

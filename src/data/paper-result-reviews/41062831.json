@@ -13,6 +13,33 @@
       "record": "article",
       "arm": "T-DXd",
       "evidence": "Patients were randomly assigned in a 2:1 ratio to receive T-DXd or TPC"
+    },
+    "Chemotherapy of physician’s choice": {
+      "decision": "same-as",
+      "sameAs": "Physician's choice of chemotherapy",
+      "evidence": "In DESTINY-Breast04 ( NCT03734029 ), trastuzumab deruxtecan (T-DXd) significantly improved overall survival (OS) and progression-free survival compared with treatment of physician's choice of chemotherapy (TPC) for patients with human epidermal growth factor receptor 2-low (HER2-low) (immunohistochemistry (IHC) 1+ or IHC 2+/in situ hybridization-negative) metastatic breast cancer."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher drug-related neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥3 drug-related TEAEs in the T-DXd arm were neutropenia (14.6%), anemia (10.8%), fatigue (9.7%) and leukopenia (7.0%), compared with neutropenia (42.4%), leukopenia (19.2%) and increased transaminases (13.4%) in the TPC arm."
+    },
+    "Grade 3 or higher drug-related leukopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥3 drug-related TEAEs in the T-DXd arm were neutropenia (14.6%), anemia (10.8%), fatigue (9.7%) and leukopenia (7.0%), compared with neutropenia (42.4%), leukopenia (19.2%) and increased transaminases (13.4%) in the TPC arm."
+    },
+    "Adjudicated drug-related interstitial lung disease or pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adjudicated drug-related ILD and/or pneumonitis was observed in 45 patients (12.1%) in the T-DXd arm; median time to onset of ILD was 129 days (range 26–710)."
+    },
+    "Grade 5 adjudicated drug-related interstitial lung disease or pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adjudicated drug-related ILD and/or pneumonitis was observed in 45 patients (12.1%) in the T-DXd arm; median time to onset of ILD was 129 days (range 26–710)."
     }
   }
 }

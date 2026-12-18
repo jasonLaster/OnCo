@@ -1,0 +1,96 @@
+{
+  "pmid": "38568692",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {},
+  "endpoints": {
+    "Time to next treatment": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "Time to next treatment was computed from TTC initiation to the beginning of the subsequent line, with ongoing treatment and deaths being censored."
+    },
+    "Tumour response data unavailable": {
+      "decision": "none"
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Progressive disease": {
+      "decision": "none"
+    },
+    "Intracranial response data unavailable": {
+      "decision": "none"
+    },
+    "Intracranial complete response": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "The intracranial ORR was 20.0% (3 of 15 patients) with 2 complete responses, whereas the DCR was 66.7% (10 of 15 patients)."
+    },
+    "Intracranial partial response": {
+      "decision": "none"
+    },
+    "Intracranial stable disease": {
+      "decision": "none"
+    },
+    "Intracranial progressive disease": {
+      "decision": "none"
+    },
+    "Intracranial overall response rate": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The intracranial ORR was 20.0% (3 of 15 patients) with 2 complete responses, whereas the DCR was 66.7% (10 of 15 patients)."
+    },
+    "Intracranial disease control rate": {
+      "decision": "canonical",
+      "canonical": "dcr",
+      "evidence": "The intracranial ORR was 20.0% (3 of 15 patients) with 2 complete responses, whereas the DCR was 66.7% (10 of 15 patients)."
+    },
+    "Stopped the triplet due to toxic effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "With a median follow-up of 11.6 (95% CI, 10.5-13.4) months, 76 patients (75.2%) stopped TTC due to disease progression and 25 (24.8%) due to toxic effects."
+    },
+    "Stopped the triplet due to disease progression": {
+      "decision": "none"
+    },
+    "Brain metastases documented as a site of progression": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Two patients without known brain metastases had brain metastases documented as a site of progression during TTC treatment."
+    },
+    "Stopped trastuzumab deruxtecan for progression": {
+      "decision": "none"
+    },
+    "Stopped trastuzumab deruxtecan for toxic effects": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Stopped trastuzumab-deruxtecan treatment for toxic effects (n = 18)"
+    },
+    "Reason for stopping trastuzumab deruxtecan unknown": {
+      "decision": "none"
+    },
+    "Triplet immediately followed trastuzumab deruxtecan": {
+      "decision": "none"
+    },
+    "Known brain metastases": {
+      "decision": "none"
+    },
+    "No known brain metastases": {
+      "decision": "none"
+    },
+    "Stable brain metastases after local treatment": {
+      "decision": "none"
+    },
+    "Progressive brain metastases after local treatment": {
+      "decision": "none"
+    },
+    "Stable brain metastases without prior local treatment": {
+      "decision": "none"
+    },
+    "Progressive brain metastases without prior local treatment": {
+      "decision": "none"
+    }
+  }
+}

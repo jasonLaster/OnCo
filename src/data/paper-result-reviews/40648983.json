@@ -1,0 +1,43 @@
+{
+  "pmid": "40648983",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {},
+  "endpoints": {
+    "Total operative time": {
+      "decision": "none"
+    },
+    "Hospital stay": {
+      "decision": "none"
+    },
+    "Receipt of neoadjuvant chemotherapy": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy (%)"
+    },
+    "Receipt of adjuvant chemotherapy": {
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy (%)"
+    },
+    "Any postoperative complication": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Complication"
+    },
+    "Skin necrosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin necrosis"
+    },
+    "Capsular contracture": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Capsule contraction"
+    },
+    "Infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection"
+    }
+  }
+}

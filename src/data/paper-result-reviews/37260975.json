@@ -1,0 +1,32 @@
+{
+  "pmid": "37260975",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Residual axillary node-positive (ypN+)": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Residual node-negative (ypN0)": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Residual node-positive": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Residual node-negative": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    }
+  },
+  "endpoints": {
+    "Capecitabine discontinuation because of toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Overall, among the 270 patients, 28 (10.4%) discontinued capecitabine treatment because of toxicity."
+    },
+    "Radiotherapy given before capecitabine (sequential) rather than concomitantly": {
+      "decision": "none"
+    }
+  }
+}

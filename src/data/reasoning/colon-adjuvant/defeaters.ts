@@ -8,6 +8,9 @@ import type { Defeater } from "@/lib/reasoning/argument";
 const ON = "2026-12-11";
 
 export const defeaters: Defeater[] = [
+  { id: "achieve-psn-3y-context", kind: "undercutting", status: "residual",
+    target: { claim: "colon-achieve-neuropathy", result: "achieve-psn-3y" }, basis: { result: "achieve-psn-3y" },
+    statement: "A secondary outcome in an open-label trial. Duration was randomized, while physicians chose the regimen." },
   {
     id: "colon-achieve-assessment", target: { claim: "colon-achieve-neuropathy" }, kind: "undermining", status: "residual",
     statement: "Patients and clinicians knew the assigned duration. The abstract does not give the numbers assessed for persistent sensory symptoms, so it is unclear how missing assessments affected the rates.",

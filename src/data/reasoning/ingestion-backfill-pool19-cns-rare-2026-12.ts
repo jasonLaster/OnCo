@@ -62,7 +62,7 @@ const prognostic: Reading = {
   limitation: "This association cannot establish who benefits more from treatment.",
 };
 const uncertain: Reading = {
-  ...prognostic, applicability: { ...prognostic.applicability, imprecise: "The interval includes no difference." },
+  ...prognostic, limitation: "The interval includes no difference. " + prognostic.limitation,
 };
 
 const brain = slice([
@@ -167,6 +167,10 @@ const chemotherapy: Contrast = {
 };
 const kaart = report(kaposi, "kaart", hivStarting, chemotherapy);
 const kaartT1 = report(kaposi, "kaart", { ...hivStarting, ...hivT1 }, chemotherapy);
+const riskFactors: Reading = {
+  inference: "prognostic-association",
+  limitation: "These associations may reflect differences in disease severity or other baseline factors. They cannot establish who benefits more from treatment.",
+};
 const risk = report(kaposi, "kaart", hivStarting, {
   intervention: [], comparatorKind: "none", regimen: "Baseline risk factors across the KAART treatment groups",
 });
@@ -196,14 +200,14 @@ kaart("liver", ae, "In KAART, grade 3 liver toxicity affected 4 of 53 patients a
 kaart("pneumonia", ae, "In KAART, grade 3 pneumonia affected 6 of 53 patients assigned added chemotherapy and 2 of 59 assigned antiretroviral therapy alone.");
 kaart("iris", ae, "In KAART, grade 5 Kaposi sarcoma immune reconstitution inflammatory syndrome affected 6 of 53 patients assigned added chemotherapy and 4 of 59 assigned antiretroviral therapy alone.");
 
-risk("systemic-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with systemic illness was 2 (P = 0.08).", prognostic);
-risk("systemic-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with systemic illness was 2.4 (P = 0.02).", prognostic);
-risk("immune-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with a baseline CD4 count below 150 cells per microlitre was 1.6 (P = 0.24).", prognostic);
-risk("immune-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with a baseline CD4 count below 150 cells per microlitre was 1.9 (P = 0.1).", prognostic);
-risk("lower-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with a baseline CD4 count below 100 cells per microlitre was 2.74 (P < 0.01).", prognostic);
-risk("lower-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with a baseline CD4 count below 100 cells per microlitre was 2.6 (P < 0.01).", prognostic);
-risk("sex-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with female sex was 2.6 (P = 0.04).", prognostic);
-risk("sex-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with female sex was 2.6 (P = 0.02).", prognostic);
+risk("systemic-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with systemic illness was 2 (P = 0.08).", riskFactors);
+risk("systemic-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with systemic illness was 2.4 (P = 0.02).", riskFactors);
+risk("immune-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with a baseline CD4 count below 150 cells per microlitre was 1.6 (P = 0.24).", riskFactors);
+risk("immune-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with a baseline CD4 count below 150 cells per microlitre was 1.9 (P = 0.1).", riskFactors);
+risk("lower-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with a baseline CD4 count below 100 cells per microlitre was 2.74 (P < 0.01).", riskFactors);
+risk("lower-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with a baseline CD4 count below 100 cells per microlitre was 2.6 (P < 0.01).", riskFactors);
+risk("sex-adjusted", os, "In KAART, the adjusted hazard ratio for death associated with female sex was 2.6 (P = 0.04).", riskFactors);
+risk("sex-unadjusted", os, "In KAART, the unadjusted hazard ratio for death associated with female sex was 2.6 (P = 0.02).", riskFactors);
 
 export const pool19CnsRareBackfill: Record<string, SliceAddition> = {
   "glioblastoma-mgmt": brain,

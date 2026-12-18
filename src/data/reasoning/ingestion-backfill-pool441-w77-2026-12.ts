@@ -418,7 +418,7 @@ export const pool441 = definePool({
   rules: {
     applicability(r, { limit }) {
       const notes: Record<string, string> = {};
-      if (r.groupBasis !== "single-group") notes.confounded = limit;
+      if (r.groupBasis !== "single-group" && r.groupBasis !== "measured-characteristic") notes.confounded = limit;
       if (intervalSpansOne(r)) notes.imprecise = limit;
       return notes;
     },

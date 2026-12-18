@@ -227,8 +227,8 @@ const exploratory = {
 };
 const strata: (Line & { result: string })[] = [
   { result: "ft25-impower-os-below", direction: "supports", inference: "randomized-subgroup", applicability: exploratory },
-  { result: "ft25-impower-os-positive", direction: "supports", inference: "randomized-subgroup", applicability: { ...exploratory, imprecise } },
-  { result: "ft25-impower-os-high", direction: "supports", inference: "randomized-subgroup", applicability: { ...exploratory, imprecise },
+  { result: "ft25-impower-os-positive", direction: "supports", inference: "randomized-subgroup", applicability: exploratory },
+  { result: "ft25-impower-os-high", direction: "supports", inference: "randomized-subgroup", applicability: exploratory,
     overlapNote: "The 5% group lies within the 1% group and provides no independent confirmation." },
 ];
 for (const { result } of strata) {

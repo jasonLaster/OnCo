@@ -27,7 +27,7 @@ function report(data: SliceAddition, situation: Situation, comparison: Compariso
     data.claims.push({
       id, kind, situation, intervention, comparator, regimen, assay, statement, outcome: { endpoint },
       evidence: results.map((result, i) => ({
-        result, direction: "supports", inference, applicability,
+        result, direction: "supports", inference, applicability: applicability.imprecise && !result.endsWith("-hr") ? {} : applicability,
         ...(i > 0 && { overlapNote: "These figures describe the same study and do not provide independent confirmation." }),
       })),
     });

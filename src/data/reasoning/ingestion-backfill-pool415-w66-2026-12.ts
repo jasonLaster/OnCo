@@ -142,12 +142,8 @@ export const pool415 = definePool({
     },
     kind: r => (r.endpointType === "safety" ? "safety" : "effect"),
     inference: r => (r.endpointType === "safety" ? "rate-description" : "single-arm"),
-    applicability(r, { design, limit }) {
+    applicability(r, { limit }) {
       const notes: Record<string, string> = {};
-      if (design.slice === "melanoma-io") {
-        notes.superseded =
-          "Earlier primary analysis of CheckMate 204; final follow-up of asymptomatic and symptomatic cohorts is reported in the later Lancet Oncology update.";
-      }
       if (r.subgroup && !r.subgroup.prespecified) notes.subgroup = limit;
       if (r.analysis === "exploratory" || r.analysis === "post-hoc") notes.analysis = limit;
       if (r.maturity?.final === false) notes.immature = limit;

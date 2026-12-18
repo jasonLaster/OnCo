@@ -1,8 +1,12 @@
+import { prespecifiedResults } from "./subgroup-metadata";
+import batch from "../paper-results-fulltext-pool13-cns-rare-2026-12.json";
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
 import { arms } from "./soft-tissue-sarcoma/bindings";
 import { laterLms, sts } from "./soft-tissue-sarcoma/situations";
+
+const prespecified = prespecifiedResults(batch);
 
 // NCBI PMC efetch JATS, 2026-12-12. SHA-256 of raw responses before normalising
 // whitespace. Excerpts use body prose and tables, excluding external supplements.
@@ -52,7 +56,7 @@ function report(tag: string, population: Situation, contrast: Contrast) {
     const safety = endpoint === ae || endpoint === stop;
     const subgroup = "This estimate applies only to the reported subgroup. It cannot establish that treatment effects differ between groups.";
     const applicability = {
-      ...(reading.subgroup && { subgroup }),
+      ...(reading.subgroup && !prespecified.has(result) && { subgroup }),
       ...(reading.exploratory && { analysis: "This exploratory analysis cannot establish which patients should receive treatment." }),
       ...(reading.imprecise && { imprecise: "The interval includes no difference." }),
       ...(reading.selected && { "post-randomization": "Completing induction or progressing early determined inclusion after randomisation." }),

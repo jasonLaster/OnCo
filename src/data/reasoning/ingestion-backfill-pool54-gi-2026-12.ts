@@ -66,7 +66,7 @@ function study(slice: SliceAddition, prefix: string, situation: Situation, inter
       evidence: results.map((result, index) => ({
         result, direction: "supports", inference,
         applicability: {
-          ...(!single && design.subgroup && { subgroup: "The mutation group is part of the randomised population. Its estimate alone cannot establish an interaction." }),
+          ...(!single && design.subgroup && !result.startsWith("p54-int-kit-") && { subgroup: "The mutation group is part of the randomised population. Its estimate alone cannot establish an interaction." }),
           ...(result.endsWith("-hr") && { imprecise: "The confidence interval includes no difference." }),
         },
         ...(index > 0 && { overlapNote: "These estimates come from the same participants and do not independently confirm one another." }),
@@ -77,7 +77,8 @@ function study(slice: SliceAddition, prefix: string, situation: Situation, inter
     if (single) slice.defeaters.push({
       id: id + "-no-control", kind: "undercutting", status: "open", target, basis, statement: design.noControl,
     });
-    slice.defeaters.push({ id: id + "-limit", kind: "undercutting", status: "residual", target, basis, statement: limit });
+    slice.defeaters.push({ id: id + "-limit", kind: "undercutting", status: "residual", target, basis, statement: limit
+      + (!single && design.subgroup ? " This subgroup alone cannot establish a treatment interaction." : "") });
   };
 }
 

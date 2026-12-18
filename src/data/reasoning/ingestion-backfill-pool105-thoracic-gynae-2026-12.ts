@@ -58,7 +58,6 @@ function study(name: string, situation: Situation, pmid: keyof typeof batch, pre
     const caution = limits[limit];
     const applicability: Record<string, string> = {};
     if (row.subgroup) applicability.subgroup = row.subgroup.definition + ". " + caution;
-    if (received) applicability.confounded = caution;
 
     // No study assigned treatment. Keep measured groups and treatment plans
     // separate from intervention arms, including for the CT lead-time cases.

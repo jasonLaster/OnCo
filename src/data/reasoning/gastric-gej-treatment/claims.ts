@@ -114,7 +114,7 @@ export const claims: ClaimInput[] = [
     "In the global cohort the final analysis showed longer survival with pembrolizumab added to trastuzumab and chemotherapy (20.0 versus 16.8 months, hazard ratio 0.80).",
     line("k811-os"), prior("k811-os-interim", finalOs, false, { ...imprecise, ...interim }),
     // The score below 1 stratum of the same trial, cited against the all-patient claim so the page shows where benefit was not seen.
-    { ...sub("k811-low-os", { ...exploratory, ...imprecise }), direction: "disputes", overlapNote: "An exploratory subgroup of the same randomised participants. Its interval includes no difference." }),
+    { ...sub("k811-low-os", exploratory), direction: "disputes", overlapNote: "An exploratory subgroup of the same randomised participants. Its interval includes no difference." }),
   claim("k811", doublePositive, pfs, "k811-one-pfs",
     "In tumours with PD-L1 CPS ≥1, adding pembrolizumab to trastuzumab and chemotherapy delayed progression or death (hazard ratio 0.72).",
     sub("k811-one-pfs", { analysis: "This is a subgroup estimate from the survival update.", subgroup: exploratory.subgroup })),

@@ -131,7 +131,7 @@ brain.claims.push({
   statement: "With radiotherapy, the hazard ratios for death on nivolumab versus temozolomide were 1.4 at or above 1% tumour PD-L1 and 1.2 below it. These exploratory estimates cannot establish that PD-L1 changes the treatment effect.",
   evidence: [
     { result: pdL1Results[0], direction: "supports", inference: "randomized-subgroup", applicability: ligand },
-    { result: pdL1Results[1], direction: "supports", inference: "randomized-subgroup", applicability: { ...ligand, ...uncertain },
+    { result: pdL1Results[1], direction: "supports", inference: "randomized-subgroup", applicability: ligand,
       overlapNote: "These are complementary strata of one trial, so the estimates are not independent replications." },
   ],
 });
@@ -178,7 +178,7 @@ sarcoma.claims.push({
   intervention: bone.poor.intervention, comparator: bone.poor.comparator,
   premises: ["bone-sarcoma-mapie-deaths"],
   statement: "After a poor response, only 193 of at least 378 planned deaths had occurred. The early hazard ratio for death with MAPIE versus MAP was 0.97 (95% confidence interval 0.73 to 1.29), too uncertain to conclude that survival was the same.",
-  evidence: [{ result: "bone-sarcoma-mapie-os-hr", direction: "supports", inference: "randomized-comparison", applicability: { ...early, ...uncertain } }],
+  evidence: [{ result: "bone-sarcoma-mapie-os-hr", direction: "supports", inference: "randomized-comparison", applicability: early }],
 });
 sarcoma.defeaters.push({
   id: "bone-sarcoma-mapie-efs-survival-cut", kind: "undercutting", status: "residual",

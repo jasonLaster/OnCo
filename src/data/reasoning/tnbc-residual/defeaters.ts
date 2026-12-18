@@ -6,6 +6,15 @@ import type { Defeater } from "@/lib/reasoning/argument";
  * whether it is answered.
  */
 export const defeaters: Defeater[] = [
+  { id: "kim-krog-dfs-4y-concurrent-vs-sequential-rt-capecitabine-context", kind: "undercutting", status: "residual",
+    target: { claim: "capecitabine-with-radiotherapy", result: "kim-krog-dfs-4y-concurrent-vs-sequential-rt-capecitabine" }, basis: { result: "kim-krog-dfs-4y-concurrent-vs-sequential-rt-capecitabine" },
+    statement: "Retrospective non-randomized timing assignment; unmeasured baseline confounding cannot be excluded." },
+  { id: "tavares-2026-os-hr-capecitabine-context", kind: "undercutting", status: "residual",
+    target: { claim: "capecitabine-effect-carries-over-after-io", result: "tavares-2026-os-hr-capecitabine" }, basis: { result: "tavares-2026-os-hr-capecitabine" },
+    statement: "Wide interval (95% CI 0.33 to 1.46; P = 0.34) spanning no effect; neither benefit nor harm is excluded." },
+  { id: "graciano-colombia-os-hr-capecitabine-psm-context", kind: "undercutting", status: "residual",
+    target: { claim: "capecitabine-effect-carries-over-after-io", result: "graciano-colombia-os-hr-capecitabine-psm" }, basis: { result: "graciano-colombia-os-hr-capecitabine-psm" },
+    statement: "Wide interval (95% CI 0.51 to 1.23; P = 0.302) spanning no effect; neither benefit nor harm is excluded." },
   {
     id: "foxc1-points-both-ways",
     target: { claim: "capecitabine-benefit-non-basal" },

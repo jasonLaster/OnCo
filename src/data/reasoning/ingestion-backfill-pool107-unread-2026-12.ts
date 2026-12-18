@@ -1,5 +1,10 @@
+import batch from "../paper-results-fulltext-pool107-unread-2026-12.json";
 import type { Endpoint } from "@/lib/reasoning/argument";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+
+const exploratory = new Set(Object.values(batch).flatMap((rows: { id?: string; analysis?: string }[]) =>
+  rows.flatMap(row => row.id && (row.analysis === "exploratory" || row.analysis === "post-hoc") ? [row.id] : []),
+));
 
 // All four trials enrolled across tumour sites. The host slices organise the
 // records only. Keep the basket population even for a single reported case.
@@ -47,7 +52,7 @@ function study(host: string, prefix: string, regimen: string, intervention: Slic
     data.claims.push({
       id, statement, situation, ...treatment, kind: safety ? "safety" : "rate",
       outcome: { endpoint, ...(timed ? { timeOrigin: "start-of-treatment" as const } : {}) },
-      evidence: [{ result, direction: "supports", inference: "single-arm", applicability: { analysis: limits[limit] } }],
+      evidence: [{ result, direction: "supports", inference: "single-arm", applicability: exploratory.has(result) ? { analysis: limits[limit] } : {} }],
     });
     data.defeaters.push({
       id: id + "-no-control", target: { claim: id }, kind: "undercutting", status: "open", basis: { result },

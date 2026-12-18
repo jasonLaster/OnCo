@@ -444,7 +444,6 @@ function wire(slice: SliceAddition, row: Result, apollon: boolean) {
   const applicability: Record<string, string> = {};
   if (row.subgroup && !row.subgroup.prespecified) applicability.subgroup = limits[limit];
   if (row.analysis === "exploratory" || row.analysis === "post-hoc") applicability.analysis = limits[limit];
-  if (row.groupBasis === "received-treatment") applicability.confounded = limits[limit];
   if (row.confidenceInterval && row.confidenceInterval.lower < 1 && row.confidenceInterval.upper > 1) {
     applicability.imprecise = "The confidence interval includes no difference between groups.";
   }

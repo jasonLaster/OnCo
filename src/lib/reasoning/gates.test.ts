@@ -769,6 +769,18 @@ describe("wave 2 engine", () => {
 
   it("finds uncited null strata under a positive effect claim", () => {
     const rows = g.citeClosure();
+    // Reviewed in docs/REASONING-CLOSURE.md. The join also finds sibling populations,
+    // other endpoints and duplicate estimates. Never cite them just to lower this bound.
+    expect(rows.length).toBeLessThanOrEqual(169);
+    const decisionClaims = new Set(decisionModels.flatMap(m => m.options.flatMap(o =>
+      [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim),
+    )));
+    const decisions = rows.filter(r => decisionClaims.has(r.claim));
+    expect(decisions.length, decisions.map(r => `${r.claim}/${r.stratum}`).join(", ")).toBeLessThanOrEqual(4);
+    expect(g.claims.get("report-keynote-522-efs-hr-itt-2022")!.evidence).toContainEqual(expect.objectContaining({
+      result: "keynote-522-efs-hr-rcb3", direction: "disputes", inference: "randomized-subgroup",
+      applicability: expect.objectContaining({ "post-randomization": expect.any(String) }),
+    }));
     // Drop the L858R null stratum from ADAURA OS in memory so the check stays non-vacuous once the real claim cites it.
     const dropped = mutate(d => {
       d.claims = d.claims.map(c =>
@@ -786,9 +798,15 @@ describe("wave 2 engine", () => {
   });
 
   it("reports applicability notes that name neither a live gap nor a live doubt", () => {
-    for (const r of g.staleNotes()) {
+    const stale = g.staleNotes();
+    expect(stale.length, JSON.stringify(stale.slice(0, 5))).toBeLessThanOrEqual(15);
+    for (const r of stale) {
       const c = g.claims.get(r.claim)!;
       const l = c.evidence.find(x => (x.result ?? x.quote?.label) === r.line)!;
+      // The single-arm biopsy associations retain an explicit design warning (reasoner.test.ts).
+      expect([c.id, c.kind, l.inference, r.key]).toEqual([
+        expect.stringMatching(/^p88-cnp-/), "prognosis", "single-arm", "confounded",
+      ]);
       expect(g.lineGaps(c, l).some(x => x.key === r.key)).toBe(false);
     }
   });

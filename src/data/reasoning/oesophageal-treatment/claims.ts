@@ -68,10 +68,10 @@ export const claims: ClaimInput[] = [
   claim("adj", residual, stop, "adj-stop", "Treatment-related events led to stopping nivolumab in 9% and placebo in 3%."),
 
   claim("key", first, os, "key-os", "Across tumour types, five-year survival was 10.6% with pembrolizumab plus chemotherapy and 3.0% with placebo plus chemotherapy.",
-    line("key-os"), landmark("key-five"), prior("key-initial", false, interim), dispute("key-low-os", { ...subgroup, ...imprecise })),
+    line("key-os"), landmark("key-five"), prior("key-initial", false, interim), dispute("key-low-os", subgroup)),
   claim("key", first, pfs, "key-pfs", "Pembrolizumab prolonged progression-free survival across the trial (hazard ratio 0.64).", line("key-pfs"), prior("key-pfs-initial")),
   claim("key", escc, os, "key-sq-os", "In squamous cancer, pembrolizumab added to chemotherapy improved survival at the initial analysis (hazard ratio 0.72).",
-    sub("key-sq-os", interim), dispute("key-low-os", { ...subgroup, ...imprecise })),
+    sub("key-sq-os", interim), dispute("key-low-os", subgroup)),
   claim("key", escc, pfs, "key-sq-pfs", "Pembrolizumab delayed progression or death in squamous cancer (hazard ratio 0.65).", sub("key-sq-pfs")),
   claim("key", high, os, "key-high-os", "Across tumour types with a combined positive score of at least ten, survival favoured adding pembrolizumab (hazard ratio 0.62).", sub("key-high-os", interim)),
   claim("key", high, pfs, "key-high-pfs", "With a combined positive score of at least ten, pembrolizumab delayed progression or death across tumour types (hazard ratio 0.51).", sub("key-high-pfs")),

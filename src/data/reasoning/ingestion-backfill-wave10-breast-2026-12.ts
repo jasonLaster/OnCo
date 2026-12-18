@@ -43,14 +43,12 @@ tnbc.claims.push({
   id: "wave10h-cbcsg010-adjuvant-dfs", kind: "effect", situation: surgeryFirstTnbc,
   intervention: ["capecitabine"], outcome: { endpoint: "disease-free-survival" },
   statement: "After primary surgery in CBCSG010 (early triple-negative breast cancer), adding capecitabine to docetaxel and substituting it for fluorouracil improved 5-year disease-free survival (86.3% versus 80.4%; hazard ratio 0.66, 95% CI 0.44 to 0.99; P = 0.044).",
-  evidence: [supports("cbcsg010-dfs-hr-mitt", "randomized-comparison", {
-    analysis: "The primary analysis excluded randomized patients who received no study treatment.",
-  })],
+  evidence: [supports("cbcsg010-dfs-hr-mitt", "randomized-comparison")],
 });
 limit(tnbc, "wave10h-sysucc-maintenance-dfs", "sysucc-001-dfs-hr-fas-10y",
   "The comparison addresses extended capecitabine after standard treatment. The retrospective biomarker analysis leaves open who benefits most and cannot guide selection by basal subtype, residual burden or prior immunotherapy.");
 limit(tnbc, "wave10h-cbcsg010-adjuvant-dfs", "cbcsg010-dfs-hr-mitt",
-  "The randomized arms differed across the adjuvant regimen. The trial evaluated treatment after upfront surgery, so it does not estimate the benefit of adding capecitabine after residual disease is found at surgery.");
+  "The primary analysis excluded randomized patients who received no study treatment. The randomized arms differed across the adjuvant regimen. The trial evaluated treatment after upfront surgery, so it does not estimate the benefit of adding capecitabine after residual disease is found at surgery.");
 
 tnbc.bindings.push({
   result: "wave10h-cbcsg010-ddfs", endpoint: "distant-disease-free-survival",
@@ -63,11 +61,10 @@ tnbc.claims.push({
   comparator: ["docetaxel", "fluorouracil", "epirubicin", "cyclophosphamide"],
   outcome: { endpoint: "distant-disease-free-survival" },
   statement: "In CBCSG010 (early triple-negative breast cancer after primary surgery), the capecitabine regimen favoured 5-year distant disease-free survival versus the docetaxel plus fluorouracil, epirubicin and cyclophosphamide regimen (89.8% versus 84.2%; hazard ratio 0.63, 95% CI 0.39 to 1.0; P = 0.048), with an upper confidence limit reaching 1.0 at the precision printed.",
-  evidence: [supports("wave10h-cbcsg010-ddfs", "randomized-comparison", {
-    analysis: "Distant disease-free survival was a secondary endpoint in the modified intention-to-treat analysis.",
-    imprecise: "The upper confidence limit was printed as 1.0.",
-  })],
+  evidence: [supports("wave10h-cbcsg010-ddfs", "randomized-comparison")],
 });
+limit(tnbc, "wave10h-cbcsg010-distant-dfs", "wave10h-cbcsg010-ddfs",
+  "Distant disease-free survival was a secondary endpoint in the modified intention-to-treat analysis.");
 
 const neoPact: Situation = { ...STAGE_II_III_TNBC, clinicalStage: ["I", "II", "III"] };
 const neoPactRegimen = ["pembrolizumab", "carboplatin", "docetaxel"];
@@ -143,8 +140,7 @@ tnbc.claims.push({
   outcome: { endpoint: "disease-free-survival" },
   statement: "The exploratory PATTERN analysis did not establish that inherited BRCA variant status changed the disease-free survival effect of paclitaxel plus carboplatin compared with the anthracycline-containing regimen.",
   evidence: [supports("wave10h-pattern-dfs-brca-interaction", "randomized-subgroup", {
-    analysis: "The interaction was exploratory and relatively few participants had a germline BRCA variant.",
-    subgroup: "The test compares treatment effects in carriers and noncarriers within the tested subset.",
+    analysis: "The test compared carriers and noncarriers within the tested subset. The interaction was exploratory and relatively few participants had a germline BRCA variant.",
   })],
 });
 limit(tnbc, "wave10h-pattern-brca-treatment-interaction", "wave10h-pattern-dfs-brca-interaction",
@@ -306,9 +302,7 @@ tnbc.claims.push({
   statement: "Before surgery in KEYNOTE-522 (early triple-negative breast cancer), average global health and quality-of-life scores were similar between pembrolizumab plus chemotherapy and placebo plus chemotherapy (mean difference -1.04 points, 95% CI -3.46 to 1.38).",
   evidence: [supports("keynote-522-qol-ghs-diff-neoadjuvant-wk21", "randomized-comparison", {
     endpoint: "The result is a global health and quality-of-life questionnaire score. Its existing binding groups it with treatment harms.",
-    analysis: "The secondary patient-reported analysis had no allocated alpha and was not powered to establish equivalence.",
-    imprecise: "The interval includes zero, and similar averages leave individual differences possible.",
   })],
 });
 limit(tnbc, "wave10h-kn522-preoperative-quality-of-life", "keynote-522-qol-ghs-diff-neoadjuvant-wk21",
-  "This questionnaire assessment ended before surgery and was not designed to measure persistent immune toxicity. It cannot estimate how often immune side effects continue after treatment ends.");
+  "The interval includes zero and the comparison was not powered for equivalence. This questionnaire assessment ended before surgery and was not designed to measure persistent immune toxicity. It cannot estimate how often immune side effects continue after treatment ends.");

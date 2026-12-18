@@ -974,7 +974,7 @@ const pathways: PathwayInput[] = [
     tags: ["mechanism"],
   }),
   p({
-    id: "microbiome-tumour", keyPapers: ["paper-gunjur-gut-microbial-signature-icb-2024"], name: "Microbiome-tumour interactions", wikipedia: W("Microbiome"),
+    id: "microbiome-tumour", keyPapers: ["paper-gunjur-gut-microbial-signature-icb-2024", "paper-morder-sucralose-immunotherapy-2025"], name: "Microbiome-tumour interactions", wikipedia: W("Microbiome"),
     tldr: "The bacteria in the gut, and even inside tumours, influence whether cancer starts and whether immunotherapy works. Transplanting stool from responders has made some non-responders respond.",
     summary: "Gut microbiota modulate systemic immunity (Bifidobacterium, Akkermansia, Faecalibacterium associated with PD-1 response; antibiotics associated with worse outcomes); faecal microbiota transplant from responders converted a fraction of refractory melanoma patients to responders (2021, and 2023-25 follow-ups). Intratumoural bacteria (Fusobacterium nucleatum in colorectal cancer, Gammaproteobacteria degrading gemcitabine in pancreatic cancer) affect chemoresistance and inflammation; colibactin-producing pks+ E. coli leaves a mutational signature in CRC. 'Polymorphic microbiomes' is a 2022 hallmark. Defined consortia (VE800, SER-155) and diet interventions are in trials; causality beyond melanoma is not settled.",
     analogy: "Soil bacteria decide whether a garden thrives. Some feed the plants' defenders, some produce poisons, and some even eat the pesticide before it reaches the weeds.",

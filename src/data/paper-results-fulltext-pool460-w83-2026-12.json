@@ -1,0 +1,1431 @@
+{
+  "40742298": [
+    {
+      "id": "40742298-mel-response-sucralose",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Treatment response by sucralose intake, advanced melanoma",
+      "endpointDefinition": "Row 'Treatment Response' of the patient characteristics table, which does not define response. The article text reports investigator-assessed objective response for the advanced cohorts and major pathologic response for the neoadjuvant cohort. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "reported-percentage",
+      "assessment": "Assessed during or after immunotherapy; the table prints 71.3% where 52 of 73 is 71.2%",
+      "groups": [
+        {
+          "group": "Low sucralose intake",
+          "numerator": 52,
+          "denominator": 73,
+          "percent": 71.3
+        },
+        {
+          "group": "High sucralose intake",
+          "numerator": 9,
+          "denominator": 18,
+          "percent": 50
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0861,
+        "relation": "equal",
+        "test": "chi-square"
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Figure S1c, cd-25-0247_supplementary_fig_s1_suppsf1.pdf (PDF page 1)",
+        "text": "Treatment Response, n (%) 52 (71.3) 9 (50) 0.0861 20 (71.4) 5 (38.5) 0.044 15 (71.4) 0 (0) 0.0075"
+      },
+      "context": {
+        "location": "Supplementary Figure S1c, cd-25-0247_supplementary_fig_s1_suppsf1.pdf (PDF page 1)",
+        "text": "(n=73) (n=18) (n=28) (n=13) (n=21) (n=4)"
+      }
+    },
+    {
+      "id": "40742298-mel-pfs-median-sucralose",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival by sucralose intake, advanced melanoma",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 91,
+      "groups": [
+        {
+          "group": "Low sucralose intake",
+          "median": 13.0
+        },
+        {
+          "group": "High sucralose intake",
+          "median": 8.0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Results › Sucralose Ablates Immunotherapeutic Response",
+        "text": "Commensurately, high sucralose intake (>0.16 mg/kg/day) was significantly associated with poorer PFS in both ICI-treated advanced cutaneous melanoma (median 13.0 vs. 8.0 months, log-rank P = 0.037) and NSCLC (median 18.0 vs. 7.0 months, log-rank P = 0.034; Fig. 1D and E)."
+      },
+      "context": {
+        "location": "Methods › Patient Samples",
+        "text": "Overall, 132 patients with advanced cancer (melanoma = 91; NSCLC = 41) who received systemic PD-1–based immunotherapy singly or in combination with chemotherapy and met other criteria as above were included in the primary analysis of patient outcomes (Supplementary Fig. S1). … PFS was defined as the time from the start of therapy to first confirmed clinical and/or radiographic progression."
+      }
+    },
+    {
+      "id": "40742298-mel-pfs-hr-sucralose-univariate",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival, high against low sucralose intake, advanced melanoma, univariate",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 2.21,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 4.79
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0449,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 91,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Results › Sucralose Ablates Immunotherapeutic Response",
+        "text": "High sucralose intake was independently predictive of poorer PFS in ICI-treated melanoma in both univariate (HR = 2.21; 95% CI, 1.02–4.79; P = 0.0449) and multivariate (HR = 2.91; 95% CI, 1.22–6.96; P = 0.0164) models (Supplementary Table S4A)."
+      },
+      "context": {
+        "location": "Methods › Patient Samples",
+        "text": "Overall, 132 patients with advanced cancer (melanoma = 91; NSCLC = 41) who received systemic PD-1–based immunotherapy singly or in combination with chemotherapy and met other criteria as above were included in the primary analysis of patient outcomes (Supplementary Fig. S1). … PFS was defined as the time from the start of therapy to first confirmed clinical and/or radiographic progression."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "40742298-mel-pfs-hr-sucralose-multivariate",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival, high against low sucralose intake, advanced melanoma, multivariate",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 2.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.22,
+        "upper": 6.96
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "selection": "stepwise",
+        "covariates": [
+          "Energy intake (kcal, continuous)",
+          "History of hypertension",
+          "Soluble dietary fibre (continuous, g)",
+          "Combination against single-agent checkpoint inhibitor therapy"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.0164,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 91,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "adjusted",
+          "method": "Stepwise multivariable model with sucralose intake forced in",
+          "covariates": [
+            "Energy intake (kcal, continuous)",
+            "History of hypertension",
+            "Soluble dietary fibre (continuous, g)",
+            "Combination against single-agent checkpoint inhibitor therapy"
+          ]
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Results › Sucralose Ablates Immunotherapeutic Response",
+        "text": "High sucralose intake was independently predictive of poorer PFS in ICI-treated melanoma in both univariate (HR = 2.21; 95% CI, 1.02–4.79; P = 0.0449) and multivariate (HR = 2.91; 95% CI, 1.22–6.96; P = 0.0164) models (Supplementary Table S4A)."
+      },
+      "context": {
+        "location": "Methods › Patient Samples",
+        "text": "Overall, 132 patients with advanced cancer (melanoma = 91; NSCLC = 41) who received systemic PD-1–based immunotherapy singly or in combination with chemotherapy and met other criteria as above were included in the primary analysis of patient outcomes (Supplementary Fig. S1). … PFS was defined as the time from the start of therapy to first confirmed clinical and/or radiographic progression."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "40742298-mel-orr-or-sucralose-multivariate",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Objective response, high against low sucralose intake, advanced melanoma, multivariate",
+      "endpointDefinition": "Investigator-assessed objective response by RECIST v1.1. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 0.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.085,
+        "upper": 0.924
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "selection": "stepwise",
+        "covariates": [
+          "Weight (continuous, kg)",
+          "History of hypertension"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.0366,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 91,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "adjusted",
+          "method": "Stepwise multivariable model with sucralose intake forced in",
+          "covariates": [
+            "Weight (continuous, kg)",
+            "History of hypertension"
+          ]
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Results › Sucralose Ablates Immunotherapeutic Response",
+        "text": "High sucralose intake was independently associated with low probability of ORR in ICI-treated advanced cutaneous melanoma [OR = 0.28; 95% confidence interval (CI), 0.085–0.924; P = 0.0366] in a multivariate model after correcting for potential confounders (Supplementary Table S1)."
+      },
+      "context": {
+        "location": "Methods › Patient Samples",
+        "text": "Overall, 132 patients with advanced cancer (melanoma = 91; NSCLC = 41) who received systemic PD-1–based immunotherapy singly or in combination with chemotherapy and met other criteria as above were included in the primary analysis of patient outcomes (Supplementary Fig. S1). … PFS was defined as the time from the start of therapy to first confirmed clinical and/or radiographic progression."
+      }
+    },
+    {
+      "id": "40742298-mel-orr-or-sucralose-univariate",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Objective response, high against low sucralose intake, advanced melanoma, univariate",
+      "endpointDefinition": "Investigator-assessed objective response by RECIST v1.1. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 0.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.14,
+        "upper": 1.16
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0917,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 91,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 1, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 1)",
+        "text": "Sucralose intake (high vs. low) 0.40 (0.14, 1.16) 0.0917 0.28 (0.085, 0.924) 0.0366"
+      },
+      "context": {
+        "location": "Supplementary Table 1 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 1)",
+        "text": "Supplementary Table 1. Univariate and multivariate models evaluating ORR of ICI-treated advanced melanoma (n=91)."
+      }
+    },
+    {
+      "id": "40742298-mel-orr-or-acesulfame-univariate",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Objective response, high against low acesulfame intake, advanced melanoma, univariate",
+      "endpointDefinition": "Investigator-assessed objective response by RECIST v1.1. High intake means more than 0.10 mg of acesulfame per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High acesulfame intake",
+      "referenceGroup": "Low acesulfame intake",
+      "estimate": 0.35,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.12,
+        "upper": 0.98
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0452,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 91,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 1, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 1)",
+        "text": "Ace-K intake (high vs. low) 0.35 (0.12, 0.98) 0.0452 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 1 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 1)",
+        "text": "Supplementary Table 1. Univariate and multivariate models evaluating ORR of ICI-treated advanced melanoma (n=91)."
+      }
+    },
+    {
+      "id": "40742298-mel-pfs-hr-acesulfame-univariate",
+      "cohort": "p460-morder-advanced-melanoma",
+      "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival, high against low acesulfame intake, advanced melanoma, univariate",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. High intake means more than 0.10 mg of acesulfame per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High acesulfame intake",
+      "referenceGroup": "Low acesulfame intake",
+      "estimate": 2.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.29,
+        "upper": 5.83
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0087,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 91,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 4a, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 4)",
+        "text": "Ace-K intake (high vs. low) 2.74 (1.29, 5.83) 0.0087 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 4 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 6)",
+        "text": "Supplementary Table 4. a, b, and c Univariate and multivariate models evaluating PFS of ICI-treated advanced melanoma (a, n=91) and advanced NSCLC (b, n=41) and RFS of high risk resectable melanoma treated with ICI supplemented with a TLR agonist (n=25)."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "40742298-nsclc-response-sucralose",
+      "cohort": "p460-morder-advanced-nsclc",
+      "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Treatment response by sucralose intake, advanced non-small cell lung cancer",
+      "endpointDefinition": "Row 'Treatment Response' of the patient characteristics table, which does not define response. The article text reports investigator-assessed objective response for the advanced cohorts and major pathologic response for the neoadjuvant cohort. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "reported-percentage",
+      "assessment": "Assessed during or after immunotherapy",
+      "groups": [
+        {
+          "group": "Low sucralose intake",
+          "numerator": 20,
+          "denominator": 28,
+          "percent": 71.4
+        },
+        {
+          "group": "High sucralose intake",
+          "numerator": 5,
+          "denominator": 13,
+          "percent": 38.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.044,
+        "relation": "equal",
+        "test": "chi-square"
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Figure S1c, cd-25-0247_supplementary_fig_s1_suppsf1.pdf (PDF page 1)",
+        "text": "Treatment Response, n (%) 52 (71.3) 9 (50) 0.0861 20 (71.4) 5 (38.5) 0.044 15 (71.4) 0 (0) 0.0075"
+      },
+      "context": {
+        "location": "Supplementary Figure S1c, cd-25-0247_supplementary_fig_s1_suppsf1.pdf (PDF page 1)",
+        "text": "(n=73) (n=18) (n=28) (n=13) (n=21) (n=4)"
+      }
+    },
+    {
+      "id": "40742298-nsclc-pfs-median-sucralose",
+      "cohort": "p460-morder-advanced-nsclc",
+      "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival by sucralose intake, advanced non-small cell lung cancer",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 41,
+      "groups": [
+        {
+          "group": "Low sucralose intake",
+          "median": 18.0
+        },
+        {
+          "group": "High sucralose intake",
+          "median": 7.0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Results › Sucralose Ablates Immunotherapeutic Response",
+        "text": "Commensurately, high sucralose intake (>0.16 mg/kg/day) was significantly associated with poorer PFS in both ICI-treated advanced cutaneous melanoma (median 13.0 vs. 8.0 months, log-rank P = 0.037) and NSCLC (median 18.0 vs. 7.0 months, log-rank P = 0.034; Fig. 1D and E)."
+      },
+      "context": {
+        "location": "Methods › Patient Samples",
+        "text": "Overall, 132 patients with advanced cancer (melanoma = 91; NSCLC = 41) who received systemic PD-1–based immunotherapy singly or in combination with chemotherapy and met other criteria as above were included in the primary analysis of patient outcomes (Supplementary Fig. S1). … PFS was defined as the time from the start of therapy to first confirmed clinical and/or radiographic progression."
+      }
+    },
+    {
+      "id": "40742298-nsclc-orr-or-sucralose-univariate",
+      "cohort": "p460-morder-advanced-nsclc",
+      "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Objective response, high against low sucralose intake, advanced non-small cell lung cancer, univariate",
+      "endpointDefinition": "Investigator-assessed objective response by RECIST v1.1. The table prints this interval without its closing bracket. No multivariate model was produced for this comparison. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 0.25,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.06,
+        "upper": 1.0
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0499,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 41,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 2, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 2)",
+        "text": "Sucralose intake (high vs. low) 0.25 (0.06, 1.00 0.0499 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 2 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 2)",
+        "text": "Supplementary Table 2. Univariate and multivariate models evaluating ORR of ICI-treated advanced NSCLC (n=41)."
+      }
+    },
+    {
+      "id": "40742298-nsclc-pfs-hr-sucralose-univariate",
+      "cohort": "p460-morder-advanced-nsclc",
+      "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival, high against low sucralose intake, advanced non-small cell lung cancer, univariate",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 2.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.04,
+        "upper": 7.59
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.042,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 41,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 4b, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 4)",
+        "text": "Sucralose intake (high vs. low) 2.81 (1.04, 7.59) 0.042 28.19 (0.96, 815.71) 0.0518"
+      },
+      "context": {
+        "location": "Supplementary Table 4 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 6)",
+        "text": "Supplementary Table 4. a, b, and c Univariate and multivariate models evaluating PFS of ICI-treated advanced melanoma (a, n=91) and advanced NSCLC (b, n=41) and RFS of high risk resectable melanoma treated with ICI supplemented with a TLR agonist (n=25)."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "40742298-nsclc-pfs-hr-sucralose-multivariate",
+      "cohort": "p460-morder-advanced-nsclc",
+      "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival, high against low sucralose intake, advanced non-small cell lung cancer, multivariate",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 28.19,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.96,
+        "upper": 815.71
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "selection": "stepwise",
+        "covariates": [
+          "Energy intake (kcal, continuous)",
+          "Body mass index (continuous)",
+          "History of cardiovascular disease",
+          "PD-L1 status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.0518,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 41,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "adjusted",
+          "method": "Stepwise multivariable model with sucralose intake forced in",
+          "covariates": [
+            "Energy intake (kcal, continuous)",
+            "Body mass index (continuous)",
+            "History of cardiovascular disease",
+            "PD-L1 status"
+          ]
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 4b, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 4)",
+        "text": "Sucralose intake (high vs. low) 2.81 (1.04, 7.59) 0.042 28.19 (0.96, 815.71) 0.0518"
+      },
+      "context": {
+        "location": "Supplementary Table 4 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 6)",
+        "text": "Supplementary Table 4. a, b, and c Univariate and multivariate models evaluating PFS of ICI-treated advanced melanoma (a, n=91) and advanced NSCLC (b, n=41) and RFS of high risk resectable melanoma treated with ICI supplemented with a TLR agonist (n=25)."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "40742298-nsclc-orr-or-acesulfame-univariate",
+      "cohort": "p460-morder-advanced-nsclc",
+      "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Objective response, high against low acesulfame intake, advanced non-small cell lung cancer, univariate",
+      "endpointDefinition": "Investigator-assessed objective response by RECIST v1.1. High intake means more than 0.10 mg of acesulfame per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High acesulfame intake",
+      "referenceGroup": "Low acesulfame intake",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.1,
+        "upper": 1.7
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.2233,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 41,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 2, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 2)",
+        "text": "Ace-K intake (high vs. low) 0.42 (0.10, 1.70) 0.2233 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 2 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 2)",
+        "text": "Supplementary Table 2. Univariate and multivariate models evaluating ORR of ICI-treated advanced NSCLC (n=41)."
+      }
+    },
+    {
+      "id": "40742298-nsclc-pfs-hr-acesulfame-univariate",
+      "cohort": "p460-morder-advanced-nsclc",
+      "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
+      "endpoint": "Progression-free survival, high against low acesulfame intake, advanced non-small cell lung cancer, univariate",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. High intake means more than 0.10 mg of acesulfame per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High acesulfame intake",
+      "referenceGroup": "Low acesulfame intake",
+      "estimate": 2.25,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 6.06
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.1074,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 41,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 4b, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 4)",
+        "text": "Ace-K intake (high vs. low) 2.25 (0.85, 6.06) 0.1074 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 4 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 6)",
+        "text": "Supplementary Table 4. a, b, and c Univariate and multivariate models evaluating PFS of ICI-treated advanced melanoma (a, n=91) and advanced NSCLC (b, n=41) and RFS of high risk resectable melanoma treated with ICI supplemented with a TLR agonist (n=25)."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "40742298-neoadj-response-sucralose",
+      "cohort": "p460-morder-neoadjuvant-melanoma",
+      "population": "High-risk resectable clinical stage III cutaneous melanoma given neoadjuvant nivolumab with intratumoral vidutolimod in a single-centre phase 2 trial, with a diet questionnaire before treatment (Morder and colleagues, trial HCC 17-169)",
+      "endpoint": "Treatment response by sucralose intake, neoadjuvant melanoma",
+      "endpointDefinition": "Row 'Treatment Response' of the patient characteristics table, which does not define response. The article text reports investigator-assessed objective response for the advanced cohorts and major pathologic response for the neoadjuvant cohort. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "reported-percentage",
+      "assessment": "Assessed during or after immunotherapy",
+      "groups": [
+        {
+          "group": "Low sucralose intake",
+          "numerator": 15,
+          "denominator": 21,
+          "percent": 71.4
+        },
+        {
+          "group": "High sucralose intake",
+          "numerator": 0,
+          "denominator": 4,
+          "percent": 0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0075,
+        "relation": "equal",
+        "test": "chi-square"
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Figure S1c, cd-25-0247_supplementary_fig_s1_suppsf1.pdf (PDF page 1)",
+        "text": "Treatment Response, n (%) 52 (71.3) 9 (50) 0.0861 20 (71.4) 5 (38.5) 0.044 15 (71.4) 0 (0) 0.0075"
+      },
+      "context": {
+        "location": "Supplementary Figure S1c, cd-25-0247_supplementary_fig_s1_suppsf1.pdf (PDF page 1)",
+        "text": "(n=73) (n=18) (n=28) (n=13) (n=21) (n=4)"
+      },
+      "sourceConflict": {
+        "location": "Supplementary Table 3, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 3)",
+        "text": "Sucralose intake (high vs. low) 0.00 (0.00, 0.00) 0.9546 N/A N/A",
+        "note": "The univariate logistic model for the same contrast prints an odds ratio and interval of zero with a P value of 0.9546. No patient with high intake responded, so the model had no estimate to give. The P value recorded here is the one printed beside the counts."
+      }
+    },
+    {
+      "id": "40742298-neoadj-rfs-median-sucralose",
+      "cohort": "p460-morder-neoadjuvant-melanoma",
+      "population": "High-risk resectable clinical stage III cutaneous melanoma given neoadjuvant nivolumab with intratumoral vidutolimod in a single-centre phase 2 trial, with a diet questionnaire before treatment (Morder and colleagues, trial HCC 17-169)",
+      "endpoint": "Relapse-free survival by sucralose intake, neoadjuvant melanoma",
+      "endpointDefinition": "Time from surgery to disease recurrence or death from any cause. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "surgery",
+      "nAnalysed": 25,
+      "groups": [
+        {
+          "group": "Low sucralose intake",
+          "median": 25.0
+        },
+        {
+          "group": "High sucralose intake",
+          "median": 19.0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Results › Sucralose Ablates Immunotherapeutic Response",
+        "text": "Additionally, in an independent cohort of patients with high-risk resectable melanoma treated with anti–PD-1 and a TLR9 agonist, high sucralose intake was associated with a significantly lower probability of MPR (Fig. 1F) and lower RFS (median 25.0 vs. 19.0 months, log-rank P = 0.012; Fig. 1G; Supplementary Tables S3 and S4C)."
+      },
+      "context": {
+        "location": "Methods › Patient Samples",
+        "text": "A key secondary endpoint was RFS, defined as time from surgery to disease recurrence or death from any cause. … DHQ III data were available on 25 of the 31 enrolled patients."
+      }
+    },
+    {
+      "id": "40742298-neoadj-rfs-hr-sucralose-univariate",
+      "cohort": "p460-morder-neoadjuvant-melanoma",
+      "population": "High-risk resectable clinical stage III cutaneous melanoma given neoadjuvant nivolumab with intratumoral vidutolimod in a single-centre phase 2 trial, with a diet questionnaire before treatment (Morder and colleagues, trial HCC 17-169)",
+      "endpoint": "Relapse-free survival, high against low sucralose intake, neoadjuvant melanoma, univariate",
+      "endpointDefinition": "Time from surgery to disease recurrence or death from any cause. No multivariate model was produced for this comparison. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High sucralose intake",
+      "referenceGroup": "Low sucralose intake",
+      "estimate": 5.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.17,
+        "upper": 28.88
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0313,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 25,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 4c, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 5)",
+        "text": "Sucralose intake (high vs. low) 5.82 (1.17, 28.88) 0.0313 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 4 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 6)",
+        "text": "Supplementary Table 4. a, b, and c Univariate and multivariate models evaluating PFS of ICI-treated advanced melanoma (a, n=91) and advanced NSCLC (b, n=41) and RFS of high risk resectable melanoma treated with ICI supplemented with a TLR agonist (n=25)."
+      },
+      "timeOrigin": "surgery"
+    },
+    {
+      "id": "40742298-neoadj-mpr-or-acesulfame-univariate",
+      "cohort": "p460-morder-neoadjuvant-melanoma",
+      "population": "High-risk resectable clinical stage III cutaneous melanoma given neoadjuvant nivolumab with intratumoral vidutolimod in a single-centre phase 2 trial, with a diet questionnaire before treatment (Morder and colleagues, trial HCC 17-169)",
+      "endpoint": "Major pathologic response, high against low acesulfame intake, neoadjuvant melanoma, univariate",
+      "endpointDefinition": "Major pathologic response, defined in the article as 0% to 10% residual viable tumour, assessed by a pathologist. High intake means more than 0.10 mg of acesulfame per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High acesulfame intake",
+      "referenceGroup": "Low acesulfame intake",
+      "estimate": 0.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.01,
+        "upper": 1.17
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0671,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 25,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 3, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 3)",
+        "text": "Ace-K intake (high vs. low) 0.11 (0.01, 1.17) 0.0671 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 3 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 3)",
+        "text": "Supplementary Table 3. Univariate models evaluating MPR High Risk Resectable Melanoma treated with ICI supplemented with TLR Agonist (n=25)."
+      }
+    },
+    {
+      "id": "40742298-neoadj-rfs-hr-acesulfame-univariate",
+      "cohort": "p460-morder-neoadjuvant-melanoma",
+      "population": "High-risk resectable clinical stage III cutaneous melanoma given neoadjuvant nivolumab with intratumoral vidutolimod in a single-centre phase 2 trial, with a diet questionnaire before treatment (Morder and colleagues, trial HCC 17-169)",
+      "endpoint": "Relapse-free survival, high against low acesulfame intake, neoadjuvant melanoma, univariate",
+      "endpointDefinition": "Time from surgery to disease recurrence or death from any cause. High intake means more than 0.10 mg of acesulfame per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High acesulfame intake",
+      "referenceGroup": "Low acesulfame intake",
+      "estimate": 4.08,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 20.22
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0852,
+        "relation": "equal",
+        "test": "Chi-square test on the model term"
+      },
+      "nAnalysed": 25,
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Supplementary Table 4c, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 5)",
+        "text": "Ace-K intake (high vs. low) 4.08 (0.82, 20.22) 0.0852 N/A N/A"
+      },
+      "context": {
+        "location": "Supplementary Table 4 legend, cd-25-0247_supplementary_tables_s1-4_suppst1.pdf (PDF page 6)",
+        "text": "Supplementary Table 4. a, b, and c Univariate and multivariate models evaluating PFS of ICI-treated advanced melanoma (a, n=91) and advanced NSCLC (b, n=41) and RFS of high risk resectable melanoma treated with ICI supplemented with a TLR agonist (n=25)."
+      },
+      "timeOrigin": "surgery"
+    },
+    {
+      "id": "40742298-other-sweeteners-stated",
+      "cohort": "p460-morder-diet-cohorts",
+      "kind": "stated-comparison",
+      "population": "The three cohorts of Morder and colleagues with a diet questionnaire before immunotherapy: advanced melanoma, advanced non-small cell lung cancer and neoadjuvant melanoma",
+      "endpoint": "Objective response, progression-free survival and relapse-free survival by aspartame or saccharin intake",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "groups": [
+        {
+          "group": "High aspartame or saccharin intake"
+        },
+        {
+          "group": "Low aspartame or saccharin intake"
+        }
+      ],
+      "direction": "No significant difference in objective response, progression-free survival or relapse-free survival. The stated exception was lower major pathologic response with high aspartame intake in the neoadjuvant melanoma cohort.",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Supplementary Figures S3A to S3L",
+      "comparisonContext": {
+        "comparatorKind": "concurrent-nonrandomized",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "Patients were not assigned to intake groups. Intake was self-reported once before treatment and split at a cut-point chosen from the same data."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580791/",
+        "location": "Results › Sucralose Ablates Immunotherapeutic Response",
+        "text": "There was no significant effect of high intake of other NNS evaluated, including aspartame and saccharin, upon ORR, PFS, or RFS (Supplementary Figs. S3A-L), except between aspartame intake and reduced MPR in high-risk resectable melanoma (Supplementary Fig. S3C)."
+      }
+    }
+  ],
+  "31768065": [
+    {
+      "id": "31768065-subtype-distribution",
+      "cohort": "p460-durham-histiocytosis",
+      "population": "Patients with histiocytic neoplasms whose lesions were sequenced at six centres (Durham and colleagues): Erdheim-Chester disease, Langerhans cell histiocytosis, juvenile xanthogranuloma, Rosai-Dorfman disease and histiocytic sarcoma",
+      "endpoint": "Histiocytosis subtype among sequenced patients",
+      "endpointDefinition": "Histological subtype of the sequenced lesion.",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Histological diagnosis of the sequenced lesion; the text prints 21% for juvenile xanthogranuloma where 55 of 270 is 20.4%",
+      "groups": [
+        {
+          "group": "Erdheim-Chester disease",
+          "numerator": 100,
+          "denominator": 270,
+          "percent": 37
+        },
+        {
+          "group": "Langerhans cell histiocytosis",
+          "numerator": 92,
+          "denominator": 270,
+          "percent": 34
+        },
+        {
+          "group": "Juvenile xanthogranuloma",
+          "numerator": 55,
+          "denominator": 270,
+          "percent": 21
+        },
+        {
+          "group": "Rosai-Dorfman disease",
+          "numerator": 17,
+          "denominator": 270,
+          "percent": 6
+        },
+        {
+          "group": "Histiocytic sarcoma",
+          "numerator": 6,
+          "denominator": 270,
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "We therefore sought to determine if mutations in CSF-1R exist in sporadic histiocytosis and sequenced 100 ECD (37%), 92 LCH (34%), 55 JXG (21%), 17 RDD (6%), and 6 histiocytic sarcoma (HS; 2%) lesions using WES, targeted DNA sequencing, and/or targeted RNA-sequencing for fusions (Extended Data Fig. 2a–f)."
+      },
+      "context": {
+        "location": "METHODS › Patients",
+        "text": "In total, specimens from 270 patients with diverse histiocytoses subtypes were analyzed."
+      }
+    },
+    {
+      "id": "31768065-csf1r-mutation-all",
+      "cohort": "p460-durham-histiocytosis",
+      "population": "Patients with histiocytic neoplasms whose lesions were sequenced at six centres (Durham and colleagues): Erdheim-Chester disease, Langerhans cell histiocytosis, juvenile xanthogranuloma, Rosai-Dorfman disease and histiocytic sarcoma",
+      "endpoint": "CSF1R mutation in the lesion, all subtypes",
+      "endpointDefinition": "Somatic CSF1R mutation found in lesional tissue. The denominator is the whole sequenced cohort, as in the article's summary of kinase alterations across all patients.",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Whole exome sequencing, targeted DNA sequencing or targeted RNA sequencing of lesional tissue. The assays used differed between patients.",
+      "groups": [
+        {
+          "group": "All histiocytosis subtypes",
+          "numerator": 9,
+          "denominator": 270
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "Additionally, CSF-1R mutations were found in nine patients (Fig. 1c–d)."
+      },
+      "context": {
+        "location": "METHODS › Patients",
+        "text": "In total, specimens from 270 patients with diverse histiocytoses subtypes were analyzed."
+      }
+    },
+    {
+      "id": "31768065-braf-v600e-by-subtype",
+      "cohort": "p460-durham-histiocytosis",
+      "population": "Patients with histiocytic neoplasms whose lesions were sequenced at six centres (Durham and colleagues): Erdheim-Chester disease, Langerhans cell histiocytosis, juvenile xanthogranuloma, Rosai-Dorfman disease and histiocytic sarcoma",
+      "endpoint": "BRAF V600E mutation in the lesion, by histiocytosis subtype",
+      "endpointDefinition": "Share of patients in each subtype whose lesion carried BRAF V600E. The article reports enrichment by two-sided Fisher's exact test as negative log P values, which are not recorded here.",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Whole exome sequencing, targeted DNA sequencing or targeted RNA sequencing of lesional tissue. The assays used differed between patients.",
+      "groups": [
+        {
+          "group": "Langerhans cell histiocytosis",
+          "percent": 56
+        },
+        {
+          "group": "Erdheim-Chester disease",
+          "percent": 46
+        },
+        {
+          "group": "Juvenile xanthogranuloma",
+          "percent": 0
+        },
+        {
+          "group": "Rosai-Dorfman disease",
+          "percent": 0
+        },
+        {
+          "group": "Histiocytic sarcoma",
+          "percent": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "For example, the BRAFV600E mutation was significantly enriched in LCH and ECD (56% and 46% of patients, respectively; -log10p=16) but less common in JXG, RDD, or HS (0%, 0%, and 17% of patients, respectively; -log10p= 0, 0, and 2, respectively) (Fig. 2e and Extended Data Fig. 4–9)."
+      },
+      "sourceConflict": {
+        "location": "Figure 2",
+        "text": "(e) Frequency and statistical enrichment of kinase mutations (x-axis) across histologic subtypes of histiocytic neoplasms (y-axis; LCH (n=67); ECD (n=80); JXG (n=24); RDD (n=8); HS (n=5)). Two-sided p-values, Fisher’s exact test.",
+        "note": "The figure legend gives smaller subtype counts than the cohort description in the text. The text does not say which count each percentage uses, so no denominator is recorded."
+      }
+    },
+    {
+      "id": "31768065-csf1r-mutation-jxg",
+      "cohort": "p460-durham-jxg",
+      "population": "Patients with juvenile xanthogranuloma whose lesions were sequenced (Durham and colleagues)",
+      "endpoint": "CSF1R mutation in the lesion, juvenile xanthogranuloma",
+      "endpointDefinition": "Share of patients with juvenile xanthogranuloma whose lesion carried the alteration. The sentence gives the two percentages in the order CSF1R mutations, then NTRK1 fusions.",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Whole exome sequencing, targeted DNA sequencing or targeted RNA sequencing of lesional tissue. The assays used differed between patients.",
+      "groups": [
+        {
+          "group": "Juvenile xanthogranuloma",
+          "percent": 10
+        }
+      ],
+      "subgroup": {
+        "definition": "Juvenile xanthogranuloma",
+        "basis": "measured-characteristic",
+        "containedIn": "p460-durham-histiocytosis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "In contrast, mutations in CSF-1R, as well as NTRK1 fusions were significantly enriched in JXG (10% and 12% of patients; -log10 p=3 and 3, respectively)."
+      },
+      "sourceConflict": {
+        "location": "Figure 2",
+        "text": "(e) Frequency and statistical enrichment of kinase mutations (x-axis) across histologic subtypes of histiocytic neoplasms (y-axis; LCH (n=67); ECD (n=80); JXG (n=24); RDD (n=8); HS (n=5)). Two-sided p-values, Fisher’s exact test.",
+        "note": "The figure legend gives smaller subtype counts than the cohort description in the text. The text does not say which count each percentage uses, so no denominator is recorded."
+      }
+    },
+    {
+      "id": "31768065-ntrk1-fusion-jxg",
+      "cohort": "p460-durham-jxg",
+      "population": "Patients with juvenile xanthogranuloma whose lesions were sequenced (Durham and colleagues)",
+      "endpoint": "NTRK1 fusion in the lesion, juvenile xanthogranuloma",
+      "endpointDefinition": "Share of patients with juvenile xanthogranuloma whose lesion carried the alteration. The sentence gives the two percentages in the order CSF1R mutations, then NTRK1 fusions.",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Whole exome sequencing, targeted DNA sequencing or targeted RNA sequencing of lesional tissue. The assays used differed between patients.",
+      "groups": [
+        {
+          "group": "Juvenile xanthogranuloma",
+          "percent": 12
+        }
+      ],
+      "subgroup": {
+        "definition": "Juvenile xanthogranuloma",
+        "basis": "measured-characteristic",
+        "containedIn": "p460-durham-histiocytosis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "In contrast, mutations in CSF-1R, as well as NTRK1 fusions were significantly enriched in JXG (10% and 12% of patients; -log10 p=3 and 3, respectively)."
+      },
+      "sourceConflict": {
+        "location": "Figure 2",
+        "text": "(e) Frequency and statistical enrichment of kinase mutations (x-axis) across histologic subtypes of histiocytic neoplasms (y-axis; LCH (n=67); ECD (n=80); JXG (n=24); RDD (n=8); HS (n=5)). Two-sided p-values, Fisher’s exact test.",
+        "note": "The figure legend gives smaller subtype counts than the cohort description in the text. The text does not say which count each percentage uses, so no denominator is recorded."
+      }
+    },
+    {
+      "id": "31768065-kinase-mutual-exclusivity",
+      "cohort": "p460-durham-histiocytosis",
+      "population": "Patients with histiocytic neoplasms whose lesions were sequenced at six centres (Durham and colleagues): Erdheim-Chester disease, Langerhans cell histiocytosis, juvenile xanthogranuloma, Rosai-Dorfman disease and histiocytic sarcoma",
+      "endpoint": "Mutual exclusivity of kinase alterations across patients",
+      "endpointDefinition": "Test of whether kinase alterations occurred together in the same patient less often than expected. The sentence does not name the test.",
+      "endpointType": "biomarker",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Patients with one kinase alteration",
+        "Patients with a second kinase alteration"
+      ],
+      "hypothesisTest": {
+        "pValue": 4.39e-54,
+        "relation": "equal"
+      },
+      "nAnalysed": 270,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "There was highly significant mutual exclusivity in kinase alterations across patients (p=4.39×10−54; Fig. 1d) in addition to a significant association between specific kinase alterations and clinicopathologic histiocytoses subtypes."
+      },
+      "context": {
+        "location": "METHODS › Patients",
+        "text": "In total, specimens from 270 patients with diverse histiocytoses subtypes were analyzed."
+      }
+    },
+    {
+      "id": "31768065-msi-status-wes",
+      "cohort": "p460-durham-wes-msi",
+      "population": "Histiocytosis samples with whole exome sequencing and a microsatellite instability call (Durham and colleagues)",
+      "endpoint": "Microsatellite instability status by whole exome sequencing",
+      "endpointDefinition": "Microsatellite instability classified from whole exome sequencing with a random forest classifier.",
+      "endpointType": "biomarker",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Classifier call on whole exome sequencing data",
+      "groups": [
+        {
+          "group": "Microsatellite stable",
+          "numerator": 28,
+          "denominator": 31,
+          "percent": 90
+        },
+        {
+          "group": "Microsatellite instability high",
+          "numerator": 3,
+          "denominator": 31,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Extended Data Fig. 1",
+        "text": "(e) Bar graph depicting proportion of histiocytosis samples that are MSS (90%; n=28/31) versus MSI-H (10%; n=3/31) based on WES."
+      }
+    },
+    {
+      "id": "31768065-crizotinib-alk-ecd-response-duration",
+      "cohort": "p460-durham-case-alk-ecd",
+      "population": "One patient with KIF5B-ALK rearranged Erdheim-Chester disease that had progressed on interferon-alpha, treated off-label with crizotinib (Durham and colleagues)",
+      "endpoint": "Duration of sustained clinical and radiologic response on crizotinib",
+      "endpointDefinition": "How long the described response had lasted when the article was written. The response was continuing.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Duration of sustained clinical and radiologic response on crizotinib",
+      "measureUnit": "months",
+      "timepoint": "At the time of the report",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "summary": {
+            "statistic": "observed",
+            "value": 25,
+            "relation": "at-least"
+          }
+        }
+      ],
+      "comparisonContext": {
+        "comparatorKind": "historical",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "A single treated patient with no comparison group. Response was described by the treating team without stated response criteria."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "For example, a 45-year-old woman with extensive osseous, cutaneous, soft tissue, and leptomeningeal involvement of KIF5B-ALK ECD had progressive disease despite treatment with interferon-alpha. Treatment with crizotinib resulted in a marked therapeutic and radiologic response that has been sustained for 25 months (Fig. 2f)."
+      }
+    },
+    {
+      "id": "31768065-selpercatinib-ret-response-duration",
+      "cohort": "p460-durham-case-ret-xanthogranuloma",
+      "population": "One patient with disseminated cutaneous xanthogranuloma-family histiocytosis carrying an NCOA4-RET rearrangement, treated with selpercatinib on an institutional protocol (Durham and colleagues)",
+      "endpoint": "Duration of maintained resolution of skin lesions on selpercatinib",
+      "endpointDefinition": "How long treatment and the described resolution of lesions had lasted when the article was written. Treatment was continuing.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Duration of maintained resolution of skin lesions on selpercatinib",
+      "measureUnit": "months",
+      "timepoint": "At the time of the report",
+      "groups": [
+        {
+          "group": "Selpercatinib",
+          "summary": {
+            "statistic": "observed",
+            "value": 6,
+            "relation": "at-least"
+          }
+        }
+      ],
+      "comparisonContext": {
+        "comparatorKind": "historical",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "A single treated patient with no comparison group. Response was described by the treating team without stated response criteria."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "Treatment with selpercatinib resulted in dramatic resolution of disfiguring lesions maintained now for 6 months of treatment (Fig. 2g and Extended Data Fig. 10a–d)."
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Another patient with disseminated, cutaneous xanthogranuloma-family non-LCH had an NCOA4-RET rearrangement (Extended Data Fig. 10a–d)."
+      }
+    },
+    {
+      "id": "31768065-trametinib-braf-fusion-lch-treatment-duration",
+      "cohort": "p460-durham-case-braf-fusion-lch",
+      "population": "One patient with refractory multisystem Langerhans cell histiocytosis carrying a BICD2-BRAF fusion, treated off-label with trametinib (Durham and colleagues)",
+      "endpoint": "Time on trametinib after a described response",
+      "endpointDefinition": "How long the patient had stayed on treatment when the article was written. Treatment was continuing.",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Time on trametinib after a described response",
+      "measureUnit": "months",
+      "timepoint": "At the time of the report",
+      "groups": [
+        {
+          "group": "Trametinib",
+          "summary": {
+            "statistic": "observed",
+            "value": 6,
+            "relation": "at-least"
+          }
+        }
+      ],
+      "comparisonContext": {
+        "comparatorKind": "historical",
+        "adjustment": {
+          "status": "unadjusted"
+        },
+        "attributionLimit": "A single treated patient with no comparison group. Response was described by the treating team without stated response criteria."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898787/",
+        "location": "Main text",
+        "text": "Finally, a patient with refractory, multisystem LCH harboring a BICD2-BRAF fusion had a dramatic response to the MEK inhibitor trametinib and has remained on treatment for 6 months (Fig. 2h)."
+      }
+    }
+  ]
+}

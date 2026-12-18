@@ -81,7 +81,7 @@ const limits = {
 export const pool485 = definePool({
   pool: 485, results: batch, additions, designs, limits,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "measured-characteristic" ? "prognosis" : "effect",
+    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "measured-characteristic" ? "prognosis" : r.subgroup ? "rate" : "effect",
     inference: r => r.endpointType === "safety" ? "rate-description"
       : r.groupBasis === "measured-characteristic" ? "prognostic-association"
       : r.subgroup?.formedAt === "after-randomization" ? "observational-comparison"

@@ -407,6 +407,10 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("p197-fire-right-os", "Right-sided primary", { subgroup, analysis: postHoc }),
   ]],
 
+  ["41130252-os-hr-claim", "41130252-os-hr", [
+    stratum("41130252-os-noliver-hr", "Without liver metastases, a co-primary group in STELLAR-303", { subgroup, immature }, "The abstract reports this co-primary estimate from an interim analysis."),
+  ]],
+
   // sclc-treatment
   ["sclc-impower-os", "sclc-impower-update-os", [
     stratum("ft25-impower-os-positive", "PD-L1 SP263 ≥ 1% for tumour cell staining or immune cell area", { subgroup, analysis: exploratory }),

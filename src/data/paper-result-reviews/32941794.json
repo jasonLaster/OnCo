@@ -1,0 +1,30 @@
+{
+  "pmid": "32941794",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Preoperative radiotherapy and surgery": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "preoperative radiotherapy followed by surgery",
+      "evidence": "centrally randomly assigned (1:1), using an interactive web response system and a minimisation algorithm, to receive either surgery alone or preoperative radiotherapy followed by surgery"
+    },
+    "Surgery alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "surgery alone",
+      "evidence": "centrally randomly assigned (1:1), using an interactive web response system and a minimisation algorithm, to receive either surgery alone or preoperative radiotherapy followed by surgery"
+    }
+  },
+  "endpoints": {
+    "Abdominal recurrence-free survival": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "primary endpoint was abdominal recurrence-free survival, as assessed by the investigator"
+    },
+    "Grade 3 or 4 lymphopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "grade 3-4 adverse events were lymphopenia (98 [77%] of 127 patients in the radiotherapy plus surgery group vs one [1%] of 128 patients in the surgery alone group)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "pmid": "26033801",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "MAP alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "MAP",
+      "evidence": "randomly assigned to four additional cycles MAP with or without IFN-α-2b (0.5 to 1.0 μg/kg per week subcutaneously, after chemotherapy until 2 years postregistration)"
+    },
+    "MAP followed by pegylated interferon": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "MAP plus IFN-α-2b",
+      "evidence": "randomly assigned to four additional cycles MAP with or without IFN-α-2b (0.5 to 1.0 μg/kg per week subcutaneously, after chemotherapy until 2 years postregistration)"
+    }
+  },
+  "endpoints": {
+    "Fatal cardiomyopathy during postoperative MAP": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "One patient died as a result of toxicity (cardiomyopathy)"
+    },
+    "Worst toxicity during interferon treatment was grade 4": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The worst toxicity during IFN-α-2b was grade 4 for 32 (12%) of 268 patients (primarily hematologic [n = 26] or left ventricular systolic dysfunction [LVSD; n = 4]); grade 3 was worst toxicity for 101 (38%)"
+    },
+    "Worst toxicity during interferon treatment was grade 3": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The worst toxicity during IFN-α-2b was grade 4 for 32 (12%) of 268 patients (primarily hematologic [n = 26] or left ventricular systolic dysfunction [LVSD; n = 4]); grade 3 was worst toxicity for 101 (38%)"
+    }
+  }
+}

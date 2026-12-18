@@ -24,7 +24,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validate
+      # Node 22 defaults to a 4 GiB heap here. TypeScript loading the full corpus
+      # has peaked above 8 GiB on the project runner. Keep room for the OS and
+      # leave Vitest's worker settings alone.
       - run: npm run typecheck
+        env:
+          NODE_OPTIONS: --max-old-space-size=10240
       - run: npm run lint
       # Match the release gates: the first page render initializes the whole graph on the runner.
       # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
@@ -58,6 +63,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        # Next runs the same TypeScript project again during the static export.
+        env:
+          NODE_OPTIONS: --max-old-space-size=10240
       - uses: ./.github/actions/eval-receipts
         if: always()
         continue-on-error: true

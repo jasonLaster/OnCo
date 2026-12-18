@@ -690,7 +690,7 @@ export const trialsSubtypesWave: TrialInput[] = [
       { endpoint: "Metastasis-free survival (planned primary analysis)", primary: true, unit: "months", arms: [{ name: "Darolutamide", n: 955, value: 40.4 }, { name: "Placebo", n: 554, value: 18.4 }], hr: 0.41, ci: [0.34, 0.5], p: "<0.001", source: "https://doi.org/10.1056/NEJMoa1815671" },
       { endpoint: "Discontinuation for adverse events", unit: "%", arms: [{ name: "Darolutamide", value: 8.9 }, { name: "Placebo", value: 8.7 }], source: "https://doi.org/10.1056/NEJMoa1815671" },
     ],
-    drugs: ["darolutamide"], cancers: ["prostate-nmcrpc", "prostate"], companies: ["bayer"], keyPapers: ["paper-aramis-nejm-2019"], links: [ct("NCT02200614")], people: ["karim-fizazi"] }),
+    drugs: ["darolutamide"], cancers: ["prostate-nmcrpc", "prostate"], companies: ["bayer"], keyPapers: ["paper-aramis-nejm-2019", "paper-aramis-prior-local-therapy"], links: [ct("NCT02200614")], people: ["karim-fizazi"] }),
   t({ id: "enzamet", technologies: ["androgen-deprivation"], name: "ENZAMET", aka: ["ANZUP 1304"], nct: "NCT02446405", phase: "3", status: "positive", yearReported: 2019, sponsor: "University of Sydney (ANZUP Cancer Trials Group)", enrolled: 1125,
     setting: "Metastatic hormone-sensitive prostate cancer: testosterone suppression with enzalutamide against testosterone suppression with a standard non-steroidal antiandrogen, with docetaxel allowed in both arms",
     tldr: "ENZAMET showed that adding enzalutamide to hormone therapy from the moment prostate cancer is found to have spread helped men live longer, and it did so in an academic trial that also allowed chemotherapy, which made its results widely applicable.",

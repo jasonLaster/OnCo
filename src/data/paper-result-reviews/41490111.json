@@ -1,0 +1,78 @@
+{
+  "pmid": "41490111",
+  "reviewedBy": "OpenAI Codex",
+  "groups": {
+    "Chemoradiotherapy then surgery": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NCRT group",
+      "evidence": "Patients were randomized (1:1) to receive either neoadjuvant chemoradiotherapy followed by surgery (NCRT group) or surgery followed by AT (AT group) using a stratified permuted block design with random numbers generated via the REDCap randomization module.",
+      "drugIds": [
+        "paclitaxel",
+        "carboplatin"
+      ]
+    },
+    "Surgery then planned adjuvant therapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "AT group",
+      "evidence": "Patients were randomized (1:1) to receive either neoadjuvant chemoradiotherapy followed by surgery (NCRT group) or surgery followed by AT (AT group) using a stratified permuted block design with random numbers generated via the REDCap randomization module."
+    }
+  },
+  "endpoints": {
+    "Postoperative complications": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The overall postoperative complication rates were 38.1% (45 of 118) in the NCRT group and 39.3% (44 of 112) in the AT group, with no significant differences between the groups (eTable 4 in Supplement 2)."
+    },
+    "Anastomotic leakage": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anastomotic leakage occurred in 11.0% of patients (13 of 118) in the NCRT group and 14.3% (16 of 112) in the AT group, with no statistically significant difference (P = .58)."
+    },
+    "Positive lymph nodes": {
+      "decision": "none",
+      "note": "This is nodal status on surgical pathology."
+    },
+    "Completed adjuvant chemoradiotherapy as planned": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Ultimately, 46 patients completed adjuvant chemoradiotherapy as planned, for a completion rate of 46 of 112 (41.1%)."
+    },
+    "Grade 3 or 4 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia  None  47 (39.8)  49 (47.6)  0.51"
+    },
+    "Grade 3 or 4 leukopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Leukopenia  None  16 (13.6)  22 (21.4)  0.17"
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia  None  37 (31.4)  45 (43.7)  0.14"
+    },
+    "Grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia  None  88 (74.6)  77 (74.8)  0.60"
+    },
+    "Grade 3 or 4 anorexia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anorexia  None  55 (46.6)  68 (66.0)  0.01"
+    },
+    "Grade 3 or 4 vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting  None  92 (78.0)  93 (90.3)  0.04"
+    },
+    "Grade 3 or 4 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue  None  58 (49.2)  67 (65.0)  0.05"
+    }
+  }
+}

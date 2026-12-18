@@ -155,8 +155,7 @@ const drugs: DrugInput[] = [
 ];
 
 // ------------------------------------------------------------------------------------------------
-// Trials (Indian registry numbers are CTRI, which the corpus does not yet model; listed as exceptions in
-// src/lib/corpus-rules.test.ts)
+// Trials (Indian registry numbers use CTRI and are listed under registrations.)
 // ------------------------------------------------------------------------------------------------
 const trials: TrialInput[] = [
   t({ id: "low-dose-nivolumab-tmh", name: "Low-dose nivolumab plus metronomic chemotherapy (Tata Memorial)", phase: "3", status: "positive", yearReported: 2023, enrolled: 151, sponsor: "Tata Memorial Centre",
@@ -261,6 +260,10 @@ const trials: TrialInput[] = [
     links: [doi("10.1016/S1470-2045(21)00453-8", "Basu et al., Lancet Oncology 2021"), doi("10.1016/S1470-2045(15)00414-3", "Sankaranarayanan et al., Lancet Oncology 2016")] }),
 
   t({ id: "talicel-phase-1-2", name: "Talicabtagene autoleucel (NexCAR19) phase 1/2", phase: "1/2", status: "positive", yearReported: 2025, enrolled: 64, sponsor: "ImmunoACT with Tata Memorial Centre",
+    registrations: [
+      { registry: "CTRI", id: "CTRI/2021/04/032727", url: "https://www.ctri.nic.in/Clinicaltrials/showallp.php?mid1=45423" },
+      { registry: "CTRI", id: "CTRI/2022/12/048211", url: "https://www.ctri.nic.in/Clinicaltrials/showallp.php?mid1=73504" },
+    ],
     setting: "Relapsed or refractory B-cell lymphoma and B-cell acute lymphoblastic leukaemia, adults and adolescents, six Indian tertiary centres",
     tldr: "The trial behind India's first CAR-T approval: about three in four heavily pretreated patients with lymphoma or leukaemia responded to a therapy made in Mumbai.",
     summary: "64 patients were enrolled (14 in the phase 1 dose escalation, 50 in phase 2) at six tertiary cancer centres; the phase 2 dose was at least 5 x 10^6 CAR-T cells per kg (up to 2 x 10^9). Among 51 efficacy-evaluable patients (36 B-cell lymphoma, 15 B-ALL) the overall response rate was 73% (37 of 51; 95% CI 59-83). Grade 3 or worse haematological toxicity was near universal (neutropenia 96%, thrombocytopenia 65%, anaemia 61%) and two deaths were treatment related (one febrile neutropenia with haemophagocytic lymphohistiocytosis and septic shock, one pulmonary bleed with multi-organ dysfunction and cytokine release syndrome). Published in Lancet Haematology in 2025 with a commentary on CAR-T in lower-income countries.",
@@ -342,14 +345,18 @@ const papers: PaperInput[] = [
     links: [doi("10.1056/NEJMoa1506007", "NEJM 2015")], journals: ["nejm"] }),
 
   p({ id: "paper-jain-talicabtagene-lancet-haem-2025", name: "Talicabtagene autoleucel for relapsed or refractory B-cell malignancies: an open-label, multicentre, phase 1/2 study",
-    tldr: "The trial report behind India's first CAR-T therapy: about three in four heavily pretreated patients with lymphoma or leukaemia responded to cells engineered and made in Mumbai.",
-    summary: "Open-label phase 1/2 study at six Indian tertiary centres enrolling 64 patients (14 phase 1, 50 phase 2) with relapsed or refractory B-cell lymphoma or B-ALL; phase 2 dose at least 5 x 10^6 CAR-T cells per kg (up to 2 x 10^9). Among 51 efficacy-evaluable patients (36 lymphoma, 15 B-ALL) the overall response rate was 73% (37 of 51; 95% CI 59-83). Grade 3 or worse neutropenia (96%), thrombocytopenia (65%) and anaemia (61%) were common; two deaths were treatment related. An accompanying commentary framed the approval as a model for CAR-T in lower-income countries.",
-    journal: "Lancet Haematology", year: 2025, doi: "10.1016/S2352-3026(24)00377-6", pmid: "40090352", authors: "Jain H, Karulkar A, Kalra D, et al.", paperType: "rct", participants: 64, changedPractice: true,
-    findings: ["Overall response rate 73% (37 of 51 evaluable patients).", "Grade 3 or worse neutropenia in 96%, thrombocytopenia 65%, anaemia 61%.", "Two treatment-related deaths (one with haemophagocytic lymphohistiocytosis and septic shock, one pulmonary bleed with cytokine release syndrome).", "Product manufactured domestically with a humanised CD19 binder; approved by the DCGI in 2023."],
-    whatItMeans: "A lower-middle-income country can design, manufacture, trial and approve an autologous CAR-T therapy. Response rates are in the range of first-generation Western products in similar mixed populations, at a price an order of magnitude lower, which reopens the question of what CAR-T should cost everywhere.",
-    caveats: ["Single-arm, small, mixed histologies; durability data are short.", "Response assessment and comparability to pivotal Western trials (which used disease-specific cohorts and complete response endpoints) are limited.", "Haematological toxicity was very high and two deaths were treatment related; safety systems at 130-plus centres matter."],
-    trials: ["talicel-phase-1-2"], drugs: ["talicabtagene-autoleucel"], cancers: ["dlbcl", "all-leukemia"], people: ["jain-hasmukh", "narula-gaurav", "purwar-rahul"], institutions: ["tata-memorial", "iit-bombay"], companies: ["immunoact"], technologies: ["car-t"], bottlenecks: ["b-manufacturing-cell-therapy", "b-global-access"],
-    links: [doi("10.1016/S2352-3026(24)00377-6", "Lancet Haematology 2025"), doi("10.1016/S2352-3026(25)00040-7", "Commentary: CAR T-cell therapy in LMICs")], journals: ["lancet-haematology"] }),
+    tldr: "In an Indian study of a CAR T-cell therapy for B-cell cancers, 37 of 51 people assessed for response responded. Two deaths were linked to treatment.",
+    summary: "The first phase assessed safety in 14 adults with relapsed or refractory B-cell lymphoma. The single-arm second phase enrolled 50 people with B-cell lymphoma or B-cell acute lymphoblastic leukaemia and assessed overall response. The efficacy analysis required the target dose and three days of lymphodepletion.",
+    journal: "Lancet Haematology", year: 2025, doi: "10.1016/S2352-3026(24)00377-6", pmid: "40090352", authors: "Jain H, Karulkar A, Kalra D, et al.", paperType: "nonrandomized-trial", participants: 64, changedPractice: true,
+    studyRole: "primary-report",
+    registrations: [{"registry": "CTRI", "id": "CTRI/2021/04/032727", "url": "https://www.ctri.nic.in/Clinicaltrials/showallp.php?mid1=45423", "statedIn": "abstract", "relation": "primary-study"}, {"registry": "CTRI", "id": "CTRI/2022/12/048211", "url": "https://www.ctri.nic.in/Clinicaltrials/showallp.php?mid1=73504", "statedIn": "abstract", "relation": "primary-study"}],
+    sampleFlow: [{"stage": "Enrolled", "n": 64}, {"stage": "Phase one", "n": 14}, {"stage": "Phase two", "n": 50}, {"stage": "Safety population", "n": 57}, {"stage": "Evaluable for response", "n": 51}],
+    studyDesign: {"allocation": {"method": "non-randomized", "masking": "open-label", "sites": 6, "country": "India"}, "arms": [{"name": "Talicabtagene autoleucel", "role": "single-arm", "description": "Fractionated administration in phase one and a single infusion in phase two"}]},
+    findings: ["There were no dose-limiting toxicities in phase one.", "Response was 73% among 51 evaluable patients, including 36 with lymphoma and 15 with leukaemia.", "Grade 3 or worse neutropenia affected 55 of 57 patients."],
+    whatItMeans: "The response estimate pools two diseases and cannot tell someone with either disease their separate chance of response.",
+    caveats: ["Abstract only. The full text was not available to us.", "The report includes no comparison group or separate phase two response rate. The 51 evaluable patients exceed the 50 enrolled in phase two."],
+    trials: ["talicel-phase-1-2"], drugs: ["talicabtagene-autoleucel"], cancers: ["non-hodgkin-lymphoma", "all-leukemia"], people: ["jain-hasmukh", "narula-gaurav", "purwar-rahul"], institutions: ["tata-memorial", "iit-bombay"], companies: ["immunoact"], technologies: ["car-t"], bottlenecks: ["b-manufacturing-cell-therapy", "b-global-access"],
+    links: [doi("10.1016/S2352-3026(24)00377-6", "Lancet Haematology 2025"), { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/40090352/" }], journals: ["lancet-haematology"] }),
 
   p({ id: "paper-mathur-ncrp-cancer-statistics-2020", name: "Cancer Statistics, 2020: Report from National Cancer Registry Programme, India",
     tldr: "India's official cancer count: about 1.39 million new cancers in 2020, led by breast, lung, mouth, cervix and tongue, with most breast, cervical and head and neck cancers found only once locally advanced.",

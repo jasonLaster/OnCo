@@ -232,6 +232,11 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["p120-acis-rpfs-updated-claim", "p120-acis-rpfs-updated", [
     stratum("p196-acis-visceral-rpfs", "Visceral metastases at baseline", { regimen: acis }),
   ]],
+  ["40683290-os-hr-claim", "40683290-os-hr", [
+    stratum("40683290-os-other-hr", "Non-deficient or unknown HRR status", {
+      subgroup, regimen: "The same initial enzalutamide comparison with talazoparib or placebo was reported within this repair stratum.",
+    }, "The abstract gives no test of whether the survival effect differed by repair status."),
+  ]],
 
   // pancreatic-first
   ["p10-gi-act-itt-os-claim", "p10-gi-act-itt-os-hr", [

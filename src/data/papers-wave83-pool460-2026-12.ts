@@ -31,6 +31,7 @@ export const papersWave83Pool460: PaperInput[] = [
       "Patients needed at least 3 months of treatment and 6 months of follow-up to be included. The article does not state the line of therapy, the median follow-up or the number of patients whose cancer progressed.",
       "The response counts and the regression models come from the supplementary files. The supplementary table that lists response does not define it. One model could not give an estimate because no patient with high intake had a major response.",
       "The article gives no registration number for the trial of treatment before surgery.",
+      "The hazard ratios printed on the survival curves in Figure 1 do not match those in the supplementary tables exactly. This record uses the text and the tables.",
       "The mouse and laboratory experiments are not recorded here as results in patients.",
     ],
     links: [

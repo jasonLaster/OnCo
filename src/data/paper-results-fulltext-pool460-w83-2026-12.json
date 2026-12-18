@@ -54,7 +54,7 @@
       "cohort": "p460-morder-advanced-melanoma",
       "population": "Advanced or metastatic melanoma given anti-PD-1-based immunotherapy, alone or in combination, as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
       "endpoint": "Progression-free survival by sucralose intake, advanced melanoma",
-      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome, and Figure 1D labels the two survival curves the same way. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
       "endpointType": "clinical",
       "analysisUnit": "patients",
       "groupBasis": "measured-characteristic",
@@ -467,7 +467,7 @@
       "cohort": "p460-morder-advanced-nsclc",
       "population": "Advanced or metastatic non-small cell lung cancer given anti-PD-1-based immunotherapy or chemoimmunotherapy as standard care at one US cancer centre, with a diet questionnaire before treatment (Morder and colleagues, registry HCC 20-019)",
       "endpoint": "Progression-free survival by sucralose intake, advanced non-small cell lung cancer",
-      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointDefinition": "Time from the start of therapy to first confirmed clinical or radiographic progression. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome, and Figure 1E labels the two survival curves the same way. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
       "endpointType": "clinical",
       "analysisUnit": "patients",
       "groupBasis": "measured-characteristic",
@@ -827,7 +827,7 @@
       "cohort": "p460-morder-neoadjuvant-melanoma",
       "population": "High-risk resectable clinical stage III cutaneous melanoma given neoadjuvant nivolumab with intratumoral vidutolimod in a single-centre phase 2 trial, with a diet questionnaire before treatment (Morder and colleagues, trial HCC 17-169)",
       "endpoint": "Relapse-free survival by sucralose intake, neoadjuvant melanoma",
-      "endpointDefinition": "Time from surgery to disease recurrence or death from any cause. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
+      "endpointDefinition": "Time from surgery to disease recurrence or death from any cause. The sentence prints the two medians without naming the groups. The shorter median is recorded for high intake because the sentence says high intake had the poorer outcome, and Figure 1G labels the two survival curves the same way. High intake means more than 0.16 mg of sucralose per kg of body weight per day on a food frequency questionnaire completed before treatment. The cut-point was chosen from the study's own data.",
       "endpointType": "clinical",
       "analysisUnit": "patients",
       "groupBasis": "measured-characteristic",
@@ -1336,7 +1336,6 @@
         }
       ],
       "comparisonContext": {
-        "comparatorKind": "historical",
         "adjustment": {
           "status": "unadjusted"
         },
@@ -1373,7 +1372,6 @@
         }
       ],
       "comparisonContext": {
-        "comparatorKind": "historical",
         "adjustment": {
           "status": "unadjusted"
         },
@@ -1414,7 +1412,6 @@
         }
       ],
       "comparisonContext": {
-        "comparatorKind": "historical",
         "adjustment": {
           "status": "unadjusted"
         },

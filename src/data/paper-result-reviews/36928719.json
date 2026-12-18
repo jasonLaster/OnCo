@@ -190,13 +190,17 @@
       "decision": "none"
     },
     "Received chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Any treatment received, no. (%), n = 131 Chemotherapy 87 (66%) Surgery 65 (50%) Radiotherapy 22 (17%)"
     },
     "Received surgery": {
       "decision": "none"
     },
     "Received radiotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Any treatment received, no. (%), n = 131 Chemotherapy 87 (66%) Surgery 65 (50%) Radiotherapy 22 (17%)"
     },
     "No treatment information documented": {
       "decision": "none"

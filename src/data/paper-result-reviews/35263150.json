@@ -4,11 +4,13 @@
   "groups": {},
   "endpoints": {
     "Completion of preoperative treatment, allowing dose reduction or delay": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "treatment-completion",
       "evidence": "The completion rate (reduced radiotherapy or chemotherapy doses, or delayed completion) and full-dose completion rates (completion of all radiotherapy and chemotherapy cycles) of preoperative treatment were 82.6% versus 95.2% (P < .001) and 74.8% versus 93.2% (P < .001) in the TNT and CRT groups, respectively."
     },
     "Full-dose completion of preoperative treatment": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "treatment-completion",
       "evidence": "The completion rate (reduced radiotherapy or chemotherapy doses, or delayed completion) and full-dose completion rates (completion of all radiotherapy and chemotherapy cycles) of preoperative treatment were 82.6% versus 95.2% (P < .001) and 74.8% versus 93.2% (P < .001) in the TNT and CRT groups, respectively."
     },
     "Grade III to V acute toxicity": {
@@ -35,7 +37,8 @@
       "evidence": "Among the 465 patients who received surgery, 91.5% in the TNT group and 87.8% of patients in the CRT group underwent R0 resection (P = .189)."
     },
     "Completion of planned adjuvant chemotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "treatment-completion",
       "evidence": "Of patients who received adjuvant chemotherapy (n = 351), 108 patients (60.0%) in the TNT group and 82 patients (48.3%; P = .009) in the CRT group completed planned cycles of adjuvant chemotherapy."
     },
     "Grade III to IV toxicity during adjuvant chemotherapy": {

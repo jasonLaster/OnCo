@@ -21,7 +21,9 @@
   },
   "endpoints": {
     "Chemotherapy in Cape Verde": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "In CV, ten women (17%) received chemotherapy and two women (3%) had surgery. Radiotherapy is not available in CV, and therefore it was not performed before evacuation for Portugal."
     },
     "Surgery in Cape Verde": {
       "decision": "none"
@@ -36,10 +38,14 @@
       "decision": "none"
     },
     "External radiation with brachytherapy in Lisbon": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Surgery was performed in nine patients (15.5%), and for two patients it was the only treatment performed, while for the remaining seven, post-surgical adjuvant treatment was applied. Three patients (5.2%) were treated with combined external RT and BT, and one patient (1.7%) was treated with isolated platinum-based chemotherapy."
     },
     "Platinum chemotherapy alone in Lisbon": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Surgery was performed in nine patients (15.5%), and for two patients it was the only treatment performed, while for the remaining seven, post-surgical adjuvant treatment was applied. Three patients (5.2%) were treated with combined external RT and BT, and one patient (1.7%) was treated with isolated platinum-based chemotherapy."
     },
     "Time to first treatment in Lisbon": {
       "decision": "none"
@@ -73,7 +79,9 @@
       "decision": "none"
     },
     "Women receiving combined chemoradiotherapy in Lisbon who also received brachytherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "In IPOLFG, most patients (n = 45; 77.6% of our cohort) received combined chemo-radiotherapy. The standard treatment consisted of six cycles of platinum-based chemotherapy and external RT. Twenty-nine of these patients also underwent brachytherapy."
     },
     "Women who underwent surgery in Lisbon who had surgery alone": {
       "decision": "none"

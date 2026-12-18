@@ -11,7 +11,8 @@
       "evidence": "Median local progression-free survival was 20·7 months (95% CI 16·1–27·9) in the twice-daily group versus 17·9 months (15·3–21·7) in the once daily group (figure 2B) and median metastatic progression-free survival was 20·2 months (95% CI 15·9–25·3) versus 16·6 months (13·7–21·8)."
     },
     "Radiotherapy delivered in the planned number of fractions": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "treatment-completion",
       "evidence": "The optimal number of fractions, as defined in the protocol,15 (30 fractions in the twice daily group and 33 in the once daily group) were delivered in 213 (86%) of 249 patients in the twice-daily group and 192 (80%) of 240 patients in the once-daily group (p=0·10)."
     },
     "Radiotherapy delivered in the planned overall treatment time": {
@@ -19,7 +20,8 @@
       "evidence": "Radiotherapy was delivered over the planned overall treatment time of 19 days in 158 (63%) of 249 patients in the twice-daily group and over the planned overall treatment time of 45 days in 114 (48%) of 240 patients in the once-daily group (p=0·0004)."
     },
     "Prophylactic cranial irradiation delivered": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
       "evidence": "Prophylactic cranial irradiation was delivered to 229 (84%) of 274 vs 220 (81%) of 273 participants (table 2)."
     },
     "Grade 3 or 4 neutropenia": {
@@ -625,7 +627,9 @@
       "decision": "none"
     },
     "Delivery of full radiotherapy dose": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "More patients received the full dose of radiotherapy in the twice-daily group than in the once-daily group (p<0·0001; table 3)."
     },
     "Other grade 4 toxicities by radiotherapy schedule": {
       "decision": "none"

@@ -17,10 +17,14 @@
       "evidence": "The primary outcome measure was freedom from distant metastases, designed with 80% power to detect an improvement from 90% with salvage radiotherapy (control) to 95% at 10 years with adjuvant radiotherapy."
     },
     "Started adjuvant radiation within the early treatment window": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Most patients allocated to the adjuvant RT policy began treatment, as planned, shortly after randomisation (Supplementary Figure 4). 93% (647/697 of patients allocated the adjuvant RT policy reported starting RT within 6 months at a median of 4.9 months (IQR 4.1, 5.7 months) after prostatectomy. At the time of analysis, 227 patients allocated to the salvage RT policy had started treatment following PSA failure; 32% (223/699 of patients allocated to the salvage RT policy started RT within 5 years after randomisation."
     },
     "Started salvage radiation within five years": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "At the time of analysis, 227 patients allocated to the salvage RT policy had started treatment following PSA failure; 32% (223/699 of patients allocated to the salvage RT policy started RT within 5 years after randomisation. The median PSA level at the time of starting salvage radiotherapy was 0.2ng/ml (IQR 0.1, 0.3). Among patients allocated to the salvage RT policy, 8% (58/699) met the protocol definition of PSA failure during follow-up but did not yet report starting RT."
     },
     "Met psa failure criteria without reported radiation": {
       "decision": "none"
@@ -151,7 +155,9 @@
       "decision": "none"
     },
     "Started salvage radiation after PSA failure by analysis": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "At the time of analysis, 227 patients allocated to the salvage RT policy had started treatment following PSA failure"
     }
   }
 }

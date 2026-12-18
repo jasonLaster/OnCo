@@ -49,8 +49,9 @@
   },
   "endpoints": {
     "Received capecitabine as treatment of physician's choice": {
-      "decision": "unsure",
-      "note": "I could not verify how the authors measured “Received capecitabine as treatment of physician's choice” from the available abstract."
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "There was increased uptake of capecitabine for TPC over time."
     },
     "No distant recurrence among patients whose ctDNA cleared": {
       "decision": "unsure",

@@ -44,10 +44,14 @@
       "evidence": "The DFS events included noninvasive and invasive breast cancer recurrences (local, regional, or distant), second primary noninvasive and invasive breast and cancers other than basal/squamous-cell carcinoma of the skin and carcinoma in situ of the cervix, and death from any cause."
     },
     "Completed chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Chemotherapy was completed by 305 patients (94.7%) in the CEF-T group and by 302 patients (92.9%) in the PCb group. Dose reductions were needed for 30 patients (9.3%) in the CEF-T group and 28 patients (8.6%) in the PCb group."
     },
     "Needed dose reductions": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "Chemotherapy was completed by 305 patients (94.7%) in the CEF-T group and by 302 patients (92.9%) in the PCb group. Dose reductions were needed for 30 patients (9.3%) in the CEF-T group and 28 patients (8.6%) in the PCb group."
     },
     "Grade 3 or 4 anaemia": {
       "decision": "canonical",

@@ -32,8 +32,9 @@
       "note": "This is the count of biochemical relapses, based on a PSA rise threshold."
     },
     "Participants starting a next-line treatment": {
-      "decision": "none",
-      "evidence": "In secondary analysis, differences between groups did not meet conventional levels of statistical significance for biochemical relapse-free survival (control, 18 vs PSMAiSRT, 9 events; P = .06; HR, 0.47; 95% CI, 0.21-1.05). TFS favored PSMAiSRT (control, 12 vs PSMAiSRT, 4 events; HR, 0.32; 95% CI, 0.10-1.00; P = .04)."
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "The next line of therapy was initiated based on the treating physician’s judgment."
     },
     "Participants with distant metastasis by conventional imaging": {
       "decision": "canonical",
@@ -41,11 +42,13 @@
       "evidence": "No differences were seen in distant metastasis (control, 4 vs PSMAiSRT, 5) or overall survival (1 death per arm)."
     },
     "Receipt of pelvic salvage radiotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
       "evidence": "Intensified SRT was delivered to 33 of 64 imaged participants (52%). Before randomization, 19 (30%) experimental patients were planned for pelvic RT, but with PSMA-PET guidance, 35 (55%) received pelvic SRT, compared with 31 (48%) in the control arm (ns)."
     },
     "Receipt of intensified salvage radiotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
       "evidence": "Intensified SRT was delivered to 33 of 64 imaged participants (52%). Before randomization, 19 (30%) experimental patients were planned for pelvic RT, but with PSMA-PET guidance, 35 (55%) received pelvic SRT, compared with 31 (48%) in the control arm (ns)."
     },
     "Receipt of adjuvant hormone therapy": {

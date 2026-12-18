@@ -30,12 +30,14 @@
       "evidence": "Neutropenia 44 (21) 43 (20) 62 (28) 72 (33)"
     },
     "Second-line therapy": {
-      "decision": "none",
-      "note": "Subsequent treatment status or use has no corresponding endpoint in the list."
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "Similar proportions of patients in both groups received subsequent lines of therapy (control/experimental: second line 73%/71%, third line 51%/49%, fourth line 31%/32%; Fig 3) and nonpalliative locoregional treatments (control/experimental: 16%/16%)."
     },
     "Third-line therapy": {
-      "decision": "none",
-      "note": "Subsequent treatment status or use has no corresponding endpoint in the list."
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "Similar proportions of patients in both groups received subsequent lines of therapy (control/experimental: second line 73%/71%, third line 51%/49%, fourth line 31%/32%; Fig 3) and nonpalliative locoregional treatments (control/experimental: 16%/16%)."
     },
     "Fourth-line therapy": {
       "decision": "none",
@@ -74,8 +76,9 @@
       "note": "Subsequent treatment status or use has no corresponding endpoint in the list."
     },
     "Anti-EGFR rechallenge after intervening treatment": {
-      "decision": "none",
-      "note": "Subsequent treatment status or use has no corresponding endpoint in the list."
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Although a higher proportion of patients in the experimental group received an anti-EGFR–based treatment after the first disease progression (20% v 31%, P = .031), no difference was reported in terms of anti-EGFR retreatment after at least one anti-EGFR–free intervening therapy (27% v 33%, P = .262)."
     }
   }
 }

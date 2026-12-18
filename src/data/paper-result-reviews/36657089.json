@@ -58,11 +58,13 @@
       "note": "I could not verify how the authors measured “Recurrence or persistent disease” from the available article text."
     },
     "Started neoadjuvant chemotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
       "evidence": "Of 691 allocated to NAC who provided clinical follow-up (Fig 1), 674 (97.5%) started NAC, at a median of 11 (IQR, 7-14) days after random assignment"
     },
     "Completed 6 weeks of neoadjuvant chemotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "treatment-completion",
       "evidence": "Of 699 patients allocated to NAC, 674 (96%) started and 606 (87%) completed NAC."
     },
     "Obstructive symptoms requiring expedited surgery": {
@@ -91,15 +93,18 @@
       "evidence": "Notably, T4 disease was reduced from 107 of 351 (31%) in the control group to 142 of 686 (21%) after NAC, P < .001."
     },
     "Started adjuvant chemotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
       "evidence": "Despite postoperative AC being recommended regardless of histology, AC was started more often in the NAC (584/686 [85%]) than control group (260/351 [74%]), at median postoperative intervals of 49 (IQR, 41-56) days and 48 (IQR, 42-56) days, respectively."
     },
     "Started adjuvant chemotherapy, histologically high-risk tumours": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
       "evidence": "In patients with histologically high-risk tumors (node-positive, T4 or EMVI), uptake of chemotherapy was similar in the NAC and control groups: 88% (344/390) versus 88% (223/253), P = .98."
     },
     "Started adjuvant chemotherapy, histologically low-risk tumours": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
       "evidence": "By contrast, patients with low-risk histology were much more likely to start AC if allocated to NAC than control (81% [240/296] v 39% [37/94], P < .0001, Data Supplement)."
     },
     "Procedure resulting in a stoma": {

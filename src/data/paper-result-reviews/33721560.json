@@ -46,17 +46,20 @@
     "Loss to follow-up": {
       "decision": "none"
     },
-    "Subsequent anticancer therapy": {
-      "decision": "none"
-    },
     "Subsequent chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "the most common subsequent non-protocol therapies included chemotherapy (108 out of 406 [27%] patients in the atezolizumab arm vs 99 out of 403 patients [25%] in the observation arm), immunotherapy (35 out of 406 patients [9%] in the atezolizumab arm vs 84 out of 403 patients [21%] in the observation arm), and targeted therapy (22 out of 406 patients [5%] vs 7 out of 403 [2%] patients in the atezolizumab and observation arms, respectively)."
     },
     "Subsequent immunotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "the most common subsequent non-protocol therapies included chemotherapy (108 out of 406 [27%] patients in the atezolizumab arm vs 99 out of 403 patients [25%] in the observation arm), immunotherapy (35 out of 406 patients [9%] in the atezolizumab arm vs 84 out of 403 patients [21%] in the observation arm), and targeted therapy (22 out of 406 patients [5%] vs 7 out of 403 [2%] patients in the atezolizumab and observation arms, respectively)."
     },
     "Subsequent targeted therapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "the most common subsequent non-protocol therapies included chemotherapy (108 out of 406 [27%] patients in the atezolizumab arm vs 99 out of 403 patients [25%] in the observation arm), immunotherapy (35 out of 406 patients [9%] in the atezolizumab arm vs 84 out of 403 patients [21%] in the observation arm), and targeted therapy (22 out of 406 patients [5%] vs 7 out of 403 [2%] patients in the atezolizumab and observation arms, respectively)."
     },
     "Completion of treatment or observation": {
       "decision": "none"

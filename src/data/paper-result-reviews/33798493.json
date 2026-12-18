@@ -48,7 +48,9 @@
   },
   "endpoints": {
     "Completed all 12 cycles of FOLFOX": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "46 (61%) of 75 patients required at least one component of FOLFOX chemotherapy to be dose reduced or omitted on one or more cycles. 13 (16%) of 81 patients completed all 12 cycles of FOLFOX."
     },
     "FOLFOX component dose reduced or omitted": {
       "decision": "none"
@@ -99,7 +101,9 @@
       "evidence": "Biliary event‡ 2 (2%) 2 (2%) 1 (1%) 13 (16%) 13 (16%) 2 (2%) 2 (2%) 2 (2%) 0 2 (2%) 1 (1%) 0"
     },
     "Off-protocol chemotherapy in the control group": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Eight (10%) of 81 patients assigned to ASC only received off-protocol chemotherapy."
     }
   }
 }

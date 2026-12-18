@@ -60,10 +60,14 @@
       "decision": "none"
     },
     "Chemotherapy before or after surgery": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Received chemotherapy (neo and/or adjuvant) No 3 4.2 Yes 68 95.8"
     },
     "Radiotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Received radiotherapy No 54 76.1 Yes 17 23.9"
     },
     "No health insurance of any kind": {
       "decision": "none"

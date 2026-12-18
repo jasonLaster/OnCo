@@ -79,12 +79,9 @@
   },
   "endpoints": {
     "Received adjuvant chemotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
       "evidence": "Conversely, among 531 patients with high-risk pathological stage II or stage III disease and ctDNA-negative status 4 weeks after surgery, 41.2% (219 out of 531) of patients received ACT."
-    },
-    "ctDNA clearance": {
-      "decision": "none",
-      "evidence": "In this analysis, ACT was associated with a higher estimated cumulative incidence of ctDNA clearance in 68.48% (63 out of 92) of patients by week 24 after surgery compared with 12.2% (11 out of 90) of patients who did not receive ACT (adjusted HR 8.50, 95% CI 4.2–17.3, P < 0.0001; HR was adjusted for sex, age, stage, MSI and performance status) (Fig. 5a)."
     },
     "Age under 70 years": {
       "decision": "unsure",

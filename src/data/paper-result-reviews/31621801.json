@@ -116,14 +116,6 @@
     }
   },
   "endpoints": {
-    "ctDNA detected after surgery": {
-      "decision": "none",
-      "evidence": "Circulating tumor DNA was detectable in 20 of 96 (21%) postsurgical samples and was associated with inferior recurrence-free survival (hazard ratio [HR], 3.8; 95% CI, 2.4-21.0; P < .001)."
-    },
-    "ctDNA detected after chemotherapy": {
-      "decision": "none",
-      "evidence": "Circulating tumor DNA was detectable in 15 of 88 (17%) postchemotherapy samples."
-    },
     "Adjuvant chemotherapy completed": {
       "decision": "unsure",
       "note": "I could not verify how the authors measured “Adjuvant chemotherapy completed” from the available abstract."
@@ -133,7 +125,8 @@
       "note": "I could not verify how the authors measured “Full 24-week course completed” from the available abstract."
     },
     "Postsurgical ctDNA positive among patients who recurred": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "ctdna-detection",
       "evidence": "Circulating tumor DNA was detectable in 20 of 96 (21%) postsurgical samples and was associated with inferior recurrence-free survival (hazard ratio [HR], 3.8; 95% CI, 2.4-21.0; P < .001)."
     },
     "Recurrence-free interval": {

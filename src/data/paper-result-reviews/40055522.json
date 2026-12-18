@@ -133,12 +133,14 @@
       "evidence": "RFI time was calculated from the date of randomization to the date of recurrence confirmation or the last date at which the patient was known to be free of disease (censoring time)."
     },
     "Received adjuvant chemotherapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
       "evidence": "Significantly fewer patients with a T4 tumor in the ctDNA-guided group received ACT (12 of 44, 27.3%) compared to the standard management group (14 of 20, 70.0%; P = 0.002)."
     },
     "Adjuvant chemotherapy regimen received": {
-      "decision": "none",
-      "evidence": "Oxaliplatin-based chemo, n (%) 4 (2.7) 28 (9.5) 32 (7.3) Single-agent fluoropyrimidine, n (%) 37 (25.2) 17 (5.8) 54 (12.2)"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Patients with a positive ctDNA result at either week 4 or week 7 received adjuvant single-agent fluoropyrimidine or oxaliplatin-based chemotherapy, with the treatment regimen at clinician’s discretion."
     },
     "Curative-intent resection of the recurrence": {
       "decision": "none",
@@ -147,14 +149,6 @@
     "Death without recurrence": {
       "decision": "none",
       "evidence": "The number of patients who experienced a recurrence was 24 (8.2%), whereas 9 patients (3%) died without evidence of recurrence in the ctDNA-guided arm. The corresponding statistics were 14 (9.5%) and 3 patients (2%) for the standard management arm."
-    },
-    "ctDNA detected after surgery": {
-      "decision": "none",
-      "evidence": "Postoperative ctDNA was detected in 5 of 59 patients (8.5%) with dMMR cancers (Extended Data Fig. 3)."
-    },
-    "ctDNA detected at either timepoint": {
-      "decision": "none",
-      "evidence": "Among the 294 patients in the ctDNA-guided arm, postoperative ctDNA analysis was successful in 291 patients. Plasma samples were collected for ctDNA analysis from all patients at weeks 4 and 7 after surgery. The second week 7 testing was performed to see if this increased test sensitivity due to an anticipated increase in ctDNA detection rate with time after surgery and with more volume sampled."
     },
     "Timepoint of the positive postoperative ctDNA result": {
       "decision": "none",
@@ -167,10 +161,6 @@
     "Postoperative ctDNA molecular burden": {
       "decision": "none",
       "evidence": "Among the postoperative ctDNA-positive patients, the molecular tumor burden was measured as the number of tumor-derived mutant molecules per milliliter plasma (TDMM; median of 0.38, IQR 0.135–3.8). Patients with a TDMM higher than the median had a lower ctDNA clearance rate (75% versus 100%, P = 0.047) and a worse RFS than patients with a TDMM less than the median, with a 5-year RFS of 58.9% versus 95.2% (HR 10.62; 95% CI 1.34–83.95; P = 0.005; Fig. 4a)."
-    },
-    "ctDNA clearance": {
-      "decision": "none",
-      "evidence": "ctDNA clearance (postoperative ctDNA positive to EOT ctDNA negative), analyzed with the same colorectal targeted panel as the postoperative ctDNA analysis, was observed in 35 (87.5%) patients. Clearance was achieved in 24 of 26 (92.3%) patients treated with oxaliplatin doublet chemotherapy and 11 of 14 (78.6%) patients treated with single-agent fluoropyrimidine chemotherapy (Fig. 5a)."
     },
     "Variants tracked per patient": {
       "decision": "none",

@@ -195,9 +195,6 @@
     "CNS progression events": {
       "decision": "none"
     },
-    "Treatment duration": {
-      "decision": "none"
-    },
     "No tissue for central fusion partner testing": {
       "decision": "none"
     },
@@ -211,10 +208,14 @@
       "decision": "none"
     },
     "No previous brain radiotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Six of the 12 patients with measurable CNS disease had no previous brain radiotherapy and one received radiotherapy more than 2 months before starting entrectinib."
     },
     "Radiotherapy more than two months before entrectinib": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Six of the 12 patients with measurable CNS disease had no previous brain radiotherapy and one received radiotherapy more than 2 months before starting entrectinib."
     }
   }
 }

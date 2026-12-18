@@ -39,28 +39,42 @@
       "decision": "none"
     },
     "Adjuvant chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy timing Adjuvantb 2152 (72.8%) 1985 (73.8%) 77 (65.3%) 60 (69.0%) W vs B: P=0.007 Neo-adjuvant 460 (15.6%) 397 (14.8%) 28 (23.7%) 18 (20.7%) W vs A: P=0.221 (NS) Palliative 54 (1.8%) 46 (1.7%) 5 (4.2%) 3 (3.5%)"
     },
     "Neoadjuvant chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy timing Adjuvantb 2152 (72.8%) 1985 (73.8%) 77 (65.3%) 60 (69.0%) W vs B: P=0.007 Neo-adjuvant 460 (15.6%) 397 (14.8%) 28 (23.7%) 18 (20.7%) W vs A: P=0.221 (NS) Palliative 54 (1.8%) 46 (1.7%) 5 (4.2%) 3 (3.5%)"
     },
     "Palliative chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy timing Adjuvantb 2152 (72.8%) 1985 (73.8%) 77 (65.3%) 60 (69.0%) W vs B: P=0.007 Neo-adjuvant 460 (15.6%) 397 (14.8%) 28 (23.7%) 18 (20.7%) W vs A: P=0.221 (NS) Palliative 54 (1.8%) 46 (1.7%) 5 (4.2%) 3 (3.5%)"
     },
     "Anthracycline or taxane chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy regimen Anthracycline &/or taxane 2642 (89.4%) 2405 (89.4%) 110 (93.2%) 80 (92.0%) W vs B: P=0.239 (NS) Otherc 24 (0.8%) 23 (0.9%) 0 (0%) 1 (1.2%) W vs A: P=0.653 (NS) None 290 (9.8%) 262 (9.7%) 8 (6.8%) 6 (6.9%)"
     },
     "Other chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy regimen Anthracycline &/or taxane 2642 (89.4%) 2405 (89.4%) 110 (93.2%) 80 (92.0%) W vs B: P=0.239 (NS) Otherc 24 (0.8%) 23 (0.9%) 0 (0%) 1 (1.2%) W vs A: P=0.653 (NS) None 290 (9.8%) 262 (9.7%) 8 (6.8%) 6 (6.9%)"
     },
     "No chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Chemotherapy regimen Anthracycline &/or taxane 2642 (89.4%) 2405 (89.4%) 110 (93.2%) 80 (92.0%) W vs B: P=0.239 (NS) Otherc 24 (0.8%) 23 (0.9%) 0 (0%) 1 (1.2%) W vs A: P=0.653 (NS) None 290 (9.8%) 262 (9.7%) 8 (6.8%) 6 (6.9%)"
     },
     "Adjuvant trastuzumab": {
       "decision": "none"
     },
     "Adjuvant radiotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Adjuvant radiotherapy Yes 2358 (79.8%) 2160 (80.3%) 87 (73.7%) 67 (77.0%)"
     },
     "Adjuvant hormone treatment": {
       "decision": "none"
@@ -69,7 +83,9 @@
       "decision": "none"
     },
     "Ovarian irradiation": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Irradiation Yes 11 (0.6%) 11 (0.6%) 0 (0%) 0 (0%)"
     },
     "Oophorectomy": {
       "decision": "none"
@@ -84,7 +100,9 @@
       "decision": "none"
     },
     "Chemotherapy for early breast cancer": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Use of chemotherapy in early breast cancer patients was similarly high in all ethnic groups (89% B vs 88.6% W vs 89.7% A)"
     }
   }
 }

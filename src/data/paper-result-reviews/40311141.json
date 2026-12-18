@@ -13,10 +13,14 @@
       "evidence": "Grade 3 or greater adverse events were reported in 88.9% and 88.2% in the acalabrutinib and placebo arms, respectively."
     },
     "Induction completion": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "In the acalabrutinib arm, 74.2% (n = 222) of patients completed induction treatment versus 75.3% (n = 225) in the placebo arm."
     },
     "Rituximab maintenance completion": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Regarding maintenance therapy, 51.5% (n = 154) of patients completed rituximab maintenance per protocol in the acalabrutinib arm compared with 45.8% (n = 137) in the placebo arm."
     },
     "Study drug discontinuation": {
       "decision": "canonical",
@@ -73,10 +77,14 @@
       "evidence": "Of the 137 PFS events in the placebo arm, 99 were PD per the independent review committee. Of these 99 progressors, 75 (75.8%) received at least one subsequent anticancer therapy, and among these 75, 68 (90.7%) received BTKis."
     },
     "Patients who crossed over to acalabrutinib": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "In the placebo arm, 51 patients crossed over to acalabrutinib after experiencing disease progression on placebo and an additional 25 patients switched to BTKi outside of the study."
     },
     "Patients who switched to a BTK inhibitor outside the study": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "In the placebo arm, 51 patients crossed over to acalabrutinib after experiencing disease progression on placebo and an additional 25 patients switched to BTKi outside of the study."
     },
     "Grade 3 or higher infections adjusted for exposure": {
       "decision": "canonical",
@@ -102,7 +110,9 @@
       "evidence": "The cause of death was disease progression in 30 (10%) versus 43 (14.4%) and adverse events in 46 (15.4%) and 41 (13.7%) in the acalabrutinib and placebo arms, respectively (Table 2); 11 of the 43 deaths in the placebo arm because of disease progression occurred within the first 6 months of the study."
     },
     "Second-line BTK inhibitor use among deceased patients": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Of the 106 deaths in the placebo arm, 38 occurred in patients who received a BTKi as a second-line therapy and 68 occurred in patients who did not receive a BTKi as a second-line therapy."
     },
     "Subsequent treatment with a BTK inhibitor": {
       "decision": "canonical",

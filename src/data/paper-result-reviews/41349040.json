@@ -38,16 +38,19 @@
       "evidence": "Fourteen patients treated with enzalutamide monotherapy (3.9%) and 32 patients treated with leuprolide alone (8.9%) experienced a symptomatic skeletal event. Most of these patients had radiation therapy to bone (monotherapy, 1.4%; leuprolide alone, 3.9%) or opiate use due to bone pain (monotherapy, 1.4%; leuprolide alone, 3.4%); the remaining cause of events (e.g., surgery to bone, pathological bone fracture, spinal cord compression) comprised < 1% of patients in both treatment groups. The 5-year rate (95% CI) of remaining free from a first symptomatic skeletal event was 95.8% (92.9-97.6) for "
     },
     "Any subsequent antineoplastic therapy": {
-      "decision": "none",
-      "evidence": "Patients taking ≥1 subsequent antineoplastic therapies, total 84 (23.7) 139 (38.8)"
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "Patients taking ≥1 subsequent antineoplastic therapies, total 84 (23.7) 139 (38.8) Chemotherapy 18 (5.1) 38 (10.6) Docetaxel 15 (4.2) 31 (8.7)"
     },
     "Subsequent chemotherapy": {
-      "decision": "none",
-      "evidence": "Chemotherapy 18 (5.1) 38 (10.6)"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Patients taking ≥1 subsequent antineoplastic therapies, total 84 (23.7) 139 (38.8) Chemotherapy 18 (5.1) 38 (10.6) Docetaxel 15 (4.2) 31 (8.7)"
     },
     "Subsequent docetaxel": {
-      "decision": "none",
-      "evidence": "Docetaxel 15 (4.2) 31 (8.7)"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Patients taking ≥1 subsequent antineoplastic therapies, total 84 (23.7) 139 (38.8) Chemotherapy 18 (5.1) 38 (10.6) Docetaxel 15 (4.2) 31 (8.7)"
     },
     "Any distant metastasis": {
       "decision": "canonical",

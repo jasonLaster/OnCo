@@ -68,15 +68,18 @@
       "evidence": "Upstaging at progression occurred in 11 (30.6%) of 36 SBRT patients and 10 (34.5%) of 29 177Lu + SBRT patients (P = .74), and further upstaging in nine (25%) versus three (10.3%) patients, respectively (P = .13; Data Supplement, Table S2)."
     },
     "Salvage hormonal therapy alone": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
       "evidence": "Upon progression, salvage hormonal therapy alone was used in 16 (38%) patients in the SBRT group and nine patients (20%) in the 177Lu + SBRT group, and salvage hormonal therapy with repeat SBRT to all metastatic sites was used in 10 patients in both groups (24% and 22%, respectively). Repeat SBRT to all metastatic sites without hormonal therapy was delivered in eight (19%) patients in the SBRT group and nine (20%) patients in the 177Lu + SBRT group."
     },
     "Salvage hormonal therapy with repeat SBRT": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
       "evidence": "Upon progression, salvage hormonal therapy alone was used in 16 (38%) patients in the SBRT group and nine patients (20%) in the 177Lu + SBRT group, and salvage hormonal therapy with repeat SBRT to all metastatic sites was used in 10 patients in both groups (24% and 22%, respectively). Repeat SBRT to all metastatic sites without hormonal therapy was delivered in eight (19%) patients in the SBRT group and nine (20%) patients in the 177Lu + SBRT group."
     },
     "Repeat SBRT without salvage hormonal therapy": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
       "evidence": "Upon progression, salvage hormonal therapy alone was used in 16 (38%) patients in the SBRT group and nine patients (20%) in the 177Lu + SBRT group, and salvage hormonal therapy with repeat SBRT to all metastatic sites was used in 10 patients in both groups (24% and 22%, respectively). Repeat SBRT to all metastatic sites without hormonal therapy was delivered in eight (19%) patients in the SBRT group and nine (20%) patients in the 177Lu + SBRT group."
     },
     "Interval PSA change before SBRT: increase": {
@@ -106,7 +109,9 @@
       "decision": "none"
     },
     "Receipt of radiation after radioligand therapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Seven (16%) patients had a ≥30% reduction in the size of at least one target lesion on the post–177Lu-PNT2002 interval PSMA PET/CT, prompting a reduction in target volume and a dose adjustment for SBRT. Two (4%) had a complete resolution of all disease radiographically. One (2%) patient had progressive disease on the post–177Lu-PNT2002 interval PSMA PET/CT, manifesting as multiple new lesions; this patient did not receive SBRT. The remaining 44 (98%) received SBRT after a median interval of 5.9 weeks (IQR, 5.0-7.1 weeks) from the second cycle of 177Lu-PNT2002."
     },
     "Interval from second radioligand cycle to radiation": {
       "decision": "none"

@@ -383,19 +383,24 @@
       "decision": "none"
     },
     "Received treatment for at least three months": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "A total of 88 patients (69.8%) received sotorasib for 3 months or more, 60 (47.6%) for 6 months or more, and 41 (32.5%) for 9 months or more."
     },
     "Received treatment for at least six months": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "A total of 88 patients (69.8%) received sotorasib for 3 months or more, 60 (47.6%) for 6 months or more, and 41 (32.5%) for 9 months or more."
     },
     "Received treatment for at least nine months": {
-      "decision": "none"
-    },
-    "Dose reduction for any reason": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "A total of 88 patients (69.8%) received sotorasib for 3 months or more, 60 (47.6%) for 6 months or more, and 41 (32.5%) for 9 months or more."
     },
     "Treatment stopped for any reason": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "As of the data-cutoff date, 103 patients (81.7%) had discontinued treatment with sotorasib; disease progression (in 83 patients [65.9%]) and adverse events regardless of attribution (in 11 [8.7%]) were the most common reasons for discontinuation (Fig. S1 in the Supplementary Appendix)."
     },
     "Treatment stopped because of progression": {
       "decision": "none"
@@ -413,9 +418,6 @@
       "decision": "none"
     },
     "Dose interruption or reduction for treatment-related nausea": {
-      "decision": "none"
-    },
-    "Duration of treatment": {
       "decision": "none"
     }
   }

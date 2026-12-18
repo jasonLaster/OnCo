@@ -117,10 +117,6 @@
     }
   },
   "endpoints": {
-    "ctDNA detected after surgery": {
-      "decision": "none",
-      "evidence": "Of these 2,109 patients, 15.93% (336/2,109) were MRD positive, of whom 78.27% (263/336) experienced recurrence, whereas only 13.14% (233/1,773) of MRD-negative patients experienced recurrence (hazard ratio (HR): 11.99, 95% confidence interval (CI): 10.02–14.35, P < 0.0001; Fig. 2a), demonstrating 24-month DFS (from the landmark timepoint) of 20.57% (95% CI: 16.14–25.37%) versus 85.10% (95% CI: 83.20–86.90%), respectively. Remarkably, 36-month DFS for MRD-positive and MRD-negative patients were 16.7% (95% CI: 12.1–21.9%) versus 83.5% (95% CI: 81.2–85.6%)."
-    },
     "Lead time from ctDNA positivity to radiological recurrence": {
       "decision": "none",
       "evidence": "Furthermore, we analyzed a subgroup of patients for whom ctDNA status in both MRD and surveillance windows was available (n = 1,664). Notably, 84.33% (253/300) of patients who were ctDNA positive in the surveillance window recurred, whereas only 5.27% (72/1,364) of those who were ctDNA negative in that window recurred (Extended Data Fig. 3b), which is consistent with the recurrence rates observed in the overall surveillance window analysis cohort (84.19% versus 6.01%; Fig. 2e). Longitudinally, ctDNA positivity preceded radiological recurrence by a median of 5.91 months (range, 0–33.15 months)."
@@ -139,11 +135,13 @@
       "evidence": "In our cohort of 2,240 patients with CRC, the following actionable biomarkers were identified: wild-type (WT) RAS/BRAF in 1,125 (50.22%) patients, high tumor mutational burden (TMB) in 230 (10.27%) patients, MSI high in 215 (9.55%) patients, BRAF V600E in 178 (7.94%) patients, KRAS G12C in 49 (2.19%) patients, ERBB2 amplification in 36 (1.61%) patients"
     },
     "High tumor mutational burden prevalence": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "tmb",
       "evidence": "In our cohort of 2,240 patients with CRC, the following actionable biomarkers were identified: wild-type (WT) RAS/BRAF in 1,125 (50.22%) patients, high tumor mutational burden (TMB) in 230 (10.27%) patients, MSI high in 215 (9.55%) patients, BRAF V600E in 178 (7.94%) patients, KRAS G12C in 49 (2.19%) patients, ERBB2 amplification in 36 (1.61%) patients"
     },
     "Microsatellite instability high prevalence": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "msi-high",
       "evidence": "In our cohort of 2,240 patients with CRC, the following actionable biomarkers were identified: wild-type (WT) RAS/BRAF in 1,125 (50.22%) patients, high tumor mutational burden (TMB) in 230 (10.27%) patients, MSI high in 215 (9.55%) patients, BRAF V600E in 178 (7.94%) patients, KRAS G12C in 49 (2.19%) patients, ERBB2 amplification in 36 (1.61%) patients"
     },
     "BRAF V600E prevalence": {
@@ -159,8 +157,9 @@
       "evidence": "In our cohort of 2,240 patients with CRC, the following actionable biomarkers were identified: wild-type (WT) RAS/BRAF in 1,125 (50.22%) patients, high tumor mutational burden (TMB) in 230 (10.27%) patients, MSI high in 215 (9.55%) patients, BRAF V600E in 178 (7.94%) patients, KRAS G12C in 49 (2.19%) patients, ERBB2 amplification in 36 (1.61%) patients"
     },
     "Received adjuvant chemotherapy": {
-      "decision": "none",
-      "evidence": "Of 1,349 patients with high-risk pathological stage II or stage III colon cancer included in this analysis, 14.23% (192/1,349) were ctDNA positive during the MRD window, 75.52% (145/192) of whom received ACT, whereas 85.77% (1,157/1,349) were ctDNA negative during the MRD window, 49.35% (571/1,157) of whom received ACT. We observed that MRD-positive patients derived significant benefit from ACT (adjusted HR: 0.23, 95% CI: 0.15–0.35, P < 0.0001; clinical recurrence rate: 60.68% (88/145) for the ACT group versus 95.74% (45/47) for the observation group; Extended Data Fig. 7a)."
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Of 1,349 patients with high-risk pathological stage II or stage III colon cancer included in this analysis, 14.23% (192/1,349) were ctDNA positive during the MRD window, 75.52% (145/192) of whom received ACT, whereas 85.77% (1,157/1,349) were ctDNA negative during the MRD window, 49.35% (571/1,157) of whom received ACT."
     },
     "Clinical recurrence": {
       "decision": "canonical",
@@ -168,11 +167,13 @@
       "evidence": "Among patients who had transient clearance (n = 58) in response to ACT, 86.2% (50/58) experienced clinical recurrence. Of these, 14.0% (7/50), 76.0% (38/50) and 96.0% (48/50) of patients converted back to ctDNA positivity by 6 months, 12 months and 18 months after surgery, respectively (Fig. 6c)."
     },
     "ctDNA clearance pattern": {
-      "decision": "none",
-      "evidence": "For those with available ctDNA after MRD, 37.56% (68/181) of patients had sustained ctDNA clearance and 32.04% (58/181) had transient ctDNA clearance, whereas 30.39% (55/181) of patients did not clear their ctDNA. We then evaluated the association of the ctDNA clearance pattern with DFS. Compared to patients with sustained ctDNA clearance (events: 10.29% (7/68)), patients with transient clearance or no clearance had significantly shortened DFS and OS (transient clearance (DFS: HR: 19.72, 95% CI: 8.61–45.17, P < 0.0001, events: 86.21% (50/58); OS: HR: 25.51, 95% CI: 3.10–3,314.73, P = 0.0007)"
+      "decision": "canonical",
+      "canonical": "ctdna-clearance",
+      "evidence": "For those with available ctDNA after MRD, 37.56% (68/181) of patients had sustained ctDNA clearance and 32.04% (58/181) had transient ctDNA clearance, whereas 30.39% (55/181) of patients did not clear their ctDNA."
     },
     "Return to ctDNA positivity": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "ctdna-detection",
       "evidence": "Among patients who had transient clearance (n = 58) in response to ACT, 86.2% (50/58) experienced clinical recurrence. Of these, 14.0% (7/50), 76.0% (38/50) and 96.0% (48/50) of patients converted back to ctDNA positivity by 6 months, 12 months and 18 months after surgery, respectively (Fig. 6c)."
     },
     "Molecular recurrence": {

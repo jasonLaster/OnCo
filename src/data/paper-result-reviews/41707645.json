@@ -110,12 +110,14 @@
       "evidence": "In TCGA and FUSCC, high-TmS patients primarily comprised a subset of BL1 or basal-like immune-suppressed (BLIS) subtypes plus a small group of patients from each of the other subtypes."
     },
     "Received an anthracycline": {
-      "decision": "none",
-      "evidence": "anthracycline-taxane combination regimens, while FUSCC patients received primarily taxane-based regimens"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Variable chemotherapy regimens: 36.1% anthracyclines, 26.5% taxanes."
     },
     "Received a taxane": {
-      "decision": "none",
-      "evidence": "anthracycline-taxane combination regimens, while FUSCC patients received primarily taxane-based regimens"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "Variable chemotherapy regimens: 36.1% anthracyclines, 26.5% taxanes."
     },
     "Received carboplatin": {
       "decision": "unsure",

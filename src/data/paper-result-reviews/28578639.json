@@ -194,7 +194,9 @@
       "evidence": "There were 12 grade 5 adverse events, including 9 in the combination group (2 events of pneumonia [1 including sepsis], 2 events of stroke, and 1 event each of dyspnea, lower respiratory tract infection, liver failure, pulmonary hemorrhage, and chest infection) and 3 in the ADT-alone group (2 events of myocardial infarction and 1 event of bronchopneumonia)."
     },
     "Stopping abiraterone for planned completion": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "The median duration of abiraterone treatment was 23.7 months in the patients for whom the duration was capped at 2 years (67% reported stopping for treatment completion) and 33.2 months in the patients who could continue through progression (51% reported permanent stopping for progression and 20% for excessive toxic effects) (Table S2 and Fig. S2 in the Supplementary Appendix)."
     },
     "Stopping abiraterone for progression": {
       "decision": "none"
@@ -211,10 +213,14 @@
       "decision": "none"
     },
     "Life-prolonging treatment after progression": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "The median time from relapse to life-prolonging therapy for castration-resistant prostate cancer (abiraterone, enzalutamide, docetaxel, cabazitaxel, or radium-223) or any subsequent therapy was similar in the two groups, but absolute numbers of patients reporting life-prolonging or any treatment after progression were higher in the ADT-alone group than in the combination group (ADT-alone group, 310 and 477, respectively, of 957 patients; combination group, 131 and 196, respectively, of 960 patients)."
     },
     "Any subsequent treatment after progression": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "The median time from relapse to life-prolonging therapy for castration-resistant prostate cancer (abiraterone, enzalutamide, docetaxel, cabazitaxel, or radium-223) or any subsequent therapy was similar in the two groups, but absolute numbers of patients reporting life-prolonging or any treatment after progression were higher in the ADT-alone group than in the combination group (ADT-alone group, 310 and 477, respectively, of 957 patients; combination group, 131 and 196, respectively, of 960 patients)."
     }
   }
 }

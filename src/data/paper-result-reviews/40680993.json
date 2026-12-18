@@ -26,7 +26,8 @@
       "evidence": "At the time of the final OS analysis, 299 deaths were reported in 142/234 participants (60.7%) in the 177Lu-PSMA-617 arm and 157/234 (67.1%) in the ARPI change arm"
     },
     "Protocol crossover to 177Lu-PSMA-617": {
-      "decision": "none",
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
       "evidence": "At the time of the final OS analysis, 141/234 participants (60.3%) randomized to ARPI change had crossed over to receive 177Lu-PSMA-617, representing 75.4% of the 187 who had centrally confirmed radiographic progression."
     },
     "Time to first dry mouth topic": {
@@ -50,7 +51,9 @@
       "note": "The text names time to chemotherapy. I could not confirm whether death before chemotherapy counted as an event in Supplementary Figure S4."
     },
     "Subsequent chemotherapy": {
-      "decision": "none"
+      "decision": "canonical",
+      "canonical": "chemotherapy-receipt",
+      "evidence": "After discontinuation, 130/234 participants (55.6%) in the 177Lu-PSMA-617 arm and 121/234 (51.7%) in the ARPI change arm received chemotherapy"
     },
     "Any treatment-emergent adverse event": {
       "decision": "canonical",

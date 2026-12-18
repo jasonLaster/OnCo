@@ -3,12 +3,14 @@
   "reviewedBy": "OpenAI Codex",
   "endpoints": {
     "Completion of six cycles": {
-      "decision": "none",
-      "note": "The endpoint list does not include this measure."
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "365 of 382 (95.5%) patients in THP and 362 of 384 (94.3%) patients in TCbHP completed all six cycles of neoadjuvant treatment."
     },
     "Chemotherapy dose reduction": {
-      "decision": "unsure",
-      "note": "The paper describes reasons to reduce doses but does not attribute every reported reduction to an adverse event."
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "In the THP group, dose reductions of taxane were required for 31 patients (8.1%). In the TCbHP group, 97 patients (25.3%) required dose reductions: 4 patients (1.0%) for taxane alone, 58 patients (15.1%) for carboplatin alone, and 35 patients (9.1%) for both agents."
     },
     "Any treatment-related adverse event": {
       "decision": "canonical",
@@ -34,11 +36,6 @@
       "decision": "none",
       "note": "Deaths attributed to treatment are narrower than all-cause mortality. The authors give no separate cause classification.",
       "evidence": "No treatment-related deaths were reported."
-    },
-    "Treatment discontinuation for any reason": {
-      "decision": "none",
-      "note": "The report counts all discontinuations without restricting them to adverse events.",
-      "evidence": "Treatment discontinuation was observed in 17 patients (4.5%) in THP and 22 patients (5.7%) in TCbHP (Fig 1)."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "pmid": "38129136",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol; claude-fable-5-2",
   "groups": {},
   "endpoints": {
     "Progression-free at 5 years": {
@@ -23,7 +23,7 @@
       "canonical": "tfst",
       "evidence": "TFST, time to first subsequent therapy or death."
     },
-    "Free of subsequent therapy at 5 years": {
+    "Alive and free of subsequent therapy at 5 years": {
       "decision": "canonical",
       "canonical": "tfst",
       "evidence": "TFST, time to first subsequent therapy or death.",
@@ -32,6 +32,10 @@
     "Subsequent PARP inhibitor": {
       "decision": "none",
       "evidence": "Patients receiving a PARP inhibitor during any 78 (20) 90 (46) 27 (20) 33 (45)"
+    },
+    "Subsequent PARP inhibitor therapy": {
+      "decision": "none",
+      "evidence": "Analysis did not account for subsequent PARP inhibitor therapy; 19% of olaparib plus bevacizumab patients versus 56% of placebo plus bevacizumab patients received subsequent PARP inhibitor therapy (figure 2A)."
     }
   }
 }

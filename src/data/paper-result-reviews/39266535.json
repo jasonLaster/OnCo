@@ -1,6 +1,6 @@
 {
   "pmid": "39266535",
-  "reviewedBy": "gpt-6.2-sol",
+  "reviewedBy": "gpt-6.2-sol; claude-fable-5-2",
   "groups": {},
   "endpoints": {
     "Immune-mediated adverse event or infusion reaction, any grade": {
@@ -22,6 +22,163 @@
       "decision": "none",
       "evidence": "the primary endpoints were amended to include assessments of PFS and OS in patients with tumor CPS ≥ 10.",
       "note": "The label combines two endpoints."
+    },
+    "Treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Led to death | 0 | 0",
+      "note": "Table 2, under 'Treatment-related AEs'."
+    },
+    "Treatment-related events leading to discontinuation": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Led to treatment discontinuation | 26 (23.0) | 5 (10.6)",
+      "note": "Table 2, under 'Treatment-related AEs'."
+    },
+    "Anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 59 (52.2) | 24 (21.2) | 24 (51.1) | 8 (17.0)"
+    },
+    "Neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia | 23 (20.4) | 19 (16.8) | 9 (19.1) | 7 (14.9)"
+    },
+    "Decreased neutrophil count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased neutrophil count | 65 (57.5) | 53 (46.9) | 29 (61.7) | 23 (48.9)"
+    },
+    "Decreased white blood cell count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased white blood cell count | 57 (50.4) | 36 (31.9) | 27 (57.4) | 19 (40.4)"
+    },
+    "Decreased platelet count": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased platelet count | 31 (27.4) | 12 (10.6) | 11 (23.4) | 7 (14.9)"
+    },
+    "Nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea | 51 (45.1) | 3 (2.7) | 21 (44.7) | 1 (2.1)"
+    },
+    "Vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting | 20 (17.7) | 3 (2.7) | 10 (21.3) | 1 (2.1)"
+    },
+    "Constipation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation | 31 (27.4) | 1 (0.9) | 11 (23.4) | 0"
+    },
+    "Stomatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Stomatitis | 25 (22.1) | 2 (1.8) | 6 (12.8) | 0"
+    },
+    "Fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue | 25 (22.1) | 3 (2.7) | 11 (23.4) | 2 (4.3)"
+    },
+    "Malaise": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Malaise | 22 (19.5) | 2 (1.8) | 12 (25.5) | 0"
+    },
+    "Decreased appetite": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite | 31 (27.4) | 2 (1.8) | 8 (17.0) | 1 (2.1)"
+    },
+    "Peripheral sensory neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Peripheral sensory neuropathy | 23 (20.4) | 3 (2.7) | 7 (14.9) | 0"
+    },
+    "Alopecia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Alopecia | 48 (42.5) | 0 | 18 (38.3) | 0"
+    },
+    "Rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash | 28 (24.8) | 1 (0.9) | 6 (12.8) | 0"
+    },
+    "Hypothyroidism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypothyroidism | 19 (16.8) | 0 | 0 | 0"
+    },
+    "Hyperthyroidism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyperthyroidism | 5 (4.4) | 0 | 1 (2.1) | 0"
+    },
+    "Thyroiditis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thyroiditis | 3 (2.7) | 0 | 0 | 0"
+    },
+    "Adrenal insufficiency": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adrenal insufficiency | 5 (4.4) | 2 (1.8) | 0 | 0"
+    },
+    "Severe skin reactions": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Severe skin reactions | 2 (1.8) | 2 (1.8) | 0 | 0"
+    },
+    "Pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis | 2 (1.8) | 1 (0.9) | 0 | 0"
+    },
+    "Hepatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hepatitis | 1 (0.9) | 1 (0.9) | 0 | 0"
+    },
+    "Vasculitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vasculitis | 1 (0.9) | 0 | 1 (2.1) | 0"
+    },
+    "Colitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Colitis | 0 | 0 | 1 (2.1) | 0"
+    },
+    "Infusion reactions": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infusion reactions | 10 (8.8) | 1 (0.9) | 2 (4.3) | 0"
+    },
+    "Immune-mediated events and infusion reactions": {
+      "decision": "none",
+      "evidence": "Immune-mediated AEs and infusion reactions | 36 (31.9) | 7 (6.2) | 5 (10.6) | 0",
+      "note": "Immune-mediated events and infusion reactions together are a category of adverse events: neither any adverse event nor one named event."
+    },
+    "Fatal immune-mediated events or infusion reactions": {
+      "decision": "none",
+      "evidence": "No deaths were attributed to immune-mediated AEs or infusion reactions in either treatment group.",
+      "note": "Deaths attributed to a category of adverse events, not to one named event."
+    },
+    "Median progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "in patients enrolled in Asia with PD-L1 CPS < 10, median PFS and 6-month PFS rates were similar between the two treatment groups and the median OS and 6-month OS rate was higher in the pembrolizumab plus chemotherapy group"
+    },
+    "Median overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "in patients enrolled in Asia with PD-L1 CPS < 10, median PFS and 6-month PFS rates were similar between the two treatment groups and the median OS and 6-month OS rate was higher in the pembrolizumab plus chemotherapy group"
     }
   }
 }

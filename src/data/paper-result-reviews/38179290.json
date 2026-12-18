@@ -1,0 +1,510 @@
+{
+  "pmid": "38179290",
+  "reviewedBy": "Codex",
+  "groups": {
+    "≤ 70": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "> 70": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "T1c": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T2a": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T2b": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T2c": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T3a": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T3aN1": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T3b": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T3bN1": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "T4": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "GS ≤ 6": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "GS 7a (3 + 4)": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "GS 7b (4 + 3)": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "GS 8 (4 + 4; 3 + 5; 5 + 3)": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "GS 9 (4 + 5; 5 + 4; 5 + 5)": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "High risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Intermediate risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "≤ 72": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "> 72": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Alive at last report": {
+      "decision": "none"
+    },
+    "Death from causes other than prostate cancer": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "No deaths related to prostate cancer were observed during follow-up. Overall survival is therefore 100% in all of our patients, as is recurrence-free survival. Note, however, that, since 2013 until 2021, only 8.7% (4/46) patients died due to other pathologies. 91.3% (42/46) of them are still alive."
+    },
+    "Reported recurrence-free survival": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "No deaths related to prostate cancer were observed during follow-up. Overall survival is therefore 100% in all of our patients, as is recurrence-free survival. Note, however, that, since 2013 until 2021, only 8.7% (4/46) patients died due to other pathologies. 91.3% (42/46) of them are still alive."
+    },
+    "Acute gastrointestinal toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In our study, most patients 82.6% (38/46) did not experience any acute GI complications. 17.4% (8/46) had developed acute GI. Grades 1 and 3 acute GI complications were seen in 13.0% (6/46) and 4.3% (2/46), respectively. No patient developed acute grade 2 or grade higher than 3 complications."
+    },
+    "Acute grade 1 gastrointestinal toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In our study, most patients 82.6% (38/46) did not experience any acute GI complications. 17.4% (8/46) had developed acute GI. Grades 1 and 3 acute GI complications were seen in 13.0% (6/46) and 4.3% (2/46), respectively. No patient developed acute grade 2 or grade higher than 3 complications."
+    },
+    "Acute grade 3 gastrointestinal toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In our study, most patients 82.6% (38/46) did not experience any acute GI complications. 17.4% (8/46) had developed acute GI. Grades 1 and 3 acute GI complications were seen in 13.0% (6/46) and 4.3% (2/46), respectively. No patient developed acute grade 2 or grade higher than 3 complications."
+    },
+    "Late gastrointestinal toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In our study 10.9% (5/46) had experienced late GI. Among them, grade 1 and 2 were seen in 6.5% (3/46), and 4.3% (2/46), respectively. There were no grade 3 or higher complications."
+    },
+    "Late grade 1 gastrointestinal toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In our study 10.9% (5/46) had experienced late GI. Among them, grade 1 and 2 were seen in 6.5% (3/46), and 4.3% (2/46), respectively. There were no grade 3 or higher complications."
+    },
+    "Late grade 2 gastrointestinal toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In our study 10.9% (5/46) had experienced late GI. Among them, grade 1 and 2 were seen in 6.5% (3/46), and 4.3% (2/46), respectively. There were no grade 3 or higher complications."
+    },
+    "Time to onset of late gastrointestinal toxicity": {
+      "decision": "none"
+    },
+    "Grade 1 diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Side effects Acute GI toxicity Late GI toxicity Grade N (%) Grade N (%) Diarrhea 1 3 (6.5) 1 0(0.0) 3 2 (4.3) 3 0(0.0) Proctitis 1 1 (2.2) 1 0(0.0) Bleeding 1 3 (6.5) 1 3 (6.5) 2 0(0.0) 2 2 (4.3)"
+    },
+    "Grade 3 diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Side effects Acute GI toxicity Late GI toxicity Grade N (%) Grade N (%) Diarrhea 1 3 (6.5) 1 0(0.0) 3 2 (4.3) 3 0(0.0) Proctitis 1 1 (2.2) 1 0(0.0) Bleeding 1 3 (6.5) 1 3 (6.5) 2 0(0.0) 2 2 (4.3)"
+    },
+    "Grade 1 proctitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Side effects Acute GI toxicity Late GI toxicity Grade N (%) Grade N (%) Diarrhea 1 3 (6.5) 1 0(0.0) 3 2 (4.3) 3 0(0.0) Proctitis 1 1 (2.2) 1 0(0.0) Bleeding 1 3 (6.5) 1 3 (6.5) 2 0(0.0) 2 2 (4.3)"
+    },
+    "Grade 1 bleeding": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Side effects Acute GI toxicity Late GI toxicity Grade N (%) Grade N (%) Diarrhea 1 3 (6.5) 1 0(0.0) 3 2 (4.3) 3 0(0.0) Proctitis 1 1 (2.2) 1 0(0.0) Bleeding 1 3 (6.5) 1 3 (6.5) 2 0(0.0) 2 2 (4.3)"
+    },
+    "Grade 2 bleeding": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Side effects Acute GI toxicity Late GI toxicity Grade N (%) Grade N (%) Diarrhea 1 3 (6.5) 1 0(0.0) 3 2 (4.3) 3 0(0.0) Proctitis 1 1 (2.2) 1 0(0.0) Bleeding 1 3 (6.5) 1 3 (6.5) 2 0(0.0) 2 2 (4.3)"
+    },
+    "Acute gastrointestinal toxicity by Age ≤ 70": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Age > 70": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by age": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Age ≤ 70": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Age > 70": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by age": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Diabetes": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Diabetes": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T1c": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T2a": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T2b": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T2c": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T3a": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T3aN1": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T3b": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T3bN1": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Clinical stage T4": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by clinical stage": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T1c": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T2a": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T2b": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T2c": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T3a": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T3aN1": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T3b": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T3bN1": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Clinical stage T4": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by clinical stage": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Gleason score GS ≤ 6": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Gleason score GS 7a (3 + 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Gleason score GS 7b (4 + 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Gleason score GS 8 (4 + 4; 3 + 5; 5 + 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Gleason score GS 9 (4 + 5; 5 + 4; 5 + 5)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by gleason score": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Gleason score GS ≤ 6": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Gleason score GS 7a (3 + 4)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Gleason score GS 7b (4 + 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Gleason score GS 8 (4 + 4; 3 + 5; 5 + 3)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Gleason score GS 9 (4 + 5; 5 + 4; 5 + 5)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by gleason score": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by D’Amico risk High risk": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by D’Amico risk Intermediate risk": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by d’amico risk": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by D’Amico risk High risk": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by D’Amico risk Intermediate risk": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by d’amico risk": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Prescribed dose ≤ 72": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by Prescribed dose > 72": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Acute gastrointestinal toxicity by prescribed dose": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Prescribed dose ≤ 72": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by Prescribed dose > 72": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Late gastrointestinal toxicity by prescribed dose": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Table 3 Incidence of acute and late gastrointestinal (GI) grade ≥ 1 with patient and clinical characteristics Acute GI toxicity p-value Late GI toxicity p-value Grade 0 Grade ≥ 1 Grade 0 Grade ≥ 1 N (%) 38 (82.6) 8 (17.4) 41 (89.1) 5(10.9)"
+    },
+    "Dmean [Gy] by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "Dmean [Gy] by late bowel toxicity": {
+      "decision": "none"
+    },
+    "Dmax [Gy] by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "Dmax [Gy] by late bowel toxicity": {
+      "decision": "none"
+    },
+    "V50 by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "V50 by late bowel toxicity": {
+      "decision": "none"
+    },
+    "V60 by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "V60 by late bowel toxicity": {
+      "decision": "none"
+    },
+    "V65 by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "V65 by late bowel toxicity": {
+      "decision": "none"
+    },
+    "V70 by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "V70 by late bowel toxicity": {
+      "decision": "none"
+    },
+    "V75 by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "V75 by late bowel toxicity": {
+      "decision": "none"
+    },
+    "V [cm3] by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "V [cm3] by late bowel toxicity": {
+      "decision": "none"
+    },
+    "D46,V [cm3] by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "D46,V [cm3] by late bowel toxicity": {
+      "decision": "none"
+    },
+    "D70,V [cm3] by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "D70,V [cm3] by late bowel toxicity": {
+      "decision": "none"
+    },
+    "DT,V [cm3] by acute bowel toxicity": {
+      "decision": "none"
+    },
+    "DT,V [cm3] by late bowel toxicity": {
+      "decision": "none"
+    },
+    "V50 by rectal bleeding": {
+      "decision": "none"
+    },
+    "V60 by rectal bleeding": {
+      "decision": "none"
+    },
+    "V65 by rectal bleeding": {
+      "decision": "none"
+    },
+    "V70 by rectal bleeding": {
+      "decision": "none"
+    },
+    "V75 by rectal bleeding": {
+      "decision": "none"
+    }
+  }
+}

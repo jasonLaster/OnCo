@@ -1,0 +1,30 @@
+{
+  "pmid": "37071838",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Avelumab and best supportive care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "avelumab plus BSC",
+      "evidence": "Patients were randomly assigned 1:1 to receive avelumab plus BSC (n = 350) or BSC alone (n = 350)."
+    },
+    "Best supportive care alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "BSC alone",
+      "evidence": "Patients were randomly assigned 1:1 to receive avelumab plus BSC (n = 350) or BSC alone (n = 350)."
+    }
+  },
+  "endpoints": {
+    "Avelumab discontinuation due to treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Any-grade TRAEs occurred after ≥12 months in 59 of 118 patients (50.0%), including grade ≥3 TRAEs in 14 (11.9%; Data Supplement). TRAEs occurring after ≥12 months led to discontinuation of avelumab in 12 patients (10.2%) and death in one patient (attributed to immune-mediated nephritis by investigator)."
+    },
+    "Death attributed to immune-mediated nephritis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Any-grade TRAEs occurred after ≥12 months in 59 of 118 patients (50.0%), including grade ≥3 TRAEs in 14 (11.9%; Data Supplement). TRAEs occurring after ≥12 months led to discontinuation of avelumab in 12 patients (10.2%) and death in one patient (attributed to immune-mediated nephritis by investigator)."
+    }
+  }
+}

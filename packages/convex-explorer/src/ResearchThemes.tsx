@@ -30,6 +30,24 @@ function ForecastSummary({ theme }: { theme: Theme }) {
 
 type Props = { edition: Edition; analysis: Analysis };
 
+function ThemeHeading({ view, featured = false }: { view: ThemeView; featured?: boolean }) {
+  const { theme, primary, asOf } = view;
+  return <div className="rt-head">
+    <div className="rt-caption rt-subject">
+      <span className="rb-kicker">{primary.kind === "bet" ? "The bet" : "The hypothesis"}</span>
+      <span className="rt-subject-name">{theme.name}</span>
+      {!featured && <a href={buildUrl("research", primary.id)}>View argument <ArrowUpRight size={14} /></a>}
+    </div>
+    <h2>{primary.question}</h2>
+    <div className="rt-assessment">
+      <div className="rt-caption"><strong>OnCo’s assessment</strong><Stance theme={theme} />
+        {!featured && <time dateTime={asOf}>Reviewed {dateLabel(asOf)}</time>}
+      </div>
+      <p>{theme.headline}</p>
+    </div>
+  </div>;
+}
+
 function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }) {
   const [query, setQuery] = useState("");
   const [speaker, setSpeaker] = useState("");
@@ -47,9 +65,7 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
     <div className="rt-meta"><span>{views.length} themes · {views.reduce((n, v) => n + v.theme.forecasts.length, 0)} forecasts</span>
       <span>Evidence through {dateLabel(edition.asOf)}</span></div>
     {feature && <div className="rt-cover">
-      <div><div className="rt-caption"><span className="rb-kicker">{feature.theme.name}</span><Stance theme={feature.theme} /></div>
-        <h2>{feature.theme.headline}</h2>
-        <p>{feature.theme.lead}</p>
+      <div><ThemeHeading view={feature} featured />
         <a className="rt-primary" href={themeUrl(feature.theme.id)}>Read the analysis <ArrowRight size={16} /></a>
       </div>
       <ForecastSummary theme={feature.theme} />
@@ -66,9 +82,9 @@ function ThemeIndex({ views, edition }: { views: ThemeView[]; edition: Edition }
         </div>
       </div>
       <div className="rt-rows">
-        {results.filter(v => v !== feature).map(({ theme: t, names, sources }) => <a className="rt-row" key={t.id} href={themeUrl(t.id)}>
+        {results.filter(v => v !== feature).map(({ theme: t, primary, names, sources }) => <a className="rt-row" key={t.id} href={themeUrl(t.id)}>
           <span className="rt-index-name"><strong>{t.name}</strong><small>{names.join(" · ")}</small></span>
-          <span>{t.headline}</span>
+          <span><span className="rb-kicker">{primary.kind}</span>{primary.question}</span>
           <Stance theme={t} /><small>{new Set([...sources.values()].map(s => s.source.url)).size} sources</small>
           <ChevronRight size={17} />
         </a>)}
@@ -148,12 +164,14 @@ function Essay({ view }: { view: ThemeView }) {
   const copy = [["The case for it", t.caseFor], ["The strongest objection", t.rival],
     ["Where we land", t.verdict], ["What we checked", t.search]] as const;
   return <div className="rt-columns">
-    <div className="rt-essay">{copy.map(([title, section]) => <section key={title}>
+    <div className="rt-essay">
+      <p className="rt-lead">{t.lead}</p>
+      {copy.map(([title, section]) => <section key={title}>
       <h3>{title}</h3><p>{section.text} <Cites refs={section.refs} /></p></section>)}
       <div className="rt-essay-nav"><a href={themeUrl(t.id, "timeline")}>Reconstruct the timeline <ArrowRight size={15} /></a>
         <a href={themeUrl(t.id, "stress")}>Challenge an assumption <ArrowRight size={15} /></a></div>
     </div>
-    <aside>
+    {(authors.length > 0 || cards.length > 1) && <aside>
       {!!authors.length && <section className="rt-side"><h3>Who said what</h3>
         {authors.map(a => <div key={a.statement} className="rt-speaker">
           <div className="rb-line"><a href={buildUrl("research", "", { view: "authors", author: a.original.authorId })}>{a.original.author}</a>
@@ -165,10 +183,10 @@ function Essay({ view }: { view: ThemeView }) {
             <p>{a.before}</p><p>{a.after} <Cites refs={a.refs} /></p></details>
         </div>)}
       </section>}
-      <section className="rt-side"><h3>Underlying questions</h3>
-        {cards.map(c => <a className="rt-question" href={buildUrl("research", c.id)} key={c.id}>
-          <span>{c.question}</span><ArrowUpRight size={15} /></a>)}</section>
-    </aside>
+      {cards.length > 1 && <section className="rt-side"><h3>Other questions in this theme</h3>
+        {cards.slice(1).map(c => <a className="rt-question" href={buildUrl("research", c.id)} key={c.id}>
+          <span>{c.question}</span><ArrowUpRight size={15} /></a>)}</section>}
+    </aside>}
   </div>;
 }
 
@@ -209,11 +227,7 @@ function Reader({ views, view, analysis, edition, params }: Props & { views: The
       </select>
     </div>
     <article className="rt-reader">
-      <div className="rt-head">
-        <div className="rt-caption"><span className="rb-kicker">{t.name}</span><Stance theme={t} /><span>Reviewed {dateLabel(edition.asOf)}</span></div>
-        <h2>{t.headline}</h2>
-        <p>{t.lead}</p>
-      </div>
+      <ThemeHeading view={view} />
       <div className="rt-parts" role="navigation" aria-label="Analysis sections">
         {sections.map(([key, title]) => <a key={key} href={themeUrl(t.id, key === "analysis" ? undefined : key)}
           aria-current={part === key ? "page" : undefined}>{title}</a>)}

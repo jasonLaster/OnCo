@@ -11,13 +11,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Working in this repository
 
 OnCo is a public, cited knowledge graph of oncology: records in `src/data` (`npm run validate`, `docs/ARCHITECTURE.md`), rendered as a static
-Next.js export. Convex is the source of truth for content by the owner's decision of 16 December 2026, and the
+Next.js export. Convex is the source of truth for content as of 16 December 2026, and the
 switchover is not finished: until it is, records are still edited in `src/data` (`docs/convex/CUTOVER.md`).
 Readers are patients and the people caring for them. Every claim carries a source, and a page
 that is confidently wrong is the worst thing this project can ship.
 
 This file is short on purpose: it is read at the start of every session, so it holds only what is costly to
 learn the hard way and cannot be a test. Everything else is enforced or written down elsewhere, linked below.
+
+For the standalone **Convex Explorer** at `onco.jlast.io`, take requested changes through testing,
+staging, deployment and live verification without a separate approval step. Respect any explicit request
+to stop at review or preview. Check real query results on the live site as well as the build ID.
+Keep the private research journal local. Only the reviewed public selection belongs in production.
 
 ## Never
 
@@ -44,7 +49,7 @@ learn the hard way and cannot be a test. Everything else is enforced or written 
 - **Never edit files in the main checkout while a ship is running**, and never run gates or a second build during
   one. `scripts/ship.sh` sweeps the working tree into its commit, and the upload packs `public/` while the API
   build clears part of it: doing both at once killed a deploy that had reported success.
-- **Never ship a change to the product without the owner's say-so.** `scripts/ship.sh` classifies the diff and
+- **Keep the static site's release process separate.** For the Next.js export, `scripts/ship.sh` classifies the diff and
   refuses if it touches anything that decides what a page shows, in what order, or what it is called. Data ships
   on its own; the product waits. Send it with `scripts/propose-product-change.sh` and it appears at `/admin/`
   with a preview. `docs/PRODUCT-APPROVAL.md` is the rule and `scripts/change-class.ts` is where the line is
@@ -118,7 +123,7 @@ Prose drifts; these do not. Read them rather than a description of them.
   tone, duplicate records, page cost, red-card matching and search recall.
 - `npm run dedupe` · `dedupe:plan` · `dedupe:merge` — duplicate records, with `docs/DUPLICATE-RECORDS.md`.
 - `npm run audit:weight` · `audit:mobile` — what a reader actually downloads, and how it reads on a phone.
-- `docs/PRODUCT-APPROVAL.md` and `scripts/change-class.ts` — what waits for the owner and what does not.
+- `docs/PRODUCT-APPROVAL.md` and `scripts/change-class.ts` — how the static site's release checks work.
 - `scripts/page-weight.ts --check` and `src/data/page-weight.json` — what a reader downloads, against a ratchet.
   Every other budget in the repo measures static markup, and the hydration payload is 30 to 81 per cent of it.
 - `docs/HOUSE-STYLE.md` and `docs/TONE.md` — how to write for this reader. Enforced by `src/lib/tone.test.ts`.

@@ -1,12 +1,13 @@
 # Bets and hypotheses
 
 The [Explorer research board](https://onco.jlast.io/research) tracks editorial bets and attributed
-hypotheses. The landing page groups related questions into themes. Each analysis explains
+hypotheses. Each theme opens with the bet or hypothesis under review. **View argument** links
+to its question, claims and evidence. OnCo’s assessment follows the question. Each analysis explains
 the strongest case, an alternative explanation, what would change the assessment and the
 limits of the search. Its numbered references open source details and original links.
 
 - **Timeline** compares two dated events and reconstructs a question at selected publication
-  dates. The headline and annotations reflect the latest review. Later retractions stay flagged.
+  dates. The assessment and annotations reflect the latest review. Later retractions stay flagged.
 - **Evidence** keeps reports of one study, transaction or dataset together. Open a report to
   see which claim it addresses and why the comparison may be indirect. A registration can
   establish the study design without establishing a treatment effect.
@@ -123,7 +124,10 @@ For each author's correction or withdrawal, put an approved paraphrase under tha
 `revisions` map keyed by update ID. Preparation refuses to omit a correction or copy a review note.
 
 To include an analysis, prepare a separate [analysis input](../../src/lib/reasoning/research-analysis.ts)
-outside Git. Each theme selects its question IDs and names the sources for its sections,
+outside Git. Put the main question first in each theme’s `cases`. The reader uses that card’s
+`kind` and `question` in the theme list and every section. Name the subject and the test in
+the question. Put the current assessment in `headline` and the opening context in `lead`.
+The remaining cases appear as related questions. Each theme names the sources for its sections,
 comparisons, assumptions, author assessments, forecasts and milestones. References use
 the public observation or statement ID. Append `-revision-1`, `-revision-2` and so on for
 author updates, or `-withdrawal` for a publisher's notice. A claim of an author update
@@ -142,7 +146,7 @@ including the limits of name matching. Live links can change after review.
    and canonical JSON. Inspect the complete payload, including every linked study, attribution,
    limitation and original URL. Check the public wording against original sources. The automatic
    quotation check can catch a copied span but cannot assess a paraphrase.
-2. With approval to publish, use the deployment's authenticated Convex CLI to read
+2. To release the verified public selection, use the deployment's authenticated Convex CLI to read
    `researchBoard:current` with no arguments. Pass only `json`, `hash` and `expected` to the internal
    mutation `researchBoard:publish` on that same deployment. Set `expected` to the reviewed
    previous hash, or null for the first release. A conflicting change requires another review.

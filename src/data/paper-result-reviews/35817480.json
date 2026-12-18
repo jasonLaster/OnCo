@@ -1,0 +1,97 @@
+{
+  "pmid": "35817480",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Effector memory CD8+ T cells": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Total CD8+ T cells": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Aldesleukin (0.4 mg/day IV Days 1 to 5; mean 0.044 mg/kg/day)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "daily aldesleukin",
+      "evidence": "male cynomolgus monkeys (n=4/group) received either daily aldesleukin (0.4 mg/day on Days 1–5; average 0.044 mg/kg/day) or a single 1.0 mg TransCon IL-2 β/γ dose (average 0.122 mg/kg) IV."
+    },
+    "TransCon IL-2 β/γ (single 1.0 mg IV; mean 0.122 mg/kg)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "a single 1.0 mg TransCon IL-2 β/γ dose",
+      "evidence": "male cynomolgus monkeys (n=4/group) received either daily aldesleukin (0.4 mg/day on Days 1–5; average 0.044 mg/kg/day) or a single 1.0 mg TransCon IL-2 β/γ dose (average 0.122 mg/kg) IV."
+    },
+    "Control": {
+      "decision": "unsure",
+      "note": "Controls include untreated and buffer-treated mice. This label alone does not identify which control applies across experiments."
+    },
+    "Control recombinant human IL-2": {
+      "decision": "not-an-arm",
+      "evidence": "Biacore sensorgrams from binding experiments with human control IL-2 or IL-2 β/γ to human IL-2Rα or human IL-2Rβ."
+    },
+    "IL-2 β/γ": {
+      "decision": "not-an-arm",
+      "evidence": "Biacore sensorgrams from binding experiments with human control IL-2 or IL-2 β/γ to human IL-2Rα or human IL-2Rβ."
+    },
+    "TransCon IL-2 β/γ": {
+      "decision": "unsure",
+      "note": "TransCon IL-2 β/γ appears in several experiments with different schedules. The label gives no cohort or dose."
+    },
+    "TransCon IL-2 β/γ 0.1 mg/kg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "0.1 mg/kg",
+      "evidence": "single intravenous administration of TransCon IL-2 β/γ at 0.1, 0.3 and 0.9 mg/kg (n=1 animal/sex/group)."
+    },
+    "TransCon IL-2 β/γ 0.3 mg/kg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "0.3 mg/kg",
+      "evidence": "single intravenous administration of TransCon IL-2 β/γ at 0.1, 0.3 and 0.9 mg/kg (n=1 animal/sex/group)."
+    },
+    "TransCon IL-2 β/γ 0.9 mg/kg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "0.9 mg/kg",
+      "evidence": "single intravenous administration of TransCon IL-2 β/γ at 0.1, 0.3 and 0.9 mg/kg (n=1 animal/sex/group)."
+    },
+    "TransCon IL-2 β/γ monotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "TransCon IL-2 β/γ alone",
+      "evidence": "Treatment with TransCon IL-2 β/γ alone reduced tumor volumes compared with control animals at Day 18"
+    },
+    "TransCon IL-2 β/γ plus TransCon TLR7/8 Agonist": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "combination of TransCon IL-2 β/γ and TransCon TLR7/8 Agonist",
+      "evidence": "treatment with the combination of TransCon IL-2 β/γ and TransCon TLR7/8 Agonist more than doubled the number of CRs (8/18) compared with TransCon TLR7/8 Agonist alone (3/18)."
+    },
+    "TransCon TLR7/8 Agonist alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "TransCon TLR7/8 Agonist alone",
+      "evidence": "treatment with the combination of TransCon IL-2 β/γ and TransCon TLR7/8 Agonist more than doubled the number of CRs (8/18) compared with TransCon TLR7/8 Agonist alone (3/18)."
+    }
+  },
+  "endpoints": {
+    "CT26 colon carcinoma mean tumor volume at Day 18 (monotherapy vs control)": {
+      "decision": "none"
+    },
+    "CT26 colon carcinoma mean tumor volume at Day 25 (combination vs TLR7/8 agonist alone)": {
+      "decision": "none"
+    },
+    "Complete tumor response (CR) in CT26 mice": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "mice displaying complete responses (CR) were rechallenged with CT26 cells"
+    },
+    "MC38 colon carcinoma mean tumor volume at Day 20 (monotherapy vs control)": {
+      "decision": "none"
+    },
+    "Eosinophil count fold-increase over predose at 216 hours": {
+      "decision": "none"
+    }
+  }
+}

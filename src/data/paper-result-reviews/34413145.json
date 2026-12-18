@@ -1,0 +1,123 @@
+{
+  "pmid": "34413145",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "CD8-rich reference tissues": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8"
+    },
+    "CD8-poor reference tissues": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8"
+    },
+    "Left axillary nodal metastasis 1 (medial node)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Left axillary nodal metastasis 2 (lateral node)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Right neck nodal metastasis 1": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Right neck nodal metastasis 2": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "0.2-mg API dose level": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "0.2 mg of API",
+      "evidence": "mass dose was escalated, starting with 0.2 mg of API and increasing to 0.5, 1.0, 1.5, 5, and 10 mg of API consecutively"
+    },
+    "0.5 mg minibody mass": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "0.5 mg",
+      "evidence": "patients were randomly assigned to receive either 0.5 mg (n = 4) or 1.5 mg (n = 5)"
+    },
+    "1.5 mg minibody mass": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "1.5 mg",
+      "evidence": "patients were randomly assigned to receive either 0.5 mg (n = 4) or 1.5 mg (n = 5)"
+    },
+    "Other API dose levels (0.5 to 10 mg)": {
+      "decision": "not-an-arm",
+      "evidence": "mass dose was escalated, starting with 0.2 mg of API and increasing to 0.5, 1.0, 1.5, 5, and 10 mg of API consecutively"
+    }
+  },
+  "endpoints": {
+    "Age at enrollment": {
+      "decision": "none"
+    },
+    "Male sex": {
+      "decision": "none"
+    },
+    "Female sex": {
+      "decision": "none"
+    },
+    "Melanoma tumor type": {
+      "decision": "none"
+    },
+    "Non-small cell lung carcinoma tumor type": {
+      "decision": "none"
+    },
+    "Hepatocellular carcinoma tumor type": {
+      "decision": "none"
+    },
+    "On immunotherapy for less than 2 months at time of imaging": {
+      "decision": "none"
+    },
+    "On immunotherapy for more than 2 months at time of imaging": {
+      "decision": "none"
+    },
+    "On targeted therapy (1 to 6 months) at time of imaging": {
+      "decision": "none"
+    },
+    "Discontinued prior treatment more than 5 months before imaging": {
+      "decision": "none"
+    },
+    "Treatment naive at time of imaging": {
+      "decision": "none"
+    },
+    "Transient antidrug antibodies (ADA) to 89Zr-Df-IAB22M2C at 3 to 4 weeks after infusion": {
+      "decision": "none"
+    },
+    "Spleen radiation absorbed dose from 89Zr-Df-IAB22M2C": {
+      "decision": "none"
+    },
+    "Kidney radiation absorbed dose from 89Zr-Df-IAB22M2C": {
+      "decision": "none"
+    },
+    "Liver radiation absorbed dose from 89Zr-Df-IAB22M2C": {
+      "decision": "none"
+    },
+    "Effective radiation dose (ICRP 103) of 89Zr-Df-IAB22M2C": {
+      "decision": "none"
+    },
+    "Spleen radiation absorbed dose by minibody mass dose": {
+      "decision": "none"
+    },
+    "Bone marrow radiation absorbed dose by minibody mass dose": {
+      "decision": "none"
+    },
+    "Mean effective radiation dose (ICRP 103) by minibody mass dose": {
+      "decision": "none"
+    },
+    "Duration of complete response on pembrolizumab (Case 1)": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "CT imaging in this patient demonstrated a complete response to therapy, which has lasted 2.3+ years."
+    },
+    "Duration of partial response on nivolumab (Case 3)": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "follow-up CT imaging demonstrated a partial response to therapy, which has lasted 3+ y."
+    }
+  }
+}

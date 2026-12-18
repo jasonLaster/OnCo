@@ -1,0 +1,119 @@
+{
+  "pmid": "31011206",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Age <62 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age >=62 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Gastrointestinal cancer": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Non-gastrointestinal cancer": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Gynecologic cancer": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Non-gynecologic cancer": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Breast cancer": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Non-breast cancer": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "<=2 prior lines of therapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    ">2 prior lines of therapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "<62 years old": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    ">=62 years old": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Women": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Men": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Biopsy-to-treatment interval <9 months": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Biopsy-to-treatment interval >=9 months": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Consented patients who were treated and evaluable": {
+      "decision": "none"
+    },
+    "Consented patients receiving at least one molecularly matched treatment": {
+      "decision": "none"
+    },
+    "Consented patients receiving no molecularly matched treatments": {
+      "decision": "none"
+    },
+    "Treated evaluable patients receiving at least one molecularly matched treatment": {
+      "decision": "none"
+    },
+    "Time from study consent to treatment initiation": {
+      "decision": "none"
+    },
+    "Time from molecular profiling results to treatment initiation": {
+      "decision": "none"
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Stable disease lasting 6 months or longer": {
+      "decision": "none"
+    },
+    "Patients experiencing at least one serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Overall, 16 of 83 treated patients (19.3%) experienced ≥1 serious adverse events (SAE) in the study [14 of 73 (19.2%) with ≥1 MT and 2 of 10 (20%) with no MT administered]."
+    },
+    "Patients experiencing at least one serious adverse event by matched treatment status": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Overall, 16 of 83 treated patients (19.3%) experienced ≥1 serious adverse events (SAE) in the study [14 of 73 (19.2%) with ≥1 MT and 2 of 10 (20%) with no MT administered]."
+    },
+    "Treatment-related deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were no treatment-related deaths in this study."
+    }
+  }
+}

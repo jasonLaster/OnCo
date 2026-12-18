@@ -81,6 +81,11 @@ The failures were deterministic: the same two questions failed all three times.
 
 A wrong filter narrows a reader's results without saying so, which is worse than no filter.
 
+The five questions, kept fixed so later cycles compare like with like: "overall survival with pembrolizumab in
+triple-negative breast cancer"; "grade 3 or higher neutropenia rates for trastuzumab deruxtecan"; "ctDNA minimal
+residual disease predicting relapse in colorectal cancer after surgery"; "hazard ratio for progression-free survival
+in EGFR-mutant NSCLC with osimertinib"; "HPV vaccine effectiveness against CIN2+ in Africa".
+
 ### Live site
 
 Content pages, `/status/` and `/ask/` serve 200. `/build-id.txt` returns 404, so the ship chain's verify loop and

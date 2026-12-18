@@ -147,10 +147,15 @@ function build<D extends string, L extends string>(spec: PoolSpec<D, L>, paperRe
     if (!statement) throw new Error(`Missing Pool ${spec.pool} reading ${result}`);
     const uncontrolled = rules.uncontrolled?.when(r, c) ?? false;
     extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
+    const kind = rules.kind(r, c);
+    const applicability = rules.applicability(r, c);
+    // An interval that spans no effect is a doubt about an effect claim only. On a rate, prognosis or safety claim the
+    // note would answer nothing, and the row's defeater already states the same limit.
+    if (kind !== "effect") delete applicability.imprecise;
     extra.claims.push({
       id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: rules.timeOrigin ? rules.timeOrigin(r, c) : r.timeOrigin },
-      kind: rules.kind(r, c),
-      evidence: [{ result, direction: "supports", applicability: rules.applicability(r, c), inference: rules.inference(r, c) }],
+      kind,
+      evidence: [{ result, direction: "supports", applicability, inference: rules.inference(r, c) }],
     });
     extra.defeaters.push({
       id: id + (uncontrolled ? "-no-control" : "-limit"), target: { claim: id }, basis: { result },

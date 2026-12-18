@@ -1315,7 +1315,7 @@ bound("nsclc-resected", "impower010-os-hr-itt-2025", "comparison",
   "Follow-up was incomplete and both intervals include no effect.", { ...uncertain, ...immature }, [["impower010-os-hr-itt-2023", { ...uncertain, ...immature }]]);
 bound("metastatic-tnbc", "kn355-asia-pdl1-benefit-claim-2024", "subgroup",
   "The KEYNOTE-355 authors described a favourable progression-free survival result with pembrolizumab and chemotherapy in the Asian subgroup with high PD-L1 expression.",
-  "The subgroup contributes to the global estimate and its wider interval does not show a regional difference in effect.", subgroup);
+  "The subgroup contributes to the global estimate and its wider interval does not show a regional difference in effect.");
 study("tnbc-residual", tn, ["capecitabine"], [], "observation", [])(
   "geicam-ciboma-foxc1-drfs-hr-nonblbc", "distant-disease-free-survival", "subgroup",
   "In the FOXC1-defined non-basal-like subgroup of GEICAM/CIBOMA, distant relapse-free survival favoured capecitabine over observation.",

@@ -9,12 +9,13 @@ const os = { endpoint: "overall-survival", timeOrigin: "randomization" } as cons
 const update = "The update was an ad hoc investigator assessment. Blinded independent central review measured the primary endpoint.";
 const uncertain = "The interval includes no difference. This does not establish equal survival.";
 const exploratory = "Formal survival testing stopped at the overall population. Subgroup estimates are descriptive.";
+const breakdown = "The BRCA and repair-status breakdown is descriptive and cannot establish an interaction.";
 
 function updated(key: string, situation: Situation, statement: string): ClaimInput {
   return {
     id: `ovarian-prima-pfs-${key}`, statement, intervention, situation, kind: "effect", outcome: pfs,
     evidence: [{ result: `prima-pfs-${key}-investigator`, direction: "supports", inference: "randomized-subgroup",
-      applicability: { analysis: update, subgroup: "The BRCA and repair-status breakdown is descriptive and cannot establish an interaction." } }],
+      applicability: { analysis: `${update} ${breakdown}` } }],
   };
 }
 
@@ -60,7 +61,7 @@ export const primaClaims: ClaimInput[] = [
     id: "ovarian-prima-os-negative", kind: "effect", regimen: firstLineRegimen, intervention, situation: withoutHrd(response), outcome: os,
     statement: "In repair-proficient PRIMA patients, there was no clear survival advantage with niraparib versus placebo (hazard ratio 0.93, 95% CI 0.69 to 1.26).",
     evidence: [{ result: "prima-os-negative", direction: "supports", inference: "randomized-subgroup",
-      applicability: { analysis: exploratory, imprecise: uncertain, subgroup: "This group was outside the formal survival testing sequence." } }],
+      applicability: { analysis: exploratory, imprecise: uncertain } }],
   },
   {
     id: "ovarian-prima-safety", kind: "safety", intervention, situation: response, outcome: { endpoint: "adverse-event" },

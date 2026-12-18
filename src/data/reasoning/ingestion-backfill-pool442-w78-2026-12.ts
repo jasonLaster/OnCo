@@ -133,8 +133,9 @@ export const pool442 = definePool({
   },
   rules: {
     applicability(r, { limit }) {
+      // Confounding is a doubt about an effect claim. The Fedele comparisons are prognosis claims, so they carry no
+      // such note: each one's no-control defeater states the same limit.
       const notes: Record<string, string> = {};
-      if (r.id.startsWith("p442-fedele") && r.endpointType !== "safety" && r.groupBasis !== "single-group") notes.confounded = limit;
       if (r.analysis === "exploratory" || r.analysis === "post-hoc") notes.analysis = limit;
       if (intervalSpansOne(r)) notes.imprecise = limit;
       return notes;

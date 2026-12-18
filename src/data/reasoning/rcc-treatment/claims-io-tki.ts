@@ -20,7 +20,8 @@ export const ioTkiClaims: ClaimInput[] = [
     intervention: ["nivolumab", "cabozantinib"],
     comparator: ["sunitinib"],
     evidence: [
-      { result: "cm9er-os-hr-ip-2024", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: NO_PRESPEC } },
+      // The combined intermediate- or poor-risk group is typed as prespecified on the result; the single-risk groups are not.
+      { result: "cm9er-os-hr-ip-2024", direction: "supports", inference: "randomized-subgroup", applicability: {} },
       { result: "cm9er-os-hr-int-2024", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: NO_PRESPEC },
         overlapNote: "Intermediate risk lies inside the intermediate- or poor-risk group: the same patients, divided." },
       { result: "cm9er-os-hr-poor-2024", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: NO_PRESPEC },

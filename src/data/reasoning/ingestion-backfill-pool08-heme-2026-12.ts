@@ -97,24 +97,26 @@ blin("dfs", dfs, "At three years, 96% with added blinatumomab and 87.9% with che
 blin("os", os, "Three-year survival was 98.4% with added blinatumomab and 97.1% with chemotherapy alone.",
   "Follow-up was short and the study was designed around disease control.", "randomized-comparison", { ...interim, ...exploratory });
 
-const risk = { subgroup: "Risk groups were defined before randomisation. Comparisons within them had limited power." };
-const strata = "The two risk groups received different chemotherapy backbones. Separate estimates cannot establish a difference in treatment effect.";
+// The risk groups are typed on the results as planned and formed before randomisation, so the lines carry no
+// subgroup note. What the old note said about power is in each limit.
+const power = "Comparisons within each risk group had limited power.";
+const strata = `The two risk groups received different chemotherapy backbones. ${power} Separate estimates cannot establish a difference in treatment effect.`;
 for (const [key, label, diseaseFree, control, alive, controlAlive] of [
   ["avg", "average", 97.5, 90.2, 100, 98.4], ["high", "higher", 94.1, 84.8, 96.1, 95.3],
 ] as const) {
   blin(key + "-dfs", dfs, `Among children at ${label} risk of relapse, ${diseaseFree}% with added blinatumomab and ${control}% with chemotherapy alone remained disease-free at three years.`,
-    strata + " Disease control alone cannot establish a mortality benefit.", subgroup, { ...risk, analysis: "This was a post hoc subgroup analysis." });
+    strata + " Disease control alone cannot establish a mortality benefit.", subgroup, { analysis: "This was a post hoc subgroup analysis." });
   blin(key + "-os", os, `Among children at ${label} risk of relapse, three-year survival was ${alive}% with added blinatumomab and ${controlAlive}% with chemotherapy alone.`,
-    strata, subgroup, { ...risk, ...exploratory });
+    strata, subgroup, exploratory);
 }
-const reporting = "Only children with reported treatment after consolidation contributed. These events cover the full protocol, including chemotherapy outside blinatumomab cycles.";
+const reporting = `Only children with reported treatment after consolidation contributed. These events cover the full protocol, including chemotherapy outside blinatumomab cycles. ${power}`;
 for (const [key, event, avg, avgControl, high, highControl] of [
   ["seizure", "seizures", 4, 7, 10, 7], ["febrile", "febrile neutropenia", 165, 149, 156, 140],
   ["infection", "sepsis or catheter-related infection", 52, 19, 57, 47],
   ["allergy", "allergic reactions", 10, 27, 11, 15], ["crs", "cytokine release syndrome", 1, 0, 1, 0],
 ] as const) {
-  blin("avg-" + key, ae, `At average relapse risk, ${avg} of 351 children with added blinatumomab and ${avgControl} of 376 with chemotherapy alone had ${event} of grade 3 or higher.`, reporting, subgroup, risk);
-  blin("high-" + key, ae, `At higher relapse risk, ${high} of 273 children with added blinatumomab and ${highControl} of 277 with chemotherapy alone had ${event} of grade 3 or higher.`, reporting, subgroup, risk);
+  blin("avg-" + key, ae, `At average relapse risk, ${avg} of 351 children with added blinatumomab and ${avgControl} of 376 with chemotherapy alone had ${event} of grade 3 or higher.`, reporting, subgroup);
+  blin("high-" + key, ae, `At higher relapse risk, ${high} of 273 children with added blinatumomab and ${highControl} of 277 with chemotherapy alone had ${event} of grade 3 or higher.`, reporting, subgroup);
 }
 
 const backbone = ["doxorubicin", "vincristine", "etoposide", "prednisone", "cyclophosphamide"];
@@ -130,9 +132,10 @@ ahod("metabolic", cr, "PET showed a complete metabolic response after chemothera
   "An end-of-treatment scan cannot show how long a response lasts.", rate);
 const selected = {
   analysis: "The comparison within response groups was post hoc.",
-  subgroup: "The trial specified response categories in advance but did not randomise within them.",
   "post-randomization": "Treatment itself can influence which response group a person enters.",
 };
+// The mediastinal mass group was not planned, so it alone keeps a subgroup note.
+const unplanned = { ...selected, subgroup: "The trial specified response categories in advance but did not randomise within them." };
 const petLimit = "Response was measured after randomisation. These selected groups cannot establish a treatment interaction or a mortality benefit.";
 for (const [key, label, ratio] of [
   ["slow", "a slow interim PET response", 0.28], ["rapid", "a rapid interim PET response", 0.48],
@@ -140,7 +143,7 @@ for (const [key, label, ratio] of [
   ["incomplete", "an incomplete metabolic response after chemotherapy", 0.19],
 ] as const) {
   ahod(key + "-hr", efs, `Among patients with ${label}, the hazard ratio for a first event or death with brentuximab versus standard care was ${ratio}.`,
-    petLimit, subgroup, selected);
+    petLimit, subgroup, key === "mass" ? unplanned : selected);
 }
 for (const [key, label, bv, standard] of [
   ["slow", "a slow interim PET response", 90.7, 68.3], ["rapid", "a rapid interim PET response", 92.3, 85.7],

@@ -42,7 +42,8 @@ export const pool447 = definePool({
     ["pfs", "hlaLoh", "progression-free-survival", "medians", `${cohort}, median progression-free survival was 3 months in patients whose tumours had HLA loss of heterozygosity and 11 months in patients without it. The article text reports no interval or test for this comparison.`],
   ],
   rules: {
-    applicability: (_r, { limit }) => ({ confounded: limit }),
+    // A prognosis claim raises no confounding doubt for a note to answer. The no-control defeater states the limit.
+    applicability: () => ({}),
     kind: () => "prognosis",
     inference: () => "prognostic-association",
     uncontrolled: {

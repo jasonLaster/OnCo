@@ -56,7 +56,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
 
   // metastatic-tnbc
   ["mtnbc-keynote-os", "mtnbc-keynote-355-os", [
-    stratum("kn355-asia-os-hr-cps10-2024", "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher", { clinicalStage: keynoteStage, assay: keynoteAssay, subgroup, analysis: exploratory }),
+    stratum("kn355-asia-os-hr-cps10-2024", "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher", { clinicalStage: keynoteStage, assay: keynoteAssay, analysis: exploratory }),
   ]],
   ["p56-i-bep-pfs-hr-claim", "p56-i-bep-pfs-hr", [
     stratum("p56-i-sp142-below-pfs-hr", "VENTANA SP142 immune cell staining below 1%", { subgroup, analysis: exploratory }),
@@ -70,13 +70,13 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("p56-i-cpshigh-above-os-hr", "Dako 22C3 combined positive score of at least 10", { assay: impassionAssay, subgroup, analysis: exploratory }),
   ]],
   ["p88-adv-global-os", "p88-adv-global-os", [
-    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { subgroup, analysis: exploratory }),
+    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { analysis: exploratory }),
   ]],
   ["p88-adv-cps1-os-cox", "p88-adv-cps1-os-cox", [
-    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { subgroup, analysis: exploratory }),
+    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { analysis: exploratory }),
   ]],
   ["p88-adv-itt-os-cox", "p88-adv-itt-os-cox", [
-    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { subgroup, analysis: exploratory }),
+    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { analysis: exploratory }),
   ]],
   ["p146-lotus-pfs-claim", "p146-lotus-pfs", [
     stratum("p146-lotus-pten", "PTEN-low by immunohistochemistry", { regimen: lotus }),
@@ -173,10 +173,10 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("b26-pm-pik3ca-not-detected", "PIK3CA mutation not detected in baseline ctDNA", { clinicalStage: advancedStage, subgroup, analysis: exploratory }),
   ]],
   ["b26-m2-os-hr-claim", "b26-m2-os-hr", [
-    stratum("b26-m2-os-bone", "Bone-only disease", { phase, subgroup, immature }),
-    stratum("b26-m2-os-other-site", "Other sites of metastasis", { phase, subgroup, immature }),
-    stratum("b26-m2-os-primary-resistance", "Primary endocrine resistance", { phase, subgroup, immature }),
-    stratum("b26-m2-os-secondary-resistance", "Secondary endocrine resistance", { phase, subgroup, immature }),
+    stratum("b26-m2-os-bone", "Bone-only disease", { phase, immature }),
+    stratum("b26-m2-os-other-site", "Other sites of metastasis", { phase, immature }),
+    stratum("b26-m2-os-primary-resistance", "Primary endocrine resistance", { phase, immature }),
+    stratum("b26-m2-os-secondary-resistance", "Secondary endocrine resistance", { phase, immature }),
     stratum("b26-m2-os-premenopausal", "Premenopausal or perimenopausal", { phase, subgroup, immature }),
   ]],
   ["b26-pm-bicr-pfs-claim", "b26-pm-bicr-pfs", [
@@ -224,7 +224,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
 
   // metastatic-prostate
   ["p22-gu-triton-itt-hr-claim", "p22-gu-triton-itt-hr", [
-    stratum("p22-gu-triton-atm-hr", "ATM alteration", { subgroup, analysis: exploratory }),
+    stratum("p22-gu-triton-atm-hr", "ATM alteration", { analysis: exploratory }),
   ]],
   ["p109-st-pc-shr-claim", "p109-st-pc-shr", [
     stratum("p109-st-pc-age-1", "70 years or older", { subgroup, analysis: exploratory }),
@@ -373,7 +373,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("p84-al-intact", "Without del(17p) or TP53 mutation", { subgroup, analysis: postHoc }),
   ]],
   ["cll-bruin-322-pfs", "cll-bruin-322-pfs-hr-2026", [
-    stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", { subgroup }),
+    stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", {}),
   ]],
   ["p91-et-pfs-combo", "p91-et-pfs-combo", [
     stratum("p91-et-pfs-nodes", "Lymph nodes at least 5 cm", { subgroup, analysis: postHoc }),
@@ -382,7 +382,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("p84-al-intact", "Without del(17p) or TP53 mutation", { subgroup, analysis: postHoc }, "The separate ALPINE report covers the same genetic group. Its estimate should not be counted as another independent review."),
   ]],
   ["p196-bruin-investigator-claim", "p196-bruin-investigator", [
-    stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", { subgroup }, "This estimate uses independent review, while the overall figure here uses investigator assessment."),
+    stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", {}, "This estimate uses independent review, while the overall figure here uses investigator assessment."),
   ]],
 
   // metastatic-colorectal

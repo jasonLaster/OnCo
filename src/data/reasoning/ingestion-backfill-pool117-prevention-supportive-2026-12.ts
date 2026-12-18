@@ -47,7 +47,7 @@ function study(s: Study) {
     const applicability: Record<string, string> = {};
     if (row.analysis === "post-hoc" || row.analysis === "exploratory") applicability.analysis = limit;
     if (row.subgroup) applicability.subgroup = limit;
-    if (row.kind === "relative-effect" && row.confidenceInterval && row.confidenceInterval.lower < 1 && row.confidenceInterval.upper > 1) {
+    if (row.endpointType !== "safety" && row.kind === "relative-effect" && row.confidenceInterval && row.confidenceInterval.lower < 1 && row.confidenceInterval.upper > 1) {
       applicability.imprecise = "The interval includes no difference between groups.";
     }
     data.claims.push({

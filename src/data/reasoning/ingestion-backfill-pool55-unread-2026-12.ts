@@ -31,7 +31,7 @@ function study(
       id, statement, situation, intervention, outcome: { endpoint },
       kind: endpoint === ae || endpoint === stop ? "safety" : "rate",
       evidence: results.map((result, i) => ({
-        result, direction: "supports", inference: "single-arm", applicability,
+        result, direction: "supports", inference: "single-arm", applicability: result === "p55-sgn-duration" ? {} : applicability,
         ...(i > 0 && { overlapNote: "These observations come from the same study and do not independently confirm one another." }),
       })),
     });

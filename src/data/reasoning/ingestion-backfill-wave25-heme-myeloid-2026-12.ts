@@ -133,7 +133,7 @@ for (const dose of [300, 400]) {
 const comfort = report(fibrosis, "mpn-comfort2-", comfort2, mpn.comfort2);
 comfort("survival-5y", os, "Five-year survival was estimated at 56% with ruxolitinib and 44% with best available therapy.",
   "Many people assigned best available therapy later received ruxolitinib. The original comparison did not establish a survival benefit.");
-comfort("rpsft-5y", os, "The crossover-adjusted estimate still allowed no difference in survival between ruxolitinib and best available therapy.",
+comfort("rpsft-5y", os, "In the five-year COMFORT-II analysis of myelofibrosis, the crossover-adjusted RPSFT overall survival hazard ratio for ruxolitinib versus best available therapy was 0.44 (95% CI 0.18 to 1.04; 32 recensored deaths and 2.7-year median survival in the best available therapy group), still allowing no difference.",
   "The model assumes that starting ruxolitinib after crossover multiplies remaining survival by a common factor. The trial cannot verify that assumption.",
   "randomized-comparison", { imprecise: "The confidence interval includes no effect." });
 const exposure = "The trial counted events per 100 patient-years during randomised treatment. These rates exclude later crossover and extension periods.";
@@ -162,7 +162,7 @@ viale("infection-deaths-2021", ae, "Fatal infections occurred in 15% on venetocl
 viale("mortality-30d-2021", ae, "Within 30 days of starting treatment, 13% on venetoclax and 16% on placebo died.", "These are deaths from any cause during the first month.");
 viale("stop-2021", stop, "By the later analysis, 117 of 143 assigned venetoclax and 63 of 68 assigned placebo had stopped the study drug.",
   "These figures include disease progression, relapse and treatment failure. They cannot measure toxicity alone.");
-viale("os-risk-2021", os, "The authors described a consistent direction of the survival comparison across intermediate and poor cytogenetic risk groups.",
+viale("os-risk-2021", os, "In the 6-month follow-up of VIALE-C for untreated AML ineligible for intensive chemotherapy (153 deaths: 99 [69.2%] with venetoclax plus low-dose cytarabine versus 54 [79.4%] with placebo plus low-dose cytarabine), subgroup analyses showed a consistent survival direction favouring venetoclax across intermediate and poor cytogenetic risk groups (stratum estimates shown only in the figure, without an interaction test).",
   "The planned primary analysis missed its endpoint. The additional follow-up report gives no interaction test for this comparison.", "randomized-subgroup");
 
 const { situation, ...regimen } = cep;

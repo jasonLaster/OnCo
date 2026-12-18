@@ -21773,36 +21773,53 @@
 "perUnit": "later year of diagnosis"
 },
 {
-"id": "p298-ca-os-bilateral-vs-unilateral",
-"cohort": "p298-ca-mortality",
-"kind": "relative-effect",
-"measure": "hazard-ratio",
-"endpoint": "Overall survival (all-cause mortality)",
-"endpointType": "clinical",
-"population": "California mortality analysis, unilateral stage 0 to III breast cancer, 1998 to 2010",
-"groupBasis": "received-treatment",
-"group": "Bilateral mastectomy",
-"referenceGroup": "Unilateral mastectomy",
-"adjustment": "adjusted",
-"model": {
-"type": "cox",
-"stratifiedBy": [
-"American Joint Committee on Cancer stage"
-]
-},
-"timeOrigin": "diagnosis",
-"estimate": 0.75,
-"confidenceInterval": {
-"levelPercent": 95,
-"lower": 0.7,
-"upper": 0.82
-},
-"source": {
-"section": "full-text",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5747359/",
-"location": "Results, Multiple Regression Analysis of Mortality After Surgery",
-"text": "Compared with unilateral mastectomy, bilateral mastectomy was associated with lower overall mortality (HR, 0.75 [95% CI, 0.70–0.82]) and breast cancer–specific mortality (HR, 0.85 [95% CI, 0.76–0.94])."
-}
+  "id": "p298-ca-os-bilateral-vs-unilateral",
+  "cohort": "p298-ca-mortality",
+  "kind": "relative-effect",
+  "measure": "hazard-ratio",
+  "endpoint": "Overall survival (all-cause mortality)",
+  "endpointType": "clinical",
+  "population": "California mortality analysis, unilateral stage 0 to III breast cancer, 1998 to 2010",
+  "groupBasis": "received-treatment",
+  "group": "Bilateral mastectomy",
+  "referenceGroup": "Unilateral mastectomy",
+  "adjustment": "adjusted",
+  "model": {
+    "type": "cox",
+    "covariates": [
+      "age",
+      "race/ethnicity",
+      "tumor size",
+      "grade",
+      "histology",
+      "nodal status",
+      "estrogen receptor/progesterone receptor status",
+      "adjuvant chemotherapy",
+      "radiation",
+      "neighborhood SES quintile",
+      "marital status",
+      "insurance status",
+      "reporting hospital patient SES composition",
+      "care at an NCI-designated cancer center",
+      "diagnosis year"
+    ],
+    "stratifiedBy": [
+      "American Joint Committee on Cancer stage"
+    ]
+  },
+  "timeOrigin": "diagnosis",
+  "estimate": 0.75,
+  "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 0.82
+  },
+  "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5747359/",
+    "location": "Results, Multiple Regression Analysis of Mortality After Surgery",
+    "text": "Compared with unilateral mastectomy, bilateral mastectomy was associated with lower overall mortality (HR, 0.75 [95% CI, 0.70–0.82]) and breast cancer–specific mortality (HR, 0.85 [95% CI, 0.76–0.94])."
+  }
 },
 {
 "id": "p298-ca-bcss-bilateral-vs-unilateral",

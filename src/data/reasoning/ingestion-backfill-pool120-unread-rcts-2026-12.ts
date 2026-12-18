@@ -87,7 +87,7 @@ function study(design: Design) {
     const applicability: Record<string, string> = {};
     if (measures.kind === "relative-effect" && measures.confidenceInterval &&
         measures.confidenceInterval.lower < 1 && measures.confidenceInterval.upper > 1) applicability.imprecise = limitation;
-    if (subgroupAnalysis) applicability.subgroup = limitation;
+    if (measures.subgroup && !measures.subgroup.prespecified) applicability.subgroup = limitation;
     data.claims.push({
       id: claim, statement, ...contrast, situation, outcome: { endpoint },
       kind: harm ? "safety" : measures.kind === "median-time-to-event" ? "rate" : "effect",

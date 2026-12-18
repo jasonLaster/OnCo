@@ -64,7 +64,10 @@ function report(slice: SliceAddition, prefix: string, situation: Situation, trea
       id, kind: safety ? "safety" : comparison ? "effect" : "rate",
       situation, statement, intervention, comparator, regimen, assay, outcome: { endpoint },
       evidence: results.map((result, i) => ({
-        result, direction: "supports", inference, applicability,
+        result, direction: "supports", inference,
+        applicability: prefix === "p43-toga-low-" && keys[i].endsWith("-hr")
+          ? { ...applicability, imprecise: "The confidence interval includes no difference and is compatible with benefit or harm." }
+          : applicability,
         ...(i > 0 && { overlapNote: "These estimates come from the same participants and cannot independently confirm each other." }),
       })),
     });
@@ -186,9 +189,7 @@ const retrospective = {
 };
 const interaction = report(gastric, "p43-toga-", toga, her2, undefined, { analysis: retrospective.analysis }, true);
 const higher = report(gastric, "p43-toga-high-", positive, her2, undefined, retrospective, true);
-const lower = report(gastric, "p43-toga-low-", { ...toga, gastricHer2: ["ihc-0-1-fish-positive"] }, her2, undefined, {
-  ...retrospective, imprecise: "The confidence interval includes no difference and is compatible with benefit or harm.",
-}, true);
+const lower = report(gastric, "p43-toga-low-", { ...toga, gastricHer2: ["ihc-0-1-fish-positive"] }, her2, undefined, retrospective, true);
 original(["os"], os,
   "The ToGA screening report cites median survival of 13.8 months with trastuzumab plus chemotherapy and 11.1 months with chemotherapy alone.",
   "This restates the original trial comparison. Its P value concerns survival across the two arms and cannot test whether benefit varies by HER2 expression.");

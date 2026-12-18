@@ -22,7 +22,7 @@ export const observationalClaims: ClaimInput[] = [
   },
   {
     id: "gbpolyp-growth", kind: "rate", situation: GB, outcome: { endpoint: "polyp-growth", timeOrigin: "index-ultrasound" },
-    statement: "Among people with repeat measurements, estimated 10-year probabilities of growth by at least 2 mm were 66.2% below 6 mm initially and 52.9% at 6 to below 10 mm initially.",
+    statement: "In the cohort by Szpakowski and Tucker (6,359 adults with repeat ultrasound measurements), estimated 10-year cumulative probabilities of gallbladder polyp growth by at least 2 mm were 66.2% (95% CI 62.3% to 70.0%) below 6 mm initially and 52.9% (95% CI 47.1% to 59.0%) at 6 to below 10 mm initially.",
     evidence: [{ ...rate, result: "gbpolyp-growth" }],
   },
   {
@@ -32,7 +32,7 @@ export const observationalClaims: ClaimInput[] = [
   },
   {
     id: "gbpolyp-pathology", kind: "rate", situation: GB, outcome: { endpoint: "polyp-size" },
-    statement: "In Dutch surgical pathology reports with size recorded, 535 of 1,059 polyps met the 1 cm threshold, which had 68.1% sensitivity and 70.2% specificity for neoplasia.",
+    statement: "In the Dutch pathology cohort by Wennmacker and colleagues (1,059 reports with recorded polyp size), 535 polyps (50%) met the 1 cm surgical threshold, which had 68.1% sensitivity and 70.2% specificity for neoplasia.",
     evidence: [{ ...rate, result: "gbpolyp-pathology" }],
   },
   {

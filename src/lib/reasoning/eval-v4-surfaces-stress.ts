@@ -1,3 +1,4 @@
+import { unpackClaims } from "./claim-index";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
 import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regulatory";
@@ -274,7 +275,7 @@ function surfaces(ctx: ProbeContext) {
   probe("surfaces", "v4-e2e-api-live-parity", "An API built from an edited graph changes exactly the rows impactOfResult names, and every row is the live graph's grade", L => {
     const r = rng(40021);
     const base = apiOf(g, "light");
-    const baseRows = base.claims.claims;
+    const baseRows = base.fullClaims.claims;
     // The API is the graph: every row's tier is what the graph grades now.
     const stale = baseRows.filter(c => c.tier !== g.gradeClaim(c.id).tier).map(c => c.id);
     none(L, stale, baseRows.length, "API claim rows whose tier is not the graph's");
@@ -289,19 +290,19 @@ function surfaces(ctx: ProbeContext) {
       const oracle = impactOracle(g, rid);
       // 1. The paper a result is attributed to is visible in a claim's row only when the claim cites the result itself.
       const pm = Api.buildReasoningApi(withPmidMoved(ctx, g, rid), LIGHT);
-      const rows = changedRows(pm.claims.claims, baseRows);
+      const rows = changedRows(pm.fullClaims.claims, baseRows);
       pmidRows += rows.length;
       if (!sameSet(rows, oracle.direct)) pmidBad.push(`${rid}: rows changed [${rows.slice(0, 4)}], impact says [${oracle.direct.slice(0, 4)}]`);
       if (J(pm.decisions) !== J(base.decisions)) decisionBad.push(`${rid}: a pmid edit moved a decision file`);
       // 2. Its estimate moves what rests on it and nothing else, and the API still reports the live grades.
       const G = withEstimateMoved(ctx, g, rid);
       const est = Api.buildReasoningApi(G, LIGHT);
-      const moved = changedRows(est.claims.claims, baseRows);
+      const moved = changedRows(est.fullClaims.claims, baseRows);
       const outside = moved.filter(c => !oracle.claims.has(c));
       if (outside.length) scopeBad.push(`${rid}: rows [${outside.slice(0, 4)}] changed outside direct and dependent claims`);
-      const stale2 = est.claims.claims.filter(c => c.tier !== G.gradeClaim(c.id).tier).map(c => c.id);
+      const stale2 = est.fullClaims.claims.filter(c => c.tier !== G.gradeClaim(c.id).tier).map(c => c.id);
       if (stale2.length) fidelityBad.push(`${rid}: rows [${stale2.slice(0, 3)}] differ from the live grade`);
-      tierMoves += est.claims.claims.filter(c => c.tier !== baseRows.find(x => x.id === c.id)!.tier).length;
+      tierMoves += est.fullClaims.claims.filter(c => c.tier !== baseRows.find(x => x.id === c.id)!.tier).length;
       const movedModels = est.decisions.filter(d => J(d) !== J(base.decisions.find(x => x.id === d.id))).map(d => d.id);
       const mayMove = modelsCiting(decisionModels, oracle.claims);
       const stray = movedModels.filter(id => !mayMove.has(id));
@@ -365,7 +366,7 @@ function surfaces(ctx: ProbeContext) {
     const api = apiOf(g, "full");
     const names = trialNamesOf(g);
     const url: (s?: string) => string = (s = "") => `https://onco.example/reasoning/${s}`;
-    const file = JSON.parse(J(api.claims)) as Api.ApiClaims;
+    const file = unpackClaims(JSON.parse(J(api.claims)));
     const index = JSON.parse(J(api.index)) as Api.ApiIndex;
     // 1. Grounded numbers: every claim a tool returns states only figures its sources carry, and carries the live grade.
     const sample = Array.from({ length: 70 }, () => r.pick(claims));
@@ -455,7 +456,7 @@ function surfaces(ctx: ProbeContext) {
   probe("surfaces", "v4-e2e-superseded-visibility", "A claim that rests on an earlier data cut says so in its API row and in the tool's reply, and names the newer cut", L => {
     const r = rng(40051);
     const url: (s?: string) => string = (s = "") => `https://onco.example/reasoning/${s}`;
-    const rowsOf = (G: ArgumentGraph) => Api.buildReasoningApi(G, LIGHT).claims;
+    const rowsOf = (G: ArgumentGraph) => Api.buildReasoningApi(G, LIGHT).fullClaims;
     const base = rowsOf(g);
     const baseRows = new Map(base.claims.map(c => [c.id, c]));
     const bad: string[] = [], untouched: string[] = [];
@@ -650,7 +651,7 @@ function surfaces(ctx: ProbeContext) {
     for (const d of g.defeaters) { texts.push([`defeater ${d.id}`, d.statement]); if (d.resolution) texts.push([`resolution ${d.id}`, d.resolution.statement]); }
     for (const m of decisionModels) { texts.push([`model ${m.id}`, m.title]); for (const o of m.options) { texts.push([`option ${m.id}/${o.id}`, o.label]); for (const a of [...o.argumentsFor, ...o.argumentsAgainst]) texts.push([`summary ${m.id}/${o.id}/${a.claim}`, a.summary]); } }
     for (const i of g.inputs) texts.push([`input ${i.id}`, [i.label, i.note, i.derivation].filter(Boolean).join(" ")]);
-    for (const c of api.claims.claims) for (const d of c.downgrades) texts.push([`ledger ${c.id}`, d.reason]);
+    for (const c of api.fullClaims.claims) for (const d of c.downgrades) texts.push([`ledger ${c.id}`, d.reason]);
     for (const q of api.index.openQuestions) texts.push([`question ${q.id}`, q.statement]);
     const toneBad: string[] = [];
     for (const [where, text] of texts) {
@@ -661,16 +662,16 @@ function surfaces(ctx: ProbeContext) {
     // 3. The index is the files: its counts are the graph's and the decision files', and every file it names exists.
     const idx = api.index, bad: string[] = [];
     const expect = (what: string, got: number, want: number) => { if (got !== want) bad.push(`${what}: index ${got}, files ${want}`); };
-    expect("claims", idx.counts.claims, api.claims.claims.length);
+    expect("claims", idx.counts.claims, api.fullClaims.claims.length);
     expect("claims in graph", idx.counts.claims, g.claims.size);
     expect("defeaters", idx.counts.defeaters, g.defeaters.length);
     expect("open defeaters", idx.counts.openDefeaters, g.defeaters.filter(d => d.status === "open").length);
     expect("inputs", idx.counts.inputs, g.inputs.length);
     expect("decisions", idx.counts.decisions, api.decisions.length);
     expect("options", idx.counts.options, api.decisions.reduce((n, d) => n + d.options.length, 0));
-    expect("tiers", Object.values(idx.tiers).reduce((a, b) => a + b, 0), api.claims.claims.length);
-    expect("slice claims", idx.slices.reduce((n, s) => n + s.claims, 0), api.claims.claims.length);
-    expect("unassigned claims", api.claims.claims.filter(c => c.slice === "unassigned").length, 0);
+    expect("tiers", Object.values(idx.tiers).reduce((a, b) => a + b, 0), api.fullClaims.claims.length);
+    expect("slice claims", idx.slices.reduce((n, s) => n + s.claims, 0), api.fullClaims.claims.length);
+    expect("unassigned claims", api.fullClaims.claims.filter(c => c.slice === "unassigned").length, 0);
     expect("open questions", idx.counts.openQuestions, Api.mergeOpenQuestions(api.decisions.flatMap(d => d.openQuestions)).length);
     for (const d of idx.decisions) {
       const f = api.decisions.find(x => x.id === d.id);
@@ -1233,7 +1234,7 @@ function stress(ctx: ProbeContext) {
       const G = withEstimateMoved(ctx, g, rid);
       const snap = snapshot(G);
       const claimsMoved = changed(baseSnap.claims, snap.claims), inputsMoved = changed(baseSnap.inputs, snap.inputs);
-      const rows = changedRows(snap.api.claims.claims, baseSnap.api.claims.claims);
+      const rows = changedRows(snap.api.fullClaims.claims, baseSnap.api.fullClaims.claims);
       movedClaims += claimsMoved.length; movedInputs += inputsMoved.length; movedRows += rows.length;
       const outside = claimsMoved.filter(c => !oracle.claims.has(c));
       if (outside.length) extra.push(`${rid}: [${first(outside, 3)}] moved and are not in impactOfResult`);

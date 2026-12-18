@@ -29,7 +29,7 @@ export function Timeline({ view }: { view: ThemeView }) {
       </div>
       <input id="rt-moment" type="range" min={0} max={days.length - 1} value={index} step={1}
         aria-valuetext={dateLabel(end)} onChange={e => select(Number(e.target.value))} />
-      <p className="rb-caption">Reconstructed at each publication date. The headline and commentary reflect the latest review. Later withdrawals stay flagged.</p>
+      <p className="rb-caption">Reconstructed at each publication date. OnCo’s assessment and commentary reflect the latest review. Later withdrawals stay flagged.</p>
     </div>
     {comparison && index === days.length - 1 && <section className="rt-change">
       <h3>What changed the case</h3>

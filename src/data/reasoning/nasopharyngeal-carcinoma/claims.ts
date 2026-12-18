@@ -16,7 +16,8 @@ function claim(id: string, statement: string, inference: Line["inference"] = "ra
   const kind = endpoint === "adverse-event" || endpoint === "treatment-discontinuation" ? "safety"
     : inference === "single-arm" ? "rate" : "effect";
   const evidence: Line[] = [{ result, direction: "supports", inference, applicability }];
-  for (const companion of companions) evidence.push({ result: npcId(companion), direction: "supports", inference, applicability,
+  for (const companion of companions) evidence.push({ result: npcId(companion), direction: "supports", inference,
+    applicability: Object.fromEntries(Object.entries(applicability ?? {}).filter(([key]) => key !== "imprecise")),
     overlapNote: "Both results describe the same patients, so together they count once." });
   return { id: result, kind, situation: population, intervention, comparator, outcome: { endpoint }, statement, evidence };
 }
@@ -35,11 +36,11 @@ export const claims: ClaimInput[] = [
   safety("gem2012-late", "At the final analysis, serious late side effects were about as frequent with induction chemotherapy, 11.3%, as without it, 11.4%."),
 
   effect("cont-efs-hr", "Adding sintilimab to induction chemotherapy and chemoradiotherapy improved event-free survival; at 36 months the rates were 86% and 76%.", "cont-efs-36m"),
-  safety("cont-ae", "Adverse events of grade 3 or 4 occurred in 74% with sintilimab and 65% without it."),
-  safety("cont-irae", "Immune-related adverse events of grade 3 or 4 occurred in 10% of the people given sintilimab."),
+  safety("cont-ae", "In CONTINUUM for high-risk locoregionally advanced nasopharyngeal carcinoma, grade 3 or 4 adverse events occurred in 74% (155 of 210) with sintilimab versus 65% (140 of 215) with standard therapy."),
+  safety("cont-irae", "In CONTINUUM, grade 3 or 4 immune-related adverse events occurred in 10% (20 of 210) of patients given sintilimab."),
 
   effect("dipper-efs-hr", "Camrelizumab given after chemoradiotherapy improved event-free survival compared with observation; at three years the rates were 86.9% and 77.3%.", "dipper-efs-3y"),
-  safety("dipper-ae", "Adverse events of grade 3 or 4 were reported in 11.2% on camrelizumab and 3.2% under observation."),
+  safety("dipper-ae", "In DIPPER for high-risk nasopharyngeal carcinoma after chemoradiotherapy, grade 3 or 4 adverse events occurred in 11.2% (23 of 226) with adjuvant camrelizumab versus 3.2% (7 of 224) with observation."),
 
   effect("gem2011-pfs-hr", "As first treatment for recurrent or metastatic disease, gemcitabine with cisplatin delayed progression compared with fluorouracil with cisplatin; the medians were 7.0 and 5.6 months.", "gem2011-pfs-median"),
   effect("gem2011-os-hr", "People given gemcitabine with cisplatin also lived longer, with median survival of 22.1 months against 18.6 months.", "gem2011-os-median", "gem2011-os-5y"),
@@ -64,8 +65,8 @@ export const claims: ClaimInput[] = [
   safety("kn122-trae", "Treatment-related adverse events of grade 3 to 5 occurred in 10.3% with pembrolizumab and 43.8% with chemotherapy."),
 
   single("polaris-orr", "After earlier chemotherapy, 20.5% of people given toripalimab alone had a response."),
-  single("polaris-pfs", "Median progression-free survival with toripalimab alone was 1.9 months."),
-  single("polaris-os", "Median overall survival with toripalimab alone was 17.4 months."),
+  single("polaris-pfs", "In POLARIS-02 (190 patients with chemotherapy-refractory recurrent or metastatic nasopharyngeal carcinoma), median progression-free survival with toripalimab was 1.9 months."),
+  single("polaris-os", "In POLARIS-02 (190 patients with chemotherapy-refractory recurrent or metastatic nasopharyngeal carcinoma), median overall survival with toripalimab was 17.4 months."),
 
   antibodyGap,
   curativeGap,

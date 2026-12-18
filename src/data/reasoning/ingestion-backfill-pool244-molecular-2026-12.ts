@@ -1,5 +1,5 @@
 import batch from "../paper-results-fulltext-pool244-molecular-2026-12.json";
-import { definePool, type PoolDesign } from "./ingestion-pool";
+import { DEFAULT_RULES, definePool, type PoolDesign } from "./ingestion-pool";
 import { MCRPC } from "./metastatic-prostate/situations";
 import { UNRESECTABLE } from "./pancreatic-first/situations";
 
@@ -124,6 +124,12 @@ export const pool244 = definePool({
     ["kyt-pfs-mn-hr", "pfsMn", "progression-free-survival", "progression", "On selected later treatments, the hazard ratio for progression or death was 0.53 for matched therapy versus no actionable finding."],
   ],
   rules: {
+    applicability(r, c) {
+      const notes = DEFAULT_RULES.applicability(r, c);
+      // These are prognostic associations. The limitation already describes the interval.
+      delete notes.imprecise;
+      return notes;
+    },
     kind: r => r.kind === "median-time-to-event" || r.kind === "relative-effect" ? "prognosis" : "rate",
     inference: r => r.kind === "median-time-to-event" || r.kind === "relative-effect" ? "observational-comparison" : "observational-rate",
   },

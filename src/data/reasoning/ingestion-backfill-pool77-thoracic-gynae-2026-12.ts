@@ -171,7 +171,6 @@ function line({ slice, population, contrast }: ReturnType<typeof study>, id: str
   if (row.subgroup) applicability.subgroup = limit;
   if (row.analysis === "exploratory" || row.analysis === "post-hoc") applicability.analysis = limit;
   if (row.analysis === "interim") applicability.immature = limit;
-  if (row.groupBasis === "received-treatment") applicability.confounded = limit;
   if (row.confidenceInterval && row.confidenceInterval.lower < 1 && row.confidenceInterval.upper > 1) {
     applicability.imprecise = "The confidence interval includes no difference between the groups.";
   }

@@ -455,6 +455,8 @@ for (const pool of ingestionPools) namedSlices.forEach(([name, slice]) => pool.a
 // Hand-wired after every pool because a fill anchors to a claim that a pool may have added.
 import { appendOsSafetyClosure, assertOsSafetyClosurePlaced } from "./os-safety-closure-2026-12";
 namedSlices.forEach(([name, slice]) => appendOsSafetyClosure(name, slice)); if (!edition) assertOsSafetyClosurePlaced();
+import { appendNullStrata } from "./null-strata-2026-12";
+if (!edition) appendNullStrata(namedSlices);
 
 const selectedSlices = (edition?.graph.slices ?? namedSlices) as unknown as typeof rawSlices;
 export { selectedSlices as namedSlices };

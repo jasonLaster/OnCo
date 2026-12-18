@@ -202,9 +202,9 @@ bio("scan-pd", "bio", "clinical-progression",
 bio("tp53", "prognosis", "overall-survival",
   "In BIOMEDE, a TP53 mutation was associated with a higher hazard of death after adjustment (hazard ratio 2.84, 95% CI 1.92–4.20).", "marker", { timeOrigin: "randomization", analysis: limits.marker });
 bio("h33", "prognosis", "overall-survival",
-  "In BIOMEDE, the unadjusted hazard ratio for death with H3.3K27M versus wild-type H3 was 1.28 (95% CI 0.81–2.03).", "histone", { timeOrigin: "randomization", analysis: limits.histone, imprecise: "The interval includes a lower and a higher hazard." });
+  "In BIOMEDE, the unadjusted hazard ratio for death with H3.3K27M versus wild-type H3 was 1.28 (95% CI 0.81–2.03).", "histone", { timeOrigin: "randomization", analysis: limits.histone });
 bio("h31", "prognosis", "overall-survival",
-  "In BIOMEDE, the unadjusted hazard ratio for death with H3.1K27M versus wild-type H3 was 0.81 (95% CI 0.46–1.42).", "histone", { timeOrigin: "randomization", analysis: limits.histone, imprecise: "The interval includes a lower and a higher hazard." });
+  "In BIOMEDE, the unadjusted hazard ratio for death with H3.1K27M versus wild-type H3 was 0.81 (95% CI 0.46–1.42).", "histone", { timeOrigin: "randomization", analysis: limits.histone });
 bio("signature", "biomarker", "objective-response",
   "In BIOMEDE, the exploratory interaction test for PI3K/AKT/MTOR signature expression and treatment response was inconclusive (p = 0.1085).", "signature", { analysis: limits.signature });
 bio("severe", "bio", "adverse-event",

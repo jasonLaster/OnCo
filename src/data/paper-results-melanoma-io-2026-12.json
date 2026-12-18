@@ -175,7 +175,8 @@
       "levelPercent": 95,
       "lower": 64,
       "upper": 80
-     }
+     },
+     "n": 154
     },
     {
      "group": "Adjuvant-only pembrolizumab",
@@ -184,7 +185,8 @@
       "levelPercent": 95,
       "lower": 41,
       "upper": 59
-     }
+     },
+     "n": 159
     }
    ],
    "source": {
@@ -736,7 +738,8 @@
     "basis": "measured-characteristic",
     "prespecified": true,
     "containedIn": "COMBI-AD intention-to-treat population"
-   }
+   },
+   "nAnalysed": 792
   }
  ],
  "39282897": [
@@ -1243,7 +1246,8 @@
       "levelPercent": 95,
       "lower": 62.5,
       "upper": 79.1
-     }
+     },
+     "n": 87
     },
     {
      "group": "Dabrafenib/trametinib first (arm B)",
@@ -1252,7 +1256,8 @@
       "levelPercent": 95,
       "lower": 41.7,
       "upper": 60.4
-     }
+     },
+     "n": 89
     }
    ],
    "source": {
@@ -1272,7 +1277,9 @@
    "context": {
     "location": "RESULTS, Efficacy",
     "text": "At the time of the 4th DSMC interim analysis, 176 patients had 2-year follow-up data (arm A = 87; arm B = 89; 59% information) and there were 74 deaths (arm A/C = 32; arm B/D = 42). The protocol-specified comparison of 2-year OS rates by the Mantel-Haenszel chi-square test did not cross the efficacy boundary (P = .163); however, 2-year OS rates from a Kaplan-Meier analysis indicated a significant difference and crossed the O'Brien Fleming boundary at 59% information time."
-   }
+   },
+   "nAnalysed": 176,
+   "nEvents": 74
   },
   {
    "id": "dreamseq-crossover",

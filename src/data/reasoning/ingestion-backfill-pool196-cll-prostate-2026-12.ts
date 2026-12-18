@@ -168,11 +168,6 @@ const readings: PoolReading<keyof typeof designs, keyof typeof limits>[] = [
 export const pool196 = definePool({
   pool: 196, prefix: "p196-", results: batch, additions, designs, limits, readings, complete: true,
   rules: {
-    applicability(r, c) {
-      const notes = DEFAULT_RULES.applicability(r, c);
-      if (r.subgroup || r.kind === "interaction-test") notes.subgroup = c.limit;
-      return notes;
-    },
     inference: (r, c) => r.kind === "interaction-test" ? "randomized-subgroup" : DEFAULT_RULES.inference(r, c),
     kind: (r, c) => r.kind === "median-time-to-event" || r.kind === "landmark-rate" ||
       (r.kind === "observed-proportion" && r.endpointType !== "safety") ? "rate" : DEFAULT_RULES.kind(r, c),

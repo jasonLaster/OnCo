@@ -1,0 +1,530 @@
+import type { ClaimInput, EvidenceLine } from "@/lib/reasoning/argument";
+
+/**
+ * Reviewed subgroups within the cited comparison. A crossing interval limits how far the headline can be
+ * generalised. It does not establish absence of benefit or a difference in effect between groups.
+ * Keep the pairs explicit: a shared trial and matching structured fields can also join disjoint populations
+ * (e.g. node-positive and node-negative APHINITY), different endpoints or two records of one estimate.
+ */
+const subgroup = "The record does not establish that this subgroup was specified in advance.";
+const exploratory = "This exploratory analysis cannot establish that the treatment effect differs between groups.";
+const postHoc = "The researchers chose this analysis after the fact. A difference between groups remains uncertain.";
+const immature = "This estimate comes from an interim analysis or a group with limited follow-up. Further events could change it.";
+const keynoteStage = "KEYNOTE-355 included unresectable local disease as well as metastatic disease.";
+const keynoteAssay = "The regional analysis uses the same 22C3 test and the same combined positive score threshold of 10.";
+const impassionAssay = "The same 22C3 test was read at a combined positive score of 10 here, within the group scoring at least 1.";
+const lotus = "The same paclitaxel comparison is restricted here to tumours with low PTEN.";
+const timeOrigin = "The subgroup record does not specify when follow-up began. The main analysis counts from randomisation.";
+const driverAlteration = "The stage subgroup does not separately report patients without EGFR or ALK alterations.";
+const recurrentStage = "CheckMate 9LA included recurrent as well as stage IV disease.";
+const intervention = "This estimate concerns abemaciclib alone among the three drugs in the claim.";
+const monarchSchedule = "The subgroup report describes the same addition of abemaciclib to endocrine therapy without specifying duration in the regimen label.";
+const monarchCohort = "This cohort comes from the same monarchE comparison. Its record does not specify the treatment schedule.";
+const advancedStage = "The advanced disease subgroup does not isolate stage IV disease.";
+const phase = "MONARCH 2 also included patients who relapsed during or soon after adjuvant endocrine therapy, before receiving endocrine therapy for advanced disease.";
+const acis = "Both descriptions refer to adding apalutamide or placebo to abiraterone and prednisone during androgen deprivation.";
+const melanomaPrimary = "The trial also enrolled people with mucosal melanoma.";
+const cancer = "This is the marginal zone lymphoma component of the pooled AUGMENT result. It gives no separate estimate for follicular lymphoma.";
+const flSetting = "The prior treatment categories for follicular lymphoma do not describe this marginal zone subgroup.";
+const flRituximab = "AUGMENT excluded rituximab-refractory disease in both lymphomas. This estimate is for marginal zone lymphoma only.";
+const response = "Surgery showed how much cancer remained after treatment. Treatment can affect that grouping, so the groups may differ even after randomisation.";
+const cycles = "The number of cycles received was determined after randomisation. Health and treatment tolerance can affect how many cycles a person completes.";
+const laterTherapy = "Who received later therapy depended on what happened after randomisation. These groups can differ in prognosis.";
+const hormones = "Hormone use during follow-up was not randomly assigned. Comparing patients selected this way can introduce bias.";
+
+function stratum(result: string, group: string, applicability: Record<string, string>, detail?: string): EvidenceLine {
+  return {
+    result, direction: "disputes", inference: "randomized-subgroup", applicability,
+    overlapNote: [group + ".", "These patients also contribute to the trial comparison. The interval includes no difference.", detail].filter(Boolean).join(" "),
+  };
+}
+
+// Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
+const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
+
+  // tnbc-residual
+  ["report-keynote-522-efs-hr-itt-2022", "keynote-522-efs-hr-itt-2022", [
+    stratum("keynote-522-efs-hr-rcb0", "Residual cancer burden category 0 at surgery", { "post-randomization": response, analysis: exploratory }),
+    stratum("keynote-522-efs-hr-rcb1", "Residual cancer burden category 1 at surgery", { "post-randomization": response, analysis: exploratory }),
+    stratum("keynote-522-efs-hr-rcb3", "Residual cancer burden category 3 at surgery", { "post-randomization": response, analysis: exploratory }),
+  ]],
+  ["p127-kn-efs-claim", "p127-kn-efs", [
+    stratum("keynote-522-efs-hr-rcb0", "Residual cancer burden category 0 at surgery", { "post-randomization": response, analysis: exploratory }),
+    stratum("keynote-522-efs-hr-rcb1", "Residual cancer burden category 1 at surgery", { "post-randomization": response, analysis: exploratory }),
+    stratum("keynote-522-efs-hr-rcb3", "Residual cancer burden category 3 at surgery", { "post-randomization": response, analysis: exploratory }),
+  ]],
+
+  // metastatic-tnbc
+  ["mtnbc-keynote-os", "mtnbc-keynote-355-os", [
+    stratum("kn355-asia-os-hr-cps10-2024", "Enrolled in Asia (Hong Kong, Japan, Korea, Malaysia, Taiwan), a regional subgroup of the global trial, PD-L1 CPS of 10 or higher", { clinicalStage: keynoteStage, assay: keynoteAssay, subgroup, analysis: exploratory }),
+  ]],
+  ["p56-i-bep-pfs-hr-claim", "p56-i-bep-pfs-hr", [
+    stratum("p56-i-sp142-below-pfs-hr", "VENTANA SP142 immune cell staining below 1%", { subgroup, analysis: exploratory }),
+    stratum("p56-i-sp263-below-pfs-hr", "VENTANA SP263 immune cell staining below 1%", { subgroup, analysis: exploratory }),
+    stratum("p56-i-ic-below-pfs-hr", "Dako 22C3 immune cell staining below 1%", { subgroup, analysis: exploratory }),
+    stratum("p56-i-cps-below-pfs-hr", "Dako 22C3 combined positive score below 1", { subgroup, analysis: exploratory }),
+    stratum("p56-i-sp263high-below-pfs-hr", "VENTANA SP263 immune cell staining below 4%", { subgroup, analysis: exploratory }),
+    stratum("p56-i-ichigh-below-pfs-hr", "Dako 22C3 immune cell staining below 4%", { subgroup, analysis: exploratory }),
+  ]],
+  ["p56-i-cps-above-os-hr-claim", "p56-i-cps-above-os-hr", [
+    stratum("p56-i-cpshigh-above-os-hr", "Dako 22C3 combined positive score of at least 10", { assay: impassionAssay, subgroup, analysis: exploratory }),
+  ]],
+  ["p88-adv-global-os", "p88-adv-global-os", [
+    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { subgroup, analysis: exploratory }),
+  ]],
+  ["p88-adv-cps1-os-cox", "p88-adv-cps1-os-cox", [
+    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { subgroup, analysis: exploratory }),
+  ]],
+  ["p88-adv-itt-os-cox", "p88-adv-itt-os-cox", [
+    stratum("p88-adv-cps10-os-cox", "PD-L1 CPS of at least 10 at sites in Asia", { subgroup, analysis: exploratory }),
+  ]],
+  ["p146-lotus-pfs-claim", "p146-lotus-pfs", [
+    stratum("p146-lotus-pten", "PTEN-low by immunohistochemistry", { regimen: lotus }),
+  ]],
+
+  // metastatic-her2
+  ["mher2-thp-os", "mher2-cleo-os-2020", [
+    stratum("p155-cleo-prior", "Prior neoadjuvant or adjuvant trastuzumab", { subgroup, analysis: exploratory }),
+  ]],
+  ["mher2-climb-os", "mher2-climb-os-final", [
+    stratum("p17-br-climb-stable-os", "Stable brain metastases", { timeOrigin, subgroup, analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["p17-br-climb-brain-os-claim", "p17-br-climb-brain-os", [
+    stratum("p17-br-climb-stable-os", "Stable brain metastases", { subgroup, analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+    stratum("mher2-climb-stable-os", "Brain metastases stable after prior local treatment", { subgroup, analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["p56-h-brain-os-hr-claim", "p56-h-brain-os-hr", [
+    stratum("p17-br-climb-stable-os", "Stable brain metastases", { timeOrigin, subgroup, analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+    stratum("mher2-climb-stable-os", "Brain metastases stable after prior local treatment", { subgroup, analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["p155-cleo-pfs-claim", "p155-cleo-pfs", [
+    stratum("cleopatra-pfs-hr-prior-trastuzumab-2012", "Prior adjuvant or neoadjuvant chemotherapy with trastuzumab (88 patients)", { subgroup }, "Here an independent review assessed progression. Investigators assessed it in the overall estimate."),
+  ]],
+
+  // nsclc-resected
+  ["nsclc-perioperative-pembrolizumab-os", "keynote-671-os-hr-itt-2026", [
+    stratum("p158-k671-ii", "Stage II", { driverAlteration, analysis: exploratory, immature }),
+    stratum("p158-k671-n2", "Stage III N2", { driverAlteration, subgroup, analysis: postHoc, immature }),
+  ]],
+
+  // metastatic-nsclc
+  ["mnsclc-checkmate-9la-os", "checkmate-9la-os-hr-final", [
+    stratum("ftp02-cm9la-os-hr-keap1mt", "KEAP1-mutant tumour", { clinicalStage: recurrentStage, subgroup, analysis: postHoc }),
+  ]],
+  ["ft26-exalt3-pfs-claim", "ft26-exalt3-pfs", [
+    stratum("ft26-exalt3-pfs-brain", "Brain metastases at baseline", { subgroup, analysis: exploratory }),
+  ]],
+  ["p71-p-doublet-tissue", "p71-p-doublet-tissue", [
+    stratum("p71-p-doublet-tissue-10-low", "Tissue tumour mutational burden below 10 mutations per megabase", { subgroup }),
+    stratum("p71-p-doublet-tissue-13-high", "Tissue tumour mutational burden of at least 13 mutations per megabase", { subgroup }),
+    stratum("p71-p-doublet-tissue-13-low", "Tissue tumour mutational burden below 13 mutations per megabase", { subgroup }),
+    stratum("p71-p-doublet-tissue-16-high", "Tissue tumour mutational burden of at least 16 mutations per megabase", { subgroup }),
+    stratum("p71-p-doublet-tissue-16-low", "Tissue tumour mutational burden below 16 mutations per megabase", { subgroup }),
+  ]],
+  ["p71-p-doublet-tissue-10-high", "p71-p-doublet-tissue-10-high", [
+    stratum("p71-p-doublet-tissue-13-high", "Tissue tumour mutational burden of at least 13 mutations per megabase", { subgroup }),
+    stratum("p71-p-doublet-tissue-16-high", "Tissue tumour mutational burden of at least 16 mutations per megabase", { subgroup }),
+  ]],
+  ["p120-oak-os-claim", "p120-oak-os", [
+    stratum("p195-oak-tc", "PD-L1 detected on tumour cells only (TC1/2/3 and IC0)", { subgroup, analysis: exploratory }),
+    stratum("p195-oak-ic", "PD-L1 detected on immune cells only (TC0 and IC1/2/3)", { subgroup, analysis: exploratory }),
+    stratum("p195-oak-never", "Never smokers", { analysis: exploratory }),
+    stratum("p195-oak-egfr", "EGFR mutation-positive disease", { analysis: exploratory }),
+  ]],
+  ["p120-oak-os-positive-claim", "p120-oak-os-positive", [
+    stratum("p195-oak-tc", "PD-L1 detected on tumour cells only (TC1/2/3 and IC0)", { subgroup, analysis: exploratory }),
+    stratum("p195-oak-ic", "PD-L1 detected on immune cells only (TC0 and IC1/2/3)", { subgroup, analysis: exploratory }),
+  ]],
+
+  // hr-positive-cdk46
+  ["hrpos-abemaciclib-idfs-node-positive", "monarche-idfs-hr-itt-2026", [
+    stratum("p163-me-cohort", "Cohort 2, central Ki-67 of at least 20% without cohort 1 risk features", { subgroup, analysis: exploratory, immature }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["hrpos-abemaciclib-os-node-positive", "monarche-os-hr-itt-2026", [
+    stratum("p76-me-os-one-hr", "Cohort 1", { subgroup, immature }),
+    stratum("p76-me-os-low-hr", "Cohort 1 with low Ki-67", { subgroup, immature }),
+    stratum("p76-me-os-two-hr", "Cohort 2", { subgroup, immature }),
+  ]],
+  ["hrpos-cdk46-class-idfs", "monarche-idfs-hr-itt-2026", [
+    stratum("p163-me-cohort", "Cohort 2, central Ki-67 of at least 20% without cohort 1 risk features", { intervention, subgroup, analysis: exploratory, immature }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["report-monarche-idfs-hr-itt-2026", "monarche-idfs-hr-itt-2026", [
+    stratum("monarche-idfs-hr-nac-ypn-1-3-2022", "One to three positive axillary nodes at surgery after neoadjuvant chemotherapy", { subgroup, analysis: exploratory }),
+    stratum("p163-me-cohort", "Cohort 2, central Ki-67 of at least 20% without cohort 1 risk features", { subgroup, analysis: exploratory, immature }, "Reports at different times or with different methods can count the same participants."),
+    stratum("monarche-idfs-hr-cohort2-2024", "Cohort 2 (enrolment cohort defined by central Ki-67)", {}, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["p56-m-distant-hr-claim", "p56-m-distant-hr", [
+    stratum("p56-m-few-drfs-hr", "One to three positive nodes at surgery after neoadjuvant chemotherapy", { subgroup, analysis: exploratory }),
+  ]],
+  ["p76-me-drfs-all-hr", "p76-me-drfs-all-hr", [
+    stratum("p56-m-few-drfs-hr", "One to three positive nodes at surgery after neoadjuvant chemotherapy", { subgroup, analysis: exploratory }),
+    stratum("p76-me-drfs-two-hr", "Cohort 2", { subgroup, immature }),
+  ]],
+  ["p163-me-drfs-claim", "p163-me-drfs", [
+    stratum("p56-m-few-drfs-hr", "One to three positive nodes at surgery after neoadjuvant chemotherapy", { regimen: monarchSchedule, timeOrigin, subgroup, analysis: exploratory }),
+    stratum("p76-me-drfs-two-hr", "Cohort 2", { regimen: monarchCohort, timeOrigin, subgroup, immature }),
+  ]],
+
+  // metastatic-hrpos
+  ["mhrpos-switch-pfs", "mhrpos-post-pfs", [
+    stratum("b26-pm-esr1-detected", "ESR1 mutation detected in baseline ctDNA", { clinicalStage: advancedStage, subgroup, analysis: exploratory }),
+    stratum("b26-pm-esr1-not-detected", "ESR1 mutation not detected in baseline ctDNA", { clinicalStage: advancedStage, subgroup, analysis: exploratory }),
+    stratum("b26-pm-pik3ca-detected", "PIK3CA mutation detected in baseline ctDNA", { clinicalStage: advancedStage, subgroup, analysis: exploratory }),
+    stratum("b26-pm-pik3ca-not-detected", "PIK3CA mutation not detected in baseline ctDNA", { clinicalStage: advancedStage, subgroup, analysis: exploratory }),
+  ]],
+  ["b26-m2-os-hr-claim", "b26-m2-os-hr", [
+    stratum("b26-m2-os-bone", "Bone-only disease", { phase, subgroup, immature }),
+    stratum("b26-m2-os-other-site", "Other sites of metastasis", { phase, subgroup, immature }),
+    stratum("b26-m2-os-primary-resistance", "Primary endocrine resistance", { phase, subgroup, immature }),
+    stratum("b26-m2-os-secondary-resistance", "Secondary endocrine resistance", { phase, subgroup, immature }),
+    stratum("b26-m2-os-premenopausal", "Premenopausal or perimenopausal", { phase, subgroup, immature }),
+  ]],
+  ["b26-pm-bicr-pfs-claim", "b26-pm-bicr-pfs", [
+    stratum("b26-pm-esr1-detected", "ESR1 mutation detected in baseline ctDNA", { subgroup, analysis: exploratory }, "The biomarker analysis does not give a separate blinded central review estimate here."),
+    stratum("b26-pm-esr1-not-detected", "ESR1 mutation not detected in baseline ctDNA", { subgroup, analysis: exploratory }, "The biomarker analysis does not give a separate blinded central review estimate here."),
+    stratum("b26-pm-pik3ca-detected", "PIK3CA mutation detected in baseline ctDNA", { subgroup, analysis: exploratory }, "The biomarker analysis does not give a separate blinded central review estimate here."),
+    stratum("b26-pm-pik3ca-not-detected", "PIK3CA mutation not detected in baseline ctDNA", { subgroup, analysis: exploratory }, "The biomarker analysis does not give a separate blinded central review estimate here."),
+  ]],
+  ["p155-cap-pfs-claim", "p155-cap-pfs", [
+    stratum("p155-cap-unaltered", "Confirmed absence of a qualifying AKT pathway alteration", { subgroup, analysis: exploratory }),
+  ]],
+  ["p155-cap-central-claim", "p155-cap-central", [
+    stratum("p155-cap-unaltered", "Confirmed absence of a qualifying AKT pathway alteration", { subgroup, analysis: exploratory }, "This subgroup result does not establish the effect on blinded central review."),
+  ]],
+  ["p155-cap-os-claim", "p155-cap-os", [
+    stratum("p155-cap-altered-os", "PIK3CA, AKT1 or PTEN alteration", { immature }),
+  ]],
+
+  // colon-adjuvant
+  ["colon-dmmr-stage3-atomic-dfs", "atomic-dfs-hr-itt", [
+    stratum("atomic-dfs-cycles-short", "Six or fewer cycles of mFOLFOX6 received", { "post-randomization": cycles }),
+  ]],
+  ["report-foxtrot-rfs", "foxtrot-rfs", [
+    stratum("p119-fox-dmmr", "Mismatch repair deficient", { subgroup }),
+  ]],
+
+  // prostate-localised
+  ["p83-can-specific", "p83-can-specific", [
+    stratum("p83-can-intermediate-adt-hr", "Androgen deprivation therapy, intermediate risk overall", { subgroup, analysis: postHoc }),
+    stratum("p83-can-unfavourable-no-adt-hr", "No androgen deprivation therapy, unfavourable intermediate risk", { subgroup, analysis: postHoc }),
+    stratum("p83-can-favourable-adt-hr", "Androgen deprivation therapy, favourable intermediate risk", { subgroup, analysis: postHoc }),
+    stratum("p83-can-unfavourable-adt-hr", "Androgen deprivation therapy, unfavourable intermediate risk", { subgroup, analysis: postHoc }),
+    stratum("p83-can-high-adt-hr", "Androgen deprivation therapy, high risk", { subgroup, analysis: postHoc }),
+  ]],
+  ["p83-can-intermediate-no-adt-hr", "p83-can-intermediate-no-adt-hr", [
+    stratum("p83-can-unfavourable-no-adt-hr", "No androgen deprivation therapy, unfavourable intermediate risk", { subgroup, analysis: postHoc }),
+  ]],
+  ["p100-rt-met-hr-claim", "p100-rt-met-hr", [
+    stratum("p100-rt-met-low-hr", "Gleason scores two to six", { subgroup, analysis: postHoc }),
+    stratum("p100-rt-met-seven-hr", "Gleason score seven", { subgroup, analysis: postHoc }),
+    stratum("p100-rt-met-psa-low-hr", "Entry PSA below 0.7 ng/mL", { subgroup, analysis: postHoc }),
+    stratum("p100-rt-met-psa-mid-hr", "Entry PSA from 0.7 to 1.5 ng/mL", { subgroup, analysis: postHoc }),
+    stratum("p100-rt-met-negative-hr", "Negative surgical margins", { subgroup, analysis: postHoc }),
+  ]],
+
+  // metastatic-prostate
+  ["p22-gu-triton-itt-hr-claim", "p22-gu-triton-itt-hr", [
+    stratum("p22-gu-triton-atm-hr", "ATM alteration", { subgroup, analysis: exploratory }),
+  ]],
+  ["p109-st-pc-shr-claim", "p109-st-pc-shr", [
+    stratum("p109-st-pc-age-1", "70 years or older", { subgroup, analysis: exploratory }),
+  ]],
+  ["p120-acis-rpfs-updated-claim", "p120-acis-rpfs-updated", [
+    stratum("p196-acis-visceral-rpfs", "Visceral metastases at baseline", { regimen: acis }),
+  ]],
+
+  // pancreatic-first
+  ["p10-gi-act-itt-os-claim", "p10-gi-act-itt-os-hr", [
+    stratum("p10-gi-act-later-hr", "Received subsequent therapy", { subgroup, "post-randomization": laterTherapy, analysis: exploratory }),
+    stratum("p10-gi-act-no-later-hr", "No subsequent therapy", { subgroup, "post-randomization": laterTherapy, analysis: exploratory }),
+  ]],
+
+  // ovarian-maintenance
+  ["report-paola-pfs-itt-2023", "paola-pfs-itt-2023", [
+    stratum("paola-pfs-negative-2023", "PAOLA-1, HRD-negative by MyChoice. Unknown results excluded", { analysis: exploratory }),
+  ]],
+
+  // melanoma-io
+  ["mel-relatlimab-pfs", "relativity-047-pfs-hr-5y", [
+    stratum("p109-rel-pd-high-hr", "PD-L1 expression of at least 1%", { melanomaPrimary, analysis: exploratory }),
+    stratum("p109-rel-braf-mut-hr", "BRAF mutation", { melanomaPrimary, analysis: exploratory }),
+  ]],
+  ["cm76k-rfs-claim", "cm76k-rfs", [
+    stratum("cm76k-rfs-mutant", "BRAF V600 mutation", { immature }),
+    stratum("cm76k-rfs-unknown", "BRAF V600 status not evaluable or not reported", { immature }),
+  ]],
+  ["p04-gu-pivotal-efs-claim", "p04-gu-pivotal-efs", [
+    stratum("p04-gu-pivotal-efs-systemic", "Recurrent disease after surgery and systemic therapy", { subgroup, analysis: postHoc }),
+    stratum("p04-gu-pivotal-efs-local", "Recurrent disease after surgery with or without radiation and no systemic therapy", { subgroup, analysis: postHoc }),
+  ]],
+  ["followup-relativity-047-pfs-hr-5y", "relativity-047-pfs-hr-5y", [
+    stratum("p109-rel-pd-high-hr", "PD-L1 expression of at least 1%", { analysis: exploratory }),
+    stratum("p109-rel-braf-mut-hr", "BRAF mutation", { analysis: exploratory }),
+  ]],
+
+  // rcc-treatment
+  ["p22-gu-cm-pfs-hr-claim", "p22-gu-cm-pfs-hr", [
+    stratum("cm9er-pfs-hr-fav-2024", "IMDC favourable risk, an additional subgroup analysis", { subgroup }),
+  ]],
+  ["p52-renal-pfs-hr-claim", "p180-renal-pfs", [
+    stratum("cm9er-pfs-hr-fav-2024", "IMDC favourable risk, an additional subgroup analysis", { timeOrigin, subgroup }),
+  ]],
+  ["p150-cm214-os-itt-claim", "p150-cm214-os-itt", [
+    stratum("p150-cm214-os-favourable", "Favourable IMDC risk at entry", { analysis: exploratory, immature }, "Reports at different times or with different methods can count the same participants."),
+    stratum("cm214-os-hr-fav-2026", "IMDC favorable risk, reported as an exploratory population", { timeOrigin, subgroup, analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["p194-cm-inv-itt-claim", "p194-cm-inv-itt", [
+    stratum("p194-cm-inv-fav", "Favourable IMDC risk", { subgroup, analysis: exploratory }),
+  ]],
+
+  // dlbcl-treatment
+  ["p74-p-expanded-pfs", "p74-p-expanded-pfs", [
+    stratum("polarix-pfs-hr-dhl-central-5y", "Double-hit or triple-hit lymphoma by central fluorescence in situ hybridization", { subgroup, analysis: exploratory }, "The subgroup comes from the global trial, without the Chinese extension."),
+    stratum("polarix-pfs-hr-dhl-investigator-5y", "Investigator-assessed double-hit or triple-hit lymphoma", { subgroup, analysis: exploratory }, "The subgroup comes from the global trial, without the Chinese extension."),
+  ]],
+  ["p161-pola-pfs-claim", "p161-pola-pfs", [
+    stratum("polarix-pfs-hr-dhl-central-5y", "Double-hit or triple-hit lymphoma by central fluorescence in situ hybridization", { subgroup, analysis: exploratory }),
+    stratum("polarix-pfs-hr-dhl-investigator-5y", "Investigator-assessed double-hit or triple-hit lymphoma", { subgroup, analysis: exploratory }),
+  ]],
+
+  // gynae-endometrial-cervical
+  ["ft25-portec-ffs-claim", "ft25-portec-ffs", [
+    stratum("ft25-portec-ffs-early", "FIGO stage I–II", { subgroup }),
+  ]],
+
+  // urothelial-treatment
+  ["uro-cm901-os", "uro-cm901-os", [
+    stratum("p150-cm901-os-positive", "Tumour PD-L1 expression of at least 1%", {}),
+  ]],
+
+  // breast-survivorship
+  ["bsurv-soft-recurrence", "bsurv-soft-bcfi", [
+    stratum("p147-soft-chemo", "Prior chemotherapy with persistent premenopausal status", {}),
+  ]],
+  ["p37-ibis-incidence", "p37-ibis-incidence", [
+    stratum("p37-ibis-hormones", "Women using menopausal hormone therapy during the study", { subgroup, "post-randomization": hormones }),
+  ]],
+
+  // gastric-gej-treatment
+  ["gge-toga-os", "gge-toga-os", [
+    stratum("p43-toga-low-os-hr", "Lower HER2 expression (IHC 0/FISH-positive or IHC 1+/FISH-positive)", { subgroup, analysis: postHoc }),
+  ]],
+
+  // hnscc-treatment
+  ["hn-cm141-os", "hn-cm141-os-2018", [
+    stratum("p164-hn-neg", "Tumour PD-L1 expression below 1%", { analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+  ["p164-hn-os-claim", "p164-hn-os", [
+    stratum("p164-hn-neg", "Tumour PD-L1 expression below 1%", { analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+    stratum("hn-cm141-os-pdl1-neg", "Tumour PD-L1 expression below 1%", { subgroup }, "Reports at different times or with different methods can count the same participants."),
+  ]],
+
+  // oesophageal-treatment
+  ["oes-key-os", "oes-key-os", [
+    stratum("p75-k-highadeno-os-hr", "EAC PD-L1 CPS ≥10", { subgroup, analysis: postHoc }),
+    stratum("p75-k-adlow-os-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+    stratum("p75-k-squnderten-os-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+  ]],
+  ["oes-key-pfs", "oes-key-pfs", [
+    stratum("p75-k-lowsq-pfs-hr", "ESCC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+    stratum("p75-k-adlow-pfs-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+    stratum("p75-k-squnderten-pfs-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+    stratum("p75-k-adunderten-pfs-hr", "EAC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+  ]],
+  ["oes-key-sq-os", "oes-key-sq-os", [
+    stratum("p75-k-squnderten-os-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+  ]],
+  ["oes-key-sq-pfs", "oes-key-sq-pfs", [
+    stratum("p75-k-lowsq-pfs-hr", "ESCC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+    stratum("p75-k-squnderten-pfs-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+  ]],
+  ["oes-key-high-os", "oes-key-high-os", [
+    stratum("p75-k-highadeno-os-hr", "EAC PD-L1 CPS ≥10", { subgroup, analysis: postHoc }),
+  ]],
+  ["p75-k-all-os-hr-claim", "p75-k-all-os-hr", [
+    stratum("oes-key-low-os", "KEYNOTE-590, squamous cell carcinoma with combined positive score below one", { subgroup }),
+    stratum("p75-k-highadeno-os-hr", "EAC PD-L1 CPS ≥10", { subgroup, analysis: postHoc }),
+    stratum("p75-k-adlow-os-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+    stratum("p75-k-squnderten-os-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+  ]],
+  ["p75-k-all-pfs-hr-claim", "p75-k-all-pfs-hr", [
+    stratum("p75-k-lowsq-pfs-hr", "ESCC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+    stratum("p75-k-adlow-pfs-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+    stratum("p75-k-squnderten-pfs-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+    stratum("p75-k-adunderten-pfs-hr", "EAC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+  ]],
+  ["p75-k-one-os-hr-claim", "p75-k-one-os-hr", [
+    stratum("p75-k-highadeno-os-hr", "EAC PD-L1 CPS ≥10", { subgroup, analysis: postHoc }),
+  ]],
+  ["p75-k-adunderten-os-hr-claim", "p75-k-adunderten-os-hr", [
+    stratum("p75-k-adlow-os-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
+  ]],
+
+  // cll-treatment
+  ["cll-alpine-pfs", "cll-alpine-pfs-hr-2024", [
+    stratum("p84-al-intact", "Without del(17p) or TP53 mutation", { subgroup, analysis: postHoc }),
+  ]],
+  ["cll-bruin-322-pfs", "cll-bruin-322-pfs-hr-2026", [
+    stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", { subgroup }),
+  ]],
+  ["p91-et-pfs-combo", "p91-et-pfs-combo", [
+    stratum("p91-et-pfs-nodes", "Lymph nodes at least 5 cm", { subgroup, analysis: postHoc }),
+  ]],
+  ["p91-zan-irc-intact-hr", "p91-zan-irc-intact-hr", [
+    stratum("p84-al-intact", "Without del(17p) or TP53 mutation", { subgroup, analysis: postHoc }, "The separate ALPINE report covers the same genetic group. Its estimate should not be counted as another independent review."),
+  ]],
+  ["p196-bruin-investigator-claim", "p196-bruin-investigator", [
+    stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", { subgroup }, "This estimate uses independent review, while the overall figure here uses investigator assessment."),
+  ]],
+
+  // metastatic-colorectal
+  ["focus4c-pfs-pp-claim", "focus4c-pfs-pp", [
+    stratum("focus4c-pfs-right", "Right primary tumor location", {}, "The subgroup report does not isolate the per-protocol population."),
+  ]],
+  ["report-velo-rechallenge-pfs", "velo-rechallenge-pfs", [
+    stratum("p82-velo-variant", "RAS variant plasma ctDNA before rechallenge", {}),
+  ]],
+  ["p197-crystal-all-pfs-claim", "p197-crystal-all-pfs", [
+    stratum("p197-crystal-right-pfs", "Right-sided primary", { subgroup, analysis: postHoc }),
+  ]],
+  ["p197-crystal-all-os-claim", "p197-crystal-all-os", [
+    stratum("p197-crystal-right-os", "Right-sided primary", { subgroup, analysis: postHoc }),
+  ]],
+  ["p197-fire-all-os-claim", "p197-fire-all-os", [
+    stratum("p197-fire-right-os", "Right-sided primary", { subgroup, analysis: postHoc }),
+  ]],
+
+  // sclc-treatment
+  ["sclc-impower-os", "sclc-impower-update-os", [
+    stratum("ft25-impower-os-positive", "PD-L1 SP263 ≥ 1% for tumour cell staining or immune cell area", { subgroup, analysis: exploratory }),
+    stratum("ft25-impower-os-high", "PD-L1 SP263 ≥ 5% for tumour cell staining or immune cell area", { subgroup, analysis: exploratory }),
+  ]],
+
+  // nsclc-stage3
+  ["siii-five-pfs", "siii-five-pfs", [
+    stratum("siii-five-sequential", "Sequential chemoradiotherapy before randomisation", {}),
+  ]],
+  ["p81-pacific-earlier-pfs-claim", "p81-pacific-earlier-pfs", [
+    stratum("p158-pacific-low-pfs", "Tumour cell PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-low-pfs", "PD-L1 tumour cell expression below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-egfr-pfs", "Locally confirmed EGFR mutation", { subgroup, analysis: postHoc }),
+  ]],
+  ["p81-pacific-earlier-os-claim", "p81-pacific-earlier-os", [
+    stratum("p81-pacific-low", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p81-pacific-low-initial", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p158-pacific-low-os", "Tumour cell PD-L1 below 1% after imputation", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-low-os", "PD-L1 tumour cell expression below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-egfr-os", "Locally confirmed EGFR mutation", { subgroup, analysis: postHoc }),
+  ]],
+  ["p81-pacific-os-claim", "p81-pacific-os", [
+    stratum("p81-pacific-low", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p81-pacific-low-initial", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p158-pacific-low-os", "Tumour cell PD-L1 below 1% after imputation", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-low-os", "PD-L1 tumour cell expression below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-egfr-os", "Locally confirmed EGFR mutation", { subgroup, analysis: postHoc }),
+  ]],
+  ["p158-pacific-pfs-claim", "p158-pacific-pfs", [
+    stratum("p158-pacific-low-pfs", "Tumour cell PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-low-pfs", "PD-L1 tumour cell expression below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-egfr-pfs", "Locally confirmed EGFR mutation", { subgroup, analysis: postHoc }),
+  ]],
+  ["p158-pacific-os-claim", "p158-pacific-os", [
+    stratum("p81-pacific-low", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p81-pacific-low-initial", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p158-pacific-low-os", "Tumour cell PD-L1 below 1% after imputation", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-low-os", "PD-L1 tumour cell expression below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-egfr-os", "Locally confirmed EGFR mutation", { subgroup, analysis: postHoc }),
+  ]],
+  ["p157-pacific-itt-claim", "p157-pacific-itt", [
+    stratum("p81-pacific-low", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p81-pacific-low-initial", "Tumour PD-L1 below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("p158-pacific-low-os", "Tumour cell PD-L1 below 1% after imputation", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-low-os", "PD-L1 tumour cell expression below 1%", { subgroup, analysis: postHoc }, "Reports at different times or with different methods can count the same participants."),
+    stratum("siii-egfr-os", "Locally confirmed EGFR mutation", { subgroup, analysis: postHoc }),
+  ]],
+
+  // ovarian-recurrent
+  ["ovrec-mirasol-os", "ovrec-mirasol-os-hr", [
+    stratum("ovrec-mirasol-prior-bev-os", "Previous bevacizumab", { subgroup, analysis: exploratory }),
+  ]],
+
+  // indolent-mantle-lymphoma
+  ["iml-gallium-pfs", "iml-gallium-pfs", [
+    stratum("p184-gallium-low", "Low baseline FLIPI score (0–1)", {}),
+  ]],
+  ["iml-augment-pfs", "iml-augment-pfs", [
+    stratum("iml-augment-mzl-pfs", "Marginal zone lymphoma", { cancer, flSetting, flRituximab }, "This limits interpretation of the pooled result across both lymphomas."),
+  ]],
+  ["iml-augment-os", "iml-augment-os", [
+    stratum("iml-augment-mzl-os-early", "Marginal zone lymphoma", { cancer, flSetting, flRituximab, subgroup, immature }, "This limits interpretation of the pooled result across both lymphomas."),
+  ]],
+  ["followup-iml-gallium-pfs", "iml-gallium-pfs", [
+    stratum("p184-gallium-low", "Low baseline FLIPI score (0–1)", {}),
+  ]],
+
+  // thyroid-treatment
+  ["thy-exam-pfs", "thy-exam-pfs-hr", [
+    stratum("p28-exam-negative-pfs", "RET M918T-negative tumours", { subgroup, analysis: postHoc }),
+    stratum("p28-exam-ras-pfs", "RAS-mutant tumours", { subgroup, analysis: postHoc }),
+  ]],
+
+  // pleural-mesothelioma
+  ["meso-cm-os", "meso-cm-os", [
+    stratum("meso-cm-epi", "Epithelioid histology", { subgroup }),
+  ]],
+  ["meso-kn-os", "meso-kn-os", [
+    stratum("meso-kn-epi", "Epithelioid histology", { analysis: exploratory }),
+  ]],
+
+  // all-treatment
+  ["all-inovate-os", "all-inovate-os", [
+    stratum("p51-ino-translocation", "t(4;11) at baseline", { subgroup }),
+  ]],
+
+  // soft-tissue-sarcoma
+  ["sts-eri-os", "sts-eri-os", [
+    stratum("sts-eri-lms-os", "Leiomyosarcoma", { subgroup }),
+    stratum("p13-rare-lms-uterine-os", "Patients with uterine leiomyosarcoma", { subgroup }),
+    stratum("p13-rare-lms-nonuterine-os", "Patients with nonuterine leiomyosarcoma", { subgroup }),
+  ]],
+
+  // nasopharyngeal-carcinoma
+  ["npc-cap-os-hr", "npc-cap-os-hr", [
+    stratum("p14-gu-cap-negative", "Negative baseline plasma EBV DNA", { subgroup }),
+  ]],
+  ["npc-r309-pfs-hr", "npc-r309-pfs-hr", [
+    stratum("p45-r309-cold-pfs", "A cold tumour microenvironment", { subgroup, analysis: exploratory }),
+  ]],
+  ["p14-gu-cap-age-claim", "p14-gu-cap-age", [
+    stratum("p14-gu-cap-negative", "Negative baseline plasma EBV DNA", { subgroup }, "The subgroup report does not give a separate age-adjusted estimate here."),
+  ]],
+  ["followup-npc-r309-pfs-hr", "npc-r309-pfs-hr", [
+    stratum("p45-r309-cold-pfs", "A cold tumour microenvironment", { subgroup, analysis: exploratory }),
+  ]],
+];
+
+/** Run on source slices after the last pool. A restored Convex edition already includes these lines. */
+export function appendNullStrata(slices: readonly (readonly [string, { claims: readonly ClaimInput[] }])[]) {
+  const pending = new Map(additions.map(([id, supporting, lines]) => [id, { supporting, lines }] as const));
+  if (pending.size !== additions.length) throw new Error("Duplicate claim in subgroup additions");
+  for (const [, slice] of slices) {
+    if (!slice.claims.some(c => pending.has(c.id))) continue;
+    const claims = slice.claims.map(claim => {
+      const entry = pending.get(claim.id);
+      if (!entry) return claim;
+      const { supporting, lines } = entry;
+      if (!claim.evidence?.some(l => l.direction === "supports" && l.result === supporting)) {
+        throw new Error(`Missing supporting line ${claim.id}/${supporting}`);
+      }
+      const seen = new Set(claim.evidence.map(l => l.result));
+      for (const line of lines) {
+        if (seen.has(line.result)) throw new Error(`Duplicate subgroup ${claim.id}/${line.result}`);
+        seen.add(line.result);
+      }
+      pending.delete(claim.id);
+      return { ...claim, evidence: [...claim.evidence, ...lines] };
+    });
+    Object.assign(slice, { claims });
+  }
+  if (pending.size) throw new Error(`Missing subgroup claims: ${[...pending.keys()].join(", ")}`);
+}

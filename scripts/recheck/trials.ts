@@ -178,6 +178,7 @@ export async function readRegistry(ncts: string[], net: Net, log: (s: string) =>
   for (let i = 0; i < ncts.length; i += 100) {
     const batch = ncts.slice(i, i + 100);
     const got = new Map<string, RawStudy>();
+    const pages = new Set<string>();
     let token: string | undefined, ok = true;
     do {
       const params = new URLSearchParams({ "filter.ids": batch.join(","), fields: REGISTRY_FIELDS, format: "json", pageSize: "1000", ...(token ? { pageToken: token } : {}) });
@@ -185,7 +186,15 @@ export async function readRegistry(ncts: string[], net: Net, log: (s: string) =>
       if (!r.ok || !r.text) { ok = false; break; }
       let body: { studies?: RawStudy[]; nextPageToken?: string };
       try { body = JSON.parse(r.text); } catch { ok = false; break; }
-      for (const s of body.studies ?? []) { const id = s.protocolSection?.identificationModule?.nctId; if (id) got.set(id, s); }
+      if (!Array.isArray(body?.studies) || (body.nextPageToken !== undefined &&
+          (typeof body.nextPageToken !== "string" || pages.has(body.nextPageToken)))) { ok = false; break; }
+      for (const s of body.studies) {
+        const id = s?.protocolSection?.identificationModule?.nctId;
+        if (!id || got.has(id)) { ok = false; break; }
+        got.set(id, s);
+      }
+      if (!ok) break;
+      if (body.nextPageToken) pages.add(body.nextPageToken);
       token = body.nextPageToken;
     } while (token);
     if (!ok) { failed.push(...batch); continue; }

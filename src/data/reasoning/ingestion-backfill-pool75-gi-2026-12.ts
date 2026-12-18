@@ -273,8 +273,7 @@ function record(slice: SliceAddition, result: string, situation: Situation, cont
   const applicability: Record<string, string> = {};
   if (options.subgroup) applicability.subgroup = limits[limit];
   if (options.exploratory) applicability.analysis = limits[limit];
-  if (options.imprecise) applicability.imprecise = "The confidence interval includes one, so a difference in either direction remains possible.";
-  if (safety) applicability.confounded = "These counts describe treated patients. Exposure and observation time can differ between arms.";
+  if (options.imprecise && !prognosis && slice !== gall) applicability.imprecise = "The confidence interval includes one, so a difference in either direction remains possible.";
   slice.bindings.push({ result, population: situation, endpoint, ...contrast, assay });
   slice.claims.push({
     id, statement, situation, intervention, comparator, regimen, assay, outcome: { endpoint, timeOrigin: options.timeOrigin },
@@ -286,7 +285,9 @@ function record(slice: SliceAddition, result: string, situation: Situation, cont
     id: result + (noControl ? "-no-control" : "-limit"), target: { claim: id }, basis: { result },
     kind: "undercutting", status: noControl ? "open" : "residual",
     statement: (options.single ? "This estimate describes one group without a control comparison. "
-      : limit === "landmark" ? "There is no treatment control in this within-arm comparison. " : "") + limits[limit],
+      : limit === "landmark" ? "There is no treatment control in this within-arm comparison. " : "") + limits[limit]
+      + (safety ? " Exposure and observation time can differ between treatment groups." : "")
+      + (options.imprecise && (prognosis || slice === gall) ? " The interval includes no difference." : ""),
   });
 }
 

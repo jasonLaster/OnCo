@@ -213,13 +213,13 @@ for (const [key, route, endpoint, limitation, statement] of readings) {
   if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
   if (r.analysis === "post-hoc" || r.analysis === "exploratory") applicability.analysis = limit;
   if (r.maturity?.final === false) applicability.immature = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
-    applicability.imprecise = limit;
-  }
   const safety = r.endpointType === "safety";
   const descriptive = safety || limitation === "baseline" || limitation === "later" || limitation === "deaths";
   const marker = limitation === "marker" || limitation === "erbb";
   const selected = limitation === "regimens" || limitation === "switch";
+  if (!marker && !selected && !descriptive && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
+    applicability.imprecise = limit;
+  }
   extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
   extra.claims.push({
     id, situation: population, statement, ...contrast, outcome: { endpoint, timeOrigin },

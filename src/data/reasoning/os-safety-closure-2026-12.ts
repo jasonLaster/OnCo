@@ -170,7 +170,6 @@ const fills: Fill[] = [
     notes: {
       cancer: "ICON6 enrolled platinum-sensitive relapsed ovarian cancer, the setting this claim's group describes.",
       subgroup: "Only patients still taking trial drug after a year contributed. Earlier toxicity could have selected who remained in each group.",
-      confounded: "Only patients still taking trial drug after a year contributed. Earlier toxicity could have selected who remained in each group.",
     },
     limit: "Only patients still taking trial drug after a year contributed. Earlier toxicity could have selected who remained in each group.",
   },
@@ -282,9 +281,8 @@ const fills: Fill[] = [
     statement: "In EA1131, the hazard ratio for death with platinum versus capecitabine in basal-subtype residual disease was 1.13 (95% CI 0.71 to 1.79), with no survival advantage for platinum.",
     notes: {
       imprecise: "The interval is wide in both directions; the trial does not show platinum is worse, only that it is not better.",
-      immature: "The trial stopped for futility at an interim analysis after a median follow-up of 20 months.",
     },
-    limit: "The trial stopped early for futility on its primary endpoint. The survival interval allows for benefit or harm and does not establish equivalence.",
+    limit: "The trial stopped for futility on its primary endpoint at an interim analysis after a median follow-up of 20 months. The survival interval allows for benefit or harm and does not establish equivalence.",
   },
   {
     slice: "hodgkin-lymphoma", anchor: "chl-hd10-regimens", id: "ossafe-hd10-regimen-os", kind: "effect", endpoint: os,

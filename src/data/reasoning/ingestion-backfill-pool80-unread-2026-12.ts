@@ -305,7 +305,7 @@ record("p80-v-cvt-16-positive", "objective-response", "cvt", "cvt", "For HPV16 a
 record("p80-v-cvt-18-gmc", "objective-response", "cvt", "cvt", "For HPV18 at two years in PRIMAVERA versus CVT, geometric mean concentrations were 7.9 IU/mL in girls and 7.2 IU/mL in women.", ["analysis"]);
 record("p80-v-cvt-18-ratio", "objective-response", "cvt", "cvt", "For HPV18 at two years in PRIMAVERA versus CVT, the antibody concentration ratio for girls versus women was 1.09 (95% CI 0.87 to 1.38).", ["analysis"]);
 record("p80-v-cvt-18-positive", "objective-response", "cvt", "cvt", "For HPV18 at two years in PRIMAVERA versus CVT, antibodies were detected in 515 of 524 girls and 81 of 82 women.", ["analysis"]);
-record("p80-v-events", "adverse-event", "vs", "events", "PRIMAVERA recorded two serious events in 620 girls and 13 in 620 women. Investigators judged all unrelated to vaccination.", ["confounded"]);
+record("p80-v-events", "adverse-event", "vs", "events", "PRIMAVERA recorded two serious events in 620 girls and 13 in 620 women. Investigators judged all unrelated to vaccination.");
 record("p80-v-complete", "treatment-received", "vw", "completion", "In PRIMAVERA, 559 of 620 women completed the quadrivalent course.");
 record("p80-v-older-16", "objective-response", "v", "age", "In PRIMAVERA, HPV16 concentrations in girls aged 11 to 14 were roughly half as high as those in women at 36 months.", ["subgroup"]);
 record("p80-v-age-16-1", "objective-response", "va", "age", "In PRIMAVERA, girls aged 9 to 10 had higher HPV16 concentrations at month 1 than girls aged 11 to 14.", ["subgroup"]);

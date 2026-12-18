@@ -41,6 +41,8 @@ const GARCIA = {
   receptorStatus: "Women with early breast cancer of any hormone receptor and ERBB2 status, not only triple-negative disease.",
   phase: "Some patients had neoadjuvant chemotherapy then surgery and some surgery then adjuvant chemotherapy, with blood followed afterwards.",
 };
+/** Where the melanoma cohorts were measured: the source population of the claims carried over to breast cancer. */
+const MELANOMA_ADJUVANT: Situation = { cancer: "melanoma", disease: ["melanoma"], phase: ["adjuvant-after-primary-surgery"] };
 const MELANOMA = {
   cancer: "Melanoma, not breast cancer.",
   receptorStatus: "Melanoma has no receptor status.",
@@ -367,12 +369,31 @@ export const perioperativeClaims: ClaimInput[] = [
     ],
   },
   {
+    id: "chronic-irae-after-adjuvant-anti-pd1-in-melanoma",
+    statement: "After adjuvant anti-PD-1 for resected melanoma, 167 of 387 patients (43.2%) in the Patrinely et al. multicentre retrospective cohort had immune-related events persisting beyond 12 weeks after stopping, and 143 of those 167 (85.6%) still had them at last follow-up.",
+    kind: "rate",
+    situation: MELANOMA_ADJUVANT,
+    intervention: [{ kind: "strategy", id: "adjuvant-anti-pd-1" }],
+    outcome: { endpoint: "adverse-event" },
+    evidence: [
+      { result: "melanoma-adjuvant-anti-pd1-chronic-irae", direction: "supports", inference: "rate-description" },
+      { result: "melanoma-adjuvant-anti-pd1-chronic-irae-persisting", direction: "supports", inference: "rate-description",
+        overlapNote: "The same patients: of those with a chronic event, how many still had it at the last follow-up." },
+    ],
+  },
+  {
     id: "chronic-irae-melanoma",
     statement: "In the Patrinely et al. multicentre retrospective cohort of resected melanoma given adjuvant anti-PD-1, 167 of 387 patients (43.2%) had immune-related events persisting beyond 12 weeks after stopping; 143 of the 167 (85.6%) still had them at last follow-up.",
     kind: "translation",
     situation: EARLY_PEMBROLIZUMAB,
     intervention: ["pembrolizumab"],
-    assumption: "Applying melanoma figures to triple-negative breast cancer assumes a similar rate and spectrum of lasting immune-related events after anti-PD-1 treatment given with and after chemotherapy. No breast cancer cohort has counted events that persist 12 weeks after treatment stops, and the slice holds no search that shows one.",
+    premises: ["chronic-irae-after-adjuvant-anti-pd1-in-melanoma"],
+    assumptions: [{
+      id: "melanoma-rate-stands-for-tnbc", kind: "baseline-exchangeability",
+      statement: "Applying melanoma figures to triple-negative breast cancer assumes a similar rate and spectrum of lasting immune-related events after anti-PD-1 treatment given with and after chemotherapy. No breast cancer cohort has counted events that persist 12 weeks after treatment stops, and the slice holds no search that shows one.",
+      from: ["chronic-irae-after-adjuvant-anti-pd1-in-melanoma"],
+      bridges: ["cancer", "receptorStatus", "phase"], carries: "absolute-risk", failsTo: "source-does-not-apply",
+    }],
     evidence: [
       { result: "melanoma-adjuvant-anti-pd1-chronic-irae", direction: "supports", inference: "cross-trial", applicability: MELANOMA },
       { result: "melanoma-adjuvant-anti-pd1-chronic-irae-persisting", direction: "supports", inference: "cross-trial", applicability: MELANOMA,

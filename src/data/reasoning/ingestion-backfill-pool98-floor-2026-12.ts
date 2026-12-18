@@ -276,7 +276,7 @@ for (const [result, route, endpoint, limitation, statement] of readings) {
   const applicability: Record<string, string> = {};
   if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
   if (r.analysis === "exploratory" || r.analysis === "post-hoc") applicability.analysis = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
+  if (randomized && r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
     applicability.imprecise = limit;
   }
   // The slice has two modern tumour types. Each reads the same historical

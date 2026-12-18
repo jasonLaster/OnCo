@@ -1532,7 +1532,8 @@
    },
    "context": {
     "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
-   }
+   },
+   "nAnalysed": 476
   },
   {
    "kind": "relative-effect",
@@ -1565,7 +1566,8 @@
    },
    "context": {
     "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
-   }
+   },
+   "nAnalysed": 1005
   },
   {
    "kind": "relative-effect",
@@ -1645,7 +1647,8 @@
    },
    "context": {
     "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
-   }
+   },
+   "nAnalysed": 476
   },
   {
    "kind": "relative-effect",
@@ -1716,7 +1719,8 @@
    },
    "context": {
     "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
-   }
+   },
+   "nAnalysed": 229
   },
   {
    "kind": "relative-effect",
@@ -1749,7 +1753,8 @@
    },
    "context": {
     "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
-   }
+   },
+   "nAnalysed": 209
   },
   {
    "kind": "relative-effect",
@@ -1786,7 +1791,8 @@
    },
    "context": {
     "text": "We report DFS final analysis, second overall survival (OS) interim analysis, and safety with a ≥5-year follow-up."
-   }
+   },
+   "nAnalysed": 209
   }
  ],
  "36108662": [
@@ -2169,7 +2175,8 @@
    },
    "context": {
     "text": "A total of 358 patients were concurrently assigned to receive nivolumab plus chemotherapy (179 patients) or chemotherapy alone (179 patients)."
-   }
+   },
+   "nAnalysed": 358
   },
   {
    "kind": "landmark-rate",
@@ -2420,7 +2427,7 @@
    "measure": "hazard-ratio",
    "id": "keynote-671-efs-hr-itt-2026",
    "cohort": "keynote-671-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Event-free survival",
    "endpointType": "clinical",
    "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
@@ -2446,7 +2453,7 @@
    "kind": "landmark-rate",
    "id": "keynote-671-efs-5y-itt-2026",
    "cohort": "keynote-671-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Event-free survival",
    "endpointType": "clinical",
    "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
@@ -2462,7 +2469,7 @@
      "confidenceInterval": {
       "levelPercent": 95,
       "lower": 44.6,
-      "upper": 55.0
+      "upper": 55
      }
     },
     {
@@ -2488,7 +2495,7 @@
    "measure": "hazard-ratio",
    "id": "keynote-671-os-hr-itt-2026",
    "cohort": "keynote-671-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
    "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
@@ -2514,7 +2521,7 @@
    "kind": "landmark-rate",
    "id": "keynote-671-os-5y-itt-2026",
    "cohort": "keynote-671-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
    "population": "Resectable stage II, IIIA or IIIB (N2) non-small-cell lung cancer, intention to treat",
@@ -2583,6 +2590,13 @@
    },
    "context": {
     "text": "Data from 62 patients with documented EGFR or ALK alterations were excluded from the efficacy analyses in the modified intention-to-treat population."
+   },
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "disease stage (II vs III)",
+     "PD-L1 expression (≥1% vs <1%)"
+    ]
    }
   },
   {
@@ -2688,7 +2702,8 @@
    },
    "context": {
     "text": "Efficacy was analyzed in the modified intention-to-treat population (n = 740; for DFS, its resected subpopulation), which excluded patients with documented EGFR / ALK aberrations."
-   }
+   },
+   "nAnalysed": 740
   },
   {
    "kind": "relative-effect",
@@ -2756,7 +2771,8 @@
    },
    "context": {
     "text": "Efficacy was analyzed in the modified intention-to-treat population (n = 740; for DFS, its resected subpopulation), which excluded patients with documented EGFR / ALK aberrations."
-   }
+   },
+   "nAnalysed": 740
   }
  ],
  "42224490": [
@@ -2865,7 +2881,8 @@
    },
    "context": {
     "text": "Individual patient data were collected and pooled from the five largest trials (4,584 patients) of cisplatin-based chemotherapy in completely resected patients that were conducted after the 1995 NSCLC meta-analysis. The interactions between patient subgroups or treatment types and chemotherapy effect on OS were analyzed using hazard ratios (HRs) and log-rank tests stratified by trial."
-   }
+   },
+   "nAnalysed": 4584
   },
   {
    "kind": "relative-effect",

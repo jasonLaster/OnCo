@@ -64,7 +64,6 @@ for (const row of batch["33581820"]) {
   const endpoint: Endpoint = row.cohort === "p160-patch-safety" ? "adverse-event" : "cardiac-event";
   const applicability: Record<string, string> = {};
   if ("subgroup" in row) applicability.subgroup = limitation;
-  if (row.kind === "relative-effect") applicability.imprecise = limitation;
   extra.bindings.push({ result, population: PROSTATE, endpoint, comparatorKind: "active", ...contrast });
   extra.claims.push({
     id, statement, situation: PROSTATE, kind: "safety", ...contrast,

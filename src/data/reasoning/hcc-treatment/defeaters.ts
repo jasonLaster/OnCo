@@ -59,7 +59,7 @@ export const defeaters: Defeater[] = [
       text: "Participants continue to be followed up for overall survival, and overall survival and patient-reported outcomes will be reported in a later publication." } },
   },
   {
-    id: "hcc-no-ranking", target: { claim: "hcc-indirect-choice" }, kind: "undercutting", status: "open",
+    id: "hcc-no-ranking", target: { claim: "hcc-indirect-choice", assumption: "separate-trials-read-side-by-side" }, kind: "undercutting", status: "open",
     statement: "Even where trials used sorafenib as the control, they did not randomise patients between atezolizumab plus bevacizumab and STRIDE.",
     basis: { claim: "hcc-no-im150-vs-stride" },
   },

@@ -80,7 +80,6 @@ const rules: PoolRules = {
   inference: () => "single-arm",
   applicability: (r) => {
     const notes: Record<string, string> = {};
-    notes.imprecise = "Small single-arm basket cohort produces wide confidence intervals around the estimate.";
     if ("maturity" in r && r.maturity && !r.maturity.final) {
       notes.immature = "Preliminary estimate from an ongoing basket study with substantial censoring.";
     }
@@ -88,7 +87,7 @@ const rules: PoolRules = {
   },
   uncontrolled: {
     when: () => true,
-    note: "Non-randomised single-arm basket cohort without a concurrent control group.",
+    note: "This small cohort had no concurrent control group. The confidence intervals are wide. ",
   },
 };
 

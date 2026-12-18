@@ -3,6 +3,9 @@ import type { Defeater } from "@/lib/reasoning/argument";
 const checkedOn = "2026-12-11";
 
 export const defeaters: Defeater[] = [
+  { id: "stopcap-arpi-os-context", kind: "undercutting", status: "residual",
+    target: { claim: "mprost-stopcap-arpi-os", result: "stopcap-arpi-os" }, basis: { result: "stopcap-arpi-os" },
+    statement: "Individual participant data were available for only part of the eligible population. The pooled analysis includes trials also reported separately." },
   {
     id: "mprost-stopcap-availability", target: { claim: "mprost-stopcap-arpi-os" }, kind: "undermining", status: "residual",
     statement: "Some eligible trials did not contribute participant data. The pooled estimate may not represent all trials, particularly those testing receptor inhibitors.",
@@ -54,12 +57,12 @@ export const defeaters: Defeater[] = [
       text: "The primary analysis involved 1306 patients (651 in the darolutamide group and 655 in the placebo group); 86.1% of the patients had disease that was metastatic at the time of the initial diagnosis." } },
   },
   {
-    id: "mprost-triplet-control", target: { claim: "mprost-triplet-bridge" }, kind: "undercutting", status: "open",
+    id: "mprost-triplet-control", target: { claim: "mprost-triplet-bridge", assumption: "docetaxel-still-helps-on-modern-hormone-therapy" }, kind: "undercutting", status: "open",
     statement: "Both triplet trials gave docetaxel to every patient and randomised the hormone-pathway drug. Whether docetaxel adds anything to hormone therapy plus a hormone-pathway drug is the open question, and the recruiting trials that test it have not reported.",
     basis: { claim: "mprost-no-triplet-vs-arpi-doublet" },
   },
   {
-    id: "mprost-card-early-progression", target: { claim: "mprost-cross-resistance" }, kind: "undercutting", status: "open",
+    id: "mprost-card-early-progression", target: { claim: "mprost-cross-resistance", assumption: "switch-shortfall-generalises-across-the-class" }, kind: "undercutting", status: "open",
     statement: "CARD selected men whose disease progressed within a year on the first hormone-pathway drug, after docetaxel. Whether a switch does as poorly after a long first response is not tested.",
     basis: { quote: { label: "de Wit et al., NEJM 2019, abstract", checkedOn, url: "https://doi.org/10.1056/nejmoa1911206",
       text: "The efficacy and safety of cabazitaxel, as compared with an androgen-signaling-targeted inhibitor (abiraterone or enzalutamide), in patients with metastatic castration-resistant prostate cancer who were previously treated with docetaxel and had progression within 12 months while receiving the alternative inhibitor (abiraterone or enzalutamide) are unclear." } },

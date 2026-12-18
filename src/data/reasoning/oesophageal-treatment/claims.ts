@@ -47,15 +47,15 @@ const safetyCuts = (id: string) => [
 ];
 
 export const claims: ClaimInput[] = [
-  claim("treated", peri, ae, "cross-ae", "During preoperative chemoradiation, 7% had grade 3 blood toxicity."),
+  claim("treated", peri, ae, "cross-ae", "In CROSS, 12 of 171 people (7%) who started preoperative chemoradiotherapy had grade 3 haematological toxicity."),
   claim("treated", peri, "pathologic-complete-response", "cross-pcr", "After chemoradiation, 29% of those who underwent resection had no cancer detectable in the specimen."),
   claim("treated", peri, "pathologic-complete-response", "cross-pcr-type", "Among resected tumours after chemoradiation, complete response occurred in 23% of adenocarcinomas and 49% of squamous cancers."),
   claim("eso", adeno, "pathologic-complete-response", "eso-pcr", "Among those with tumour resection in ESOPEC, complete response occurred in 16.7% with FLOT and 10.1% with chemoradiation."),
-  claim("cross", peri, os, "cross-os", "After preoperative chemoradiation and surgery, 38% were alive at ten years versus 25% after surgery alone (hazard ratio 0.70).",
+  claim("cross", peri, os, "cross-os", "In CROSS at 147 months median follow-up, 10-year overall survival was 38% after preoperative chemoradiotherapy plus surgery versus 25% after surgery alone (hazard ratio 0.70, 95% CI 0.55 to 0.89).",
     line("cross-os"), landmark("cross-ten"),
     line("cross-consistency", "randomized-comparison", {}, "The original trial also examined whether survival benefit differed by subgroup."), prior("cross-long"), prior("cross-initial")),
-  claim("cross", squamous, os, "cross-sq", "For squamous cancer, the survival comparison favoured chemoradiation before surgery over surgery alone (hazard ratio 0.48).", sub("cross-sq")),
-  claim("cross", adeno, os, "cross-ad", "For adenocarcinoma, the survival comparison also favoured chemoradiation before surgery over surgery alone (hazard ratio 0.73).", sub("cross-ad")),
+  claim("cross", squamous, os, "cross-sq", "In the squamous cell carcinoma subgroup of CROSS, median overall survival was 81.6 months (95% CI 47.2 to 116.0) with preoperative chemoradiotherapy plus surgery versus 21.1 months (95% CI 15.4 to 26.7) with surgery alone (hazard ratio 0.48, 95% CI 0.28 to 0.83, log-rank P = 0.008).", sub("cross-sq")),
+  claim("cross", adeno, os, "cross-ad", "In the adenocarcinoma subgroup of CROSS, median overall survival was 43.2 months (95% CI 24.9 to 61.4) with preoperative chemoradiotherapy plus surgery versus 27.1 months (95% CI 13.0 to 41.2) with surgery alone (hazard ratio 0.73, 95% CI 0.55 to 0.98, log-rank P = 0.038).", sub("cross-ad")),
   claim("eso", adeno, os, "eso-os", "In ESOPEC, three-year survival was 57.4% with perioperative FLOT and 50.7% with preoperative chemoradiation (hazard ratio for death 0.70).",
     line("eso-os"), landmark("eso-three")),
   claim("eso", adeno, pfs, "eso-pfs", "The secondary progression-free survival estimate favoured FLOT over chemoradiation (hazard ratio 0.66)."),
@@ -68,10 +68,10 @@ export const claims: ClaimInput[] = [
   claim("adj", residual, stop, "adj-stop", "Treatment-related events led to stopping nivolumab in 9% and placebo in 3%."),
 
   claim("key", first, os, "key-os", "Across tumour types, five-year survival was 10.6% with pembrolizumab plus chemotherapy and 3.0% with placebo plus chemotherapy.",
-    line("key-os"), landmark("key-five"), prior("key-initial", false, interim), dispute("key-low-os", { ...subgroup, ...imprecise })),
+    line("key-os"), landmark("key-five"), prior("key-initial", false, interim), dispute("key-low-os", subgroup)),
   claim("key", first, pfs, "key-pfs", "Pembrolizumab prolonged progression-free survival across the trial (hazard ratio 0.64).", line("key-pfs"), prior("key-pfs-initial")),
   claim("key", escc, os, "key-sq-os", "In squamous cancer, pembrolizumab added to chemotherapy improved survival at the initial analysis (hazard ratio 0.72).",
-    sub("key-sq-os", interim), dispute("key-low-os", { ...subgroup, ...imprecise })),
+    sub("key-sq-os", interim), dispute("key-low-os", subgroup)),
   claim("key", escc, pfs, "key-sq-pfs", "Pembrolizumab delayed progression or death in squamous cancer (hazard ratio 0.65).", sub("key-sq-pfs")),
   claim("key", high, os, "key-high-os", "Across tumour types with a combined positive score of at least ten, survival favoured adding pembrolizumab (hazard ratio 0.62).", sub("key-high-os", interim)),
   claim("key", high, pfs, "key-high-pfs", "With a combined positive score of at least ten, pembrolizumab delayed progression or death across tumour types (hazard ratio 0.51).", sub("key-high-pfs")),

@@ -190,7 +190,7 @@ ev("progression-free-survival", ["ev302-update-pfs-liver", "ev302-update-pfs-no-
 // The decision already cites the updated whole-trial survival comparison. The earlier subgroup
 // report addresses whether that conclusion carries to people with and without liver metastases.
 ev("overall-survival", ["ev302-update-os-liver", "ev302-update-os-no-liver"],
-  { ...liver, kind: "translation", premises: ["uro-ev-os"] },
+  { ...liver, premises: ["uro-ev-os"] },
   "The survival finding for enfortumab vedotin plus pembrolizumab appears to apply both with and without liver metastases. At the earlier cutoff, the estimated hazard ratio for death was 0.47 in each subgroup.",
   "The confidence intervals differ. The report gives no test of interaction. Matching estimates do not prove equal benefit, and follow-up was limited.");
 comparison(urothelial, cis, evArms)("adverse-event", ["ev302-update-cis-related-g3", "ev302-update-cis-serious"], { ...safety, notes: exploratory },

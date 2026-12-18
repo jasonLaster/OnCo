@@ -60,7 +60,7 @@ export const defeaters: Defeater[] = [
       text: "Prior anti-BCMA therapy included ADC (n = 29), CAR-T (n = 15), or both (n = 4)." } },
   },
   {
-    id: "mm-bcma-ranking", target: { claim: "mm-bcma-choice" }, kind: "undercutting", status: "open",
+    id: "mm-bcma-ranking", target: { claim: "mm-bcma-choice", assumption: "separate-studies-read-side-by-side" }, kind: "undercutting", status: "open",
     statement: "The CAR-T trials have different controls and entry criteria. The single-arm bispecific studies cannot resolve which treatment gives better outcomes.",
     basis: { claim: "mm-no-bcma-head-to-head" },
   },

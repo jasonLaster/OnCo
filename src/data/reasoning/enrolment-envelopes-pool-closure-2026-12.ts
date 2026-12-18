@@ -1,5 +1,6 @@
 import type { EnrolmentEnvelope, SourceQuote } from "@/lib/reasoning/argument";
 import { registry, type Wave16Envelope } from "./enrolment-envelopes-schema";
+import { flagshipProtocols } from "./enrolment-envelopes-flagship-2026-12";
 
 const checkedOn = "2026-12-12";
 const paper = (id: string, label: string, text: string): SourceQuote => ({
@@ -371,4 +372,6 @@ export const cohortProtocols: Protocol[] = [
       ],
     },
   },
+  // Trial cohorts that share a registered protocol with an enveloped cohort, in their own file.
+  ...flagshipProtocols,
 ];

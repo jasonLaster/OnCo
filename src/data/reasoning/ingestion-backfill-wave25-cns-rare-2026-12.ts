@@ -126,7 +126,7 @@ for (const result of pdL1Results) {
   brain.bindings.push({ ...replace, assay: mgmtAssays["cm498-os"], population: U, result, endpoint: os });
 }
 brain.claims.push({
-  id: "gbm-cm498-pdl1-interpretation", kind: "translation", situation: U, outcome: { endpoint: os },
+  id: "gbm-cm498-pdl1-interpretation", kind: "effect", situation: U, outcome: { endpoint: os },
   intervention: replace.intervention, comparator: replace.comparator, regimen: replace.regimen, assay: mgmtAssays["cm498-os"],
   statement: "With radiotherapy, the hazard ratios for death on nivolumab versus temozolomide were 1.4 at or above 1% tumour PD-L1 and 1.2 below it. These exploratory estimates cannot establish that PD-L1 changes the treatment effect.",
   evidence: [
@@ -174,7 +174,7 @@ const early = { immature: "The authors released the data before reaching the pla
 // poor response. Retain the randomised comparison and the separate event count.
 sarcoma.bindings.push({ ...bone.poor, population: poor, endpoint: os, result: "bone-sarcoma-mapie-os-hr" });
 sarcoma.claims.push({
-  id: "bone-sarcoma-mapie-os-maturity", kind: "translation", situation: poor, outcome: { endpoint: os },
+  id: "bone-sarcoma-mapie-os-maturity", kind: "effect", situation: poor, outcome: { endpoint: os },
   intervention: bone.poor.intervention, comparator: bone.poor.comparator,
   premises: ["bone-sarcoma-mapie-deaths"],
   statement: "After a poor response, only 193 of at least 378 planned deaths had occurred. The early hazard ratio for death with MAPIE versus MAP was 0.97 (95% confidence interval 0.73 to 1.29), too uncertain to conclude that survival was the same.",

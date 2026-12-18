@@ -40,7 +40,7 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "igbc-toxicity", kind: "safety", ...cape, outcome: { endpoint: "adverse-event" },
-    statement: "Of 213 people who received capecitabine, 94 (44%) had at least one grade 3 toxicity.",
+    statement: "In BILCAP, 94 of 213 people (44%) who received at least one cycle of capecitabine had at least one grade 3 toxicity.",
     evidence: [{ direction: "supports", inference: "single-arm", result: "igbc-bilcap-toxicity", applicability: bilcap }],
   },
   {

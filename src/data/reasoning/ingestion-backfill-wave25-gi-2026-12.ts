@@ -73,8 +73,8 @@ const halo = report(pancreatic, {
 });
 halo(["halo301-supportive-os-hr", "halo301-primary-os-hr", "halo301-primary-os-median"], os,
   "In hyaluronan-high pancreatic cancer, adding pegvorhyaluronidase alfa to chemotherapy showed no survival advantage. Median survival was 11.2 versus 11.5 months at the primary analysis. The hazard ratio was 1.00 after 330 deaths and 1.02 after 363 deaths.",
-  "The later analysis adds follow-up to the same trial. Both analyses concern only patients whose tumours had high hyaluronan levels.",
-  [imprecise, { ...imprecise, superseded: "The first analysis gives the prespecified test. The same claim includes the longer follow-up." }]);
+  "The first analysis gives the prespecified test. The later analysis adds follow-up to the same trial. Both analyses concern only patients whose tumours had high hyaluronan levels.",
+  [imprecise, imprecise]);
 halo(["halo301-pfs-hr"], pfs,
   "In HALO-301, the hazard ratio for progression or death with pegvorhyaluronidase alfa versus placebo alongside chemotherapy was 0.97.",
   "The trial tested survival first. It found no survival benefit, so this secondary endpoint cannot establish efficacy.", [imprecise]);

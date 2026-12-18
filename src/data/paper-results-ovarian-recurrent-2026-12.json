@@ -27,7 +27,9 @@
       "source": {
         "section": "abstract",
         "text": "The PFS hazard ratio (HR) after PFS events in 301 of 361 patients was 0.48 (95% CI, 0.38 to 0.60; unstratified log-rank P < .001)."
-      }
+      },
+      "nAnalysed": 361,
+      "nEvents": 301
     },
     {
       "id": "ovrec-aurelia-pfs-median",
@@ -377,6 +379,13 @@
       "source": {
         "section": "abstract",
         "text": "We identified incorrect treatment-free interval stratification data for 45 (7%) patients (equally balanced between treatment groups); a sensitivity analysis of overall survival based on the audited treatment-free interval stratification data gave an adjusted HR of 0·823 (95% CI 0·680-0·996; p=0·0447)."
+      },
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "treatment-free interval (6-12 months vs >12 months)",
+          "participation in surgical randomisation"
+        ]
       }
     },
     {

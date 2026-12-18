@@ -7,4 +7,5 @@ import { perioperativeCohorts } from "./cohorts-perioperative";
  * people are not counted as independent confirmation. Written by the extraction rounds from each paper's own
  * description of its population; src/lib/reasoning/gates.test.ts checks every parent and trial id resolves.
  */
-export const cohorts: Cohort[] = [...registry, ...perioperativeCohorts];
+// JSON widens an envelope's `cns` to string; CohortSchema checks the enum when the graph is assembled.
+export const cohorts: Cohort[] = [...(registry as Cohort[]), ...perioperativeCohorts];

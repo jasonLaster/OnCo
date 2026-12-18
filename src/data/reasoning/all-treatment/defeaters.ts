@@ -13,6 +13,12 @@ const towerArticle = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/";
 const noControl = "There was no comparison group. These results cannot show that this treatment does better than another.";
 
 export const defeaters: Defeater[] = [
+  { id: "all-phallcon-efs-context", kind: "undercutting", status: "residual",
+    target: { claim: "all-phallcon-efs", result: "all-phallcon-efs" }, basis: { result: "all-phallcon-efs" },
+    statement: "The planned number of events had not occurred at this analysis." },
+  { id: "all-phallcon-os-context", kind: "undercutting", status: "residual",
+    target: { claim: "all-phallcon-os", result: "all-phallcon-os" }, basis: { result: "all-phallcon-os" },
+    statement: "The planned number of events had not occurred at this analysis." },
   limit("e1910-early", "e1910-os", "residual", "The survival result comes from an interim analysis.",
     quote("39047240", "E1910 report", "third efficacy interim analysis")),
   limit("phallcon-cardiac", "phallcon-aoe", "residual", "People with serious heart or blood vessel disease could not join. The rates may not hold for them.",

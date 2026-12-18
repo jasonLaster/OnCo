@@ -236,7 +236,7 @@ ara("p83-ara-volume", "radiographic-progression-free-survival", "The authors des
 ara("p83-ara-os-subgroups", "overall-survival", "The investigators described generally consistent interim survival findings across prespecified subgroups.", interim);
 ara("p83-ara-os-median", "overall-survival", "Neither group reached median overall survival at the interim analysis.", interim);
 ara("p83-ara-next-median", "treatment-received", "Neither group reached the median time to starting subsequent systemic treatment.", secondary);
-ara("p83-ara-seizure", "adverse-event", "ARANOTE reported no seizures in either group.", treatedAra, "rate", ["confounded"]);
+ara("p83-ara-seizure", "adverse-event", "ARANOTE reported no seizures in either group.", treatedAra, "rate");
 
 // HC-1119-04 · PMID 41968137
 hc("p83-hc-median", "radiographic-progression-free-survival", "Median radiographic progression-free survival was 5.55 months on deutenzalutamide and 3.71 months on placebo.", progression);
@@ -256,7 +256,7 @@ hc("p83-hc-rpfs-6", "radiographic-progression-free-survival", "At 6 months, esti
 hc("p83-hc-rpfs-24", "radiographic-progression-free-survival", "At 24 months, estimated radiographic progression-free survival on deutenzalutamide was 18%.", "The placebo entry is a dash. The discussion also uses a different percentage in a comparison with another trial.", "single");
 hc("p83-hc-rpfs-sensitivity-1", "radiographic-progression-free-survival", "The first sensitivity analysis gave a hazard ratio of 0.6 for radiographic progression or death with deutenzalutamide versus placebo.", "The sensitivity analyses changed how subsequent therapy counted. The text does not explicitly pair the estimates with the two rules.");
 hc("p83-hc-rpfs-sensitivity-2", "radiographic-progression-free-survival", "The second sensitivity analysis gave a hazard ratio of 0.67 for radiographic progression or death with deutenzalutamide versus placebo.", "The sensitivity analyses changed how subsequent therapy counted. The text does not explicitly pair the estimates with the two rules.");
-hc("p83-hc-falls", "adverse-event", "The investigators observed no seizures or falls in either treatment group.", treatedHc, "rate", ["confounded"]);
+hc("p83-hc-falls", "adverse-event", "The investigators observed no seizures or falls in either treatment group.", treatedHc, "rate");
 
 // CAN-2409 · PMID 42225101
 can("p83-can-dfs-median", "disease-free-survival", "Median disease-free survival was not reached with aglatimagene and was 86.1 months with placebo.", canLimit);
@@ -278,11 +278,11 @@ can("p83-can-specific-median", "disease-free-survival", "Median prostate cancer-
 can("p83-can-os-median", "overall-survival", "Neither arm reached median overall survival in the aglatimagene trial.", canLimit);
 can("p83-can-specific-deaths", "prostate-cancer-mortality", "One patient in each group died from prostate cancer.", "The investigators could not estimate prostate cancer-specific survival with so few deaths.");
 can("p83-can-deaths", "overall-survival", "During follow-up, 36 patients assigned aglatimagene and 15 assigned placebo died.", "These crude counts do not account for censoring.");
-age("p83-can-age", "adverse-event", "The investigators reported no clinically significant difference in toxicity between older and younger participants.", "The post hoc age comparison gives no group estimates and age was not randomly assigned.", "rate", ["analysis", "confounded"]);
+age("p83-can-age", "adverse-event", "The investigators reported no clinically significant difference in toxicity between older and younger participants.", "The post hoc age comparison gives no group estimates and age was not randomly assigned.", "rate", ["analysis"]);
 can("p83-can-subgroups", "disease-free-survival", "The authors described similar disease-free survival results across prespecified groups.", subgroup);
-can("p83-can-aki", "adverse-event", "Acute kidney injury of grade 3 or worse occurred in 2% of each treatment group.", treatedCan, "rate", ["confounded"]);
-can("p83-can-related-aki", "adverse-event", "Treatment-related acute kidney injury of grade 3 or 4 occurred in 5 aglatimagene recipients and 3 placebo recipients.", treatedCan, "rate", ["confounded"]);
-can("p83-can-sae-aki", "adverse-event", "Serious treatment-related acute kidney injury occurred in 1% of aglatimagene recipients and 2% of placebo recipients.", treatedCan, "rate", ["confounded"]);
+can("p83-can-aki", "adverse-event", "Acute kidney injury of grade 3 or worse occurred in 2% of each treatment group.", treatedCan, "rate");
+can("p83-can-related-aki", "adverse-event", "Treatment-related acute kidney injury of grade 3 or 4 occurred in 5 aglatimagene recipients and 3 placebo recipients.", treatedCan, "rate");
+can("p83-can-sae-aki", "adverse-event", "Serious treatment-related acute kidney injury occurred in 1% of aglatimagene recipients and 2% of placebo recipients.", treatedCan, "rate");
 
 // RAVENS · PMID 40334149
 rav("p83-rav-median", "progression-free-survival", "Median composite progression-free survival was 10.5 months with radium plus SABR and 11.8 months with SABR alone.", small);
@@ -304,7 +304,7 @@ hiri("p83-rav-hiri-adjusted", "progression-free-survival", "The hazard ratio for
 hiri("p83-rav-hiri-progressed", "distant-metastasis", "By 12 months, 6 of 6 participants with a high-risk mutation and 6 of 17 without one had metastatic progression.", genetic, "prognostic", ["subgroup"]);
 tcr("p83-rav-tcr-pfs", "progression-free-survival", "High versus low T-cell receptor diversity at three months was associated with a progression-free survival hazard ratio of 0.45.", immune, "prognostic", ["subgroup"]);
 rav("p83-rav-bone", "progression-free-survival", "The post hoc bone progression-free survival test did not show clear benefit from adding radium to SABR.", "This unplanned endpoint included progression on molecular imaging as well as conventional imaging.", "rate", ["analysis"]);
-rav("p83-rav-severe", "adverse-event", "There were no grade 4 or 5 toxicities with radium plus SABR or SABR alone.", treatedRav, "rate", ["confounded"]);
+rav("p83-rav-severe", "adverse-event", "There were no grade 4 or 5 toxicities with radium plus SABR or SABR alone.", treatedRav, "rate");
 combinationArm("p83-rav-cycles", "treatment-received", "In the combination arm, 26 of 30 participants completed the planned radium course.", "Disease progression could prevent completion.", "single");
 rav("p83-rav-hiri", "treatment-received", "Sequencing identified a high-risk mutation in 2 of 11 participants assigned radium plus SABR and 4 of 12 assigned SABR alone.", genetic, "rate", ["subgroup"]);
 study(metastatic, MHSPC, [strategy("higher-no-of-lesions")], [strategy("lower-no-of-lesions")])("p83-rav-cox-no-of-lesions", "progression-free-survival", "For lesion count the multivariable progression-free survival model gave a hazard ratio of 1.39.", "The interval includes no difference. The table does not specify the scale of the covariate in this small sequencing subset.", "prognostic", ["subgroup"]);
@@ -373,7 +373,7 @@ function safety(rows: readonly SafetyRow[], report: ReturnType<typeof study>, a:
     const statement = left.rate !== undefined
       ? `${term} occurred at rates of ${left.rate} with ${a} and ${right.rate} with ${b}.`
       : `The table lists ${term.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())} in ${left.numerator} of ${left.denominator} patients on ${a} and ${right.numerator} of ${right.denominator} on ${b}.`;
-    report(row.id, endpoint, statement, note, "rate", ["confounded"], Boolean(row.sourceConflict));
+    report(row.id, endpoint, statement, note, "rate", [], Boolean(row.sourceConflict));
   }
 }
 safety(results["39279580"], ara, "darolutamide", "placebo", treatedAra);
@@ -381,7 +381,7 @@ safety(results["41968137"], hc, "deutenzalutamide", "placebo", treatedHc);
 safety(results["42225101"], can, "aglatimagene", "placebo", treatedCan);
 safety(results["40334149"], rav, "radium plus SABR", "SABR alone", treatedRav);
 
-ara("p83-ara-mild", "adverse-event", "Grade 1 or 2 adverse events were reported for 55.5% of patients on darolutamide and 54.3% on placebo.", treatedAra, "rate", ["confounded"]);
+ara("p83-ara-mild", "adverse-event", "Grade 1 or 2 adverse events were reported for 55.5% of patients on darolutamide and 54.3% on placebo.", treatedAra, "rate");
 ara("p83-ara-continuing", "treatment-received", "At the primary cutoff, 53.8% were still taking darolutamide and 28.3% were still taking placebo.", "Treatment duration can reflect toxicity as well as progression.");
 hc("p83-hc-fatigue-discussion", "adverse-event", "The discussion reports grade 3 fatigue in 3.3% of deutenzalutamide recipients.", "The authors used historical data for comparison. The safety table groups grade 3 fatigue with higher grades.", "single");
 canActive("p83-can-sae-pyrexia", "adverse-event", "The authors reported serious treatment-related pyrexia in 2 aglatimagene recipients.", "The narrative does not give a corresponding count for this event in the other group.", "single");

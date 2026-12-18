@@ -19,7 +19,7 @@ export const durationClaims: ClaimInput[] = [
     intervention: OX, comparator: OX, regimen: "3-months-vs-6-months", outcome: { endpoint: "adverse-event" },
     statement: "In ACHIEVE, peripheral sensory neuropathy lasting three years was reported in 9.7% after three months of oxaliplatin-based chemotherapy and 24.3% after six months.",
     evidence: [{ result: "achieve-psn-3y", direction: "supports", inference: "randomized-comparison",
-      applicability: { analysis: "A secondary outcome in an open-label trial. Duration was randomized, while physicians chose the regimen." } }],
+      applicability: {} }],
   },
   {
     id: "colon-duration-stage3-dfs",

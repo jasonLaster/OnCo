@@ -26,6 +26,8 @@ const question: Question = {
   ],
   sensitivity: [{ group: "sample", changes: { loans: "untested" } }],
 };
+const bet: Question = { ...question, id: "school", kind: "bet", question: "Will more schools join?",
+  statements: [], evidence: [], history: [], sensitivity: [] };
 const refs = ["survey"];
 const f: Forecast = {
   id: "next", question: "More loans next year?", why: "New inventory", probability: 70, refs,
@@ -58,6 +60,45 @@ describe("research themes", () => {
     expect(view("view=themes", "books")).toBe("themes");
     expect(view("view=themes", "", { ...edition, analysis: undefined })).toBe("questions");
     expect(themeUrl("books", "forecasts", { call: "next" })).toBe("/research/books?view=themes&part=forecasts&call=next");
+  });
+
+  it("uses the first case selected by the editor, independent of the order of the cards", () => {
+    const selection = { ...theme, cases: [bet.id, question.id] };
+    const view = readTheme({ ...edition, cards: [question, bet] }, selection);
+    expect(view.primary).toBe(bet);
+    expect(view.authors[0]?.card).toBe(question.id);
+  });
+
+  it.skipIf(!convex)("puts the question before the assessment on the cover, in the list and across reader tabs", async () => {
+    const { Board } = await import("./Research");
+    const second = { ...theme, id: "schools", name: "Schools", cases: [bet.id, question.id], headline: "One school joined" };
+    const input = { ...edition, cards: [question, bet], analysis: { themes: [theme, second] } };
+    const render = (id = "", part = "analysis") => renderToStaticMarkup(createElement(Board, {
+      edition: input, id, params: new URLSearchParams({ view: "themes", part }),
+    }));
+    const cover = render();
+    expect(cover).toContain("The hypothesis");
+    expect(cover).toContain("<h2>" + question.question + "</h2>");
+    expect(cover).toContain(bet.question);
+    expect(cover).not.toContain(second.headline);
+    const single = render(theme.id);
+    expect(single).toContain('href="/research/library"');
+    expect(single).not.toContain("Other questions in this theme");
+    expect(single.match(/Will loans rise\?/g)).toHaveLength(1);
+    for (const part of ["analysis", "timeline", "evidence", "stress", "forecasts"]) {
+      const html = render(second.id, part);
+      expect(html).toContain("The bet");
+      expect(html).toContain('href="/research/school"');
+      expect(html).toContain("<h2>" + bet.question + "</h2>");
+      expect(html).toContain("<p>" + second.headline + "</p>");
+      expect(html.indexOf(bet.question)).toBeLessThan(html.indexOf("OnCo’s assessment"));
+      expect(html.indexOf("OnCo’s assessment")).toBeLessThan(html.indexOf(second.headline));
+      if (part === "analysis") {
+        expect(html).toContain("Other questions in this theme");
+        expect(html).toContain(question.question);
+        expect(html).toContain(second.lead);
+      }
+    }
   });
 
   it("dates statements, revisions and retractions separately and excludes editorial tests from credit", () => {

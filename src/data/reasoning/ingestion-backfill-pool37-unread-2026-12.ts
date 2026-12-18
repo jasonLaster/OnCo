@@ -150,7 +150,7 @@ ibis("no-hormones", "breast-cancer-detection", "rate",
   ibisNoHormonesLimit, ["subgroup"]);
 ibis("hormones", "breast-cancer-detection", "rate",
   "Among women using menopausal hormone therapy during the study, the breast cancer estimate was uncertain.",
-  ibisNoHormonesLimit, ["subgroup", "imprecise"]);
+  ibisNoHormonesLimit + " The interval includes no difference.", ["subgroup"]);
 ibis("dcis", "breast-cancer-detection", "effect",
   "The estimate favoured tamoxifen for ductal carcinoma in situ.",
   "The upper confidence limit reaches the null at the reported precision and the difference was concentrated in earlier follow-up.");
@@ -194,7 +194,7 @@ ibis("thrombosis", "adverse-event", "safety",
   "Women with prior deep vein thrombosis or pulmonary embolism were excluded, and the excess was concentrated in earlier follow-up.");
 ibis("cardiac", "cardiac-event", "safety",
   "The trial found no clear difference in major cardiovascular events.",
-  "Few major cardiovascular events occurred, and ascertainment of nonfatal events relied in part on questionnaires.", ["imprecise"]);
+  "Few major cardiovascular events occurred, and ascertainment of nonfatal events relied in part on questionnaires. The interval includes no difference.");
 const ibisDeathLimit = "The prevention trial had limited power to assess deaths. The interval includes both benefit and harm.";
 ibis("death", "overall-survival", "effect",
   "The trial did not establish a difference in all-cause mortality.",

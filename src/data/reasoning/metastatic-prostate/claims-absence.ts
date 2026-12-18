@@ -43,13 +43,26 @@ export const translationClaims: ClaimInput[] = [
     id: "mprost-triplet-bridge", kind: "translation", situation: MHSPC,
     statement: "ARASENS and PEACE-1 show that a hormone-pathway drug adds survival when docetaxel is given, but neither shows that docetaxel adds survival when a hormone-pathway drug is given.",
     premises: ["mprost-arasens-os", "mprost-peace1-os", "mprost-no-triplet-vs-arpi-doublet"],
-    assumption: "Choosing a triplet over a hormone-pathway doublet assumes docetaxel still helps on top of modern hormone therapy. The triplet trials randomised the hormone-pathway drug, so they cannot test that.",
+    regimen: "triplet-versus-hormone-pathway-doublet",
+    assumptions: [{
+      id: "docetaxel-still-helps-on-modern-hormone-therapy", kind: "effect-homogeneity",
+      statement: "The triplet trials' survival results are read for a choice between a triplet and a hormone-pathway doublet. Choosing a triplet over a hormone-pathway doublet assumes docetaxel still helps on top of modern hormone therapy. The triplet trials randomised the hormone-pathway drug, so they cannot test that.",
+      from: ["mprost-arasens-os", "mprost-peace1-os"],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "no-effect",
+      untestedPer: "mprost-no-triplet-vs-arpi-doublet",
+    }],
   },
   {
     id: "mprost-cross-resistance", kind: "translation", situation: AFTER_ARPI,
     statement: "CARD, PROfound and PSMAfore each used a switch to the other hormone-pathway drug as the control, and in each the switch delayed progression less than the alternative.",
     premises: ["mprost-card-rpfs", "mprost-profound-rpfs", "mprost-psmafore-rpfs"],
-    assumption: "Generalising from three selected populations (early progression after docetaxel, BRCA1, BRCA2 or ATM alterations, PSMA-positive disease before a taxane) treats the switch's shortfall as cross-resistance common to the drug class.",
+    regimen: "hormone-pathway-switch-versus-a-different-mechanism",
+    assumptions: [{
+      id: "switch-shortfall-generalises-across-the-class", kind: "effect-homogeneity",
+      statement: "The switch's shortfall against cabazitaxel, olaparib and Lu-PSMA-617 is read as one finding about switching hormone-pathway drug. Generalising from three selected populations (early progression after docetaxel, BRCA1, BRCA2 or ATM alterations, PSMA-positive disease before a taxane) treats the switch's shortfall as cross-resistance common to the drug class.",
+      from: ["mprost-card-rpfs", "mprost-profound-rpfs", "mprost-psmafore-rpfs"],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "source-does-not-apply",
+    }],
   },
   {
     id: "mprost-lu-or-cabazitaxel", kind: "translation", situation: PSMA_AFTER_TAXANE,

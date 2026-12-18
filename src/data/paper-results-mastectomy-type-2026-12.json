@@ -80,13 +80,15 @@
    "groups": [
     {
      "group": "Nipple-sparing mastectomy",
-     "percent": 15.1
+     "percent": 15.1,
+     "n": 391
     }
    ],
    "source": {
     "section": "abstract",
     "text": "Among patients with 10 years of follow-up (n = 391), OS was 82.0% (80.9-93.2%), DFS 60.7% (58.8-62.7%), LR 15.1% (13.9-16.2%), and NACR 1.1% (1.0-1.1%)."
-   }
+   },
+   "nAnalysed": 391
   },
   {
    "id": "mst-review-nipple",
@@ -105,13 +107,15 @@
    "groups": [
     {
      "group": "Nipple-sparing mastectomy",
-     "percent": 1.1
+     "percent": 1.1,
+     "n": 391
     }
    ],
    "source": {
     "section": "abstract",
     "text": "Among patients with 10 years of follow-up (n = 391), OS was 82.0% (80.9-93.2%), DFS 60.7% (58.8-62.7%), LR 15.1% (13.9-16.2%), and NACR 1.1% (1.0-1.1%)."
-   }
+   },
+   "nAnalysed": 391
   }
  ],
  "30225833": [
@@ -155,7 +159,8 @@
    "groups": [
     {
      "group": "Nipple-sparing mastectomy",
-     "percent": 3.5
+     "percent": 3.5,
+     "n": 944
     }
    ],
    "source": {
@@ -164,7 +169,8 @@
    },
    "context": {
     "text": "Among the 944 study patients (median age at diagnosis, 43 years [range, 23-67 years]) during a median follow-up of 85 months (range, 14-185 months), 39 cases (4.1%) of cancer recurrence at the NAC were identified as the first event after NSM."
-   }
+   },
+   "nAnalysed": 944
   },
   {
    "id": "mst-focality",
@@ -188,6 +194,14 @@
    "source": {
     "section": "abstract",
     "text": "In multivariate analyses, multifocality or multicentricity (hazard ratio [HR], 3.309; 95% CI, 1.501-7.294; P = .003), negative hormone receptor or ERBB2 (formerly HER2 or HER2/neu)-positive subtype (HR, 3.051; 95% CI, 1.194-7.796; P = .02), high histologic grade (HR, 2.641; 95% CI, 1.132-6.160; P = .03), and extensive intraductal component (HR, 3.338; 95% CI, 1.262-8.824; P = .02) were independently associated with cancer recurrence at the NAC after NSM."
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "histologic grade",
+     "extensive intraductal component",
+     "hormone receptor/ERBB2 subtype"
+    ]
    }
   }
  ],
@@ -281,7 +295,8 @@
    "groups": [
     {
      "group": "Nipple-sparing mastectomy",
-     "percent": 11
+     "percent": 11,
+     "n": 319
     }
    ],
    "source": {
@@ -290,7 +305,8 @@
    },
    "context": {
     "text": "A total of 310 breast cancer patients (319 breasts) who underwent NACT and NSM between February 2010 and November 2016 were retrospectively analyzed."
-   }
+   },
+   "nAnalysed": 319
   },
   {
    "id": "mst-pretreated-nipple",
@@ -309,7 +325,8 @@
    "groups": [
     {
      "group": "Nipple-sparing mastectomy",
-     "percent": 1.9
+     "percent": 1.9,
+     "n": 319
     }
    ],
    "source": {
@@ -318,7 +335,8 @@
    },
    "context": {
     "text": "A total of 310 breast cancer patients (319 breasts) who underwent NACT and NSM between February 2010 and November 2016 were retrospectively analyzed."
-   }
+   },
+   "nAnalysed": 319
   }
  ],
  "30907805": [
@@ -529,7 +547,8 @@
      "Ethnicity",
      "Taxane chemotherapy"
     ]
-   }
+   },
+   "nEvents": 678
   }
  ],
  "34766244": [
@@ -708,6 +727,23 @@
    "adjustment": "adjusted",
    "model": {
     "type": "cox",
+    "covariates": [
+     "age",
+     "race/ethnicity",
+     "tumor size",
+     "grade",
+     "histology",
+     "nodal status",
+     "estrogen receptor/progesterone receptor status",
+     "adjuvant chemotherapy",
+     "radiation",
+     "neighborhood SES quintile",
+     "marital status",
+     "insurance status",
+     "reporting hospital patient SES composition",
+     "care at an NCI-designated cancer center",
+     "diagnosis year"
+    ],
     "stratifiedBy": [
      "American Joint Committee on Cancer stage"
     ]

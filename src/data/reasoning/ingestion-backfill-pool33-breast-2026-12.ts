@@ -184,7 +184,7 @@ export function pool33BreastBackfill(name: string, papers: Record<string, PaperR
     if (r.analysis === "exploratory" || r.analysis === "post-hoc") applicability.analysis = limits[limit];
     if (r.maturity?.final === false) applicability.immature = limits[limit];
     if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = r.analysis === "post-hoc" ? limits.posthoc : "The report does not establish prespecification of this subgroup analysis.";
-    if (r.groupBasis === "received-treatment") applicability.confounded = limits.adherence;
+    if (kind === "effect" && r.groupBasis === "received-treatment") applicability.confounded = limits.adherence;
     if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
       applicability.imprecise = "The confidence interval includes no effect and allows both benefit and harm.";
     }

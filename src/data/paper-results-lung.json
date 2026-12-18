@@ -8463,7 +8463,7 @@
    "measure": "hazard-ratio",
    "id": "keynote-671-efs-hr-itt-2023",
    "cohort": "keynote-671-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "maturity": {
     "final": false,
     "note": "First interim analysis, as the KEYNOTE-671 overall survival report (Lancet 2024) describes it."
@@ -8483,11 +8483,14 @@
    "model": {
     "type": "cox",
     "stratifiedBy": [
-     "randomization stratification factors"
+     "disease stage (II vs III)",
+     "PD-L1 tumor proportion score (<50% vs ≥50%)",
+     "histology (squamous vs nonsquamous)",
+     "geographic region (east Asia vs not east Asia)"
     ]
    },
    "hypothesisTest": {
-    "pValue": 1e-05,
+    "pValue": 0.00001,
     "relation": "less-than",
     "prespecifiedAlpha": 0.00462,
     "sidedness": "one-sided",
@@ -13016,7 +13019,9 @@
    "model": {
     "type": "cox",
     "stratifiedBy": [
-     "randomization stratification factors"
+     "ECOG performance status (0 vs 1)",
+     "histology (squamous vs nonsquamous)",
+     "region (East Asian vs non-East Asian)"
     ]
    },
    "followUp": {
@@ -13036,7 +13041,7 @@
       "phase": "subsequent",
       "group": "Platinum chemotherapy",
       "treatment": "Anti-PD-1 or anti-PD-L1 therapy, on-study crossover or outside the study (effective crossover)",
-      "percent": 66.0
+      "percent": 66
      },
      {
       "phase": "subsequent",

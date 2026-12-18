@@ -99,11 +99,11 @@ export const pool416 = definePool({
     },
   },
   rules: {
-    applicability(r, { result, limit }) {
+    applicability(r, { limit }) {
       const notes: Record<string, string> = {};
       if (r.subgroup && !r.subgroup.prespecified) notes.subgroup = limit;
       if (r.analysis === "exploratory" || r.analysis === "post-hoc") notes.analysis = limit;
-      if (r.analysis === "interim" || result === "28223062-os-median" || result === "28223062-os-1yr") {
+      if (r.analysis === "interim" || r.maturity?.final === false) {
         notes.immature = limit;
       }
       if (intervalSpansOne(r)) notes.imprecise = limit;

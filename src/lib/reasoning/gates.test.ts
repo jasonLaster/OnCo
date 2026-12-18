@@ -135,10 +135,13 @@ describe("argument graph: typed transferability assumptions", () => {
     expect(claims.flatMap(c => g.doubts(c).filter(d => d.key.endsWith("/absolute-transported")).map(d => d.key))).toEqual([]);
   });
 
-  it("does not add a translation stated only as an untyped sentence (ratchet: 45 on 17 December 2026)", () => {
+  it("does not add a translation stated only as an untyped sentence (ratchet: 2 on 17 December 2026)", () => {
     // Claims that are translations, or held by an assumption, without typed assumptions. Type one and lower this.
+    // The two left rest on a difference the graph does not record (docs/TRANSFERABILITY-ASSUMPTIONS.md, "What is
+    // still untyped"). A claim that reads a subgroup, an interaction test or a sensitivity analysis from its own
+    // lines carries nothing to another setting: it is an effect claim, not a translation.
     const legacy = claims.filter(c => (c.kind === "translation" || c.assumption !== undefined) && !c.assumptions?.length);
-    expect(legacy.length).toBeLessThanOrEqual(45);
+    expect(legacy.length).toBeLessThanOrEqual(2);
   });
 });
 
@@ -769,6 +772,18 @@ describe("wave 2 engine", () => {
 
   it("finds uncited null strata under a positive effect claim", () => {
     const rows = g.citeClosure();
+    // Reviewed in docs/REASONING-CLOSURE.md. The join also finds sibling populations,
+    // other endpoints and duplicate estimates. Never cite them just to lower this bound.
+    expect(rows.length).toBeLessThanOrEqual(169);
+    const decisionClaims = new Set(decisionModels.flatMap(m => m.options.flatMap(o =>
+      [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim),
+    )));
+    const decisions = rows.filter(r => decisionClaims.has(r.claim));
+    expect(decisions.length, decisions.map(r => `${r.claim}/${r.stratum}`).join(", ")).toBeLessThanOrEqual(4);
+    expect(g.claims.get("report-keynote-522-efs-hr-itt-2022")!.evidence).toContainEqual(expect.objectContaining({
+      result: "keynote-522-efs-hr-rcb3", direction: "disputes", inference: "randomized-subgroup",
+      applicability: expect.objectContaining({ "post-randomization": expect.any(String) }),
+    }));
     // Drop the L858R null stratum from ADAURA OS in memory so the check stays non-vacuous once the real claim cites it.
     const dropped = mutate(d => {
       d.claims = d.claims.map(c =>
@@ -785,8 +800,18 @@ describe("wave 2 engine", () => {
     }
   });
 
+  it("pairs decision surrogates with available survival evidence from the same comparison", () => {
+    expect(g.surrogateClosure(decisionModels)).toEqual([]);
+  });
+
   it("reports applicability notes that name neither a live gap nor a live doubt", () => {
-    for (const r of g.staleNotes()) {
+    const stale = g.staleNotes();
+    // 15 on 17 December 2026, all p88-cnp single-arm biopsy associations (reasoner.test.ts keeps their design
+    // warning). Integrating that cleanup with fork/main on 18 December measured 96: notes on pools added since
+    // (442, 447, 463, 468) and subgroup notes that newly resolved planning labels now answer. fork/main had no
+    // count at all, so 96 is a tightening. Clearing the 81 brings it back to 15; never raise.
+    expect(stale.length, JSON.stringify(stale.slice(0, 5))).toBeLessThanOrEqual(96);
+    for (const r of stale) {
       const c = g.claims.get(r.claim)!;
       const l = c.evidence.find(x => (x.result ?? x.quote?.label) === r.line)!;
       expect(g.lineGaps(c, l).some(x => x.key === r.key)).toBe(false);
@@ -1036,7 +1061,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
   }
 
   it("ratchets decision-cited numeric claim statements against omitting figures or trial/study names", () => {
-    // Upper-bound ratchets pinned at exact post-Track-3 counts (never raise; tighten as older claims are backfilled).
+    // Upper-bound ratchets pinned at the irreducible floor (2 stated-comparison claims whose trials and
+    // source abstracts print no numeric estimate: acc-firmact-sae, gist-imadgist-os; 0 study-nameless).
     const decisionClaimIds = new Set<string>();
     for (const m of decisionModels) {
       for (const o of m.options) {
@@ -1048,12 +1074,12 @@ describe("statement completeness, sample-size and design ratchets", () => {
       .filter(c => c && c.kind !== "absence" && c.kind !== "practice" && c.evidence.some(l => l.result));
     const zeroDigits = decisionNumeric.filter(c => !/\d/.test(c.statement));
     const missingStudy = decisionNumeric.filter(c => !hasStudyOrTrialToken(c));
-    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(145);
-    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(236);
+    expect(zeroDigits.length, `zero-digit decision-cited claims grew: ${zeroDigits.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(2);
+    expect(missingStudy.length, `study-nameless decision-cited claims grew: ${missingStudy.slice(0, 5).map(c => c.id).join(", ")}`).toBeLessThanOrEqual(0);
   });
 
   it("ratchets structured sample size (n), event counts and timeOrigin completeness on time-to-event results", () => {
-    // Lower-bound ratchets pinned at exact post-Track-3 counts and shares (never lower; raise as extractions deepen).
+    // Lower-bound ratchets pinned at exact post-Next-#4 counts and shares (never lower; raise as extractions deepen).
     let total = 0;
     let withN = 0;
     let withClock = 0;
@@ -1073,12 +1099,12 @@ describe("statement completeness, sample-size and design ratchets", () => {
       if (hasN && hasClock) withBoth++;
       if (hasEvents) withEvents++;
     }
-    expect(withN).toBeGreaterThanOrEqual(1372);
-    expect(withClock).toBeGreaterThanOrEqual(7881);
-    expect(withBoth).toBeGreaterThanOrEqual(906);
-    expect(withEvents).toBeGreaterThanOrEqual(283);
-    expect(withN / total).toBeGreaterThanOrEqual(1372 / 10621 - 1e-6);
-    expect(withClock / total).toBeGreaterThanOrEqual(7881 / 10621 - 1e-6);
+    expect(withN).toBeGreaterThanOrEqual(1665);
+    expect(withClock).toBeGreaterThanOrEqual(8015);
+    expect(withBoth).toBeGreaterThanOrEqual(1128);
+    expect(withEvents).toBeGreaterThanOrEqual(361);
+    expect(withN / total).toBeGreaterThanOrEqual(1665 / 10730 - 1e-6);
+    expect(withClock / total).toBeGreaterThanOrEqual(8015 / 10730 - 1e-6);
   });
 
   it("forbids open uncontrolled or no-control defeaters on randomized-comparison or randomized-subgroup claims", () => {

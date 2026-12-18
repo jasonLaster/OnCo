@@ -34,13 +34,25 @@ export const claims: ClaimInput[] = [
     id: "bcc-dutch-ranking", kind: "translation", situation: SUPERFICIAL,
     statement: "The card treats the ordered five-year estimates as a clear ranking of all three therapies.",
     premises: ["bcc-dutch-control", "bcc-imi-pdt", "bcc-imi-fu", "bcc-fu-pdt"],
-    assumption: "Point estimates alone distinguish the two less effective options.",
+    regimen: "three-way-ranking-of-imiquimod-fluorouracil-and-mal-pdt",
+    assumptions: [{
+      id: "ordered-estimates-read-as-ranking", kind: "baseline-exchangeability",
+      statement: "The five-year estimates and the pairwise comparisons are read as one ranking of all three therapies. Point estimates alone distinguish the two less effective options.",
+      from: ["bcc-dutch-control", "bcc-imi-pdt", "bcc-imi-fu", "bcc-fu-pdt"],
+      bridges: ["regimen"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
   },
   {
     id: "bcc-retreatment", kind: "translation", situation: SINS,
     statement: "The card uses failure of clinical success as a proxy for needing more treatment.",
     premises: ["bcc-sins-control"],
-    assumption: "Everyone with an initial failure or recurrence required further treatment and nobody else did.",
+    outcome: { endpoint: "treatment-received" },
+    assumptions: [{
+      id: "clinical-failure-stands-for-further-treatment", kind: "endpoint-equivalence",
+      statement: "Failure of clinical success is read as needing more treatment. Everyone with an initial failure or recurrence required further treatment and nobody else did.",
+      from: ["bcc-sins-control"],
+      bridges: ["endpoint"], carries: "absolute-risk", failsTo: "source-does-not-apply",
+    }],
   },
   {
     id: "bcc-cream-schedule", kind: "translation", situation: SUPERFICIAL,

@@ -1,0 +1,108 @@
+{
+  "pmid": "39232164",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "CHIEF": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Other methods": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "PC-CHiP": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Other baseline methods": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "TCGA-COAD": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "PAIP2020": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "CPTAC-COAD": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "IDH wild-type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH"
+    },
+    "IDH-mutant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH"
+    },
+    "Longer-term survival": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    },
+    "Shorter-term survival": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    }
+  },
+  "endpoints": {
+    "Cancer cell detection, macro average over 15 datasets": {
+      "decision": "none"
+    },
+    "TP53 mutation, low-grade glioma": {
+      "decision": "none"
+    },
+    "TP53 mutation, adrenal carcinoma": {
+      "decision": "none"
+    },
+    "TP53 mutation, endometrial carcinoma": {
+      "decision": "none"
+    },
+    "GTF2I mutation, thymic epithelial tumours": {
+      "decision": "none"
+    },
+    "BAP1 mutation, uveal melanoma": {
+      "decision": "none"
+    },
+    "EZH2 mutation, diffuse large B-cell lymphoma": {
+      "decision": "none"
+    },
+    "NTRK1 mutation, stomach adenocarcinoma": {
+      "decision": "none"
+    },
+    "BRCA2 mutation, prostate adenocarcinoma": {
+      "decision": "none"
+    },
+    "BRAF mutation, thyroid carcinoma": {
+      "decision": "none"
+    },
+    "ERBB2 mutation, lung squamous cell carcinoma": {
+      "decision": "none"
+    },
+    "FGFR3 mutation, bladder urothelial carcinoma": {
+      "decision": "none"
+    },
+    "Prevalent mutation prediction, macro average compared with PC-CHiP": {
+      "decision": "none"
+    },
+    "Prevalent mutation prediction, macro average": {
+      "decision": "none"
+    },
+    "Survival prediction, average over cancer types in the held-out test set": {
+      "decision": "none"
+    },
+    "Survival curves, longer-term against shorter-term survivors by CHIEF, all cancer types and cohorts": {
+      "decision": "none"
+    },
+    "Cohorts in which comparator methods did not separate survival (log-rank P above 0.05)": {
+      "decision": "none"
+    },
+    "Whole-slide images by role in the survival analysis": {
+      "decision": "none"
+    }
+  }
+}

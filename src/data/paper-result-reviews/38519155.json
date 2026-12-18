@@ -1,0 +1,442 @@
+{
+  "pmid": "38519155",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "KCH": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "SLaM": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "MIMIC-III": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Precision-biased model": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Model without precision bias": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "KCH training": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "KCH test": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "SLaM training": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "SLaM test": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "MIMIC-III training": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "MIMIC-III test": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Precision at 1 for new all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for new all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for new all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for recurring all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for recurring all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for new all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for new all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for recurring all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for recurring all biomedical concepts, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new all biomedical concepts, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new all biomedical concepts, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring all biomedical concepts, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring all biomedical concepts, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new all biomedical concepts, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new all biomedical concepts, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring all biomedical concepts, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring all biomedical concepts, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for new disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for new disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for recurring disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for recurring disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for new disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for new disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for recurring disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for recurring disorders, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new disorders, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new disorders, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring disorders, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring disorders, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new disorders, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new disorders, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring disorders, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring disorders, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new findings, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new findings, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring findings, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring findings, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for new findings, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for new findings, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for recurring findings, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for recurring findings, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for new findings, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for new findings, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for recurring findings, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for recurring findings, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new findings, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new findings, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring findings, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring findings, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new findings, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new findings, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring findings, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring findings, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new substances, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new substances, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring substances, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring substances, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for new substances, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for new substances, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for recurring substances, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for recurring substances, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for new substances, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for new substances, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for recurring substances, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for recurring substances, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new substances, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new substances, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring substances, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring substances, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new substances, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new substances, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring substances, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring substances, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for new procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for new procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 5 for recurring procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 5 for recurring procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for new procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for new procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 10 for recurring procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Recall at 10 for recurring procedures, 30-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new procedures, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new procedures, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring procedures, 365-day window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring procedures, 365-day window": {
+      "decision": "none"
+    },
+    "Precision at 1 for new procedures, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for new procedures, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Precision at 1 for recurring procedures, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Recall at 1 for recurring procedures, all-remaining-record window": {
+      "decision": "none"
+    },
+    "Concept extraction precision": {
+      "decision": "none"
+    },
+    "Concept extraction recall": {
+      "decision": "none"
+    },
+    "Concept extraction F1 score": {
+      "decision": "none"
+    },
+    "F1 score for detecting whom a concept refers to": {
+      "decision": "none"
+    },
+    "F1 score for detecting negation": {
+      "decision": "none"
+    },
+    "Model train loss": {
+      "decision": "none"
+    },
+    "Model validation loss": {
+      "decision": "none"
+    },
+    "Average disorder precision at 1, 30-day window, new and recurring": {
+      "decision": "none"
+    },
+    "Average disorder recall at 1, 30-day window, new and recurring": {
+      "decision": "none"
+    },
+    "Average disorder precision at 1, all-remaining-record window, new and recurring": {
+      "decision": "none"
+    },
+    "Average disorder recall at 1, all-remaining-record window, new and recurring": {
+      "decision": "none"
+    },
+    "Average disorder precision at 10, new and recurring": {
+      "decision": "none"
+    },
+    "Average disorder recall at 10, new and recurring": {
+      "decision": "none"
+    },
+    "Largest bootstrap standard deviation across precision and recall": {
+      "decision": "none"
+    },
+    "Relevant forecasts among the top 1 disorders": {
+      "decision": "none"
+    },
+    "Relevant forecasts among the top 2 disorders": {
+      "decision": "none"
+    },
+    "Relevant forecasts among the top 3 disorders": {
+      "decision": "none"
+    },
+    "Relevant forecasts among the top 4 disorders": {
+      "decision": "none"
+    },
+    "Relevant forecasts among the top 5 disorders": {
+      "decision": "none"
+    },
+    "Relevant forecasts where all five agreed": {
+      "decision": "none"
+    },
+    "Relevant forecasts where four of five agreed": {
+      "decision": "none"
+    },
+    "Relevant forecasts where three of five agreed": {
+      "decision": "none"
+    },
+    "Overall agreement among five clinicians on forecast relevance": {
+      "decision": "none"
+    },
+    "LSTM next-concept performance relative to the GPT model": {
+      "decision": "none"
+    },
+    "Manually verified patient-level extraction precision, KCH": {
+      "decision": "none"
+    },
+    "Manually verified patient-level extraction precision, SLaM": {
+      "decision": "none"
+    },
+    "Manually verified patient-level extraction precision, MIMIC-III": {
+      "decision": "none"
+    },
+    "Ethnicity mix of the training and test timelines": {
+      "decision": "none"
+    },
+    "Sex mix of the training and test timelines": {
+      "decision": "none"
+    },
+    "Age mix of the training and test timelines": {
+      "decision": "none"
+    }
+  }
+}

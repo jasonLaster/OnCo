@@ -10,7 +10,7 @@ import { gallbladderIdeas, gallbladderRoadmap } from "./gallbladder-evidence-roa
  * GALLBLADDER CANCER: EVIDENCE, HISTORY, ROADMAP AND IDEAS (the evidence file of the September 2026 deep dive).
  *
  * Every paper record carries verbatim metadata from the Europe PMC record read on 2026-09-24 (title, authors,
- * journal, year, DOI, PMID); summaries paraphrase the indexed abstract and findings quote only its figures. Where
+ * journal, year, DOI, PMID); summaries generally follow the indexed abstract. GAIN and POLCAGB use the full protocols and trial registries. Where
  * Europe PMC indexes no abstract (the ESMO guideline, the AJCC eighth-edition editorial, the Chilean programme
  * evaluation in the American Journal of Epidemiology) the record says so and carries no numbers. Registry dates
  * in the roadmap's watch list are quoted from ClinicalTrials.gov v2 records read the same day. Historical dates
@@ -179,24 +179,32 @@ const trialPapers: PaperInput[] = [
     links: [doi("10.1016/j.jhep.2025.05.003", "J Hepatol 2025"), pubmed("40381735"), ct("NCT03875235")],
     cancers: [GB, "cholangiocarcinoma", "biliary-tract-cancer"], drugs: ["durvalumab", "gemcitabine-cisplatin"], trials: ["topaz-1"], terms: ["os"], people: ["juan-valle"], companies: ["astrazeneca"], related: ["paper-topaz-1-nejm-evidence-2022", "gemcis-plus-io-btc"] }),
   p({ id: "paper-polcagb-protocol-bmj-open-2019", name: "A phase III randomised clinical trial of perioperative therapy (neoadjuvant chemotherapy versus chemoradiotherapy) in locally advanced gallbladder cancers (POLCAGB): study protocol",
-    tldr: "The plan for an Indian trial comparing chemotherapy with chemotherapy plus radiotherapy before surgery for gallbladder cancer that has grown beyond the gallbladder wall.",
-    summary: "Protocol from Tata Memorial Hospital for a randomised trial in biopsy-proven locally advanced (T3 to T4) gallbladder cancer without metastases, comparing gemcitabine-based neoadjuvant chemotherapy with neoadjuvant chemoradiation. The primary endpoint is overall survival; secondary endpoints include progression-free survival, R0 resection rate, toxicity, complications and quality of life. The design targets a 5.5-month improvement in median survival (11 months in the control arm, hazard ratio 0.7) with 80 percent power, requiring 314 patients (157 per arm) over five years with 10 percent attrition. Registered as CTRI/2016/08/007199 and NCT02867865.",
+    tldr: "POLCAGB was designed to test whether adding radiotherapy before surgery helps people with locally advanced gallbladder cancer live longer.",
+    summary: "The phase 3 protocol covers locally advanced gallbladder cancer that had not spread to distant sites and could not be removed at diagnosis. One group would receive four cycles of gemcitabine and cisplatin. The other would receive five weeks of radiotherapy with weekly gemcitabine, then two cycles of gemcitabine and cisplatin. Both groups would be assessed for surgery. The primary endpoint was overall survival. Secondary endpoints included progression-free survival, removal of the tumour with clear margins, early and late side effects, complications after surgery and quality of life.",
     journal: "BMJ Open", year: 2019, doi: "10.1136/bmjopen-2018-028147", pmid: "31253621",
-    authors: "Engineer R, Patkar S, Lewis SC, et al.", paperType: "methods", participants: 314, changedPractice: false,
-    findings: ["Planned sample 314 (157 per arm) to detect a 5.5-month gain in median overall survival, hazard ratio 0.7, 80 percent power.", "Primary endpoint overall survival; the registry now lists 124 actual participants."],
-    whatItMeans: "India carries a large share of the world's gallbladder cancer and this is the only randomised test of radiotherapy's role before surgery; the registry's actual enrolment of 124 against a plan of 314 means the answer will be less certain than designed.",
-    caveats: ["Protocol paper; no results.", "Single-institution design."],
-    links: [doi("10.1136/bmjopen-2018-028147", "BMJ Open 2019"), pubmed("31253621"), ct("NCT02867865")],
+    authors: "Engineer R, Patkar S, Lewis SC, et al.", paperType: "methods", changedPractice: false,
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT02867865", url: ct("NCT02867865").url, statedIn: "abstract", relation: "primary-study" },
+      { registry: "Clinical Trials Registry India", id: "CTRI/2016/08/007199", statedIn: "abstract", relation: "primary-study" },
+    ],
+    findings: ["The investigators planned to recruit 314 patients, 157 per group, allowing for 10 percent loss to follow-up.", "The study was designed to detect a 5.5-month increase in median overall survival from an assumed 11 months with chemotherapy alone."],
+    whatItMeans: "ClinicalTrials.gov records 124 participants. The protocol explains the comparison but gives no results on whether adding radiotherapy helped.",
+    caveats: ["The paper describes phase 3 and measures overall survival from the first treatment. ClinicalTrials.gov lists phase 2/3 and measures it from randomisation."],
+    links: [doi("10.1136/bmjopen-2018-028147", "BMJ Open 2019"), pubmed("31253621"), ct("NCT02867865"), { label: "Full protocol", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6609079/" }],
     cancers: [GB], trials: ["polcagb"], terms: ["chemoradiation", "neoadjuvant-adjuvant"], institutions: ["tata-memorial"] }),
   p({ id: "paper-gain-trial-protocol-bmc-cancer-2020", name: "Neoadjuvant chemotherapy with gemcitabine plus cisplatin followed by radical liver resection versus immediate radical liver resection alone with or without adjuvant chemotherapy in incidentally detected gallbladder carcinoma after simple cholecystectomy or in front of radical resection of BTC (ICC/ECC) - a phase III study of the German registry of incidental gallbladder carcinoma platform (GR)- the AIO/ CALGP/ ACO- GAIN-trial",
-    tldr: "The design of the German GAIN trial: chemotherapy before and after the second operation for gallbladder cancer found by chance, against surgery first.",
-    summary: "Protocol for GAIN, a multicentre randomised open-label phase 3 built on the German Registry of Incidental Gallbladder Carcinoma. Patients with incidentally discovered gallbladder cancer before radical re-resection, or with resectable or borderline resectable cholangiocarcinoma, were to receive three cycles of gemcitabine plus cisplatin before and after surgery, or surgery alone followed by therapy of the investigator's choice. Primary endpoint overall survival; planned 333 patients; recruitment started August 2019. The authors note that gallbladder cancer is suspected before surgery in only about 30 percent of patients and that five-year survival after curative resection is 20 to 40 percent.",
+    tldr: "GAIN was designed to test whether starting chemotherapy before surgery helps people with gallbladder or bile duct cancer live longer.",
+    summary: "This randomised phase 3 trial included people whose cancer was found after gallbladder removal and who needed another operation. It also included people with resectable or borderline resectable bile duct cancer. One group would receive three cycles of gemcitabine and cisplatin before surgery and three afterwards. The other would have surgery first, with chemotherapy afterwards at the doctor's discretion. The primary endpoint was overall survival from randomisation. Quality of life was the main secondary endpoint. Others included progression-free survival, removal of the tumour with clear margins, side effects, complications and deaths within 30 and 90 days of surgery.",
     journal: "BMC Cancer", year: 2020, doi: "10.1186/s12885-020-6610-4", pmid: "32059704",
-    authors: "Goetze TO, Bechstein WO, Bankstahl US, et al.", paperType: "methods", participants: 333, changedPractice: false,
-    findings: ["Planned 333 patients; three cycles of gemcitabine-cisplatin before and after radical surgery vs surgery first; primary endpoint overall survival.", "Gallbladder cancer is suspected preoperatively in only about 30 percent of patients (authors' background)."],
-    whatItMeans: "GAIN closed in October 2024 with 68 participants according to ClinicalTrials.gov, one fifth of its target: the clearest example of how hard it is to run a randomised surgical trial in incidental gallbladder cancer, and why OPT-IN's result matters.",
-    caveats: ["Protocol paper; the trial closed far short of its target.", "Mixed population of incidental gallbladder cancer and cholangiocarcinoma."],
-    links: [doi("10.1186/s12885-020-6610-4", "BMC Cancer 2020"), pubmed("32059704"), ct("NCT03673072")],
+    authors: "Goetze TO, Bechstein WO, Bankstahl US, et al.", paperType: "methods", changedPractice: false,
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT03673072", url: ct("NCT03673072").url, statedIn: "abstract", relation: "primary-study" },
+      { registry: "EudraCT", id: "2017-004444-38", statedIn: "abstract", relation: "primary-study" },
+    ],
+    findings: ["The investigators planned to screen 333 people and randomly assign 300 to treatment, split equally between the two groups. They expected to be able to evaluate 272 patients."],
+    whatItMeans: "ClinicalTrials.gov records 68 participants across both cancer types. This protocol gives no results on whether starting chemotherapy before surgery helped.",
+    caveats: ["The abstract says the study would include 333 patients. The sample size calculation identifies 333 as the screening target and 300 as the randomisation target."],
+    links: [doi("10.1186/s12885-020-6610-4", "BMC Cancer 2020"), pubmed("32059704"), ct("NCT03673072"), { label: "Full protocol", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7023745/" }],
     cancers: [GB, "cholangiocarcinoma"], trials: ["gain-igbc"], terms: ["incidental-gallbladder-cancer", "neoadjuvant-adjuvant"], institutions: ["krankenhaus-nordwest"], journals: ["bmc-cancer"], bottlenecks: ["b-trial-enrolment"] }),
 ];
 

@@ -1,0 +1,60 @@
+{
+  "pmid": "27291997",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Doxorubicin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "doxorubicin alone",
+      "evidence": "In the open-label phase 2 portion of the study, patients were randomly assigned in a 1:1 ratio to receive olaratumab plus doxorubicin (as described in the phase 1b portion) or doxorubicin alone (75 mg/m2) on day 1 of each 21-day cycle for up to 8 cycles (Methods section, Supplementary Appendix)."
+    },
+    "Olaratumab plus doxorubicin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "olaratumab plus doxorubicin",
+      "evidence": "In the open-label phase 2 portion of the study, patients were randomly assigned in a 1:1 ratio to receive olaratumab plus doxorubicin (as described in the phase 1b portion) or doxorubicin alone (75 mg/m2) on day 1 of each 21-day cycle for up to 8 cycles (Methods section, Supplementary Appendix)."
+    }
+  },
+  "endpoints": {
+    "An adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any adverse event"
+    },
+    "Nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea"
+    },
+    "Mucositis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "mucositis"
+    },
+    "Vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "vomiting"
+    },
+    "Diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "diarrhoea"
+    },
+    "Febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "An infusion reaction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "infusion-related reaction"
+    },
+    "Cardiac dysfunction including peripheral oedema": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of cardiac dysfunction (consolidated term comprised of peripheral edema, ejection fraction decreased, congestive cardiac failure, hepatojugular reflux, jugular vein distention and left ventricular dysfunction; any grade) was 23% (15 patients) with olaratumab+doxorubicin and 17% (11 patients) with doxorubicin (table 4)."
+    }
+  }
+}

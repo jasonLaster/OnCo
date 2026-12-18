@@ -1,0 +1,64 @@
+{
+  "pmid": "35137228",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Variant fraction": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H3K27M variant allele fraction"
+    },
+    "Baseline minus final variant fraction": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H3K27M variant allele fraction"
+    },
+    "Decrease": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H3K27M variant allele fraction"
+    },
+    "Increase": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H3K27M variant allele fraction"
+    },
+    "tumour size on MRI": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "tumour location": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "cell-free DNA concentration": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Cell-free DNA concentration"
+    },
+    "Progression-free survival": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    }
+  },
+  "endpoints": {
+    "Change in plasma variant fraction and progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Nonrecurrent patients that had a decrease in CSF VAF displayed a longer progression free survival (P = .0042)."
+    },
+    "Change in cerebrospinal fluid variant fraction and progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Nonrecurrent patients that had a decrease in CSF VAF displayed a longer progression free survival (P = .0042)."
+    },
+    "Planned lumbar punctures waived for pressure concerns": {
+      "decision": "none"
+    },
+    "Tumour regression with falling plasma variant fraction": {
+      "decision": "none"
+    },
+    "Progression after a preceding cerebrospinal fluid spike": {
+      "decision": "none"
+    }
+  }
+}

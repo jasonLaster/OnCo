@@ -1,0 +1,106 @@
+{
+  "pmid": "30137606",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Lobar": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Deep": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Methylated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MGMT promoter methylation"
+    },
+    "Unmethylated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MGMT promoter methylation"
+    },
+    "Amplified": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR amplification"
+    },
+    "Non-amplified": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR amplification"
+    }
+  },
+  "endpoints": {
+    "Complications requiring further care within 30 days": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "There were 7 perioperative complications (12%) and 2 mortalities (3.4%)."
+    },
+    "Complications by lesion location": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "There were 7 perioperative complications (12%) and 2 mortalities (3.4%)."
+    },
+    "Cerebral oedema requiring further care within 30 days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "cerebral edema"
+    },
+    "Seizures requiring further care within 30 days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "seizures"
+    },
+    "Hydrocephalus requiring further care within 30 days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hydrocephalus"
+    },
+    "Hyponatraemia requiring further care within 30 days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hyponatremia"
+    },
+    "Infection requiring further care within 30 days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "infection"
+    },
+    "Perioperative deaths": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were 7 perioperative complications (12%) and 2 mortalities (3.4%)."
+    },
+    "Alive at the time of the study": {
+      "decision": "none"
+    },
+    "Mean tumour volume by complication status": {
+      "decision": "none"
+    },
+    "No further treatment due to perioperative death": {
+      "decision": "none"
+    },
+    "Chemoradiation after frontline ablation": {
+      "decision": "none"
+    },
+    "Mean tumour volume treated at the yellow thermal threshold": {
+      "decision": "none"
+    },
+    "at least 90% coverage at the yellow thermal threshold": {
+      "decision": "none"
+    },
+    "total or supratotal ablation at the yellow thermal threshold": {
+      "decision": "none"
+    },
+    "Mean tumour volume treated at the blue thermal threshold": {
+      "decision": "none"
+    },
+    "at least 90% coverage at the blue thermal threshold": {
+      "decision": "none"
+    },
+    "total or supratotal ablation at the blue thermal threshold": {
+      "decision": "none"
+    }
+  }
+}

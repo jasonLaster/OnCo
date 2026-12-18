@@ -1,0 +1,59 @@
+{
+  "pmid": "28882536",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Doxorubicin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "doxorubicin",
+      "evidence": "Between Dec 3, 2010, and Jan 20, 2014, 257 patients were enrolled and randomly assigned to the two treatment groups (129 to doxorubicin and 128 to gemcitabine and docetaxel)."
+    },
+    "Gemcitabine plus docetaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "gemcitabine and docetaxel",
+      "evidence": "Between Dec 3, 2010, and Jan 20, 2014, 257 patients were enrolled and randomly assigned to the two treatment groups (129 to doxorubicin and 128 to gemcitabine and docetaxel)."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or 4 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "fatigue"
+    },
+    "Stopping early for toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "stopping treatment early due to toxicity"
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Grade 3 or 4 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "febrile neutropenia"
+    },
+    "Grade 3 or 4 oral mucositis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "oral mucositis"
+    },
+    "Grade 3 or 4 pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "pain"
+    },
+    "Dose delay": {
+      "decision": "none"
+    },
+    "Partial response by RECIST": {
+      "decision": "none"
+    },
+    "Treatment response by histology": {
+      "decision": "none"
+    }
+  }
+}

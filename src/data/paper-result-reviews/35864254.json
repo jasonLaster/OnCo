@@ -1,0 +1,48 @@
+{
+  "pmid": "35864254",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "IDH1 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH1"
+    },
+    "IDH1 mutant": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH1"
+    },
+    "MGMT protein negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MGMT protein"
+    },
+    "MGMT protein positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MGMT protein"
+    }
+  },
+  "endpoints": {
+    "Best response of partial response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Thus, the best overall response in 2 yr was partial response in one patient and stable disease in 18 patients."
+    },
+    "Grade 3 or higher decrease in lymphocyte count attributed to G47∆": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphocyte count decreased"
+    },
+    "Serious fever attributed to G47∆": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The only serious adverse event attributable to G47∆ was fever (grade 2) in one patient (5.3%) that caused a prolongation of hospitalization."
+    },
+    "Fatal event judged unrelated to G47∆": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Autopsy revealed that the lesion was well controlled and the death ‘not related’ to G47Δ.Table 3Treatment-emergent adverse events attributable to G47Δ"
+    }
+  }
+}

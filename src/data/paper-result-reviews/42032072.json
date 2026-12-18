@@ -1,0 +1,88 @@
+{
+  "pmid": "42032072",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Dasatinib with radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "dasatinib",
+      "evidence": "Treatment allocation was performed by randomization in 233 patients, designed so that a drug could not be allocated if the corresponding biomarker was absent: 36 received erlotinib, 102 received dasatinib and 95 received everolimus."
+    },
+    "Erlotinib with radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "erlotinib",
+      "evidence": "Treatment allocation was performed by randomization in 233 patients, designed so that a drug could not be allocated if the corresponding biomarker was absent: 36 received erlotinib, 102 received dasatinib and 95 received everolimus."
+    },
+    "Everolimus with radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "everolimus",
+      "evidence": "Treatment allocation was performed by randomization in 233 patients, designed so that a drug could not be allocated if the corresponding biomarker was absent: 36 received erlotinib, 102 received dasatinib and 95 received everolimus."
+    },
+    "TP53 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "TP53 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "H3.3K27M": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Histone H3 K27M"
+    },
+    "H3 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Histone H3 K27M"
+    },
+    "H3.1K27M": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Histone H3 K27M"
+    }
+  },
+  "endpoints": {
+    "Best radiological response showing improvement": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Radiologic improvement as reported by the treating physician during first-line treatment was observed in 121 patients (54%), whereas the disease remained stable as best response in 70 patients (31%) or progressed in 32 patients (14%) with no difference among treatment arms (χ2 test, P = 0.402)."
+    },
+    "Best radiological response showing stable disease": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Radiologic improvement as reported by the treating physician during first-line treatment was observed in 121 patients (54%), whereas the disease remained stable as best response in 70 patients (31%) or progressed in 32 patients (14%) with no difference among treatment arms (χ2 test, P = 0.402)."
+    },
+    "Best radiological response showing progression": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Radiologic improvement as reported by the treating physician during first-line treatment was observed in 121 patients (54%), whereas the disease remained stable as best response in 70 patients (31%) or progressed in 32 patients (14%) with no difference among treatment arms (χ2 test, P = 0.402)."
+    },
+    "Neurological worsening after biopsy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the 157 biopsy procedures that were randomly centrally reviewed, 38 patients experienced neurological worsening, of which 27 occurred within 48 hours of the biopsy and were, therefore, considered related to the procedure."
+    },
+    "Neurological worsening within 48 hours after biopsy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the 157 biopsy procedures that were randomly centrally reviewed, 38 patients experienced neurological worsening, of which 27 occurred within 48 hours of the biopsy and were, therefore, considered related to the procedure."
+    },
+    "Clinical status improved": {
+      "decision": "none"
+    },
+    "Clinical status remained stable": {
+      "decision": "none"
+    },
+    "Clinical status deteriorated": {
+      "decision": "none"
+    },
+    "Response to everolimus by PI3K/AKT/MTOR signature expression": {
+      "decision": "none"
+    }
+  }
+}

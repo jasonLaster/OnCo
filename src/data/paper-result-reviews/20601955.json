@@ -1,0 +1,23 @@
+{
+  "pmid": "20601955",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "PIK3CA mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA"
+    },
+    "Wild-type PIK3CA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA"
+    }
+  },
+  "endpoints": {
+    "Disease-specific survival by PIK3CA status": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "MRC patients whose tumors harbored mutations in PIK3CA had a shorter duration of disease–specific survival than did those with wildtype PIK3CA (p=0.036, log-rank test)."
+    }
+  }
+}

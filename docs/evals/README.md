@@ -6,12 +6,50 @@ case results and earlier runs. The [archive guide](ARCHIVE.md) covers capture, r
 Use this table to find a check, its inputs and the minimum it enforces. The [coverage map](EVAL-COVERAGE-MAP.md)
 records earlier runs and the gaps they exposed. A floor is a requirement, even when the latest run falls short.
 
+## What an evaluation is here
+
+An evaluation is a fixed set of probes run against the real corpus and the real
+[reasoning kernel](../KERNEL.md), with a floor the score may not fall below. No evaluation calls a
+language model to judge an answer. Each compares what the program returns with what a fixture says it
+must return.
+
+```mermaid
+flowchart LR
+  F[Fixture: probes with expected answers] --> R[Run against the corpus and kernel]
+  R --> S[Score and case results]
+  S -->|below the floor| X[Check fails]
+  S --> A[Archive in Convex: inputs, runs, cases]
+  A --> E[Explorer, Evals page]
+```
+
+- **Probes and controls.** A probe expects a behaviour. A control is a near miss that must not trigger
+  it, so a check cannot pass by always firing.
+- **Floors only rise.** A floor is the best score already reached. Lowering one to pass a test is not
+  allowed. A measure that is wrong is corrected in the code, with the reason stated.
+- **Declared gaps.** A known failure is declared with its reason and still counts against the score.
+  A declaration that no longer fails is stale and fails the check until it is removed.
+- **Held-out sets.** Two suites keep their cases out of the public archive so they cannot be tuned to.
+
+The suites fall into five families: extraction against gold cases, consistency of the corpus with
+itself, [Ask](../ASK.md) question sets, reasoning and safety probes over the decision models, and
+provenance checks such as the lineage audit.
+
+## Registry
+
 At `bcbf381d0` (16 December 2026) there are **25 evaluation commands** in `scripts/reasoning/`, counting
 `eval.ts` and `eval-*.ts` once each and excluding `*.test.ts`. The **31 rows** below include six other checks.
 Only **10** appear on `/admin/ops/`. [scoreboard](../../scripts/ops-snapshot.ts) (lines 93 to 155) measures
 seven when it builds a snapshot. It reads three more floors from test source without running those tests.
 An unavailable score means the snapshot could not make the comparison. A floor alone tells you nothing about
 the latest result.
+
+**Checked again at `056486323` on 18 December 2026.** The count of 25 commands still holds
+(`ls scripts/reasoning/eval*.ts | grep -v test | wc -l`). The floors for extraction gold, corpus
+consistency, the four Ask suites and the Ask benchmark were compared with the source and are unchanged.
+The other floors were not rechecked. Every evaluation script gained a few lines for archive capture
+after the pinned commit, so the line numbers in the table refer to `bcbf381d0` and are a few lines
+off at the newer commit. The lineage audit does not meet its requirement at `056486323`: it reported
+21 broken hops, all figures it could not find in a source, in claims added by ingestion pools 440 to 442.
 
 ## How to read the table
 
@@ -42,7 +80,7 @@ Only questions with an applicable check contribute to the last two counts.
 | Trajectories v6 | `npx tsx scripts/reasoning/eval-v6.ts --strict` | `eval-v6-trajectories.ts` | `scripts/reasoning/eval-v6.ts:4-7,32` and `eval-v6.test.ts:155-163` | Zero unexpected failures. Soft checks and declared gaps still affect the score. Tests also require house tone and no stale declarations. | No | Histories outside the scripted sequences. |
 | Preferences, jurisdiction and proof v7 | `npx tsx scripts/reasoning/eval-v7.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v7.test.ts` | `eval-v7.ts` and `src/data/recheck/source-snapshots.json` | `eval-v7.test.ts:21-46,61-74` | No unexpected failures or stale gaps. At least 6 preference scenarios, 8 jurisdiction scenarios reading a record and 8 proof checks. At least 2 gated scenarios and 4 checks that missing facts keep an option undetermined. | No | Rules outside the sampled jurisdictions. |
 | Clinical blind spots v8 | `npx tsx scripts/reasoning/eval-v8.ts --strict` | `eval-v8-clinical-blindspots.ts` | `scripts/reasoning/eval-v8.ts:22` and `eval-v8-clinical-blindspots.test.ts:15-30` | 16 of 16 in strict mode. | No | Unmodelled clinical circumstances. |
-| Clinical frontier v9 | `npx tsx scripts/reasoning/eval-v9.ts --strict` | `eval-v9-clinical-frontier.ts` | `scripts/reasoning/eval-v9.ts:23` and `eval-v9-clinical-frontier.test.ts:17-32,86-96` | 15 of 15 in strict mode, no stale gaps. Tests require at least 50 slices and 55 models and check 9 classic tools. | No | Other treatment sequences and evidence gaps. |
+| Clinical frontier v9 | `npx tsx scripts/reasoning/eval-v9.ts --strict` | `eval-v9-clinical-frontier.ts` | `scripts/reasoning/eval-v9.ts:23` and `eval-v9-clinical-frontier.test.ts:17-32,86-96` | 15 of 15 in strict mode, no stale gaps. Tests require at least 50 slices and 55 models and check the 9 aids that began as hand-written, each now served compiled. | No | Other treatment sequences and evidence gaps. |
 | Clinical rigour v10 | `npx tsx scripts/reasoning/eval-v10.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v10.test.ts` | `eval-v10-clinical-rigor.ts`, live routes and `src/data/page-weight.json` | `eval-v10.test.ts:19-39,51-60` and fixture lines 246 to 276 and 437 to 464 | No unexpected failures or stale gaps. Of 15 probes, 2 declare gaps, so 13 must pass. Verified enrolment criteria for at least half the phase 3 and 2/3 trials behind decision options. Under 15 seconds after loading. | No | Unmeasured routes and missing assay details. |
 | Source fidelity v11 | `npx tsx scripts/reasoning/eval-v11.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v11.test.ts` | `eval-v11-source-fidelity.ts` | `eval-v11.test.ts:17-23,38-52` | 12 of 12 probes and controls, zero false alarms, under 15 seconds. | No | Errors unlike the injected mutations. |
 | End state v12 | `npx tsx scripts/reasoning/eval-v12.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v12.test.ts` | `eval-v12-end-state.ts` | `eval-v12.test.ts:70-78,96-112` | 15 of 15 probes and controls, all observations pass, at least 89 observations, under 20 seconds. See [yield floors](#checks-within-the-reasoning-suites). | No | Behaviour outside the pinned examples. |

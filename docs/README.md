@@ -12,7 +12,7 @@ Master index of OnCo's product, technical, editorial and historical documentatio
 | Document | Covers |
 | --- | --- |
 | [Product overview](PRODUCT.md) | Who OnCo serves, the two surfaces, Ask OnCo and decision-aid guarantees, governance and licences |
-| [Explorer guide](EXPLORER-GUIDE.md) | Reader guide to the six views and Revision History drawer of the standalone Convex Explorer |
+| [Explorer guide](EXPLORER-GUIDE.md) | Reader guide to the pages and Revision History drawer of the standalone Convex Explorer |
 | [Releases](PRODUCT-APPROVAL.md) | Automated checks, data-only jobs, optional proposals and live verification |
 | [Operations dashboard](ops/README.md) | What `/admin/ops/` shows, where each panel's figures come from and what the privacy filter removes |
 | [Decisions](DECISIONS.md) | Taken and open owner decisions, with dates and links to their in-repo sources |
@@ -32,13 +32,16 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 
 | Document | Covers |
 | --- | --- |
-| [System architecture](ARCHITECTURE.md) | Default and opt-in build paths, browser data sources and dated scale table |
-| [The argument graph](REASONING.md) | Results, cohorts, bindings, claims, defeaters, decision models and gates |
+| [System architecture](ARCHITECTURE.md) | Start here. Map of the parts, build paths, browser data sources and the measured scale table with its commands |
+| [The argument graph](REASONING.md) | The records: results, cohorts, bindings, claims, typed assumptions, defeaters, decision models and gates |
+| [The reasoning kernel](KERNEL.md) | The program that reads the graph: gaps, doubts, certainty grades, eligibility, option comparison, safety gates and projection |
+| [The decision compiler](COMPILER.md) | How decision aids are compiled from decision models, what fails a compile, what the browser receives, and compiled safety rules |
+| [Ingestion](INGESTION.md) | Pools, the ledger, verification against the source text, the archive and the yield audit |
 | [Convex overview](convex/README.md) | What reads Convex and what the experiments established |
 | [Cutover to Convex](convex/CUTOVER.md) | Current editing procedure, measured results, outstanding work and owner decisions |
 | [Convex storage](convex/STORAGE.md) | Tables, indexes, editions, changesets and scopes |
 | [Convex operations](convex/OPERATIONS.md) | Deployments, tokens and Bun commands for sync, editions and verification |
-| [Convex Explorer architecture](convex/EXPLORER.md) | Explorer read model, seven public queries, limits and isolation test |
+| [Convex Explorer architecture](convex/EXPLORER.md) | Explorer read model, its twenty public queries and actions, limits and isolation test |
 
 ### Ask, evaluations and testing
 

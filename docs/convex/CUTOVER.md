@@ -1,7 +1,9 @@
 # Cutover to Convex: status
 
-Checked at `8b7cedb4f` on 16 December 2026. The owner decided on 16 December 2026 that Convex is the
-source of truth for all content and that the Convex tooling moves to Bun and TypeScript.
+First checked at `8b7cedb4f` on 16 December 2026. On 18 December 2026 at `056486323` the pin, the
+loader default, the ledger default and the hosted deployment were checked again. The owner decided on
+16 December 2026 that Convex is the source of truth for all content and that the Convex tooling moves
+to Bun and TypeScript.
 
 **The switchover is not finished.** [Edit records in Git](#until-the-switchover-where-a-record-is-edited)
 for the public build. Reading a Convex edition is opt-in. The ingestion ledger has a separate switch.
@@ -15,6 +17,7 @@ for the public build. Reading a Convex edition is opt-in. The ingestion ledger h
 | An edition fixes the revisions at a sequence. Publishing it moves a pointer inside Convex. | [Edition queries and mutations](../../packages/convex-mirror/convex/editions.js) record the manifest and content hashes in `dataEditions`. |
 | Git pins the build input independently of that pointer. | [convex-edition.lock.json](../../convex-edition.lock.json) records `format`, `seq`, `manifestSha256`, `contentSha256`, `rows`, `bytes`, `kinds`, `sourceCommit`, `cutAt` and `artifacts`. It contains neither a deployment address nor the records. |
 | With `ONCO_CONTENT_SOURCE=convex-edition`, the loader checks the local manifest and three files. Otherwise the default is `git`. | [Loader](../../src/lib/convex-edition.ts) and [failure tests](../../src/lib/convex-edition.test.ts). The [catalogue](../../src/lib/graph.ts), [paper results](../../src/data/paper-results.ts) and [reasoning registry](../../src/data/reasoning/index.ts) use this switch. |
+| A hosted deployment serves the Explorer at `onco.jlast.io`. | Read on 18 December 2026: the page's build id is an ancestor of `056486323`, and `explorer:overview` reported published edition 23, synced from commit `6d316a602`, with 23 editions recorded. See [what is live](../ARCHITECTURE.md#what-is-live). |
 
 The [ledger coordinator](../../scripts/reasoning/ingestion-ledger.ts) still defaults to
 `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`). The ledger and operations telemetry
@@ -28,7 +31,7 @@ content edition or rewrite the public leaderboard.
 
 | Step | What it waits for | Who can do it |
 | --- | --- | --- |
-| Provision a hosted deployment | Decisions on the account, keys, storage rights and region | Owner and designated administrator |
+| Pin a hosted edition in Git | The [pin](../../convex-edition.lock.json) still names sequence 2 from a disposable local deployment. No build has read an edition from the hosted deployment. | Build maintainer |
 | Verify an independent backup | An agreed second store and a checked copy of the edition and blobs | Designated storage operator |
 | Run a hosted restore drill | A hosted recovery target and verification against the backup | Designated recovery operator |
 | Run all gates and the complete static export on Modal | A materialised pin on the build machine and results from the [test and build chain](../TESTING.md) in edition mode | Build maintainer |
@@ -58,9 +61,9 @@ after three integrations. The fourth integration and U3 add the following eviden
 | Did any gate pass from an edition? | **Shown** for validation and the selected tests in U3. **Not shown** for the whole release chain. |
 | Did the edition match Git as assembled? | **Shown** for the U3 entity comparison and eight fingerprints. **Not shown** across all [14 earlier comparisons](SHADOW-RUNBOOK.md#fingerprints-and-parity), which used normalised Git for their baseline. |
 | Did a real wave change or retire a record? | **Shown** for changes. [Waves 63 to 72](SHADOW-RUNBOOK.md#what-changed) changed six paper result bodies. **Not shown** for retirements. |
-| Did a deployment persist across waves? | **Not shown.** The [fourth integration](SHADOW-RUNBOOK.md#integration-4-wave-63-to-wave-72) started from an empty store. U3 also used a disposable deployment. |
+| Did a deployment persist across waves? | **Not shown** in the experiments. The [fourth integration](SHADOW-RUNBOOK.md#integration-4-wave-63-to-wave-72) started from an empty store. U3 also used a disposable deployment. The hosted deployment listed 23 editions on 18 December 2026. Which waves they span was not checked. |
 | Did an edition include anything beyond the ten evidence kinds? | **Shown** for catalogue entities in the [U3 pin](../../convex-edition.lock.json). It lists no full-text digests or source code. |
-| Did any hosted deployment or recovery pass? | **Not shown.** The [Phase 3B restore](PHASE-3B.md#2-the-recovery-drill) and U3 measurements were local. |
+| Did any hosted deployment or recovery pass? | **Shown in part.** A hosted deployment serves the Explorer and reported published edition 23 on 18 December 2026. **Not shown** for recovery, backup or a build from a hosted edition. The [Phase 3B restore](PHASE-3B.md#2-the-recovery-drill) and U3 measurements were local. |
 
 ## Until the switchover: where a record is edited
 

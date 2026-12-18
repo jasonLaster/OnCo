@@ -104,11 +104,44 @@ have their own revision history in `heads` and `revisions`.
 | `explorerEntities` | Entity payload without `reportedResults`, with lookup fields, search text, flags, counts and a digest. | `by_entity_id(entityId)`, `by_kind_name(kind, name)`, `by_kind_results(kind, resultCount)`, `by_kind_conflicts(kind, conflictCount)`, `by_pmid(pmid)`, `by_nct(nctId)`, `search_entities(searchText)` filtered by `kind`, `hasFullText` |
 | `explorerEdges` | Neighbour shown from an entity, with direction, relation and display text. | `by_from(fromId, toKind, toName)`, `by_from_only(fromId)` |
 | `explorerEvidenceIndex` | Search text, kind, key, revision and conflict flag for a result, slice, claim, defeater, cohort or decision model. | `by_kind_key(kind, key)`, `by_kind_group(kind, group)`, `by_conflict(hasConflict, kind, group)`, `search_evidence(searchText)` filtered by `kind`, `group`, `hasConflict` |
+| `explorerClaims` | One row per claim: statement, kind, cancer and other facets, open defeaters, premises, the decision models that cite it and a priority score. | `by_claim_key(claimKey)`, `by_claim_id(claimId)`, a family of indexes ordered by `priorityScore` or `paperYearSort` under cancer, slice, signal, claim kind and endpoint, and a search index on `searchText`. See the schema for the full list. |
+| `explorerArticles` | A cached article for the reading pane: identifiers, source kind, parsed payload and optional stored PDF and XML with their SHA-256. | `by_key(key)`, `by_pmcid(pmcid)` |
 | `explorerStats` | Sync commit and time, optional edition identifiers, totals including optional `totalOpenDefeaters`, counts by kind and slice summaries. | `by_key(key)` |
 
 `explorer:overview` reads the `latest` stats row. A missing `totalOpenDefeaters` comes back as `null`.
 The sync counts defeaters whose status is `open` across the registered slices before any display limit.
 See the [dated counts](../ARCHITECTURE.md#measured-scale).
+
+## Ingest queue
+
+[ingestSchema.js](../../packages/convex-mirror/convex/ingestSchema.js) holds every public article the
+corpus knows about and where it stands. Rows carry public bibliographic identifiers and counts only,
+never a local file name, a path or a note. [ingest-queue-sync.ts](../../packages/convex-mirror/src/ingest-queue-sync.ts)
+fills it. The public queries `ingestQueue:summary` and `ingestQueue:list` read it.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `ingestQueue` | One article: identifiers, title, source bucket, priority, status, whether full text and a PDF are available, the wave and pool that took it, and result and claim counts. | `by_key(key)`, `by_pmid(pmid)`, `by_priority(priority)`, `by_status_priority(status, priority)`, `by_bucket_priority(sourceBucket, priority)`, `search_text(searchText)` filtered by `status`, `sourceBucket`, `hasFullText` |
+| `ingestQueueMeta` | One row of precomputed counts by status and bucket, so the Explorer never counts the queue. | `by_key(key)` |
+
+## Evaluation archive
+
+[evalSchema.js](../../packages/convex-mirror/convex/evalSchema.js) stores the
+[evaluation archive](../evals/ARCHIVE.md). Six public queries in
+[evals.js](../../packages/convex-mirror/convex/evals.js) read it. Two suites that hold out their cases
+return no case rows.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `evalSuites` | A suite's definition, counts and most recent runs. | `by_suite_id(id)` |
+| `evalInputs` | The registered inputs of a suite version. | `by_version(suite, version)` |
+| `evalRuns` | One run: source, time, metrics, gate and checksum. | `by_key(key)`, `by_time(at)`, `by_suite(suite, at)`, `by_source(source, at)`, `by_suite_source(suite, source, at)` |
+| `evalCases` | A page of case rows for a run. | `by_run(key, page)` |
+| `evalTestRuns` | The outcome of one test file check. | The same five indexes as `evalRuns` |
+| `evalSourceRevisions` | The source revision of a suite at a commit. | `by_commit(suite, commit)` |
+| `evalPublishedSources` | The source revision behind a published run. | `by_key(key)` |
+| `evalArtifacts` | Presence and page count of a stored artefact, by hash. | `by_hash(hash)` |
+| `evalChunks` | One page of an artefact's body. | `by_page(hash, page)` |
 
 ## Object mirror
 
@@ -157,6 +190,8 @@ supplies the privacy patterns and allowed categories.
 | `opsModalBilling` | Billed amount for an app and resource on a day. | `identity(day, app, resource)` |
 | `opsTokenUsage` | Requests, tokens and result counts attributed to a revision. | `identity(revision)` |
 | `opsDaily` | Daily compute, billing, interruption and token aggregates. | `day(day)` |
+| `opsHourly` | The same measures rolled up by hour. | `start(start)` |
+| `opsPacificDaily` | The same measures rolled up by Pacific-time day. | `start(start)` |
 
 ## Research journals and public board
 
@@ -181,7 +216,8 @@ has no public reader. The Explorer receives the reviewed forecasts inside the re
 
 [http.js](../../packages/convex-mirror/convex/http.js) routes named operations. The authenticated
 `/mirror` route covers the object mirror, ledger, operations and Explorer maintenance. Public Explorer
-queries and `ops:dashboard` are separate from those writes.
+queries, the ingest queue, research board and evaluation queries, the two public actions and
+`ops:dashboard` are separate from those writes.
 
 For `/evidence`, [evidenceHttp.js](../../packages/convex-mirror/convex/evidenceHttp.js) checks
 [the scope map](../../packages/convex-mirror/convex/lib/auth.js#L11) before dispatch. A caller can hold

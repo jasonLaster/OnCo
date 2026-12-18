@@ -172,10 +172,10 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
   const resectable: Situation = { ...resect, phase: ["neoadjuvant"], lungStage: ["II", "IIIA", "IIIB"] };
   add("p174-kn671-histology", "event-free-survival", "subgroup",
     "In KEYNOTE-671, the authors described a similar event-free survival benefit from perioperative pembrolizumab in squamous and nonsquamous lung cancer.",
-    "The report gives no interaction test here. A similar pattern cannot rule out differences between groups.", { ...exploratory, ...immature }, { population: resectable });
+    "The report gives no interaction test here. A similar pattern cannot rule out differences between groups.", immature, { population: resectable });
   add("p174-kn671-pdl1", "event-free-survival", "subgroup",
     "In KEYNOTE-671, the authors described a larger relative event-free survival benefit from perioperative pembrolizumab at higher PD-L1 levels.",
-    "The estimates overlap. Without a formal interaction test the pattern cannot establish that PD-L1 predicts benefit.", { ...exploratory, ...immature },
+    "The estimates overlap. Without a formal interaction test the pattern cannot establish that PD-L1 predicts benefit.", immature,
     { population: resectable, assay: "PD-L1 IHC 22C3 pharmDx (TPS)" });
   add("keynote671-immune-ae", "adverse-event", "rate",
     "Severe potentially immune-mediated events or infusion reactions were more frequent with perioperative pembrolizumab than with placebo.",

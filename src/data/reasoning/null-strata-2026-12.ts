@@ -263,6 +263,10 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   // rcc-treatment
+  ["p168-9er-pfs-hr-claim", "p168-9er-pfs-hr", [
+    stratum("cm9er-pfs-hr-fav-2024", "IMDC favourable risk, an additional subgroup analysis", { timeOrigin, subgroup },
+      "The subgroup report follows the same trial for longer."),
+  ]],
   ["p22-gu-cm-pfs-hr-claim", "p22-gu-cm-pfs-hr", [
     stratum("cm9er-pfs-hr-fav-2024", "IMDC favourable risk, an additional subgroup analysis", { subgroup }),
   ]],
@@ -306,6 +310,10 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   // gastric-gej-treatment
+  ["gge-k811-pfs", "gge-k811-pfs", [
+    stratum("p473-gas-low", "PD-L1 combined positive score below 1", { analysis: exploratory, immature },
+      "The subgroup estimate comes from the second interim analysis. The overall estimate includes later follow-up."),
+  ]],
   ["gge-toga-os", "gge-toga-os", [
     stratum("p43-toga-low-os-hr", "Lower HER2 expression (IHC 0/FISH-positive or IHC 1+/FISH-positive)", { subgroup, analysis: postHoc }),
   ]],

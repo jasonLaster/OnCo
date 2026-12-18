@@ -428,6 +428,16 @@ npx tsx $L merge --pool <pool> --commit <integration sha> --dropped <pmid,...> -
 npx tsx $L report --wave <id>
 ```
 
+Brief pools only with the text `plan` prints, and record and merge every pool before the wave's integration suite
+runs. `scripts/reasoning/ingestion-ledger.test.ts` fails when a pool registered in
+`src/data/reasoning/ingestion-pools.ts` has no assign, run or merge event, and `report` names those pools. Waves 75 to
+77 (pools 433 to 441) were briefed by hand through `delegate_task` and merged without the ledger, and nothing failed.
+If a wave has already merged without its events, rebuild them through the same commands with `--reconstructed --at
+<original time>`. Take each time from a primary source: the delegation, the worker commit or the merge commit. Run
+`plan` once per pool with `--pmids` and `--base`, and use `disposition --reason failed --branch --worktree` for an
+attempt that produced no commit. These events carry `reconstructed` with the date they were rebuilt. They have no
+`sources` or `briefHash`, so they get no verified-result credit.
+
 The helper accepts `--known-json scripts/known.json` for previously recorded counts or failure IDs on that
 base, for example `{"lint":0,"lineage":["example-id"]}`. Supply only public findings. Omitted checks are unknown.
 The planner checks the snapshot’s base SHA before assigning papers and includes its path in each brief.

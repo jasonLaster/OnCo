@@ -441,6 +441,12 @@
    },
    "context": {
     "text": "Among 146 patients (median age: 68 years; median [range] prior LoT: 4 [3-23]), median follow-up was 13 months (range: 1-48)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 13,
+    "unit": "months",
+    "method": "not-stated"
    }
   },
   {
@@ -735,7 +741,7 @@
   },
   {
    "id": "p469-tb-teae-g3",
-   "cohort": "p469-tb-t-dm1",
+   "cohort": "p469-tb-t-dm1-safety",
    "endpoint": "Grade 3 or higher treatment-emergent adverse events",
    "endpointType": "safety",
    "population": "Adults with HER2-positive unresectable or metastatic breast cancer who had received prior trastuzumab and a taxane, randomised 1:1 to trastuzumab botidotin or trastuzumab emtansine (n=365)",
@@ -770,7 +776,7 @@
  "42636833": [
   {
    "id": "p469-harmoni-pfs-hr",
-   "cohort": "p469-harmoni",
+   "cohort": "p469-harmoni-pfs",
    "endpoint": "Progression-free survival by blinded independent radiology review committee",
    "endpointType": "clinical",
    "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
@@ -815,7 +821,7 @@
   },
   {
    "id": "p469-harmoni-pfs-medians",
-   "cohort": "p469-harmoni",
+   "cohort": "p469-harmoni-pfs",
    "endpoint": "Progression-free survival by blinded independent radiology review committee",
    "endpointType": "clinical",
    "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
@@ -959,11 +965,12 @@
    },
    "context": {
     "text": "At a median follow-up of 29·7 months (95% CI 27·7-31·0), 262 deaths occurred in 438 patients (122 in the ivonescimab plus chemotherapy group and 140 in the placebo plus chemotherapy group)."
-   }
+   },
+   "nAnalysed": 438
   },
   {
    "id": "p469-harmoni-neutrophil-g34",
-   "cohort": "p469-harmoni",
+   "cohort": "p469-harmoni-safety",
    "endpoint": "Grade 3 or 4 decreased neutrophil count, treatment-related",
    "endpointType": "safety",
    "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
@@ -996,7 +1003,7 @@
   },
   {
    "id": "p469-harmoni-wbc-g34",
-   "cohort": "p469-harmoni",
+   "cohort": "p469-harmoni-safety",
    "endpoint": "Grade 3 or 4 decreased white blood cell count, treatment-related",
    "endpointType": "safety",
    "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
@@ -1029,7 +1036,7 @@
   },
   {
    "id": "p469-harmoni-platelet-g34",
-   "cohort": "p469-harmoni",
+   "cohort": "p469-harmoni-safety",
    "endpoint": "Grade 3 or 4 decreased platelet count, treatment-related",
    "endpointType": "safety",
    "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
@@ -1062,7 +1069,7 @@
   },
   {
    "id": "p469-harmoni-anaemia-g34",
-   "cohort": "p469-harmoni",
+   "cohort": "p469-harmoni-safety",
    "endpoint": "Grade 3 or 4 anaemia, treatment-related",
    "endpointType": "safety",
    "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
@@ -1095,7 +1102,7 @@
   },
   {
    "id": "p469-harmoni-serious-trae",
-   "cohort": "p469-harmoni",
+   "cohort": "p469-harmoni-safety",
    "endpoint": "Serious treatment-related adverse events",
    "endpointType": "safety",
    "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
@@ -1118,6 +1125,30 @@
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
     "text": "Serious treatment-related adverse events occurred in 61 (28%) patients in the ivonescimab plus chemotherapy group and 33 (15%) patients in the placebo plus chemotherapy group."
+   }
+  },
+  {
+   "id": "p469-harmoni-deaths",
+   "cohort": "p469-harmoni-safety",
+   "endpoint": "Deaths attributed to treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "HARMONi, advanced EGFR-mutated non-squamous non-small-cell lung cancer after progression on a third-generation EGFR TKI, ivonescimab plus chemotherapy versus placebo plus chemotherapy (219 per group)",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "events": 4
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "events": 5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42636833/",
+    "text": "Treatment-related adverse events led to death in four patients (disease progression, multiple organ dysfunction syndrome, and hepatic failure, each in one patient; gastrointestinal haemorrhage and pulmonary embolism in one patient) in the ivonescimab plus chemotherapy group and five patients (pneumonitis, myocardial infarction, cerebrovascular accident, cognitive disorder, and embolic stroke, each in one patient) in the placebo plus chemotherapy group."
    }
   }
  ],
@@ -1206,6 +1237,56 @@
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
     "text": "At a later ad hoc analysis, cORR-ICR was 61% (95%CI 47-74), disease control rate 87% (95%CI 75-95)."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-ttr",
+   "cohort": "p469-ocean2",
+   "endpoint": "Time to response",
+   "endpointType": "clinical",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "median": 1.8
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "Medians (95%CI) were, time-to-response 1.8 months, duration of response 17.5 months, progression-free survival 13.8 months (7.5-not estimable), overall survival 27.9 months (14.7-30.0)."
+   },
+   "context": {
+    "text": "In total, 63 participants were enrolled."
+   }
+  },
+  {
+   "id": "p469-ocean2-dor",
+   "cohort": "p469-ocean2",
+   "endpoint": "Duration of response",
+   "endpointType": "clinical",
+   "population": "OCEAN II, Chinese participants with BRAF V600E-mutated metastatic non-small cell lung cancer given encorafenib plus binimetinib (63 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Encorafenib plus binimetinib",
+     "median": 17.5
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42612509/",
+    "text": "Medians (95%CI) were, time-to-response 1.8 months, duration of response 17.5 months, progression-free survival 13.8 months (7.5-not estimable), overall survival 27.9 months (14.7-30.0)."
    },
    "context": {
     "text": "In total, 63 participants were enrolled."
@@ -1328,7 +1409,7 @@
  "42587052": [
   {
    "id": "p469-ivo-tnbc-orr",
-   "cohort": "p469-ivo-tnbc",
+   "cohort": "p469-ivo-tnbc-efficacy",
    "endpoint": "Objective response rate per RECIST v.1.1, investigator-assessed",
    "endpointType": "clinical",
    "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
@@ -1357,7 +1438,7 @@
   },
   {
    "id": "p469-ivo-tnbc-cr",
-   "cohort": "p469-ivo-tnbc",
+   "cohort": "p469-ivo-tnbc-efficacy",
    "endpoint": "Complete response",
    "endpointType": "clinical",
    "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
@@ -1381,7 +1462,7 @@
   },
   {
    "id": "p469-ivo-tnbc-pr",
-   "cohort": "p469-ivo-tnbc",
+   "cohort": "p469-ivo-tnbc-efficacy",
    "endpoint": "Partial response",
    "endpointType": "clinical",
    "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
@@ -1401,6 +1482,33 @@
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
     "text": "Of the 35 patients evaluable for treatment efficacy, the objective response rate was 80.0% (95% confidence interval: 63.1-91.6), including 2 (5.7%) complete responses and 26 (74.3%) partial responses."
+   }
+  },
+  {
+   "id": "p469-ivo-tnbc-trae",
+   "cohort": "p469-ivo-tnbc",
+   "endpoint": "Treatment-related adverse events, any grade",
+   "endpointType": "safety",
+   "population": "Female patients with previously untreated locally advanced unresectable or metastatic triple-negative breast cancer given ivonescimab plus paclitaxel or nab-paclitaxel in a single-arm phase 2 trial (36 enrolled)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Ivonescimab plus chemotherapy",
+     "numerator": 36,
+     "denominator": 36,
+     "percent": 100.0
+    }
+   ],
+   "assessment": "Treatment-related adverse events, window not stated in the abstract",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42587052/",
+    "text": "Treatment-related adverse events occurred in 36 (100.0%) patients."
+   },
+   "context": {
+    "text": "A total of 36 patients were enrolled."
    }
   },
   {
@@ -1492,7 +1600,7 @@
  "42586872": [
   {
    "id": "p469-aranote-rpfs-high-volume",
-   "cohort": "p469-aranote",
+   "cohort": "aranote-primary-rpfs-cohort",
    "endpoint": "Radiologic progression-free survival, high-volume disease (CHAARTED criteria)",
    "endpointType": "clinical",
    "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, high-volume disease (CHAARTED criteria)",
@@ -1507,7 +1615,7 @@
    "subgroup": {
     "definition": "high-volume disease (CHAARTED criteria)",
     "basis": "measured-characteristic",
-    "containedIn": "p469-aranote"
+    "containedIn": "aranote-primary-rpfs-cohort"
    },
    "source": {
     "section": "abstract",
@@ -1526,7 +1634,7 @@
   },
   {
    "id": "p469-aranote-rpfs-low-volume",
-   "cohort": "p469-aranote",
+   "cohort": "aranote-primary-rpfs-cohort",
    "endpoint": "Radiologic progression-free survival, low-volume disease (CHAARTED criteria)",
    "endpointType": "clinical",
    "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, low-volume disease (CHAARTED criteria)",
@@ -1541,7 +1649,7 @@
    "subgroup": {
     "definition": "low-volume disease (CHAARTED criteria)",
     "basis": "measured-characteristic",
-    "containedIn": "p469-aranote"
+    "containedIn": "aranote-primary-rpfs-cohort"
    },
    "source": {
     "section": "abstract",
@@ -1560,7 +1668,7 @@
   },
   {
    "id": "p469-aranote-rpfs-high-risk",
-   "cohort": "p469-aranote",
+   "cohort": "aranote-primary-rpfs-cohort",
    "endpoint": "Radiologic progression-free survival, high-risk disease (LATITUDE criteria)",
    "endpointType": "clinical",
    "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, high-risk disease (LATITUDE criteria)",
@@ -1575,7 +1683,7 @@
    "subgroup": {
     "definition": "high-risk disease (LATITUDE criteria)",
     "basis": "measured-characteristic",
-    "containedIn": "p469-aranote"
+    "containedIn": "aranote-primary-rpfs-cohort"
    },
    "source": {
     "section": "abstract",
@@ -1594,7 +1702,7 @@
   },
   {
    "id": "p469-aranote-rpfs-low-risk",
-   "cohort": "p469-aranote",
+   "cohort": "aranote-primary-rpfs-cohort",
    "endpoint": "Radiologic progression-free survival, low-risk disease (LATITUDE criteria)",
    "endpointType": "clinical",
    "population": "ARANOTE post hoc analysis, metastatic hormone-sensitive prostate cancer, low-risk disease (LATITUDE criteria)",
@@ -1609,7 +1717,7 @@
    "subgroup": {
     "definition": "low-risk disease (LATITUDE criteria)",
     "basis": "measured-characteristic",
-    "containedIn": "p469-aranote"
+    "containedIn": "aranote-primary-rpfs-cohort"
    },
    "source": {
     "section": "abstract",
@@ -1846,7 +1954,7 @@
   },
   {
    "id": "p469-ls011-teae-g3",
-   "cohort": "p469-litespark011",
+   "cohort": "p469-litespark011-safety",
    "endpoint": "Grade 3 or worse treatment-emergent adverse events",
    "endpointType": "safety",
    "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
@@ -1878,7 +1986,7 @@
   },
   {
    "id": "p469-ls011-hypertension-g3",
-   "cohort": "p469-litespark011",
+   "cohort": "p469-litespark011-safety",
    "endpoint": "Grade 3 or worse hypertension",
    "endpointType": "safety",
    "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
@@ -1906,6 +2014,30 @@
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
     "text": "Grade 3 or worse treatment-emergent adverse events occurred in 311 (84%) of 370 participants in the belzutifan-lenvatinib group and 307 (83%) of 371 participants in the cabozantinib group, most commonly hypertension in both groups (114 [31%] participants in the belzutifan-lenvatinib group and 107 [29%] in the cabozantinib group)."
+   }
+  },
+  {
+   "id": "p469-ls011-deaths",
+   "cohort": "p469-litespark011-safety",
+   "endpoint": "Deaths attributed to treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "LITESPARK-011, advanced clear-cell renal cell carcinoma progressing after anti-PD-1 or anti-PD-L1 therapy, belzutifan plus lenvatinib versus cabozantinib (747 randomised)",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Belzutifan plus lenvatinib",
+     "events": 2
+    },
+    {
+     "group": "Cabozantinib",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42586114/",
+    "text": "Treatment-related adverse events led to two deaths in the belzutifan-lenvatinib group and one death in the cabozantinib group."
    }
   }
  ],
@@ -2035,7 +2167,7 @@
   },
   {
    "id": "p469-psmaddition-ae-g3",
-   "cohort": "p469-psmaddition",
+   "cohort": "p469-psmaddition-safety",
    "endpoint": "Grade 3 or worse adverse events",
    "endpointType": "safety",
    "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
@@ -2068,7 +2200,7 @@
   },
   {
    "id": "p469-psmaddition-sae",
-   "cohort": "p469-psmaddition",
+   "cohort": "p469-psmaddition-safety",
    "endpoint": "Serious adverse events",
    "endpointType": "safety",
    "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
@@ -2098,7 +2230,7 @@
   },
   {
    "id": "p469-psmaddition-dry-mouth",
-   "cohort": "p469-psmaddition",
+   "cohort": "p469-psmaddition-safety",
    "endpoint": "Dry mouth, all grade 1 or 2",
    "endpointType": "safety",
    "population": "PSMAddition, PSMA-positive metastatic androgen pathway modulator-naive or sensitive prostate cancer, 177Lu-PSMA-617 with ADT plus ARPI versus ADT plus ARPI (1144 randomised)",
@@ -2499,7 +2631,7 @@
   },
   {
    "id": "p469-serena6-neutropenia-g34",
-   "cohort": "p469-serena6",
+   "cohort": "p469-serena6-safety",
    "endpoint": "Grade 3 or 4 neutropenia",
    "endpointType": "safety",
    "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
@@ -2530,7 +2662,7 @@
   },
   {
    "id": "p469-serena6-neutrophil-decreased-g34",
-   "cohort": "p469-serena6",
+   "cohort": "p469-serena6-safety",
    "endpoint": "Grade 3 or 4 neutrophil count decreased",
    "endpointType": "safety",
    "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",
@@ -2561,7 +2693,7 @@
   },
   {
    "id": "p469-serena6-sae",
-   "cohort": "p469-serena6",
+   "cohort": "p469-serena6-safety",
    "endpoint": "Serious adverse events",
    "endpointType": "safety",
    "population": "SERENA-6, ER-positive HER2-negative advanced breast cancer with an emergent ESR1 mutation on first-line aromatase inhibitor plus CDK4/6 inhibitor, camizestrant switch versus continued aromatase inhibitor (315 randomised)",

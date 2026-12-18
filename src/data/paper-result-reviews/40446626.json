@@ -1,0 +1,30 @@
+{
+  "pmid": "40446626",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Chemotherapy": {
+      "decision": "same-as",
+      "sameAs": "Four cycles of chemotherapy",
+      "evidence": "Patients were randomized 1 : 1 to receive either nivolumab 360 mg every 3 weeks plus ipilimumab 1 mg/kg every 6 weeks with platinum-doublet chemotherapy every 3 weeks for two cycles, or chemotherapy alone every 3 weeks for four cycles"
+    },
+    "Four cycles of chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chemotherapy alone every 3 weeks for four cycles",
+      "evidence": "Patients were randomized 1 : 1 to receive either nivolumab 360 mg every 3 weeks plus ipilimumab 1 mg/kg every 6 weeks with platinum-doublet chemotherapy every 3 weeks for two cycles, or chemotherapy alone every 3 weeks for four cycles"
+    },
+    "Nivolumab plus ipilimumab and two cycles of chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab 360 mg every 3 weeks plus ipilimumab 1 mg/kg every 6 weeks with platinum-doublet chemotherapy every 3 weeks for two cycles",
+      "evidence": "Patients were randomized 1 : 1 to receive either nivolumab 360 mg every 3 weeks plus ipilimumab 1 mg/kg every 6 weeks with platinum-doublet chemotherapy every 3 weeks for two cycles, or chemotherapy alone every 3 weeks for four cycles"
+    }
+  },
+  "endpoints": {
+    "Discontinuation of all components because of treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "An exploratory OS analysis was carried out in 61 patients who discontinued all components of the nivolumab plus ipilimumab with chemotherapy regimen due to TRAEs. The 6-year OS rate in this subgroup (34%) suggests that discontinuation of nivolumab plus ipilimumab with chemotherapy due to TRAEs did not adversely affect clinical outcomes"
+    }
+  }
+}

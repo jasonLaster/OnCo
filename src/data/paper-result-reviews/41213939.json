@@ -13,7 +13,65 @@
       "record": "article",
       "arm": "immunotherapy maintenance group",
       "evidence": "randomly assigned (2:1) to ablation combination group (n = 43) and immunotherapy maintenance group (n = 22)"
+    },
+    "Ablation plus maintenance immunotherapy": {
+      "decision": "same-as",
+      "sameAs": "Ablation plus immunotherapy",
+      "evidence": "randomly assigned (2:1) to ablation combination group (n = 43) and immunotherapy maintenance group (n = 22)"
+    },
+    "Maintenance immunotherapy alone": {
+      "decision": "same-as",
+      "sameAs": "Immunotherapy maintenance",
+      "evidence": "randomly assigned (2:1) to ablation combination group (n = 43) and immunotherapy maintenance group (n = 22)"
+    },
+    "Negative pre-ablation biopsy": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Positive pre-ablation biopsy": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No ablation": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
     }
   },
-  "endpoints": {}
+  "endpoints": {
+    "Fatigue attributed to immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue 8 (19.0) 1 (2.3) 3 (15.0) 1 (5.0)"
+    },
+    "Grade 3 or higher fatigue attributed to immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue 8 (19.0) 1 (2.3) 3 (15.0) 1 (5.0)"
+    },
+    "Pneumonia attributed to immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonia 6 (14.3) 1 (2.3) 2 (10.0) 1 (5.0)"
+    },
+    "Grade 3 or higher pneumonia attributed to immunotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonia 6 (14.3) 1 (2.3) 2 (10.0) 1 (5.0)"
+    },
+    "Ablation-related pneumothorax": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumothorax 15 (35.7) 1 (2.3)"
+    },
+    "Severe ablation-related pneumothorax": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumothorax 15 (35.7) 1 (2.3)"
+    },
+    "Ablation-related pleural effusion": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pleural effusion 10 (23.8) 0"
+    }
+  }
 }

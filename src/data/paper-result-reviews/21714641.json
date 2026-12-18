@@ -1,0 +1,41 @@
+{
+  "pmid": "21714641",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Chest radiography": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "single-view posteroanterior chest radiography",
+      "evidence": "Participants were randomly assigned to undergo three annual screenings with either low-dose CT (26,722 participants) or single-view posteroanterior chest radiography (26,732)"
+    },
+    "Low-dose CT": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "low-dose CT",
+      "evidence": "Participants were randomly assigned to undergo three annual screenings with either low-dose CT (26,722 participants) or single-view posteroanterior chest radiography (26,732)"
+    }
+  },
+  "endpoints": {
+    "Incidence of lung cancer": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "A total of 1060 lung cancers (645 per 100,000 person-years) were diagnosed in the low-dose CT group, as compared with 941 (572 per 100,000 person-years) in the radiography group (rate ratio, 1.13; 95% confidence interval [CI], 1.03 to 1.23)."
+    },
+    "Major complications after invasive procedures": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "A total of 0.06% of the positive screening tests in the low-dose CT group that did not result in a diagnosis of lung cancer and 11.2% of those that did result in a diagnosis of lung cancer were associated with a major complication after an invasive procedure; the corresponding percentages in the radiography group were 0.02% and 8.2%."
+    },
+    "Serious outcomes following invasive diagnostic procedures, deaths within 60 days": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "A total of 16 participants in the low-dose CT group (10 of whom had lung cancer) and 10 in the radiography group (all of whom had lung cancer) died within 60 days after an invasive diagnostic procedure. Although it is not known whether the complications from the diagnostic procedure caused the deaths, the low frequency of death within 60 days after the procedure suggests that death as a result of the diagnostic evaluation of positive screening tests is a rare occurrence."
+    },
+    "Lung cancer death prevented": {
+      "decision": "none"
+    },
+    "At least one positive screening result": {
+      "decision": "none"
+    }
+  }
+}

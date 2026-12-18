@@ -1,0 +1,30 @@
+{
+  "pmid": "42224490",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Nivolumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab",
+      "evidence": "Patients were randomized in a 1:1 ratio to receive nivolumab 480 mg intravenously every 4 weeks for up to 1 year or standard care observation"
+    },
+    "Observation": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "standard care observation",
+      "evidence": "Patients were randomized in a 1:1 ratio to receive nivolumab 480 mg intravenously every 4 weeks for up to 1 year or standard care observation"
+    },
+    "Standard care observation": {
+      "decision": "same-as",
+      "sameAs": "Observation",
+      "evidence": "Patients were randomized in a 1:1 ratio to receive nivolumab 480 mg intravenously every 4 weeks for up to 1 year or standard care observation"
+    }
+  },
+  "endpoints": {
+    "Nivolumab discontinuation due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "The most common reasons for nivolumab discontinuation were treatment completion in 193 (44%), adverse event in 127 (29%), patient withdrawal in 49 (11%), disease progression while on treatment in 46 (10%), comorbid illness in 10 (2%), and unrelated death in 2 (<1%)."
+    }
+  }
+}

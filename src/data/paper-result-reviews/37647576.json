@@ -14,12 +14,16 @@
       "decision": "none"
     },
     "Death attributed to an adverse drug reaction in the safety table": {
-      "decision": "unsure",
-      "note": "The safety table is needed to distinguish outcomes attributed to a drug reaction from outcomes recorded for any cause. The narrative does not make that distinction."
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Death for ADR",
+      "note": "Table 3 defines ADR as adverse drug reaction."
     },
     "Withdrawal for an adverse drug reaction": {
-      "decision": "unsure",
-      "note": "The safety table is needed to distinguish outcomes attributed to a drug reaction from outcomes recorded for any cause. The narrative does not make that distinction."
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Withdrawal for ADR",
+      "note": "Table 3 defines ADR as adverse drug reaction."
     }
   }
 }

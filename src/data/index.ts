@@ -5,6 +5,7 @@ import { articleReviewedFindings } from "./article-reviewed-findings";
 import { paperResults } from "./paper-results";
 import { applyProstateReading } from "./prostate-fulltext";
 import { paperAnalysisTiming } from "./paper-analysis-timing";
+import { paperReadings } from "./paper-readings";
 import trialPublicationSources from "./trial-publication-sources.json";
 import paperIndexSnapshot from "./paper-pubmed-index.json";
 import { ucsfBreastTrials } from "./ucsf-breast-trials";
@@ -1028,6 +1029,8 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
     // A curated PubMed id, or one the index verified above, keys the article's reviewed results.
     const resultsPmid = e.pmid ?? e.pubmedIndex?.pmid;
     if (resultsPmid && paperResults[resultsPmid] && !e.reportedResults) e = { ...e, reportedResults: paperResults[resultsPmid] };
+    // Which version of the text was read, where the record itself does not say.
+    if (resultsPmid && !e.reading && paperReadings[resultsPmid]) e = { ...e, reading: paperReadings[resultsPmid] };
   }
   if (e.kind === "trial") {
     let t = e;

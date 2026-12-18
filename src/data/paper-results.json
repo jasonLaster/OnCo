@@ -38193,8 +38193,8 @@
     "text": "| DL 1 | DL 2 | DL 3 | DL 4 | Total  |\n| --- | --- | --- | --- | --- | --- |\n|   |  (n=2) | (n=4) | (n=6) | (n=7) | (n=19)  |"
    },
    "context": {
-    "location": "Table 2, dose-limiting events",
-    "text": "Percent is out of total treated patients  $(n = 19)$ . bDLT following GRT-C901, patient S19 (DL4). cDLT following GRT-C901, patient S16 (DL4)."
+    "location": "Table 2 footnotes; Results",
+    "text": "Percent is out of total treated patients (n = 19). bDLT following GRT-C901, patient S19 (DL4). cDLT following GRT-C901, patient S16 (DL4). ... Two patients experienced a DLT after receiving ChAd68 in combination with nivolumab and ipilimumab (Table 2). These 2 patients received the same dose of ChAd68 in combination with nivolumab and ipilimumab as 15 additional patients treated at DLs 2–4 who did not experience a DLT. ... No DLTs were observed in patients treated with ChAd68 and only nivolumab (DL 1, n = 2), and no DLTs were observed following treatment with samRNA across all DLs."
    },
    "dltWindow": "28 days after prime and 28 days after first boost",
    "rp2d": "10^12 viral particles ChAd68 and 30 μg samRNA"
@@ -52029,17 +52029,20 @@
     {
      "group": "iRECIST complete response",
      "numerator": 2,
-     "denominator": 90
+     "denominator": 90,
+     "percent": 2
     },
     {
      "group": "iRECIST partial response",
      "numerator": 59,
-     "denominator": 90
+     "denominator": 90,
+     "percent": 66
     },
     {
      "group": "iRECIST stable disease",
      "numerator": 29,
-     "denominator": 90
+     "denominator": 90,
+     "percent": 32
     }
    ],
    "source": {
@@ -52057,17 +52060,20 @@
     {
      "group": "iRECIST partial response",
      "numerator": 21,
-     "denominator": 29
+     "denominator": 29,
+     "percent": 72
     },
     {
      "group": "iRECIST stable disease",
      "numerator": 3,
-     "denominator": 29
+     "denominator": 29,
+     "percent": 10
     },
     {
      "group": "iRECIST unconfirmed progressive disease",
      "numerator": 5,
-     "denominator": 29
+     "denominator": 29,
+     "percent": 17
     }
    ],
    "source": {

@@ -697,7 +697,7 @@ export const PaperSchema = Base.extend({
     source: z.string().min(1),
     pmcid: z.string().regex(/^PMC\d+$/).optional(),
     url: url.optional(),
-    /** When the text was read. */
+    /** When the text was read, or last checked against the quotes taken from it. */
     accessed: isoDate,
     note: z.string().min(1).optional(),
   }).optional(),

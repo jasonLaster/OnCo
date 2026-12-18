@@ -4,6 +4,7 @@ import { PaperResultSchema, numericText, unsourcedNumbers, type PaperResult } fr
 import { interactionSignificant } from "./reasoning/argument";
 import { resultFigures } from "./reasoning/lineage";
 import { PaperSchema, TrialSchema } from "./schema";
+import { paperReadings } from "../data/paper-readings";
 import { paperResults } from "../data/paper-results";
 import { applyFulltextReview, lungReviews } from "../data/fulltext-reviews-lung";
 import pool207Reviews from "../data/fulltext-reviews-pool207-2026-12.json";
@@ -1609,5 +1610,26 @@ describe("publication results read from the article's own text", () => {
     }
     // PMID 42291245 was first read as a bioRxiv preprint whose figures differ from the published article.
     expect(graph().kind("paper").find(p => p.pmid === "42291245")?.reading?.version).toBe("published");
+  });
+
+  it("says which version was read where a paper was taken from an author manuscript or a preprint", () => {
+    const all = graph().kind("paper");
+    const byPmid = new Map<string, typeof all>();
+    for (const p of all) {
+      const pmid = p.pmid ?? p.pubmedIndex?.pmid;
+      if (pmid) byPmid.set(pmid, [...(byPmid.get(pmid) ?? []), p]);
+    }
+    const version = (pmid: string) => byPmid.get(pmid)?.find(p => p.reading)?.reading?.version;
+    // The copies read for these three were an author manuscript and two journal pre-proofs.
+    for (const pmid of ["31796517", "33242536", "38369015"]) expect(version(pmid), pmid).toBe("accepted-manuscript");
+    // Read as the bioRxiv preprint. The published article is in PubMed Central.
+    expect(version("40675986")).toBe("preprint");
+    for (const [pmid, reading] of Object.entries(paperReadings)) {
+      const papers = (byPmid.get(pmid) ?? []).filter(p => p.reportedResults?.length);
+      expect(papers.length, pmid).toBeGreaterThan(0);
+      // A keyed reading reaches the paper unchanged. A record that states its own reading is not keyed here.
+      for (const p of papers) expect(p.reading, pmid).toEqual(reading);
+      if (reading.source === "PubMed Central") expect(reading.pmcid, pmid).toMatch(/^PMC\d+$/);
+    }
   });
 });

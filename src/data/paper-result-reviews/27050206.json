@@ -1,0 +1,381 @@
+{
+  "pmid": "27050206",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Radiotherapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "radiation therapy alone",
+      "evidence": "Patients were randomly assigned to radiation therapy alone or to radiation therapy followed by six cycles of combination chemotherapy."
+    },
+    "Radiotherapy followed by PCV": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "radiation therapy followed by six cycles of combination chemotherapy",
+      "evidence": "Patients were randomly assigned to radiation therapy alone or to radiation therapy followed by six cycles of combination chemotherapy."
+    },
+    "Radiotherapy then PCV": {
+      "decision": "same-as",
+      "sameAs": "Radiotherapy followed by PCV",
+      "evidence": "Patients were randomly assigned to radiation therapy alone or to radiation therapy followed by six cycles of combination chemotherapy."
+    },
+    "Astrocytoma": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Oligoastrocytoma": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Oligodendroglioma": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "IDH1 R132H positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH1 R132H"
+    },
+    "IDH1 R132H mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH1 R132H"
+    },
+    "No IDH1 R132H mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH1 R132H"
+    },
+    "IDH1 R132H negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IDH1 R132H"
+    },
+    "Age under 40": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age 40 or older": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    }
+  },
+  "endpoints": {
+    "Grade 3 constitutional symptoms": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constitutional symptoms"
+    },
+    "Grade 4 constitutional symptoms": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constitutional symptoms"
+    },
+    "Grade 5 constitutional symptoms": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constitutional symptoms"
+    },
+    "Grade 3 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "fatigue"
+    },
+    "Grade 4 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "fatigue"
+    },
+    "Grade 5 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "fatigue"
+    },
+    "Grade 3 weight loss": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight loss"
+    },
+    "Grade 4 weight loss": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight loss"
+    },
+    "Grade 5 weight loss": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight loss"
+    },
+    "Grade 3 blood or bone marrow disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood or bone marrow disorder"
+    },
+    "Grade 4 blood or bone marrow disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood or bone marrow disorder"
+    },
+    "Grade 5 blood or bone marrow disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Blood or bone marrow disorder"
+    },
+    "Grade 3 hemoglobin decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemoglobin decreased"
+    },
+    "Grade 4 hemoglobin decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemoglobin decreased"
+    },
+    "Grade 5 hemoglobin decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemoglobin decreased"
+    },
+    "Grade 3 packed red-cell transfusion required": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Packed red-cell transfusion required"
+    },
+    "Grade 4 packed red-cell transfusion required": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Packed red-cell transfusion required"
+    },
+    "Grade 5 packed red-cell transfusion required": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Packed red-cell transfusion required"
+    },
+    "Grade 3 platelet count decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count decreased"
+    },
+    "Grade 4 platelet count decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count decreased"
+    },
+    "Grade 5 platelet count decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count decreased"
+    },
+    "Grade 3 platelet transfusion": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "platelet transfusion"
+    },
+    "Grade 4 platelet transfusion": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "platelet transfusion"
+    },
+    "Grade 5 platelet transfusion": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "platelet transfusion"
+    },
+    "Grade 3 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Grade 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Grade 5 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Grade 3 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "Grade 4 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "Grade 5 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Febrile neutropenia"
+    },
+    "Grade 3 infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "infection"
+    },
+    "Grade 4 infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "infection"
+    },
+    "Grade 5 infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "infection"
+    },
+    "Grade 3 lymphopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphopenia"
+    },
+    "Grade 4 lymphopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphopenia"
+    },
+    "Grade 5 lymphopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphopenia"
+    },
+    "Grade 3 gastrointestinal disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Gastrointestinal disorder"
+    },
+    "Grade 4 gastrointestinal disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Gastrointestinal disorder"
+    },
+    "Grade 5 gastrointestinal disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Gastrointestinal disorder"
+    },
+    "Grade 3 anorexia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "anorexia"
+    },
+    "Grade 4 anorexia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "anorexia"
+    },
+    "Grade 5 anorexia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "anorexia"
+    },
+    "Grade 3 constipation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Grade 4 constipation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Grade 5 constipation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Grade 3 nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea"
+    },
+    "Grade 4 nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea"
+    },
+    "Grade 5 nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea"
+    },
+    "Grade 3 vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "vomiting"
+    },
+    "Grade 4 vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "vomiting"
+    },
+    "Grade 5 vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "vomiting"
+    },
+    "Grade 3 hepatic disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hepatic disorder"
+    },
+    "Grade 4 hepatic disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hepatic disorder"
+    },
+    "Grade 5 hepatic disorder": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hepatic disorder"
+    },
+    "Grade 3 alanine aminotransferase increased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Alanine aminotransferase increased"
+    },
+    "Grade 4 alanine aminotransferase increased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Alanine aminotransferase increased"
+    },
+    "Grade 5 alanine aminotransferase increased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Alanine aminotransferase increased"
+    },
+    "Grade 3 aspartate aminotransferase increased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Aspartate aminotransferase increased"
+    },
+    "Grade 4 aspartate aminotransferase increased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Aspartate aminotransferase increased"
+    },
+    "Grade 5 aspartate aminotransferase increased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Aspartate aminotransferase increased"
+    },
+    "Grade 3 late brain toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Late toxic effects in the central nervous system that were of grade 3 or 4 were reported in less than 1% of the patients."
+    },
+    "Grade 4 late brain toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Late toxic effects in the central nervous system that were of grade 3 or 4 were reported in less than 1% of the patients."
+    },
+    "Radiotherapy delivered per protocol or with acceptable variation": {
+      "decision": "none"
+    },
+    "Chemotherapy delivered per protocol": {
+      "decision": "none"
+    }
+  }
+}

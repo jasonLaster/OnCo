@@ -1,0 +1,38 @@
+{
+  "pmid": "24332516",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Excision": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "surgical excision",
+      "evidence": "501 participants were randomly assigned to the imiquimod group (n=254) or the surgical excision group (n=247)."
+    },
+    "Imiquimod": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "imiquimod",
+      "evidence": "501 participants were randomly assigned to the imiquimod group (n=254) or the surgical excision group (n=247)."
+    }
+  },
+  "endpoints": {
+    "Itching": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events were itching (211 patients in the imiquimod group vs 129 in the surgery group) and weeping (160 vs 81)."
+    },
+    "Weeping": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common adverse events were itching (211 patients in the imiquimod group vs 129 in the surgery group) and weeping (160 vs 81)."
+    },
+    "Withdrawal because of adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "participants in the imiquimod group withdrew because of adverse events compared with four (2%) in the surgery group."
+    },
+    "Clinical success at 3 years": {
+      "decision": "none"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "pmid": "34715570",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "PD-L1 positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1"
+    },
+    "PD-L1 negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1"
+    }
+  },
+  "endpoints": {
+    "Deaths from all causes": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "At data cut-off, 63 patients (71.6%) had died."
+    },
+    "Death attributed to progression": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "The most common cause of death was disease progression [n = 49 (55.7%)]; other causes were unknown reason [n = 9 (10.2%)], AE not related to study treatment [n = 3 (3.4%)], and other reason [n = 2 (2.3%)]."
+    },
+    "Death from an adverse event unrelated to study treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "AE not related"
+    },
+    "Deaths attributed to other causes": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "The most common cause of death was disease progression [n = 49 (55.7%)]; other causes were unknown reason [n = 9 (10.2%)], AE not related to study treatment [n = 3 (3.4%)], and other reason [n = 2 (2.3%)]."
+    },
+    "Duration of ongoing response": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "At data cut-off, one patient (1.1%) remained on treatment; this patient's first dose was in September 2014 and the patient initially had a partial response that deepened to a complete response and was ongoing at data cut-off (duration of response, 64.9 months)."
+    },
+    "Deaths of unknown cause": {
+      "decision": "none"
+    },
+    "Ongoing study treatment": {
+      "decision": "none"
+    },
+    "Treatment discontinuation due to progression": {
+      "decision": "none"
+    },
+    "Death as the reason for treatment discontinuation": {
+      "decision": "none"
+    },
+    "Treatment discontinuation after withdrawal of consent": {
+      "decision": "none"
+    },
+    "Off treatment but still in follow-up": {
+      "decision": "none"
+    },
+    "Study treatment reinitiated": {
+      "decision": "none"
+    },
+    "Loss to study follow-up": {
+      "decision": "none"
+    },
+    "Subsequent treatment with subsequent anticancer therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "In total, 26 patients (29.5%) received subsequent anticancer therapy."
+    },
+    "Subsequent treatment with avelumab": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "The most common subsequent therapies after trial discontinuation were avelumab (n = 4; 4.5%), carboplatin + etoposide (n = 4; 4.5%), and pembrolizumab (n = 4; 4.5%; Table 2)."
+    },
+    "Subsequent treatment with carboplatin plus etoposide": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "The most common subsequent therapies after trial discontinuation were avelumab (n = 4; 4.5%), carboplatin + etoposide (n = 4; 4.5%), and pembrolizumab (n = 4; 4.5%; Table 2)."
+    },
+    "Subsequent treatment with pembrolizumab": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "The most common subsequent therapies after trial discontinuation were avelumab (n = 4; 4.5%), carboplatin + etoposide (n = 4; 4.5%), and pembrolizumab (n = 4; 4.5%; Table 2)."
+    },
+    "Subsequent treatment with everolimus": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Everolimus"
+    },
+    "Subsequent treatment with nivolumab": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Nivolumab"
+    },
+    "Subsequent treatment with pazopanib": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Pazopanib"
+    },
+    "Protocol discontinuation for sustained complete response": {
+      "decision": "none"
+    }
+  }
+}

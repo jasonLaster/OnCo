@@ -1,0 +1,34 @@
+{
+  "pmid": "29365083",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Antiretroviral therapy alone, etoposide if needed": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ART (tenofovir/emtricitabine/efavirenz) alone",
+      "evidence": "Chemotherapy-naive, HIV type 1–infected adults with mild-to-moderate KS initiating ART in Africa and South America were randomized to ART (tenofovir/emtricitabine/efavirenz) alone (chemotherapy “as-needed” arm) vs ART plus up to 8 cycles of oral ET (immediate arm)."
+    },
+    "Immediate oral etoposide with antiretroviral therapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ART plus up to 8 cycles of oral ET",
+      "evidence": "Chemotherapy-naive, HIV type 1–infected adults with mild-to-moderate KS initiating ART in Africa and South America were randomized to ART (tenofovir/emtricitabine/efavirenz) alone (chemotherapy “as-needed” arm) vs ART plus up to 8 cycles of oral ET (immediate arm)."
+    }
+  },
+  "endpoints": {
+    "Time to Kaposi sarcoma progression": {
+      "decision": "canonical",
+      "canonical": "ttp",
+      "evidence": "Secondary outcomes included time to initial KS progression, KS-associated immune reconstitution inflammatory syndrome (KS-IRIS), and KS response."
+    },
+    "Response at 48 weeks": {
+      "decision": "none"
+    },
+    "Time to suspected Kaposi sarcoma-associated immune reconstitution inflammatory syndrome": {
+      "decision": "none"
+    },
+    "Time to initial Kaposi sarcoma response": {
+      "decision": "none"
+    }
+  }
+}

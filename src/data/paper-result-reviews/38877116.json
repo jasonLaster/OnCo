@@ -1,0 +1,90 @@
+{
+  "pmid": "38877116",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Postoperative ctDNA detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    },
+    "Postoperative ctDNA undetected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    },
+    "Falling ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    },
+    "Rising ctDNA": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    },
+    "No ctDNA response": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ctDNA"
+    },
+    "Initial response with early steroids": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Initial response without early steroids": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Partial response": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Stable disease": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Progressive disease": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    }
+  },
+  "endpoints": {
+    "Observed recurrence after a positive post-adjuvant MRD-EDGE test": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "In samples drawn after ACT completion, MRD-EDGE detected MRD in 9 / 15 patients, 5 of whom later had disease recurrence."
+    },
+    "Observed recurrence by postoperative MRD-EDGE status": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "In samples drawn after ACT completion, MRD-EDGE detected MRD in 9 / 15 patients, 5 of whom later had disease recurrence."
+    },
+    "Distinguish pretreatment cancer plasma from control plasma": {
+      "decision": "none"
+    },
+    "Lead time from ctDNA detection to clinical recurrence": {
+      "decision": "none"
+    },
+    "Known cutaneous melanoma versus non-cancer plasma": {
+      "decision": "none"
+    },
+    "Tumour-informed targeted panel detection status": {
+      "decision": "none"
+    },
+    "Control noise distribution from Aarhus controls": {
+      "decision": "none"
+    },
+    "Control noise distribution from New York Genome Center controls": {
+      "decision": "none"
+    },
+    "Control noise distribution from HiSeq controls": {
+      "decision": "none"
+    },
+    "Control noise distribution from the plasma of other people with stage III colorectal cancer": {
+      "decision": "none"
+    },
+    "Preoperative plasma from people with stage III colorectal cancer, evaluated against four control distributions": {
+      "decision": "none"
+    }
+  }
+}

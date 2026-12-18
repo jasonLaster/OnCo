@@ -1,0 +1,36 @@
+{
+  "pmid": "37272516",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "A central interactive web response system was used to randomly assign patients in a 1:1 ratio to receive vorasidenib or placebo in identical labeled study drug containers to ensure patients, investigators, study site staff and the sponsor were blinded to treatment assignment."
+    },
+    "Vorasidenib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "vorasidenib",
+      "evidence": "A central interactive web response system was used to randomly assign patients in a 1:1 ratio to receive vorasidenib or placebo in identical labeled study drug containers to ensure patients, investigators, study site staff and the sponsor were blinded to treatment assignment."
+    }
+  },
+  "endpoints": {
+    "Raised alanine aminotransferase of grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adverse events of grade 3 or higher occurring in ≥10% of patients were increased alanine aminotransferase (10% with vorasidenib and 0% with placebo)."
+    },
+    "Treatment interruption due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Treatment interruption due to treatment-emergent adverse events occurred in 50 patients (29.9%) in the vorasidenib group and 37 patients (22.7%) in the placebo group."
+    },
+    "Time to next anticancer intervention": {
+      "decision": "none"
+    },
+    "Imaging-based progression": {
+      "decision": "none"
+    }
+  }
+}

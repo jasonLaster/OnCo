@@ -1,0 +1,25 @@
+{
+  "pmid": "38320023",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Nivolumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab 480 mg alone",
+      "evidence": "randomly assigned 1:1 to receive nivolumab 480 mg and relatlimab 160 mg fixed-dose combination or nivolumab 480 mg alone"
+    },
+    "Nivolumab plus relatlimab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab 480 mg and relatlimab 160 mg fixed-dose combination",
+      "evidence": "randomly assigned 1:1 to receive nivolumab 480 mg and relatlimab 160 mg fixed-dose combination or nivolumab 480 mg alone"
+    }
+  },
+  "endpoints": {
+    "Grade 3/4 treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 3/4 treatment-related adverse events were observed in 21.1% of patients treated with nivolumab + relatlimab versus 11.1% treated with nivolumab."
+    }
+  }
+}

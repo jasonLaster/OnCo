@@ -1,0 +1,43 @@
+{
+  "pmid": "22521086",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Class 1": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Gene expression profile"
+    },
+    "Class 2": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Gene expression profile"
+    },
+    "Class 2 with disomy 3": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Gene expression profile and chromosome 3 status"
+    },
+    "Class 1 with monosomy 3": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Gene expression profile and chromosome 3 status"
+    }
+  },
+  "endpoints": {
+    "Metastasis by gene expression class": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Metastasis was detected in 3 (1.1%) class 1 cases and 44 (25.9%) class 2 cases (log rank test, P<10−14)."
+    },
+    "Metastasis among discordant tumours": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Metastasis was detected in 3 (1.1%) class 1 cases and 44 (25.9%) class 2 cases (log rank test, P<10−14)."
+    },
+    "Deaths due to metastatic disease among all deaths": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "34 deaths occurred, 28 (82.4%) of which were due to metastatic disease."
+    }
+  }
+}

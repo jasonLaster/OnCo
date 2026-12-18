@@ -1,0 +1,25 @@
+{
+  "pmid": "15280789",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Antiretroviral therapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "new HAART regimen alone",
+      "evidence": "randomly chosen to initiate a new HAART regimen plus pegylated liposomal doxorubicin(PLD) or the new HAART regimen alone."
+    },
+    "Antiretroviral therapy with pegylated liposomal doxorubicin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "new HAART regimen plus pegylated liposomal doxorubicin(PLD)",
+      "evidence": "randomly chosen to initiate a new HAART regimen plus pegylated liposomal doxorubicin(PLD) or the new HAART regimen alone."
+    }
+  },
+  "endpoints": {
+    "Response at 48 weeks": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "After 48 weeks, better response rates were observed in the HAART plus PLD group (76% versus 20%)."
+    }
+  }
+}

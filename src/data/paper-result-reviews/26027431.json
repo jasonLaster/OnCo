@@ -1,0 +1,31 @@
+{
+  "pmid": "26027431",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ipilimumab alone",
+      "evidence": "nivolumab alone, nivolumab plus ipilimumab, or ipilimumab alone"
+    },
+    "Nivolumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab alone",
+      "evidence": "nivolumab alone, nivolumab plus ipilimumab, or ipilimumab alone"
+    },
+    "Nivolumab plus ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "nivolumab plus ipilimumab",
+      "evidence": "nivolumab alone, nivolumab plus ipilimumab, or ipilimumab alone"
+    }
+  },
+  "endpoints": {
+    "Deaths at the progression-free survival analysis (overall survival not yet analysed)": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "The number of patients who had died was 85 (27.2%) in the nivolumab group, 86 (27.5%) in the nivolumab plus ipilimumab group, and 114 (36.7%) in the ipilimumab group."
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "pmid": "33963476",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "Higher erlotinib dose": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "85 mg/m2",
+      "evidence": "Two successive cohorts received escalating doses of erlotinib (65 mg/m2 and 85 mg/m2 once daily, orally)."
+    },
+    "Lower erlotinib dose": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "65 mg/m2",
+      "evidence": "Two successive cohorts received escalating doses of erlotinib (65 mg/m2 and 85 mg/m2 once daily, orally)."
+    }
+  },
+  "endpoints": {
+    "Dose-limiting grade 3 diarrhoea": {
+      "decision": "canonical",
+      "canonical": "dlt",
+      "evidence": "In the first dose cohort, one patient experienced a DLT (grade III acute diarrhea), resulting in enrollment of three additional patients in this cohort."
+    },
+    "No additional dose-limiting toxicity at the higher dose": {
+      "decision": "canonical",
+      "canonical": "dlt",
+      "evidence": "In the first dose cohort, one patient experienced a DLT (grade III acute diarrhea), resulting in enrollment of three additional patients in this cohort."
+    },
+    "Acute diarrhoea before it worsened": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The first patient included in the first dose-cohort experienced grade II acute secretory diarrhea after the second cycle, treated with atropine."
+    },
+    "Interruption of both irinotecan and erlotinib": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "For this patient, irinotecan and erlotinib were stopped for 4 weeks."
+    },
+    "No further diarrhoea after rechallenge": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "No diarrhea was reported after rechallenge."
+    },
+    "Grade 1 or 2 late-onset diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Late-onset diarrhea"
+    },
+    "Grade 1 or 2 nausea and vomiting on infusion days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea"
+    },
+    "Nausea and vomiting after infusion days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "vomiting"
+    },
+    "Hair loss": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Alopecia"
+    },
+    "Grade 1 acne-like rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "rash"
+    },
+    "Grade 2 acne-like rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "rash"
+    },
+    "Grade 1 or 2 mucositis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "mucositis"
+    },
+    "Grade 1 or 2 constipation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "constipation"
+    },
+    "Grade 2 keratitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "keratitis"
+    },
+    "Grade 2 urinary tract infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "urinary tract infection"
+    },
+    "Grade 2 adrenal insufficiency": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "adrenal insufficiency"
+    },
+    "No reported bevacizumab-related heart toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "cardiotoxicity"
+    },
+    "No reported bevacizumab-related protein in the urine": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "proteinuria"
+    },
+    "Survival for at least two years from diagnosis": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary progression free survival (sPFS) and overall survival (OS) were determined based on clinical and radiological response measurements."
+    },
+    "Survival by erlotinib dose": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary progression free survival (sPFS) and overall survival (OS) were determined based on clinical and radiological response measurements."
+    },
+    "Survival for at least two years in the high-risk group": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary progression free survival (sPFS) and overall survival (OS) were determined based on clinical and radiological response measurements."
+    },
+    "Survival for at least two years after prior gemcitabine": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary progression free survival (sPFS) and overall survival (OS) were determined based on clinical and radiological response measurements."
+    },
+    "Secondary progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Secondary progression free survival (sPFS) and overall survival (OS) were determined based on clinical and radiological response measurements."
+    },
+    "Stable neurological symptoms": {
+      "decision": "none"
+    },
+    "Neurological progression": {
+      "decision": "none"
+    },
+    "A partial response on imaging": {
+      "decision": "none"
+    },
+    "Stable disease on imaging": {
+      "decision": "none"
+    },
+    "Progression on imaging": {
+      "decision": "none"
+    },
+    "Intraventricular metastasis": {
+      "decision": "none"
+    },
+    "Stopped for clinical progression with stable imaging": {
+      "decision": "none"
+    },
+    "Radiological progression at one year": {
+      "decision": "none"
+    },
+    "Repeat irradiation": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Out of nine patients, four were re-irradiated, of whom one received re-irradiation prior to participation in our trial."
+    },
+    "Radiological response by erlotinib dose": {
+      "decision": "none"
+    },
+    "Repeat irradiation before trial entry": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Out of nine patients, four were re-irradiated, of whom one received re-irradiation prior to participation in our trial."
+    },
+    "Partial response or stable disease on imaging": {
+      "decision": "none"
+    }
+  }
+}

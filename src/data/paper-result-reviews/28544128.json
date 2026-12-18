@@ -1,0 +1,619 @@
+{
+  "pmid": "28544128",
+  "reviewedBy": "gpt-6.3-astra",
+  "groups": {
+    "High copy gain": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR copy number"
+    },
+    "Without high copy gain": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EGFR copy number"
+    },
+    "pAKT expression group (threshold unspecified)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "pAKT"
+    },
+    "Other pAKT expression group(s)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "pAKT"
+    },
+    "EphA2 score group (threshold unspecified)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EphA2"
+    },
+    "Other EphA2 score group(s)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "EphA2"
+    },
+    "With rash": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    },
+    "Without rash": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    }
+  },
+  "endpoints": {
+    "Alive without progression at one year by clinical and imaging assessment": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "PFS at one year was assessed for DIPG and HGA separately and defined as the proportion of patients who remained alive and progression-free one year after the initiation of therapy; remaining patients were censored at the date of last follow-up."
+    },
+    "Hypokalemia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hypokalemia"
+    },
+    "Hypokalemia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hypokalemia"
+    },
+    "Diarrhea, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "diarrhea"
+    },
+    "Diarrhea, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "diarrhea"
+    },
+    "Lymphopenia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "lymphopenia"
+    },
+    "Lymphopenia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "lymphopenia"
+    },
+    "Nausea, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea"
+    },
+    "Nausea, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea"
+    },
+    "Leukopenia (total WBC), therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Leukopenia (total WBC)"
+    },
+    "Leukopenia (total WBC), therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Leukopenia (total WBC)"
+    },
+    "Vomiting, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "vomiting"
+    },
+    "Vomiting, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "vomiting"
+    },
+    "Dry Skin, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dry Skin"
+    },
+    "Dry Skin, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dry Skin"
+    },
+    "Elevated ALT, SGPT, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Elevated ALT, SGPT"
+    },
+    "Elevated ALT, SGPT, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Elevated ALT, SGPT"
+    },
+    "Fatigue, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "Fatigue, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue"
+    },
+    "Rash - acne/acneiform, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash – acne/acneiform"
+    },
+    "Rash - acne/acneiform, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash – acne/acneiform"
+    },
+    "Hyperglycemia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyperglycemia"
+    },
+    "Hyperglycemia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyperglycemia"
+    },
+    "Anorexia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anorexia"
+    },
+    "Anorexia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anorexia"
+    },
+    "Rash - desquamation, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash – desquamation"
+    },
+    "Rash - desquamation, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash – desquamation"
+    },
+    "Hypoalbuminemia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypoalbuminemia"
+    },
+    "Hypoalbuminemia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypoalbuminemia"
+    },
+    "Hypocalcemia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypocalcemia"
+    },
+    "Hypocalcemia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypocalcemia"
+    },
+    "Alopecia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Alopecia"
+    },
+    "Alopecia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Alopecia"
+    },
+    "Fever, in absence of neutropenia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever, in absence of neutropenia"
+    },
+    "Fever, in absence of neutropenia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever, in absence of neutropenia"
+    },
+    "Anemia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "Anemia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "Pain, Headache, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, Headache"
+    },
+    "Pain, Headache, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, Headache"
+    },
+    "Bicarbonate, Low, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bicarbonate, Low"
+    },
+    "Bicarbonate, Low, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bicarbonate, Low"
+    },
+    "Dermatology, skin, other, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dermatology, skin, other"
+    },
+    "Dermatology, skin, other, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dermatology, skin, other"
+    },
+    "Hyponatremia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyponatremia"
+    },
+    "Hyponatremia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyponatremia"
+    },
+    "Elevated AST, SGOT, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Elevated AST, SGOT"
+    },
+    "Elevated AST, SGOT, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Elevated AST, SGOT"
+    },
+    "Neutropenia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Neutropenia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia"
+    },
+    "Pain, Abdomen, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, Abdomen"
+    },
+    "Pain, Abdomen, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, Abdomen"
+    },
+    "Constipation, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Constipation, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation"
+    },
+    "Infection, other, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection, other"
+    },
+    "Infection, other, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection, other"
+    },
+    "Hypophosphatemia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypophosphatemia"
+    },
+    "Hypophosphatemia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypophosphatemia"
+    },
+    "Weight Loss, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight Loss"
+    },
+    "Weight Loss, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight Loss"
+    },
+    "Cough, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough"
+    },
+    "Cough, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough"
+    },
+    "Dehydration, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dehydration"
+    },
+    "Dehydration, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dehydration"
+    },
+    "Dizziness, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dizziness"
+    },
+    "Dizziness, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dizziness"
+    },
+    "Pain, Other, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, Other"
+    },
+    "Pain, Other, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, Other"
+    },
+    "Sinus Tachycardia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Sinus Tachycardia"
+    },
+    "Sinus Tachycardia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Sinus Tachycardia"
+    },
+    "Hypertension, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension"
+    },
+    "Hypertension, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension"
+    },
+    "Pruritis/itching, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritis/itching"
+    },
+    "Pruritis/itching, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritis/itching"
+    },
+    "Hypermagnesemia, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypermagnesemia"
+    },
+    "Hypermagnesemia, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypermagnesemia"
+    },
+    "Pain, throat/larynx, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, throat/larynx"
+    },
+    "Pain, throat/larynx, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pain, throat/larynx"
+    },
+    "Allergic Reaction/Hypersensitivity, therapy related, all grades": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Allergic reaction/hypersensitivity"
+    },
+    "Allergic Reaction/Hypersensitivity, therapy related, grades 3 to 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Allergic reaction/hypersensitivity"
+    },
+    "Occurrences of missed or delayed treatment due to toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "There were 48 occurrences of missed or delayed treatment due to toxicity."
+    },
+    "Patients with an irinotecan dose reduction for excessive diarrhoea": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Irinotecan was dose reduced in five patients: two for excessive diarrhea, two due to prolonged neutropenia and one for elevated ALT/AST."
+    },
+    "Patients with an irinotecan dose reduction for prolonged neutropenia": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Irinotecan was dose reduced in five patients: two for excessive diarrhea, two due to prolonged neutropenia and one for elevated ALT/AST."
+    },
+    "Patients with an irinotecan dose reduction for raised liver enzymes": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Irinotecan was dose reduced in five patients: two for excessive diarrhea, two due to prolonged neutropenia and one for elevated ALT/AST."
+    },
+    "Withdrawal because of excessive toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "One patient stopped therapy for excessive toxicity (diarrhea) attributed to irinotecan."
+    },
+    "Therapy stopped for excessive diarrhoea attributed to irinotecan": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "One patient stopped therapy for excessive toxicity (diarrhea) attributed to irinotecan."
+    },
+    "Patients with grade 3 rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "rash"
+    },
+    "High EGFR copy number gain and overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary objectives were to estimate the time to progression (TTP) and overall survival (OS) in each cohort; to explore associations between primary tumor tissue molecular markers and tumor response; and to investigate serum inflammatory cytokines present with development of cetuximab-related rash."
+    },
+    "Phosphorylated AKT expression and overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary objectives were to estimate the time to progression (TTP) and overall survival (OS) in each cohort; to explore associations between primary tumor tissue molecular markers and tumor response; and to investigate serum inflammatory cytokines present with development of cetuximab-related rash."
+    },
+    "EphA2 score and overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary objectives were to estimate the time to progression (TTP) and overall survival (OS) in each cohort; to explore associations between primary tumor tissue molecular markers and tumor response; and to investigate serum inflammatory cytokines present with development of cetuximab-related rash."
+    },
+    "Rash developing on treatment and overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Secondary objectives were to estimate the time to progression (TTP) and overall survival (OS) in each cohort; to explore associations between primary tumor tissue molecular markers and tumor response; and to investigate serum inflammatory cytokines present with development of cetuximab-related rash."
+    },
+    "High EGFR copy number gain and progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The primary objectives were to determine the proportion of patients with HGA and DIPG achieving one-year progression-free survival (PFS) receiving cetuximab and external beam radiation therapy followed by cetuximab and irinotecan and to determine the safety of weekly cetuximab in conjunction with involved field external beam radiation therapy."
+    },
+    "Phosphorylated AKT expression and progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The primary objectives were to determine the proportion of patients with HGA and DIPG achieving one-year progression-free survival (PFS) receiving cetuximab and external beam radiation therapy followed by cetuximab and irinotecan and to determine the safety of weekly cetuximab in conjunction with involved field external beam radiation therapy."
+    },
+    "EphA2 score and progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The primary objectives were to determine the proportion of patients with HGA and DIPG achieving one-year progression-free survival (PFS) receiving cetuximab and external beam radiation therapy followed by cetuximab and irinotecan and to determine the safety of weekly cetuximab in conjunction with involved field external beam radiation therapy."
+    },
+    "Rash developing on treatment and progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The primary objectives were to determine the proportion of patients with HGA and DIPG achieving one-year progression-free survival (PFS) receiving cetuximab and external beam radiation therapy followed by cetuximab and irinotecan and to determine the safety of weekly cetuximab in conjunction with involved field external beam radiation therapy."
+    },
+    "Patients alive at last follow-up at 42 months from treatment start": {
+      "decision": "none"
+    },
+    "Completed the planned ten cycles of cetuximab and irinotecan": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Thirteen patients (6 DIPG, 7 HGA) completed the full 10 cycles of cetuximab and irinotecan."
+    },
+    "Received therapy beyond the planned ten cycles": {
+      "decision": "none"
+    },
+    "Withdrew before progression by patient or parent preference": {
+      "decision": "none"
+    },
+    "Patients alive at last follow-up at 25 to 45 months from treatment start": {
+      "decision": "none"
+    },
+    "Progression before one year prompting early closure of the stratum": {
+      "decision": "none"
+    },
+    "Withdrawal before treatment among patients enrolled with diffuse intrinsic pontine glioma": {
+      "decision": "none"
+    },
+    "Withdrawal before treatment among patients enrolled with high-grade astrocytoma": {
+      "decision": "none"
+    },
+    "Excluded from efficacy analysis after a partial dose of cetuximab": {
+      "decision": "none"
+    },
+    "Withdrawal from the study": {
+      "decision": "none"
+    },
+    "Loss to follow-up after withdrawal of consent": {
+      "decision": "none"
+    },
+    "Deaths without documented progression censored for time to progression": {
+      "decision": "none"
+    },
+    "Cycles of study therapy received": {
+      "decision": "none"
+    },
+    "Patients with an irinotecan dose reduction for any reason": {
+      "decision": "canonical",
+      "canonical": "dose-reduction",
+      "evidence": "Irinotecan was dose reduced in five patients: two for excessive diarrhea, two due to prolonged neutropenia and one for elevated ALT/AST."
+    },
+    "Paraffin sections available": {
+      "decision": "none"
+    },
+    "Withdrawals during cycles one to five of the second phase": {
+      "decision": "none"
+    },
+    "Withdrawal after the first phase of treatment": {
+      "decision": "none"
+    },
+    "Median age at baseline": {
+      "decision": "none"
+    },
+    "Male patients at baseline": {
+      "decision": "none"
+    },
+    "Female patients at baseline": {
+      "decision": "none"
+    },
+    "Baseline performance status 50 to 60 as tabulated, percentage denominator unclear": {
+      "decision": "none"
+    },
+    "Baseline performance status 70 to 80 as tabulated, percentage denominator unclear": {
+      "decision": "none"
+    },
+    "Baseline performance status 90 to 100 as tabulated, percentage denominator unclear": {
+      "decision": "none"
+    },
+    "Patients listed with high-grade astrocytoma": {
+      "decision": "none"
+    },
+    "High-grade astrocytoma listed as grade 3": {
+      "decision": "none"
+    },
+    "High-grade astrocytoma listed as grade 4": {
+      "decision": "none"
+    },
+    "Patients listed with diffuse intrinsic pontine glioma": {
+      "decision": "none"
+    },
+    "Patients listed without surgery": {
+      "decision": "none"
+    },
+    "Patients listed with a biopsy": {
+      "decision": "none"
+    },
+    "Biopsies listed for high-grade astrocytoma": {
+      "decision": "none"
+    },
+    "Biopsies listed for diffuse intrinsic pontine glioma": {
+      "decision": "none"
+    },
+    "Subtotal resections listed for high-grade astrocytoma": {
+      "decision": "none"
+    },
+    "Gross total resections listed for high-grade astrocytoma": {
+      "decision": "none"
+    }
+  }
+}

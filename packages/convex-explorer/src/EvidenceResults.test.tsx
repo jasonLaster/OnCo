@@ -1,7 +1,7 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { AgentScores, EvalTabs, HistoryScore, runUrl } from "./Evals";
-import { ModelSets, ScenarioTable, groupDecisions } from "./DecisionResults";
+import { ModelSets, ScenarioTable, allIdsInReads, groupDecisions } from "./DecisionResults";
 import { briefRepeats, repeatedOutcomes } from "./BriefRepeats";
 import { evidenceBreakdown } from "./EvidenceResults";
 import {
@@ -82,6 +82,29 @@ describe("Opus evidence comparisons", () => {
     expect(scores.paired).toEqual({ gained: 1, lost: 1, total: 2 });
     expect(scores.table[4]).toMatchObject({ within: [0, 0, 1, 1], reads: 1, fields: { correct: 5, total: 6 }, roles: { correct: 4, total: 4 } });
     expect(evidenceBreakdown(run, rows, params("topic=nipple"))!.paired).toEqual({ gained: 1, lost: 0, total: 1 });
+  });
+
+  it("locates passing graph answers with missing study IDs independently of the selected grade", () => {
+    const tracked = rows.map(row => ({ ...row, metrics: [...row.metrics,
+      fraction("IDs in reads", row.group?.endsWith("guided-graph") ? 1 : 2, 2)] }));
+    const selectGap = (grade = "") => groupDecisions([{ run, rows: tracked }], inputs,
+      params("outcome=read-gap&grade=" + grade)).map(q => q.id);
+    expect(selectGap()).toEqual(["one"]);
+    expect(selectGap("sources")).toEqual(["one", "two"]);
+    expect(selectGap("strict")).toEqual([]);
+    expect(select("outcome=read-gap")).toEqual([]);
+    const table = evidenceBreakdown(run, tracked, params("outcome=read-gap"))!.table;
+    expect(table[3]).toMatchObject({ traced: 1, score: { correct: 1, total: 2 } });
+    expect(table[4]).toMatchObject({ traced: 0, score: { correct: 1, total: 2 } });
+    const render = (r: EvalCase[]) => html(<AgentScores selected={run} rows={r} params={params()} />);
+    expect(render(tracked)).toContain("Show passes missing IDs in reads");
+    expect(render(rows)).not.toContain("Passed with all source IDs in reads");
+    const one = rows[0]!, id = fraction("IDs in reads", 1, 2);
+    for (const extra of [[id, id], [fraction("IDs in reads", 3, 2)], [fraction("IDs in reads", 1, 3)],
+      [fraction("IDs in reads", 0.5, 2)], [fraction("IDs in reads", -1, 2)], [count("IDs in reads", 0)]]) {
+      expect(allIdsInReads({ ...one, metrics: [...one.metrics, ...extra] })).toBeUndefined();
+    }
+    expect(allIdsInReads({ ...tracked[0]!, detail: "Invocation failed" })).toBeUndefined();
   });
 
   it("never counts absent or ambiguous results as a change", () => {

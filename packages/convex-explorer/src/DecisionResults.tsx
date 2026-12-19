@@ -93,6 +93,20 @@ function taskRows(rows: EvalCase[], task: boolean) {
 
 export const measured = (row: EvalCase | null | undefined, key: string) => row?.metrics.find(m => m.name === key)?.value;
 const graphCount = (row?: EvalCase | null) => measured(row, "Graph-only calls");
+// A search result or a correct identifier in the answer is not a read.
+// Early runs did not record IDs. Never count missing telemetry as zero.
+export function allIdsInReads(row: EvalCase | null | undefined) {
+  if (!row || row.detail === "Invocation failed") return;
+  const [reads, roles] = ["IDs in reads", "Source roles"].map(name => {
+    const metrics = row.metrics.filter(m => m.name === name);
+    const m = metrics[0];
+    if (metrics.length !== 1 || m?.unit !== "fraction" || !m.total || m.total < 1 || !Number.isInteger(m.total) ||
+        !Number.isInteger(m.value) || m.value < 0 || m.value > m.total) return;
+    return m;
+  });
+  if (reads && roles && reads.total === roles.total) return reads.value === reads.total;
+}
+
 export const skillFilters = [
   ["skill-miss", "Graph + skill missed"], ["skill", "Skill changed the result"], ["skill-gain", "Skill gained a pass"], ["skill-loss", "Skill lost a pass"],
   ["skill-rag", "Skill differs from simple RAG"], ["source-only", "Answer right, sources missed"],
@@ -145,6 +159,7 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
         if (outcome === "skill-miss") return skill?.state === "miss";
         if (outcome === "unsupported") return selected.some(row => (measured(row, "Unsupported numbers") ?? 0) > 0);
         if (outcome === "source-only") return selected.some(r => measured(r, "Answer") === 1 && measured(r, "Sources") === 0);
+        if (outcome === "read-gap") return [graph, skill].some(r => r?.state === "pass" && allIdsInReads(r) === false);
         if (outcome === "no-read") return measured(skill, "Graph reads") === 0;
         if (outcome === "graph-read") return selected.slice(3).some(r => (measured(r, "Graph reads") ?? 0) > 0);
         if ((outcome === "skill" || outcome === "skill-loss" || outcome === "skill-gain" || outcome === "skill-rag") &&
@@ -258,6 +273,8 @@ export function ScenarioTable({ models, inputs, params }: {
           </optgroup>
           {evidence && <optgroup label="Evidence challenge">
             {repeatSize(models[0].run) && <option value="unsupported">Unsupported number</option>}
+            {models.some(m => m.rows.some(r => allIdsInReads(r) !== undefined)) &&
+              <option value="read-gap">Graph pass missing IDs in reads</option>}
             {skillFilters.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </optgroup>}
           {core && <optgroup label="Missed checks">

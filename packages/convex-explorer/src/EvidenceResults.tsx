@@ -1,5 +1,5 @@
 import { BriefRepeats } from "./BriefRepeats";
-import { groupDecisions, measured } from "./DecisionResults";
+import { allIdsInReads, groupDecisions, measured } from "./DecisionResults";
 import { repeatSize, evidenceGrade, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
 import { setParams } from "./router";
 
@@ -47,6 +47,8 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
     const results = matrix.map(q => q[i]).filter(scored);
     if (!results.length) return [];
     const passed = results.filter(r => r.state === "pass").length;
+    const traced = results.every(r => allIdsInReads(r) !== undefined)
+      ? results.filter(r => r.state === "pass" && allIdsInReads(r)).length : undefined;
     const calls = sum(results, "Tool calls");
     const within = calls === undefined ? undefined : budgets.map(k =>
       results.filter(r => r.state === "pass" && measured(r, "Tool calls")! <= k).length);
@@ -54,7 +56,7 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
       fields: fields(results, "Answer fields"), roles: fields(results, "Source roles"),
       numbers: fields(results, "Numbers"), decisions: fields(results, "Decisions and limits"),
       unknowns: fields(results, "Correctly unknown"), unsupported: sum(results, "Unsupported numbers"),
-      seen: fields(results, "IDs in reads"), calls, within, empty: sum(results, "Empty lookups"), blocked: sum(results, "Blocked calls"),
+      seen: fields(results, "IDs in reads"), traced, calls, within, empty: sum(results, "Empty lookups"), blocked: sum(results, "Blocked calls"),
       reads: sum(results, "Graph reads", true),
     }];
   });
@@ -144,6 +146,16 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       {set === "transfer" && <p className="ev-caption">These eight questions draw on 18 publications absent from the earlier answer keys.
         Only the two graph conditions have access to recorded source conflicts.</p>}
       {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
+      {graph?.traced !== undefined && skill?.traced !== undefined && <details className="ev-criteria ev-trace">
+        <summary>Passed with all source IDs in reads
+          <span>Graph {graph.traced}/{graph.score.total} · With skill {skill.traced}/{skill.score.total}</span>
+        </summary>
+        <p className="ev-caption">These answers passed the selected checks and every expected study ID appeared
+          in a successful lookup beyond search. A link to another study counts as a mention. This cannot establish
+          that the model checked the study or used it correctly. Grades stay the same.</p>
+        {(graph.traced < graph.score.correct || skill.traced < skill.score.correct) &&
+          <button className="subtle" onClick={() => review("read-gap")}>Show passes missing IDs in reads</button>}
+      </details>}
       {brief && <details className="ev-criteria">
         <summary>Unsupported numbers and source checks</summary>
         <table aria-label="Uncertainty and study IDs">

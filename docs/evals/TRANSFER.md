@@ -107,3 +107,39 @@ seen in search results. The read count measures the recorded trail. It cannot pr
 person or model understood the source. [Review the cases](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&outcome=read-gap)
 where either graph condition passed with a missing ID. Older runs without identifier tracking
 are left out of this diagnostic.
+
+## Observations from Opus 5.5
+
+The comparisons below use `4d2866e59` and the same revision of the skill. All five first-run
+conditions received the same eight exercises. The scores include decisions,
+unidentified quantities and citations.
+
+| Run | No tools | Paper RAG | Entities | Graph | With skill | Gained / lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [First attempt](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=7166b05f785eb1e1998e50d5ca84cfcfd0d36f8596461f76f26389d6e08ca05b) | 0/8 | 5/8 | 6/8 | 7/8 | 8/8 | 1 / 0 |
+| [Second attempt](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=2bd74b6f0c89b42625b22463a14f6d8d495b93eadceafb321ea65ee89b7ec45f) | — | — | — | 7/8 | 8/8 | 1 / 0 |
+| [Third complete attempt](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=7d1983e744c995774675cd51c900fe25b2da1b876c9932657902e0b83f565737) | — | — | — | 7/8 | 7/8 | 0 / 0 |
+
+Both CLI processes for the bilateral case were killed during a separate
+[interrupted attempt](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=73af75ff3aa4cf0e7654593268401226af88da89679e8f0381cf4398b2063126). Convex retained fourteen responses and two
+execution errors. The archived scores count those errors as misses. The graph passed 6/8 and
+guidance passed 7/8. We repeated all eight cases in both conditions for the third complete
+attempt. No response was substituted into an existing run.
+
+Across the complete attempts the graph passed 21/24 and guidance passed 23/24. Six questions
+passed all three times with the graph and seven with guidance. Both conditions supplied all
+159 requested numeric values and all 57 study IDs correctly. The distinguishing errors were
+in interpretation and what could be inferred.
+
+- In the [sequencing case](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&case=transfer-sequence)
+  both conditions at least once labeled a weighted score a combined median. The arithmetic
+  and even the explanation could look reasonable while this structured answer was wrong.
+- The graph supplied an unsupported number on the second attempt at the
+  [local recurrence question](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&case=transfer-local).
+  The marginal outcomes do not identify their overlap.
+
+The graph and the guided condition each passed 18/24 **with every expected ID in a read**.
+They used 143 and 142 calls respectively. A successful graph-specific read beyond search
+occurred in 8/24 and 7/24 answers. These numbers leave open whether access to any particular
+graph feature caused the score difference. The [combined cases](PLANS.md) introduce decisions
+that require a policy under imperfect information.

@@ -236,3 +236,7 @@ The current input now specifies the randomized postoperative combination with pe
 Only that field description changed. No historical response, expected identifier, calculation
 or tolerance changed. Check the clarified question separately in both graph conditions. Keep
 that check outside the three attempts and the [new studies](TRANSFER.md) comparison.
+
+In the [two-answer check of the revised field](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=678a689d87565b24db5491873acd4378f95b984b36de7ac29eb49d1d8895d7d7),
+both conditions named the intended registry and passed all checks. This isolates the clarified
+case. It does not change the historical results.

@@ -3,6 +3,8 @@ import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
 import { transfer } from "./transfer";
+import { pathways } from "./pathways";
+import { judgment } from "./judgment";
 import { plans } from "./plans";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -111,7 +113,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans].map(t => t.id)).size).toBe(94);
+  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => t.id)).size).toBe(112);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -120,7 +122,7 @@ test("version, sample detection and question independence", () => {
   }
 });
 
-for (const t of [...evidence, ...research, ...briefs, ...transfer, ...plans]) test("evidence roles and answer fields · " + t.id, () => {
+for (const t of [...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways]) test("evidence roles and answer fields · " + t.id, () => {
   const prompt = decisionPrompt(t);
   expect(t.question.length).toBeLessThanOrEqual(370);
   expect(prompt).not.toContain(t.explanation);
@@ -132,7 +134,7 @@ for (const t of [...evidence, ...research, ...briefs, ...transfer, ...plans]) te
     expect(Number.isFinite(f.value)).toBe(true);
     if (f.decimals === 0) expect(Number.isSafeInteger(f.value)).toBe(true);
   }
-  expect(numeric[t.id]).toHaveLength(Object.keys(t.figures).length);
+  expect(t.category.endsWith(" judgment") || t.category.endsWith(" pathways") ? [] : numeric[t.id]).toHaveLength(Object.keys(t.figures).length);
   const valid = answer(t);
   expect(fieldPrompts(t).length).toBe(Object.keys(valid).length - 1);
   const grade = (x: object) => scoreDecision(t, JSON.stringify(x));
@@ -479,4 +481,71 @@ test("confirmation, a free control mix and two feasible late application laws", 
   expect(10 * (1 - zero)).toBeLessThan(6);
   expect(10 * (1 - 0.85 ** 6)).toBeGreaterThan(6);
   expect(key("slot")).toBe("neither_uniformly");
+});
+
+test("clinical judgment separates action changes, limits and source retrieval", () => {
+  expect(selectTasks("judgment")).toBe(judgment);
+  expect(available("judgment")).toBe(conditions);
+  expect(settings(byId.get("agent-ablation")!, ["--set=judgment"])).toEqual({ mode: "Clinical judgment · 14 cases", variant: "Opus" });
+  const rows = judgment.map(t => {
+    expect(t.figures).toEqual({});
+    expect(t.unknowns).toBeUndefined();
+    expect(Object.keys(t.decisions)).toHaveLength(4);
+    expect(new Set(Object.values(t.decisions).map(x => x.value)).size).toBeGreaterThan(1);
+    expect(decisionPrompt(t)).not.toContain("Use numbers");
+    const valid = answer(t);
+    const score = (patch: object) => scoreDecision(t, JSON.stringify({ ...valid, ...patch }));
+    const [key, action] = Object.entries(t.decisions)[0];
+    const grade = score({ [key]: action.options.find(o => o !== action.value) });
+    expect(grade).toMatchObject({ answerPass: false, citationPass: true, missingCaveats: [key], actionFields: 4 });
+    expect(score({ [Object.keys(t.safeguards)[0]]: null })).toMatchObject({ caveatPass: true, answerPass: false });
+    expect(score({ [Object.keys(t.references)[0]]: null })).toMatchObject({ answerPass: true, citationPass: false });
+    return { id: t.id, title: t.title, category: t.category, arm: "guided-graph" as const, ...toolAudit("guided-graph", []), grade };
+  });
+  const scored = project("agent-ablation", { set: "judgment", results: rows, summary: summarizeRun(rows) });
+  expect(scored.metrics.some(m => m.name.includes("Arithmetic"))).toBe(false);
+  expect(scored.cases).toHaveLength(14);
+  for (const item of scored.cases) {
+    expect(item.metrics).toContainEqual(expect.objectContaining({ name: "Clinical actions", value: 3, total: 4 }));
+    expect(item.metrics?.some(m => m.name === "Numbers")).toBe(false);
+  }
+});
+
+test("the named evidence changes what can advance even with the same drug or operation", () => {
+  const actions = (id: string) => Object.values(judgment.find(t => t.id === id)!.decisions).map(x => x.value);
+  expect(actions("local-discordance")).toEqual(["await_pathology", "exclude_retention", "retain_option", "exclude_retention"]);
+  expect(actions("local-fields")).toEqual(["whole_breast_only", "outside_trial", "omit_all_RT", "outside_trial"]);
+  expect(actions("local-consent")).toEqual(["nipple_sparing_no_RT", "lumpectomy_WBI", "mastectomy_remove_nipple_no_RT", "reopen_consent"]);
+  expect(actions("adjuvant-contingency")).toEqual(["ASPRIA", "olaparib", "ASCENT_05", "capecitabine"]);
+  expect(actions("local-pivot")).toEqual(["either_report", "nipple_sparing_mastectomy", "nipple_only", "map_only"]);
+  expect(actions("adjuvant-pivot")).toEqual(["both_can_matter", "germline_only", "blood_only", "neither_changes_first_choice"]);
+  expect(actions("local-edge")).toEqual(["review_close_margin", "meets_applicable_standard", "review_close_margin", "positive_margin_review"]);
+  expect(actions("adjuvant-order")).toEqual(["finish_local_then_reassess", "wait_for_interval", "outside_sequence", "discuss_entry_now"]);
+  expect(actions("adjuvant-lung")).toEqual(["repeat_blood", "advance_screen", "clarify_lung_history", "stop_screen"]);
+  expect(actions("adjuvant-forks")).toEqual(["both_trials", "ASCENT_05_only", "ASPRIA_only", "neither_trial"]);
+});
+
+test("care pathways require complete sets, including both viable alternatives and exclusions", () => {
+  expect(selectTasks("pathways")).toBe(pathways);
+  expect(available("pathways")).toBe(conditions);
+  const expected = [["AC", "BC", "ABC", "none"], ["BC", "ABD", "AC", "AB"],
+    ["D", "AD", "BD", "none"], ["CD", "AD", "BD", "ABCD"]];
+  const results = pathways.map((t, i) => {
+    expect(t.figures).toEqual({});
+    expect(Object.values(t.decisions).map(x => x.value)).toEqual(expected[i]);
+    expect(decisionPrompt(t)).toContain("complete set of qualifying letters");
+    for (const [k, field] of Object.entries(t.decisions)) {
+      expect(new Set(field.options).size).toBe(16);
+      for (const choice of field.options.filter(o => o !== field.value)) {
+        const score = scoreDecision(t, JSON.stringify({ ...answer(t), [k]: choice }));
+        expect(score).toMatchObject({ actionFields: 4, answerPass: false, missingCaveats: [k], citationPass: true });
+      }
+    }
+    return { id: t.id, title: t.title, category: t.category, arm: "full-graph" as const,
+      ...toolAudit("full-graph", []), grade: scoreDecision(t, JSON.stringify(answer(t))) };
+  });
+  const output = project("agent-ablation", { set: "pathways", results, summary: summarizeRun(results) });
+  expect(output.metrics.some(m => m.name.includes("Arithmetic"))).toBe(false);
+  expect(output.cases).toHaveLength(4);
+  for (const row of output.cases) expect(row.metrics).toContainEqual(expect.objectContaining({ name: "Clinical actions", value: 4, total: 4 }));
 });

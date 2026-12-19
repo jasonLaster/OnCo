@@ -374,3 +374,24 @@ test("the numeric index keeps the time unit and order of a reported difference",
     expect(JSON.stringify(rows)).not.toMatch(/"context":|"source":/);
   }
 });
+
+test("methods are opt-in, identical on paper reads and confined to authorized sources", async () => {
+  const { methods } = await import("./protocols");
+  for (const [query, note] of methods) {
+    const hits = await invoke("entities", "search_entities", { query }, true);
+    expect(JSON.stringify(hits)).not.toContain(note);
+    const hit = (hits as { id: string; pmid?: string; nct?: string }[]).find(h => (h.pmid ?? h.nct) === query)!;
+    for (const arm of ["entities", "full-graph"] as const) {
+      expect(await invoke(arm, "get_entity", { id: hit.id }, true)).toMatchObject({ protocol: note });
+      expect(await invoke(arm, "get_entity", { id: hit.id })).not.toHaveProperty("protocol");
+    }
+    if (query.startsWith("NCT")) {
+      await expect(invoke("paper-rag", "get_entity", { id: hit.id }, true)).rejects.toThrow();
+    } else {
+      const args = { pmid: query };
+      expect(await invoke("paper-rag", "read_paper", args, true)).toContain(note);
+      expect(await invoke("paper-rag", "read_paper", args)).not.toContain(note);
+      expect(await invoke("full-graph", "get_paper_results", args, true)).toContainEqual({ protocol: note });
+    }
+  }
+}, 60_000);

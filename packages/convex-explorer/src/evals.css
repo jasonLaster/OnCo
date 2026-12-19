@@ -579,8 +579,9 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 
 /* The model comparison separates the archived study from the synthetic scenarios. */
 .ev-model-sets {
-  display: flex;
-  gap: clamp(14px, 2.4vw, 34px);
+  display: grid;
+  grid-template-columns: repeat(8, auto);
+  gap: clamp(8px, 1vw, 14px);
   padding-inline: 22px;
   border-bottom: var(--ev-rule);
   background: var(--ev-soft);
@@ -588,6 +589,9 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   font-weight: 600;
 }
 .ev-model-sets a {
+  text-wrap: balance;
+  text-align: center;
+  overflow-wrap: normal;
   color: var(--muted);
   justify-content: center;
   min-width: 44px;
@@ -597,7 +601,6 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   text-decoration: none;
   box-shadow: inset 0 -2px transparent;
 }
-.ev-model-sets a:last-child { margin-left: auto; }
 .ev-model-sets a:hover { color: var(--ink); }
 .ev-model-sets a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
 .ev-history-mode, .ev-scenario-topic { font-size: 12px; color: var(--muted); }
@@ -663,7 +666,6 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-set-long { display: none; }
   .ev-model-sets { justify-content: space-between; font-size: 12px; gap: 6px; padding-inline: 14px; }
   .ev-model-sets a { min-height: 44px; }
-  .ev-model-sets a:last-child { margin: 0; }
   .ev-scenario-line { padding-inline: 14px; gap: 7px; font-size: 13px; }
   .ev-scenario-content :is(th, td) { padding-right: 7px; font-size: 12px; }
   .ev-scenario-content :is(th, td):last-child { padding-right: 0; }
@@ -769,6 +771,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 }
 
 /* Choose the question bank before narrowing the clinical topic. */
+.ev-question-controls { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; }
 .ev-question-topics {
   display: flex;
   flex-wrap: wrap;
@@ -789,7 +792,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 }
 .ev-question-topics a:hover { color: var(--ink); }
 .ev-question-topics a[aria-current] { color: var(--accent); background: var(--ev-focus); }
-.ev-question-topics + .ev-agent { padding-top: 12px; }
+.ev-question-controls + .ev-agent { padding-top: 12px; }
 .ev-evidence .ev-chart-title label { display: flex; align-items: center; gap: 9px; }
 .ev-evidence tbody td { font-variant-numeric: tabular-nums; }
 .ev-paired,
@@ -820,7 +823,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 @media (max-width: 670px) {
   .ev-question-topics { justify-content: space-between; gap: 0; padding-inline: 8px; }
   .ev-question-topics a { font-size: 12px; padding-inline: 6px; }
-  .ev-question-topics + .ev-agent { padding-top: 9px; }
+  .ev-question-controls + .ev-agent { padding-top: 9px; }
   .ev-paired { font-size: 13px; }
   .ev-evidence[data-single="true"] :is(th, td) + :is(th, td) { padding-left: 5px; }
   .ev-evidence[data-single="true"] tbody td:nth-child(n+3) { font-size: 12px; }
@@ -847,12 +850,11 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-set-short { display: inline; }
   .ev-model-sets .ev-set-long { display: none; }
 }
-@media (max-width: 615px) {
-  .ev-model-sets { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 5px; }
-  .ev-model-sets a { grid-column: span 3; text-align: center; line-height: 1.2; text-wrap: balance; }
-  .ev-model-sets a:nth-child(n+5) { grid-column: span 4; }
+@media (max-width: 760px) {
+  .ev-model-sets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 5px; }
+  .ev-model-sets a { line-height: 1.2; }
 }
-@media (min-width: 440px) and (max-width: 615px) {
+@media (min-width: 440px) and (max-width: 760px) {
   .ev-model-sets .ev-set-short { display: none; }
   .ev-model-sets .ev-set-long { display: inline; }
 }
@@ -912,3 +914,9 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 .ev-field-focus { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-bottom: 10px;
   padding: 8px 12px; border-radius: 8px; background: var(--ev-focus); font-size: 13px; cursor: pointer; }
 .ev-field-focus input { flex: none; margin: 0; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+
+.ev-clinical-sets a[aria-current] { color: var(--ink); background: var(--ev-soft); box-shadow: inset 0 0 0 1px var(--border); }
+@media (max-width: 680px) {
+  .ev-question-controls .ev-question-topics { width: 100%; }
+  .ev-clinical-sets a { flex: 1; justify-content: center; }
+}

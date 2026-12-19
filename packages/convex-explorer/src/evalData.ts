@@ -77,7 +77,7 @@ export function evalName(suite: Suite) {
 export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
-    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget combined decisions treatment plans new studies transfer decision briefs uncertainty unsupported estimates repeatability",
+    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget clinical judgment care pathways tumor board local therapy combined decisions treatment plans new studies transfer decision briefs uncertainty unsupported estimates repeatability",
       "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
@@ -103,6 +103,14 @@ export const evidenceTools = [...modelTools, ["guided-graph", "Graph + skill", "
 export const evidenceTopics = { nipple: "Margin evidence", adjuvant: "Adjuvant evidence" } as const;
 export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant research" } as const;
 export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
+export const judgmentTopics = { nipple: "Local judgment", adjuvant: "Adjuvant judgment" } as const;
+export const pathwayTopics = { nipple: "Local pathways", adjuvant: "Adjuvant pathways" } as const;
+export function pathwayRun(r?: Run) {
+  return r?.suite === modelSuite && /^Care pathways( · sample)?$/.test(r.mode ?? "");
+}
+export function judgmentRun(r?: Run) {
+  return pathwayRun(r) || (r?.suite === modelSuite && /^Clinical judgment( · 14 cases)?( · sample)?$/.test(r.mode ?? ""));
+}
 export const planTopics = { nipple: "Margin plan", adjuvant: "Adjuvant plan" } as const;
 export function planRun(r?: Run) {
   return r?.suite === modelSuite && (r.mode === "Combined decisions" || r.mode === "Combined decisions · sample");
@@ -115,6 +123,8 @@ export function briefRun(r?: Run) {
   return r?.suite === modelSuite && (r.mode === "Decision briefs" || r.mode === "Decision briefs · sample");
 }
 export function repeatSize(r: Run) {
+  if (pathwayRun(r)) return 4;
+  if (judgmentRun(r)) return r.mode?.includes(" · 14 cases") ? 14 : 10;
   return planRun(r) ? 6 : transferRun(r) ? 8 : briefRun(r) ? 10 : undefined;
 }
 export function researchRun(r?: Run) {
@@ -124,20 +134,21 @@ export function unlimited(r: Run) {
   return researchRun(r) && !!r.mode?.includes(" · unlimited");
 }
 export function evidenceSet(r: Run) {
-  return planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
+  return pathwayRun(r) ? "pathways" : judgmentRun(r) ? "judgment" : planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
 }
 export function evidenceRun(r?: Run) {
-  return planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
+  return judgmentRun(r) || planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
 }
 export function hasSensitivity(run: Run) {
   return planRun(run) && run.metrics.some(m => m.name.startsWith("Sensitivity · "));
 }
 export function evidenceGrade(key: string | null, run: Run) {
+  if (judgmentRun(run)) return key === "all" || key === "answer" || key === "sources" || key === "strict" ? key : "actions";
   if (key === "sensitivity" && hasSensitivity(run)) return key;
   return key === "answer" || key === "choices" || key === "numbers" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
-  const topics = set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
+  const topics = set === "pathways" ? pathwayTopics : set === "judgment" ? judgmentTopics : set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
   return key === "nipple" || key === "adjuvant" ? topics[key] : "";
 }
 export const decisionTopics = { nipple: "Nipple margin", adjuvant: "Adjuvant planning" } as const;
@@ -172,6 +183,7 @@ export function coreRun(run: Run) {
 export function scoreScope(run: Run) {
   if (toolAudit(run)) return decisionRun(run) ? "Decisions · tool audit" : "Original · tool audit";
   if (coreRun(run)) return sample(run) ? "Original sample" : "Original benchmark";
+  if (judgmentRun(run) && run.status === "complete") return run.mode + " · all checks";
   if (!decisionRun(run)) return run.mode;
   if (sample(run)) return "Decision sample";
   return run.reference?.startsWith("Regraded ") ? "Decisions · regrade" : "Decision scenarios";
@@ -250,16 +262,16 @@ export function scenarioGrade(run: Run, params: URLSearchParams) {
 
 export function scenarioRows(rows: EvalCase[], topic: string, strict: boolean, grade = "") {
   return rows.filter(r => !topic || r.group?.startsWith(topic + " · ")).map(item => {
-    if (grade === "answer" || grade === "sources" || grade === "choices" || grade === "numbers" || grade === "sensitivity") {
+    if (grade === "actions" || grade === "answer" || grade === "sources" || grade === "choices" || grade === "numbers" || grade === "sensitivity") {
       // Inspect existing checks in isolation. In particular, a rounding
       // error need not have changed the selected policy or evidence limit.
-      const label = { answer: "Answer", sources: "Sources", choices: "Decisions and limits", numbers: "Numbers",
+      const label = { actions: "Clinical actions", answer: "Answer", sources: "Sources", choices: "Decisions and limits", numbers: "Numbers",
         sensitivity: "Changed assumption" }[grade];
       const scores = item.metrics.filter(m => m.name === label);
       const score = scores[0];
       if (item.state === "gap" || scores.length !== 1 || score?.unit !== "fraction" || !score.total ||
         !Number.isInteger(score.total) || score.total < 1 || !Number.isInteger(score.value) ||
-        score.value < 0 || score.value > score.total ||
+        score.value < 0 || score.value > score.total || (grade === "actions" && score.total !== 4) ||
         ((grade === "answer" || grade === "sources" || grade === "sensitivity") && score.total !== 1)) return { ...item, state: "gap" as const };
       const pass = item.detail !== "Invocation failed" && score.value === score.total;
       return { ...item, state: pass ? "pass" as const : "miss" as const };

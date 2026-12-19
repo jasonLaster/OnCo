@@ -9,6 +9,8 @@ import { evidence } from "../eval-agent-ablation/evidence";
 import { research } from "../eval-agent-ablation/research";
 import { briefs } from "../eval-agent-ablation/briefs";
 import { transfer } from "../eval-agent-ablation/transfer";
+import { pathways } from "../eval-agent-ablation/pathways";
+import { judgment } from "../eval-agent-ablation/judgment";
 import { plans } from "../eval-agent-ablation/plans";
 import { decisions } from "../eval-agent-ablation/decisions";
 import { fieldPrompts } from "../eval-agent-ablation/decision-grader";
@@ -84,7 +86,7 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
     case "agent-ablation":
       return [
         ...tasks.map(t => ({ id: t.id, group: t.category, title: t.question, records: t.checks.allowedCitations })),
-        ...[...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
+        ...[...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: fieldPrompts(t).map(field => [field]) })),
       ];

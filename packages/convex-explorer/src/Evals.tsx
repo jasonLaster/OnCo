@@ -10,7 +10,7 @@ import { Empty, SearchBox, Skeleton } from "./ui";
 import {
   attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, number, sample, source, status, trend, value,
   chartWindow, evalName, filterInputs, historyFilter, matchesEval, modelName, modelTitle, modelPair, modelSuite, sources, studyPeer,
-  briefTopics, planTopics, transferTopics, compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, evidenceGrade, evidenceOpus, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, evidenceTopics, researchTopics, unlimited, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
+  briefTopics, judgmentTopics, pathwayTopics, planTopics, transferTopics, compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, evidenceGrade, evidenceOpus, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, evidenceTopics, researchTopics, unlimited, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
   type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
 } from "./evalData";
 import { criteria, ModelSets, ScenarioPrompt, ScenarioTable, toolOutcomes } from "./DecisionResults";
@@ -581,7 +581,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const toggle = url(browsing && !view && params.get("suite") === suite.id ? "" : suite.id,
     { ...Object.fromEntries(params), view: browsing ? view : "inputs",
     from: browsing ? undefined : view, input: undefined, ip: undefined,
-    group: !browsing && suite.id === modelSuite ? (["plans", "transfer", "briefs", "research", "evidence"].includes(params.get("set") ?? "") ?
+    group: !browsing && suite.id === modelSuite ? (["pathways", "judgment", "plans", "transfer", "briefs", "research", "evidence"].includes(params.get("set") ?? "") ?
       evidenceTopic(params.get("topic"), params.get("set")) : scenarioTopic(params.get("topic"))) : undefined });
   const latest = latestRun(suite, params.get("status") === "excluded");
   // Pinning a run or comparison always wins. The catalog only carries the first
@@ -591,7 +591,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const runs = history.results.length ? history.results : suite.recent;
   const models = suite.id === modelSuite && auto;
   const requested = params.get("set");
-  const challenge = requested === "plans" || requested === "transfer" || requested === "briefs" || requested === "evidence" || requested === "research";
+  const challenge = requested === "pathways" || requested === "judgment" || requested === "plans" || requested === "transfer" || requested === "briefs" || requested === "evidence" || requested === "research";
   const uncapped = requested === "research" && params.get("budget") === "unlimited";
   const core = !challenge && (requested === "core" || params.get("grade") === "task");
   // A topic, grading rule or old case link without a set still addresses the
@@ -602,8 +602,8 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   // several pages. Fall back only when we've seen the entire history.
   const exhausted = history.status === "Exhausted";
   const evidence = models && preferEvidence ?
-    evidenceOpus(history.results, challenge ? requested : "plans", uncapped) ??
-      (!requested && exhausted ? evidenceOpus(history.results, "transfer") ?? evidenceOpus(history.results, "briefs") ?? evidenceOpus(history.results, "research") ?? evidenceOpus(history.results, "evidence") : undefined) : undefined;
+    evidenceOpus(history.results, challenge ? requested : "judgment", uncapped) ??
+      (!requested && exhausted ? evidenceOpus(history.results, "plans") ?? evidenceOpus(history.results, "transfer") ?? evidenceOpus(history.results, "briefs") ?? evidenceOpus(history.results, "research") ?? evidenceOpus(history.results, "evidence") : undefined) : undefined;
   const opus = models ? evidence ?? (!challenge && (!preferEvidence || exhausted) ? opusRun(history.results, core) : undefined) : undefined;
   const decisions = models && !challenge && !core && !opus ? decisionPair(history.results) : undefined;
   const seek = models && !opus && history.status === "CanLoadMore";
@@ -704,6 +704,10 @@ export function EvalTabs({ selected, view, params }: { selected?: string; view?:
 }
 
 function modelDescription(params: URLSearchParams) {
+  if (!params.get("view") && params.get("set") === "pathways")
+    return "Can Opus keep every defensible path open as new results arrive?";
+  if (!params.get("view") && params.get("set") === "judgment")
+    return "Can Opus tell when a new clinical finding should change the next step?";
   if (!params.get("view") && params.get("set") === "plans")
     return "What changes when timing, trial access and imperfect information enter the same decision?";
   if (!params.get("view") && params.get("set") === "transfer")
@@ -976,6 +980,8 @@ export function InputList({ rows, params, version }: { rows: EvalInput[]; params
         </>;
         if (row.group === decisionTopics.nipple || row.group === decisionTopics.adjuvant ||
           row.group === evidenceTopics.nipple || row.group === evidenceTopics.adjuvant ||
+          row.group === pathwayTopics.nipple || row.group === pathwayTopics.adjuvant ||
+          row.group === judgmentTopics.nipple || row.group === judgmentTopics.adjuvant ||
           row.group === planTopics.nipple || row.group === planTopics.adjuvant ||
           row.group === transferTopics.nipple || row.group === transferTopics.adjuvant ||
           row.group === briefTopics.nipple || row.group === briefTopics.adjuvant ||

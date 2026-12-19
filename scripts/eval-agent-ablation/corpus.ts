@@ -1,3 +1,4 @@
+import { methods } from "./protocols";
 import { graph } from "../../src/lib/graph";
 import { paperResults } from "../../src/data/paper-results";
 import type { Arm } from "./mcp-server";
@@ -50,8 +51,9 @@ export function resultIndex(result: object) {
     .map(([key, value]) => [key, key === "sourceConflict" ? !!value : value]));
 }
 
-export async function lookup(arm: Arm, name: string, args: Args) {
+export async function lookup(arm: Arm, name: string, args: Args, protocols = false) {
   const g = graph();
+  const note = (id: string) => protocols ? methods.get(id) : undefined;
   const pmid = args.pmid ?? "";
   if (arm === "paper-rag") {
     const papers = g.kind("paper").filter(p => p.pmid);
@@ -65,7 +67,7 @@ export async function lookup(arm: Arm, name: string, args: Args) {
     const excerpts = rows(pmid).flatMap(r => [
       "source" in r && r.source?.text, "context" in r && r.context?.text,
     ]).filter(Boolean);
-    return [...new Set([p?.name, p?.tldr, ...excerpts].filter(Boolean))].join("\n\n");
+    return [...new Set([p?.name, p && note(pmid), p?.tldr, ...excerpts].filter(Boolean))].join("\n\n");
   }
   if (arm === "bare") throw new Error("Tool unavailable");
   switch (name) {
@@ -81,17 +83,23 @@ export async function lookup(arm: Arm, name: string, args: Args) {
         return newer.length ? { ...hit, laterReportsForSomeResults: [...new Set(newer)] } : hit;
       });
     }
-    case "get_entity": return redact(g.byId.get(args.id!) ?? null);
+    case "get_entity": {
+      const entity = redact(g.byId.get(args.id!) ?? null);
+      const protocol = note(entity?.pmid ?? entity?.nct);
+      return protocol ? { protocol, ...entity } : entity;
+    }
     case "get_paper_results": {
       const source = rows(pmid);
+      const protocol = /^\d+$/.test(pmid) ? note(pmid) : undefined;
+      const header = protocol ? [{ protocol }] : [];
       const project = (r: object) => args.view === "index" ? resultIndex(r) : r;
-      if (arm !== "full-graph") return redact(source).map(project);
+      if (arm !== "full-graph") return [...header, ...redact(source).map(project)];
       const { citingClaims, resultUpdate } = await import("./argument-tools");
-      return source.map(r => {
+      return [...header, ...source.map(r => {
         const update = resultUpdate(r);
         const claims = citingClaims(r);
         return { ...project(r), ...(update && { supersededBy: update }), ...(claims && { citingClaims: claims }) };
-      });
+      })];
     }
     default:
       if (arm !== "full-graph") throw new Error("Tool unavailable");

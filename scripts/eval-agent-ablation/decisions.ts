@@ -5,7 +5,9 @@
  * Only decisionPrompt() crosses the model boundary. Do not import this in MCP.
  */
 export type DecisionGroup = "Nipple margin" | "Adjuvant planning" | "Margin evidence" | "Adjuvant evidence" | "Margin research" | "Adjuvant research" | "Margin brief" | "Adjuvant brief"
-  | "Margin transfer" | "Adjuvant transfer" | "Margin plan" | "Adjuvant plan";
+  | "Margin transfer" | "Adjuvant transfer" | "Margin plan" | "Adjuvant plan" | "Local judgment" | "Adjuvant judgment" | "Local pathways" | "Adjuvant pathways";
+
+export const clinicalCase = (category: string) => category.endsWith(" judgment") || category.endsWith(" pathways");
 type NumberField = { label: string; value: number; decimals: number };
 type Choice = { label: string; value: string; options: string[] };
 export type Decision = {

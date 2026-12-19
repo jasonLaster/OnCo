@@ -3,7 +3,7 @@ import { Check, ChevronDown, Link2, X } from "lucide-react";
 import { buildUrl, setParams } from "./router";
 import { SearchBox } from "./ui";
 import {
-  briefRun, planRun, transferRun, repeatSize, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
+  briefRun, judgmentRun, planRun, transferRun, repeatSize, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
   type EvalCase, type EvalInput, type Run,
 } from "./evalData";
 
@@ -13,27 +13,33 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
   const { topic, strict } = scenarioGrade(run, params);
   const grade = evidence ? evidenceGrade(params.get("grade"), run) || undefined : strict ? "strict" : undefined;
   const pages = [
-    ["plans", "Plans", "Combined decisions"], ["transfer", "New studies", "New studies"], ["briefs", "Briefs", "Decision briefs"], ["research", "Open research", "Open research"], ["evidence", "Named studies", "Named studies"],
+    ["judgment", "Judgment", "Clinical judgment"], ["plans", "Combined", "Combined decisions"], ["transfer", "New studies", "New studies"], ["briefs", "Briefs", "Decision briefs"], ["research", "Open research", "Open research"], ["evidence", "Named studies", "Named studies"],
     ["decisions", "Decisions", "Decisions"], ["core", "Original", "Original benchmark"],
   ] as const;
   return <>
     <div role="navigation" className="ev-model-sets" aria-label="Model comparison questions">
       {pages.map(([set, label, name]) =>
-        <a key={set} aria-label={name} aria-current={current === set ? "page" : undefined}
+        <a key={set} aria-label={name} aria-current={(current === "pathways" ? "judgment" : current) === set ? "page" : undefined}
           href={buildUrl("evals", "", { suite: modelSuite, set })}>
           <span className="ev-set-long">{name}</span><span className="ev-set-short">{label}</span>
         </a>)}
     </div>
-    {(evidence || decisions) && <div role="navigation" className="ev-question-topics" aria-label="Clinical topic">
+    {(evidence || decisions) && <div className="ev-question-controls">
+    {judgmentRun(run) && <div role="navigation" className="ev-question-topics ev-clinical-sets" aria-label="Clinical judgment format">
+      {([["judgment", "Next action"], ["pathways", "Care pathways"]] as const).map(([set, label]) =>
+        <a key={set} aria-current={current === set ? "page" : undefined} href={buildUrl("evals", "", { suite: modelSuite, set, grade, topic: params.get("topic") ?? undefined })}>{label}</a>)}
+    </div>}
+    <div role="navigation" className="ev-question-topics" aria-label="Clinical topic">
       {(["", "nipple", "adjuvant"] as const).map(key => {
         const active = key ? topic === (evidence ? evidenceTopic(key, current) : decisionTopics[key]) : !topic;
-        const label = key === "nipple" && current === "transfer" ? "Surgery" : key ? decisionTopics[key] : evidence ? "All cases" : "All decisions";
+        const label = key === "nipple" && judgmentRun(run) ? "Local therapy" : key === "nipple" && current === "transfer" ? "Surgery" : key ? decisionTopics[key] : evidence ? "All cases" : "All decisions";
         return <a key={key} aria-label={label} aria-current={active ? "page" : undefined}
           href={buildUrl("evals", "", { suite: modelSuite, set: current, topic: key, grade, budget: unlimited(run) ? "unlimited" : undefined,
             run: params.get("run") ?? undefined, compare: decisions ? params.get("compare") ?? undefined : undefined })}>
           {key === "adjuvant" ? <>Adjuvant<span className="ev-set-long">&nbsp;planning</span></> : label}
         </a>;
       })}
+    </div>
     </div>}
   </>;
 }
@@ -57,7 +63,8 @@ export function ScenarioPrompt({ input, misses }: { input: EvalInput; misses?: M
       {input.records.map(id => <a key={id} href={sourceLink(id)} target="_blank" rel="noreferrer">{id}</a>)}
     </div>}
     <details className="ev-fields">
-      <summary>Requested calculations and choices</summary>
+      <summary>{/ (judgment|pathways)$/.test(input.group) ? "Clinical actions and evidence checks" : "Requested calculations and choices"}</summary>
+      {/ (judgment|pathways)$/.test(input.group) && <p className="ev-field-note">Start each row from the original case. Change only the stated facts and assume other criteria are met.{input.group.endsWith(" pathways") && " Choose every qualifying letter. Ignore enrollment status and access."}</p>}
       {fields.some(f => f.miss) && <p className="ev-field-note">Misses use the full rubric. Each flag names the tool sets that missed that field.</p>}
       {changed.length > 0 && <label className="ev-field-focus">
         <input type="checkbox" checked={focused} onChange={e => setDifferences(e.target.checked)} />
@@ -169,6 +176,7 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
     if (selected && !other) {
       const [bare, rag, entities, graph, skill] = selected;
       if (evidence) {
+        if (outcome === "clinical-miss") return selected.some(r => r?.metrics.some(m => m.name === "Clinical actions" && m.total === 4 && m.value < 4));
         if (outcome === "skill-miss") return skill?.state === "miss";
         if (outcome === "unsupported") return selected.some(row => (measured(row, "Unsupported numbers") ?? 0) > 0);
         if (outcome === "source-only") return selected.some(r => measured(r, "Answer") === 1 && measured(r, "Sources") === 0);
@@ -291,7 +299,7 @@ export function ScenarioTable({ models, inputs, params }: {
   const context = evidence ? { set: evidenceSet(models[0].run), budget: unlimited(models[0].run) ? "unlimited" : undefined } : {};
   return <section className="ev-panel ev-scenarios" data-paired={!solo} data-evidence={evidence} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
-      <h2 aria-live="polite">{topic || (core ? "Original tasks" : planRun(models[0].run) ? "Combined decisions" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
+      <h2 aria-live="polite">{topic || (core ? "Original tasks" : context.set === "pathways" ? "Care pathways" : judgmentRun(models[0].run) ? "Clinical judgment" : planRun(models[0].run) ? "Combined decisions" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
       <div className="ev-toolbar">
         <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ ...context, case: s })} placeholder={"Search " + noun} />
         <select aria-label={"Filter " + noun} value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}
@@ -302,7 +310,8 @@ export function ScenarioTable({ models, inputs, params }: {
             {models.length === 2 && <option value="changed">Models differ</option>}
           </optgroup>
           {evidence && <optgroup label="Evidence challenge">
-            {repeatSize(models[0].run) && <option value="unsupported">Unsupported number</option>}
+            {judgmentRun(models[0].run) && <option value="clinical-miss">Missed clinical action</option>}
+            {!judgmentRun(models[0].run) && repeatSize(models[0].run) && <option value="unsupported">Unsupported number</option>}
             {models.some(m => m.rows.some(r => allIdsInReads(r) !== undefined)) &&
               <option value="read-gap">Graph pass missing IDs in reads</option>}
             {skillFilters.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -365,7 +374,7 @@ export function ScenarioTable({ models, inputs, params }: {
                   {calls !== undefined && <small>{calls} tool {calls === 1 ? "call" : "calls"}{graphCalls !== undefined && " · " + graphCalls + " graph-only"}{reads !== undefined && " · " + reads + " evidence " + (reads === 1 ? "read" : "reads")}</small>}
                   {blocked > 0 && <small>{blocked} blocked by lookup limit</small>}
                   {errors !== undefined && errors > blocked && <small>{errors - blocked} tool {errors - blocked === 1 ? "error" : "errors"}</small>}
-                  {evidence && <small>{["Numbers", "Decisions and limits", "Source roles", "IDs in reads", "Correctly unknown"].flatMap(label => {
+                  {evidence && <small>{(judgmentRun(models[0]?.run) ? ["Clinical actions", "Evidence limit", "Source roles", "IDs in reads"] : ["Numbers", "Decisions and limits", "Source roles", "IDs in reads", "Correctly unknown"]).flatMap(label => {
                     const metric = row.metrics.find(m => m.name === label);
                     return metric ? [metric.value + "/" + metric.total + " " + label.toLowerCase()] : [];
                   }).join(" · ")}</small>}

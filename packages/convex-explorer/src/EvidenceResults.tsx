@@ -54,6 +54,7 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
     const within = calls === undefined ? undefined : budgets.map(k =>
       results.filter(r => r.state === "pass" && measured(r, "Tool calls")! <= k).length);
     return [{ arm, label, hint, score: { correct: passed, total: results.length },
+      actions: fields(results, "Clinical actions"), limit: fields(results, "Evidence limit"),
       fields: fields(results, "Answer fields"), roles: fields(results, "Source roles"),
       numbers: fields(results, "Numbers"), decisions: fields(results, "Decisions and limits"),
       unknowns: fields(results, "Correctly unknown"), unsupported: sum(results, "Unsupported numbers"),
@@ -76,6 +77,8 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
 }
 
 const criteria = {
+  actions: "A case passes when all four clinical actions are correct. Citations and evidence limits are scored separately.",
+  all: "Passes require all four actions, the evidence limit and each study ID.",
   "": "Passes require the answer and every source in its correct role.",
   answer: "Passes require every number, decision and evidence limit, regardless of source IDs.",
   choices: "Only decisions, evidence limits and explicitly unknown quantities count. Numerical estimates and citations are scored separately.",
@@ -91,6 +94,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
   const set = evidenceSet(run);
   const capped = researchRun(run) && !unlimited(run);
   const brief = !!repeatSize(run);
+  const clinical = set === "judgment" || set === "pathways";
   const paired = scores?.paired;
   const graph = scores?.table.find(row => row.arm === "full-graph");
   const skill = scores?.table.find(row => row.arm === "guided-graph");
@@ -116,11 +120,17 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       <label><span>Grading</span>
         <select aria-label="Grading rule" value={grade}
           onChange={e => setParams({ grade: e.target.value, set })}>
+          {clinical ? <>
+            <option value="actions">Clinical actions</option>
+            <option value="answer">Actions and limit</option>
+            <option value="all">All checks</option>
+          </> : <>
           <option value="">All checks</option>
           <option value="answer">Answer only</option>
           <option value="choices">Decisions and limits</option>
           {hasSensitivity(run) && <option value="sensitivity">Changed assumption</option>}
           <option value="numbers">Numbers only</option>
+          </>}
           <option value="sources">Sources only</option>
           <option value="strict">Strict format</option>
         </select>
@@ -131,15 +141,15 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       "No unambiguous results for this selection."}</p> : <>
       <table aria-label="Evidence challenge results by tool set">
         <thead><tr><th scope="col">Tool set</th><th scope="col">Passed</th>
-          <th scope="col">Fields</th><th scope="col">Sources</th></tr></thead>
-        <tbody>{scores.table.map(({ arm, label, hint, score, fields, roles }) => {
+          <th scope="col">{clinical ? "Actions" : "Fields"}</th><th scope="col">Sources</th></tr></thead>
+        <tbody>{scores.table.map(({ arm, label, hint, score, fields, actions, roles }) => {
           const rate = 100 * score.correct / score.total;
           return <tr key={arm}>
             <th scope="row">{label}<small>{hint}</small></th>
             <td><div><strong>{display(score)}</strong><span>{number(Math.round(rate * 10) / 10)}%</span></div>
               <div className="ev-score-track" aria-hidden="true"><i style={{ width: rate + "%" }} /></div>
             </td>
-            <td>{display(fields)}</td><td>{display(roles)}</td>
+            <td>{display(clinical ? actions : fields)}</td><td>{display(roles)}</td>
           </tr>;
         })}</tbody>
       </table>
@@ -150,7 +160,12 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
         {(paired.gained + paired.lost) > 0 && <button className="subtle" onClick={() => review("skill")}>Review changes</button>}
       </div>}
       {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
-      <p className="ev-caption">{criteria[grade]} Fields count individual numbers{brief ? ", choices and unknowns" : " and choices"}. Sources count correctly matched study IDs.</p>
+      {clinical ? <p className="ev-caption">{grade === "answer" ? "Passes require all four actions and the evidence limit." : criteria[grade]}{" "}
+        {set === "pathways" ? "Each action must include every viable option and exclude every unsupported one. Assess protocol fit regardless of recruitment status." :
+          "Actions count individual decisions across independent versions of each synthetic case."} Sources count matched study IDs.{" "}
+        {repeatSize(run) === 10 && "This pilot used an ambiguous anterior margin option. The revised set separates margin width from the decision to reoperate. "}
+        Paper retrieval includes study methods. Registry records require entity or graph access.</p> :
+      <p className="ev-caption">{criteria[grade]} Fields count individual numbers{brief ? ", choices and unknowns" : " and choices"}. Sources count correctly matched study IDs.</p>}
       {set === "plans" && <p className="ev-caption">Six synthetic decisions combine timing, risk and access using earlier studies.
         {" "}{hasSensitivity(run) ? "Each case also asks what to do when one assumption changes." :
           "This earlier version excludes the changed-assumption questions."}</p>}
@@ -168,7 +183,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
         {(graph.traced < graph.score.correct || skill.traced < skill.score.correct) &&
           <button className="subtle" onClick={() => review("read-gap")}>Show passes missing IDs in reads</button>}
       </details>}
-      {brief && <details className="ev-criteria">
+      {brief && !clinical && <details className="ev-criteria">
         <summary>Unsupported numbers and source checks</summary>
         <table aria-label="Uncertainty and study IDs">
           <thead><tr><th scope="col">Tool set</th><th scope="col">Left unknown</th>
@@ -186,10 +201,10 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       <details className="ev-criteria">
         <summary>Scoring and graph use</summary>
         <table aria-label="Correct fields and tool calls">
-          <thead><tr><th scope="col">Tool set</th><th scope="col">Numbers</th><th scope="col">Choices</th>
+          <thead><tr><th scope="col">Tool set</th><th scope="col">{clinical ? "Actions" : "Numbers"}</th><th scope="col">{clinical ? "Limits" : "Choices"}</th>
             <th scope="col">Calls</th><th scope="col">{capped ? "Blocked" : "Empty"}</th></tr></thead>
           <tbody>{scores.table.map(row => <tr key={row.arm}><th scope="row">{row.label}</th>
-            <td>{display(row.numbers)}</td><td>{display(row.decisions)}</td>
+            <td>{display(clinical ? row.actions : row.numbers)}</td><td>{display(clinical ? row.limit : row.decisions)}</td>
             <td>{row.calls ?? "—"}</td><td>{(capped ? row.blocked : row.empty) ?? "—"}</td></tr>)}</tbody>
         </table>
         {capped && <p className="ev-caption">Calls include attempts blocked after eight lookups per answer.

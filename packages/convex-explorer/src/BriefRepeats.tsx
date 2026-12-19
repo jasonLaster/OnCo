@@ -17,7 +17,7 @@ function interrupted(r: Run) {
 export function briefRepeats(run: Run, history: Run[]) {
   const count = repeatSize(run);
   if (!count || !evidenceOpus([run], evidenceSet(run)) || !history.some(r => r.key === run.key)) return [];
-  const later = history.filter(r => repeatSize(r) === count && r.at > run.at && r.commit === run.commit &&
+  const later = history.filter(r => evidenceSet(r) === evidenceSet(run) && repeatSize(r) === count && r.at > run.at && r.commit === run.commit &&
     r.inputs === run.inputs && r.variant === run.variant && r.source === "command")
     .sort((a, b) => a.at.localeCompare(b.at));
   const candidates: Run[] = [];
@@ -63,7 +63,7 @@ export function repeatedOutcomes(attempts: Attempt[], params: URLSearchParams) {
   });
   const cases = [...results[0]!.keys()];
   const size = repeatSize(attempts[0]!.run);
-  if (!size || attempts.some(a => repeatSize(a.run) !== size)) return;
+  if (!size || attempts.some(a => evidenceSet(a.run) !== evidenceSet(attempts[0]!.run) || repeatSize(a.run) !== size)) return;
   const count = ["nipple", "adjuvant"].includes(scope.get("topic")!) ? size / 2 : size;
   if (cases.length !== count || results.some(m => m.size !== count || cases.some(id => !m.has(id)))) return;
   return {
@@ -97,7 +97,7 @@ export function BriefRepeats({ run, rows, history, params }: Attempt & { history
   // When an invocation fails the archive may only know the Opus alias.
   // Link these attempts separately and never attribute them to a model version.
   const failures = history.filter(r => isOpus(r) && sample(r) && interrupted(r) && r.source === "command" &&
-    repeatSize(r) === repeatSize(run) && r.cases === 2 * repeatSize(run)! &&
+    evidenceSet(r) === evidenceSet(run) && repeatSize(r) === repeatSize(run) && r.cases === 2 * repeatSize(run)! &&
     r.commit === run.commit && r.inputs === run.inputs && r.at > run.at && r.at < b.run.at);
   const link = (i: number, id?: string, outcome?: "read-gap") => buildUrl("evals", "", { suite: modelSuite, set: evidenceSet(run),
     run: attempts[i]!.run.key, grade: evidenceGrade(params.get("grade"), attempts[i]!.run) || undefined,

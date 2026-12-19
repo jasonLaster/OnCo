@@ -446,7 +446,12 @@ describe("public input projections", () => {
     expect(lists.get("v18")![0].id).toBe("v18-a01-alectinib-cpk-hold");
     const models = lists.get("agent-ablation")!;
     expect(models.slice(0, 24).map(row => row.id)).toEqual((await import("../eval-agent-ablation/tasks")).tasks.map(t => t.id));
-    expect(models).toHaveLength(94);
+    expect(models).toHaveLength(112);
+    for (const group of ["Local judgment", "Adjuvant judgment"]) {
+      const cases = models.filter(row => row.group === group);
+      expect(cases).toHaveLength(7);
+      expect(cases.every(t => t.rubric?.length && t.records?.length && t.topic && t.title.length <= 400)).toBe(true);
+    }
     for (const group of ["Margin plan", "Adjuvant plan"]) {
       const cases = models.filter(row => row.group === group);
       expect(cases).toHaveLength(3);

@@ -1,5 +1,5 @@
 import type { Task, Category } from "./tasks";
-import type { Decision } from "./decisions";
+import { clinicalCase, type Decision } from "./decisions";
 import { arms } from "./mcp-server";
 import { conditions, type Condition } from "./conditions";
 
@@ -80,6 +80,8 @@ export function report(results: Result[], model: string, lookups?: number) {
   const row = (title: string, s: Pick<typeof summary, "table" | "deltas">) =>
     [title, ...s.table.map(t => t.total ? t.passed + "/" + t.total : "—"),
       ...s.deltas.map(d => d.paired ? (d.difference > 0 ? "+" : "") + d.difference + "/" + d.paired : "—")];
+  const clinical = results.some(r => clinicalCase(r.category));
+  const checks = metrics.filter(m => !clinical || m !== "figurePass");
   const md = (rows: (string | number)[][]) => [rows[0], rows[0].map(() => "---"), ...rows.slice(1)]
     .map(cells => "| " + cells.join(" | ") + " |").join("\n");
   return [
@@ -87,9 +89,10 @@ export function report(results: Result[], model: string, lookups?: number) {
     "Overall passes / tasks. Deltas show net additional passes / paired tasks. Errors count as failures. A dash means no paired observations.",
     md([header, row("All", summary), ...summary.categories.map(s => row(s.category, s))]),
     "## Checks passed",
-    md([["Arm", "Tasks", ...metrics, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
-      [t.arm, t.total, ...metrics.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
-    results.some(r => r.category === "Margin plan" || r.category === "Adjuvant plan" ||
+    md([["Arm", "Tasks", ...checks, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
+      [t.arm, t.total, ...checks.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
+    clinical ? "Clinical judgment. Four independent actions, one evidence limit and named sources. Overall requires all checks. Explanations require human review."
+      : results.some(r => r.category === "Margin plan" || r.category === "Adjuvant plan" ||
       r.category === "Margin transfer" || r.category === "Adjuvant transfer" ||
       r.category === "Margin brief" || r.category === "Adjuvant brief")
       ? "Synthetic evidence checks with unrestricted access. D and E have the same tools. E receives guidance. Explicit unknowns and source roles count. Tool use alone earns no credit."

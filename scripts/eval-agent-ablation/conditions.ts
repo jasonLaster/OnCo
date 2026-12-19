@@ -7,7 +7,7 @@ export type Condition = typeof conditions[number];
 export const permission = (condition: Condition): Arm => condition === "guided-graph" ? "full-graph" : condition;
 
 export function isEvidenceSet(set: unknown) {
-  return set === "evidence" || set === "research" || set === "briefs" || set === "transfer" || set === "plans";
+  return set === "evidence" || set === "research" || set === "briefs" || set === "transfer" || set === "plans" || set === "judgment" || set === "pathways";
 }
 
 export function available(set: string) {

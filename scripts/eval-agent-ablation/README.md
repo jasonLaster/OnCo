@@ -22,10 +22,15 @@ The CLI needs the restricted mode and strict MCP flags available in Claude Code 
 Open [Model comparison](https://onco.jlast.io/evals?suite=agent-ablation) to review the
 Opus runs. [Evidence, scoring and repeat plan](../../docs/evals/EVIDENCE.md) describes the
 synthetic cases, the clinical literature and limitations.
+[Clinical judgment](../../docs/evals/JUDGMENT.md) tests which findings change the next step without requesting calculations.
 [Combined decisions](../../docs/evals/PLANS.md) asks six questions about acting under uncertainty.
 [New studies](../../docs/evals/TRANSFER.md) uses eight questions with a separate set of 18 publications.
 
 ```sh
+bun run scripts/eval-agent-ablation/run.ts --model opus --set pathways --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set pathways --arms full-graph,guided-graph --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment --arms full-graph,guided-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set plans --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set plans --arms full-graph,guided-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --concurrency 2
@@ -37,6 +42,10 @@ bun run scripts/eval-agent-ablation/run.ts --model opus --set research --unlimit
 bun run scripts/eval-agent-ablation/run.ts --model opus --set evidence --concurrency 2
 ```
 
+- **Care pathways** uses four additional cases with complete sets of alternatives. Run all five conditions
+  once, then the graph pair twice on the same clean revision.
+- **Clinical judgment** uses the first judgment command for 70 answers. Run the paired command twice
+  at the same revision for 28 additional answers each time. Inspect all four actions before scoring sources.
 - **Combined decisions** uses the first plans command for 30 answers. Run the plans pair twice
   on that clean revision for 12 more answers each time. Keep the same model and tools.
 - **New studies** uses the first transfer command for 40 answers. Run the transfer pair twice for

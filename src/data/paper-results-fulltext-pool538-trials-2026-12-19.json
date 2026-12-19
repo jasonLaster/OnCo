@@ -1,0 +1,3936 @@
+{
+  "38299578": [
+    {
+      "id": "38299578-os-hr",
+      "cohort": "p538-icaria-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from the date of randomization to date of death from any cause",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma after at least two previous therapies including lenalidomide and a proteasome inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "nEvents": 220,
+      "group": "Isatuximab-pomalidomide-dexamethasone",
+      "referenceGroup": "Pomalidomide-dexamethasone",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "age (<75 vs >=75 years)",
+          "number of previous lines of therapy (2-3 vs >3)"
+        ]
+      },
+      "hazards": "proportional",
+      "estimate": 0.78,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.59, "upper": 1.02 },
+      "hypothesisTest": {
+        "pValue": 0.0319,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.02,
+        "sidedness": "one-sided",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "The prespecified required number of 220 OS events occurred on January 27, 2022, which was the analysis cutoff date. Of the 220 deaths, 106 (68.8%) occurred in the Isa-Pd arm and 114 (74.5%) in the Pd arm. Median OS was 24.6 months (95% CI: 20.3-31.3) in the Isa-Pd group and 17.7 months (95% CI: 14.4-26.2) in the Pd group (HR=0.78, 95% CI: 0.59-1.02; 1-sided P=0.0319; Figure 2). Early separation was observed in the OS curves between arms; however, because the 1-sided P value for statistical significance was set to 0.02 based on the previous interim analysis, the current analysis did not cross the level of significance."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries. … After a median follow-up of 52.4 months … The proportional hazard assumption was met (Schoenfeld residuals test) for the following Cox models: PFS by investigator (P=0.89), OS (P=0.28), TTNT (P=0.44), and PFS2 (P=0.42)."
+      }
+    },
+    {
+      "id": "38299578-os-median",
+      "cohort": "p538-icaria-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from the date of randomization to date of death from any cause",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma after at least two previous therapies including lenalidomide and a proteasome inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "nEvents": 220,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "n": 154,
+          "median": 24.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 20.3, "upper": 31.3 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "n": 153,
+          "median": 17.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 14.4, "upper": 26.2 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "The prespecified required number of 220 OS events occurred on January 27, 2022, which was the analysis cutoff date. Of the 220 deaths, 106 (68.8%) occurred in the Isa-Pd arm and 114 (74.5%) in the Pd arm. Median OS was 24.6 months (95% CI: 20.3-31.3) in the Isa-Pd group and 17.7 months (95% CI: 14.4-26.2) in the Pd group (HR=0.78, 95% CI: 0.59-1.02; 1-sided P=0.0319; Figure 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries. … After a median follow-up of 52.4 months"
+      }
+    },
+    {
+      "id": "38299578-os-rpsft-hr",
+      "cohort": "p538-icaria-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (RPSFT sensitivity analysis for subsequent daratumumab)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from randomization to death from any cause, reconstructed and re-censored using a rank-preserving structural failure time model to estimate the treatment effect without switching to subsequent daratumumab",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "rpsft",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "group": "Isatuximab-pomalidomide-dexamethasone",
+      "referenceGroup": "Pomalidomide-dexamethasone",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "age (<75 vs >=75 years)",
+          "number of previous lines of therapy (2-3 vs >3)"
+        ]
+      },
+      "estimate": 0.706,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.538, "upper": 0.926 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "In order to estimate the treatment effect in the absence of a switch to subsequent anti-cancer therapy with daratumumab, sensitivity analyses using the RPSFT model were performed, with overall similar results (HR=0.706, 95% CI: 0.538-0.926) to the ITT estimate, in favor of the Isa-Pd arm (HR=0.776, 95% CI: 0.594-1.015; Online Supplementary Appendix, page 17)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries. … After a median follow-up of 52.4 months"
+      }
+    },
+    {
+      "id": "38299578-os-covid-hr",
+      "cohort": "p538-icaria-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (sensitivity analysis censoring COVID-19 deaths)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from randomization to death from any cause with deaths due to COVID-19 infection censored",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "group": "Isatuximab-pomalidomide-dexamethasone",
+      "referenceGroup": "Pomalidomide-dexamethasone",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "age (<75 vs >=75 years)",
+          "number of previous lines of therapy (2-3 vs >3)"
+        ]
+      },
+      "estimate": 0.759,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.58, "upper": 0.994 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Online Supplementary Appendix, COVID-19 OS sensitivity analysis (PDF page 19)",
+        "text": "There were 52 (34%) patients censored in the isatuximab group and 39 (26%) patients censored in the control arm. There were 4 reported deaths due to coronavirus disease 2019 infection, all in the isatuximab group. The stratified hazard ratio was 0.759 (95% confidence interval, 0.580–0.994), which is slightly better than the intention-to-treat estimate of 0.776 (95% confidence interval, 0.594–1.015)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries. … After a median follow-up of 52.4 months"
+      }
+    },
+    {
+      "id": "38299578-pfs-inv-hr",
+      "cohort": "p538-icaria-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Updated progression-free survival by investigator assessment",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Prespecified sensitivity analysis of progression-free survival per investigator assessment ignoring symptomatic deterioration",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "group": "Isatuximab-pomalidomide-dexamethasone",
+      "referenceGroup": "Pomalidomide-dexamethasone",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "age (<75 vs >=75 years)",
+          "number of previous lines of therapy (2-3 vs >3)"
+        ]
+      },
+      "hazards": "proportional",
+      "estimate": 0.57,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.44, "upper": 0.73 },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "After a median follow-up of 52.4 months, median PFS per investigator assessment (ignoring symptomatic deterioration) showed consistent improvement with longer follow-up (Isa-Pd: 11.1 months, 95% CI: 7.8-13.8; Pd: 5.9 months, 95% CI: 4.5-7.9; HR=0.57, 95% CI: 0.44-0.73; 1-sided P<0.0001; Online Supplementary Figure S1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries. … The proportional hazard assumption was met (Schoenfeld residuals test) for the following Cox models: PFS by investigator (P=0.89), OS (P=0.28), TTNT (P=0.44), and PFS2 (P=0.42)."
+      }
+    },
+    {
+      "id": "38299578-pfs-inv-median",
+      "cohort": "p538-icaria-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Updated progression-free survival by investigator assessment",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Prespecified sensitivity analysis of progression-free survival per investigator assessment ignoring symptomatic deterioration",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "n": 154,
+          "median": 11.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.8, "upper": 13.8 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "n": 153,
+          "median": 5.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4.5, "upper": 7.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "After a median follow-up of 52.4 months, median PFS per investigator assessment (ignoring symptomatic deterioration) showed consistent improvement with longer follow-up (Isa-Pd: 11.1 months, 95% CI: 7.8-13.8; Pd: 5.9 months, 95% CI: 4.5-7.9; HR=0.57, 95% CI: 0.44-0.73; 1-sided P<0.0001; Online Supplementary Figure S1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries."
+      }
+    },
+    {
+      "id": "38299578-pfs2-median",
+      "cohort": "p538-icaria-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival on subsequent therapy or death (PFS2)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from randomization to progression on subsequent therapy or death from any cause",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "n": 154,
+          "median": 17.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 14.9, "upper": 19.2 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "n": 153,
+          "median": 12.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 10.1, "upper": 16.6 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0091,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Median PFS on subsequent therapy or death (PFS2) was longer in the Isa-Pd group (17.5 months, 95% CI: 14.9-19.2) versus Pd (12.9 months, 95% CI: 10.1-16.6; 1-sided P=0.0091; Figure 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries. … After a median follow-up of 52.4 months"
+      }
+    },
+    {
+      "id": "38299578-ttnt-median",
+      "cohort": "p538-icaria-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to next treatment",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from randomization to initiation of next anti-myeloma therapy",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "nAnalysed": 307,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "n": 154,
+          "median": 15.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 12.1, "upper": 19.8 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "n": 153,
+          "median": 8.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.3, "upper": 11.5 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Median TTNT was longer with isatuximab (15.5 months, 95% CI: 12.1-19.8) versus Pd (8.9 months, 95% CI: 6.3-11.5; 1-sided P<0.0001; Figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries. … After a median follow-up of 52.4 months"
+      }
+    },
+    {
+      "id": "38299578-orr-inv",
+      "cohort": "p538-icaria-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate by investigator assessment",
+      "endpointType": "surrogate",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Best overall response of stringent complete response, complete response, very good partial response, or partial response per investigator assessment",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 97,
+          "denominator": 154,
+          "percent": 63,
+          "confidenceInterval": { "levelPercent": 95, "lower": 55, "upper": 71 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 51,
+          "denominator": 153,
+          "percent": 33,
+          "confidenceInterval": { "levelPercent": 95, "lower": 26, "upper": 41 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Online Supplementary Appendix, Supplementary Table 2 (PDF page 14)",
+        "text": "Responders (sCR, CRa, VGPR, 97 (63)  51 (33)\n  or PR)\n  95% CIb  55–71  26–41"
+      },
+      "context": {
+        "location": "Online Supplementary Appendix, Supplementary Table 2 (PDF page 14)",
+        "text": "Supplementary Table 2.  Investigator-assessed response to therapy (intention-to-treat population).\n  Isa-Pd  Pd\n  (n = 154)  (n = 153)"
+      }
+    },
+    {
+      "id": "38299578-vgpr-or-better-inv",
+      "cohort": "p538-icaria-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Very good partial response or better by investigator assessment",
+      "endpointType": "surrogate",
+      "population": "ICARIA-MM intention-to-treat population, relapsed and refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Best overall response of very good partial response or better per investigator assessment",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 60,
+          "denominator": 154,
+          "percent": 39,
+          "confidenceInterval": { "levelPercent": 95, "lower": 31, "upper": 47 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 16,
+          "denominator": 153,
+          "percent": 10,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6, "upper": 16 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Online Supplementary Appendix, Supplementary Table 2 (PDF page 14)",
+        "text": "VGPR or better  60 (39)  16 (10)\n  95% CIb  31–47  6–16"
+      },
+      "context": {
+        "location": "Online Supplementary Appendix, Supplementary Table 2 (PDF page 14)",
+        "text": "Supplementary Table 2.  Investigator-assessed response to therapy (intention-to-treat population).\n  Isa-Pd  Pd\n  (n = 154)  (n = 153)"
+      }
+    },
+    {
+      "id": "38299578-mrd-negativity",
+      "cohort": "p538-icaria-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Minimal residual disease negativity at 10^-5 sensitivity",
+      "endpointType": "biomarker",
+      "population": "ICARIA-MM intention-to-treat population (data available for 18 Isa-Pd and 3 Pd patients)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Minimal residual disease negativity at 10^-5 sensitivity level among intention-to-treat patients",
+      "missingData": "Data were available for only 18 patients in the Isa-Pd arm and 3 patients in the Pd arm",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 10,
+          "denominator": 154,
+          "percent": 6
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 0,
+          "denominator": 153
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Minimal residual disease negativity was observed in ten (6%) patients in the Isa-Pd group at the 10-5 sensitivity level (18 patients with data available) but in no patients in the Pd group (3 patients with data available; data not shown)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between January 10, 2017, and February 1, 2018, 387 patients were screened and 307 were randomized (Isa-Pd, 154; control, 153) at 102 sites in 24 countries."
+      }
+    },
+    {
+      "id": "38299578-subseq-therapy-any",
+      "cohort": "p538-icaria-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of subsequent anti-myeloma therapy",
+      "endpointType": "clinical",
+      "population": "ICARIA-MM intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Proportion of randomized patients who received any subsequent anti-myeloma therapy by final data cutoff",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 102,
+          "denominator": 154,
+          "percent": 66
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 119,
+          "denominator": 153,
+          "percent": 78
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Overall, 102 (66%) of 154 patients in the Isa-Pd group and 119 (78%) of 153 patients in the Pd group received subsequent anti-myeloma therapy."
+      }
+    },
+    {
+      "id": "38299578-subseq-dara-use",
+      "cohort": "p538-icaria-subseq",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of subsequent daratumumab therapy",
+      "endpointType": "clinical",
+      "population": "ICARIA-MM patients who received subsequent anti-myeloma therapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Patients who received subsequent anti-myeloma therapy",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-icaria-itt"
+      },
+      "assessment": "Proportion of patients receiving subsequent anti-myeloma therapy who received daratumumab",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 23,
+          "denominator": 102,
+          "percent": 23
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 71,
+          "denominator": 119,
+          "percent": 60
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Among patients receiving subsequent anti-myeloma therapy, daratumumab was given to 23 (23%) of 102 patients in the Isa-Pd group and 71 (60%) of 119 patients in the Pd group (Online Supplementary Table S3)."
+      }
+    },
+    {
+      "id": "38299578-subseq-dara-orr",
+      "cohort": "p538-icaria-subseq-dara-any",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate on subsequent daratumumab in any subsequent line",
+      "endpointType": "surrogate",
+      "population": "ICARIA-MM patients evaluated for response to subsequent daratumumab in any subsequent line",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "reader": "local",
+      "subgroup": {
+        "definition": "Patients receiving and evaluable for subsequent daratumumab in any subsequent line",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-icaria-subseq"
+      },
+      "assessment": "Investigator-reported best overall response on subsequent daratumumab therapy in any subsequent line",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 5,
+          "denominator": 21,
+          "percent": 24
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 23,
+          "denominator": 57,
+          "percent": 40
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "ORR with subsequent daratumumab in any subsequent line was lower for patients in the Isa-Pd group (5/21 [24%]) vs. the Pd group (23/57 [40%]); however, rates of ≥VGPR were similar (3/21 [14%] vs. 10/57 [18%])."
+      }
+    },
+    {
+      "id": "38299578-subseq-dara-1st-pfs",
+      "cohort": "p538-icaria-subseq-dara-1st",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival on first subsequent daratumumab-based therapy",
+      "endpointType": "surrogate",
+      "population": "ICARIA-MM patients receiving daratumumab-based therapy as first subsequent line",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Patients receiving daratumumab-based therapy as first subsequent line",
+        "basis": "received-treatment",
+        "prespecified": true,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-icaria-subseq"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "n": 9,
+          "median": 2.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.03, "upper": 7.4 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "n": 52,
+          "median": 5.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.8, "upper": 10.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "However, among patients receiving daratumumab-based therapy as the first subsequent line (N=9; Pd: N=52), median PFS was lower with Isa-Pd (Isa-Pd: 2.2 months, 95% CI: 0.03-7.4 in 7/9 [78%] patients receiving subsequent daratumumab) versus Pd (5.7 months, 95% CI: 3.8-10.8 in 39/52 [75%] patients receiving subsequent daratumumab) (Online Supplementary Figure S5)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "After a median follow-up of 52.4 months"
+      }
+    },
+    {
+      "id": "38299578-subseq-nondara-1st-pfs",
+      "cohort": "p538-icaria-subseq-nondara-1st",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival on first subsequent non-daratumumab-based therapy",
+      "endpointType": "surrogate",
+      "population": "ICARIA-MM patients receiving non-daratumumab-based therapy as first subsequent line",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Patients receiving non-daratumumab-based therapy as first subsequent line",
+        "basis": "received-treatment",
+        "prespecified": true,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-icaria-subseq"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 52.4, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "n": 93,
+          "median": 4.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.1, "upper": 6.6 }
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "n": 67,
+          "median": 5.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.8, "upper": 7.3 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Among patients receiving non-daratumumab–based therapy, median PFS on the first line of subsequent therapy was similar in the Isa-Pd group (4.6 months, 95% CI: 3.1-6.6 in 69/93 [74%] patients receiving subsequent non-daratumumab therapy) versus the Pd group (5.2 months, 95% CI: 3.8-7.3 in 43/67 [64%] patients receiving subsequent non-daratumumab therapy) (Online Supplementary Figure S5)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "After a median follow-up of 52.4 months"
+      }
+    },
+    {
+      "id": "38299578-teae-grade3plus",
+      "cohort": "p538-icaria-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.03 treatment-emergent adverse events in patients who received at least a partial dose of study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 138,
+          "denominator": 152,
+          "percent": 91
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 113,
+          "denominator": 149,
+          "percent": 76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Online Supplementary Appendix, Supplementary Table 4 (PDF page 21)",
+        "text": "Any Grade ≥3 TEAE  138 (91)  113 (76)"
+      },
+      "context": {
+        "location": "Online Supplementary Appendix, Supplementary Table 4 (PDF page 21)",
+        "text": "Supplementary Table 4.  Updated overall safety summary (safety population).\n  Isa-Pd  Pd\n  (n = 152)  (n = 149)"
+      }
+    },
+    {
+      "id": "38299578-tr-teae-grade3plus",
+      "cohort": "p538-icaria-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.03 treatment-emergent adverse events related to at least one drug of the combination",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 115,
+          "denominator": 152,
+          "percent": 76
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 75,
+          "denominator": 149,
+          "percent": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Online Supplementary Appendix, Supplementary Table 4 (PDF page 21)",
+        "text": "Any treatment-relateda Grade ≥3 TEAE  115 (76)  75 (50)"
+      },
+      "context": {
+        "location": "Online Supplementary Appendix, Supplementary Table 4 (PDF page 21)",
+        "text": "Supplementary Table 4.  Updated overall safety summary (safety population).\n  Isa-Pd  Pd\n  (n = 152)  (n = 149)"
+      }
+    },
+    {
+      "id": "38299578-teae-sae",
+      "cohort": "p538-icaria-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent serious adverse event",
+      "endpointType": "safety",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.03 treatment-emergent serious adverse events in the safety population",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 112,
+          "denominator": 152,
+          "percent": 74
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 91,
+          "denominator": 149,
+          "percent": 61
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Treatment-emergent serious AE (SAE) occurred in 112 (74%) of 152 patients in the Isa-Pd group and 91 (61%) of 149 in the Pd group (Online Supplementary Table S9)."
+      }
+    },
+    {
+      "id": "38299578-teae-fatal",
+      "cohort": "p538-icaria-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any fatal treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events with a fatal outcome in the safety population",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 23,
+          "denominator": 152,
+          "percent": 15
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 19,
+          "denominator": 149,
+          "percent": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "TEAE with a fatal outcome were reported in 23 (15%) of 152 patients in the Isa-Pd group and 19 (13%) of 149 in the Pd group."
+      },
+      "sourceConflict": {
+        "location": "Online Supplementary Appendix, Supplementary Table 4 (PDF page 21)",
+        "text": "Any Grade 5 TEAEb  15 (10)  16 (11) … TEAEs with a fatal outcome during the treatment period",
+        "note": "Main text reports 23 (15%) vs 19 (13%) patients with fatal TEAEs, whereas Supplementary Table 4 reports 15 (10%) vs 16 (11%) Grade 5 TEAEs with a fatal outcome during the treatment period."
+      }
+    },
+    {
+      "id": "38299578-tr-death",
+      "cohort": "p538-icaria-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related fatal adverse event",
+      "endpointType": "safety",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related deaths in the safety population",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 2,
+          "denominator": 152,
+          "percent": 1
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 2,
+          "denominator": 149,
+          "percent": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "There were two (1%) treatment-related deaths in the Isa-Pd group (sepsis, 1; cerebellar infarction, 1) and two (1%) in the Pd group (pneumonia, 1; urinary tract infection, 1; data not shown)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "TEAE with a fatal outcome were reported in 23 (15%) of 152 patients in the Isa-Pd group and 19 (13%) of 149 in the Pd group."
+      }
+    },
+    {
+      "id": "38299578-teae-discontinuation",
+      "cohort": "p538-icaria-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Definitive treatment discontinuation due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Definitive discontinuation of study treatment due to treatment-emergent adverse events",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 19,
+          "denominator": 152,
+          "percent": 13
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 22,
+          "denominator": 149,
+          "percent": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "Definitive treatment discontinuation due to TEAE was infrequent and occurred at similar rates in both treatment arms (19/152 [13%] patients in the Isa-Pd group vs. 22/149 [15%] patients in the Pd group; Online Supplementary Table S10)."
+      }
+    },
+    {
+      "id": "38299578-spm",
+      "cohort": "p538-icaria-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Second primary malignancies",
+      "endpointType": "safety",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Second primary malignancies during treatment or the post-treatment period in the safety population",
+      "groups": [
+        {
+          "group": "Isatuximab-pomalidomide-dexamethasone",
+          "numerator": 10,
+          "denominator": 152,
+          "percent": 7
+        },
+        {
+          "group": "Pomalidomide-dexamethasone",
+          "numerator": 3,
+          "denominator": 149,
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "SPM occurred in ten (7%) of 152 patients in the Isa-Pd group and three (2%) of 149 in the Pd group (Online Supplementary Appendix page 21). Of these, three (Isa-Pd) occurred during the post-treatment period."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "ICARIA-MM safety population",
+      "groupBasis": "assigned-treatment",
+      "gradingSystem": "CTCAE v4.03",
+      "attribution": "any-cause",
+      "groups": [
+        { "group": "Isatuximab-pomalidomide-dexamethasone", "denominator": 152 },
+        { "group": "Pomalidomide-dexamethasone", "denominator": 149 }
+      ],
+      "events": [
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": { "minimum": 3 },
+          "counts": [
+            { "group": "Isatuximab-pomalidomide-dexamethasone", "n": 77, "percent": 51 },
+            { "group": "Pomalidomide-dexamethasone", "n": 52, "percent": 35 }
+          ]
+        },
+        {
+          "term": "Pneumonia",
+          "adverseEventGrade": { "minimum": 3 },
+          "counts": [
+            { "group": "Isatuximab-pomalidomide-dexamethasone", "n": 35, "percent": 23 },
+            { "group": "Pomalidomide-dexamethasone", "n": 31, "percent": 21 }
+          ]
+        },
+        {
+          "term": "Thrombocytopenia",
+          "adverseEventGrade": { "minimum": 3 },
+          "counts": [
+            { "group": "Isatuximab-pomalidomide-dexamethasone", "n": 20, "percent": 13 },
+            { "group": "Pomalidomide-dexamethasone", "n": 18, "percent": 12 }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215383/",
+        "location": "Results",
+        "text": "The most frequently reported grade ≥3 TEAE in the Isa-Pd and Pd groups were neutropenia (77 [51%] of 152 vs. 52 [35%] of 149), pneumonia (35 [23%] vs. 31 [21%]), and thrombocytopenia (20 [13%] vs. 18 [12%]; Online Supplementary Table S6)."
+      }
+    }
+  ],
+  "38302725": [
+    {
+      "id": "38302725-pfs-pmmr-hr",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (East Asia pMMR subgroup)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from randomization to first documented disease progression per RECIST version 1.1 by blinded independent central review or death from any cause",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer after prior platinum-based chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Treatment of physician's choice chemotherapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.74,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.49, "upper": 1.1 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the pMMR population, median PFS (95% CI) was 6.7 months (3.7–7.6 months) in the lenvatinib plus pembrolizumab group and 3.8 months (3.6–5.6 months) in the TPC group, with an HR of 0.74 (95% CI=0.49–1.10; Fig. 2)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-pfs-pmmr-median",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (East Asia pMMR subgroup)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from randomization to first documented disease progression per RECIST version 1.1 by blinded independent central review or death from any cause",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "n": 66,
+          "median": 6.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.7, "upper": 7.6 }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "n": 68,
+          "median": 3.8,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.6, "upper": 5.6 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the pMMR population, median PFS (95% CI) was 6.7 months (3.7–7.6 months) in the lenvatinib plus pembrolizumab group and 3.8 months (3.6–5.6 months) in the TPC group, with an HR of 0.74 (95% CI=0.49–1.10; Fig. 2)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-pfs-pmmr-6m",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 6 months (East Asia pMMR subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "timeOrigin": "randomization",
+      "landmark": { "value": 6, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "n": 66, "percent": 51 },
+        { "group": "Treatment of physician's choice chemotherapy", "n": 68, "percent": 37 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the pMMR population, median PFS (95% CI) was 6.7 months (3.7–7.6 months) in the lenvatinib plus pembrolizumab group and 3.8 months (3.6–5.6 months) in the TPC group, with an HR of 0.74 (95% CI=0.49–1.10; Fig. 2). The 6-month PFS rates were 51% and 37%, respectively."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-pfs-all-hr",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (East Asia all-comer subgroup)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from randomization to first documented disease progression per RECIST version 1.1 by blinded independent central review or death from any cause",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "nAnalysed": 155,
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Treatment of physician's choice chemotherapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.64,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.44, "upper": 0.94 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the all-comer population, median PFS (95% CI) was 7.2 months (3.8–9.0 months) in the lenvatinib plus pembrolizumab group and 3.7 months (3.6–5.6 months) in the TPC group, with an HR of 0.64 (95% CI=0.44–0.94)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 155 East Asian patients (lenvatinib+pembrolizumab, n=77; TPC, n=78), median follow-up time (data cutoff: March 1, 2022) was 34.3 (range, 25.1–43.0) months."
+      }
+    },
+    {
+      "id": "38302725-pfs-all-median",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (East Asia all-comer subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "nAnalysed": 155,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "n": 77,
+          "median": 7.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.8, "upper": 9.0 }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "n": 78,
+          "median": 3.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.6, "upper": 5.6 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the all-comer population, median PFS (95% CI) was 7.2 months (3.8–9.0 months) in the lenvatinib plus pembrolizumab group and 3.7 months (3.6–5.6 months) in the TPC group, with an HR of 0.64 (95% CI=0.44–0.94)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 155 East Asian patients (lenvatinib+pembrolizumab, n=77; TPC, n=78), median follow-up time (data cutoff: March 1, 2022) was 34.3 (range, 25.1–43.0) months."
+      }
+    },
+    {
+      "id": "38302725-pfs-all-6m",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 6 months (East Asia all-comer subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "timeOrigin": "randomization",
+      "landmark": { "value": 6, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "n": 77, "percent": 54 },
+        { "group": "Treatment of physician's choice chemotherapy", "n": 78, "percent": 36 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the all-comer population, median PFS (95% CI) was 7.2 months (3.8–9.0 months) in the lenvatinib plus pembrolizumab group and 3.7 months (3.6–5.6 months) in the TPC group, with an HR of 0.64 (95% CI=0.44–0.94). The 6-month PFS rates were 54% and 36%, respectively."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 155 East Asian patients (lenvatinib+pembrolizumab, n=77; TPC, n=78), median follow-up time (data cutoff: March 1, 2022) was 34.3 (range, 25.1–43.0) months."
+      }
+    },
+    {
+      "id": "38302725-pfs-dmmr-hr",
+      "cohort": "p538-k775-ea-dmmr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (East Asia dMMR subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair deficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with dMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-k775-ea-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Treatment of physician's choice chemotherapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.25,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.07, "upper": 0.89 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the dMMR subgroup, median PFS (95% CI) was not reached (2.0 months–not reached) in the lenvatinib plus pembrolizumab group and 3.7 months (1.2–7.2 months) in the TPC group (HR=0.25; 95% CI=0.07–0.89)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-pfs-dmmr-median",
+      "cohort": "p538-k775-ea-dmmr",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (East Asia dMMR subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair deficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with dMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-k775-ea-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "n": 11,
+          "median": "not-reached",
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.0, "upper": "not-reached" }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "n": 10,
+          "median": 3.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.2, "upper": 7.2 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the dMMR subgroup, median PFS (95% CI) was not reached (2.0 months–not reached) in the lenvatinib plus pembrolizumab group and 3.7 months (1.2–7.2 months) in the TPC group (HR=0.25; 95% CI=0.07–0.89)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-os-pmmr-hr",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (East Asia pMMR subgroup)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from randomization to death from any cause",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Treatment of physician's choice chemotherapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.68,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.45, "upper": 1.02 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the pMMR population, median OS (95% CI) was 17.7 months (11.2–31.5 months) in the lenvatinib plus pembrolizumab group and 13.2 months (10.5–15.5 months) in the TPC group, with an HR of 0.68 (95% CI=0.45–1.02; Fig. 3)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-os-pmmr-median",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (East Asia pMMR subgroup)",
+      "endpointType": "clinical",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "n": 66,
+          "median": 17.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11.2, "upper": 31.5 }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "n": 68,
+          "median": 13.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 10.5, "upper": 15.5 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the pMMR population, median OS (95% CI) was 17.7 months (11.2–31.5 months) in the lenvatinib plus pembrolizumab group and 13.2 months (10.5–15.5 months) in the TPC group, with an HR of 0.68 (95% CI=0.45–1.02; Fig. 3)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-os-pmmr-12m",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 12 months (East Asia pMMR subgroup)",
+      "endpointType": "clinical",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "timeOrigin": "randomization",
+      "landmark": { "value": 12, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "n": 66, "percent": 59 },
+        { "group": "Treatment of physician's choice chemotherapy", "n": 68, "percent": 54 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the pMMR population, median OS (95% CI) was 17.7 months (11.2–31.5 months) in the lenvatinib plus pembrolizumab group and 13.2 months (10.5–15.5 months) in the TPC group, with an HR of 0.68 (95% CI=0.45–1.02; Fig. 3). The 12-month OS rates were 59% and 54%, respectively."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-os-all-hr",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (East Asia all-comer subgroup)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from randomization to death from any cause",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "nAnalysed": 155,
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Treatment of physician's choice chemotherapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.61,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.41, "upper": 0.9 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the all-comer population, median OS (95% CI) was 20.6 months (12.1–34.6 months) in the lenvatinib plus pembrolizumab group and 12.2 months (10.4–15.5 months) in the TPC group, with an HR of 0.61 (95% CI=0.41–0.90)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 155 East Asian patients (lenvatinib+pembrolizumab, n=77; TPC, n=78), median follow-up time (data cutoff: March 1, 2022) was 34.3 (range, 25.1–43.0) months."
+      }
+    },
+    {
+      "id": "38302725-os-all-median",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (East Asia all-comer subgroup)",
+      "endpointType": "clinical",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "nAnalysed": 155,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "n": 77,
+          "median": 20.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 12.1, "upper": 34.6 }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "n": 78,
+          "median": 12.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 10.4, "upper": 15.5 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the all-comer population, median OS (95% CI) was 20.6 months (12.1–34.6 months) in the lenvatinib plus pembrolizumab group and 12.2 months (10.4–15.5 months) in the TPC group, with an HR of 0.61 (95% CI=0.41–0.90)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 155 East Asian patients (lenvatinib+pembrolizumab, n=77; TPC, n=78), median follow-up time (data cutoff: March 1, 2022) was 34.3 (range, 25.1–43.0) months."
+      }
+    },
+    {
+      "id": "38302725-os-all-12m",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 12 months (East Asia all-comer subgroup)",
+      "endpointType": "clinical",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "timeOrigin": "randomization",
+      "landmark": { "value": 12, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "n": 77, "percent": 62 },
+        { "group": "Treatment of physician's choice chemotherapy", "n": 78, "percent": 52 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the all-comer population, median OS (95% CI) was 20.6 months (12.1–34.6 months) in the lenvatinib plus pembrolizumab group and 12.2 months (10.4–15.5 months) in the TPC group, with an HR of 0.61 (95% CI=0.41–0.90). The 12-month OS rates were 62% and 52%, respectively."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Among 155 East Asian patients (lenvatinib+pembrolizumab, n=77; TPC, n=78), median follow-up time (data cutoff: March 1, 2022) was 34.3 (range, 25.1–43.0) months."
+      }
+    },
+    {
+      "id": "38302725-os-dmmr-hr",
+      "cohort": "p538-k775-ea-dmmr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (East Asia dMMR subgroup)",
+      "endpointType": "clinical",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair deficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with dMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-k775-ea-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Treatment of physician's choice chemotherapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.31,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.08, "upper": 1.26 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the dMMR subgroup, median OS (95% CI) was not reached (11.3 months–not reached) in the lenvatinib plus pembrolizumab group and 6.7 months (1.2 months–not reached) in the TPC group (HR=0.31; 95% CI=0.08–1.26)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-os-dmmr-median",
+      "cohort": "p538-k775-ea-dmmr",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (East Asia dMMR subgroup)",
+      "endpointType": "clinical",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair deficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with dMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-k775-ea-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 25.1, "upper": 43.0 }
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "n": 11,
+          "median": "not-reached",
+          "confidenceInterval": { "levelPercent": 95, "lower": 11.3, "upper": "not-reached" }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "n": 10,
+          "median": 6.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.2, "upper": "not-reached" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the dMMR subgroup, median OS (95% CI) was not reached (11.3 months–not reached) in the lenvatinib plus pembrolizumab group and 6.7 months (1.2 months–not reached) in the TPC group (HR=0.31; 95% CI=0.08–1.26)."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors. Median follow-up time (randomization to data cutoff date of March 1, 2022) was 34.3 months (range, 25.1–43.0 months)."
+      }
+    },
+    {
+      "id": "38302725-orr-pmmr",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (East Asia pMMR subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "assessment": "Confirmed complete or partial response per RECIST version 1.1 by blinded independent central review",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "denominator": 66,
+          "percent": 36,
+          "confidenceInterval": { "levelPercent": 95, "lower": 25, "upper": 49 }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "denominator": 68,
+          "percent": 22,
+          "confidenceInterval": { "levelPercent": 95, "lower": 13, "upper": 34 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "Table 2",
+        "text": " | % (95% CI) | 36 (25–49) | 22 (13–34) | 39 (28–51) | 21 (12–31)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Lenvatinib+pembrolizumab (n=66) | TPC (n=68) | Lenvatinib+pembrolizumab (n=77) | TPC (n=78)"
+      }
+    },
+    {
+      "id": "38302725-cr-pmmr",
+      "cohort": "p538-k775-ea-pmmr",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate (East Asia pMMR subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair proficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-p"
+      },
+      "assessment": "Best overall response of complete response per RECIST version 1.1 by blinded independent central review",
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "numerator": 6, "denominator": 66, "percent": 9.1 },
+        { "group": "Treatment of physician's choice chemotherapy", "numerator": 3, "denominator": 68, "percent": 4.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "Table 2",
+        "text": " |  | CR | 6 (9.1) | 3 (4.4) | 9 (11.7) | 4 (5.1)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Lenvatinib+pembrolizumab (n=66) | TPC (n=68) | Lenvatinib+pembrolizumab (n=77) | TPC (n=78)"
+      }
+    },
+    {
+      "id": "38302725-orr-all",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (East Asia all-comer subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "assessment": "Confirmed complete or partial response per RECIST version 1.1 by blinded independent central review",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "denominator": 77,
+          "percent": 39,
+          "confidenceInterval": { "levelPercent": 95, "lower": 28, "upper": 51 }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "denominator": 78,
+          "percent": 21,
+          "confidenceInterval": { "levelPercent": 95, "lower": 12, "upper": 31 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "Table 2",
+        "text": " | % (95% CI) | 36 (25–49) | 22 (13–34) | 39 (28–51) | 21 (12–31)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Lenvatinib+pembrolizumab (n=66) | TPC (n=68) | Lenvatinib+pembrolizumab (n=77) | TPC (n=78)"
+      }
+    },
+    {
+      "id": "38302725-cr-all",
+      "cohort": "p538-k775-ea-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate (East Asia all-comer subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer subgroup with previously treated advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775"
+      },
+      "assessment": "Best overall response of complete response per RECIST version 1.1 by blinded independent central review",
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "numerator": 9, "denominator": 77, "percent": 11.7 },
+        { "group": "Treatment of physician's choice chemotherapy", "numerator": 4, "denominator": 78, "percent": 5.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "Table 2",
+        "text": " |  | CR | 6 (9.1) | 3 (4.4) | 9 (11.7) | 4 (5.1)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Lenvatinib+pembrolizumab (n=66) | TPC (n=68) | Lenvatinib+pembrolizumab (n=77) | TPC (n=78)"
+      }
+    },
+    {
+      "id": "38302725-orr-dmmr",
+      "cohort": "p538-k775-ea-dmmr",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (East Asia dMMR subgroup)",
+      "endpointType": "surrogate",
+      "population": "Study 309/KEYNOTE-775 East Asia subgroup with mismatch repair deficient advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with dMMR tumors",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-k775-ea-itt"
+      },
+      "assessment": "Confirmed complete or partial response per RECIST version 1.1 by blinded independent central review",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "denominator": 11,
+          "percent": 55,
+          "confidenceInterval": { "levelPercent": 95, "lower": 23, "upper": 83 }
+        },
+        {
+          "group": "Treatment of physician's choice chemotherapy",
+          "denominator": 10,
+          "percent": 10,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0, "upper": 45 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 2. Efficacy",
+        "text": "In the dMMR subgroup, ORR was 55% (95% CI=23%–83%) in the lenvatinib plus pembrolizumab group and 10% (95% CI=0%–45%) in the TPC group."
+      },
+      "context": {
+        "location": "RESULTS › 1. Patients",
+        "text": "In the all-comer population, 66 patients (85.7%) had pMMR tumors and 11 (14.3%) had dMMR tumors in the lenvatinib plus pembrolizumab group. In the TPC group, 68 patients (87.2%) had pMMR tumors and 10 (12.8%) had dMMR tumors."
+      }
+    },
+    {
+      "id": "38302725-ae-grade3to5",
+      "cohort": "p538-k775-ea-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 to 5 adverse event",
+      "endpointType": "safety",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-safety"
+      },
+      "assessment": "All-cause grade 3 to 5 adverse events graded per CTCAE version 4.0",
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "numerator": 68, "denominator": 77, "percent": 88.3 },
+        { "group": "Treatment of physician's choice chemotherapy", "numerator": 57, "denominator": 75, "percent": 76.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "Table 3",
+        "text": " | Grade 3–5 | 68 (88.3) | 57 (76.0)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | Lenvatinib+pembrolizumab (n=77) | TPC (n=75)"
+      }
+    },
+    {
+      "id": "38302725-trae-grade3to5",
+      "cohort": "p538-k775-ea-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 to 5 treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-safety"
+      },
+      "assessment": "Treatment-related grade 3 to 5 adverse events graded per CTCAE version 4.0",
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "numerator": 57, "denominator": 77, "percent": 74.0 },
+        { "group": "Treatment of physician's choice chemotherapy", "numerator": 54, "denominator": 75, "percent": 72.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 3. Safety",
+        "text": "Treatment-related AEs of any grade were experienced by 75 patients (97.4%) in the lenvatinib plus pembrolizumab group and 72 patients (96.0%) in the TPC group; 57 (74.0%) and 54 (72.0%), respectively, experienced grade 3 to 5 treatment-related AEs (Table S2)."
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | Lenvatinib+pembrolizumab (n=77) | TPC (n=75)"
+      }
+    },
+    {
+      "id": "38302725-ae-discontinuation",
+      "cohort": "p538-k775-ea-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-safety"
+      },
+      "assessment": "Adverse events leading to discontinuation of lenvatinib, pembrolizumab, or both in the combination arm, or chemotherapy in the TPC arm",
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "numerator": 29, "denominator": 77, "percent": 37.7 },
+        { "group": "Treatment of physician's choice chemotherapy", "numerator": 5, "denominator": 75, "percent": 6.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "Table 3",
+        "text": " | Led to discontinuation | 29 (37.7) † | 5 (6.7)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | Lenvatinib+pembrolizumab (n=77) | TPC (n=75)"
+      }
+    },
+    {
+      "id": "38302725-trae-death",
+      "cohort": "p538-k775-ea-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related fatal adverse event",
+      "endpointType": "safety",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "gyn-k775-safety"
+      },
+      "assessment": "Deaths due to treatment-related adverse events in the East Asia safety population",
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "numerator": 0, "denominator": 77 },
+        { "group": "Treatment of physician's choice chemotherapy", "numerator": 3, "denominator": 75, "percent": 4.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "RESULTS › 3. Safety",
+        "text": "Three patients (4.0%) in the TPC group died because of treatment-related AEs (cardiac failure, cardiogenic shock, and toxic cardiomyopathy); there were no deaths due to treatment-related AEs in the lenvatinib plus pembrolizumab group."
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | Lenvatinib+pembrolizumab (n=77) | TPC (n=75)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Study 309/KEYNOTE-775 East Asia all-comer safety population",
+      "groupBasis": "assigned-treatment",
+      "gradingSystem": "CTCAE v4.0",
+      "attribution": "any-cause",
+      "groups": [
+        { "group": "Lenvatinib plus pembrolizumab", "denominator": 77 },
+        { "group": "Treatment of physician's choice chemotherapy", "denominator": 75 }
+      ],
+      "events": [
+        {
+          "term": "Hypertension",
+          "adverseEventGrade": { "minimum": 1, "maximum": 5 },
+          "counts": [
+            { "group": "Lenvatinib plus pembrolizumab", "n": 51, "percent": 66.2 },
+            { "group": "Treatment of physician's choice chemotherapy", "n": 0, "percent": 0.0 }
+          ]
+        },
+        {
+          "term": "Hypertension",
+          "adverseEventGrade": { "minimum": 3, "maximum": 5 },
+          "counts": [
+            { "group": "Lenvatinib plus pembrolizumab", "n": 23, "percent": 29.9 },
+            { "group": "Treatment of physician's choice chemotherapy", "n": 0, "percent": 0.0 }
+          ]
+        },
+        {
+          "term": "Hypothyroidism",
+          "adverseEventGrade": { "minimum": 1, "maximum": 5 },
+          "counts": [
+            { "group": "Lenvatinib plus pembrolizumab", "n": 48, "percent": 62.3 },
+            { "group": "Treatment of physician's choice chemotherapy", "n": 0, "percent": 0.0 }
+          ]
+        },
+        {
+          "term": "Proteinuria",
+          "adverseEventGrade": { "minimum": 1, "maximum": 5 },
+          "counts": [
+            { "group": "Lenvatinib plus pembrolizumab", "n": 42, "percent": 54.5 },
+            { "group": "Treatment of physician's choice chemotherapy", "n": 7, "percent": 9.3 }
+          ]
+        },
+        {
+          "term": "Proteinuria",
+          "adverseEventGrade": { "minimum": 3, "maximum": 5 },
+          "counts": [
+            { "group": "Lenvatinib plus pembrolizumab", "n": 9, "percent": 11.7 },
+            { "group": "Treatment of physician's choice chemotherapy", "n": 1, "percent": 1.3 }
+          ]
+        },
+        {
+          "term": "Decreased neutrophil count",
+          "adverseEventGrade": { "minimum": 3, "maximum": 5 },
+          "counts": [
+            { "group": "Lenvatinib plus pembrolizumab", "n": 8, "percent": 10.4 },
+            { "group": "Treatment of physician's choice chemotherapy", "n": 38, "percent": 50.7 }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948985/",
+        "location": "Table 3",
+        "text": "Hypertension 51 (66.2) 23 (29.9) 0 (0.0) 0 (0.0) Hypothyroidism 48 (62.3) 0 (0.0) 0 (0.0) 0 (0.0) Proteinuria 42 (54.5) 9 (11.7) 7 (9.3) 1 (1.3)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | Lenvatinib+pembrolizumab (n=77) | TPC (n=75)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Decreased neutrophil count | 15 (19.5) | 8 (10.4) | 42 (56.0) | 38 (50.7)"
+      }
+    }
+  ],
+  "38308771": [
+    {
+      "id": "38308771-pfs-itt-hr",
+      "cohort": "p538-fight-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from randomization until disease progression based on investigator assessment using RECIST v1.1 or death, whichever occurred first",
+      "population": "FIGHT phase 2 intention-to-treat population, HER2 non-positive, FGFR2b-overexpressing or FGFR2-amplified unresectable locally advanced or metastatic gastric or gastroesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 6.8,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 35.9 }
+      },
+      "nAnalysed": 155,
+      "group": "Bemarituzumab-mFOLFOX6",
+      "referenceGroup": "Placebo-mFOLFOX6",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "geographic region",
+          "prior treatment status (de novo vs adjuvant/neoadjuvant)",
+          "single dose of mFOLFOX6 before enrollment (yes or no)"
+        ]
+      },
+      "estimate": 0.72,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.49, "upper": 1.08 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Progression-free survival",
+        "text": "At the data cutoff, the median PFS follow-up time was 6.8 months (range, 0–35.9). PFS events were observed in 49 (63.6%) patients in the bemarituzumab-mFOLFOX6 arm and 61 (78.2%) patients in the placebo-mFOLFOX6 arm. The median PFS was 9.5 months (95% CI 7.3–13.7) in the bemarituzumab-mFOLFOX6 arm and 7.4 months (95% CI 5.7–8.4) in the placebo-mFOLFOX6 arm (HR 0.72; 95% CI 0.49–1.08) (Fig. 2a), with a 12-month estimated PFS rate of 45.5% (95% CI 32.7–57.5) and 22.2% (95% CI 12.8–33.3), respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of the 910 patients prescreened for FGFR2b-positivity, 155 were eligible and were randomized to receive bemarituzumab-mFOLFOX6 (N = 77) or placebo-mFOLFOX6 (N = 78) as part of the ITT analysis set (Fig. 1)."
+      }
+    },
+    {
+      "id": "38308771-pfs-itt-median",
+      "cohort": "p538-fight-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 intention-to-treat population, HER2 non-positive, FGFR2b-selected advanced gastric or gastroesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 6.8,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 35.9 }
+      },
+      "nAnalysed": 155,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "n": 77,
+          "median": 9.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.3, "upper": 13.7 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "n": 78,
+          "median": 7.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 5.7, "upper": 8.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Progression-free survival",
+        "text": "At the data cutoff, the median PFS follow-up time was 6.8 months (range, 0–35.9). PFS events were observed in 49 (63.6%) patients in the bemarituzumab-mFOLFOX6 arm and 61 (78.2%) patients in the placebo-mFOLFOX6 arm. The median PFS was 9.5 months (95% CI 7.3–13.7) in the bemarituzumab-mFOLFOX6 arm and 7.4 months (95% CI 5.7–8.4) in the placebo-mFOLFOX6 arm (HR 0.72; 95% CI 0.49–1.08) (Fig. 2a), with a 12-month estimated PFS rate of 45.5% (95% CI 32.7–57.5) and 22.2% (95% CI 12.8–33.3), respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of the 910 patients prescreened for FGFR2b-positivity, 155 were eligible and were randomized to receive bemarituzumab-mFOLFOX6 (N = 77) or placebo-mFOLFOX6 (N = 78) as part of the ITT analysis set (Fig. 1)."
+      }
+    },
+    {
+      "id": "38308771-pfs-itt-12m",
+      "cohort": "p538-fight-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 12 months",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 intention-to-treat population, HER2 non-positive, FGFR2b-selected advanced gastric or gastroesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 12, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 6.8,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 35.9 }
+      },
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "n": 77,
+          "percent": 45.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 32.7, "upper": 57.5 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "n": 78,
+          "percent": 22.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 12.8, "upper": 33.3 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Progression-free survival",
+        "text": "At the data cutoff, the median PFS follow-up time was 6.8 months (range, 0–35.9). PFS events were observed in 49 (63.6%) patients in the bemarituzumab-mFOLFOX6 arm and 61 (78.2%) patients in the placebo-mFOLFOX6 arm. The median PFS was 9.5 months (95% CI 7.3–13.7) in the bemarituzumab-mFOLFOX6 arm and 7.4 months (95% CI 5.7–8.4) in the placebo-mFOLFOX6 arm (HR 0.72; 95% CI 0.49–1.08) (Fig. 2a), with a 12-month estimated PFS rate of 45.5% (95% CI 32.7–57.5) and 22.2% (95% CI 12.8–33.3), respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of the 910 patients prescreened for FGFR2b-positivity, 155 were eligible and were randomized to receive bemarituzumab-mFOLFOX6 (N = 77) or placebo-mFOLFOX6 (N = 78) as part of the ITT analysis set (Fig. 1)."
+      }
+    },
+    {
+      "id": "38308771-os-itt-hr",
+      "cohort": "p538-fight-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from randomization until death from any cause",
+      "population": "FIGHT phase 2 intention-to-treat population, HER2 non-positive, FGFR2b-selected advanced gastric or gastroesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.5,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 40.5 }
+      },
+      "nAnalysed": 155,
+      "group": "Bemarituzumab-mFOLFOX6",
+      "referenceGroup": "Placebo-mFOLFOX6",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "geographic region",
+          "prior treatment status (de novo vs adjuvant/neoadjuvant)",
+          "single dose of mFOLFOX6 before enrollment (yes or no)"
+        ]
+      },
+      "estimate": 0.77,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.52, "upper": 1.14 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Overall survival",
+        "text": "At the data cutoff, the median OS follow-up time was 13.5 months (range, 0–40.5). Fifty-three (68.8%) patients in the bemarituzumab-mFOLFOX6 arm and 54 (69.2%) patients in the mFOLFOX6 and placebo-mFOLFOX6 arm died. The median OS was 19.2 months (95% CI 13.6–24.2) with bemarituzumab-mFOLFOX6 and 13.5 months (95% CI 9.3–15.9) with placebo-mFOLFOX6 (HR 0.77; 95% CI 0.52–1.14) (Fig. 2b)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of the 910 patients prescreened for FGFR2b-positivity, 155 were eligible and were randomized to receive bemarituzumab-mFOLFOX6 (N = 77) or placebo-mFOLFOX6 (N = 78) as part of the ITT analysis set (Fig. 1)."
+      }
+    },
+    {
+      "id": "38308771-os-itt-median",
+      "cohort": "p538-fight-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "FIGHT phase 2 intention-to-treat population, HER2 non-positive, FGFR2b-selected advanced gastric or gastroesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.5,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 40.5 }
+      },
+      "nAnalysed": 155,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "n": 77,
+          "median": 19.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 13.6, "upper": 24.2 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "n": 78,
+          "median": 13.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 9.3, "upper": 15.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Overall survival",
+        "text": "At the data cutoff, the median OS follow-up time was 13.5 months (range, 0–40.5). Fifty-three (68.8%) patients in the bemarituzumab-mFOLFOX6 arm and 54 (69.2%) patients in the mFOLFOX6 and placebo-mFOLFOX6 arm died. The median OS was 19.2 months (95% CI 13.6–24.2) with bemarituzumab-mFOLFOX6 and 13.5 months (95% CI 9.3–15.9) with placebo-mFOLFOX6 (HR 0.77; 95% CI 0.52–1.14) (Fig. 2b)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of the 910 patients prescreened for FGFR2b-positivity, 155 were eligible and were randomized to receive bemarituzumab-mFOLFOX6 (N = 77) or placebo-mFOLFOX6 (N = 78) as part of the ITT analysis set (Fig. 1)."
+      }
+    },
+    {
+      "id": "38308771-os-itt-24m",
+      "cohort": "p538-fight-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 24 months",
+      "endpointType": "clinical",
+      "population": "FIGHT phase 2 intention-to-treat population, HER2 non-positive, FGFR2b-selected advanced gastric or gastroesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 24, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 13.5,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 40.5 }
+      },
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "n": 77, "percent": 39.7 },
+        { "group": "Placebo-mFOLFOX6", "n": 78, "percent": 28.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Overall survival",
+        "text": "The OS landmarks in the bemarituzumab-mFOLFOX6 and placebo-mFOLFOX6 arms, respectively, were 66.3% and 56.5% at 12 months, and 39.7% and 28.6% at 24 months."
+      },
+      "context": {
+        "location": "Results › Patients; Results › Overall survival",
+        "text": "Of the 910 patients prescreened for FGFR2b-positivity, 155 were eligible and were randomized to receive bemarituzumab-mFOLFOX6 (N = 77) or placebo-mFOLFOX6 (N = 78) as part of the ITT analysis set (Fig. 1). … At the data cutoff, the median OS follow-up time was 13.5 months (range, 0–40.5)."
+      }
+    },
+    {
+      "id": "38308771-orr-itt",
+      "cohort": "p538-fight-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 intention-to-treat population, HER2 non-positive, FGFR2b-selected advanced gastric or gastroesophageal junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Complete or partial response per investigator assessment using RECIST version 1.1",
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "numerator": 37,
+          "denominator": 77,
+          "percent": 48.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 36.5, "upper": 59.7 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "numerator": 26,
+          "denominator": 78,
+          "percent": 33.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 23.1, "upper": 44.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 2",
+        "text": "Objective response rate (ORR) a | 37 (48.1) | 26 (33.3) | 26 (56.5) | 19 (36.5)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "95% CI b | 36.5–59.7 | 23.1–44.9 | 41.1–71.1 | 23.6–51.0"
+      }
+    },
+    {
+      "id": "38308771-cr-itt",
+      "cohort": "p538-fight-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Complete response per investigator assessment using RECIST version 1.1",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 4, "denominator": 77, "percent": 5.2 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 2, "denominator": 78, "percent": 2.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 2",
+        "text": "Complete response | 4 (5.2) | 2 (2.6) | 2 (4.3) | 1 (1.9)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-dor-itt",
+      "cohort": "p538-fight-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from first response to progression or death from any cause among responders per investigator RECIST v1.1",
+      "population": "FIGHT phase 2 responders in the intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "reader": "local",
+      "subgroup": {
+        "definition": "Patients achieving complete or partial response in the ITT analysis set",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "timeOrigin": "first-response",
+      "followUp": { "statistic": "minimum", "value": 24, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "n": 37,
+          "median": 11.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.9, "upper": 17.3 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "n": 26,
+          "median": 7.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4.3, "upper": 13.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Response rate",
+        "text": "The median DOR was 11.9 months (95% CI 6.9, 17.3) with bemarituzumab-mFOLFOX6 (n = 37) and 7.5 months (95% CI 4.3, 13.8) with placebo-mFOLFOX6 (n = 26)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Efficacy was evaluated after a minimum follow-up of 24\u00a0months."
+      }
+    },
+    {
+      "id": "38308771-pfs-fgfr2b10-hr",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FGFR2b >=10% subgroup)",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 24, "unit": "months" },
+      "group": "Bemarituzumab-mFOLFOX6",
+      "referenceGroup": "Placebo-mFOLFOX6",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.43,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.26, "upper": 0.73 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "In these patients, the median PFS was 14.0 months (95% CI 7.2–19.0) with bemarituzumab-mFOLFOX6 and 7.3 months (95% CI 5.4–8.2) with placebo-mFOLFOX6 (HR 0.43; 95% CI 0.26–0.73) (Fig. 3a), with a 12-month estimated PFS rate of 54.4% (95% CI 36.6–69.2) and 17.8% (95% CI 7.9–31.0), respectively."
+      },
+      "context": {
+        "location": "Abstract; Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "Efficacy was evaluated after a minimum follow-up of 24\u00a0months. … A prespecified subgroup efficacy analysis was performed for patients in the FGFR2b ≥ 10% subgroup."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-pfs-fgfr2b10-median",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (FGFR2b >=10% subgroup)",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 24, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "n": 46,
+          "median": 14.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.2, "upper": 19.0 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "n": 52,
+          "median": 7.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 5.4, "upper": 8.2 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "In these patients, the median PFS was 14.0 months (95% CI 7.2–19.0) with bemarituzumab-mFOLFOX6 and 7.3 months (95% CI 5.4–8.2) with placebo-mFOLFOX6 (HR 0.43; 95% CI 0.26–0.73) (Fig. 3a), with a 12-month estimated PFS rate of 54.4% (95% CI 36.6–69.2) and 17.8% (95% CI 7.9–31.0), respectively."
+      },
+      "context": {
+        "location": "Abstract; Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "Efficacy was evaluated after a minimum follow-up of 24\u00a0months. … A prespecified subgroup efficacy analysis was performed for patients in the FGFR2b ≥ 10% subgroup."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-pfs-fgfr2b10-12m",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 12 months (FGFR2b >=10% subgroup)",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "timeOrigin": "randomization",
+      "landmark": { "value": 12, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 24, "unit": "months" },
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "n": 46,
+          "percent": 54.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 36.6, "upper": 69.2 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "n": 52,
+          "percent": 17.8,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.9, "upper": 31.0 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "In these patients, the median PFS was 14.0 months (95% CI 7.2–19.0) with bemarituzumab-mFOLFOX6 and 7.3 months (95% CI 5.4–8.2) with placebo-mFOLFOX6 (HR 0.43; 95% CI 0.26–0.73) (Fig. 3a), with a 12-month estimated PFS rate of 54.4% (95% CI 36.6–69.2) and 17.8% (95% CI 7.9–31.0), respectively."
+      },
+      "context": {
+        "location": "Abstract; Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "Efficacy was evaluated after a minimum follow-up of 24\u00a0months. … A prespecified subgroup efficacy analysis was performed for patients in the FGFR2b ≥ 10% subgroup."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-os-fgfr2b10-hr",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (FGFR2b >=10% subgroup)",
+      "endpointType": "clinical",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 24, "unit": "months" },
+      "group": "Bemarituzumab-mFOLFOX6",
+      "referenceGroup": "Placebo-mFOLFOX6",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.52,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.31, "upper": 0.85 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "The median OS was 24.7 months (95% CI 14.2–30.1) with bemarituzumab-mFOLFOX6 and 11.1 months (95% CI 8.4–13.8) with placebo-mFOLFOX6 (HR 0.52; 95% CI 0.31–0.85) (Fig. 3b)."
+      },
+      "context": {
+        "location": "Abstract; Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "Efficacy was evaluated after a minimum follow-up of 24\u00a0months. … A prespecified subgroup efficacy analysis was performed for patients in the FGFR2b ≥ 10% subgroup."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-os-fgfr2b10-median",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (FGFR2b >=10% subgroup)",
+      "endpointType": "clinical",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 24, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "n": 46,
+          "median": 24.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 14.2, "upper": 30.1 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "n": 52,
+          "median": 11.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 8.4, "upper": 13.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "The median OS was 24.7 months (95% CI 14.2–30.1) with bemarituzumab-mFOLFOX6 and 11.1 months (95% CI 8.4–13.8) with placebo-mFOLFOX6 (HR 0.52; 95% CI 0.31–0.85) (Fig. 3b)."
+      },
+      "context": {
+        "location": "Abstract; Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "Efficacy was evaluated after a minimum follow-up of 24\u00a0months. … A prespecified subgroup efficacy analysis was performed for patients in the FGFR2b ≥ 10% subgroup."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-os-fgfr2b10-24m",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 24 months (FGFR2b >=10% subgroup)",
+      "endpointType": "clinical",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "timeOrigin": "randomization",
+      "landmark": { "value": 24, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 24, "unit": "months" },
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "n": 46, "percent": 51.3 },
+        { "group": "Placebo-mFOLFOX6", "n": 52, "percent": 21.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "The OS landmarks for the bemarituzumab-mFOLFOX6 and placebo-mFOLFOX6 arms, respectively, were 71.5% and 49.2% at 12 months, and 51.3% and 21.3% at 24 months."
+      },
+      "context": {
+        "location": "Abstract; Results › Efficacy for patients in FGFR2b ≥ 10% subgroup",
+        "text": "Efficacy was evaluated after a minimum follow-up of 24\u00a0months. … A prespecified subgroup efficacy analysis was performed for patients in the FGFR2b ≥ 10% subgroup."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-orr-fgfr2b10",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (FGFR2b >=10% subgroup)",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "assessment": "Complete or partial response per investigator assessment using RECIST version 1.1",
+      "groups": [
+        {
+          "group": "Bemarituzumab-mFOLFOX6",
+          "numerator": 26,
+          "denominator": 46,
+          "percent": 56.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 41.1, "upper": 71.1 }
+        },
+        {
+          "group": "Placebo-mFOLFOX6",
+          "numerator": 19,
+          "denominator": 52,
+          "percent": 36.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 23.6, "upper": 51.0 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 2",
+        "text": "Objective response rate (ORR) a | 37 (48.1) | 26 (33.3) | 26 (56.5) | 19 (36.5)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "95% CI b | 36.5–59.7 | 23.1–44.9 | 41.1–71.1 | 23.6–51.0"
+      }
+    },
+    {
+      "id": "38308771-cr-fgfr2b10",
+      "cohort": "p538-fight-fgfr2b-10",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate (FGFR2b >=10% subgroup)",
+      "endpointType": "surrogate",
+      "population": "FIGHT phase 2 prespecified subgroup with FGFR2b 2+/3+ membranous IHC staining in at least 10% of tumor cells",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "subgroup": {
+        "definition": "FGFR2b overexpression (2+/3+ membranous IHC staining) in >=10% of tumor cells",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p538-fight-itt"
+      },
+      "assessment": "Complete response per investigator assessment using RECIST version 1.1",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 2, "denominator": 46, "percent": 4.3 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 1, "denominator": 52, "percent": 1.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 2",
+        "text": "Complete response | 4 (5.2) | 2 (2.6) | 2 (4.3) | 1 (1.9)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Bemarituzumab-mFOLFOX6 (N\u2009=\u200977) | Placebo-mFOLFOX6 (N\u2009=\u200978) | Bemarituzumab-mFOLFOX6 (N\u2009=\u200946) | Placebo-mFOLFOX6 (N\u2009=\u200952)"
+      }
+    },
+    {
+      "id": "38308771-teae-grade3plus",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events graded per CTCAE version 5.0",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 63, "denominator": 76, "percent": 82.9 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 58, "denominator": 77, "percent": 75.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 3",
+        "text": "Grade\u2009≥\u20093 TEAEs | 63 (82.9) | 58 (75.3)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "id": "38308771-trae-grade3plus",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or higher treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events related to any study agent graded per CTCAE version 5.0",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 57, "denominator": 76, "percent": 75.0 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 48, "denominator": 77, "percent": 62.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 3",
+        "text": "Grade\u2009≥\u20093 TEAEs related to any study agent | 57 (75.0) | 48 (62.3)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "id": "38308771-teae-serious",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Serious treatment-emergent adverse events in patients who received at least one dose of study treatment",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 26, "denominator": 76, "percent": 34.2 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 28, "denominator": 77, "percent": 36.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 3",
+        "text": "Serious TEAEs | 26 (34.2) | 28 (36.4)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "id": "38308771-teae-fatal",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any fatal treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Fatal treatment-emergent adverse events in the safety analysis set",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 5, "denominator": 76, "percent": 6.6 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 4, "denominator": 77, "percent": 5.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 3",
+        "text": "Fatal TEAEs | 5 (6.6) | 4 (5.2)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "id": "38308771-teae-discontinuation",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation of bemarituzumab or placebo due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events leading to discontinuation of bemarituzumab or placebo",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 31, "denominator": 76, "percent": 40.8 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 4, "denominator": 77, "percent": 5.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 3",
+        "text": "TEAEs leading to discontinuation of bemarituzumab/placebo | 31 (40.8) | 4 (5.2)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "id": "38308771-corneal-ae-any",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any-grade corneal adverse event",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any-grade corneal treatment-emergent adverse events coded by MedDRA version 25.0 and graded by CTCAE version 5.0",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 51, "denominator": 76, "percent": 67.1 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 8, "denominator": 77, "percent": 10.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 4",
+        "text": "Any corneal AE | 51 (67.1) | 8 (10.4)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Category | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "id": "38308771-corneal-ae-grade3plus",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher corneal adverse event",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher corneal treatment-emergent adverse events per CTCAE version 5.0 (no grade 4 or higher events occurred)",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 21, "denominator": 76, "percent": 27.6 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 0, "denominator": 77, "percent": 0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 4",
+        "text": "Grade\u2009≥\u20093 corneal AEs | 21 (27.6) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Category | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "id": "38308771-corneal-ae-discontinuation",
+      "cohort": "p538-fight-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Drug discontinuation due to corneal disorders",
+      "endpointType": "safety",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Corneal disorders leading to study drug discontinuation in the safety analysis set",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "numerator": 24, "denominator": 76, "percent": 31.6 },
+        { "group": "Placebo-mFOLFOX6", "numerator": 0, "denominator": 77, "percent": 0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 4",
+        "text": "Corneal disorders leading to drug discontinuation | 24 (31.6) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Category | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "FIGHT phase 2 safety analysis set",
+      "groupBasis": "assigned-treatment",
+      "gradingSystem": "CTCAE v5.0",
+      "attribution": "any-cause",
+      "groups": [
+        { "group": "Bemarituzumab-mFOLFOX6", "denominator": 76 },
+        { "group": "Placebo-mFOLFOX6", "denominator": 77 }
+      ],
+      "events": [
+        {
+          "term": "Dry eye",
+          "adverseEventGrade": { "minimum": 1, "maximum": 5 },
+          "counts": [
+            { "group": "Bemarituzumab-mFOLFOX6", "n": 21, "percent": 27.6 },
+            { "group": "Placebo-mFOLFOX6", "n": 5, "percent": 6.5 }
+          ]
+        },
+        {
+          "term": "Keratitis",
+          "adverseEventGrade": { "minimum": 1, "maximum": 5 },
+          "counts": [
+            { "group": "Bemarituzumab-mFOLFOX6", "n": 12, "percent": 15.8 },
+            { "group": "Placebo-mFOLFOX6", "n": 1, "percent": 1.3 }
+          ]
+        },
+        {
+          "term": "Punctate keratitis",
+          "adverseEventGrade": { "minimum": 1, "maximum": 5 },
+          "counts": [
+            { "group": "Bemarituzumab-mFOLFOX6", "n": 11, "percent": 14.5 },
+            { "group": "Placebo-mFOLFOX6", "n": 2, "percent": 2.6 }
+          ]
+        },
+        {
+          "term": "Corneal epithelium defect",
+          "adverseEventGrade": { "minimum": 1, "maximum": 5 },
+          "counts": [
+            { "group": "Bemarituzumab-mFOLFOX6", "n": 9, "percent": 11.8 },
+            { "group": "Placebo-mFOLFOX6", "n": 0, "percent": 0 }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11016503/",
+        "location": "Table 4",
+        "text": "Dry eye 21 (27.6) 5 (6.5) Keratitis 12 (15.8) 1 (1.3) Punctate keratitis 11 (14.5) 2 (2.6) Corneal epithelium defect 9 (11.8) 0"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Category | Bemarituzumab-mFOLFOX6 (N\u2009=\u200976) | Placebo-mFOLFOX6 (N\u2009=\u200977)"
+      },
+      "sourceConflict": {
+        "location": "Table 3",
+        "text": "Keratitis | 11 (14.5) | 3 (3.9) | 1 (1.3) | 0 … Punctate keratitis | 10 (13.2) | 4 (5.3) | 2 (2.6) | 0",
+        "note": "Table 4 reports Keratitis in 12 (15.8%) and Punctate keratitis in 11 (14.5%) bemarituzumab patients, whereas Table 3 reports 11 (14.5%) and 10 (13.2%) respectively."
+      }
+    }
+  ],
+  "38315832": [
+    {
+      "id": "38315832-received-3l",
+      "cohort": "zuma7-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of subsequent third-line antilymphoma therapy",
+      "endpointType": "clinical",
+      "population": "ZUMA-7 intention-to-treat population, relapsed or refractory large B-cell lymphoma after first-line chemoimmunotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Proportion of randomized patients receiving off-protocol subsequent third-line antilymphoma therapy by primary EFS data cutoff (18 March 2021)",
+      "groups": [
+        { "group": "Axicabtagene ciloleucel", "numerator": 84, "denominator": 180, "percent": 47 },
+        { "group": "Standard of care", "numerator": 127, "denominator": 179, "percent": 71 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › Overview of subsequent 3L+ therapy",
+        "text": "In the axi-cel arm, 170 of 180 randomized patients received 2L axi-cel treatment, and 84 of 180 (47%) randomized patients received 3L subsequent therapy (Figure 2B; supplemental Table 1)."
+      },
+      "context": {
+        "location": "Results › Overview of subsequent 3L+ therapy",
+        "text": "In total, 127 of 179 (71%) randomized patients required subsequent 3L therapy in the SOC arm (Figure 2A; supplemental Table 1)."
+      }
+    },
+    {
+      "id": "38315832-soc-3l-pfs-median",
+      "cohort": "p538-zuma7-soc-3l",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival from third-line initiation (SOC arm)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from 3L therapy initiation to disease progression per investigator assessment or death from any cause",
+      "population": "ZUMA-7 standard-of-care arm patients who received subsequent third-line antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "subgroup": {
+        "definition": "SOC arm patients receiving subsequent 3L therapy, grouped by receipt of 3L cellular immunotherapy versus other 3L therapies",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 16.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 33.0 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 127,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Third-line cellular immunotherapy",
+          "n": 68,
+          "median": 6.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.4, "upper": 16.3 }
+        },
+        {
+          "group": "Other third-line therapies (no 3L cellular immunotherapy)",
+          "n": 59,
+          "median": 1.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.1, "upper": 2.7 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 16.6 (range, 0-33.0) and 20.0 (range, 0.2-35.7) months, respectively, for the 127 patients in the SOC arm. For patients who received 3L cellular immunotherapy (n = 68; Figure 2A purple box), median PFS was 6.3 months (95% CI, 3.4-16.3) and median OS was 16.3 months (95% CI, 8.7 to NE; Figure 3). For the 59 patients who received other therapies in 3L (Figure 2A gray box), median PFS and median OS were 1.9 months (95% CI, 1.1-2.7) and 9.5 months (95% CI, 6.6-15.4), respectively (Figure 3)."
+      }
+    },
+    {
+      "id": "38315832-soc-3l-pfs-12m",
+      "cohort": "p538-zuma7-soc-3l",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 12 months from third-line initiation (SOC arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 standard-of-care arm patients who received subsequent third-line antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "subgroup": {
+        "definition": "SOC arm patients receiving subsequent 3L therapy",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 12, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 16.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 33.0 },
+        "method": "reverse-kaplan-meier"
+      },
+      "groups": [
+        { "group": "Third-line cellular immunotherapy", "n": 68, "percent": 41 },
+        { "group": "Other third-line therapies (no 3L cellular immunotherapy)", "n": 59, "percent": 20 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "The 12-month PFS rate was 41% among the patients who received 3L cellular immunotherapy and 20% among those who did not."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 16.6 (range, 0-33.0) and 20.0 (range, 0.2-35.7) months, respectively, for the 127 patients in the SOC arm. For patients who received 3L cellular immunotherapy (n = 68; Figure 2A purple box) … For the 59 patients who received other therapies in 3L (Figure 2A gray box)"
+      }
+    },
+    {
+      "id": "38315832-soc-3l-os-median",
+      "cohort": "p538-zuma7-soc-3l",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival from third-line initiation (SOC arm)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from 3L therapy initiation to death from any cause",
+      "population": "ZUMA-7 standard-of-care arm patients who received subsequent third-line antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "SOC arm patients receiving subsequent 3L therapy, grouped by receipt of 3L cellular immunotherapy versus other 3L therapies",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.0,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 35.7 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 127,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Third-line cellular immunotherapy",
+          "n": 68,
+          "median": 16.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 8.7, "upper": "not-estimable" }
+        },
+        {
+          "group": "Other third-line therapies (no 3L cellular immunotherapy)",
+          "n": 59,
+          "median": 9.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.6, "upper": 15.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 16.6 (range, 0-33.0) and 20.0 (range, 0.2-35.7) months, respectively, for the 127 patients in the SOC arm. For patients who received 3L cellular immunotherapy (n = 68; Figure 2A purple box), median PFS was 6.3 months (95% CI, 3.4-16.3) and median OS was 16.3 months (95% CI, 8.7 to NE; Figure 3). For the 59 patients who received other therapies in 3L (Figure 2A gray box), median PFS and median OS were 1.9 months (95% CI, 1.1-2.7) and 9.5 months (95% CI, 6.6-15.4), respectively (Figure 3)."
+      }
+    },
+    {
+      "id": "38315832-soc-3l-os-12m",
+      "cohort": "p538-zuma7-soc-3l",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 12 months from third-line initiation (SOC arm)",
+      "endpointType": "clinical",
+      "population": "ZUMA-7 standard-of-care arm patients who received subsequent third-line antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "SOC arm patients receiving subsequent 3L therapy",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 12, "unit": "months" },
+      "followUp": {
+        "statistic": "median",
+        "value": 20.0,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 35.7 },
+        "method": "reverse-kaplan-meier"
+      },
+      "groups": [
+        { "group": "Third-line cellular immunotherapy", "n": 68, "percent": 56 },
+        { "group": "Other third-line therapies (no 3L cellular immunotherapy)", "n": 59, "percent": 41 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "The 12-month PFS rate was 41% among the patients who received 3L cellular immunotherapy and 20% among those who did not. The corresponding 12-month OS rates were 56% and 41% for these patients, respectively."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 16.6 (range, 0-33.0) and 20.0 (range, 0.2-35.7) months, respectively, for the 127 patients in the SOC arm. For patients who received 3L cellular immunotherapy (n = 68; Figure 2A purple box) … For the 59 patients who received other therapies in 3L (Figure 2A gray box)"
+      }
+    },
+    {
+      "id": "38315832-soc-3l-ci-orr",
+      "cohort": "p538-zuma7-soc-3l-ci",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate to third-line cellular immunotherapy (SOC arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 standard-of-care arm patients who received third-line cellular immunotherapy",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete or partial response to off-protocol third-line cellular immunotherapy",
+      "groups": [
+        {
+          "group": "Third-line cellular immunotherapy after 2L SOC",
+          "denominator": 68,
+          "percent": 57,
+          "confidenceInterval": { "levelPercent": 95, "lower": 45, "upper": 69 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "Of the 68 patients who received 3L cellular immunotherapy, the ORR was 57% (95% CI, 45-69), with a CR rate of 34% (95% CI, 23-46; supplemental Figure 1)."
+      }
+    },
+    {
+      "id": "38315832-soc-3l-ci-cr",
+      "cohort": "p538-zuma7-soc-3l-ci",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response rate to third-line cellular immunotherapy (SOC arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 standard-of-care arm patients who received third-line cellular immunotherapy",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete response to off-protocol third-line cellular immunotherapy",
+      "groups": [
+        {
+          "group": "Third-line cellular immunotherapy after 2L SOC",
+          "denominator": 68,
+          "percent": 34,
+          "confidenceInterval": { "levelPercent": 95, "lower": 23, "upper": 46 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "Of the 68 patients who received 3L cellular immunotherapy, the ORR was 57% (95% CI, 45-69), with a CR rate of 34% (95% CI, 23-46; supplemental Figure 1)."
+      }
+    },
+    {
+      "id": "38315832-soc-any-ci-orr",
+      "cohort": "p538-zuma7-soc-any-ci",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate to any-line subsequent cellular immunotherapy (SOC arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 standard-of-care arm patients who received subsequent cellular immunotherapy in any line",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete or partial response to off-protocol cellular immunotherapy in any subsequent line",
+      "groups": [
+        {
+          "group": "Any-line subsequent cellular immunotherapy after 2L SOC",
+          "denominator": 100,
+          "percent": 54,
+          "confidenceInterval": { "levelPercent": 95, "lower": 44, "upper": 64 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › Any-line cellular immunotherapy outcomes",
+        "text": "In the SOC arm, 100 patients received subsequent cellular immunotherapy in any line, of whom 32 received treatment in 4L or beyond. Among patients who received cellular immunotherapy in any line, the ORR was 54% (95% CI, 44-64), and the CR rate was 30% (95% CI, 21-40)."
+      }
+    },
+    {
+      "id": "38315832-soc-any-ci-cr",
+      "cohort": "p538-zuma7-soc-any-ci",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response rate to any-line subsequent cellular immunotherapy (SOC arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 standard-of-care arm patients who received subsequent cellular immunotherapy in any line",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete response to off-protocol cellular immunotherapy in any subsequent line",
+      "groups": [
+        {
+          "group": "Any-line subsequent cellular immunotherapy after 2L SOC",
+          "denominator": 100,
+          "percent": 30,
+          "confidenceInterval": { "levelPercent": 95, "lower": 21, "upper": 40 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › Any-line cellular immunotherapy outcomes",
+        "text": "In the SOC arm, 100 patients received subsequent cellular immunotherapy in any line, of whom 32 received treatment in 4L or beyond. Among patients who received cellular immunotherapy in any line, the ORR was 54% (95% CI, 44-64), and the CR rate was 30% (95% CI, 21-40)."
+      }
+    },
+    {
+      "id": "38315832-soc-any-ci-os-hr",
+      "cohort": "p538-zuma7-soc-3l",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival with any-line cellular immunotherapy versus no cellular immunotherapy (SOC arm)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time-varying Cox model comparing receipt of cellular immunotherapy in any subsequent line versus no cellular immunotherapy in the SOC arm",
+      "population": "ZUMA-7 standard-of-care arm patients requiring subsequent therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ZUMA-7 SOC arm patients receiving subsequent therapy",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.0,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 35.7 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 127,
+      "group": "Cellular immunotherapy in any line",
+      "referenceGroup": "No cellular immunotherapy in any line",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.33,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.16, "upper": 0.68 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › Any-line cellular immunotherapy outcomes",
+        "text": "Survival outcomes were better for patients who received cellular immunotherapy in any line vs those who did not, as evidenced by a lower hazard of death (HR, 0.33; 95% CI, 0.16-0.68)."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the SOC arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 16.6 (range, 0-33.0) and 20.0 (range, 0.2-35.7) months, respectively, for the 127 patients in the SOC arm."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-pfs-median",
+      "cohort": "p538-zuma7-axicel-3l",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival from third-line initiation (axi-cel arm)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Time from 3L therapy initiation to disease progression per investigator assessment or death from any cause",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who received subsequent third-line antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "subgroup": {
+        "definition": "Axi-cel arm patients receiving subsequent 3L therapy, grouped by 3L therapy class",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 15.7,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 27.4 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 84,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Third-line chemotherapy",
+          "n": 60,
+          "median": 1.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.4, "upper": 2.0 }
+        },
+        {
+          "group": "Third-line cellular immunotherapy (axi-cel retreatment)",
+          "n": 8,
+          "median": 3.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.1, "upper": "not-estimable" }
+        },
+        {
+          "group": "Other third-line therapies",
+          "n": 16,
+          "median": 3.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.8, "upper": 5.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "For patients who received 3L cellular immunotherapy (n = 8; Figure 2B green boxes), median PFS was 3.5 months (95% CI, 1.1 to NE), and median OS was not reached (95% CI, 8.7 to NE) since 3L treatment initiation. For patients who received other 3L therapies (n = 16; Figure 2B orange box), median PFS was 3.5 months (95% CI, 0.8-5.9), and median OS was 8.6 months (95% CI, 5.5 to NE)."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 15.7 (range, 0-27.4) and 18.6 (range, 0.4-32.3) months, respectively, for the 84 patients in the axi-cel arm. For patients who received 3L chemotherapy (n = 60; Figure 2B blue boxes), median PFS was 1.7 months (95% CI, 1.4-2.0), and median OS was 8.1 months (95% CI, 5.8-11.5) since 3L treatment initiation (Figure 4), with an ORR of 25% (95% CI, 15-38) and CR rate of 13% (95% CI, 6-25) to chemotherapy (supplemental Figure 2)."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-os-median",
+      "cohort": "p538-zuma7-axicel-3l",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival from third-line initiation (axi-cel arm)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from 3L therapy initiation to death from any cause",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who received subsequent third-line antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Axi-cel arm patients receiving subsequent 3L therapy, grouped by 3L therapy class",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.4, "upper": 32.3 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 84,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Third-line chemotherapy",
+          "n": 60,
+          "median": 8.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 5.8, "upper": 11.5 }
+        },
+        {
+          "group": "Third-line cellular immunotherapy (axi-cel retreatment)",
+          "n": 8,
+          "median": "not-reached",
+          "confidenceInterval": { "levelPercent": 95, "lower": 8.7, "upper": "not-estimable" }
+        },
+        {
+          "group": "Other third-line therapies",
+          "n": 16,
+          "median": 8.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 5.5, "upper": "not-estimable" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "For patients who received 3L cellular immunotherapy (n = 8; Figure 2B green boxes), median PFS was 3.5 months (95% CI, 1.1 to NE), and median OS was not reached (95% CI, 8.7 to NE) since 3L treatment initiation. For patients who received other 3L therapies (n = 16; Figure 2B orange box), median PFS was 3.5 months (95% CI, 0.8-5.9), and median OS was 8.6 months (95% CI, 5.5 to NE)."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 15.7 (range, 0-27.4) and 18.6 (range, 0.4-32.3) months, respectively, for the 84 patients in the axi-cel arm. For patients who received 3L chemotherapy (n = 60; Figure 2B blue boxes), median PFS was 1.7 months (95% CI, 1.4-2.0), and median OS was 8.1 months (95% CI, 5.8-11.5) since 3L treatment initiation (Figure 4), with an ORR of 25% (95% CI, 15-38) and CR rate of 13% (95% CI, 6-25) to chemotherapy (supplemental Figure 2)."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-chemo-orr",
+      "cohort": "p538-zuma7-axicel-3l-chemo",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate to third-line chemotherapy (axi-cel arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who received third-line chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete or partial response to third-line chemotherapy after second-line axi-cel",
+      "groups": [
+        {
+          "group": "Third-line chemotherapy after 2L axi-cel",
+          "denominator": 60,
+          "percent": 25,
+          "confidenceInterval": { "levelPercent": 95, "lower": 15, "upper": 38 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "For patients who received 3L chemotherapy (n = 60; Figure 2B blue boxes), median PFS was 1.7 months (95% CI, 1.4-2.0), and median OS was 8.1 months (95% CI, 5.8-11.5) since 3L treatment initiation (Figure 4), with an ORR of 25% (95% CI, 15-38) and CR rate of 13% (95% CI, 6-25) to chemotherapy (supplemental Figure 2)."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-chemo-cr",
+      "cohort": "p538-zuma7-axicel-3l-chemo",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response rate to third-line chemotherapy (axi-cel arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who received third-line chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete response to third-line chemotherapy after second-line axi-cel",
+      "groups": [
+        {
+          "group": "Third-line chemotherapy after 2L axi-cel",
+          "denominator": 60,
+          "percent": 13,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6, "upper": 25 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "For patients who received 3L chemotherapy (n = 60; Figure 2B blue boxes), median PFS was 1.7 months (95% CI, 1.4-2.0), and median OS was 8.1 months (95% CI, 5.8-11.5) since 3L treatment initiation (Figure 4), with an ORR of 25% (95% CI, 15-38) and CR rate of 13% (95% CI, 6-25) to chemotherapy (supplemental Figure 2)."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-chemo-sct-rate",
+      "cohort": "p538-zuma7-axicel-3l-chemo",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of stem cell transplantation after third-line chemotherapy (axi-cel arm)",
+      "endpointType": "clinical",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who received third-line chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "assessment": "Proportion of patients receiving 3L chemotherapy after 2L axi-cel who proceeded to autologous or allogeneic stem cell transplantation",
+      "groups": [
+        {
+          "group": "Third-line chemotherapy after 2L axi-cel",
+          "numerator": 10,
+          "denominator": 60,
+          "percent": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Of the 60 patients who received 3L chemotherapy (Figure 2B blue boxes), 10 patients received SCT after chemotherapy (17%; 9 ASCT and 1 allogeneic SCT)."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-chemo-sct-pfs",
+      "cohort": "p538-zuma7-axicel-3l-chemo",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival from third-line chemotherapy by subsequent stem cell transplantation (axi-cel arm)",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who received third-line chemotherapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "subgroup": {
+        "definition": "Axi-cel arm patients receiving 3L chemotherapy, stratified post hoc by whether they proceeded to SCT",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-zuma7-axicel-3l-chemo"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 15.7,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0, "upper": 27.4 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 60,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Reached SCT after 3L chemotherapy",
+          "n": 10,
+          "median": 11.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.4, "upper": "not-estimable" }
+        },
+        {
+          "group": "Did not reach SCT after 3L chemotherapy",
+          "n": 50,
+          "median": 1.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.2, "upper": 1.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Among those who did not receive SCT (n = 50), median PFS was 1.6 months (95% CI, 1.2-1.8), and median OS was 7.2 months (95% CI, 4.8-9.1), with an ORR of 14% (95% CI, 6-27) and a CR rate of 4% (95% CI, 0.5-14) to 3L chemotherapy (supplemental Figure 3A). Among patients who went on to receive SCT, median PFS was 11.5 months (95% CI, 2.4 to NE), and median OS was 17.5 months (95% CI, 2.4 to NE), with an 80% ORR (95% CI, 44-97) and 60% CR rate (95% CI, 26-88) to 3L chemotherapy before SCT (supplemental Figure 3B)."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 15.7 (range, 0-27.4) and 18.6 (range, 0.4-32.3) months, respectively, for the 84 patients in the axi-cel arm. … Of the 60 patients who received 3L chemotherapy (Figure 2B blue boxes), 10 patients received SCT after chemotherapy (17%; 9 ASCT and 1 allogeneic SCT)."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-chemo-sct-os",
+      "cohort": "p538-zuma7-axicel-3l-chemo",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival from third-line chemotherapy by subsequent stem cell transplantation (axi-cel arm)",
+      "endpointType": "clinical",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who received third-line chemotherapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Axi-cel arm patients receiving 3L chemotherapy, stratified post hoc by whether they proceeded to SCT",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-zuma7-axicel-3l-chemo"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.4, "upper": 32.3 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 60,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Reached SCT after 3L chemotherapy",
+          "n": 10,
+          "median": 17.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.4, "upper": "not-estimable" }
+        },
+        {
+          "group": "Did not reach SCT after 3L chemotherapy",
+          "n": 50,
+          "median": 7.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4.8, "upper": 9.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Among those who did not receive SCT (n = 50), median PFS was 1.6 months (95% CI, 1.2-1.8), and median OS was 7.2 months (95% CI, 4.8-9.1), with an ORR of 14% (95% CI, 6-27) and a CR rate of 4% (95% CI, 0.5-14) to 3L chemotherapy (supplemental Figure 3A). Among patients who went on to receive SCT, median PFS was 11.5 months (95% CI, 2.4 to NE), and median OS was 17.5 months (95% CI, 2.4 to NE), with an 80% ORR (95% CI, 44-97) and 60% CR rate (95% CI, 26-88) to 3L chemotherapy before SCT (supplemental Figure 3B)."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 15.7 (range, 0-27.4) and 18.6 (range, 0.4-32.3) months, respectively, for the 84 patients in the axi-cel arm. … Of the 60 patients who received 3L chemotherapy (Figure 2B blue boxes), 10 patients received SCT after chemotherapy (17%; 9 ASCT and 1 allogeneic SCT)."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-ci-orr",
+      "cohort": "p538-zuma7-axicel-3l-ci",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate to third-line axi-cel retreatment",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who initially responded to 2L axi-cel and received on-protocol 3L axi-cel retreatment",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete or partial response to on-protocol 3L axi-cel retreatment",
+      "groups": [
+        { "group": "Third-line axi-cel retreatment", "denominator": 8, "percent": 75 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Eight patients in the axi-cel arm received 3L cellular immunotherapy (supplemental Results), which was limited to axi-cel retreatment on protocol among patients who initially responded to 2L axi-cel but later experienced disease progression (Figure 2B green boxes); 1 patient had product manufactured from peripheral blood mononuclear cells from first apheresis, and the remaining 7 received a second bag of product produced from the original manufacturing process. Among these 8 patients, the median time from first axi-cel infusion to first assessment of progressive disease was 3.0 months (range, 2.6-17.1). ORR and CR rates to 3L axi-cel were 75% and 50%, respectively."
+      }
+    },
+    {
+      "id": "38315832-axicel-3l-ci-cr",
+      "cohort": "p538-zuma7-axicel-3l-ci",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response rate to third-line axi-cel retreatment",
+      "endpointType": "surrogate",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients who initially responded to 2L axi-cel and received on-protocol 3L axi-cel retreatment",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "reader": "local",
+      "assessment": "Investigator-assessed complete response to on-protocol 3L axi-cel retreatment",
+      "groups": [
+        { "group": "Third-line axi-cel retreatment", "denominator": 8, "percent": 50 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Eight patients in the axi-cel arm received 3L cellular immunotherapy (supplemental Results), which was limited to axi-cel retreatment on protocol among patients who initially responded to 2L axi-cel but later experienced disease progression (Figure 2B green boxes); 1 patient had product manufactured from peripheral blood mononuclear cells from first apheresis, and the remaining 7 received a second bag of product produced from the original manufacturing process. Among these 8 patients, the median time from first axi-cel infusion to first assessment of progressive disease was 3.0 months (range, 2.6-17.1). ORR and CR rates to 3L axi-cel were 75% and 50%, respectively."
+      }
+    },
+    {
+      "id": "38315832-axicel-any-ci-os-hr",
+      "cohort": "p538-zuma7-axicel-3l",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival with any-line cellular immunotherapy versus other subsequent therapy (axi-cel arm)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time-varying Cox model comparing receipt of subsequent cellular immunotherapy in any line versus other subsequent therapy in the axi-cel arm",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients receiving subsequent antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ZUMA-7 axi-cel arm patients receiving subsequent therapy",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.4, "upper": 32.3 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 84,
+      "group": "Subsequent cellular immunotherapy in any line",
+      "referenceGroup": "Other subsequent therapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.22,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.07, "upper": 0.66 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › Any-line cellular immunotherapy outcomes",
+        "text": "Among patients in the axi-cel arm, patients who received subsequent cellular immunotherapy in any line demonstrated an ORR of 77% (95% CI, 46-95), a CR rate of 46% (95% CI, 19-75), and had better survival outcomes with lower hazard of death (HR, 0.22; 95% CI, 0.07-0.66) vs patients who received other therapy."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 15.7 (range, 0-27.4) and 18.6 (range, 0.4-32.3) months, respectively, for the 84 patients in the axi-cel arm."
+      }
+    },
+    {
+      "id": "38315832-axicel-any-chemo-os-hr",
+      "cohort": "p538-zuma7-axicel-3l",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival with any-line subsequent chemotherapy versus other subsequent therapy (axi-cel arm)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time-varying Cox model comparing receipt of subsequent chemotherapy in any line versus other subsequent therapy in the axi-cel arm",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients receiving subsequent antilymphoma therapy",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ZUMA-7 axi-cel arm patients receiving subsequent therapy",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "zuma7-itt"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.4, "upper": 32.3 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 84,
+      "group": "Subsequent chemotherapy in any line",
+      "referenceGroup": "Other subsequent therapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 1.5,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.58, "upper": 3.89 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › Any-line cellular immunotherapy outcomes",
+        "text": "Conversely, patients in the axi-cel arm who received chemotherapy in any line vs other therapy had a numerically higher hazard of death (HR, 1.50; 95% CI, 0.58-3.89)."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 15.7 (range, 0-27.4) and 18.6 (range, 0.4-32.3) months, respectively, for the 84 patients in the axi-cel arm."
+      }
+    },
+    {
+      "id": "38315832-axicel-any-sct-os-hr",
+      "cohort": "p538-zuma7-axicel-3l-nosct-postci",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival with any-line subsequent stem cell transplantation versus other therapy (axi-cel arm)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time-varying Cox model comparing receipt of subsequent any-line SCT (excluding 6 patients who received SCT after 3L axi-cel retreatment) versus other subsequent therapy in the axi-cel arm",
+      "population": "ZUMA-7 axicabtagene ciloleucel arm patients receiving subsequent therapy excluding 6 patients who underwent SCT after 3L axi-cel retreatment",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ZUMA-7 axi-cel arm patients receiving subsequent chemotherapy or other therapies (n=76, excluding 6 with SCT after 3L axi-cel retreatment)",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "p538-zuma7-axicel-3l"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.4, "upper": 32.3 },
+        "method": "reverse-kaplan-meier"
+      },
+      "nAnalysed": 76,
+      "group": "Subsequent any-line SCT (excluding post-3L axi-cel retreatment SCT)",
+      "referenceGroup": "Other subsequent therapy",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "estimate": 0.39,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.17, "upper": 0.88 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11302377/",
+        "location": "Results › Any-line cellular immunotherapy outcomes",
+        "text": "Few patients (19/76, excluding 6 who received SCT after 3L axi-cel retreatment) reached SCT in any line after chemotherapy or other therapies. However, for the select patients who did reach SCT (excluding those who received SCT after 3L axi-cel retreatment), survival outcomes were better for patients who received subsequent any-line SCT vs other therapy (HR, 0.39; 95% CI, 0.17-0.88)."
+      },
+      "context": {
+        "location": "Results › 3L treatment outcomes in the axi-cel arm",
+        "text": "Median follow-up times since 3L treatment initiation for PFS and OS were 15.7 (range, 0-27.4) and 18.6 (range, 0.4-32.3) months, respectively, for the 84 patients in the axi-cel arm."
+      }
+    }
+  ]
+}

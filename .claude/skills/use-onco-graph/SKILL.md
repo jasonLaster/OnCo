@@ -23,6 +23,12 @@ List what would change the conclusion. For each requested output, separate obser
 
 Treat a search snippet or a citation inside another record as a lead. Before using a number or attributing a study design, open the supporting result or the underlying evidence for that claim. Match the source identifier, study group, time point and value together. A single read can verify several inputs. For a registry question inspect the design or dated search record. If a consequential input is available only in a snippet, name the verification gap. Never infer missing details from a title.
 
+## Check a proposed treatment sequence
+
+For each candidate route, open the primary report’s methods or protocol through the paper record or full results. A cohort summary can omit prior-treatment exclusions. Compare the actual order of interventions and specimen collection with the required order, including what happened between definitive treatment and study entry. If a requirement is missing from the available text, keep that part of the match uncertain.
+
+Evaluate each variation from the original history. Recheck every affected route when a fact changes. Separate matching a historical study population from whether a site is enrolling today, and both from a clinical recommendation. Use availability to filter options only when the question calls for access.
+
 ## Check what was measured
 
 For long papers `view: "index"` helps locate rows. It omits source passages and can omit design details. Follow a row’s `citingClaims` with `get_claim` and `view: "map"` for eligibility or selection issues. Read the basis of each relevant objection. Use the full paper results with `find` on a row ID or literal phrase for missing units, schedules, denominators and conflicts. Continue with `offset` set to `nextOffset`. Keep conflicting locations separate.

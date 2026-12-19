@@ -1,0 +1,111 @@
+{
+  "pmid": "36250317",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "VAC": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "VAC",
+      "drugIds": ["vincristine", "dactinomycin", "cyclophosphamide"],
+      "evidence": "Euro‐EWING99‐R1 trial compared seven VAC courses (experimental arm) to seven VAI (control arm) for consolidation treatment after a common induction chemotherapy of six VIDE courses (vincristine‐ifosfamide‐doxorubicin‐etoposide) (Figure S1)."
+    },
+    "VAI": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "VAI",
+      "drugIds": ["vincristine", "dactinomycin", "ifosfamide"],
+      "evidence": "Euro‐EWING99‐R1 trial compared seven VAC courses (experimental arm) to seven VAI (control arm) for consolidation treatment after a common induction chemotherapy of six VIDE courses (vincristine‐ifosfamide‐doxorubicin‐etoposide) (Figure S1)."
+    }
+  },
+  "endpoints": {
+    "Conditional 10-year event-free survival among 5-year relapse-free survivors": {
+      "decision": "canonical",
+      "canonical": "efs",
+      "evidence": "Event‐free survival (EFS) was defined as the time interval between diagnosis and relapse, SMN or death from any cause, whichever occurred first."
+    },
+    "Conditional 10-year event-free survival among 5-year relapse-free survivors (VAC vs VAI)": {
+      "decision": "canonical",
+      "canonical": "efs",
+      "evidence": "Event‐free survival (EFS) was defined as the time interval between diagnosis and relapse, SMN or death from any cause, whichever occurred first."
+    },
+    "Late Ewing sarcoma relapse after 5 years": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "five late relapses (three in VAC‐arm and two in VAI‐arm, occurring 5 to 13 years after diagnosis, Table S1)"
+    },
+    "Second malignant neoplasm after 5 years": {
+      "decision": "none",
+      "note": "Second malignant neoplasm incidence has no dedicated canonical endpoint id in CANONICAL_ENDPOINTS."
+    },
+    "10-year cumulative probability of persistent cardiac dysfunction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac left ventricular (LV) dysfunction was defined on echocardiography as LV ejection fraction (LVEF) <50% and/or LV fractional shortening (LVSF) <30%."
+    },
+    "10-year cumulative probability of persistent cardiac dysfunction (VAC vs VAI)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac left ventricular (LV) dysfunction was defined on echocardiography as LV ejection fraction (LVEF) <50% and/or LV fractional shortening (LVSF) <30%."
+    },
+    "Persistent cardiac left ventricular dysfunction at last evaluation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac left ventricular (LV) dysfunction was defined on echocardiography as LV ejection fraction (LVEF) <50% and/or LV fractional shortening (LVSF) <30%."
+    },
+    "10-year cumulative probability of persistent kidney toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Global kidney toxicity was defined as a composite criterion combining tubular dysfunction, glomerular dysfunction and proteinuria."
+    },
+    "10-year cumulative probability of persistent kidney toxicity (VAI vs VAC)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Global kidney toxicity was defined as a composite criterion combining tubular dysfunction, glomerular dysfunction and proteinuria."
+    },
+    "10-year cumulative probability of persistent glomerular kidney toxicity (VAI vs VAC)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Glomerular damage was defined as an estimated GFR <90 mL/min/1.73 m2 (CKD‐EPI equation)."
+    },
+    "Persistent glomerular kidney dysfunction at last evaluation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Glomerular damage was defined as an estimated GFR <90 mL/min/1.73 m2 (CKD‐EPI equation)."
+    },
+    "10-year cumulative probability of persistent tubular kidney toxicity (VAI vs VAC)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Kidney tubular injury was defined as decreased fractional tubular reabsorption of phosphate (TRP = [1 − (Phu × Crsg)/(Phsg × Cru)] × 100) <80% and/or elevated beta‐2‐microglobulinuria (>370 μg/24 hour or urinary beta‐2‐microglobulin/creatinine ratio >300 μg/g)."
+    },
+    "Persistent proteinuria at last evaluation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Proteinuria (>300 mg/24 hour or urinary protein/creatinine ratio >300 mg/g creatinuria) was analyzed separately."
+    },
+    "Kidney failure treatment during long-term follow-up": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Global kidney toxicity was defined as a composite criterion combining tubular dysfunction, glomerular dysfunction and proteinuria."
+    },
+    "Male gonadal toxicity among evaluated pubertal men": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Overall, male gonadal toxicity was identified in 18/43 evaluated patients (42%), with higher but nonsignificant rate in VAI‐arm compared to VAC‐arm (54.2% vs 26.3%, P = .12)."
+    },
+    "Male gonadal toxicity among all pubertal men": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Testicular exocrine insufficiency was defined as elevated gonadotropin levels (FSH ≥20 IU/L) with preservation of spontaneous puberty"
+    },
+    "Female gonadal toxicity among pubertal women": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Overall, female gonadal toxicity was observed in 19/67 patients (28%) with higher but nonsignificant rate in VAC‐arm compared to VAI (38.2% vs 18.3%, P = .10)."
+    },
+    "Premature ovarian insufficiency among pubertal women": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Premature ovarian insufficiency was defined as primary amenorrhea, or cessation of menses or use of hormone replacement therapy before age 40 years with evidence of hypergonadotropic hypogonadism (FSH ≥30 IU/L, estradiol <12 pg/mL)."
+    }
+  }
+}

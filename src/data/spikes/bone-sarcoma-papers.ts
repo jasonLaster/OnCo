@@ -116,8 +116,8 @@ const spike: Spike = {
   cancerId: "sarcoma", patch: {}, entities: [mtp, sarc, int, euro, vtc, highRisk, pulmonary, ...trials],
   supplements: [
     { id: osteo, trials: ["int-0133", "euramos-1", "regobone", "cabone"], keyPapers: [good, poor, mtp.id, rego, sarc.id, cabo] },
-    { id: ewing, trials: ["int-0091", "aews0031", "euro-ewing-2012", "aews1031", "cabone"],
-      keyPapers: [int.id, interval, euro.id, vtc.id, highRisk.id, pulmonary.id, cabo] },
+    { id: ewing, trials: ["int-0091", "aews0031", "euro-ewing-2012", "euro-ewing99", "aews1031", "cabone"],
+      keyPapers: [int.id, interval, euro.id, "paper-euro-ewing99-r1-late-toxicity-corvest-2023", vtc.id, highRisk.id, pulmonary.id, cabo] },
     { id: good, trials: ["euramos-1"], cancers: [osteo], drugs: [...map, "peginterferon-alfa-2b"] },
     { id: poor, cancers: [osteo], drugs: [...map, "ifosfamide", "etoposide"] },
     { id: interval, drugs: vdcIe },

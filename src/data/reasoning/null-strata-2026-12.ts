@@ -682,7 +682,6 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
     stratum("39382718-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
   ]],
-
   // Pool 559: KEYNOTE-177 post hoc Asian subgroup
   ["mcrc-kn-pfs", "mcrc-kn-pfs", [
     stratum("36369901-pfs-hr", "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)", { subgroup, analysis: postHoc }, "This unplanned post hoc regional subgroup was small and underpowered; its hazard ratio interval crosses no effect while pointing in the same direction as the global progression-free survival result."),
@@ -698,6 +697,18 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       { analysis: exploratory },
       "Exploratory five-year CheckMate 227 unstratified subgroup analysis; the study was not powered for subgroups, and the head claim reports all PD-L1 at least 1% at final follow-up.",
     ),
+  ]],
+  ["oes-nc-all", "oes-nc-all", [
+    stratum("36401133-nivo-chemo-pdl1neg-os-hr", "Japanese subpopulation with tumour-cell PD-L1 < 1%", { timeOrigin, subgroup, analysis: exploratory }),
+  ]],
+  ["oes-ni-all", "oes-ni-all", [
+    stratum("36401133-nivo-ipi-pdl1neg-os-hr", "Japanese subpopulation with tumour-cell PD-L1 < 1%", { timeOrigin, subgroup, analysis: exploratory }),
+  ]],
+  ["p75-nc-all-os-hr-claim", "p75-nc-all-os-hr", [
+    stratum("36401133-nivo-chemo-pdl1neg-os-hr", "Japanese subpopulation with tumour-cell PD-L1 < 1%", { timeOrigin, subgroup, analysis: exploratory }),
+  ]],
+  ["p75-ni-all-os-hr-claim", "p75-ni-all-os-hr", [
+    stratum("36401133-nivo-ipi-pdl1neg-os-hr", "Japanese subpopulation with tumour-cell PD-L1 < 1%", { timeOrigin, subgroup, analysis: exploratory }),
   ]],
 ];
 

@@ -65,3 +65,4 @@ Feedback `fb-4bc611e6d89600cae76fbe1a`. Checked the figures in 35 limitation not
 - Reworded derived or recomputed figures in 42743832, 36531080, 38793063, 41213939, 29288237, 35658487, 39785866 and 34266984, and a table label in 40045118.
 - 38689097. The note said people with under 12 months of follow-up were excluded. The paper kept those who died in that time. Corrected ten notes and the cohort description.
 - 33903692. `33903692-longer-ttp` now says that it describes the same eight people as `33903692-ttp`.
+- 37883734, pool 533. This pool was merged during the audit and added four notes with the same fault. Both figures were right. Reworded the one sentence they share. The rest of pool 533 was not audited.

@@ -801,6 +801,20 @@ describe("wave 2 engine", () => {
     }
   });
 
+  it("keeps the KEYNOTE-426 regional estimate under the whole trial and outside the RNA subgroup claims", () => {
+    const regional = g.bindings.get("39815637-os")!.population;
+    expect(within(regional, g.bindings.get("kn426-os-hr-itt-2025")!.population)).toBe(true);
+    for (const id of ["rcc-1l-pembrolizumab-axitinib-os-trend", "followup-kn426-os-hr-itt-2025"]) {
+      expect(g.claims.get(id)!.evidence).toContainEqual(expect.objectContaining({ result: "39815637-os", direction: "disputes" }));
+    }
+    for (const result of ["p04-gu-kn426-gep-os", "p04-gu-kn426-angio-low-os"]) {
+      const claim = g.claims.get(result + "-claim")!;
+      expect(g.bindings.get(result)!.population).toEqual(claim.situation);
+      expect(within(regional, claim.situation)).toBe(false);
+      expect(claim.evidence.some(l => l.result === "39815637-os")).toBe(false);
+    }
+  });
+
   it("pairs decision surrogates with available survival evidence from the same comparison", () => {
     expect(g.surrogateClosure(decisionModels)).toEqual([]);
   });

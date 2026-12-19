@@ -125,6 +125,8 @@ const DIMENSION_NAME: Record<string, string> = {
   arpiProgression: "Progression on an ARPI",
   imdcRisk: "IMDC risk",
   rccHistology: "Kidney cancer histology",
+  rccTCellInflamedGep: "T-cell-inflamed gene expression profile (KEYNOTE-426 first tertile)",
+  rccAngiogenesisSignature: "Angiogenesis signature (KEYNOTE-426)",
   brafV600: "BRAF V600",
   dlbclLine: "Line of therapy (DLBCL)",
   dlbclIpi: "IPI (DLBCL)",
@@ -177,6 +179,7 @@ const DIMENSION_NAME: Record<string, string> = {
  * its hyphens as spaces (`not-pregnant` → "not pregnant").
  */
 const DIMENSION_VALUE_NAME: Record<string, Record<string, string>> = {
+  rccTCellInflamedGep: { "non-low": "Non-low" },
   driverAlteration: {
     "egfr-sensitizing": "EGFR exon 19 deletion or L858R",
     "alk-rearranged": "ALK rearrangement",

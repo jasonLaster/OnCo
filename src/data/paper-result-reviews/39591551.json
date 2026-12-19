@@ -1,0 +1,35 @@
+{
+  "pmid": "39591551",
+  "reviewedBy": "Codex",
+  "groups": {},
+  "endpoints": {
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Among patients who received ≥1 dose of treatment, 411 patients (98%) in the len + pembro group and 398 (97%) in the chemotherapy group experienced treatment-related AEs of any grade (Table 2)."
+    },
+    "Treatment-related death": {
+      "decision": "none"
+    },
+    "Discontinuation of any treatment because of a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment-related AEs that led to discontinuation of any study treatment occurred in 165 patients (39%; 23 [5%] discontinued both lenvatinib and pembrolizumab) and 70 patients (17%), respectively."
+    },
+    "Interruption of any treatment because of an adverse event of any cause": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "AEs of any cause led to interruption of any study treatment in 301 patients (72%) in the len + pembro group and 168 patients (41%) in the chemotherapy group, and led to discontinuation of any study treatment in 199 (47%) and 80 patients (19%), respectively (Data Supplement, Table S7)."
+    },
+    "Discontinuation of any treatment because of an adverse event of any cause": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs of any cause led to interruption of any study treatment in 301 patients (72%) in the len + pembro group and 168 patients (41%) in the chemotherapy group, and led to discontinuation of any study treatment in 199 (47%) and 80 patients (19%), respectively (Data Supplement, Table S7)."
+    },
+    "Grade 3 to 5 clinically significant adverse event for lenvatinib": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Clinically significant AEs for lenvatinib, assessed irrespective of attribution to study intervention, occurred in 403 patients (96%) in the len + pembro group and 192 patients (47%) in the chemotherapy group, including 272 (65%) and 60 patients (15%), respectively, who had grade 3-5 AEs."
+    }
+  }
+}

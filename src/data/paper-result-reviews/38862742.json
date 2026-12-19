@@ -1,0 +1,87 @@
+{
+  "pmid": "38862742",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "1-year adjuvant imatinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "1-year group",
+      "drugIds": ["imatinib"],
+      "evidence": "The SSG XVIII/AIO trial (NCT00116935) is a randomised, multicentre, open-label Phase 3 trial, where the participating patients were randomly allocated after surgery to receive adjuvant imatinib orally 400 mg daily either for 12 months or 36 months [15]. Based on the study power calculations a total of 400 patients were enroled, of whom 200 were assigned to the 1-year group and 200 to the 3-year group between February 4, 2004, and September 29, 2008 [15]."
+    },
+    "3-year adjuvant imatinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "3-year group",
+      "drugIds": ["imatinib"],
+      "evidence": "The SSG XVIII/AIO trial (NCT00116935) is a randomised, multicentre, open-label Phase 3 trial, where the participating patients were randomly allocated after surgery to receive adjuvant imatinib orally 400 mg daily either for 12 months or 36 months [15]. Based on the study power calculations a total of 400 patients were enroled, of whom 200 were assigned to the 1-year group and 200 to the 3-year group between February 4, 2004, and September 29, 2008 [15]."
+    },
+    "Tumour rupture (n=69)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Therefore, the final subgroup of patients with tumour rupture consisted of 69 patients, and the subgroup without a tumour rupture of 289 patients (Fig. 1)."
+    },
+    "No tumour rupture (n=289)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Therefore, the final subgroup of patients with tumour rupture consisted of 69 patients, and the subgroup without a tumour rupture of 289 patients (Fig. 1)."
+    },
+    "Minor tumour rupture (n=9)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Forty-eight (78.7%) of the remaining 61 GISTs were classified as having undergone a major rupture, nine (14.8%) a minor rupture, and in four (6.6%) cases the tumour had ruptured into the bowel lumen without a spillage into the peritoneal cavity."
+    },
+    "Tumour rupture": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "tumour ruptures were classified retrospectively after reviewing the medical case records as either a minor rupture or a major rupture according to the Oslo criteria [20] with minor modifications (supplementary Table S1)."
+    },
+    "No tumour rupture": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Therefore, the final subgroup of patients with tumour rupture consisted of 69 patients, and the subgroup without a tumour rupture of 289 patients (Fig. 1)."
+    }
+  },
+  "endpoints": {
+    "Multivariable recurrence-free survival: tumour rupture versus no rupture": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "RFS was defined as the interval between the date of randomisation and the date of GIST recurrence or death, whichever occurred first, patients alive with no recurrence were censored on the date of the last follow-up."
+    },
+    "Multivariable recurrence-free survival: 1-year versus 3-year adjuvant imatinib": {
+      "decision": "canonical",
+      "canonical": "rfs",
+      "evidence": "RFS was defined as the interval between the date of randomisation and the date of GIST recurrence or death, whichever occurred first, patients alive with no recurrence were censored on the date of the last follow-up."
+    },
+    "Multivariable overall survival: tumour rupture versus no rupture (5-covariable model)": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the interval between the date of randomisation and the date of death, patients alive were censored."
+    },
+    "Multivariable overall survival: 1-year versus 3-year adjuvant imatinib (5-covariable model)": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the interval between the date of randomisation and the date of death, patients alive were censored."
+    },
+    "Multivariable overall survival: tumour rupture versus no rupture (6-covariable model adding age)": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the interval between the date of randomisation and the date of death, patients alive were censored."
+    },
+    "Multivariable overall survival: 1-year versus 3-year adjuvant imatinib (6-covariable model adding age)": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "OS was defined as the interval between the date of randomisation and the date of death, patients alive were censored."
+    },
+    "Early discontinuation of adjuvant imatinib before scheduled duration in ruptured GIST": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Eighteen (26.1%) of the 69 patients with rupture discontinued adjuvant imatinib before the scheduled duration was reached. Eight (44.4%) of these 18 patients stopped imatinib since GIST recurred while the patient was on imatinib (all in the 3-year group)."
+    },
+    "GIST recurrence in ruptured tumours with KIT exon 9 mutation": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "All 13 ruptured GISTs with KIT exon 9 mutation recurred."
+    }
+  }
+}

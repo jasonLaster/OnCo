@@ -194,7 +194,7 @@ const spike: Spike = {
     { id: "paper-invictus-ripretinib-lancet-oncol-2020", trials: ["invictus"], studyRole: "primary-report" },
     { id: "paper-grid-regorafenib-gist-lancet-2013", trials: ["grid"], studyRole: "primary-report" },
     { id: "paper-demetri-sunitinib-gist-lancet-2006", trials: ["gist-sunitinib"], studyRole: "primary-report" },
-    { id: "ssgxviii", links: [{ label: "Ten-year follow-up", url: "https://pubmed.ncbi.nlm.nih.gov/32469385/" }], keyPapers: ["paper-ssg-xviii-adjuvant-imatinib-joensuu-jama-2012", "paper-gist-ssgxviii-ten-year"] },
+    { id: "ssgxviii", links: [{ label: "Ten-year follow-up", url: "https://pubmed.ncbi.nlm.nih.gov/32469385/" }], keyPapers: ["paper-ssg-xviii-adjuvant-imatinib-joensuu-jama-2012", "paper-gist-ssgxviii-ten-year", "paper-ssgxviii-ruptured-gist-joensuu-bjc-2024"] },
     { id: "navigator", keyPapers: ["paper-navigator-avapritinib-heinrich-lancet-oncol-2020", "paper-gist-navigator-follow-up"] },
     { id: "voyager", keyPapers: ["paper-gist-voyager"] },
     { id: "nct03673501", keyPapers: ["paper-intrigue-ripretinib-vs-sunitinib-jco-2022", "paper-gist-intrigue-ctdna", "paper-gist-intrigue-survival"] },

@@ -65,6 +65,7 @@ const options: DecisionOptionInput[] = [
     ],
     argumentsAgainst: [
       { claim: "ovarian-bev-os", summary: "No clear survival advantage overall." },
+      { claim: "p546-38872480-os-hr-claim", summary: "Overall survival was also immature in the YO40268 bridging trial in China, with too few deaths to draw conclusions." },
       { claim: "ovarian-bev-safety", summary: "More people needed treatment for high blood pressure." },
     ],
   },

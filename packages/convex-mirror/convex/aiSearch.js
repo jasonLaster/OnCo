@@ -504,8 +504,15 @@ export async function parseWithGateway(query, facets, env = process.env, fetchIm
       body: JSON.stringify({
         model,
         temperature: 0,
-        // Leave room for reasoning before the short JSON answer.
-        max_tokens: 2048,
+        // Reasoning tokens count against `max_tokens` on thinking models such as
+        // google/gemini-2.5-flash. At 2048 the colorectal ctDNA question spent the whole
+        // allowance thinking and hit finish_reason "length" (3 of 3 hosted calls, 19 Dec 2026).
+        // Cap the thinking with the AI Gateway `reasoning` extension (Vercel docs: OpenAI Chat
+        // Completions > Reasoning). For Gemini 2.5 the gateway maps `low` to a 1,024-token
+        // thinkingBudget; `effort` cannot be combined with `reasoning.max_tokens`. The larger
+        // `max_tokens` leaves headroom for the short JSON answer after that budget.
+        max_tokens: 4096,
+        reasoning: { effort: "low" },
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },

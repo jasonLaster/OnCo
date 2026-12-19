@@ -206,7 +206,8 @@ test("gateway success is validated and labelled with the model", async () => {
   expect(body).toMatchObject({
     model: "google/gemini-2.5-flash",
     temperature: 0,
-    max_tokens: 2048,
+    max_tokens: 4096,
+    reasoning: { effort: "low" },
     response_format: { type: "json_object" },
   });
   expect(body.messages[0].content).toContain("triple-negative");
@@ -289,6 +290,19 @@ test("POUT survives split gateway text parts and ignores non-answer parts", asyn
     gateway({ choices: [{ message: { content } }] }));
   expect(out.mode).toBe("ai-gateway");
   expect(out.filters).toEqual({ q: "POUT urothelial", setting: "adjuvant", endpoint: "overall-survival" });
+});
+
+test("caps reasoning so thinking tokens cannot exhaust max_tokens", async () => {
+  let body: Record<string, unknown> = {};
+  const fetchImpl = (async (_u: string, init: RequestInit) => {
+    body = JSON.parse(String(init.body));
+    return { ok: true, status: 200, json: async () => reply({ drug: "olaparib" }) };
+  }) as unknown as typeof fetch;
+  await parseWithGateway("olaparib", facets, { AI_GATEWAY_API_KEY: "k" }, fetchImpl);
+  expect(body.max_tokens).toBeGreaterThan(2048);
+  expect(body.reasoning).toEqual({ effort: "low" });
+  // The gateway rejects effort combined with a reasoning token budget; send only one.
+  expect(body.reasoning).not.toHaveProperty("max_tokens");
 });
 
 test("reports a token limit separately and falls back even if a prefix looks usable", async () => {

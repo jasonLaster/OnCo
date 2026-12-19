@@ -39,7 +39,7 @@ const effect = (id: string, evidence: ClaimInput["evidence"]) => ClaimSchema.par
   id, kind: "effect", statement: "Survival differed.", situation: { cancer: "test" }, evidence,
 });
 
-it("finds older claims by the replacing PMID only when all supporting results are superseded", () => {
+it("finds claims resting only on superseded results, from either the older or the replacing PMID", () => {
   const claims = [
     effect("old-claim", [support("early"), { ...support("other"), direction: "disputes" }]),
     effect("updated", [support("early"), support("later")]),
@@ -50,12 +50,14 @@ it("finds older claims by the replacing PMID only when all supporting results ar
       ["early", { pmid: "100", result: cut() }],
       ["other", { pmid: "100", result: cut() }],
       ["later", { pmid: "200", result: cut("early") }],
+      ["unrelated", { pmid: "300", result: cut() }],
     ]));
 
-  expect(poolFindings(g, [], new Set(["200"])).superseded).toEqual([
-    { claim: "old-claim", result: "early", supersededBy: "later" },
-  ]);
-  expect(poolFindings(g, [], new Set(["100"])).superseded).toEqual([]);
+  const stale = [{ claim: "old-claim", result: "early", supersededBy: "later" }];
+  expect(poolFindings(g, [], new Set(["200"])).superseded).toEqual(stale);
+  // A pool can add the interim report after the final one is already recorded.
+  expect(poolFindings(g, [], new Set(["100"])).superseded).toEqual(stale);
+  expect(poolFindings(g, [], new Set(["300"])).superseded).toEqual([]);
 });
 
 it("lists unanswered randomized doubts only on the requested lines", () => {

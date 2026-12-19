@@ -136,7 +136,7 @@ const trials: TrialInput[] = [
     replication: "Consistent with the Danish phase 2 (Pfeiffer, Lancet Oncology 2020).",
     drugs: ["trifluridine-tipiracil", "bevacizumab"], cancers: ["colorectal"], targets: ["vegf"],
     links: [ct("NCT04737187")], people: ["kim-tae-won"] }),
-  t({ id: "fresco-2", technologies: ["antiangiogenic", "kinase-inhibitors"], name: "FRESCO-2", nct: "NCT04322539", phase: "3", status: "positive", yearReported: 2023, sponsor: "HUTCHMED / Takeda", enrolled: 691,
+  t({ id: "fresco-2", keyPapers: ["fresco-2-japan-fruquintinib"], technologies: ["antiangiogenic", "kinase-inhibitors"], name: "FRESCO-2", nct: "NCT04322539", phase: "3", status: "positive", yearReported: 2023, sponsor: "HUTCHMED / Takeda", enrolled: 691,
     setting: "Refractory metastatic colorectal cancer after all standard therapies: fruquintinib vs placebo",
     tldr: "A selective VEGF-receptor pill gave a modest but real survival gain in patients with no remaining standard treatment.",
     summary: "FRESCO-2, trial NCT04322539 sponsored by Hutchmed and Takeda and published in the Lancet in 2023, showed that the selective VEGF receptor tablet fruquintinib gives a modest but real survival gain in metastatic colorectal cancer patients with no remaining standard treatment. It randomised 691 patients after all standard therapies to fruquintinib or placebo, met its primary overall survival endpoint and led to FDA approval in November 2023, with hypertension and hand-foot syndrome the main toxicities. OnCo links it to colorectal cancer, VEGF as a target, fruquintinib, Jin Li and Tae Won Kim, and it replicates the Chinese FRESCO trial. How fruquintinib should be ordered against trifluridine and tipiracil plus bevacizumab is the open question.",

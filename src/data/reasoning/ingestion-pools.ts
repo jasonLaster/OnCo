@@ -377,3 +377,4 @@ import { pool549 } from "./ingestion-backfill-pool549-epacadostat-2026-12-19"; i
 import { pool551 } from "./ingestion-backfill-pool551-trials-2026-12-19"; ingestionPools.push(pool551);
 import { pool550 } from "./ingestion-backfill-pool550-trials-2026-12-19"; ingestionPools.push(pool550);
 import { pool552 } from "./ingestion-backfill-pool552-trials-2026-12-19"; ingestionPools.push(pool552);
+import { pool554 } from "./ingestion-backfill-pool554-trials-2026-12-19"; ingestionPools.push(pool554);

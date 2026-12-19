@@ -17,7 +17,7 @@ export const trialKeyPapersWave1: Record<string, string[]> = {
   "alsympca": ["paper-alsympca-radium-223-nejm-2013"],
   "alta-1l": ["paper-alta-1l-n-engl-j-med-2018"],
   "alter-0303": ["paper-alter-0303-jama-oncol-2018"],
-  "aphinity": ["paper-aphinity-nejm-2017","paper-aphinity-j-clin-oncol-2024-update"],
+  "aphinity": ["paper-aphinity-nejm-2017","paper-aphinity-j-clin-oncol-2024-update","paper-de-azambuja-aphinity-cardiac-safety-esmo-open-2023"],
   "apt-trial": ["paper-apt-tolaney-nejm-2015","paper-apt-trial-lancet-oncol-2023-update"],
   "aranote": ["paper-aranote-eur-urol-2026"],
   "arasens": ["paper-arasens-nejm-2022"],

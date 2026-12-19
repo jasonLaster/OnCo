@@ -744,6 +744,16 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       "Prespecified lower PD-L1 subgroup in ASTRUM-007; the interim overall survival hazard ratio interval crosses no effect while pointing in the same direction as the overall intention-to-treat result.",
     ),
   ]],
+
+  // Pool 566: CSNO2012001 prespecified MGMT promoter-methylated subgroup
+  ["p566-hgg-os-hr-claim", "p566-hgg-os-hr", [
+    stratum(
+      "p566-hgg-mgmt-meth-os-hr",
+      "MGMT promoter methylated",
+      {},
+      "Prespecified biomarker subgroup in CSNO2012001 with no formal interaction test reported; its hazard ratio points in the same direction as the overall survival result while its confidence interval crosses no difference.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

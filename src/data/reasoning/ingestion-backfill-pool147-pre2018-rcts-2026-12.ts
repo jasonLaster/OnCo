@@ -153,9 +153,26 @@ cite("p147-aph-severe", aph, ae,
 cite("p147-aph-diarrhoea", aph, ae,
   "Grade 3 or higher diarrhoea occurred in 9.8% with pertuzumab and 3.7% without it.",
   "These rates include the chemotherapy period. The rates were lower after chemotherapy ended.");
-cite("p147-aph-cardiac", aph, "cardiac-event",
-  "Primary cardiac events occurred in 0.7% with pertuzumab and 0.3% without it.",
-  "Few patients experienced this composite of severe heart failure with reduced ejection fraction or cardiac death. It excludes milder cardiac dysfunction.");
+// Head claim superseded by the 74-month cardiac safety analysis (PMID 36681013, pool 566); cites only the latest cut.
+additions["her2-residual"].bindings.push({
+  result: "p147-aph-cardiac", population: aph.population, endpoint: "cardiac-event",
+  comparatorKind: aph.comparatorKind, intervention: aph.intervention, comparator: aph.comparator, regimen: aph.regimen,
+});
+additions["her2-residual"].claims.push({
+  id: "p147-aph-cardiac-claim",
+  statement: "In APHINITY at 74 months median follow-up, primary cardiac events occurred in 18 of 2364 patients (0.8%) who received pertuzumab plus trastuzumab and 8 of 2405 (0.3%) who received placebo plus trastuzumab.",
+  situation: aph.population, intervention: aph.intervention, comparator: aph.comparator, regimen: aph.regimen,
+  outcome: { endpoint: "cardiac-event" }, kind: "safety",
+  evidence: [{
+    result: "p566-aph-primary-ce", direction: "supports", inference: "observational-comparison",
+    applicability: { analysis: "Exploratory safety analysis grouped by treatment received in a trial cohort requiring preserved baseline left ventricular ejection fraction; few patients experienced primary cardiac events, and this composite excludes milder cardiac dysfunction." },
+  }],
+});
+additions["her2-residual"].defeaters.push({
+  id: "p147-aph-cardiac-claim-limit", target: { claim: "p147-aph-cardiac-claim" }, basis: { result: "p566-aph-primary-ce" },
+  kind: "undercutting", status: "residual",
+  statement: "Exploratory safety analysis grouped by treatment received in a trial cohort requiring preserved baseline left ventricular ejection fraction; few patients experienced primary cardiac events, and this composite excludes milder cardiac dysfunction.",
+});
 
 const softEarly = "The trial enrolled more women at low risk than expected. This early analysis had limited power and the interval for the primary comparison includes no difference.";
 const softSurvival = "Few deaths had occurred and the interval includes no difference. The authors described the survival analysis as premature.";

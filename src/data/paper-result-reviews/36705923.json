@@ -1,0 +1,57 @@
+{
+  "pmid": "36705923",
+  "reviewedBy": "gemini-4-neon (pool 566)",
+  "groups": {
+    "Temozolomide plus interferon alfa": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "temozolomide plus interferon alfa",
+      "drugIds": ["temozolomide", "interferon-alfa"],
+      "evidence": "After a 4-week break, the patients in the combined treatment group received interferon alfa (3 million U on days 1, 3, and 5) plus temozolomide (150-200 mg/m2 on days 2-6) every 28 days for a maximum of 12 cycles."
+    },
+    "Temozolomide alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "temozolomide alone",
+      "drugIds": ["temozolomide"],
+      "evidence": "Patients in the standard treatment group received temozolomide (150-200 mg/m2 on days 1-5) every 28 days for a maximum of 12 cycles."
+    }
+  },
+  "endpoints": {
+    "Grade 3 leukopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Leukopenia\n  I-II  16（16.0）  15（15.2）  0.87\n  Ⅲ  5（5.0）  5（5.1）  0.99"
+    },
+    "Grade 3 anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia\n  I-II  8（8.0）  9（9.1）  0.78\n  Ⅲ  3（3.0）  2（2.0）  0.66"
+    },
+    "Grade 3 liver dysfunction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Liver Dysfunction\n  I-II  6（6.0）  9（9.1）  0.41\n  Ⅲ  1（1.0）  1（1.0）  0.99"
+    },
+    "Grade 3 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "fatigue\n  I-II  8（8.0）  4（4.0）  0.24\n  Ⅲ  1（1.0）  0（0.0）  0.32"
+    },
+    "Grade 3 fever": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever\n  I-II  5（5.0）  0（0.0）  0.02\n  Ⅲ  1（1.0）  0（0.0）  0.32"
+    },
+    "Grade 1-2 fever": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever\n  I-II  5（5.0）  0（0.0）  0.02\n  Ⅲ  1（1.0）  0（0.0）  0.32"
+    },
+    "Epilepsy (seizure)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "epilepsy  2（2.0）  0（0.0）  0.16"
+    }
+  }
+}

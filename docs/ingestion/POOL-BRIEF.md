@@ -14,15 +14,21 @@ Before Modal, fix all failures from both local checks on the final JSON.
   against cached XML. Check appendices separately. The independent verification below still applies.
 
 After registration, follow the skill's review step for each paper with results. Run `--open` on Modal
-before the gate batch. Use space-separated result PMIDs for both review checks below, skipping them
+before step 1. Use space-separated result PMIDs for both review checks below, skipping them
 only if there are no results. Include each review file in the commit.
 After writing review files, run `npx tsx scripts/build-paper-result-review-index.ts` and commit the regenerated
 `src/data/paper-result-reviews/index.ts` with them; the review checks fail while it is stale.
 
-Run only these pool gates on Modal with the onco-modal-runner skill. Use one batch, at most two if fixing a failure.
-Keep each bullet in its own job. Use the runner defaults.
-- `npx tsx scripts/check-paper-result-reviews.ts <pmids> && npx tsx scripts/check-paper-result-reviews.ts --unanswered <pmids>`
-- `npm run validate && npm run typecheck`
+Run only these pool gates on Modal with the onco-modal-runner skill. Use the runner defaults and a separate job for each bullet.
+
+Step 1. Run these jobs together.
+- `validate` runs `npm run validate`.
+- `pre` runs `npx tsx scripts/reasoning/pool-precheck.ts --pmids <pmid,pmid>` with all assigned PMIDs.
+- `reviews` runs `npx tsx scripts/check-paper-result-reviews.ts <pmids> && npx tsx scripts/check-paper-result-reviews.ts --unanswered <pmids>`.
+
+Step 2. Only after step 1 passes, run these jobs together.
+- `typecheck` runs `npm run typecheck`.
+- `gates` runs `npx vitest run src/lib/reasoning/gates.test.ts`.
 - Name the job `spans` and run `npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --cloud-first --strict --json --no-supplement` (comma-separated, or repeat `--pmid`).
   For supplement quotes, omit `--strict` in this job and run the complete strict check locally with pdftotext,
   using `--cloud-first --strict --json --trace` without `--no-supplement`. Report the receipt digest, including
@@ -30,9 +36,8 @@ Keep each bullet in its own job. Use the runner defaults.
 - Run `npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>` once per assigned paper after editing.
   If supplied, copy the shared baseline to the untracked baseline file named at the end in your worktree before the batch.
   Pass `--baseline-json <baseline file>` to each audit. Remove that copy before committing.
-- `npx vitest run src/lib/reasoning/gates.test.ts`
 
-On retry run failed, missing and changed-input jobs only. A result edit invalidates the full pool batch.
+On retry run failed, missing and changed-input jobs only. A result edit invalidates both steps.
 Keep the successful traces for unchanged inputs. The coordinator runs `paper-result.test.ts`,
 `ask-reasoning.test.ts` and `scripts/audit.test.ts` on the integrated wave.
 The coordinator owns `lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields` and

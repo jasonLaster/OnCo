@@ -134,7 +134,7 @@ export const simpleQ: Record<string, string> = {
   "nct04454437": "Gilead Sciences ran this phase 2 trial of sacituzumab govitecan in metastatic triple-negative breast cancer, and it has completed.",
   "nct04458272": "Daiichi Sankyo runs this phase 2 trial of safusidenib in glioma, and it is no longer recruiting.",
   "nct04485949": "Imvax runs this randomised phase 2 trial of IGV-001 with temozolomide or a placebo in newly diagnosed glioblastoma, and it is no longer recruiting.",
-  "nct04486378": "BioNTech runs this randomised phase 2 trial comparing RO7198457 with watchful waiting after surgery for stage 2 or 3 bowel cancer in people whose blood still shows tumour DNA, no longer recruiting.",
+  "nct04486378": "BioNTech terminated this randomised phase 2 trial comparing RO7198457 (autogene cevumeran) monotherapy with watchful waiting after surgery for ctDNA-positive stage 2 or 3 bowel cancer in August 2026 after it crossed futility criteria.",
   "nct04489771": "Merck ran this phase 2 trial of belzutifan in advanced kidney cancer, and its results have been posted.",
   "nct04495153": "Candel Therapeutics runs this phase 2 trial of aglatimagene besadenovec in lung cancer, and it is no longer recruiting.",
   "nct04496349": "Ascentage Pharma runs this phase 2 trial of APG-115 alone or with APG-2575 in T-cell prolymphocytic leukaemia or non-Hodgkin lymphoma that has come back or stopped responding, now recruiting.",

@@ -7769,7 +7769,7 @@ export const tldr_zh: Record<string, string> = {
   nct06769113: "一项在食管癌中评估HLX43的2期试验，由Shanghai Henlius Biotech开展，正在招募。",
   nct06907615: "一项在非小细胞肺癌中评估一种在研治疗的2期试验，由Shanghai Henlius Biotech开展，正在招募。",
   nct06769152: "一项在宫颈癌、卵巢癌中评估HLX43的2期试验，由Shanghai Henlius Biotech开展，正在招募。",
-  nct04486378: "一项在结直肠癌中评估一种在研治疗的2期试验，由BioNTech SE开展，进行中、不再招募。",
+  nct04486378: "一项在ctDNA阳性术后结直肠癌中评估RO7198457（autogene cevumeran）单药的2期试验，由BioNTech SE开展，已于2026年8月因无效而终止。",
   nct06295432: "一项在非小细胞肺癌中评估Sunvozertinib的2期试验，由Dizal Pharmaceuticals开展，已完成。",
   nct07390383: "一项在晚期实体瘤中评估Capecitabine、Tislelizumab、Oxaliplatin的2期试验，由Nanjing Leads Biolabs Co.,Ltd开展，正在招募。",
   nct07489716: "一项在非小细胞肺癌中评估一种在研治疗的2期试验，由Suzhou Suncadia Biopharmaceuticals Co., Ltd.开展，正在招募。",

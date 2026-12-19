@@ -1,0 +1,29 @@
+{
+  "pmid": "36525610",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Adjuvant FOLFOX-HAIC": {
+      "decision": "arm",
+      "record": "nct03192618-folfox-haic-mvi-hcc",
+      "arm": "Adjuvant FOLFOX hepatic arterial infusion chemotherapy (1 to 2 cycles)",
+      "evidence": "Between June 2016 and August 2021, a total of 351 patients were screened and 315 patients were randomly assigned to receive adjuvant FOLFOX-HAIC (treatment group, n = 157) or to follow up without any adjuvant treatment (control group, n = 158) and were included in the ITT population."
+    }
+  },
+  "endpoints": {
+    "Cumulative recurrence rate (intention-to-treat)": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "The recurrence rates were 40.1% (63/157) in the treatment group and 55.7% (88/158) in the control group."
+    },
+    "Grade 1 operation-related adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "There was no significant difference in the incidence of operation-related AEs between the two groups (P = .597). Among these, majority are grade 1 AEs (treatment group, n = 110 [70.1%]; control group, n = 117 [74.1%])."
+    },
+    "Deaths due to adjuvant FOLFOX-HAIC or surgery (grade 5 adverse events)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Majority of the AEs of patients, who received adjuvant HAIC treatment, were grade 0-1 (n = 124 [83.8%]). There were no incidences of death due to HAIC or surgery."
+    }
+  }
+}

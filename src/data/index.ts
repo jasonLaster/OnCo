@@ -194,6 +194,7 @@ import { papersPool558, trialsPool558 } from "./papers-trials-pool558-2026-12-19
 import { papersPool561, trialsPool561 } from "./papers-trials-pool561-2026-12-19";
 import { papersPool560, trialsPool560 } from "./papers-trials-pool560-2026-12-19";
 import { papersPool564, trialsPool564 } from "./papers-trials-pool564-2026-12-19";
+import { papersPool563, trialsPool563 } from "./papers-trials-pool563-2026-12-19";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
@@ -804,6 +805,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool561, ...papersPool561,
   ...trialsPool560, ...papersPool560,
   ...trialsPool564, ...papersPool564,
+  ...trialsPool563, ...papersPool563,
   ...papersWave82Pool457,
   ...trialsPool502, ...papersPool502,
   rezorTrial, ...papersPool490,

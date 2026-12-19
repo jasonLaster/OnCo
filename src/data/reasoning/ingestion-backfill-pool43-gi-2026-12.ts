@@ -70,8 +70,9 @@ function report(slice: SliceAddition, prefix: string, situation: Situation, trea
       : subgroup ? "randomized-subgroup" : "randomized-comparison";
     for (const result of results) slice.bindings.push({ result, population: situation, endpoint, ...treatment });
     const cited = results.map(result => updatedResults.get(result) ?? result);
+    const updatedSubgroup = subgroup && updatedResults.has(results[0]);
     slice.claims.push({
-      id, kind: safety ? "safety" : comparison ? "effect" : "rate",
+      id, kind: safety ? "safety" : comparison && !updatedSubgroup ? "effect" : "rate",
       situation, statement, intervention, comparator, regimen, assay, outcome: { endpoint },
       evidence: cited.map((result, i) => ({
         result, direction: "supports", inference,
@@ -254,7 +255,7 @@ high(["high-cr"], "complete-response",
   "Among people with measurable lesions in the higher PD-L1 group in CheckMate 649, complete response rates were 13% with nivolumab plus chemotherapy and 7% with chemotherapy alone.",
   "Only people with target lesion measurements on central review contributed. Tumours that could only be evaluated qualitatively are outside this comparison.");
 cm(["any", "any-severe"], ae,
-  "In CheckMate 649, treatment-related events affected 95% with nivolumab plus chemotherapy and 89% with chemotherapy alone. Grade 3 or 4 events affected 60% and 45%.",
+  "In the earlier CheckMate 649 report, treatment-related events affected 95% with nivolumab plus chemotherapy and 89% with chemotherapy alone. At four years, grade 3 or 4 events affected 60% and 45%, respectively.",
   "Attribution included chemotherapy in both arms. These rates cannot isolate toxicity from nivolumab alone.");
 cm(["serious", "serious-severe"], ae,
   "In CheckMate 649, serious treatment-related events affected 23% with nivolumab plus chemotherapy and 12% with chemotherapy alone. Serious grade 3 or 4 events affected 17% and 10%.",

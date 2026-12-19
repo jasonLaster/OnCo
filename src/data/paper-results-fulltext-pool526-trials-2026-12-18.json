@@ -4478,6 +4478,9 @@
         "test": "Stratified log-rank",
         "sidedness": "one-sided",
         "testType": "superiority"
+      },
+      "maturity": {
+        "final": false
       }
     },
     {
@@ -4533,7 +4536,10 @@
         }
       ],
       "unit": "months",
-      "estimator": "kaplan-meier"
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": false
+      }
     },
     {
       "id": "40902136-investigator-hr",
@@ -4583,6 +4589,9 @@
         "levelPercent": 95,
         "lower": 1.07,
         "upper": 1.7
+      },
+      "maturity": {
+        "final": false
       }
     },
     {
@@ -4637,7 +4646,10 @@
         }
       ],
       "unit": "months",
-      "estimator": "kaplan-meier"
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": false
+      }
     },
     {
       "id": "40902136-pfs-hr",
@@ -4685,6 +4697,9 @@
         "levelPercent": 95,
         "lower": 0.97,
         "upper": 1.57
+      },
+      "maturity": {
+        "final": false
       }
     },
     {
@@ -4737,7 +4752,10 @@
         }
       ],
       "unit": "months",
-      "estimator": "kaplan-meier"
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": false
+      }
     },
     {
       "id": "40902136-os-hr",
@@ -4790,6 +4808,9 @@
         "levelPercent": 95,
         "lower": 1.04,
         "upper": 1.86
+      },
+      "maturity": {
+        "final": false
       }
     },
     {
@@ -4837,7 +4858,10 @@
         }
       ],
       "unit": "months",
-      "estimator": "kaplan-meier"
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": false
+      }
     },
     {
       "id": "40902136-lrc-hr",
@@ -4885,6 +4909,9 @@
         "levelPercent": 95,
         "lower": 0.74,
         "upper": 1.5
+      },
+      "maturity": {
+        "final": false
       }
     },
     {
@@ -4927,7 +4954,10 @@
         }
       ],
       "unit": "months",
-      "estimator": "kaplan-meier"
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": false
+      }
     },
     {
       "id": "40902136-efs-consistency",
@@ -11668,7 +11698,7 @@
       },
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 660,
       "followUp": {
         "statistic": "median",
@@ -11713,7 +11743,7 @@
       },
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 660,
       "followUp": {
         "statistic": "median",
@@ -11758,7 +11788,7 @@
       },
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 660,
       "followUp": {
         "statistic": "median",
@@ -11803,7 +11833,7 @@
       },
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 660,
       "followUp": {
         "statistic": "median",
@@ -11848,7 +11878,7 @@
       },
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 660,
       "followUp": {
         "statistic": "median",

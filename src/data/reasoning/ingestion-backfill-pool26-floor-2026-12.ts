@@ -39,7 +39,7 @@ const mpn = slice([
 ]);
 
 type Treatment = Pick<ResultBindingInput, "intervention" | "comparator" | "comparatorKind" | "regimen" | "assay">;
-type Reading = "subgroup" | "imprecise" | "post-hoc" | "post-hoc-subgroup" | "interim" | "platelets";
+type Reading = "subgroup" | "post-hoc" | "post-hoc-subgroup" | "interim" | "platelets";
 function report(data: SliceAddition, population: Situation, treatment: Treatment) {
   const { intervention, comparator, comparatorKind, regimen, assay } = treatment;
   const single = comparatorKind === "none";
@@ -49,14 +49,13 @@ function report(data: SliceAddition, population: Situation, treatment: Treatment
     const applicability = {
       ...(reading === "interim" && { immature: "This was an interim analysis with continuing follow-up." }),
       ...(reading?.startsWith("post-hoc") && { analysis: "This later analysis cannot confirm a treatment effect." }),
-      ...((reading === "subgroup" || reading === "imprecise" || reading === "platelets" || reading === "post-hoc-subgroup") &&
+      ...((reading === "subgroup" || reading === "platelets" || reading === "post-hoc-subgroup") &&
         { subgroup: "This estimate is specific to a subgroup. Prespecification of this comparison is not established." }),
-      ...(reading === "imprecise" && { imprecise: "The reported confidence interval includes a hazard ratio of one." }),
     };
     data.bindings.push({ result, population, endpoint, ...treatment });
     data.claims.push({
       id, statement, situation: population, intervention, comparator, regimen, assay,
-      kind: safety ? "safety" : single ? "rate" : "effect", outcome: { endpoint },
+      kind: safety ? "safety" : "rate", outcome: { endpoint },
       evidence: [{ result, direction: "supports", inference: single ? "single-arm" : "randomized-subgroup", applicability }],
     });
     data.defeaters.push({
@@ -104,33 +103,33 @@ portec("p26-portec-rfs-interaction", "recurrence-free-survival",
 portec("p26-portec-p53-rfs-5y", "recurrence-free-survival",
   "In PORTEC-3 patients with p53-abnormal tumours, five-year recurrence-free survival was 58.6% with chemoradiotherapy and 36.2% with radiotherapy alone.", subgroupLimit, "subgroup");
 portec("p26-portec-p53-rfs-hr", "recurrence-free-survival",
-  "For p53-abnormal tumours in PORTEC-3, the hazard ratio for relapse or death with chemoradiotherapy versus radiotherapy alone was 0.52 (95% CI 0.3 to 0.91).", subgroupLimit, "subgroup");
+  "For p53-abnormal tumours in the five-year PORTEC-3 analysis, the hazard ratio for relapse or death with chemoradiotherapy versus radiotherapy alone was 0.52 (95% CI 0.3 to 0.91).", subgroupLimit, "subgroup");
 portec("p26-portec-pole-rfs-5y", "recurrence-free-survival",
   "In PORTEC-3 patients with POLE-mutated tumours, five-year recurrence-free survival was 100% with chemoradiotherapy and 96.6% with radiotherapy alone.", rareRelapse, "subgroup");
 portec("p26-portec-mmrd-rfs-5y", "recurrence-free-survival",
   "In PORTEC-3 patients with mismatch repair-deficient tumours, five-year recurrence-free survival was 68% with chemoradiotherapy and 75.5% with radiotherapy alone.", subgroupLimit, "subgroup");
 portec("p26-portec-mmrd-rfs-hr", "recurrence-free-survival",
-  "For mismatch repair-deficient tumours in PORTEC-3, the hazard ratio for relapse or death with chemoradiotherapy versus radiotherapy alone was 1.29 (95% CI 0.68 to 2.45).", subgroupLimit, "imprecise");
+  "For mismatch repair-deficient tumours in the five-year PORTEC-3 analysis, the hazard ratio for relapse or death with chemoradiotherapy versus radiotherapy alone was 1.29 (95% CI 0.68 to 2.45).", subgroupLimit, "subgroup");
 portec("p26-portec-nsmp-rfs-5y", "recurrence-free-survival",
   "In PORTEC-3 patients with tumours without a specific molecular profile, five-year recurrence-free survival was 79.7% with chemoradiotherapy and 67.7% with radiotherapy alone.", subgroupLimit, "subgroup");
 portec("p26-portec-nsmp-rfs-hr", "recurrence-free-survival",
-  "For tumours without a specific molecular profile in PORTEC-3, the hazard ratio for relapse or death with chemoradiotherapy versus radiotherapy alone was 0.68 (95% CI 0.36 to 1.3).", subgroupLimit, "imprecise");
+  "For tumours without a specific molecular profile in the five-year PORTEC-3 analysis, the hazard ratio for relapse or death with chemoradiotherapy versus radiotherapy alone was 0.68 (95% CI 0.36 to 1.3).", subgroupLimit, "subgroup");
 portec("p26-portec-os-interaction", "overall-survival",
   "In PORTEC-3, the test for differences in the effect of chemotherapy on overall survival across molecular groups was inconclusive (P = 0.113).", interactionLimit);
 portec("p26-portec-p53-os-5y", "overall-survival",
   "In PORTEC-3 patients with p53-abnormal tumours, five-year overall survival was 64.9% with chemoradiotherapy and 41.8% with radiotherapy alone.", subgroupLimit, "subgroup");
 portec("p26-portec-p53-os-hr", "overall-survival",
-  "For p53-abnormal tumours in PORTEC-3, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 0.55 (95% CI 0.3 to 1).", subgroupLimit, "subgroup");
+  "For p53-abnormal tumours in the five-year PORTEC-3 analysis, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 0.55 (95% CI 0.3 to 1).", subgroupLimit, "subgroup");
 portec("p26-portec-pole-os-5y", "overall-survival",
   "In PORTEC-3 patients with POLE-mutated tumours, five-year overall survival was 100% with chemoradiotherapy and 96.6% with radiotherapy alone.", rareRelapse, "subgroup");
 portec("p26-portec-mmrd-os-5y", "overall-survival",
   "In PORTEC-3 patients with mismatch repair-deficient tumours, five-year overall survival was 78.6% with chemoradiotherapy and 84% with radiotherapy alone.", subgroupLimit, "subgroup");
 portec("p26-portec-mmrd-os-hr", "overall-survival",
-  "For mismatch repair-deficient tumours in PORTEC-3, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 1.33 (95% CI 0.64 to 2.75).", subgroupLimit, "imprecise");
+  "For mismatch repair-deficient tumours in the five-year PORTEC-3 analysis, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 1.33 (95% CI 0.64 to 2.75).", subgroupLimit, "subgroup");
 portec("p26-portec-nsmp-os-5y", "overall-survival",
   "In PORTEC-3 patients with tumours without a specific molecular profile, five-year overall survival was 89.3% with chemoradiotherapy and 87.6% with radiotherapy alone.", subgroupLimit, "subgroup");
 portec("p26-portec-nsmp-os-hr", "overall-survival",
-  "For tumours without a specific molecular profile in PORTEC-3, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 0.68 (95% CI 0.26 to 1.77).", subgroupLimit, "imprecise");
+  "For tumours without a specific molecular profile in the five-year PORTEC-3 analysis, the hazard ratio for death with chemoradiotherapy versus radiotherapy alone was 0.68 (95% CI 0.26 to 1.77).", subgroupLimit, "subgroup");
 
 garnet("p26-garnet-orr", "objective-response",
   "In the GARNET interim analysis, 30 of 71 patients (42.3%) had a confirmed response to dostarlimab.", responseLimit);

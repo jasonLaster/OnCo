@@ -307,7 +307,7 @@
       "population": "Zhao, first-line treatment for unresectable hepatocellular carcinoma in China, phase II safety run-in",
       "groupBasis": "single-group",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-run-orr",
       "kind": "observed-proportion",
       "endpoint": "Objective response",
@@ -337,7 +337,7 @@
       "population": "Zhao, first-line treatment for unresectable hepatocellular carcinoma in China, phase II safety run-in",
       "groupBasis": "single-group",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-run-control",
       "kind": "observed-proportion",
       "endpoint": "Disease control",
@@ -706,7 +706,10 @@
         "value": 19.7,
         "unit": "months"
       },
-      "nAnalysed": 346
+      "nAnalysed": 346,
+      "maturity": {
+        "final": false
+      }
     },
     {
       "cohort": "p524-liver",
@@ -748,7 +751,10 @@
         "value": 19.7,
         "unit": "months"
       },
-      "nAnalysed": 346
+      "nAnalysed": 346,
+      "maturity": {
+        "final": false
+      }
     },
     {
       "cohort": "p524-liver",
@@ -790,7 +796,10 @@
         "value": 19.7,
         "unit": "months"
       },
-      "nAnalysed": 346
+      "nAnalysed": 346,
+      "maturity": {
+        "final": false
+      }
     },
     {
       "cohort": "p524-liver",
@@ -862,7 +871,10 @@
         "value": 19.7,
         "unit": "months"
       },
-      "nAnalysed": 346
+      "nAnalysed": 346,
+      "maturity": {
+        "final": false
+      }
     },
     {
       "cohort": "p524-liver",
@@ -1112,7 +1124,7 @@
       "endpointType": "clinical",
       "analysis": "secondary",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-liver-orr",
       "kind": "reported-percentage",
       "endpoint": "Objective response by RECIST",
@@ -1162,7 +1174,7 @@
       "endpointType": "clinical",
       "analysis": "secondary",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-liver-orr-modified",
       "kind": "reported-percentage",
       "endpoint": "Objective response by modified RECIST",
@@ -1207,7 +1219,7 @@
       "endpointType": "clinical",
       "analysis": "secondary",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-liver-orr-local",
       "kind": "reported-percentage",
       "endpoint": "Objective response by investigator",
@@ -1237,7 +1249,7 @@
       "endpointType": "clinical",
       "analysis": "secondary",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-liver-dcr",
       "kind": "reported-percentage",
       "endpoint": "Disease control by RECIST",
@@ -1282,7 +1294,7 @@
       "endpointType": "clinical",
       "analysis": "secondary",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-liver-dcr-modified",
       "kind": "reported-percentage",
       "endpoint": "Disease control by modified RECIST",
@@ -1327,7 +1339,7 @@
       "endpointType": "clinical",
       "analysis": "secondary",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-liver-dcr-local",
       "kind": "reported-percentage",
       "endpoint": "Disease control by investigator",
@@ -1918,6 +1930,9 @@
         "lower": 0.13,
         "upper": 1.17,
         "levelPercent": 95
+      },
+      "maturity": {
+        "final": false
       }
     },
     {
@@ -1968,6 +1983,9 @@
       "context": {
         "location": "Supplementary Table 9, 41392_2025_2333_MOESM1_ESM.docx, page 1",
         "text": "Finotonlimab plus bevacizumab biosimilar  (n=16) | Sorafenib  (n=8)"
+      },
+      "maturity": {
+        "final": false
       }
     },
     {
@@ -1975,7 +1993,7 @@
       "population": "Zhao, first-line treatment for unresectable hepatocellular carcinoma in China, phase III Child-Pugh score of seven",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "subgroup": {
         "definition": "Child-Pugh score of seven",
         "basis": "measured-characteristic",
@@ -2018,7 +2036,7 @@
       "population": "Zhao, first-line treatment for unresectable hepatocellular carcinoma in China, phase III Child-Pugh score of seven",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "subgroup": {
         "definition": "Child-Pugh score of seven",
         "basis": "measured-characteristic",
@@ -4443,7 +4461,7 @@
       "population": "NRG-BN007, newly diagnosed MGMT-unmethylated glioblastoma, patients who received protocol treatment",
       "groupBasis": "assigned-treatment",
       "endpointType": "safety",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-brain-severe",
       "kind": "observed-proportion",
       "endpoint": "Grade 3 to 5 treatment-related adverse events",
@@ -4490,7 +4508,7 @@
       "population": "NRG-BN007, newly diagnosed MGMT-unmethylated glioblastoma, patients who received protocol treatment",
       "groupBasis": "assigned-treatment",
       "endpointType": "safety",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-brain-g3",
       "kind": "observed-proportion",
       "endpoint": "Highest treatment-related adverse event grade 3",
@@ -4528,7 +4546,7 @@
       "population": "NRG-BN007, newly diagnosed MGMT-unmethylated glioblastoma, patients who received protocol treatment",
       "groupBasis": "assigned-treatment",
       "endpointType": "safety",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-brain-g4",
       "kind": "observed-proportion",
       "endpoint": "Highest treatment-related adverse event grade 4",
@@ -4566,7 +4584,7 @@
       "population": "NRG-BN007, newly diagnosed MGMT-unmethylated glioblastoma, patients who received protocol treatment",
       "groupBasis": "assigned-treatment",
       "endpointType": "safety",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-brain-g5",
       "kind": "observed-proportion",
       "endpoint": "Highest treatment-related adverse event grade 5",
@@ -6840,7 +6858,7 @@
       "endpointType": "safety",
       "analysis": "post-hoc",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-pet-stop",
       "kind": "reported-percentage",
       "endpoint": "Stopping treatment because of adverse events",
@@ -6871,7 +6889,7 @@
       "endpointType": "biomarker",
       "analysis": "post-hoc",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-pet-neg",
       "kind": "observed-proportion",
       "endpoint": "Negative interim PET scan",
@@ -6903,7 +6921,7 @@
       "endpointType": "biomarker",
       "analysis": "post-hoc",
       "analysisSet": "evaluable",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "id": "p524-pet-neg-alcl",
       "kind": "observed-proportion",
       "endpoint": "Negative interim PET scan",

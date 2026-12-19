@@ -76,7 +76,7 @@ export const pool524 = definePool({
   pool: 524, results: batch, prefix: "p524-", additions, designs, limits,
   rules: {
     kind: r => r.endpointType === "safety" ? "safety"
-      : r.kind === "relative-effect" && r.groupBasis === "assigned-treatment" && !r.subgroup ? "effect" : "rate",
+      : r.kind === "relative-effect" && r.groupBasis === "assigned-treatment" && !r.subgroup && r.analysis !== "post-hoc" ? "effect" : "rate",
     inference: r => r.groupBasis === "single-group" ? "single-arm"
       : r.groupBasis === "measured-characteristic" ? "prognostic-association"
       : r.endpointType === "safety" || r.kind === "effect-modification-claim" ? "rate-description"

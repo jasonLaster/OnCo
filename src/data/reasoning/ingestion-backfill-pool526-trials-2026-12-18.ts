@@ -52,7 +52,7 @@ const designs = {
 
 const limits = {
   selected: "The post hoc analysis excluded patients with fatal adverse events. These figures describe the selected group.",
-  pause: "Interruptions were not randomly assigned. The model accounted for treatment duration and permanent discontinuation, but reasons for missed doses were unavailable. These associations cannot establish the safety of a planned break.",
+  pause: "Interruptions were not randomly assigned. The researchers counted time before a break as uninterrupted treatment to reduce immortal time bias. Reasons for missed doses were unavailable. These associations cannot establish the safety of a planned break.",
   subpause: "This post hoc comparison groups people by outcomes or treatment duration known only after treatment began. The researchers tested several subgroups without adjusting for multiple comparisons.",
   pcr: "The update repeats the earlier primary result. The regimens differed during and after radiation. A complete response alone cannot show whether people live longer.",
   follow: "The trial was open label and the preoperative regimens differed after radiation too. The log-rank test compares survival curves. The restricted mean test compares average time through the specified horizon.",
@@ -67,7 +67,7 @@ const limits = {
   long: "The trial was powered for the earlier analysis. Deaths after the specified follow-up window were censored in this update.",
   planned: "This planned subgroup overlaps the full trial population. A comparison within it cannot establish that benefit differs across subgroups.",
   molecular: "The post hoc analysis included only tumours with available test results. Small groups limited precision and prevented formal testing of differences in treatment effect across molecular classes.",
-  competing: "Other deaths competed with recurrence. Analyses of the first recurrence also treated recurrences elsewhere as competing events.",
+  competing: "The report does not define a separate starting point for site-specific recurrence. Other deaths competed with recurrence. Analyses of the first recurrence also treated recurrences elsewhere as competing events.",
   repeat: "The appendix repeats the earlier safety assessment among patients with follow-up data. It does not measure new toxicity at the later analysis.",
 };
 
@@ -287,11 +287,9 @@ export const pool526 = definePool({
   rules: {
     kind(r, c) {
       if (r.endpointType === "safety") return "safety";
-      // Serous histology crosses molecular classes and has no dedicated situation here.
-      // Describe the estimates in that stratum without generalising to all high-risk disease.
-      if (r.subgroup?.definition === "serous histology") return "rate";
+      if (r.subgroup || r.analysis === "post-hoc" || r.analysis === "exploratory") return "rate";
       if (c.design.slice === "hcc-treatment" || r.groupBasis === "observed-outcome" ||
-          r.subgroup?.formedAt === "after-randomization" || r.kind === "effect-modification-claim" ||
+          r.kind === "effect-modification-claim" ||
           r.kind === "landmark-rate" || r.kind === "median-time-to-event" || r.kind === "reported-percentage" ||
           r.kind === "observed-proportion") return "rate";
       return DEFAULT_RULES.kind(r, c);

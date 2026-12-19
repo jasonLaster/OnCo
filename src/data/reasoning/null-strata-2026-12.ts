@@ -47,6 +47,18 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       "ATTLAS examined a different marker in the same tissue cohort. The two groups may overlap, and this comparison cannot show whether the markers predict different treatment effects."),
   ]],
 
+  // IKEMA compared drugs within each relapse group. The sibling strata limit generalisation
+  // and do not test whether the treatment effect changes with the timing of relapse.
+  ["37584290-early-last-pfs-claim", "37584290-early-last-pfs", [
+    stratum("37584290-late-last-pfs", "Late relapse with disease refractory to the last regimen", { subgroup, analysis: postHoc }, "These patients are separate from the early relapse group."),
+  ]],
+  ["37584290-late-pfs-claim", "37584290-late-pfs", [
+    stratum("37584290-early-pfs", "Early relapse", { subgroup, analysis: postHoc }, "These patients are separate from the late relapse group."),
+    stratum("37584290-early-drug-pfs", "Early relapse with disease refractory to an immunomodulatory agent or a proteasome inhibitor", { subgroup, analysis: postHoc }, "This subset also contributes to the early relapse estimate."),
+    stratum("37584290-late-last-pfs", "Late relapse with disease refractory to the last regimen", { subgroup, analysis: postHoc }, "This subset also contributes to the late relapse estimate."),
+    stratum("37584290-late-drug-pfs", "Late relapse with disease refractory to an immunomodulatory agent or a proteasome inhibitor", { subgroup, analysis: postHoc }, "This subset also contributes to the late relapse estimate."),
+  ]],
+
   ["p524-liver-pfs-claim", "p524-liver-pfs", [
     stratum("p524-b7-pfs", "Child-Pugh score of seven", { subgroup }, "The estimate is imprecise and the paper gives no interaction test."),
   ]],

@@ -1,0 +1,39 @@
+{
+  "pmid": "36533429",
+  "reviewedBy": "gemini-4-neon (pool 563)",
+  "groups": {
+    "Pembrolizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Pembrolizumab",
+      "drugIds": ["pembrolizumab"],
+      "evidence": "Patients were randomly assigned 1:1:1 to receive pembrolizumab 200 mg every 3 weeks (Q3W), pembrolizumab plus chemotherapy (cisplatin 80 mg/m2 on day 1 plus fluorouracil 800 mg/m2/day on days 1–5 or capecitabine 1000 mg/m2 twice daily on days 1–14 Q3W), or placebo plus chemotherapy."
+    },
+    "Pembrolizumab plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Pembrolizumab plus chemotherapy",
+      "drugIds": ["pembrolizumab", "cisplatin", "fluorouracil", "capecitabine"],
+      "evidence": "Patients were randomly assigned 1:1:1 to receive pembrolizumab 200 mg every 3 weeks (Q3W), pembrolizumab plus chemotherapy (cisplatin 80 mg/m2 on day 1 plus fluorouracil 800 mg/m2/day on days 1–5 or capecitabine 1000 mg/m2 twice daily on days 1–14 Q3W), or placebo plus chemotherapy."
+    },
+    "Chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Placebo plus chemotherapy",
+      "drugIds": ["cisplatin", "fluorouracil", "capecitabine"],
+      "evidence": "Patients were randomly assigned 1:1:1 to receive pembrolizumab 200 mg every 3 weeks (Q3W), pembrolizumab plus chemotherapy (cisplatin 80 mg/m2 on day 1 plus fluorouracil 800 mg/m2/day on days 1–5 or capecitabine 1000 mg/m2 twice daily on days 1–14 Q3W), or placebo plus chemotherapy."
+    }
+  },
+  "endpoints": {
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Treatment-related AEs occurred in 35 of 62 (56.5%), 62 of 62 (100%), and 53 of 57 patients (93.0%) receiving pembrolizumab, pembrolizumab plus chemotherapy and chemotherapy, respectively (Table 3 and Supplementary Table 2)."
+    },
+    "Subsequent anticancer therapy receipt": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "A total of 52 of 62 patients (83.9%) in the pembrolizumab arm, 43 of 62 (69.4%) in the pembrolizumab plus chemotherapy arm, and 42 of 57 (73.7%) in the chemotherapy arm received subsequent anticancer therapy (Supplementary Table 1)."
+    }
+  }
+}

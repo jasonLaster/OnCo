@@ -34,12 +34,12 @@ export const trialsPool535: TrialInput[] = [
   },
   {
     id: "pollux", kind: "trial", name: "POLLUX", nct: "NCT02076009", phase: "3", status: "completed",
-    asOf, sponsor: "Janssen Research & Development, LLC", enrolled: 569, cancers: ["multiple-myeloma"], drugs: ["daratumumab", "lenalidomide", "dexamethasone"], keyPapers: ["paper-castor-pollux-early-late-relapse"],
+    asOf, sponsor: "Janssen Research & Development, LLC", enrolled: 569, cancers: ["multiple-myeloma"], drugs: ["daratumumab", "lenalidomide", "dexamethasone"], keyPapers: ["paper-castor-pollux-early-late-relapse", "paper-dimopoulos-pollux-final-os-jco-2023"],
     setting: "Relapsed or refractory multiple myeloma after at least 1 prior line of therapy",
     tldr: "Adding daratumumab to lenalidomide and dexamethasone helped people whose myeloma had come back after earlier treatment.",
-    summary: "This open-label trial randomised patients with relapsed or refractory myeloma to lenalidomide and dexamethasone with or without daratumumab. A later post hoc paper pooled patients with 1 prior line of therapy from this trial and CASTOR and split them by how soon the myeloma returned.",
-    result: "In the pooled post hoc analysis, progression-free survival was longer with daratumumab regimens in both early and late relapse.",
-    links: [registry("NCT02076009"), article("PMC10820288")],
+    summary: "This open-label trial randomised patients with relapsed or refractory myeloma to lenalidomide and dexamethasone with or without daratumumab. A later post hoc paper pooled patients with 1 prior line of therapy from this trial and CASTOR and split them by how soon the myeloma returned. At the final overall survival analysis (median follow-up 79.7 months), adding daratumumab improved overall survival despite control patients being offered daratumumab after progression.",
+    result: "In the pooled post hoc analysis, progression-free survival was longer with daratumumab regimens in both early and late relapse. At the final overall survival analysis (median follow-up 79.7 months), median overall survival was 67.6 versus 51.8 months (HR 0.73, 95% CI 0.58 to 0.91; P = 0.0044).",
+    links: [registry("NCT02076009"), article("PMC10820288"), article("PMC10022849")],
   },
 ];
 

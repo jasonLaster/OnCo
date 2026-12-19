@@ -113,7 +113,7 @@ const drugs: DrugInput[] = [
 
 // ======================= TRIALS =======================
 const trials: TrialInput[] = [
-  t({ id: "polarix", keyPapers: ["paper-polarix-older-adults"], name: "POLARIX", nct: "NCT03274492", phase: "3", status: "positive", yearReported: 2021, sponsor: "Roche", enrolled: 879, enrolledBasis: "randomised",
+  t({ id: "polarix", keyPapers: ["paper-polarix-older-adults", "paper-polarix-asia"], name: "POLARIX", nct: "NCT03274492", phase: "3", status: "positive", yearReported: 2021, sponsor: "Roche", enrolled: 879, enrolledBasis: "randomised",
     enrolledNote: "ClinicalTrials.gov lists 1,000 participants (actual); the NEJM 2022 primary analysis randomised 879 patients (440 Pola-R-CHP, 439 R-CHOP).",
     setting: "Untreated DLBCL, IPI 2-5, age 18-80: Pola-R-CHP vs R-CHOP",
     tldr: "POLARIX showed that swapping vincristine for the antibody-drug conjugate polatuzumab vedotin in R-CHOP lowers the risk of progression, with no significant difference in overall survival at five years.",

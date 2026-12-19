@@ -356,13 +356,24 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   // dlbcl-treatment
+  ["dlbcl-polarix-pfs", "polarix-pfs-hr-itt-5y", [
+    stratum("36626583-asia-pfs-hr", "Asia subpopulation (global Asia plus China extension cohort)", {}, "Combines global Asia patients with a separate China extension cohort and uses a regulatory consistency threshold without formal hypothesis testing."),
+    stratum("36626583-china-pfs-hr", "Mainland China and Taiwan cohort", { analysis: exploratory }, "Includes mainland China and Taiwan patients from both the global trial and the China extension cohort, with no formal hypothesis test."),
+  ]],
   ["p74-p-expanded-pfs", "p74-p-expanded-pfs", [
     stratum("polarix-pfs-hr-dhl-central-5y", "Double-hit or triple-hit lymphoma by central fluorescence in situ hybridization", { subgroup, analysis: exploratory }, "The subgroup comes from the global trial, without the Chinese extension."),
     stratum("polarix-pfs-hr-dhl-investigator-5y", "Investigator-assessed double-hit or triple-hit lymphoma", { subgroup, analysis: exploratory }, "The subgroup comes from the global trial, without the Chinese extension."),
+    stratum("36626583-asia-pfs-hr", "Asia subpopulation (global Asia plus China extension cohort)", {}, "Combines global Asia patients with the China extension cohort and uses a regulatory consistency threshold without formal hypothesis testing."),
+    stratum("36626583-china-pfs-hr", "Mainland China and Taiwan cohort", { analysis: exploratory }, "Includes mainland China and Taiwan patients from both the global trial and the China extension cohort, with no formal hypothesis test."),
   ]],
   ["p161-pola-pfs-claim", "p161-pola-pfs", [
     stratum("polarix-pfs-hr-dhl-central-5y", "Double-hit or triple-hit lymphoma by central fluorescence in situ hybridization", { subgroup, analysis: exploratory }),
     stratum("polarix-pfs-hr-dhl-investigator-5y", "Investigator-assessed double-hit or triple-hit lymphoma", { subgroup, analysis: exploratory }),
+    stratum("36626583-asia-pfs-hr", "Asia subpopulation (global Asia plus China extension cohort)", {}, "Combines global Asia patients with a separate China extension cohort and uses a regulatory consistency threshold without formal hypothesis testing."),
+    stratum("36626583-china-pfs-hr", "Mainland China and Taiwan cohort", { analysis: exploratory }, "Includes mainland China and Taiwan patients from both the global trial and the China extension cohort, with no formal hypothesis test."),
+  ]],
+  ["p161-pola-efs-claim", "p161-pola-efs", [
+    stratum("36626583-china-efs-hr", "Mainland China and Taiwan cohort", { analysis: exploratory }, "Includes mainland China and Taiwan patients from both the global trial and the China extension cohort, with no formal hypothesis test."),
   ]],
 
   // gynae-endometrial-cervical

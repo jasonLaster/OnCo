@@ -1,0 +1,138 @@
+{
+  "pmid": "36625894",
+  "reviewedBy": "gemini-4-neon (pool 564)",
+  "groups": {
+    "Simulated constant cabozantinib CAVG0T 386 ng/mL (20 mg QD)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The predicted cabozantinib average concentrations and corresponding dose levels were 386 ng/mL for 20 mg QD, 772 ng/mL for 40 mg QD, and 1157 ng/mL for 60 mg QD."
+    },
+    "Simulated constant cabozantinib CAVG0T 772 ng/mL (40 mg QD)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The predicted cabozantinib average concentrations and corresponding dose levels were 386 ng/mL for 20 mg QD, 772 ng/mL for 40 mg QD, and 1157 ng/mL for 60 mg QD."
+    },
+    "Simulated constant cabozantinib CAVG0T 1157 ng/mL (60 mg QD)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The predicted cabozantinib average concentrations and corresponding dose levels were 386 ng/mL for 20 mg QD, 772 ng/mL for 40 mg QD, and 1157 ng/mL for 60 mg QD."
+    },
+    "Predicted cabozantinib CL/F 1.2 L/h": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Relative to a CL/F of 2.2 L/h (approximate typical cabozantinib CL/F value for RCC patients in the PopPK model), the HR (95% CI) was 1.15 (0.93–1.41) for a lower CL/F of 1.2 L/h and 0.92 (0.81–1.04) for a higher CL/F of 3.2 L/h (Supplementary Fig. S7)."
+    },
+    "Predicted cabozantinib CL/F 2.2 L/h": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Relative to a CL/F of 2.2 L/h (approximate typical cabozantinib CL/F value for RCC patients in the PopPK model), the HR (95% CI) was 1.15 (0.93–1.41) for a lower CL/F of 1.2 L/h and 0.92 (0.81–1.04) for a higher CL/F of 3.2 L/h (Supplementary Fig. S7)."
+    },
+    "Predicted cabozantinib CL/F 3.2 L/h": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Relative to a CL/F of 2.2 L/h (approximate typical cabozantinib CL/F value for RCC patients in the PopPK model), the HR (95% CI) was 1.15 (0.93–1.41) for a lower CL/F of 1.2 L/h and 0.92 (0.81–1.04) for a higher CL/F of 3.2 L/h (Supplementary Fig. S7)."
+    },
+    "Baseline albumin level (final PFS model)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Sex, nivolumab clearance, and baseline albumin were included in the final model along with cabozantinib exposure."
+    },
+    "Baseline nivolumab clearance (final PFS model)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Sex, nivolumab clearance, and baseline albumin were included in the final model along with cabozantinib exposure."
+    },
+    "Cabozantinib CAVG0T (final PFS model)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Sex, nivolumab clearance, and baseline albumin were included in the final model along with cabozantinib exposure."
+    }
+  },
+  "endpoints": {
+    "Observed progression-free survival events (progressive disease or death)": {
+      "decision": "none",
+      "note": "Observed proportion of patients with progression or death by the data cut-off rather than a time-to-event PFS estimate."
+    },
+    "Observed cabozantinib dose modification (dose reduction or hold)": {
+      "decision": "none",
+      "note": "Combines dose holds and dose reductions into a single composite rather than either canonical dose-modification endpoint alone."
+    },
+    "Observed grade 1 or higher palmar-plantar erythrodysesthesia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "each of the following AEs commonly associated with cabozantinib dose holds and reductions: palmar-plantar erythrodysesthesia (PPE; Grade ≥ 1)"
+    },
+    "Observed grade 3 or higher diarrhea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "diarrhea (Grade ≥ 3)"
+    },
+    "Observed grade 3 or higher hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "hypertension (Grade ≥ 3 [systolic BP > 160 mmHg or diastolic BP > 100 mmHg])"
+    },
+    "Observed grade 3 or higher fatigue or asthenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "fatigue/asthenia (Grade ≥ 3)"
+    },
+    "Observed grade 3 or higher ALT or AST elevation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "alanine aminotransferase/aspartate aminotransferase (ALT/AST) elevation (Grade ≥ 3)"
+    },
+    "Model-predicted progression-free survival hazard ratio for simulated constant cabozantinib 20 mg versus 40 mg daily": {
+      "decision": "none",
+      "note": "Model-predicted exposure-response simulation output for hypothetical constant cabozantinib exposure, not an observed clinical PFS comparison."
+    },
+    "Model-predicted progression-free survival hazard ratio for simulated constant cabozantinib 60 mg versus 40 mg daily": {
+      "decision": "none",
+      "note": "Model-predicted exposure-response simulation output for hypothetical constant cabozantinib exposure, not an observed clinical PFS comparison."
+    },
+    "Model-predicted cabozantinib dose modification hazard ratio (low versus typical apparent clearance)": {
+      "decision": "none",
+      "note": "Model-predicted hazard ratio for composite dose holds or reductions by predicted apparent clearance."
+    },
+    "Model-predicted cabozantinib dose modification hazard ratio (high versus typical apparent clearance)": {
+      "decision": "none",
+      "note": "Model-predicted hazard ratio for composite dose holds or reductions by predicted apparent clearance."
+    },
+    "Model-predicted grade 1 or higher palmar-plantar erythrodysesthesia hazard ratio (simulated constant cabozantinib 20 mg versus 40 mg daily)": {
+      "decision": "none",
+      "note": "Model-predicted exposure-response simulation output for hypothetical constant cabozantinib exposure."
+    },
+    "Model-predicted grade 3 or higher diarrhea hazard ratio (simulated constant cabozantinib 20 mg versus 40 mg daily)": {
+      "decision": "none",
+      "note": "Model-predicted exposure-response simulation output for hypothetical constant cabozantinib exposure."
+    },
+    "Linear exposure-response Cox model slope for progression-free survival (CAVG0T)": {
+      "decision": "none",
+      "note": "Pharmacokinetic exposure-response Cox regression slope parameter."
+    },
+    "Linear exposure-response Cox model slope for grade 3 or higher hypertension (CAVG0T)": {
+      "decision": "none",
+      "note": "Pharmacokinetic exposure-response Cox regression slope parameter."
+    },
+    "Linear exposure-response Cox model slope for grade 3 or higher fatigue or asthenia (CAVG0T)": {
+      "decision": "none",
+      "note": "Pharmacokinetic exposure-response Cox regression slope parameter."
+    },
+    "Linear exposure-response Cox model slope for grade 3 or higher ALT or AST elevation (CAVG0T)": {
+      "decision": "none",
+      "note": "Pharmacokinetic exposure-response Cox regression slope parameter."
+    },
+    "Final multivariable progression-free survival Cox model parameter for baseline albumin": {
+      "decision": "none",
+      "note": "Multivariable Cox regression parameter per unit baseline albumin."
+    },
+    "Final multivariable progression-free survival Cox model parameter for baseline nivolumab clearance": {
+      "decision": "none",
+      "note": "Multivariable Cox regression parameter per unit baseline nivolumab clearance."
+    },
+    "Final multivariable progression-free survival Cox model parameter for cabozantinib CAVG0T": {
+      "decision": "none",
+      "note": "Multivariable Cox regression parameter per unit cabozantinib CAVG0T."
+    }
+  }
+}

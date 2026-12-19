@@ -1,0 +1,41 @@
+{
+  "pmid": "36576430",
+  "reviewedBy": "gemini-4-neon (pool 564)",
+  "groups": {
+    "Tivozanib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Tivozanib",
+      "drugIds": ["tivozanib"],
+      "evidence": "They were randomized in a 1:1 fashion to either tivozanib, administered at 1.5 mg orally once a day for 21 days followed by a 7-day off period (28-day cycles), or sorafenib dosed at 400 mg orally twice daily."
+    },
+    "Sorafenib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Sorafenib",
+      "drugIds": ["sorafenib"],
+      "evidence": "They were randomized in a 1:1 fashion to either tivozanib, administered at 1.5 mg orally once a day for 21 days followed by a 7-day off period (28-day cycles), or sorafenib dosed at 400 mg orally twice daily."
+    },
+    "Tivozanib versus sorafenib": {
+      "decision": "not-an-arm",
+      "note": "Contrast label for a point-estimate hazard ratio printed without a confidence interval or p-value, comparing the two randomised arms rather than naming a single arm."
+    },
+    "Prior axitinib (tivozanib and sorafenib pooled)": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "In this post hoc analysis of TIVO-3 data, we identified patients from the intent to treat (ITT) population who received treatment with the VEGFR-TKI axitinib, before enrollment in the study."
+    },
+    "No prior axitinib (tivozanib and sorafenib pooled)": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "These rates were similar to those in the ITT population with no axitinib exposure (Table 2)."
+    }
+  },
+  "endpoints": {
+    "Treatment interruption due to adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "Within this population, 48 patients (28%) required a dose reduction due to AE, 92 patients (53.3%) required a treatment interruption, and 44 patients (25.6%) required treatment discontinuation."
+    }
+  }
+}

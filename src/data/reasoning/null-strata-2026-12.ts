@@ -648,6 +648,9 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["39134529-pfs-hr-claim", "39134529-pfs-hr", [
     stratum("39134529-bm-no-pfs-hr", "No baseline brain metastasis", {}, "No formal interaction test between patients with and without brain metastases was printed."),
   ]],
+  ["mprost-arasens-os", "arasens-os", [
+    stratum("39527466-jp-os-hr", "Japanese patients", { subgroup, analysis: exploratory }, "This exploratory regional subgroup was underpowered with imbalanced arm sizes and high subsequent life-prolonging therapy in the placebo arm."),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

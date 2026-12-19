@@ -1,0 +1,4385 @@
+{
+  "36121651": [
+    {
+      "id": "36121651-os-hr-cps5",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm649-cn-cps5",
+      "population": "CheckMate 649 Chinese patients with previously untreated HER2-negative advanced gastric or GEJ adenocarcinoma and PD-L1 CPS of at least 5",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "nAnalysed": 156,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 12.1,
+        "unit": "months"
+      },
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.79
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "After a minimum follow‐up (time from concurrent randomization of the last patient to data cutoff [May 27, 2020]) of 12.1 months, Chinese patients with PD‐L1 CPS ≥5 in the nivolumab plus chemotherapy group had a 46% reduction in risk of death and a 5.9‐month improvement in median OS (15.5 months [95% CI: 11.9‐25.5] vs 9.6 months [95% CI: 8.0‐12.1]; HR 0.54 [95% CI: 0.36‐0.79]) vs the chemotherapy group, respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-os-median-cps5",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 156,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 12.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 75,
+          "median": 15.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 25.5
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 81,
+          "median": 9.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8,
+            "upper": 12.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "After a minimum follow‐up (time from concurrent randomization of the last patient to data cutoff [May 27, 2020]) of 12.1 months, Chinese patients with PD‐L1 CPS ≥5 in the nivolumab plus chemotherapy group had a 46% reduction in risk of death and a 5.9‐month improvement in median OS (15.5 months [95% CI: 11.9‐25.5] vs 9.6 months [95% CI: 8.0‐12.1]; HR 0.54 [95% CI: 0.36‐0.79]) vs the chemotherapy group, respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-os-12mo-cps5",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm649-cn-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 12 months",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 156,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 75,
+          "percent": 61,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49,
+            "upper": 71
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 81,
+          "percent": 41,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 52
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The 12‐month OS rates were numerically higher in the nivolumab plus chemotherapy group vs the chemotherapy group in all patient populations, at 61% (95% CI: 49‐71) vs 41% (95% CI: 30‐52) for PD‐L1 CPS ≥5, 57% (95% CI: 46‐67) vs 42% (95% CI: 32‐52) for PD‐L1 CPS ≥1 and 57% (95% CI: 46‐66) vs 43% (95% CI: 33‐52) for all randomized patients, respectively (Figure 2)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-os-hr-cps1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm649-cn-cps1",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=1",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "nAnalysed": 183,
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.87
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "Patients with PD‐L1 CPS ≥1 had a 38% reduction in risk of death (HR 0.62 [95% CI: 0.43‐0.87]) and a 4.4‐month improvement in median OS (14.3 months [95% CI: 11.5‐17.5] vs 9.9 months [95% CI: 8.1‐12.1]) vs the chemotherapy group."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-os-median-cps1",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-cps1",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=1",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 183,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 89,
+          "median": 14.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.5,
+            "upper": 17.5
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 94,
+          "median": 9.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.1,
+            "upper": 12.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "Patients with PD‐L1 CPS ≥1 had a 38% reduction in risk of death (HR 0.62 [95% CI: 0.43‐0.87]) and a 4.4‐month improvement in median OS (14.3 months [95% CI: 11.5‐17.5] vs 9.9 months [95% CI: 8.1‐12.1]) vs the chemotherapy group."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-os-12mo-cps1",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm649-cn-cps1",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=1",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 12 months",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 183,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 89,
+          "percent": 57,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46,
+            "upper": 67
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 94,
+          "percent": 42,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32,
+            "upper": 52
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The 12‐month OS rates were numerically higher in the nivolumab plus chemotherapy group vs the chemotherapy group in all patient populations, at 61% (95% CI: 49‐71) vs 41% (95% CI: 30‐52) for PD‐L1 CPS ≥5, 57% (95% CI: 46‐67) vs 42% (95% CI: 32‐52) for PD‐L1 CPS ≥1 and 57% (95% CI: 46‐66) vs 43% (95% CI: 33‐52) for all randomized patients, respectively (Figure 2)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-os-hr-all",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm649-cn-all",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients (208 of 1,581 global randomised patients)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "nAnalysed": 208,
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.85
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "OS was also improved for all randomized patients in the nivolumab plus chemotherapy group, with a 4.0‐month improvement of median OS (14.3 months [95% CI: 11.5‐17.5] vs 10.3 months [95% CI: 8.1‐12.1]) as well as a 39% reduction in risk of death (HR 0.61 [95% CI: 0.44‐0.85]) vs the chemotherapy group."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-os-median-all",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-all",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients (208 of 1,581 global randomised patients)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 208,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 99,
+          "median": 14.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.5,
+            "upper": 17.5
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 109,
+          "median": 10.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.1,
+            "upper": 12.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "OS was also improved for all randomized patients in the nivolumab plus chemotherapy group, with a 4.0‐month improvement of median OS (14.3 months [95% CI: 11.5‐17.5] vs 10.3 months [95% CI: 8.1‐12.1]) as well as a 39% reduction in risk of death (HR 0.61 [95% CI: 0.44‐0.85]) vs the chemotherapy group."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "In these patients, nivolumab plus chemotherapy resulted in clinically meaningful improvement in median OS (14.3 vs 10.2 months; HR 0.61 [95% CI: 0.44‐0.85])",
+        "note": "Abstract prints chemotherapy median OS as 10.2 months, whereas Results prints 10.3 months alongside the stated 4.0-month difference from 14.3 months."
+      }
+    },
+    {
+      "id": "36121651-os-12mo-all",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm649-cn-all",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients (208 of 1,581 global randomised patients)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 12 months",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 208,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 99,
+          "percent": 57,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46,
+            "upper": 66
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 109,
+          "percent": 43,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 33,
+            "upper": 52
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The 12‐month OS rates were numerically higher in the nivolumab plus chemotherapy group vs the chemotherapy group in all patient populations, at 61% (95% CI: 49‐71) vs 41% (95% CI: 30‐52) for PD‐L1 CPS ≥5, 57% (95% CI: 46‐67) vs 42% (95% CI: 32‐52) for PD‐L1 CPS ≥1 and 57% (95% CI: 46‐66) vs 43% (95% CI: 33‐52) for all randomized patients, respectively (Figure 2)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-hr-cps5",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm649-cn-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival per blinded independent central review",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "nAnalysed": 156,
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.77
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median PFS per BICR for patients with PD‐L1 CPS ≥5 treated with nivolumab plus chemotherapy vs chemotherapy was improved by 4.2 months (8.5 months [95% CI: 5.9‐12.4] vs 4.3 months [95% CI: 4.1‐6.5]; HR 0.52 [95% CI: 0.34‐0.77]) with a 48% reduction in risk of progression or death."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-median-cps5",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival per blinded independent central review",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 156,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 75,
+          "median": 8.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.9,
+            "upper": 12.4
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 81,
+          "median": 4.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.1,
+            "upper": 6.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median PFS per BICR for patients with PD‐L1 CPS ≥5 treated with nivolumab plus chemotherapy vs chemotherapy was improved by 4.2 months (8.5 months [95% CI: 5.9‐12.4] vs 4.3 months [95% CI: 4.1‐6.5]; HR 0.52 [95% CI: 0.34‐0.77]) with a 48% reduction in risk of progression or death."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-12mo-cps5",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm649-cn-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival at 12 months per blinded independent central review",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 156,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 75,
+          "percent": 42,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 53
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 81,
+          "percent": 16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9,
+            "upper": 26
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "PFS rates at 12 months were numerically higher in the nivolumab plus chemotherapy group, at 42% (95% CI: 30‐53) vs 16% (95% CI: 9‐26) for PD‐L1 CPS ≥5, 40% (95% CI: 29‐50) vs 16% (95% CI: 9‐25) for PD‐L1 CPS ≥1 and 40% (95% CI: 30‐50) vs 16% (95% CI: 9‐25) for all randomized patients, respectively (Figure 3)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-hr-cps1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm649-cn-cps1",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=1",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival per blinded independent central review",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "nAnalysed": 183,
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.82
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median PFS for patients with PD‐L1 CPS ≥1 was improved in the nivolumab plus chemotherapy group by 3.4 months (8.3 months [95% CI: 6.0‐12.3] vs 4.9 months [95% CI: 4.1‐6.8]; HR 0.57 [95% CI: 0.40‐0.82]) with a 43% reduction in risk of progression or death vs the chemotherapy group, respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-median-cps1",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-cps1",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=1",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival per blinded independent central review",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 183,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 89,
+          "median": 8.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 12.3
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 94,
+          "median": 4.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.1,
+            "upper": 6.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median PFS for patients with PD‐L1 CPS ≥1 was improved in the nivolumab plus chemotherapy group by 3.4 months (8.3 months [95% CI: 6.0‐12.3] vs 4.9 months [95% CI: 4.1‐6.8]; HR 0.57 [95% CI: 0.40‐0.82]) with a 43% reduction in risk of progression or death vs the chemotherapy group, respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-12mo-cps1",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm649-cn-cps1",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=1",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival at 12 months per blinded independent central review",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 183,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 89,
+          "percent": 40,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29,
+            "upper": 50
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 94,
+          "percent": 16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9,
+            "upper": 25
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "PFS rates at 12 months were numerically higher in the nivolumab plus chemotherapy group, at 42% (95% CI: 30‐53) vs 16% (95% CI: 9‐26) for PD‐L1 CPS ≥5, 40% (95% CI: 29‐50) vs 16% (95% CI: 9‐25) for PD‐L1 CPS ≥1 and 40% (95% CI: 30‐50) vs 16% (95% CI: 9‐25) for all randomized patients, respectively (Figure 3)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-hr-all",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm649-cn-all",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients (208 of 1,581 global randomised patients)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival per blinded independent central review",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "nAnalysed": 208,
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.8
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "Similarly, all randomized patients had a 2.7‐month improvement in median PFS with nivolumab plus chemotherapy (8.3 months [95% CI: 6.2‐12.3]) vs chemotherapy (5.6 months [95% CI: 4.2‐6.8]; HR 0.57 [95% CI: 0.40‐0.80]) with a 43% reduction in risk of progression or death."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-median-all",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-all",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients (208 of 1,581 global randomised patients)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival per blinded independent central review",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 208,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 99,
+          "median": 8.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.2,
+            "upper": 12.3
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 109,
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 6.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "Similarly, all randomized patients had a 2.7‐month improvement in median PFS with nivolumab plus chemotherapy (8.3 months [95% CI: 6.2‐12.3]) vs chemotherapy (5.6 months [95% CI: 4.2‐6.8]; HR 0.57 [95% CI: 0.40‐0.80]) with a 43% reduction in risk of progression or death."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-pfs-12mo-all",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm649-cn-all",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients (208 of 1,581 global randomised patients)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "endpoint": "Progression-free survival at 12 months per blinded independent central review",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 208,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 99,
+          "percent": 40,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 50
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 109,
+          "percent": 16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9,
+            "upper": 25
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "PFS rates at 12 months were numerically higher in the nivolumab plus chemotherapy group, at 42% (95% CI: 30‐53) vs 16% (95% CI: 9‐26) for PD‐L1 CPS ≥5, 40% (95% CI: 29‐50) vs 16% (95% CI: 9‐25) for PD‐L1 CPS ≥1 and 40% (95% CI: 30‐50) vs 16% (95% CI: 9‐25) for all randomized patients, respectively (Figure 3)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Among these, 208 patients were randomized to receive nivolumab plus chemotherapy (n = 99) or chemotherapy alone (n = 109); 99 patients in the nivolumab plus chemotherapy group and 106 patients in the chemotherapy group received at least one dose of the assigned treatment (Figure 1). … Of the 208 patients, 156 (75%) had PD‐L1 CPS ≥5 (nivolumab plus chemotherapy, 75/99 [76%]; chemotherapy, 81/109 [74%]) and 183 (88%) had PD‐L1 CPS ≥1 (nivolumab plus chemotherapy, 89/99 [90%]; chemotherapy, 94/109 [86%])."
+      }
+    },
+    {
+      "id": "36121651-orr-cps5",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-meas-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5 and baseline target lesion measurements per BICR",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5 and baseline target lesions",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "endpoint": "Objective response rate per blinded independent central review",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 per blinded independent central review",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 47,
+          "denominator": 69,
+          "percent": 68,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56,
+            "upper": 79
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 34,
+          "denominator": 71,
+          "percent": 48,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36,
+            "upper": 60
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "An objective response per BICR occurred in 47 patients (68% [95% CI: 56‐79]) treated with nivolumab plus chemotherapy and in 34 patients (48% [95% CI: 36‐60]) treated with chemotherapy in the PD‐L1 CPS ≥5 subgroup with 12 (17%) vs 9 patients (13%) experiencing a complete response, respectively."
+      },
+      "context": {
+        "location": "Data Supplement, Table S1 (IJC-152-749-s001.pdf, PDF page 2)",
+        "text": "(n = 69)a  (n = 71)a  (n = 88)a  (n = 97)a"
+      }
+    },
+    {
+      "id": "36121651-cr-cps5",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-meas-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5 and baseline target lesion measurements per BICR",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with PD-L1 CPS >=5 and baseline target lesions",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "endpoint": "Complete response rate per blinded independent central review",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 per blinded independent central review",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 12,
+          "denominator": 69,
+          "percent": 17
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 9,
+          "denominator": 71,
+          "percent": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "An objective response per BICR occurred in 47 patients (68% [95% CI: 56‐79]) treated with nivolumab plus chemotherapy and in 34 patients (48% [95% CI: 36‐60]) treated with chemotherapy in the PD‐L1 CPS ≥5 subgroup with 12 (17%) vs 9 patients (13%) experiencing a complete response, respectively."
+      },
+      "context": {
+        "location": "Data Supplement, Table S1 (IJC-152-749-s001.pdf, PDF page 2)",
+        "text": "(n = 69)a  (n = 71)a  (n = 88)a  (n = 97)a"
+      }
+    },
+    {
+      "id": "36121651-orr-all",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-meas",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients with baseline target lesion measurements per BICR",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with baseline target lesions",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "endpoint": "Objective response rate per blinded independent central review",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 per blinded independent central review",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 58,
+          "denominator": 88,
+          "percent": 66,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 55,
+            "upper": 76
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 44,
+          "denominator": 97,
+          "percent": 45,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 35,
+            "upper": 56
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "In all randomized patients, an objective response occurred in 58 patients (66% [95% CI: 55‐76]) treated with nivolumab plus chemotherapy and in 44 patients (45% [95% CI: 35‐56]) treated with chemotherapy, and complete responses occurred in 13 (15%) and 9 patients (9%), respectively (Supplementary Table S1)."
+      },
+      "context": {
+        "location": "Data Supplement, Table S1 (IJC-152-749-s001.pdf, PDF page 2)",
+        "text": "(n = 69)a  (n = 71)a  (n = 88)a  (n = 97)a"
+      }
+    },
+    {
+      "id": "36121651-cr-all",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-meas",
+      "population": "CheckMate 649 all concurrently randomised Chinese patients with baseline target lesion measurements per BICR",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Chinese patients with baseline target lesions",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "endpoint": "Complete response rate per blinded independent central review",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 per blinded independent central review",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 13,
+          "denominator": 88,
+          "percent": 15
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 9,
+          "denominator": 97,
+          "percent": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "In all randomized patients, an objective response occurred in 58 patients (66% [95% CI: 55‐76]) treated with nivolumab plus chemotherapy and in 44 patients (45% [95% CI: 35‐56]) treated with chemotherapy, and complete responses occurred in 13 (15%) and 9 patients (9%), respectively (Supplementary Table S1)."
+      },
+      "context": {
+        "location": "Data Supplement, Table S1 (IJC-152-749-s001.pdf, PDF page 2)",
+        "text": "(n = 69)a  (n = 71)a  (n = 88)a  (n = 97)a"
+      }
+    },
+    {
+      "id": "36121651-dor-cps5",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-resp-cps5",
+      "population": "CheckMate 649 Chinese patients with PD-L1 CPS of at least 5 who achieved an objective response",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Chinese responders with PD-L1 CPS >=5",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "endpoint": "Duration of response per blinded independent central review",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 47,
+          "median": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.2,
+            "upper": 23.4
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 34,
+          "median": 6.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.9,
+            "upper": 8.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median DOR was 11.0 months (95% CI: 7.2‐23.4) with nivolumab plus chemotherapy and 6.9 months (95% CI: 3.9‐8.5) with chemotherapy for patients with PD‐L1 CPS ≥5, and 12.2 months (95% CI: 7.2‐18.1) and 5.6 months (95% CI: 4.4‐8.3) for nivolumab plus chemotherapy vs chemotherapy in all randomized patients (Supplementary Figure S1)."
+      },
+      "context": {
+        "location": "RESULTS › Efficacy",
+        "text": "An objective response per BICR occurred in 47 patients (68% [95% CI: 56‐79]) treated with nivolumab plus chemotherapy and in 34 patients (48% [95% CI: 36‐60]) treated with chemotherapy in the PD‐L1 CPS ≥5 subgroup"
+      }
+    },
+    {
+      "id": "36121651-dor-all",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm649-cn-resp-all",
+      "population": "CheckMate 649 all Chinese patients who achieved an objective response",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "All Chinese responders",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "endpoint": "Duration of response per blinded independent central review",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 58,
+          "median": 12.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.2,
+            "upper": 18.1
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 44,
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.4,
+            "upper": 8.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median DOR was 11.0 months (95% CI: 7.2‐23.4) with nivolumab plus chemotherapy and 6.9 months (95% CI: 3.9‐8.5) with chemotherapy for patients with PD‐L1 CPS ≥5, and 12.2 months (95% CI: 7.2‐18.1) and 5.6 months (95% CI: 4.4‐8.3) for nivolumab plus chemotherapy vs chemotherapy in all randomized patients (Supplementary Figure S1)."
+      },
+      "context": {
+        "location": "RESULTS › Efficacy",
+        "text": "In all randomized patients, an objective response occurred in 58 patients (66% [95% CI: 55‐76]) treated with nivolumab plus chemotherapy and in 44 patients (45% [95% CI: 35‐56]) treated with chemotherapy"
+      }
+    },
+    {
+      "id": "36121651-trae-any",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-safety",
+      "population": "CheckMate 649 all treated Chinese patients",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Treated Chinese patients",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "assessment": "First dose to 30 days after last dose, CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 98,
+          "denominator": 99,
+          "percent": 99
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 100,
+          "denominator": 106,
+          "percent": 94
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "Table 2",
+        "text": "All events | 98 (99) | 64 (65) | 100 (94) | 53 (50)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Nivolumab plus chemotherapy (n = 99) a | Chemotherapy (n = 106) a"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Any grade | Grade 3–4 | Any grade | Grade 3–4"
+      }
+    },
+    {
+      "id": "36121651-trae-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-safety",
+      "population": "CheckMate 649 all treated Chinese patients",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Treated Chinese patients",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "First dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 64,
+          "denominator": 99,
+          "percent": 65
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 53,
+          "denominator": 106,
+          "percent": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "Table 2",
+        "text": "All events | 98 (99) | 64 (65) | 100 (94) | 53 (50)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Nivolumab plus chemotherapy (n = 99) a | Chemotherapy (n = 106) a"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Any grade | Grade 3–4 | Any grade | Grade 3–4"
+      }
+    },
+    {
+      "id": "36121651-trae-serious-any",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-safety",
+      "population": "CheckMate 649 all treated Chinese patients",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Treated Chinese patients",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Any-grade serious treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "First dose to 30 days after last dose, CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 26,
+          "denominator": 99,
+          "percent": 26
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 14,
+          "denominator": 106,
+          "percent": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "Table 2",
+        "text": "Serious events | 26 (26) | 19 (19) | 14 (13) | 11 (10)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Nivolumab plus chemotherapy (n = 99) a | Chemotherapy (n = 106) a"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Any grade | Grade 3–4 | Any grade | Grade 3–4"
+      }
+    },
+    {
+      "id": "36121651-trae-serious-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-safety",
+      "population": "CheckMate 649 all treated Chinese patients",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Treated Chinese patients",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or 4 serious treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "First dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 19,
+          "denominator": 99,
+          "percent": 19
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 11,
+          "denominator": 106,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "Table 2",
+        "text": "Serious events | 26 (26) | 19 (19) | 14 (13) | 11 (10)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Nivolumab plus chemotherapy (n = 99) a | Chemotherapy (n = 106) a"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Any grade | Grade 3–4 | Any grade | Grade 3–4"
+      }
+    },
+    {
+      "id": "36121651-trae-disc-any",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-safety",
+      "population": "CheckMate 649 all treated Chinese patients",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Treated Chinese patients",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Any-grade treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "assessment": "First dose to 30 days after last dose, CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 50,
+          "denominator": 99,
+          "percent": 51
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 27,
+          "denominator": 106,
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "Table 2",
+        "text": "Events leading to discontinuation | 50 (51) | 20 (20) | 27 (25) | 11 (10)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Nivolumab plus chemotherapy (n = 99) a | Chemotherapy (n = 106) a"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Any grade | Grade 3–4 | Any grade | Grade 3–4"
+      }
+    },
+    {
+      "id": "36121651-trae-disc-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm649-cn-safety",
+      "population": "CheckMate 649 all treated Chinese patients",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Treated Chinese patients",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "assessment": "First dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 20,
+          "denominator": 99,
+          "percent": 20
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 11,
+          "denominator": 106,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "Table 2",
+        "text": "Events leading to discontinuation | 50 (51) | 20 (20) | 27 (25) | 11 (10)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Nivolumab plus chemotherapy (n = 99) a | Chemotherapy (n = 106) a"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Any grade | Grade 3–4 | Any grade | Grade 3–4"
+      }
+    },
+    {
+      "id": "36121651-trae-deaths",
+      "kind": "observed-proportion",
+      "cohort": "p558-cm649-cn-safety",
+      "population": "CheckMate 649 all treated Chinese patients",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Treated Chinese patients",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "assessment": "Reported regardless of timeframe (0 grade 5 events within 30 days of last dose)",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 99
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 1,
+          "denominator": 106
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092493/",
+        "location": "RESULTS › Exposure and safety",
+        "text": "One death in the nivolumab plus chemotherapy group (infection per investigator) and one death (diarrhea per investigator) in the chemotherapy group was considered treatment related."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Nivolumab plus chemotherapy (n = 99) a | Chemotherapy (n = 106) a"
+      }
+    }
+  ],
+  "36162037": [
+    {
+      "id": "36162037-rfs-hr-all",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p07-gu-cm915-itt",
+      "population": "CheckMate 915 all randomly assigned patients with completely resected stage IIIB-D or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Nivolumab",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 97.295,
+        "lower": 0.77,
+        "upper": 1.09
+      },
+      "hypothesisTest": {
+        "pValue": 0.269,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "stratified log-rank",
+        "testType": "superiority"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "In the all-randomized population, 327 of 920 (35.5%) recurrence events occurred with nivolumab plus ipilimumab and 347 of 924 (37.6%) with nivolumab. Median RFS was not reached (NR) in either treatment group, with 24-month rates of 64.6% and 63.2% in the combination and nivolumab groups, respectively (HR, 0.92; 97.295% CI, 0.77 to 1.09; P = .269; Fig 2A)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "there was no significant difference between treatment groups for RFS in the all-randomly assigned patient population (hazard ratio, 0.92; 95% CI, 0.77 to 1.09; P = .269)",
+        "note": "Results reports a 97.295% CI (0.77 to 1.09) reflecting dual primary alpha allocation, whereas the Abstract labels the same bounds as a 95% CI."
+      }
+    },
+    {
+      "id": "36162037-rfs-24mo-all",
+      "kind": "landmark-rate",
+      "cohort": "p07-gu-cm915-itt",
+      "population": "CheckMate 915 all randomly assigned patients with completely resected stage IIIB-D or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 920,
+          "percent": 64.6
+        },
+        {
+          "group": "Nivolumab",
+          "n": 924,
+          "percent": 63.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "In the all-randomized population, 327 of 920 (35.5%) recurrence events occurred with nivolumab plus ipilimumab and 347 of 924 (37.6%) with nivolumab. Median RFS was not reached (NR) in either treatment group, with 24-month rates of 64.6% and 63.2% in the combination and nivolumab groups, respectively (HR, 0.92; 97.295% CI, 0.77 to 1.09; P = .269; Fig 2A)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-hr-pdl1-low",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm915-pdl1-low",
+      "population": "CheckMate 915 randomly assigned patients with tumour PD-L1 expression below 1% (descriptive update at all-randomized lock after 2019 DMC review found dual primary endpoint not met)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Tumor PD-L1 expression < 1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Nivolumab",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 1.14
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "In the PD-L1 expression < 1% population, recurrence events occurred in 159 of 349 (45.6%) patients in the combination group and 166 of 351 (47.3%) patients in the nivolumab group. The median RFS was 33.2 months (95% CI, 22.2 to NR) in the combination group and 25.3 months (95% CI, 19.8 to NR) in the nivolumab group (HR, 0.91; 95% CI, 0.73 to 1.14), with 24-month RFS rates of 53.6% and 52.4%, respectively (Fig 2B)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-median-pdl1-low",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm915-pdl1-low",
+      "population": "CheckMate 915 randomly assigned patients with tumour PD-L1 expression below 1%",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Tumor PD-L1 expression < 1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 349,
+          "median": 33.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.2,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Nivolumab",
+          "n": 351,
+          "median": 25.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.8,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "In the PD-L1 expression < 1% population, recurrence events occurred in 159 of 349 (45.6%) patients in the combination group and 166 of 351 (47.3%) patients in the nivolumab group. The median RFS was 33.2 months (95% CI, 22.2 to NR) in the combination group and 25.3 months (95% CI, 19.8 to NR) in the nivolumab group (HR, 0.91; 95% CI, 0.73 to 1.14), with 24-month RFS rates of 53.6% and 52.4%, respectively (Fig 2B)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-24mo-pdl1-low",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-pdl1-low",
+      "population": "CheckMate 915 randomly assigned patients with tumour PD-L1 expression below 1%",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Tumor PD-L1 expression < 1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 349,
+          "percent": 53.6
+        },
+        {
+          "group": "Nivolumab",
+          "n": 351,
+          "percent": 52.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "In the PD-L1 expression < 1% population, recurrence events occurred in 159 of 349 (45.6%) patients in the combination group and 166 of 351 (47.3%) patients in the nivolumab group. The median RFS was 33.2 months (95% CI, 22.2 to NR) in the combination group and 25.3 months (95% CI, 19.8 to NR) in the nivolumab group (HR, 0.91; 95% CI, 0.73 to 1.14), with 24-month RFS rates of 53.6% and 52.4%, respectively (Fig 2B)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-os-hr-all",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p07-gu-cm915-itt",
+      "population": "CheckMate 915 all randomly assigned patients (April 20, 2021 database lock; immature)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Nivolumab",
+      "nEvents": 243,
+      "maturity": {
+        "eventsObserved": 243,
+        "eventsPlanned": 630,
+        "final": false,
+        "note": "243 of 630 deaths required for >=80% power at the April 20, 2021 database lock."
+      },
+      "estimate": 1.09,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 1.32
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median OS and DMFS were both NR in the treatment groups in the all-randomized (HR, 1.09; 95% CI, 0.80 to 1.32; and HR, 1.01; 95% CI, 0.83 to 1.23) and PD-L1 expression < 1% populations (HR, 1.22; 95% CI, 0.85 to 1.73; and HR, 0.94; 95% CI, 0.70 to 1.25)."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analysis",
+        "text": "OS data are presented here from the final database lock (April 20, 2021), although the events were still well below those required for statistical significance with ≥ 80% power (243 of the 630 deaths required overall)."
+      }
+    },
+    {
+      "id": "36162037-os-24mo-all",
+      "kind": "landmark-rate",
+      "cohort": "p07-gu-cm915-itt",
+      "population": "CheckMate 915 all randomly assigned patients (immature OS)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 24 months",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "maturity": {
+        "final": false,
+        "note": "Immature OS at the April 20, 2021 database lock."
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 920,
+          "percent": 89.8
+        },
+        {
+          "group": "Nivolumab",
+          "n": 924,
+          "percent": 91.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "Twenty-four–month rates in the combination versus the nivolumab group were 89.8% versus 91.8% (OS) and 75.4% versus 77.4% (DMFS) for all randomly assigned patients and 85.3% versus 89.6% (OS) and 67.9% versus 68.4% (DMFS) for the PD-L1 expression < 1% population (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-os-hr-pdl1-low",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm915-pdl1-low",
+      "population": "CheckMate 915 randomly assigned patients with tumour PD-L1 expression below 1% (immature OS)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Tumor PD-L1 expression < 1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Nivolumab",
+      "maturity": {
+        "final": false,
+        "note": "Immature OS at the April 20, 2021 database lock."
+      },
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.73
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median OS and DMFS were both NR in the treatment groups in the all-randomized (HR, 1.09; 95% CI, 0.80 to 1.32; and HR, 1.01; 95% CI, 0.83 to 1.23) and PD-L1 expression < 1% populations (HR, 1.22; 95% CI, 0.85 to 1.73; and HR, 0.94; 95% CI, 0.70 to 1.25)."
+      },
+      "context": {
+        "location": "RESULTS › Efficacy",
+        "text": "In the PD-L1 expression < 1% population, recurrence events occurred in 159 of 349 (45.6%) patients in the combination group and 166 of 351 (47.3%) patients in the nivolumab group."
+      }
+    },
+    {
+      "id": "36162037-os-24mo-pdl1-low",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-pdl1-low",
+      "population": "CheckMate 915 randomly assigned patients with tumour PD-L1 expression below 1% (immature OS)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Tumor PD-L1 expression < 1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 24 months",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "maturity": {
+        "final": false
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 349,
+          "percent": 85.3
+        },
+        {
+          "group": "Nivolumab",
+          "n": 351,
+          "percent": 89.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "Twenty-four–month rates in the combination versus the nivolumab group were 89.8% versus 91.8% (OS) and 75.4% versus 77.4% (DMFS) for all randomly assigned patients and 85.3% versus 89.6% (OS) and 67.9% versus 68.4% (DMFS) for the PD-L1 expression < 1% population (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Efficacy",
+        "text": "In the PD-L1 expression < 1% population, recurrence events occurred in 159 of 349 (45.6%) patients in the combination group and 166 of 351 (47.3%) patients in the nivolumab group."
+      }
+    },
+    {
+      "id": "36162037-dmfs-hr-all",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm915-stage3",
+      "population": "CheckMate 915 randomly assigned patients with baseline stage III melanoma (DMFS population)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline stage III melanoma (DMFS analysis set)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Distant metastasis-free survival",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Nivolumab",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "estimate": 1.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.83,
+        "upper": 1.23
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median OS and DMFS were both NR in the treatment groups in the all-randomized (HR, 1.09; 95% CI, 0.80 to 1.32; and HR, 1.01; 95% CI, 0.83 to 1.23) and PD-L1 expression < 1% populations (HR, 1.22; 95% CI, 0.85 to 1.73; and HR, 0.94; 95% CI, 0.70 to 1.25)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-dmfs-24mo-all",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-stage3",
+      "population": "CheckMate 915 randomly assigned patients with baseline stage III melanoma",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline stage III melanoma (DMFS analysis set)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Distant metastasis-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 75.4
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 77.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "Twenty-four–month rates in the combination versus the nivolumab group were 89.8% versus 91.8% (OS) and 75.4% versus 77.4% (DMFS) for all randomly assigned patients and 85.3% versus 89.6% (OS) and 67.9% versus 68.4% (DMFS) for the PD-L1 expression < 1% population (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-dmfs-hr-pdl1-low",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm915-stage3-pdl1-low",
+      "population": "CheckMate 915 randomly assigned patients with baseline stage III melanoma and tumour PD-L1 expression below 1%",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline stage III melanoma with PD-L1 < 1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Distant metastasis-free survival",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Nivolumab",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.25
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median OS and DMFS were both NR in the treatment groups in the all-randomized (HR, 1.09; 95% CI, 0.80 to 1.32; and HR, 1.01; 95% CI, 0.83 to 1.23) and PD-L1 expression < 1% populations (HR, 1.22; 95% CI, 0.85 to 1.73; and HR, 0.94; 95% CI, 0.70 to 1.25)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-dmfs-24mo-pdl1-low",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-stage3-pdl1-low",
+      "population": "CheckMate 915 randomly assigned patients with baseline stage III melanoma and tumour PD-L1 expression below 1%",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline stage III melanoma with PD-L1 < 1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Distant metastasis-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 67.9
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 68.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "Twenty-four–month rates in the combination versus the nivolumab group were 89.8% versus 91.8% (OS) and 75.4% versus 77.4% (DMFS) for all randomly assigned patients and 85.3% versus 89.6% (OS) and 67.9% versus 68.4% (DMFS) for the PD-L1 expression < 1% population (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-24mo-braf-mut",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-braf-mut",
+      "population": "CheckMate 915 patients with BRAF-mutated resected stage IIIB-D or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "BRAF-mutated tumors",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 567,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 54
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 62.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "Twenty-four–month RFS rates were 54.0% and 62.3% for the combination and nivolumab groups, respectively, in patients with BRAF-mutated tumors and 69.3% and 62.2% in patients with wild-type tumors (Data Supplement). Of patients with BRAFV600E/K-mutated tumors, 504 of 567 (88.9%) had a V600E mutation and 63 of 567 (11.1%) had V600K."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-24mo-braf-wt",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-braf-wt",
+      "population": "CheckMate 915 patients with BRAF wild-type resected stage IIIB-D or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "BRAF wild-type tumors",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 69.3
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 62.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "Twenty-four–month RFS rates were 54.0% and 62.3% for the combination and nivolumab groups, respectively, in patients with BRAF-mutated tumors and 69.3% and 62.2% in patients with wild-type tumors (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-24mo-no-intransit",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-no-intransit",
+      "population": "CheckMate 915 patients without in-transit metastases",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Without in-transit metastases",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 66
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 66.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "For combination therapy and nivolumab monotherapy, respectively, 24-month RFS rates were 66.0% and 66.6% in patients without in-transit metastases and 61.8% and 56.1% in patients with in-transit metastases (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-24mo-intransit",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-intransit",
+      "population": "CheckMate 915 patients with in-transit metastases",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "With in-transit metastases",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival at 24 months",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 61.8
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 56.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "For combination therapy and nivolumab monotherapy, respectively, 24-month RFS rates were 66.0% and 66.6% in patients without in-transit metastases and 61.8% and 56.1% in patients with in-transit metastases (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-rfs-24mo-lm6-tox",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm915-lm6",
+      "population": "CheckMate 915 combination-treated patients recurrence-free at 6 months, grouped by early toxicity discontinuation",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Patients recurrence-free at 6-month landmark in combination arm",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "endpoint": "Recurrence-free survival at 24 months (6-month landmark)",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 23.7,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Discontinued for study drug toxicity <=6 months",
+          "percent": 74.9
+        },
+        {
+          "group": "Did not discontinue for study drug toxicity <=6 months",
+          "percent": 79.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Efficacy",
+        "text": "In a landmark analysis of patients who were recurrence-free at 6 months, 24-month RFS was 74.9% in patients who had discontinued treatment because of study drug toxicity ≤ 6 months after starting treatment and 79.6% in those who had not (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1). … The minimum follow-up (September 8, 2020 database lock) was 23.7 months for all patients (median, 28.0 months, combination; 28.1 months, nivolumab)."
+      }
+    },
+    {
+      "id": "36162037-trae-any",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population (received at least one dose of study treatment)",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "assessment": "First study dose to 30 days after last dose, CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 916,
+          "percent": 94.2
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 917,
+          "percent": 85.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Any-grade (or grade 3 or 4) TRAEs were reported in 94.2% (32.6%) of patients in the combination group and 85.9% (12.8%) in the nivolumab group (Table 2)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-trae-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "First study dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 916,
+          "percent": 32.6
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 917,
+          "percent": 12.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Any-grade (or grade 3 or 4) TRAEs were reported in 94.2% (32.6%) of patients in the combination group and 85.9% (12.8%) in the nivolumab group (Table 2)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-disc-toxicity",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Treatment discontinuation because of study drug toxicity",
+      "endpointType": "safety",
+      "assessment": "Primary reason for discontinuing treatment during the 1-year adjuvant period",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 317,
+          "denominator": 916,
+          "percent": 34.6
+        },
+        {
+          "group": "Nivolumab",
+          "numerator": 104,
+          "denominator": 917,
+          "percent": 11.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Patients",
+        "text": "Among all patients, 364 of 916 (39.7%) treated with nivolumab plus ipilimumab and 561 of 917 (61.2%) treated with nivolumab completed the 1-year treatment period; 317 of 916 (34.6%) and 104 of 917 (11.3%), respectively, discontinued treatment because of study drug toxicity."
+      }
+    },
+    {
+      "id": "36162037-trae-disc-any",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Any-grade treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "assessment": "First study dose to 30 days after last dose, CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 916,
+          "percent": 31.6
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 917,
+          "percent": 10.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Overall, 31.6% of combination group patients and 10.4% of nivolumab group had any-grade TRAEs leading to discontinuation; these events were grade 3 or 4 in 18.9% and 5.9% of patients, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-trae-disc-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "assessment": "First study dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 916,
+          "percent": 18.9
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 917,
+          "percent": 5.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Overall, 31.6% of combination group patients and 10.4% of nivolumab group had any-grade TRAEs leading to discontinuation; these events were grade 3 or 4 in 18.9% and 5.9% of patients, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-trae-deaths",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population (combination group; no treatment-related deaths occurred in the 917 nivolumab-treated patients)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "assessment": "Deaths attributed by investigators to study drug toxicity (all four in the combination group; none in the nivolumab group)",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 4,
+          "denominator": 916,
+          "percent": 0.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Investigators attributed four (0.4%) deaths to study drug toxicity, all in the combination group as follows: one ≤ 30 days of last dose (respiratory distress syndrome), two between 30 and 100 days (myasthenia gravis [n = 1] and pneumonitis [n = 1]), and one > 100 days from last dose (liver failure)."
+      },
+      "context": {
+        "location": "Abstract; RESULTS › Patients",
+        "text": "Treatment-related deaths were reported in 0.4% of patients in the combination group and in no nivolumab-treated patients. … From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-select-gi-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Select grade 3 or 4 gastrointestinal treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "Predefined immunologic TRAEs, first dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 916,
+          "percent": 6.9
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 917,
+          "percent": 1.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Select (ie, predefined immunologic) grade 3 or 4 gastrointestinal (6.9% v 1.4%), hepatic (7.9% v 1.4%), and endocrine (4.4% v 1.5%) TRAEs were more common in patients treated with the combination versus nivolumab monotherapy, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-select-hepatic-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Select grade 3 or 4 hepatic treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "Predefined immunologic TRAEs, first dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 916,
+          "percent": 7.9
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 917,
+          "percent": 1.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Select (ie, predefined immunologic) grade 3 or 4 gastrointestinal (6.9% v 1.4%), hepatic (7.9% v 1.4%), and endocrine (4.4% v 1.5%) TRAEs were more common in patients treated with the combination versus nivolumab monotherapy, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-select-endo-g34",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Select grade 3 or 4 endocrine treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "Predefined immunologic TRAEs, first dose to 30 days after last dose, CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 916,
+          "percent": 4.4
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 917,
+          "percent": 1.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Select (ie, predefined immunologic) grade 3 or 4 gastrointestinal (6.9% v 1.4%), hepatic (7.9% v 1.4%), and endocrine (4.4% v 1.5%) TRAEs were more common in patients treated with the combination versus nivolumab monotherapy, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "36162037-imae-renal",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm915-safety",
+      "population": "CheckMate 915 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "endpoint": "Immune-mediated nephritis and renal dysfunction (any grade)",
+      "endpointType": "safety",
+      "assessment": "Immune-mediated adverse events, first dose to 30 days after last dose, CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 8,
+          "denominator": 916,
+          "percent": 0.9
+        },
+        {
+          "group": "Nivolumab",
+          "numerator": 11,
+          "denominator": 917,
+          "percent": 1.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870220/",
+        "location": "RESULTS › Safety",
+        "text": "Additionally, immune-mediated AEs were more common in patients treated with the combination than with nivolumab monotherapy, except categories of nephritis and renal dysfunction (8 [0.9%] v 11 [1.2%] patients; Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "From April 2017 to June 2018, 920 patients were randomly assigned to the combination group and 924 to the nivolumab group; 916 and 917 patients, respectively, received treatment (Fig 1)."
+      }
+    }
+  ],
+  "36223558": [
+    {
+      "id": "36223558-os-hr-pdl1-pos",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "checkmate-227-positive",
+      "population": "CheckMate 227 Part 1, stage IV or recurrent NSCLC without sensitizing EGFR or ALK alterations, tumour PD-L1 at least 1% (5-year exploratory cut)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 0.91
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS, PFS, and response in patients with tumor PD-L1 ≥ 1% (primary end point population) and PD-L1 < 1%.",
+        "text": "Among patients with tumor PD-L1 ≥ 1% (n = 1,189), nivolumab plus ipilimumab (n = 396) demonstrated continuous long-term, durable OS benefit versus chemotherapy (n = 397; HR, 0.77; 95% CI, 0.66 to 0.91; Fig 2A)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-5yr-pdl1-pos",
+      "kind": "landmark-rate",
+      "cohort": "checkmate-227-positive",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 at least 1% (all three arms)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 5 years",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 1189,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 396,
+          "percent": 24
+        },
+        {
+          "group": "Nivolumab",
+          "n": 396,
+          "percent": 17
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 397,
+          "percent": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS, PFS, and response in patients with tumor PD-L1 ≥ 1% (primary end point population) and PD-L1 < 1%.",
+        "text": "Among patients with tumor PD-L1 ≥ 1% (n = 1,189), nivolumab plus ipilimumab (n = 396) demonstrated continuous long-term, durable OS benefit versus chemotherapy (n = 397; HR, 0.77; 95% CI, 0.66 to 0.91; Fig 2A). Five-year estimated OS rates were 24%, 17%, and 14% with nivolumab plus ipilimumab, nivolumab (n = 396), and chemotherapy, respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-dor-median-pdl1-pos",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm227-resp-pos",
+      "population": "CheckMate 227 Part 1, responders in tumour PD-L1 at least 1% population",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Responders with tumor PD-L1 >= 1%",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "endpoint": "Duration of response per blinded independent central review",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "median": 24.5
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 6.7
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "Abstract › RESULTS",
+        "text": "At a minimum follow-up of 61.3 months, 5-year OS rates were 24% versus 14% for nivolumab plus ipilimumab versus chemotherapy (PD-L1 ≥ 1%) and 19% versus 7% (PD-L1 < 1%). The median duration of response was 24.5 versus 6.7 months (PD-L1 ≥ 1%) and 19.4 versus 4.8 months (PD-L1 < 1%)."
+      }
+    },
+    {
+      "id": "36223558-dor-5yr-pdl1-pos",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm227-resp-pos",
+      "population": "CheckMate 227 Part 1, responders in tumour PD-L1 at least 1% population",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Responders with tumor PD-L1 >= 1%",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "endpoint": "Ongoing response at 5 years among responders",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 28
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 24
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS, PFS, and response in patients with tumor PD-L1 ≥ 1% (primary end point population) and PD-L1 < 1%.",
+        "text": "Among patients who responded with tumor PD-L1 ≥ 1%, an estimated 28%, 24%, and 3% in the nivolumab plus ipilimumab, nivolumab, and chemotherapy arms, respectively, had responses lasting ≥ 5 years."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-hr-pdl1-pos-nonsq",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm227-pos-nonsq",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 at least 1% with nonsquamous histology",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 >= 1% and nonsquamous tumor histology",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.99
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS in tumor histology and other subgroups.",
+        "text": "OS (HR [95% CI]) was generally improved with nivolumab plus ipilimumab versus chemotherapy across subgroups (Data Supplement), including patients with nonsquamous tumor histology (PD-L1 ≥ 1%: 0.82 [0.67 to 0.99]; PD-L1 < 1%: 0.70 [0.54 to 0.90]), squamous tumor histology (PD-L1 ≥ 1%: 0.69 [0.52 to 0.91]; PD-L1 < 1%: 0.52 [0.34 to 0.82]), PD-L1 ≥ 50% (0.69 [0.54 to 0.86]), and subgroups by most other key demographic/clinical characteristics."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-hr-pdl1-pos-sq",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm227-pos-sq",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 at least 1% with squamous histology",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 >= 1% and squamous tumor histology",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.91
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS in tumor histology and other subgroups.",
+        "text": "OS (HR [95% CI]) was generally improved with nivolumab plus ipilimumab versus chemotherapy across subgroups (Data Supplement), including patients with nonsquamous tumor histology (PD-L1 ≥ 1%: 0.82 [0.67 to 0.99]; PD-L1 < 1%: 0.70 [0.54 to 0.90]), squamous tumor histology (PD-L1 ≥ 1%: 0.69 [0.52 to 0.91]; PD-L1 < 1%: 0.52 [0.34 to 0.82]), PD-L1 ≥ 50% (0.69 [0.54 to 0.86]), and subgroups by most other key demographic/clinical characteristics."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-hr-pdl1-ge50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm227-pdl1-ge50",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 at least 50% subgroup",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Tumor PD-L1 >= 50%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.86
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS in tumor histology and other subgroups.",
+        "text": "OS (HR [95% CI]) was generally improved with nivolumab plus ipilimumab versus chemotherapy across subgroups (Data Supplement), including patients with nonsquamous tumor histology (PD-L1 ≥ 1%: 0.82 [0.67 to 0.99]; PD-L1 < 1%: 0.70 [0.54 to 0.90]), squamous tumor histology (PD-L1 ≥ 1%: 0.69 [0.52 to 0.91]; PD-L1 < 1%: 0.52 [0.34 to 0.82]), PD-L1 ≥ 50% (0.69 [0.54 to 0.86]), and subgroups by most other key demographic/clinical characteristics."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-hr-pdl1-1to49",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm227-pdl1-1to49",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 1% to 49% subgroup",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Tumor PD-L1 1% to 49%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.12
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS in tumor histology and other subgroups.",
+        "text": "There was a lower magnitude of effect in the PD-L1 1%-49% subgroup (0.90 [0.72 to 1.12]), although the study was not powered to assess efficacy in subgroups."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-pfs2-hr-pdl1-pos",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "checkmate-227-positive",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 at least 1%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "endpoint": "Progression-free survival after the next line of therapy (PFS2)",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.85
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › PFS2.",
+        "text": "Greater PFS2 benefit (HR [95% CI]) was observed with nivolumab plus ipilimumab versus chemotherapy (PD-L1 ≥ 1%: 0.73 [0.62 to 0.85]; PD-L1 < 1%: 0.61 [0.49 to 0.76]; Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-tfi-3yr-pdl1-pos",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm227-disc-pos",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 at least 1% patients who discontinued study therapy for any reason",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "PD-L1 >= 1% patients who discontinued study therapy",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "timeOrigin": "post-treatment",
+      "endpoint": "Alive and treatment-free at least 3 years after discontinuing study therapy (3-year TFI)",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 391,
+          "percent": 17
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 386,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › TFI.",
+        "text": "Among patients who discontinued therapy (regardless of reason), 17% of 391 patients (PD-L1 ≥ 1%) and 14% of 185 patients (PD-L1 < 1%) in the nivolumab plus ipilimumab arm were estimated to be alive and treatment-free ≥ 3 years after discontinuing study therapy versus 3% of 386 patients (PD-L1 ≥ 1%) and 2% of 183 patients (PD-L1 < 1%) in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36223558-os-hr-pdl1-neg",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "checkmate-227-negative",
+      "population": "CheckMate 227 Part 1, stage IV or recurrent NSCLC without sensitizing EGFR or ALK alterations, tumour PD-L1 below 1% (5-year exploratory cut)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.81
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS, PFS, and response in patients with tumor PD-L1 ≥ 1% (primary end point population) and PD-L1 < 1%.",
+        "text": "In patients with tumor PD-L1 < 1% (n = 550), OS benefit also continued with nivolumab plus ipilimumab (n = 187) versus chemotherapy (n = 186; HR, 0.65; 95% CI, 0.52 to 0.81); 5-year estimated OS rates were 19%, 10%, and 7% with nivolumab plus ipilimumab, nivolumab plus chemotherapy (n = 177), and chemotherapy, respectively (Fig 2B)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-5yr-pdl1-neg",
+      "kind": "landmark-rate",
+      "cohort": "checkmate-227-negative",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 below 1% (all three arms)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 5 years",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 550,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 187,
+          "percent": 19
+        },
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 177,
+          "percent": 10
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 186,
+          "percent": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS, PFS, and response in patients with tumor PD-L1 ≥ 1% (primary end point population) and PD-L1 < 1%.",
+        "text": "In patients with tumor PD-L1 < 1% (n = 550), OS benefit also continued with nivolumab plus ipilimumab (n = 187) versus chemotherapy (n = 186; HR, 0.65; 95% CI, 0.52 to 0.81); 5-year estimated OS rates were 19%, 10%, and 7% with nivolumab plus ipilimumab, nivolumab plus chemotherapy (n = 177), and chemotherapy, respectively (Fig 2B)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-dor-median-pdl1-neg",
+      "kind": "median-time-to-event",
+      "cohort": "p558-cm227-resp-neg",
+      "population": "CheckMate 227 Part 1, responders in tumour PD-L1 below 1% population",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Responders with tumor PD-L1 < 1%",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "endpoint": "Duration of response per blinded independent central review",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "median": 19.4
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 4.8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "Abstract › RESULTS",
+        "text": "At a minimum follow-up of 61.3 months, 5-year OS rates were 24% versus 14% for nivolumab plus ipilimumab versus chemotherapy (PD-L1 ≥ 1%) and 19% versus 7% (PD-L1 < 1%). The median duration of response was 24.5 versus 6.7 months (PD-L1 ≥ 1%) and 19.4 versus 4.8 months (PD-L1 < 1%)."
+      }
+    },
+    {
+      "id": "36223558-dor-5yr-pdl1-neg",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm227-resp-neg",
+      "population": "CheckMate 227 Part 1, responders in tumour PD-L1 below 1% population",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Responders with tumor PD-L1 < 1%",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "endpoint": "Ongoing response at 5 years among responders",
+      "endpointType": "surrogate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 21
+        },
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 13
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS, PFS, and response in patients with tumor PD-L1 ≥ 1% (primary end point population) and PD-L1 < 1%.",
+        "text": "In patients who responded with tumor PD-L1 < 1%, responses lasting ≥ 5 years occurred in an estimated 21% and 13% in the nivolumab plus ipilimumab and nivolumab plus chemotherapy arms; no patients remained in response in the chemotherapy arm at 5 years."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-hr-pdl1-neg-nonsq",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm227-neg-nonsq",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 below 1% with nonsquamous histology",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 < 1% and nonsquamous tumor histology",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.9
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS in tumor histology and other subgroups.",
+        "text": "OS (HR [95% CI]) was generally improved with nivolumab plus ipilimumab versus chemotherapy across subgroups (Data Supplement), including patients with nonsquamous tumor histology (PD-L1 ≥ 1%: 0.82 [0.67 to 0.99]; PD-L1 < 1%: 0.70 [0.54 to 0.90]), squamous tumor histology (PD-L1 ≥ 1%: 0.69 [0.52 to 0.91]; PD-L1 < 1%: 0.52 [0.34 to 0.82]), PD-L1 ≥ 50% (0.69 [0.54 to 0.86]), and subgroups by most other key demographic/clinical characteristics."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-os-hr-pdl1-neg-sq",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-cm227-neg-sq",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 below 1% with squamous histology",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 < 1% and squamous tumor histology",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.82
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › OS in tumor histology and other subgroups.",
+        "text": "OS (HR [95% CI]) was generally improved with nivolumab plus ipilimumab versus chemotherapy across subgroups (Data Supplement), including patients with nonsquamous tumor histology (PD-L1 ≥ 1%: 0.82 [0.67 to 0.99]; PD-L1 < 1%: 0.70 [0.54 to 0.90]), squamous tumor histology (PD-L1 ≥ 1%: 0.69 [0.52 to 0.91]; PD-L1 < 1%: 0.52 [0.34 to 0.82]), PD-L1 ≥ 50% (0.69 [0.54 to 0.86]), and subgroups by most other key demographic/clinical characteristics."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-pfs2-hr-pdl1-neg",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "checkmate-227-negative",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 below 1%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "endpoint": "Progression-free survival after the next line of therapy (PFS2)",
+      "endpointType": "surrogate",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Chemotherapy",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.76
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › PFS2.",
+        "text": "Greater PFS2 benefit (HR [95% CI]) was observed with nivolumab plus ipilimumab versus chemotherapy (PD-L1 ≥ 1%: 0.73 [0.62 to 0.85]; PD-L1 < 1%: 0.61 [0.49 to 0.76]; Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-tfi-3yr-pdl1-neg",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm227-disc-neg",
+      "population": "CheckMate 227 Part 1, tumour PD-L1 below 1% patients who discontinued study therapy for any reason",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "PD-L1 < 1% patients who discontinued study therapy",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "timeOrigin": "post-treatment",
+      "endpoint": "Alive and treatment-free at least 3 years after discontinuing study therapy (3-year TFI)",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 185,
+          "percent": 14
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 183,
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy Outcomes › TFI.",
+        "text": "Among patients who discontinued therapy (regardless of reason), 17% of 391 patients (PD-L1 ≥ 1%) and 14% of 185 patients (PD-L1 < 1%) in the nivolumab plus ipilimumab arm were estimated to be alive and treatment-free ≥ 3 years after discontinuing study therapy versus 3% of 386 patients (PD-L1 ≥ 1%) and 2% of 183 patients (PD-L1 < 1%) in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36223558-surv5yr-orr-pdl1-pos",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm227-surv5yr-pos",
+      "population": "CheckMate 227 Part 1, 5-year survivors in the tumour PD-L1 at least 1% group (selected after randomisation)",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Patients alive 5 years after random assignment (PD-L1 >= 1%)",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "endpoint": "Objective response rate among 5-year survivors",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 per blinded independent central review among 5-year survivors",
+      "nAnalysed": 198,
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 89,
+          "percent": 80
+        },
+        {
+          "group": "Nivolumab",
+          "denominator": 59,
+          "percent": 73
+        },
+        {
+          "group": "Chemotherapy",
+          "denominator": 50,
+          "percent": 54
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy and QoL in Patients Alive at 5 Years › OS, PFS, and response.",
+        "text": "The ORR was 80%, 73%, and 54% in the nivolumab plus ipilimumab, nivolumab, and chemotherapy arms, respectively; 54%, 58%, and 17% of these patients had ongoing responses for ≥ 5 years (Fig 3C)."
+      },
+      "context": {
+        "location": "RESULTS › Efficacy and QoL in Patients Alive at 5 Years › OS, PFS, and response.",
+        "text": "Five years after random assignment, 198 patients were alive in the PD-L1 ≥ 1% group (nivolumab plus ipilimumab, n = 89; nivolumab, n = 59; chemotherapy, n = 50), and 62 in the PD-L1 < 1% group (nivolumab plus ipilimumab, n = 33; nivolumab plus chemotherapy, n = 17; and chemotherapy, n = 12; Fig 3)."
+      }
+    },
+    {
+      "id": "36223558-surv5yr-offtx-pdl1-pos",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm227-surv5yr-pos",
+      "population": "CheckMate 227 Part 1, treated 5-year survivors in the tumour PD-L1 at least 1% group",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Treated patients alive at 5 years (PD-L1 >= 1%)",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "endpoint": "Off study treatment without subsequent systemic therapy at 5-year landmark",
+      "endpointType": "clinical",
+      "assessment": "Treatment status at the 5-year landmark among treated 5-year survivors",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 66
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 71
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy and QoL in Patients Alive at 5 Years › Treatment status and TFI.",
+        "text": "At the 5-year landmark, 66%, 71%, and 22% of treated patients, respectively, were off study treatment without having received subsequent systemic treatment (Fig 3E)."
+      },
+      "context": {
+        "location": "RESULTS › Efficacy and QoL in Patients Alive at 5 Years › Treatment status and TFI.",
+        "text": "Subsequent systemic therapy was administered to 36%, 29%, and 76% of patients in the nivolumab plus ipilimumab, nivolumab, and chemotherapy arms (immunotherapy, 16%, 15%, and 74%; Data Supplement) by data cutoff."
+      }
+    },
+    {
+      "id": "36223558-comp2yr-os5yr-pdl1-pos",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm227-comp2yr-pos",
+      "population": "CheckMate 227 Part 1, PD-L1 at least 1% patients who completed 2 years of immunotherapy (selected after randomisation)",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Completed 2 years of immunotherapy (PD-L1 >= 1%)",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 5 years among patients completing 2 years of immunotherapy",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 72
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy in Patients Who Completed 2 Years of Immunotherapy",
+        "text": "Five-year OS rates were 72% (nivolumab plus ipilimumab) and 72% (nivolumab) for PD-L1 ≥ 1% (Fig 5A) and 56% (nivolumab plus ipilimumab) and 64% (nivolumab plus chemotherapy) for PD-L1 < 1% (Fig 5B); Figures 5C and 5D show PFS."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-comp2yr-os5yr-pdl1-neg",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm227-comp2yr-neg",
+      "population": "CheckMate 227 Part 1, PD-L1 below 1% patients who completed 2 years of immunotherapy (selected after randomisation)",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Completed 2 years of immunotherapy (PD-L1 < 1%)",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 5 years among patients completing 2 years of immunotherapy",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 56
+        },
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy in Patients Who Completed 2 Years of Immunotherapy",
+        "text": "Five-year OS rates were 72% (nivolumab plus ipilimumab) and 72% (nivolumab) for PD-L1 ≥ 1% (Fig 5A) and 56% (nivolumab plus ipilimumab) and 64% (nivolumab plus chemotherapy) for PD-L1 < 1% (Fig 5B); Figures 5C and 5D show PFS."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    },
+    {
+      "id": "36223558-comp2yr-orr-pdl1-pos",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm227-comp2yr-pos",
+      "population": "CheckMate 227 Part 1, PD-L1 at least 1% patients who completed 2 years of nivolumab plus ipilimumab",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Completed 2 years of nivolumab plus ipilimumab (PD-L1 >= 1%)",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "endpoint": "Objective response rate among patients completing 2 years of nivolumab plus ipilimumab",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 per blinded independent central review",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab (PD-L1 >= 1%)",
+          "percent": 88
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy in Patients Who Completed 2 Years of Immunotherapy",
+        "text": "The ORR was 88% and 94% in the PD-L1 ≥ 1% and PD-L1 < 1% nivolumab plus ipilimumab arms, respectively; 40% and 39% of these patients had ongoing responses for ≥ 5 years (Figs 5E and 5F)."
+      }
+    },
+    {
+      "id": "36223558-comp2yr-orr-pdl1-neg",
+      "kind": "reported-percentage",
+      "cohort": "p558-cm227-comp2yr-neg",
+      "population": "CheckMate 227 Part 1, PD-L1 below 1% patients who completed 2 years of nivolumab plus ipilimumab",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Completed 2 years of nivolumab plus ipilimumab (PD-L1 < 1%)",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "endpoint": "Objective response rate among patients completing 2 years of nivolumab plus ipilimumab",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 per blinded independent central review",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab (PD-L1 < 1%)",
+          "percent": 94
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy in Patients Who Completed 2 Years of Immunotherapy",
+        "text": "The ORR was 88% and 94% in the PD-L1 ≥ 1% and PD-L1 < 1% nivolumab plus ipilimumab arms, respectively; 40% and 39% of these patients had ongoing responses for ≥ 5 years (Figs 5E and 5F)."
+      }
+    },
+    {
+      "id": "36223558-trae-disc-all",
+      "kind": "reported-percentage",
+      "cohort": "p152-cm-safe",
+      "population": "CheckMate 227 Part 1, all treated patients across combined PD-L1 at least 1% and below 1% populations",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "endpoint": "Treatment-related adverse events leading to discontinuation of all study drugs",
+      "endpointType": "safety",
+      "assessment": "Discontinuation of all study drugs due to TRAEs in combined PD-L1 >=1% and <1% treated populations",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 97,
+          "percent": 17
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 48,
+          "percent": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy in Patients Who Discontinued Study Treatment Because of TRAEs",
+        "text": "TRAEs led to discontinuation of all study drugs in 97 (17%) patients treated with nivolumab plus ipilimumab and 48 (8%) treated with chemotherapy (combined PD-L1 ≥ 1% and < 1% populations); the median treatment duration was 3.7 and 2.5 months, respectively (Data Supplement)."
+      }
+    },
+    {
+      "id": "36223558-trae-disc-os5yr",
+      "kind": "landmark-rate",
+      "cohort": "p558-cm227-trae-disc",
+      "population": "CheckMate 227 Part 1, patients who discontinued all study drugs because of treatment-related adverse events (combined PD-L1 populations; selected after randomisation)",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Discontinued all study drugs because of TRAEs (combined PD-L1 >=1% and <1%)",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival at 5 years among patients who discontinued because of treatment-related adverse events",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 97,
+          "percent": 39
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 48,
+          "percent": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937094/",
+        "location": "RESULTS › Efficacy in Patients Who Discontinued Study Treatment Because of TRAEs",
+        "text": "TRAEs led to discontinuation of all study drugs in 97 (17%) patients treated with nivolumab plus ipilimumab and 48 (8%) treated with chemotherapy (combined PD-L1 ≥ 1% and < 1% populations); the median treatment duration was 3.7 and 2.5 months, respectively (Data Supplement). Five-year OS rates were 39% and 20%, respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the current data cutoff (February 15, 2022), the minimum OS follow-up was 61.3 months (median, 66.7 months)."
+      }
+    }
+  ],
+  "36240478": [
+    {
+      "id": "36240478-os-hr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "cohort": "p558-fort1-fas",
+      "population": "FORT-1 full analysis set: locally advanced or metastatic FGFR1/3 mRNA-positive urothelial carcinoma after platinum chemotherapy (phase 2 interim analysis; enrolment stopped before phase 3)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "group": "Rogaratinib",
+      "referenceGroup": "Chemotherapy",
+      "nAnalysed": 175,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.8,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 10.1,
+          "upper": 11.7
+        },
+        "method": "reverse-kaplan-meier"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis of phase 2 after enrolment stopped before progression to phase 3."
+      },
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.72
+      },
+      "hypothesisTest": {
+        "pValue": 0.67,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "stratified log-rank",
+        "testType": "superiority"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "Abstract › RESULTS",
+        "text": "Median overall survival was 8.3 months (95% CI, 6.5 to not estimable) and 9.8 months (95% CI, 6.8 to not estimable; hazard ratio, 1.11; 95% CI, 0.71 to 1.72; P = .67)."
+      },
+      "context": {
+        "location": "RESULTS › Patients & Treatment",
+        "text": "175 of these patients met the screening eligibility criteria, with 87 randomly assigned to rogaratinib and 88 to chemotherapy (Data Supplement). … At the cutoff date (median follow-up 10.8 months; 95% CI, 10.1 to 11.7)"
+      }
+    },
+    {
+      "id": "36240478-os-median",
+      "kind": "median-time-to-event",
+      "cohort": "p558-fort1-fas",
+      "population": "FORT-1 full analysis set: locally advanced or metastatic FGFR1/3 mRNA-positive urothelial carcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 175,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.8,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 10.1,
+          "upper": 11.7
+        },
+        "method": "reverse-kaplan-meier"
+      },
+      "maturity": {
+        "final": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.67,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "stratified log-rank",
+        "testType": "superiority"
+      },
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "n": 87,
+          "median": 8.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.5,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 88,
+          "median": 9.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.8,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Efficacy",
+        "text": "Median OS was 8.3 months (95% CI, 6.5 to not evaluable) with rogaratinib and 9.8 months (95% CI, 6.8 to not evaluable) with chemotherapy (one-sided P = .67; Fig 1A)."
+      },
+      "context": {
+        "location": "RESULTS › Patients & Treatment",
+        "text": "175 of these patients met the screening eligibility criteria, with 87 randomly assigned to rogaratinib and 88 to chemotherapy (Data Supplement). … At the cutoff date (median follow-up 10.8 months; 95% CI, 10.1 to 11.7)"
+      }
+    },
+    {
+      "id": "36240478-orr",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-fas",
+      "population": "FORT-1 full analysis set: locally advanced or metastatic FGFR1/3 mRNA-positive urothelial carcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "assessment": "Central review per RECIST v1.1",
+      "hypothesisTest": {
+        "pValue": 0.48,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Fisher's exact test",
+        "testType": "superiority"
+      },
+      "difference": {
+        "percentagePoints": 1.4
+      },
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 18,
+          "denominator": 87,
+          "percent": 20.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.7,
+            "upper": 30.7
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 17,
+          "denominator": 88,
+          "percent": 19.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.7,
+            "upper": 29.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Efficacy",
+        "text": "In the overall population, ORRs of 20.7% (18/87) and 19.3% (17/88) were observed for patients assigned to rogaratinib and chemotherapy, respectively (rate difference = 1.4; one-sided P = .48), with similar DCRs between groups (Table 2)."
+      },
+      "context": {
+        "location": "Abstract › RESULTS",
+        "text": "ORRs were 20.7% (rogaratinib, 18/87; 95% CI, 12.7 to 30.7) and 19.3% (chemotherapy, 17/88; 95% CI, 11.7 to 29.1)."
+      }
+    },
+    {
+      "id": "36240478-dor",
+      "kind": "median-time-to-event",
+      "cohort": "p558-fort1-responders",
+      "population": "FORT-1 patients achieving an objective response",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Objective responders in FORT-1",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "n": 18,
+          "median": 4.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 9.1
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 17,
+          "median": 5.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 7.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Efficacy",
+        "text": "Median duration of response was 4.9 months (95% CI, 3.5 to 9.1) with rogaratinib and 5.8 months (95% CI, 3.5 to 7.7) with chemotherapy."
+      },
+      "context": {
+        "location": "RESULTS › Efficacy",
+        "text": "Of responders, 12/18 (66.7%) assigned to rogaratinib and 9/17 (52.9%) assigned to chemotherapy had previously received immunotherapy."
+      }
+    },
+    {
+      "id": "36240478-orr-fgfr3-dna",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-fgfr3-dna",
+      "population": "FORT-1 retrospective post hoc subgroup with high FGFR3 mRNA expression and FGFR3 DNA alterations",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High FGFR3 mRNA expression with FGFR3 DNA alterations (mutations or fusions)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "assessment": "Central review per RECIST v1.1 in retrospective exploratory FGFR3 DNA-altered subset",
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 11,
+          "denominator": 21,
+          "percent": 52.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.8,
+            "upper": 74.3
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 4,
+          "denominator": 15,
+          "percent": 26.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.8,
+            "upper": 55.1
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "Abstract › RESULTS",
+        "text": "Exploratory analysis of patients with FGFR3 DNA alterations showed ORRs of 52.4% (11/21; 95% CI, 29.8 to 74.3) for rogaratinib and 26.7% (4/15; 95% CI, 7.8 to 55.1) for chemotherapy."
+      }
+    },
+    {
+      "id": "36240478-teae-g3",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-safety",
+      "population": "FORT-1 safety population (received at least one dose of study treatment)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "Throughout treatment and up to 30 days after last study treatment, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 37,
+          "denominator": 86,
+          "percent": 43
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 32,
+          "denominator": 82,
+          "percent": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Safety",
+        "text": "Grade 3 TEAEs occurred in 37 patients (43.0%) receiving rogaratinib and 32 (39.0%) receiving chemotherapy; grade 4 events occurred in 4 (4.7%) and 15 (18.3%), respectively (Table 4)."
+      },
+      "context": {
+        "location": "RESULTS › Patients; RESULTS › Treatment",
+        "text": "Of the 82 patients treated with chemotherapy, 40 (48.8%) received vinflunine, 24 (29.3%) received paclitaxel, and 18 (22.0%) received docetaxel. … Most patients receiving rogaratinib (83/86 [96.5%]) had a starting dose of 800 mg."
+      }
+    },
+    {
+      "id": "36240478-teae-g4",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-safety",
+      "population": "FORT-1 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Grade 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "Throughout treatment and up to 30 days after last study treatment, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 4,
+          "denominator": 86,
+          "percent": 4.7
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 15,
+          "denominator": 82,
+          "percent": 18.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Safety",
+        "text": "Grade 3 TEAEs occurred in 37 patients (43.0%) receiving rogaratinib and 32 (39.0%) receiving chemotherapy; grade 4 events occurred in 4 (4.7%) and 15 (18.3%), respectively (Table 4)."
+      },
+      "context": {
+        "location": "RESULTS › Patients; RESULTS › Treatment",
+        "text": "Of the 82 patients treated with chemotherapy, 40 (48.8%) received vinflunine, 24 (29.3%) received paclitaxel, and 18 (22.0%) received docetaxel. … Most patients receiving rogaratinib (83/86 [96.5%]) had a starting dose of 800 mg."
+      }
+    },
+    {
+      "id": "36240478-teae-g5",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-safety",
+      "population": "FORT-1 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Grade 5 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "Throughout treatment and up to 30 days after last study treatment, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 14,
+          "denominator": 86,
+          "percent": 16.3
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 5,
+          "denominator": 82,
+          "percent": 6.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Safety",
+        "text": "Grade 5 TEAEs occurred in 19 patients (11.3%), 14 of whom (16.3%) received rogaratinib and five of whom (6.1%) received chemotherapy. The most common grade 5 events with rogaratinib were general physical health deterioration (n = 3) and dyspnea (n = 3), with no events considered drug-related. One grade 5 event in a patient receiving chemotherapy (respiratory tract infection) was considered drug-related."
+      },
+      "context": {
+        "location": "RESULTS › Patients; RESULTS › Treatment",
+        "text": "Of the 82 patients treated with chemotherapy, 40 (48.8%) received vinflunine, 24 (29.3%) received paclitaxel, and 18 (22.0%) received docetaxel. … Most patients receiving rogaratinib (83/86 [96.5%]) had a starting dose of 800 mg."
+      }
+    },
+    {
+      "id": "36240478-teae-deaths-related",
+      "kind": "observed-proportion",
+      "cohort": "p558-fort1-safety",
+      "population": "FORT-1 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Drug-related fatal (grade 5) treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "Throughout treatment and up to 30 days after last study treatment, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 0,
+          "denominator": 86
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Safety",
+        "text": "The most common grade 5 events with rogaratinib were general physical health deterioration (n = 3) and dyspnea (n = 3), with no events considered drug-related. One grade 5 event in a patient receiving chemotherapy (respiratory tract infection) was considered drug-related."
+      },
+      "context": {
+        "location": "RESULTS › Patients; RESULTS › Treatment",
+        "text": "Of the 82 patients treated with chemotherapy, 40 (48.8%) received vinflunine, 24 (29.3%) received paclitaxel, and 18 (22.0%) received docetaxel. … Most patients receiving rogaratinib (83/86 [96.5%]) had a starting dose of 800 mg."
+      }
+    },
+    {
+      "id": "36240478-teae-disc",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-safety",
+      "population": "FORT-1 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Treatment-emergent adverse events leading to permanent discontinuation",
+      "endpointType": "safety",
+      "assessment": "Throughout treatment and up to 30 days after last study treatment, CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 15,
+          "denominator": 86,
+          "percent": 17.4
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 9,
+          "denominator": 82,
+          "percent": 11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Safety",
+        "text": "TEAEs led to permanent discontinuation in 15 patients (17.4%) receiving rogaratinib, most commonly asthenia in four patients (4.7%), with all other events occurring in one patient each (1.2%), and nine patients (11.0%) receiving chemotherapy, most commonly constipation, fatigue, and peripheral neuropathy in two patients each (2.4%)."
+      },
+      "context": {
+        "location": "RESULTS › Patients; RESULTS › Treatment",
+        "text": "Of the 82 patients treated with chemotherapy, 40 (48.8%) received vinflunine, 24 (29.3%) received paclitaxel, and 18 (22.0%) received docetaxel. … Most patients receiving rogaratinib (83/86 [96.5%]) had a starting dose of 800 mg."
+      }
+    },
+    {
+      "id": "36240478-retinal-g2plus",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-safety",
+      "population": "FORT-1 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Grade 2 or higher retinal disorders (treatment-emergent adverse event of special interest)",
+      "endpointType": "safety",
+      "assessment": "Throughout treatment and up to 30 days after last study treatment, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 2
+      },
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 6,
+          "denominator": 86,
+          "percent": 7
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 0,
+          "denominator": 82,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Safety",
+        "text": "Grade ≥ 2 retinal disorders were reported in six patients (7.0%) with rogaratinib and zero patients with chemotherapy; events included retinal pigment epithelium detachment in three patients (3.5%; all grade 2) and chorioretinopathy (grade 2), retinopathy (grade 3), and serous retinopathy (grade 2) in one patient each (1.2%)."
+      },
+      "context": {
+        "location": "RESULTS › Patients; RESULTS › Treatment",
+        "text": "Of the 82 patients treated with chemotherapy, 40 (48.8%) received vinflunine, 24 (29.3%) received paclitaxel, and 18 (22.0%) received docetaxel. … Most patients receiving rogaratinib (83/86 [96.5%]) had a starting dose of 800 mg."
+      }
+    },
+    {
+      "id": "36240478-retinal-any",
+      "kind": "reported-percentage",
+      "cohort": "p558-fort1-safety",
+      "population": "FORT-1 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Any-grade retinal disorders (treatment-emergent adverse event)",
+      "endpointType": "safety",
+      "assessment": "Throughout treatment and up to 30 days after last study treatment, CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Rogaratinib",
+          "numerator": 26,
+          "denominator": 86,
+          "percent": 30.2
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 3,
+          "denominator": 82,
+          "percent": 3.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870218/",
+        "location": "RESULTS › Safety",
+        "text": "Including grade 1 events, 26 patients (30.2%) receiving rogaratinib and three (3.7%) receiving chemotherapy experienced a retinal disorder (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS › Patients; RESULTS › Treatment",
+        "text": "Of the 82 patients treated with chemotherapy, 40 (48.8%) received vinflunine, 24 (29.3%) received paclitaxel, and 18 (22.0%) received docetaxel. … Most patients receiving rogaratinib (83/86 [96.5%]) had a starting dose of 800 mg."
+      }
+    }
+  ]
+}

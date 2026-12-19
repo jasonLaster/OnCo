@@ -683,6 +683,14 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
     stratum("39382718-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
   ]],
+  ["mnsclc-checkmate-227-positive", "checkmate-227-os-hr-positive", [
+    stratum(
+      "36223558-os-hr-pdl1-1to49",
+      "Tumor PD-L1 1% to 49%",
+      { analysis: exploratory },
+      "Exploratory five-year CheckMate 227 unstratified subgroup analysis; the study was not powered for subgroups, and the head claim reports all PD-L1 at least 1% at final follow-up.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

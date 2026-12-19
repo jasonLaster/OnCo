@@ -228,7 +228,7 @@ export const papersPool555: PaperInput[] = [
   {
     ...article("40453056", "PMC12082160", "10.1016/j.bneo.2024.100018", "Blood Neoplasia", "NCT00554164", "primary-study"),
     links: [
-      ...article("40453056", "PMC12082160", "10.1016/j.bneo.2024.100018", "Blood Neoplasia", "NCT00554164", "primary-study").links,
+      ...(article("40453056", "PMC12082160", "10.1016/j.bneo.2024.100018", "Blood Neoplasia", "NCT00554164", "primary-study").links ?? []),
       { label: "Erratum (Table 1 row label, 2026)", url: "https://doi.org/10.1016/j.bneo.2026.100192" },
     ],
     id: "paper-duhrsen-petal-10yr-blood-neoplasia-2024",

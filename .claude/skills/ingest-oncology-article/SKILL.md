@@ -130,14 +130,17 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
   treatment is not `time-to-treatment` and stable disease/disease control is not `objective-response`),
   leave the result unbound at paper level. Leave unrepresentable populations unbound.
   Give the declared primary endpoint (including phase 1 safety) a claim even when the enrolled population
-  is mixed, using a union binding with an explicit population note.
+  is mixed, using a union binding with an explicit population note. When a trial pools many tumour types without
+  figures for each, use `{ cancer: "metastatic-cancer", disease: ["solid-tumours"] }`, never one of its cancers.
   Make `nAnalysed` specific to the exact model or contrast rather than copying a larger parent cohort `n`.
   Recompute any 2×2 Fisher/chi-square p-value from printed counts and record a `sourceConflict` when it
   does not reproduce. For simulation or modelling papers, encode one row per table row, attach an `open`
   defeater, and explicitly label any restated model input.
   Cite from a claim and give a plain-language defeater for each limitation, including post hoc, no alpha,
   interim, small adaptive arms and nested populations. Override default randomised-effect rules for descriptive,
-  single-arm, prognostic and modifier readings. Mark uncontrolled comparisons with `uncontrolled` (stage 4).
+  single-arm, prognostic and modifier readings. A subgroup, exploratory, post hoc or secondary per-protocol row is
+  kind `rate`, even when it compares randomised arms. Use `descriptiveAnalysis` from `ingestion-pool.ts` and keep its
+  randomised inference. Mark uncontrolled comparisons with `uncontrolled` (stage 4).
   Cover actual applicability gaps only. Never write `interaction-untested` as a key.
 - Write every numeric claim `statement` (not only decision-cited claims) to stand alone without opening the JSON:
   name the study or cohort (trial name or first author), disease and clinical setting, compared arms or regimen,

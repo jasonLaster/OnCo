@@ -1,0 +1,81 @@
+{
+  "pmid": "40379995",
+  "reviewedBy": "Codex",
+  "groups": {
+    "ABCPem/Pac": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ABCPem/Pac",
+      "evidence": "IMpower151 is a phase 3, randomized, multicenter, double-blind study investigating bevacizumab, carboplatin and investigator’s choice of either pemetrexed or paclitaxel in combination with atezolizumab (ABCPem/Pac) or placebo (BCPem/Pac) in the first-line treatment of metastatic nsqNSCLC.",
+      "drugIds": [
+        "atezolizumab",
+        "bevacizumab",
+        "carboplatin"
+      ],
+      "note": "The drug list gives the shared backbone for this arm. The investigator also selected either pemetrexed or paclitaxel."
+    },
+    "BCPem/Pac": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "BCPem/Pac",
+      "evidence": "IMpower151 is a phase 3, randomized, multicenter, double-blind study investigating bevacizumab, carboplatin and investigator’s choice of either pemetrexed or paclitaxel in combination with atezolizumab (ABCPem/Pac) or placebo (BCPem/Pac) in the first-line treatment of metastatic nsqNSCLC.",
+      "drugIds": [
+        "bevacizumab",
+        "carboplatin"
+      ],
+      "note": "The drug list gives the shared backbone for this arm. The investigator also selected either pemetrexed or paclitaxel."
+    }
+  },
+  "endpoints": {
+    "Independent review of progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Median independent review facility-assessed PFS (IRF-PFS) was 9.5 months and 8.2 months in the ABCPem/Pac and BCPem/Pac arms, respectively (stratified HR: 0.88; 95% CI: 0.68, 1.15), consistent with INV-PFS (Extended Data Fig. 2)"
+    },
+    "Duration of confirmed response": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "DOR (defined as the time from the first occurrence of a documented objective response to disease progression or death from any cause, whichever occured first, as determined by the investigator per RECIST v.1.1)."
+    },
+    "Highest adverse event grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Safety objectives were to evaluate the incidence, nature and severity of AEs or AESIs suggesting an autoimmune cause, graded according to the National Cancer Institute Common Terminology Criteria for Adverse Events (v.5.0). The safety-evaluable population was defined as all randomized patients who received any amount of any component of study treatment."
+    },
+    "Fatal adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "grade 5 AEs occurred in 8% of patients in the ABCPem/Pac arm (treatment related: 6%) and 8% of patients in the BCPem/Pac arm (treatment related: 7%)."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Safety objectives were to evaluate the incidence, nature and severity of AEs or AESIs suggesting an autoimmune cause, graded according to the National Cancer Institute Common Terminology Criteria for Adverse Events (v.5.0). The safety-evaluable population was defined as all randomized patients who received any amount of any component of study treatment."
+    },
+    "Highest treatment-related adverse event grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Safety objectives were to evaluate the incidence, nature and severity of AEs or AESIs suggesting an autoimmune cause, graded according to the National Cancer Institute Common Terminology Criteria for Adverse Events (v.5.0). The safety-evaluable population was defined as all randomized patients who received any amount of any component of study treatment."
+    },
+    "Fatal treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "grade 5 AEs occurred in 8% of patients in the ABCPem/Pac arm (treatment related: 6%) and 8% of patients in the BCPem/Pac arm (treatment related: 7%)."
+    },
+    "Fatal adverse event of special interest": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "AEs of special interest (AESIs) for atezolizumab were observed in 68% (grades 3 and 4: 11%) and 71% (grades 3 and 4: 7%) of patients receiving ABCPem/Pac and BCPem/Pac, respectively."
+    },
+    "Confirmed or suspected COVID-19": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Confirmed/suspected COVID-19 | 20 (13.2) | 15 (9.8)"
+    },
+    "Deaths at final study disposition": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Death 87 (57.2) 103 (67.3)"
+    }
+  }
+}

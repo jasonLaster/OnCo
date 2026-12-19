@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Check, ChevronDown, Link2, X } from "lucide-react";
 import { buildUrl, setParams } from "./router";
 import { SearchBox } from "./ui";
@@ -43,7 +43,14 @@ function sourceLink(id: string) {
   if (/^NCT\d{8}$/.test(id)) return "https://clinicaltrials.gov/study/" + id;
 }
 
-export function ScenarioPrompt({ input, misses }: { input: EvalInput; misses?: Set<string> }) {
+type FieldMiss = { labels: string[]; graphDifference: boolean };
+
+export function ScenarioPrompt({ input, misses }: { input: EvalInput; misses?: Map<string, FieldMiss> }) {
+  const [differences, setDifferences] = useState(false);
+  const fields = (input.rubric ?? []).flatMap(([field]) => field ?
+    [{ field, miss: misses?.get(field.split(" — ")[0]!) }] : []);
+  const changed = fields.filter(f => f.miss?.graphDifference);
+  const focused = differences && changed.length > 0;
   return <div className="ev-prompt">
     <p><strong>Synthetic exercise. </strong>{input.title}</p>
     {!!input.records?.length && <div className="ev-sources">Study context
@@ -51,8 +58,14 @@ export function ScenarioPrompt({ input, misses }: { input: EvalInput; misses?: S
     </div>}
     <details className="ev-fields">
       <summary>Requested calculations and choices</summary>
-      <ul>{input.rubric?.map(([field]) => <li key={field}>
-        {field && misses?.has(field.split(" — ")[0]!) && <strong className="ev-miss">Missed · </strong>}{field}
+      {fields.some(f => f.miss) && <p className="ev-field-note">Misses use the full rubric. Each flag names the tool sets that missed that field.</p>}
+      {changed.length > 0 && <label className="ev-field-focus">
+        <input type="checkbox" checked={focused} onChange={e => setDifferences(e.target.checked)} />
+        Only fields that changed with the skill ({changed.length})
+      </label>}
+      <ul>{(focused ? changed : fields).map(({ field, miss }) => <li key={field}>
+        {miss && <strong className="ev-miss">Missed · </strong>}{field}
+        {miss && <span className="ev-field-by">{miss.labels.join(", ")}</span>}
       </li>)}</ul>
     </details>
   </div>;
@@ -227,11 +240,28 @@ function ToolCells({ rows, evidence }: { rows?: Question["byModel"][number]; evi
 
 // Only the fixed criterion names are public. Relate the names in the outcome
 // table back to their full definitions in this run's version of the question.
-function missedFields(question: Question) {
-  const missed = new Set<string>();
-  for (const row of question.byModel.flat()) {
-    for (const group of row?.detail?.matchAll(/\(([a-zA-Z, ]+)\)/g) ?? []) {
-      for (const field of group[1]!.split(", ")) missed.add(field);
+function missedFields(question: Question, names: string[]) {
+  const missed = new Map<string, FieldMiss>();
+  for (const [model, rows] of question.byModel.entries()) {
+    const flags = rows.map((row, i) => {
+      // A missing or malformed answer has no comparable field-level grade.
+      if (!row || (row.state !== "pass" && row.state !== "miss") ||
+        row.detail === "Invocation failed" || row.detail === "Incomplete or malformed response") return;
+      const label = evidenceTools[i]![1];
+      const fields = new Set<string>();
+      for (const group of row.detail?.matchAll(/\(([a-zA-Z, ]+)\)/g) ?? []) {
+        for (const field of group[1]!.split(", ")) fields.add(field);
+      }
+      for (const field of fields) {
+        const info: FieldMiss = missed.get(field) ?? { labels: [], graphDifference: false };
+        info.labels.push(names.length === 1 ? label : names[model] + " · " + label);
+        missed.set(field, info);
+      }
+      return fields;
+    });
+    const [graph, skill] = flags.slice(3);
+    if (graph && skill) for (const [field, info] of missed) {
+      if (graph.has(field) !== skill.has(field)) info.graphDifference = true;
     }
   }
   return missed;
@@ -319,7 +349,7 @@ export function ScenarioTable({ models, inputs, params }: {
           <ChevronDown size={16} />
         </summary>
         <div className="ev-inset ev-scenario-content">
-          {core ? <p className="ev-core-topic">Checks cover figures, caveats, contradictions and allowed citations.</p> : q.input ? <ScenarioPrompt input={q.input} misses={missedFields(q)} /> : <p>This run has no published question for its input version.</p>}
+          {core ? <p className="ev-core-topic">Checks cover figures, caveats, contradictions and allowed citations.</p> : q.input ? <ScenarioPrompt key={models.map(m => m.run.key).join("/")} input={q.input} misses={missedFields(q, names)} /> : <p>This run has no published question for its input version.</p>}
           <table aria-label={"Outcomes for " + q.title}>
             <thead><tr><th scope="col">Tool set</th>{names.map(n => <th scope="col" key={n}>{n}</th>)}</tr></thead>
             <tbody>{tools.map(([arm, name], ix) =>

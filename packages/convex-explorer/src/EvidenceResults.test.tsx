@@ -391,3 +391,37 @@ describe("cross-set graph review", () => {
     expect(reviewPairs(group)).toBeUndefined();
   });
 });
+
+describe("field-level attribution", () => {
+  const item = { ...inputs[0]!, rubric: [["gap — Time gap"], ["limit — Evidence limit"], ["paper — Source"]] };
+  const report = (cases: EvalCase[]) => html(<ScenarioTable models={[{ run: capped, rows: cases }]}
+    inputs={[item]} params={params("case=one")} />);
+  const cases = evidenceTools.map(([arm], i): EvalCase => ({
+    id: item.id, group: item.group + " · " + arm, metrics: [], state: i === 2 ? "pass" : "miss", detail: [
+      "Numbers (gap) · Source (paper)", "Source (paper)", undefined, "Numbers (gap) · Evidence limit (limit)", "Evidence limit (limit)",
+    ][i],
+  }));
+
+  it("names every relevant tool and counts only differences between the two graph answers", () => {
+    const view = report([...cases].reverse());
+    expect(view).toContain("No tools, OnCo graph</span>");
+    expect(view).toContain("OnCo graph, Graph + skill</span>");
+    expect(view).toContain("No tools, Simple RAG</span>");
+    expect(view).toContain("Only fields that changed with the skill (1)");
+    expect(view).toContain("Misses use the full rubric");
+  });
+
+  it("cannot infer a graph difference from a missing, duplicate, malformed or interrupted answer", () => {
+    const missing = cases.slice(0, 4);
+    for (const partial of [missing, [...cases, cases[4]!],
+      ...["Invocation failed", "Incomplete or malformed response"].map(detail => [...missing, { ...cases[4]!, detail }])]) {
+      expect(report(partial)).not.toContain("ev-field-focus");
+    }
+  });
+
+  it("keeps agreement out of the difference filter even when other tool sets missed fields", () => {
+    expect(report(cases.map((r, i) => i === 4 ? { ...r, detail: cases[3]!.detail } : r))).not.toContain("ev-field-focus");
+    expect(report(cases.map((r, i) => i === 4 ? { ...r, detail: "Source (paper)" } : r)))
+      .toContain("Only fields that changed with the skill (3)");
+  });
+});

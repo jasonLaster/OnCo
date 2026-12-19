@@ -906,3 +906,9 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-skill-review li { display: block; }
   .ev-skill-review li span { display: block; padding-block: 0 12px; }
 }
+
+.ev-field-note, .ev-field-by { color: var(--muted); font-size: 13px; }
+.ev-field-by { display: block; margin-top: 2px; font-weight: 600; }
+.ev-field-focus { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-bottom: 10px;
+  padding: 8px 12px; border-radius: 8px; background: var(--ev-focus); font-size: 13px; cursor: pointer; }
+.ev-field-focus input { flex: none; margin: 0; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }

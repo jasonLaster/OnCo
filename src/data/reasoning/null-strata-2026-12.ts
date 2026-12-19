@@ -440,6 +440,30 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   // cll-treatment
   ["cll-alpine-pfs", "cll-alpine-pfs-hr-2024", [
     stratum("p84-al-intact", "Without del(17p) or TP53 mutation", { subgroup, analysis: postHoc }),
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory, timeOrigin }),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory, timeOrigin }),
+  ]],
+  ["cll-alpine-tp53", "cll-alpine-pfs-hr-tp53-2024", [
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory, timeOrigin }),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory, timeOrigin }),
+  ]],
+  ["p84-al-covid-hr", "p84-al-covid-hr", [
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }),
+  ]],
+  ["p91-zan-irc-hr", "p91-zan-irc-hr", [
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }),
+  ]],
+  ["p91-zan-investigator-hr", "p91-zan-investigator-hr", [
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }),
+  ]],
+  ["gist-ssg-rfs", "gist-ssg-rfs", [
+    stratum("p546-38862742-kit11-rfs-3y-vs-1y", "Ruptured GIST with KIT exon 11 deletion/indel mutation", { subgroup, analysis: postHoc }),
+  ]],
+  ["followup-gist-ssg-rfs", "gist-ssg-rfs", [
+    stratum("p546-38862742-kit11-rfs-3y-vs-1y", "Ruptured GIST with KIT exon 11 deletion/indel mutation", { subgroup, analysis: postHoc }),
   ]],
   ["cll-bruin-322-pfs", "cll-bruin-322-pfs-hr-2026", [
     stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", {}),

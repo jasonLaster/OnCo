@@ -1,0 +1,59 @@
+{
+  "pmid": "39353163",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Roxadustat": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "roxadustat",
+      "evidence": "In this open-label, noninferiority phase III study conducted at 44 sites in China, 159 participants age ≥18 years with CIA nonmyeloid malignancy and CIA were randomly assigned (1:1) to oral roxadustat or subcutaneous recombinant human erythropoietin-α (rHuEPO-α) three times a week for 12 weeks."
+    },
+    "Recombinant human erythropoietin alfa": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "rHuEPO-α",
+      "evidence": "In this open-label, noninferiority phase III study conducted at 44 sites in China, 159 participants age ≥18 years with CIA nonmyeloid malignancy and CIA were randomly assigned (1:1) to oral roxadustat or subcutaneous recombinant human erythropoietin-α (rHuEPO-α) three times a week for 12 weeks.",
+      "drugIds": [
+        "epoetin-alfa"
+      ]
+    }
+  },
+  "endpoints": {
+    "Change in haemoglobin concentration": {
+      "decision": "none",
+      "note": "No canonical endpoint captures this haemoglobin outcome."
+    },
+    "Haemoglobin increase of at least 10 g/L": {
+      "decision": "none",
+      "note": "No canonical endpoint captures this haemoglobin outcome."
+    },
+    "Red cell transfusion or haemoglobin below 60 g/L from weeks 5 to 13": {
+      "decision": "none",
+      "note": "No canonical endpoint captures this haemoglobin outcome."
+    },
+    "Chemotherapy dose reduction or hold due to anaemia": {
+      "decision": "none",
+      "note": "The combined outcome includes both reductions and temporary holds."
+    },
+    "Stopping study treatment for any reason": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Fifty-three (33.3%) patients discontinued from study treatment (roxadustat, n = 21; rHuEPO-α, n = 32)."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "TEAEs were experienced by 77 (95.1%) patients in the roxadustat group and 69 (93.2%) patients in the rHuEPO-α group (Table 3)."
+    },
+    "Fatal treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "A total of 11 deaths occurred during the study (nine in the roxadustat group and two in the rHuEPO-α group), with neoplasms being the most common cause of death (Data Supplement, Table S26). All fatal events were assessed as not related to the study drug by the investigators."
+    },
+    "Deep vein thrombosis or pulmonary embolism": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Three TEAEs of special interest were reported in two patients (2.5%) in the roxadustat group (pulmonary embolism, venous thrombosis limb) and one patient (1.4%) in the rHuEPO-α group (DVT; Data Supplement, Table S27)."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "pmid": "40921169",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Vaginal recurrence as first recurrence": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Recurrences were analysed according to first site of recurrence as well as by total number of recurrences for each type (vaginal, pelvic, or distant)."
+    },
+    "Pelvic recurrence as first recurrence": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Recurrences were analysed according to first site of recurrence as well as by total number of recurrences for each type (vaginal, pelvic, or distant)."
+    },
+    "Vaginal recurrence at any time": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Recurrences were analysed according to first site of recurrence as well as by total number of recurrences for each type (vaginal, pelvic, or distant)."
+    },
+    "Pelvic recurrence at any time": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Recurrences were analysed according to first site of recurrence as well as by total number of recurrences for each type (vaginal, pelvic, or distant)."
+    }
+  },
+  "groups": {
+    "Pelvic radiotherapy alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "radiotherapy alone",
+      "evidence": "Patients were randomly allocated (1:1) to adjuvant chemoradiotherapy or radiotherapy alone"
+    },
+    "Pelvic radiotherapy with cisplatin followed by carboplatin and paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chemoradiotherapy",
+      "evidence": "Patients were randomly allocated (1:1) to adjuvant chemoradiotherapy or radiotherapy alone",
+      "drugIds": [
+        "cisplatin",
+        "carboplatin",
+        "paclitaxel"
+      ]
+    }
+  }
+}

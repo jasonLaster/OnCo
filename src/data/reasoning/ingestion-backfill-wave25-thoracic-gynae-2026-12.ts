@@ -54,10 +54,9 @@ endometrial.cohorts.push(
   { id: "ft25-portec-iii", trial: "portec-3", containedIn: "ft25-portec-eligible", description: "FIGO stage III at entry." },
   { id: "ft25-portec-followup", trial: "portec-3", containedIn: "ft25-portec-eligible", description: "Women assessed for persistent sensory neuropathy three years after randomisation." },
 );
-portec("portec-os", os,
-  "At the first PORTEC-3 final analysis in high-risk endometrial cancer, adding chemotherapy to pelvic radiotherapy did not establish an overall survival advantage (adjusted hazard ratio 0.76).",
-  "Fewer patients died than expected, so the investigators based the timing of this analysis on elapsed time instead of the planned number of deaths.",
-  "randomized-comparison", { imprecise });
+// Pool 526 retains ft25-portec-os-claim with the ten-year estimate. Keep the earlier binding.
+// Recurrence-free survival in the update has a different event definition from failure-free survival.
+endometrial.bindings.push({ result: "ft25-portec-os", population: adjuvant, endpoint: os, ...portecArms });
 portec("portec-ffs", ffs,
   "In PORTEC-3, adding chemotherapy to radiotherapy improved failure-free survival in the adjusted analysis (hazard ratio 0.71).",
   "This counted relapse and deaths related to endometrial cancer or treatment. Death from another illness was a competing risk.",

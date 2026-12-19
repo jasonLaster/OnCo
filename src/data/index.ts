@@ -154,6 +154,7 @@ import { papersPool518, trialsPool518 } from "./papers-trials-pool518-2026-12-18
 import { papersPool520, trialsPool520 } from "./papers-trials-pool520-2026-12-18";
 import { papersPool524, trialsPool524 } from "./papers-trials-pool524-2026-12-18";
 import { papersPool523, trialsPool523 } from "./papers-trials-pool523-2026-12-18";
+import { papersPool526, trialsPool526 } from "./papers-trials-pool526-2026-12-18";
 import { papersPool522 } from "./papers-checkmate-649-2026-12-18";
 import { papersPool525, trialsPool525 } from "./papers-trials-pool525-2026-12-18";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
@@ -726,6 +727,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool518, ...papersPool518,
   ...trialsPool520, ...papersPool520,
   ...trialsPool523, ...papersPool523,
+  ...trialsPool526, ...papersPool526,
   ...papersPool522,
   ...trialsPool524, ...papersPool524,
   ...trialsPool525, ...papersPool525,

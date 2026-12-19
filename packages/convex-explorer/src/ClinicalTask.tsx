@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Copy, Link2 } from "lucide-react";
 import { type clinicalPrompt, clinicalSource } from "./clinicalPrompt";
-import { holdoutRun, type EvalInput, type Run } from "./evalData";
+import { holdoutRun, modelTitle, type EvalInput, type Run } from "./evalData";
 
 type Prompt = NonNullable<ReturnType<typeof clinicalPrompt>>;
 type Field = Prompt["actions"][number];
@@ -147,7 +147,7 @@ export function ChartTask({ input, url, run, grade, misses, sourceLink }: {
     </div>
     <p>{grade === "links" ? "Only the two evidence link checks count." : grade === "sources" ? "Only the listed study IDs count." : grade === "all" ?
       "All five checks and every listed ID must pass." : "All five checks must pass. Study IDs are scored separately."}{" "}
-      A separate Opus session reviews the prose without seeing the tool set. Only the question and chart go to the answering model as its task.</p>
+      A separate {run && modelTitle(run).startsWith("Neon") ? "Gemini Neon High" : "Opus"} session reviews the prose without seeing the tool set. Only the question and chart go to the answering model as its task.</p>
     <div className="ev-check-grid">
       <section><h4>Reasoning and limits</h4>{checks.map(row => field(row))}</section>
       <section><h4>Reference IDs</h4>{sources.map((row, i) => field(row, input.records?.[i]))}</section>

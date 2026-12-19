@@ -3,6 +3,7 @@ import type { Task, Category } from "./tasks";
 import { clinicalCase, type Decision } from "./decisions";
 import { arms } from "./mcp-server";
 import { conditions, type Condition } from "./conditions";
+import { isAgyModel, modelLabel } from "./models";
 
 // Verify cited PMIDs and NCTs against either the task allowlist or the full verified corpus registry
 // (so citing a real related trial NCT like NCT04622319 or NCT01808573 passes, while fabricated IDs fail).
@@ -87,13 +88,13 @@ export function report(results: Result[], model: string, lookups?: number) {
   const md = (rows: (string | number)[][]) => [rows[0], rows[0].map(() => "---"), ...rows.slice(1)]
     .map(cells => "| " + cells.join(" | ") + " |").join("\n");
   return [
-    "# OnCo agent ablation · Claude " + model,
+    "# OnCo agent ablation · " + (isAgyModel(model) ? modelLabel(model) : "Claude " + model),
     "Overall passes / tasks. Deltas show net additional passes / paired tasks. Errors count as failures. A dash means no paired observations.",
     md([header, row("All", summary), ...summary.categories.map(s => row(s.category, s))]),
     "## Checks passed",
     md([["Arm", "Tasks", ...checks, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
       [t.arm, t.total, ...checks.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
-    charts ? "Synthetic charts. A separate blinded Opus session assesses four reasoning checks and one limit. Overall also requires reference IDs. Scores are exploratory and require review."
+    charts ? "Synthetic charts. A separate blinded " + (isAgyModel(model) ? "Gemini Neon High" : "Opus") + " session assesses four reasoning checks and one limit. Overall also requires reference IDs. Scores are exploratory and require review."
       : clinical ? "Clinical judgment. Four independent actions, one evidence limit and named sources. Overall requires all checks. Explanations require human review."
       : results.some(r => r.category === "Margin plan" || r.category === "Adjuvant plan" ||
       r.category === "Margin transfer" || r.category === "Adjuvant transfer" ||

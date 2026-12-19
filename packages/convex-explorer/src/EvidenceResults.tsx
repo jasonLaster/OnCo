@@ -188,7 +188,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       {charts ? <p className="ev-caption">
         {grade === "links" ? criteria.links : grade === "sources" ? "Passing requires all listed study IDs." : grade === "all" ? "Passing requires all five checks and every listed study ID." : "Passing requires all four reasoning checks and one evidence limit."}{" "}
         {complex && "Two of the five checks test whether the answer connects studies and explains what the connection changes. "}
-        A separate Opus session grades each written answer without the tool history. IDs measure citation coverage only.
+        A separate {modelTitle(run).startsWith("Neon") ? "Gemini Neon High" : "Opus"} session grades each written answer without the tool history. IDs measure citation coverage only.
         These exploratory scores need human review.</p> :
       clinical ? <p className="ev-caption">{grade === "answer" ? "Passes require all four actions and the evidence limit." : criteria[grade]}{" "}
         {set === "pathways" ? "Each action must include every viable option and exclude every unsupported one. Assess protocol fit regardless of recruitment status." :

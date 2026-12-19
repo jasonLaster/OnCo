@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
+import type { Paper } from "@/lib/schema";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
 import { unsourcedClaimNumbers } from "../../../scripts/reasoning/gate-diagnostics";
@@ -1058,11 +1059,10 @@ describe("statement completeness, sample-size and design ratchets", () => {
     }
   }
   const trialNamesArr = [...trialNames];
-  const paperByPmid = new Map<string, { trials?: readonly string[]; authors?: string }>();
+  const paperByPmid = new Map<string, Paper>();
   for (const p of corpus.kind("paper")) {
-    const rec = p as { pmid?: string; pubmedIndex?: { pmid?: string }; trials?: readonly string[]; authors?: string };
-    const pmid = rec.pmid ?? rec.pubmedIndex?.pmid;
-    if (pmid) paperByPmid.set(String(pmid), rec);
+    const pmid = p.pmid ?? p.pubmedIndex?.pmid;
+    if (pmid) paperByPmid.set(pmid, p);
   }
 
   const STUDY_ACRONYM_RE = /\b(?:[A-Z]{2,}[A-Za-z]*[-– ]?\d+[A-Za-z0-9-]*|[A-Z][a-z]+[A-Z][A-Za-z0-9-]*|[A-Z]{4,}(?:-[A-Z0-9]+)?|EORTC|RTOG|SWOG|ECOG|CALGB|NSABP|ACOSOG|NRG|GOG|ENGOT|JCOG|COG|IFM|BFM|EBCTCG|ACCENT|SEER|NCDB|NICE|ESMO|ASCO|NCCN|FDA|EMA|WHO|IARC|USPSTF|Cochrane|CIBMTR|EBMT)\b/g;
@@ -1169,6 +1169,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
     }
 
     const full = { total: 0, withN: 0, withClock: 0 };
+    const primary = { total: 0, withClock: 0 };
+    const secondary = { total: 0, withClock: 0, roles: new Set<Paper["studyRole"]>() };
     const abstract = { withN: 0, withClock: 0 };
     const unquotedClocks: string[] = [];
     let withBoth = 0;
@@ -1188,7 +1190,16 @@ describe("statement completeness, sample-size and design ratchets", () => {
         || (r.kind === "relative-effect" && r.measure === "hazard-ratio");
       if (!isTte) continue;
       const group = isAbstract ? abstract : full;
-      if (!isAbstract) full.total++;
+      if (!isAbstract) {
+        full.total++;
+        // Only an explicit publication role earns the count floor. Updates, pooled
+        // reports and missing roles keep the primary ratio, even for post hoc endpoints.
+        const role = paperByPmid.get(pmid)?.studyRole;
+        const clocks = role === "secondary-analysis" || role === "biomarker-substudy" ? secondary : primary;
+        if (clocks === secondary) secondary.roles.add(role);
+        clocks.total++;
+        if (hasClock) clocks.withClock++;
+      }
       const hasN = ("nAnalysed" in r && typeof r.nAnalysed === "number")
         || ("groups" in r && Array.isArray(r.groups) && r.groups.some(gr => ("n" in gr && typeof gr.n === "number") || ("denominator" in gr && typeof gr.denominator === "number")));
       const hasEvents = "nEvents" in r && typeof r.nEvents === "number";
@@ -1204,7 +1215,16 @@ describe("statement completeness, sample-size and design ratchets", () => {
     expect(withEvents).toBeGreaterThanOrEqual(361);
 
     expect(full.withN / full.total, `full-text n: ${full.withN}/${full.total}`).toBeGreaterThanOrEqual(1665 / 10730);
-    expect(full.withClock / full.total, `full-text timeOrigin: ${full.withClock}/${full.total}`).toBeGreaterThanOrEqual(8015 / 10730);
+
+    // Owner decision, 18 Dec 2026: “Split the measure”. Secondary, biomarker and
+    // quality-of-life reports often omit the time origin. Adding them diluted the
+    // ratio pinned on primary reports (8015/10730). Ratchet their clock count only.
+    const coverage = `full-text timeOrigin by studyRole: primary/default ${primary.withClock}/${primary.total}, secondary ${secondary.withClock}/${secondary.total}`;
+    // Guard both the roles admitted to the count floor and the size of the ratio denominator.
+    expect(secondary.roles, coverage).toEqual(new Set(["secondary-analysis", "biomarker-substudy"]));
+    expect(primary.total, coverage).toBeGreaterThanOrEqual(11901);
+    expect(primary.withClock / primary.total, coverage).toBeGreaterThanOrEqual(9148 / 11901);
+    expect(secondary.withClock, coverage).toBeGreaterThanOrEqual(1065);
 
     // Abstract-only completeness is bounded by what each abstract prints. Ratchet counts
     // only (7f9681276, 207 TTE rows), raising them as pools land. abstract-source.ts

@@ -553,6 +553,7 @@ export const chinaTrials: TrialInput[] = [
     result: "PFS 19.3 vs 9.9 months, HR 0.46.",
     outcomes: [{ endpoint: "Progression-free survival", primary: true, unit: "months", arms: [{ name: "Aumolertinib", n: 214, value: 19.3 }, { name: "Gefitinib", n: 215, value: 9.9 }], hr: 0.46, source: "https://doi.org/10.1200/JCO.21.02641" }],
     drugs: ["aumolertinib", "gefitinib"], cancers: ["nsclc"], targets: ["egfr"], technologies: ["kinase-inhibitors"], companies: ["hansoh-pharma"], related: ["furlong"],
+    keyPapers: ["paper-aeneas-j-clin-oncol-2022", "paper-lu-aeneas-cns-cancer-commun-2024"],
     links: [ct("NCT03849768"), doi("J Clin Oncol 2022", "10.1200/JCO.21.02641"), { label: "Hansoh 2021 annual results: first-line approval in December 2021", url: "https://www.hspharm.com/upload/file/2022/03/29/70a9ea1c13664e8990c35c0c0800bd87.pdf" }], tags: ["china"] }),
   t({ id: "alter-0303", name: "ALTER 0303", nct: "NCT02388919", phase: "2/3", status: "positive", yearReported: 2018, sponsor: "Chia Tai Tianqing (Sino Biopharm)", enrolled: 439,
     setting: "Advanced NSCLC after at least two lines of therapy, China: anlotinib vs placebo",

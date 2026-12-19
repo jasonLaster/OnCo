@@ -55,7 +55,7 @@ const spike: Spike = {
     { id: high, keyPapers: [review.id] },
     { id: infant, trials: ["anbl00p2"] }, { id: local, trials: ["p9641"] },
     { id: intermediate, trials: ["anbl0531"] }, { id: antibody, trials: ["anbl0032"] },
-    { id: "nmtrc003", keyPapers: [review.id] }, { id: "eflornithine", keyPapers: [review.id] },
+    { id: "nmtrc003", keyPapers: [review.id, "paper-oesterheld-eflornithine-neuroblastoma-jco-2024"] }, { id: "eflornithine", keyPapers: [review.id, "paper-oesterheld-eflornithine-neuroblastoma-jco-2024"] },
   ],
 };
 export default spike;

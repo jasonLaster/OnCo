@@ -43,7 +43,7 @@ export default {
     { id: "swog-s1826", keyPapers: ["paper-swog-s1826-nivolumab-avd-nejm-2024"] },
     { id: "hd18", keyPapers: ["paper-hd18-hd21-deauville-pet-2026"] },
     { id: "hd21", keyPapers: ["paper-hd18-hd21-deauville-pet-2026", "paper-ghsg-hd21-brecadd-vs-ebeacopp-advanced-hodgkin-lancet-2024"] },
-    { id: "rathl", keyPapers: ["paper-rathl-interim-pet-adapted-abvd-advanced-hodgkin-nejm-2016"] },
+    { id: "rathl", keyPapers: ["paper-rathl-interim-pet-adapted-abvd-advanced-hodgkin-nejm-2016", "paper-luminari-rathl-long-term-followup-jco-2024"] },
     { id: "keynote-204", keyPapers: ["paper-keynote-204-pembrolizumab-vs-brentuximab-rr-hodgkin-lancet-oncol-2021"] },
   ],
 } satisfies Spike;

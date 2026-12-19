@@ -117,7 +117,7 @@ export const trialKeyPapersWave1: Record<string, string[]> = {
   "keynote-671": ["paper-keynote-671-n-engl-j-med-2023","paper-keynote-671-ann-oncol-2026-update"],
   "keynote-716": ["paper-keynote-716-lancet-2022","paper-keynote-716-lancet-oncol-2022-update"],
   "keynote-966": ["paper-keynote-966-lancet-2023"],
-  "kristine": ["paper-kristine-lancet-oncol-2018"],
+  "kristine": ["paper-kristine-lancet-oncol-2018","paper-kristine-biomarkers-bcr-2023"],
   "latitude": ["paper-latitude-nejm-2017","paper-latitude-lancet-oncol-2019-update","paper-koroki-latitude-subsequent-target-oncol-2023"],
   "choice-01": ["paper-wang-choice-01-jco-2023"],
   "castor": ["paper-sonneveld-castor-os-jco-2023"],

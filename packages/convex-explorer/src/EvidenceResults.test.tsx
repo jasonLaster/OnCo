@@ -4,6 +4,7 @@ import { AgentScores, EvalTabs, HistoryScore, runUrl } from "./Evals";
 import { ModelSets, ScenarioTable, allIdsInReads, groupDecisions } from "./DecisionResults";
 import { briefRepeats, repeatedOutcomes } from "./BriefRepeats";
 import { evidenceBreakdown } from "./EvidenceResults";
+import { reviewPairs, skillSources } from "./SkillReview";
 import {
   briefTopics, compatibleRuns, evidenceOpus, evidenceTools, modelSuite, opusRun, researchTopics, sample,
   type EvalCase, type EvalInput, type Metric, type Run,
@@ -345,4 +346,48 @@ it("marks the original allocation ambiguity using that run’s rubric", () => {
     inputs={[{ id, group, title: "Slots", rubric: [["lower — Lowest expected total net points with " + label + " (at least 3 decimals)"]] }]} />);
   expect(render("that split")).toContain("Ambiguous split");
   expect(render("the maximin split from robust")).not.toContain("Ambiguous split");
+});
+
+describe("cross-set graph review", () => {
+  function attempts() {
+    return skillSources.map(({ receipt: key, commit, set }, i) => {
+      const n = [6, 8, 10][i]!;
+      const mode = ["Combined decisions", "New studies · sample", "Decision briefs · sample"][i]!;
+      const tools = i ? evidenceTools.slice(3) : evidenceTools;
+      const run = make(n, mode, { key, commit, cases: n * tools.length });
+      const cases = Array.from({ length: n }, (_, j) => tools.map(([arm]): EvalCase => ({
+        id: set + j, group: "Topic · " + arm, title: "Question " + j,
+        state: j === (arm === "guided-graph" ? 1 : 0) ? "miss" : "pass", metrics: [],
+      }))).flat();
+      return { run, rows: cases };
+    });
+  }
+
+  it("counts each question once and links changes to the exact original question", () => {
+    const data = reviewPairs(attempts())!;
+    expect(data.total).toEqual({ graph: 21, skill: 21, gained: 3, lost: 3, total: 24 });
+    expect(data.changes).toHaveLength(6);
+    expect(data.changes[3]?.url).toBe("/evals?suite=agent-ablation&set=transfer&run=" + skillSources[1].receipt + "&case=transfer1");
+  });
+
+  it("requires all three pinned runs with clean, consistent scores", () => {
+    expect(reviewPairs(attempts().slice(1))).toBeUndefined();
+    for (const patch of [{ key: "newer" }, { commit: "other" }, { variant: "Opus" }, { dirty: true },
+      { status: "running" }, { exit: 1 }, { exclusion: { at: "", reason: "test" } }, { metrics: [] }]) {
+      const group = attempts();
+      Object.assign(group[1]!.run, patch);
+      expect(reviewPairs(group)).toBeUndefined();
+    }
+  });
+
+  it("rejects incomplete pairs, failed calls, duplicate IDs, overlapping sets or changed grades", () => {
+    for (const patch of [{ group: "Topic · guided-graph" }, { detail: "Invocation failed" }, { state: "pass" }, { state: "gap" }]) {
+      const group = attempts();
+      Object.assign(group[2]!.rows[0]!, patch);
+      expect(reviewPairs(group)).toBeUndefined();
+    }
+    const group = attempts();
+    for (const row of group[1]!.rows.slice(0, 2)) row.id = group[0]!.rows[0]!.id;
+    expect(reviewPairs(group)).toBeUndefined();
+  });
 });

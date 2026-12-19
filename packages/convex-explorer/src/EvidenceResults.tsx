@@ -1,3 +1,4 @@
+import { SkillReview, skillSources } from "./SkillReview";
 import { BriefRepeats } from "./BriefRepeats";
 import { allIdsInReads, groupDecisions, measured } from "./DecisionResults";
 import { repeatSize, evidenceGrade, hasSensitivity, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
@@ -155,6 +156,8 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
           "This earlier version excludes the changed-assumption questions."}</p>}
       {set === "transfer" && <p className="ev-caption">These eight questions draw on 18 publications absent from the earlier answer keys.
         Only the two graph conditions have access to recorded source conflicts.</p>}
+      {run.key === skillSources[0].receipt && !grade && !params.has("topic") && !params.has("case") && !params.has("outcome") &&
+        <SkillReview run={run} rows={rows} open={params.get("review") === "skill"} />}
       {graph?.traced !== undefined && skill?.traced !== undefined && <details className="ev-criteria ev-trace">
         <summary>Passed with all source IDs in reads
           <span>Graph {graph.traced}/{graph.score.total} · With skill {skill.traced}/{skill.score.total}</span>

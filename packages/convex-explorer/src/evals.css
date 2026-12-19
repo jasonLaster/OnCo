@@ -893,3 +893,16 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 }
 .ev-correction { margin: 0 0 14px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--ev-soft); line-height: 1.6; font-size: 14px; }
 .ev-correction a { text-decoration: underline; text-underline-offset: 3px; }
+
+.ev-skill-review { scroll-margin-top: 84px; }
+.ev-skill-review ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.ev-skill-review li { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0 18px; align-items: center; border-top: var(--ev-rule); }
+.ev-skill-review :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+.ev-skill-review a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; display: flex; align-items: center; min-height: 44px; padding: 6px 0; }
+.ev-skill-review li span { color: var(--muted); padding-block: 6px; }
+.ev-skill-review strong { color: var(--ink); }
+.ev-skill-review tbody tr:last-child td { font-weight: 700; }
+@media (max-width: 640px) {
+  .ev-skill-review li { display: block; }
+  .ev-skill-review li span { display: block; padding-block: 0 12px; }
+}

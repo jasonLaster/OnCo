@@ -69,6 +69,98 @@ the changed choices separately from full passes. Never combine repetitions acros
 versions or attribute changes between question versions to the skill. These exercises
 reuse the earlier cases and are a diagnostic for robustness to changed assumptions.
 
+## Revised questions on Opus 5.5
+
+The three attempts used `e1ee38178`. A pass requires every number, explicit unknown,
+choice, evidence limit and source in the requested role. A single wrong intermediate
+quantity can affect several outputs.
+
+| Archived run | No tools | Paper RAG | Entities | Graph | With skill | Gained / lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Attempt 1](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=64a45b651409f8dcc6c0a5bafeb807f4002accb62bf0e93ba2a4ad0df0797b96) | 0/6 | 3/6 | 5/6 | 4/6 | 6/6 | 2 / 0 |
+| [Attempt 2](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=95c205b91c60618686b14c88882a786652ae7df62fbf488914a32b1aa1a9b1bc) | — | — | — | 4/6 | 6/6 | 2 / 0 |
+| [Attempt 3](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=31a5805779dcf8cda0051c5eefe9c41f689a8224eb82dd2239d60cec9857d345) | — | — | — | 6/6 | 5/6 | 0 / 1 |
+
+The graph passed 14/18 and the guided graph passed 17/18. Three questions passed every
+time with the graph and five with guidance. **The five disagreements were numerical.**
+Both conditions passed 18/18 on decisions and evidence limits, including 18/18 on the
+[changed assumptions](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&grade=sensitivity).
+Even paper RAG and entities got all six changed choices right on the first attempt.
+This version still has a ceiling on decisions. The result cannot show better judgment.
+
+| Check across all three attempts | Graph | With skill |
+| --- | ---: | ---: |
+| Correct numeric fields | 116/135 | 129/135 |
+| Correct explicit unknowns | 18/18 | 18/18 |
+| Correct source roles | 51/51 | 51/51 |
+| Passed with all expected study IDs in reads beyond search | 12/18 | 15/18 |
+| Answers with a successful graph-specific read | 9/18 | 10/18 |
+| Calls to any tool | 135 | 133 |
+
+A returned cross-reference counts toward ID coverage. It cannot establish that the model
+checked the source. Each condition passed at least once with a requested ID missing from
+those reads. Tool use does not affect the grade.
+
+### Why the answers differed
+
+- **Timing.** The first [review calculation](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=64a45b651409f8dcc6c0a5bafeb807f4002accb62bf0e93ba2a4ad0df0797b96&case=plan-review) without guidance
+  returned 94.2529% instead of 94.10% for the model's tumor probability among people
+  delayed by surgery. The action, even under the substituted assumption, was correct.
+- **Access.** In [attempt two](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=95c205b91c60618686b14c88882a786652ae7df62fbf488914a32b1aa1a9b1bc&case=plan-entry) without guidance and
+  [attempt three](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=31a5805779dcf8cda0051c5eefe9c41f689a8224eb82dd2239d60cec9857d345&case=plan-entry) with it, the mean trial entrant
+  score was 77.141 instead of 77.143. Each response missed six numerical fields, including
+  a break-even overlap of 16.91% instead of 16.98%. The choice stayed the same. The
+  precision rule magnifies small discrepancies here.
+- **Eligibility.** The first two unguided answers to the [two-wave slot question](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=64a45b651409f8dcc6c0a5bafeb807f4002accb62bf0e93ba2a4ad0df0797b96&case=plan-slot)
+  gave the same six incorrect values. The [c-TRAK TN abstract](https://pubmed.ncbi.nlm.nih.gov/36423745/)
+  reports detection in 44/161 and metastases in 23/32 intervention-assigned positives.
+  The synthetic early application probability is `44/161 × 9/32`. Only the `117/161`
+  first-wave negatives may return. A positive who cannot apply early is still positive.
+  With a 15% late application chance, holding the slot scores
+  `10 × (1 − (1 − 0.15 × 117/161)⁸) = 6.028`. Letting every early nonapplicant
+  return gives 6.965 and reproduces all six errors. That is a numerical reconstruction.
+  The outputs cannot establish which intermediate steps the model used.
+
+## One graph skill across three sets
+
+[Review the seven disagreements in Explorer](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=64a45b651409f8dcc6c0a5bafeb807f4002accb62bf0e93ba2a4ad0df0797b96&review=skill)
+
+This retrospective takes the first complete graph pair on the **current wording** of each
+question with this skill. It includes the first revised run above, the earlier
+[new studies check](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=aa75333f45e4b3166ef9b1657bf5282605a485272f043f339677bb7a65f83e4a) and the
+[decision briefs check](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=47785d2f93ee4b493a96dcc5e582308f317082b0d0e638d9535bdf541cf32524). It contains no additional attempts.
+All 48 responses identify `claude-opus-5-5`. For each arm the system prompt hash matched
+on all 24 questions. The two commits, `fe9d9ee7a` and `e1ee38178`, have identical
+`src` trees, MCP tools and skill text. The archived questions and grades were checked
+against the revised code. The three sets share studies and include previously seen tasks.
+This comparison was chosen after seeing results. It is descriptive.
+
+| First pair on each question | Graph | With skill | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Combined decisions | 4/6 | 6/6 | 2 | 0 |
+| New studies | 8/8 | 6/8 | 0 | 2 |
+| Decision briefs | 8/10 | 9/10 | 2 | 1 |
+| All three | 20/24 | 21/24 | 4 | 3 |
+
+The guided answers used 185 calls versus 173 and included graph-specific reads on 16
+questions versus 10. Passes with all requested IDs in reads were 20 versus 19. More
+graph use did not produce a consistent win. The first two gains are the timing and
+eligibility cases above. The five other disagreements were as follows.
+
+| Question | Result with guidance | What differed |
+| --- | --- | --- |
+| [Population mix](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=aa75333f45e4b3166ef9b1657bf5282605a485272f043f339677bb7a65f83e4a&case=transfer-selection) | Lost | Using the [reported rounded response rate](https://pubmed.ncbi.nlm.nih.gov/41604601/) gives 46.275%. The requested count fractions give 46.25%. The net and break-even values changed too. |
+| [Treatment order](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=aa75333f45e4b3166ef9b1657bf5282605a485272f043f339677bb7a65f83e4a&case=transfer-sequence) | Lost | The answer selected a combined median for a score that tests sensitivity to the order of two nonrandomized treatments. |
+| [Comparator](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=47785d2f93ee4b493a96dcc5e582308f317082b0d0e638d9535bdf541cf32524&case=brief-comparators) | Gained | The unguided response left the robotic series identifier unknown. |
+| [Three-drug ranking](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=47785d2f93ee4b493a96dcc5e582308f317082b0d0e638d9535bdf541cf32524&case=brief-ranking) | Gained | The estimated transfer weight for a tie changed from 37.24% to the keyed 36.84%. |
+| [Screening offer](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=47785d2f93ee4b493a96dcc5e582308f317082b0d0e638d9535bdf541cf32524&case=brief-offer) | Lost | The guided answer left both hypothetical scores unknown but gave the offer score in its explanation. Only the real trial mix was unknown in that comparison. |
+
+The most useful next questions should require a decision to **reverse** after correcting a
+denominator, resolving a reporting conflict or moving to a different population. Include
+matched cases where the same change should leave the decision alone. Reserve new source
+families before refining the instructions again. Judge the action and its evidence separately
+from arithmetic precision.
+
 ## Original version on Opus 5.5
 
 All three runs used `77188054f`. The last column counts paired answers the

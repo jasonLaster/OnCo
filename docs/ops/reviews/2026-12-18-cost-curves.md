@@ -790,3 +790,36 @@ Pools 535 and 537 to 541 have assign, run and merge events on `main`. The Wave 9
 no P1 faults. It moved 21 claims from effect to rate and corrected one printed figure. Edition 28 is live on hosted
 Convex with those corrections. The live Explorer still serves build `0296df2cd`. `main`, `fork/main` and the PR 571
 branch are all at `b2368ea94`. Estimated Modal spend for 19 December is $0.93 by 1 AM PT, against an $8 hold.
+
+## Delta, 19 December 2:05 AM PT
+
+The last full hour is 1 AM to 2 AM PT. Eight of nine hourly curves are within margin of the active-hour median for the
+previous 24 hours. Tokens per verified result is regressed for the third hour.
+
+| Curve | 12 AM PT | 1 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.93 | 1.33 | 0.89 | ok, rates fell |
+| Modal $ per job | 0.0070 | 0.0064 | 0.0090 | ok |
+| Failed jobs $ | 0.03 | 0.07 | 0.09 | ok |
+| Failed share of Modal $ | 3.3% | 5.6% | 10.1% | ok |
+| CPU used of requested | 93% | 91% | 93% | ok |
+| Jobs over memory request | 7.6% | 4.8% | 18.3% | ok |
+| Mean job wall seconds | 70 | 63 | 84 | ok |
+| Tokens per verified result | 190,328 | 204,368 | 92,802 | regressed, three hours |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Biggest opportunity: context size in Neon pools.** Every pool that finished this hour ran on Neon in one turn. Over
+pools 537, 539 and 543 to 549, the median input is 5.10M tokens per paper. The early-split test has started with pools
+552 to 554, and 555 will follow. It is adopted only if the median is 3.5M or less and the other three conditions hold.
+Pool 549 used 3.52M without a split, so one low pool proves nothing.
+
+**A caveat can carry an unsourced figure past the pool gates.** Pool 542 passed the pre-check with zeros and put six
+such caveats on `main`. Pool 540 had two, which the Wave 90k audit fixed. The pre-check reads claim statements and never
+reads caveats. The audit's own check does read them. A run on `main` at `eaaee6c23` took 44 seconds, cost $0.003 and
+still found six, so pools 547 to 549 added none. The Ingestion Queue Manager has been asked to add it to each pool's
+final gates (`fb-4bc611e6d89600cae76fbe1a`). The Wave 90l audit covers the six.
+
+Pools 541 to 549 all passed their first full gate batch. Pools 542 to 549 have assign, run and merge events on `main`.
+Edition 29 is live. All five AI search questions came back from the model with no fallback. The live Explorer build
+`0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch
+are all at `eaaee6c23`. Estimated Modal spend for 19 December is about $2.26 by 2 AM PT, against an $8 hold.

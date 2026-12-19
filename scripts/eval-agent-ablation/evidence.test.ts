@@ -112,7 +112,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment].map(t => t.id)).size).toBe(104);
+  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment].map(t => t.id)).size).toBe(108);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -485,7 +485,7 @@ test("confirmation, a free control mix and two feasible late application laws", 
 test("clinical judgment separates action changes, limits and source retrieval", () => {
   expect(selectTasks("judgment")).toBe(judgment);
   expect(available("judgment")).toBe(conditions);
-  expect(settings(byId.get("agent-ablation")!, ["--set=judgment"])).toEqual({ mode: "Clinical judgment", variant: "Opus" });
+  expect(settings(byId.get("agent-ablation")!, ["--set=judgment"])).toEqual({ mode: "Clinical judgment · 14 cases", variant: "Opus" });
   const rows = judgment.map(t => {
     expect(t.figures).toEqual({});
     expect(t.unknowns).toBeUndefined();
@@ -503,7 +503,7 @@ test("clinical judgment separates action changes, limits and source retrieval", 
   });
   const scored = project("agent-ablation", { set: "judgment", results: rows, summary: summarizeRun(rows) });
   expect(scored.metrics.some(m => m.name.includes("Arithmetic"))).toBe(false);
-  expect(scored.cases).toHaveLength(10);
+  expect(scored.cases).toHaveLength(14);
   for (const item of scored.cases) {
     expect(item.metrics).toContainEqual(expect.objectContaining({ name: "Clinical actions", value: 3, total: 4 }));
     expect(item.metrics?.some(m => m.name === "Numbers")).toBe(false);
@@ -514,7 +514,11 @@ test("the named evidence changes what can advance even with the same drug or ope
   const actions = (id: string) => Object.values(judgment.find(t => t.id === id)!.decisions).map(x => x.value);
   expect(actions("local-discordance")).toEqual(["await_pathology", "exclude_retention", "retain_option", "exclude_retention"]);
   expect(actions("local-fields")).toEqual(["whole_breast_only", "outside_trial", "omit_all_RT", "outside_trial"]);
-  expect(actions("local-edge")).toEqual(["review_close_margin", "meets_standard", "review_close_margin", "positive_margin_review"]);
+  expect(actions("local-consent")).toEqual(["nipple_sparing_no_RT", "lumpectomy_WBI", "mastectomy_remove_nipple_no_RT", "reopen_consent"]);
+  expect(actions("adjuvant-contingency")).toEqual(["ASPRIA", "olaparib", "ASCENT_05", "capecitabine"]);
+  expect(actions("local-pivot")).toEqual(["either_report", "nipple_sparing_mastectomy", "nipple_only", "map_only"]);
+  expect(actions("adjuvant-pivot")).toEqual(["both_can_matter", "germline_only", "blood_only", "neither_changes_first_choice"]);
+  expect(actions("local-edge")).toEqual(["review_close_margin", "meets_applicable_standard", "review_close_margin", "positive_margin_review"]);
   expect(actions("adjuvant-order")).toEqual(["finish_local_then_reassess", "wait_for_interval", "outside_sequence", "discuss_entry_now"]);
   expect(actions("adjuvant-lung")).toEqual(["repeat_blood", "advance_screen", "clarify_lung_history", "stop_screen"]);
   expect(actions("adjuvant-forks")).toEqual(["both_trials", "ASCENT_05_only", "ASPRIA_only", "neither_trial"]);

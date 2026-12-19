@@ -2,11 +2,15 @@
 
 Run `bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment`. For a paired repeat append `--arms full-graph,guided-graph`. Use the same clean revision and input version. See [eval receipts](ARCHIVE.md). The older [combined decisions](PLANS.md) remain separate.
 
-These ten synthetic tumor boards test a narrow question. Given a stated evidence standard, which paths remain open for discussion, which are outside that evidence and what missing information would resolve the choice? No probabilities, dates or utilities need to be calculated. The cases do not prescribe care, establish trial availability or cover every eligibility criterion. A failure to match a study does not prohibit a treatment.
+These fourteen synthetic tumor boards test a narrow question. Given a stated evidence standard, which paths remain open for discussion, which are outside that evidence and what missing information would resolve the choice? No probabilities, dates or utilities need to be calculated. The cases do not prescribe care, establish trial availability or cover every eligibility criterion. A failure to match a study does not prohibit a treatment.
 
 ## Scoring before running
 
 The primary comparison counts complete **clinical actions** per case. All four independent decisions must match in one well-formed response. Each row starts from the original vignette. An unchanged decision can be correct. Count individual actions as a secondary diagnostic, clustered within the case. The separate **answer** check adds an evidence limitation. The **full rubric** also requires each source identifier in the correct role. A model can pass the clinical choices with no citations. Explanations are required but their quality needs human review. Errors count as failures. Inspect discordant actions before interpreting differences. The cases are authored, open, small and reused across conditions. Repeats measure variability on these same cases.
+
+## Revision history
+
+The ten-case pilot showed a wording problem. A clinician could accept a close anterior margin excised to skin while still recognizing that it falls short of the width standard. The revised item asks for classification before deciding whether to reoperate. The pilot keeps its original grade. Two additional cases combine preferences with multiple independent sources to choose a surgical or systemic fallback. Two others test whether a pending result could change the highest-ranked remaining option. Their preference order is stipulated. A preference or a feasibility constraint can remove the value of further information for this particular choice. The reports could still be useful for other reasons.
 
 ## Evidence snapshot
 

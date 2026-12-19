@@ -92,9 +92,12 @@ const trials = [
   trial("eortc-30962", "EORTC 30962", "NCT00002990", "European Organisation for Research and Treatment of Cancer", undefined, bcg,
     "paper-eortc-30962-maintenance-2013", "BCG dose and duration for intermediate-risk and high-risk papillary bladder cancer",
     "The study compared full and reduced doses and shorter and longer maintenance. The recurrence benefit of longer maintenance appeared in high-risk disease at full dose."),
-  trial("nadofaragene-cs-003", "Nadofaragene firadenovec CS-003", "NCT02773849", "Ferring Pharmaceuticals", 157, "nadofaragene-firadenovec",
-    "paper-nadofaragene-firadenovec-lancet-oncol-2021", "gene therapy for high-grade BCG-unresponsive bladder cancer",
-    "The trial measured complete response in the group with carcinoma in situ. All participants received the gene therapy."),
+  {
+    ...trial("nadofaragene-cs-003", "Nadofaragene firadenovec CS-003", "NCT02773849", "Ferring Pharmaceuticals", 157, "nadofaragene-firadenovec",
+      "paper-nadofaragene-firadenovec-lancet-oncol-2021", "gene therapy for high-grade BCG-unresponsive bladder cancer",
+      "The trial measured complete response in the group with carcinoma in situ. All participants received the gene therapy."),
+    keyPapers: ["paper-nadofaragene-firadenovec-lancet-oncol-2021", "paper-nadofaragene-cs003-5yr-jurol-2024"],
+  },
 ];
 
 const spike: Spike = {

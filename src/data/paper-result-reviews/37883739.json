@@ -1,0 +1,41 @@
+{
+  "pmid": "37883739",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "Continue ABVD": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ABVD",
+      "drugIds": ["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"],
+      "evidence": "Patients with negative scans were randomly assigned to ABVD or AVD, omitting bleomycin, for four further cycles."
+    },
+    "Omit bleomycin and continue AVD": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "AVD",
+      "drugIds": ["doxorubicin", "vinblastine", "dacarbazine"],
+      "evidence": "Patients with negative scans were randomly assigned to ABVD or AVD, omitting bleomycin, for four further cycles."
+    }
+  },
+  "endpoints": {
+    "Hodgkin lymphoma-related death (disease or treatment-related)": {
+      "decision": "none",
+      "note": "Combines deaths from Hodgkin lymphoma progression and treatment-related deaths, so it is broader than cancer-mortality alone."
+    },
+    "Second malignancy cumulative incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "All SMs diagnosed after study enrollment, other than nonmelanoma skin cancers, were considered"
+    },
+    "Pre-progression second malignancy cumulative incidence": {
+      "decision": "canonical",
+      "canonical": "cancer-incidence",
+      "evidence": "an analysis was also performed treating progression as a competing risk, that is, excluding SM reported after progression of HL."
+    },
+    "Treatment-related death (adverse event)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "there was only one death ascribed to treatment-related toxicity (and this was after salvage treatment) among patients randomly assigned to AVD, compared with eight among those continuing ABVD, four during initial therapy and four after salvage."
+    }
+  }
+}

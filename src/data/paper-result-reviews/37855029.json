@@ -1,0 +1,48 @@
+{
+  "pmid": "37855029",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "Edoxaban": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Edoxaban",
+      "drugIds": ["edoxaban"],
+      "evidence": "patients with cancer and acute symptomatic or incidental venous thromboembolism were randomized to receive either low-molecular-weight heparin for at least 5 days followed by oral edoxaban or subcutaneous dalteparin."
+    },
+    "Dalteparin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Dalteparin",
+      "drugIds": ["dalteparin"],
+      "evidence": "patients with cancer and acute symptomatic or incidental venous thromboembolism were randomized to receive either low-molecular-weight heparin for at least 5 days followed by oral edoxaban or subcutaneous dalteparin."
+    },
+    "Thrombocytopenia (platelet count <=100x10^9/L)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "For the primary analysis, participants with platelet count ≤100x109/L at any of the three time points were included in the thrombocytopenic group and those without were in the non-thrombocytopenic group."
+    },
+    "No thrombocytopenia (platelet count >100x10^9/L)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "For the primary analysis, participants with platelet count ≤100x109/L at any of the three time points were included in the thrombocytopenic group and those without were in the non-thrombocytopenic group."
+    }
+  },
+  "endpoints": {
+    "Major bleeding": {
+      "decision": "none",
+      "note": "ISTH-adjudicated major bleeding cumulative incidence is an anticoagulation bleeding outcome with no matching canonical oncology endpoint."
+    },
+    "Clinically relevant non-major bleeding": {
+      "decision": "none",
+      "note": "ISTH-adjudicated clinically relevant non-major bleeding is an anticoagulation bleeding outcome with no matching canonical oncology endpoint."
+    },
+    "Major bleeding or clinically relevant non-major bleeding": {
+      "decision": "none",
+      "note": "Composite of ISTH major bleeding and clinically relevant non-major bleeding has no matching canonical oncology endpoint."
+    },
+    "Recurrent venous thromboembolism": {
+      "decision": "none",
+      "note": "Recurrent venous thromboembolism is a thrombotic clinical outcome with no matching canonical oncology endpoint."
+    }
+  }
+}

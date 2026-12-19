@@ -752,3 +752,41 @@ Pools 531 to 534 and 536 have assign, run and merge events on `main`. Pool 535 i
 questions came back from the model with no fallback. The live Explorer build `0296df2cd` is an ancestor of `main`, and
 no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at `ee6dc1896`. The runner
 estimates $20.33 for 18 December, just over the $20 hold and under the $25 cap. Today's cap is $10, with an $8 hold.
+
+## Delta, 19 December 1:10 AM PT
+
+The last full hour is midnight to 1 AM PT on 19 December. Eight of nine hourly curves are within margin of the
+active-hour median for the previous 24 hours. Tokens per verified result is still regressed, for the second hour.
+
+| Curve | 11 PM PT | 12 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.57 | 0.93 | 0.89 | ok |
+| Modal $ per job | 0.0053 | 0.0070 | 0.0090 | ok |
+| Failed jobs $ | 0.10 | 0.03 | 0.10 | ok |
+| Failed share of Modal $ | 16.7% | 3.3% | 11.6% | ok, recovered |
+| CPU used of requested | 99% | 93% | 93% | ok |
+| Jobs over memory request | 6.5% | 7.6% | 20.0% | ok |
+| Mean job wall seconds | 59 | 70 | 85 | ok |
+| Tokens per verified result | 197,477 | 190,328 | 92,802 | regressed, two hours |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Correction: the Neon gap is about 1.3 times, not twice.** The last delta compared tokens per result, but the Neon
+pools' papers yield fewer results. Per paper, the median input is 4.79M tokens for 8 Neon pools and 3.64M for 12 Codex
+pools. Results per paper are 22 and 43. Peak context is 361K and 183K, with fewer requests on Neon (88 against 100),
+so the excess comes from context size. This is still the biggest opportunity, at about 4.6M input tokens per four-paper
+pool. Splitting pools 538 and 540 late in the work did not clearly help. The next test should split right after the
+results file is written, once the Wave 90k audit is in.
+
+**The first live wrong-table warnings were false.** Pool 542 cited "Supplementary Table 4" and "Supplementary Table 5",
+and the file prints "Table S4" and "Table S5". The check treated them as different tables, and the worker rewrote five
+correct locations. On `main`, 3,515 results in 65 papers use the long wording. A Sonnet 5.5 thread is fixing this
+(`fb-40d6b93b4e4caff04650c67f`) together with the rows that get no status (`fb-49987c03e59d3f15e1177e26`). The check
+also left all 21 supplement rows in pool 540 and 10 of 16 in pool 541 unresolved.
+
+**No gate batch failed first time in pools 537 to 541.** The cheap pre-check and record checks caught the problems
+first, for $0.03 in total.
+
+Pools 535 and 537 to 541 have assign, run and merge events on `main`. The Wave 90j audit of pools 533, 534 and 536 found
+no P1 faults. It moved 21 claims from effect to rate and corrected one printed figure. Edition 28 is live on hosted
+Convex with those corrections. The live Explorer still serves build `0296df2cd`. `main`, `fork/main` and the PR 571
+branch are all at `b2368ea94`. Estimated Modal spend for 19 December is $0.93 by 1 AM PT, against an $8 hold.

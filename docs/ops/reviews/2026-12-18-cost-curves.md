@@ -667,3 +667,48 @@ and 528 wait for it. The five AI search questions all came back from the model w
 build `7868a3b34` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the
 PR 571 branch are all at `22aeec963`. Estimated Modal spend for 18 December is about $18.30, under the $20 hold.
 The daily cap returns to $10 at midnight PT.
+
+## Delta, 18 December 11:05 PM PT
+
+The last full hour is 10 PM PT. Seven of nine hourly curves are within margin of the active-hour median for the
+previous 24 hours. Both failed-job curves regressed.
+
+| Curve | 9 PM PT | 10 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.13 | 1.42 | 0.87 | ok (rate is level) |
+| Modal $ per job | 0.0066 | 0.0090 | 0.0095 | ok |
+| Failed jobs $ | 0.02 | 0.35 | 0.12 | regressed |
+| Failed share of Modal $ | 14.6% | 25.0% | 11.6% | regressed, third hour over margin |
+| CPU used of requested | 86% | 94% | 89% | ok |
+| Jobs over memory request | 20.0% | 12.7% | 21.5% | ok |
+| Mean job wall seconds | 67 | 84 | 91 | ok |
+| Tokens per verified result | 96,293 | 83,080 | 92,609 | ok |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Two causes explain $0.32 of the $0.35.** The warm typecheck experiment ran seven jobs that were meant to fail, for
+$0.20. They tested that the cache still reports errors, and the experiment is finished. One strict reasoning eval
+cost $0.11.
+
+**The strict reasoning eval has been red since 17 December.** It failed 4 of 166 checks on `b29264130` after 20
+minutes. The coordinator landed the commit and called the failures pre-existing. Earlier traces support that: each
+of the four had failed in a 17 December run. But a check that always fails cannot catch a new error, and one of the
+four is getting worse. Defeaters that print an unsourced figure went from 9 to 31 to 35, against a ratchet of 0.
+There is also one open cohort overlap doubt. Filed as `fb-4bc611e6d89600cae76fbe1a` and sent to the Ingestion Queue
+Manager for the next audit. The other two failures (renaming ids, larger graphs) need a code fix and wait for
+Codex quota.
+
+**First-gate failures are falling.** Pools 530, 531 and 532 all passed the reasoning gates first time, against 5 of 7
+failing before the cheap checks moved ahead of the gates. The target is at most 1 failure in pools 530 to 536. Pool
+529 also passed. The pre-check itself failed first in all four pools, at under half a cent each.
+
+**Passing every check did not make pool 532 right.** Thirteen of its results came from the wrong supplement table and
+still passed the strict quote check. They never reached `main`. One Codex thread is building a table-caption check
+(`fb-f7b4e8c801e8987a60bb1268`). It has confirmed the 13 rows against the source file.
+
+**The typecheck cache helps only unchanged trees.** Those fell from 194 to 35 seconds. Pool changes showed no reliable
+saving, so the 80-second target was missed.
+
+Uncached input tokens per verified result for pools 527 to 531 were 1,832, 1,573, 1,253, 599 and 1,464. Edition 27 is
+live on hosted Convex at `b29264130`. The live Explorer build `0296df2cd` is an ancestor of `main`, and no Explorer
+file has changed since. Estimated Modal spend for 18 December is $19.75 against the $20 hold. The cap returns to $10
+at midnight PT.

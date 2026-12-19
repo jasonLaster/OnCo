@@ -182,7 +182,7 @@ const spike: Spike = {
   ],
   supplements: [
     { id: "keynote-564", keyPapers: ["paper-keynote-564-os-nejm-2024", "paper-keynote-564-annonc-2026", "paper-keynote-564-patient-reported-outcomes"] },
-    { id: "checkmate-214", keyPapers: ["paper-checkmate-214-8-year-annonc-2024", "paper-checkmate-214-final-annonc-2026"] },
+    { id: "checkmate-214", keyPapers: ["paper-checkmate-214-8-year-annonc-2024", "paper-checkmate-214-final-annonc-2026", "paper-checkmate-214-tfs-5-year"] },
     { id: "keynote-426", keyPapers: ["paper-keynote-426-extended-lancet-oncol-2020", "paper-keynote-426-43-month-eur-urol-2023", "paper-keynote-426-5-year-nat-med-2025"] },
     { id: "checkmate-9er", keyPapers: ["paper-checkmate-9er-nejm-2021", "paper-checkmate-9er-long-term-lancet-oncol-2022", "paper-checkmate-9er-extended-esmo-open-2024", "paper-checkmate-9er-final-annonc-2026"] },
     { id: "clear", keyPapers: ["paper-clear-final-os-jco-2024"] },

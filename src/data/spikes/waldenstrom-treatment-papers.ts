@@ -150,7 +150,7 @@ const spike: Spike = {
   supplements: [
     { id: "paper-tam-blood", trials: ["aspen-wm"], cancers: [wm], drugs: ["zanubrutinib", "ibrutinib"], studyRole: "primary-report" },
     { id: "paper-rummel-lancet", trials: ["stil-nhl1"], studyRole: "primary-report" },
-    { id: "aspen-wm", keyPapers: ["paper-tam-blood", ...papersFor("aspen-wm"), "paper-aspen-neuropathy"] },
+    { id: "aspen-wm", keyPapers: ["paper-tam-blood", ...papersFor("aspen-wm"), "paper-aspen-neuropathy", "paper-aspen-hrqol"] },
     { id: "nct03740529", keyPapers: papersFor("nct03740529"), cancers: [wm],
       notes: ["The separate Waldenström macroglobulinaemia report describes responses to pirtobrutinib after covalent BTK inhibition. The mantle cell lymphoma estimates above belong to a different cohort."] },
   ],

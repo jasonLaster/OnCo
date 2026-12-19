@@ -42,6 +42,13 @@ function stratum(result: string, group: string, applicability: Record<string, st
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
 
+  ["p524-liver-pfs-claim", "p524-liver-pfs", [
+    stratum("p524-b7-pfs", "Child-Pugh score of seven", { subgroup }, "The estimate is imprecise and the paper gives no interaction test."),
+  ]],
+  ["p524-liver-os-claim", "p524-liver-os", [
+    stratum("p524-b7-os", "Child-Pugh score of seven", { subgroup }, "The overall survival analysis was interim. The paper gives no interaction test."),
+  ]],
+
   // The two self-reported groups are disjoint. The second estimate limits generalisation.
   ["40590326-deficient-non-asian-claim", "40590326-deficient-non-asian", [{
     result: "40590326-deficient-asian", direction: "disputes", inference: "randomized-subgroup",

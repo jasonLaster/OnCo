@@ -5,7 +5,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -48,7 +48,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -90,7 +90,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -132,7 +132,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -199,7 +199,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -266,7 +266,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -333,7 +333,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -392,7 +392,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "analysisSet": "intention-to-treat",
       "followUp": {
         "value": 36,
@@ -451,7 +451,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, pathologically confirmed T4 colon cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
@@ -495,7 +495,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, pathologically confirmed T4 colon cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
@@ -539,7 +539,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, receipt of postoperative chemotherapy",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
@@ -584,7 +584,7 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, receipt of postoperative chemotherapy",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
@@ -629,14 +629,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-1",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-1",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -652,23 +652,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "Perforation"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with Perforation entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "Perforation | 0.76 | 0.42 | 1.40 | 0.379"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -676,14 +680,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-2",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-2",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -699,23 +703,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "Well differentiated"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with Well differentiated entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "Well differentiated | 0.79 | 0.43 | 1.47 | 0.459"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -723,14 +731,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-3",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-3",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -746,23 +754,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "Poorly differentiated"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with Poorly differentiated entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "Poorly differentiated | 0.81 | 0.44 | 1.51 | 0.511"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -770,14 +782,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-4",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-4",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -793,23 +805,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "Right colon"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with Right colon entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "Right colon | 0.76 | 0.42 | 1.40 | 0.386"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -817,14 +833,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-5",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-5",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -840,23 +856,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "Left colon"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with Left colon entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "Left colon | 0.79 | 0.43 | 1.46 | 0.457"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -864,14 +884,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-6",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-6",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -887,23 +907,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "Mucinous"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with Mucinous entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "Mucinous | 0.77 | 0.42 | 1.40 | 0.388"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -911,14 +935,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-7",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-7",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -934,23 +958,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "pT4"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with pT4 entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "pT4 | 0.71 | 0.39 | 1.31 | 0.274"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -958,14 +986,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-8",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-8",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -981,23 +1009,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "pT4a"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with pT4a entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "pT4a | 0.75 | 0.41 | 1.37 | 0.343"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -1005,14 +1037,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-9",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-9",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -1028,23 +1060,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "pT4b"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with pT4b entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "pT4b | 0.76 | 0.41 | 1.39 | 0.372"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -1052,14 +1088,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-10",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-10",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -1075,23 +1111,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "N0"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with N0 entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "N0 | 0.73 | 0.40 | 1.33 | 0.302"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -1099,14 +1139,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-11",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-11",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -1122,23 +1162,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "N1"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with N1 entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "N1 | 0.75 | 0.41 | 1.38 | 0.356"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -1146,14 +1190,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-12",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-12",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -1169,23 +1213,27 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "N2"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with N2 entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
-        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
         "text": "N2 | 0.76 | 0.42 | 1.40 | 0.383"
       },
       "context": {
         "location": "Results",
         "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
       }
     },
     {
@@ -1193,14 +1241,14 @@
       "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
       "groupBasis": "assigned-treatment",
       "endpointType": "clinical",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "followUp": {
         "value": 36,
         "unit": "months",
         "statistic": "median"
       },
-      "id": "41891861-lrc-adjusted-13",
-      "endpoint": "Locoregional control",
+      "id": "41891861-dfs-covariate-13",
+      "endpoint": "Disease-free survival",
       "kind": "relative-effect",
       "group": "Surgery with mitomycin C HIPEC",
       "referenceGroup": "Surgery without HIPEC",
@@ -1216,19 +1264,621 @@
         "relation": "equal",
         "sidedness": "two-sided"
       },
-      "adjustment": "adjusted",
       "model": {
         "type": "cox",
         "covariates": [
           "With adjuvant therapy"
         ]
       },
-      "endpointDefinition": "Sensitivity analysis of recurrence with adjuvant therapy entered as a covariate. Each model adds one covariate to treatment.",
+      "endpointDefinition": "Time to recurrence or follow-up, with recurrence as the event. The hazard ratio compares events, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "With adjuvant therapy | 0.77 | 0.42 | 1.40 | 0.387"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 3",
+        "text": "Table 3: Univariate Cox proportional hazard regression analysis of loco-regional control. Covariates was includes in the model.",
+        "note": "The caption names loco-regional control, but the table sits in the Disease-free survival section after its hazard ratio of 0.76, and the next sentence calls Figure 3 the disease-free survival estimates for these covariates. This record follows the section."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-1",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Perforation"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
         "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
-        "text": "With adjuvant therapy | 0.77 | 0.42 | 1.40 | 0.387"
+        "text": "Perforation | 0.19 | 0.04 | 0.86 | 0.031"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-2",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.2,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.036,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Well differentiated"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Well differentiated | 0.20 | 0.04 | 0.90 | 0.036"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-3",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.21,
+      "confidenceInterval": {
+        "lower": 0.05,
+        "upper": 0.94,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.042,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Poorly differentiated"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Poorly differentiated | 0.21 | 0.05 | 0.94 | 0.042"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-4",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Right colon"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Right colon | 0.19 | 0.04 | 0.86 | 0.031"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-5",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.2,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.88,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Left colon"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Left colon | 0.20 | 0.04 | 0.88 | 0.034"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-6",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Mucinous"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Mucinous | 0.19 | 0.04 | 0.86 | 0.031"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-7",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.17,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.77,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "pT4"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "pT4 | 0.17 | 0.04 | 0.77 | 0.022"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-8",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.84,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "pT4a"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "pT4a | 0.19 | 0.04 | 0.84 | 0.029"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-9",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "pT4b"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "pT4b | 0.19 | 0.04 | 0.86 | 0.031"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-10",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.17,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.77,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "N0"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "N0 | 0.17 | 0.04 | 0.77 | 0.022"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-11",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.85,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "N1"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "N1 | 0.19 | 0.04 | 0.85 | 0.030"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-12",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.84,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "N2"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "N2 | 0.19 | 0.04 | 0.84 | 0.029"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-covariate-13",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.18,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.83,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.028,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "With adjuvant therapy"
+        ]
+      },
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "With adjuvant therapy | 0.18 | 0.04 | 0.83 | 0.028"
       },
       "context": {
         "location": "Results",

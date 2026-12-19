@@ -32,6 +32,11 @@ const cycles = "The number of cycles received was determined after randomisation
 const laterTherapy = "Who received later therapy depended on what happened after randomisation. These groups can differ in prognosis.";
 const hormones = "Hormone use during follow-up was not randomly assigned. Comparing patients selected this way can introduce bias.";
 
+const alpineChina = "Only 30 people were in this subgroup. Its estimate points the same way as the main result, so the wide interval reflects the small number and does not contradict it.";
+const alpineReader = "This line uses a different reader of scans from the claim.";
+const alpineCovid = "The Chinese report did not repeat the analysis that set aside deaths from COVID-19.";
+const gistExon11 = "Only 31 people were in this subgroup. Its estimate also favours three years, so the interval reflects the small number and does not contradict the main result.";
+
 function stratum(result: string, group: string, applicability: Record<string, string>, detail?: string): EvidenceLine {
   return {
     result, direction: "disputes", inference: "randomized-subgroup", applicability,
@@ -440,30 +445,30 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   // cll-treatment
   ["cll-alpine-pfs", "cll-alpine-pfs-hr-2024", [
     stratum("p84-al-intact", "Without del(17p) or TP53 mutation", { subgroup, analysis: postHoc }),
-    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory, timeOrigin }),
-    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory, timeOrigin }),
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory, timeOrigin }, alpineChina),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory, timeOrigin }, alpineChina),
   ]],
   ["cll-alpine-tp53", "cll-alpine-pfs-hr-tp53-2024", [
-    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory, timeOrigin }),
-    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory, timeOrigin }),
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory, timeOrigin }, alpineChina),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory, timeOrigin }, alpineChina),
   ]],
   ["p84-al-covid-hr", "p84-al-covid-hr", [
-    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }),
-    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }),
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }, `${alpineChina} ${alpineCovid}`),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }, `${alpineChina} ${alpineCovid}`),
   ]],
   ["p91-zan-irc-hr", "p91-zan-irc-hr", [
-    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }),
-    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }),
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }, `${alpineChina} ${alpineReader}`),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }, alpineChina),
   ]],
   ["p91-zan-investigator-hr", "p91-zan-investigator-hr", [
-    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }),
-    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }),
+    stratum("p546-38888616-tp53-pfs-inv-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (investigator-assessed)", { analysis: exploratory }, alpineChina),
+    stratum("p546-38888616-tp53-pfs-irc-hr", "Chinese patients in ALPINE with del(17p) or TP53 mutation (independent review)", { analysis: exploratory }, `${alpineChina} ${alpineReader}`),
   ]],
   ["gist-ssg-rfs", "gist-ssg-rfs", [
-    stratum("p546-38862742-kit11-rfs-3y-vs-1y", "Ruptured GIST with KIT exon 11 deletion/indel mutation", { subgroup, analysis: postHoc }),
+    stratum("p546-38862742-kit11-rfs-3y-vs-1y", "Ruptured GIST with KIT exon 11 deletion/indel mutation", { subgroup, analysis: postHoc }, gistExon11),
   ]],
   ["followup-gist-ssg-rfs", "gist-ssg-rfs", [
-    stratum("p546-38862742-kit11-rfs-3y-vs-1y", "Ruptured GIST with KIT exon 11 deletion/indel mutation", { subgroup, analysis: postHoc }),
+    stratum("p546-38862742-kit11-rfs-3y-vs-1y", "Ruptured GIST with KIT exon 11 deletion/indel mutation", { subgroup, analysis: postHoc }, gistExon11),
   ]],
   ["cll-bruin-322-pfs", "cll-bruin-322-pfs-hr-2026", [
     stratum("p196-bruin-naive", "No previous covalent BTK inhibitor", {}),

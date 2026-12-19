@@ -70,7 +70,7 @@ export const papersPool542: PaperInput[] = [
     drugs: ["capecitabine", "oxaliplatin", "bevacizumab"],
     participants: 202,
     analysisTiming: { dataCutoff: "2022-09-09" },
-    tldr: "Adding autologous PD1-T cell infusions to first-line XELOX plus bevacizumab lengthened progression-free and overall survival without increasing severe side effects.",
+    tldr: "Adding autologous PD1-T cell infusions to first-line XELOX plus bevacizumab lengthened progression-free and overall survival, with similar rates of severe treatment-related side effects.",
     summary: "This open-label phase 3 trial at four Chinese centres randomly assigned 100 people to XELOX plus bevacizumab with autologous PD-1 blockade-activated DC-CIK (PD1-T) cells and 102 to XELOX plus bevacizumab alone. Tumour response was assessed by an independent masked radiologist at each site. Median follow-up was 19.5 months.",
     findings: [
       "Median progression-free survival was 14.8 months with PD1-T cells versus 9.9 months with standard treatment alone (stratified hazard ratio 0.60, 95% confidence interval 0.40 to 0.88; p = 0.009).",
@@ -80,6 +80,7 @@ export const papersPool542: PaperInput[] = [
     ],
     whatItMeans: "This single-country open-label trial suggests clinical benefit from adding autologous PD1-T cell infusions to first-line chemotherapy and bevacizumab, including in mismatch repair-proficient disease. Independent confirmation outside four Chinese centres has not yet been reported.",
     caveats: [
+      "The authors note that progression, the primary endpoint, was not centrally reviewed and that random allocation was handled manually with envelopes, which is more prone to error than a central system.",
       "The trial was open label at four centres in China, and overall survival remained immature with 56 deaths across 202 participants.",
       "Mismatch repair, RAS and BRAF testing was missing in 11.9% to 15.3% of participants. Table 1 prints 76.3% for 88 of 102 proficient mismatch repair tumours in the control arm (88 of 102 is 86.3%).",
       "The Results text prints 4.0% for 4 of 102 control participants discontinuing for treatment-related adverse events, and Supplementary Table 2 prints 56.0% on two single-patient rows.",
@@ -98,11 +99,11 @@ export const papersPool542: PaperInput[] = [
     summary: "RADICALS-RT randomly assigned 1,396 men after radical prostatectomy with at least one recurrence risk factor to adjuvant radiotherapy (697 men) or an observation policy with early salvage radiotherapy upon PSA failure (699 men). This final report presents the primary outcome of freedom from distant metastases alongside long-term survival, biochemical control and toxicity.",
     findings: [
       "With 80 distant metastasis or prostate cancer death events (32 adjuvant versus 48 salvage policy), 10-year freedom from distant metastases was 92.7% versus 89.6% (hazard ratio 0.681, 95% confidence interval 0.432 to 1.072; p = 0.095).",
-      "Overall survival showed no difference with 109 deaths (52 versus 57; hazard ratio 0.980, 95% confidence interval 0.667 to 1.440; p = 0.917; 10-year survival 87.6% versus 87.4%).",
+      "Overall survival showed no clear difference with 109 deaths (52 versus 57; hazard ratio 0.980, 95% confidence interval 0.667 to 1.440; p = 0.917; 10-year survival 87.6% versus 87.4%).",
       "Biochemical progression-free survival (hazard ratio 0.972, p = 0.822) and initiation of non-protocol hormone therapy (hazard ratio 0.832, p = 0.297) did not differ significantly, while 39% (270 of 699) of the salvage-policy group had started radiotherapy.",
       "Late radiation toxicity remained more frequent with adjuvant radiotherapy, and patient-reported faecal incontinence remained significantly worse at 10 years (p = 0.017).",
     ],
-    whatItMeans: "Long-term follow-up confirms that observation after radical prostatectomy with early salvage radiotherapy for PSA failure avoids radiation for most men without compromising metastasis-free or overall survival.",
+    whatItMeans: "With observation and early salvage radiotherapy for PSA failure, most men had not needed radiotherapy at this follow-up. No clear difference in distant metastases or overall survival was found, though the interval for metastases allows a modest benefit from adjuvant radiotherapy.",
     caveats: [
       "Prostate cancer-specific mortality had only 17 events (4 versus 13; hazard ratio 0.330, 95% confidence interval 0.107 to 1.023, log-rank p = 0.044); the authors caution against over-interpreting this small event count.",
       "The abstract prints 649 of 697 starting adjuvant radiotherapy within 6 months while the Results text prints 648 of 697. The Results text also reverses the group names on the pelvic nodal radiotherapy sentence (21 of 650 and 17 of 270), and Table 2 mislabels the 10-year non-protocol hormone therapy row as FFDM.",
@@ -118,7 +119,7 @@ export const papersPool542: PaperInput[] = [
     drugs: ["inotuzumab-ozogamicin"],
     participants: 91,
     analysisTiming: { dataCutoff: "2017-01-04" },
-    tldr: "In a small retrospective subgroup of INO-VATE with RNA sequencing, inotuzumab ozogamicin produced higher remission rates than standard chemotherapy across leukemic subtypes, including BCR::ABL1-like and TP53-altered disease.",
+    tldr: "In a small retrospective subgroup of INO-VATE with RNA sequencing, remission rates were higher with inotuzumab ozogamicin than with standard chemotherapy across leukaemic subtypes, including BCR::ABL1-like and TP53-altered disease.",
     summary: "This post hoc biomarker study analysed pretreatment bone marrow RNA sequencing from 91 of 326 randomised adults in the phase 3 INO-VATE trial (43 assigned inotuzumab ozogamicin and 48 standard chemotherapy) using the January 2017 final dataset.",
     findings: [
       "Across the 91 profiled participants, complete remission or remission with incomplete count recovery occurred in 74.4% with inotuzumab ozogamicin versus 33.3% with standard chemotherapy (p < 0.0001).",
@@ -141,7 +142,7 @@ export const papersPool542: PaperInput[] = [
     drugs: ["pembrolizumab", "cisplatin", "fluorouracil"],
     participants: 141,
     analysisTiming: { dataCutoff: "2021-07-09" },
-    tldr: "At 36.6 months median follow-up in the Japanese subgroup of KEYNOTE-590, pembrolizumab plus chemotherapy continued to favour longer survival and progression-free survival, and deeper or earlier tumour shrinkage on pembrolizumab was associated with longer survival.",
+    tldr: "At 36.6 months median follow-up in the Japanese subgroup of KEYNOTE-590, progression-free survival favoured pembrolizumab plus chemotherapy, while the overall survival interval crossed no effect. Deeper or earlier tumour shrinkage on pembrolizumab was associated with longer survival.",
     summary: "This report updates the 141 participants enrolled in Japan in the phase 3 KEYNOTE-590 trial (74 pembrolizumab plus cisplatin and fluorouracil; 67 placebo plus chemotherapy) at the July 2021 data cutoff, and adds post hoc exploratory analyses of early tumour shrinkage at 9 weeks and depth of response within the pembrolizumab arm. A later five-year report (July 2023 cutoff) subsequently updated overall survival, progression-free survival, response and safety for this same Japanese subgroup.",
     findings: [
       "At 36.6 months median follow-up, 24-month overall survival was 41.9% versus 34.3% overall (hazard ratio 0.70, 95% confidence interval 0.47 to 1.03) and 24-month progression-free survival was 19.0% versus 2.3% (hazard ratio 0.57, 95% confidence interval 0.39 to 0.83).",

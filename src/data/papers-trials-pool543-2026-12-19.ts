@@ -161,7 +161,7 @@ export const papersPool543: PaperInput[] = [
       { stage: "Randomised (ITT population)", n: 461 },
       { stage: "Received at least one dose (safety population)", n: 449, excluded: [{ reason: "Did not receive study treatment", n: 12 }] },
     ],
-    tldr: "In relapsed small-cell lung cancer, liposomal irinotecan produced more than double the tumour response rate of topotecan and fewer severe blood-count side effects, but did not improve overall or progression-free survival.",
+    tldr: "In relapsed small-cell lung cancer, liposomal irinotecan did not improve overall survival, the main goal of the trial, or progression-free survival over topotecan. Tumour response was about twice as common and severe blood-count side effects were fewer, though the response result was not formally tested.",
     summary: "RESILIENT Part 2 was an open-label, randomised phase 3 trial comparing intravenous liposomal irinotecan with topotecan in 461 adults with small-cell lung cancer progressing on or after first-line platinum chemotherapy. Overall survival was the primary endpoint, with progression-free survival and objective response rate by blinded independent central review tested hierarchically.",
     findings: [
       "Median overall survival was 7.9 months with liposomal irinotecan versus 8.3 months with topotecan (stratified hazard ratio 1.11, 95% CI 0.90 to 1.37; P = 0.3094); 12-month survival was 31.1% versus 32.5% and 18-month survival was 16.1% versus 20.9%.",
@@ -202,7 +202,7 @@ export const papersPool543: PaperInput[] = [
       "End-of-induction overall response was 38 of 60 (63%) versus 29 of 64 (45%; P = 0.049) and complete remission (CR or CRu) was 25 of 60 (42%) versus 12 of 64 (19%; P = 0.0062).",
       "Median progression-free survival was 15.4 versus 9.2 months (MIPI-adjusted hazard ratio 0.75, 95% CI 0.51 to 1.10) and median overall survival was 30.7 versus 35.0 months (MIPI-adjusted hazard ratio 1.04, 95% CI 0.64 to 1.70); grade 3 or 4 leukocytopenia (57% vs 38%) and lymphocytopenia (56% vs 37%) were higher with bortezomib, with no treatment-related deaths.",
     ],
-    whatItMeans: "Bortezomib deepened responses when added to R-HAD, especially in older and non-transplanted subgroups, but early closure left the trial underpowered and overall survival did not improve.",
+    whatItMeans: "Adding bortezomib to R-HAD was followed by more responses, but the trial closed early and did not show a clear delay in treatment failure. Overall survival did not improve. Time to treatment failure looked better in people over 65 and in those without an earlier transplant, which needs confirming.",
     caveats: [
       "Stopped prematurely at 128 of 175 planned patients due to slow accrual (post hoc power 51.3%); conducted before BTK inhibitors became standard therapy and without rituximab maintenance.",
       "The abstract pairs the pre-cutoff underrunning P = 0.045 with the post-update MIPI-adjusted hazard ratio 0.69 (95% CI 0.47 to 1.02), whereas the Results text reports underrunning log-rank P = 0.089 for that updated dataset.",
@@ -271,7 +271,7 @@ export const papersPool543: PaperInput[] = [
     caveats: [
       "Open-label trial conducted exclusively in East Asian adults aged 18 to 60 years using a single myeloablative busulfan-cyclophosphamide plus ATG regimen; generalisability to older patients or post-transplant cyclophosphamide regimens is untested.",
       "ClinicalTrials.gov lists enrolment as 134 (one-arm sample size) whereas 268 patients (134 per arm) were randomised. In Results (Safety), the second arm is misprinted as '134 haplo-cord HCT patients' instead of haplo-HCT.",
-      "Univariable hazard ratios differ slightly between Results text and Table 2 for PFS/DFS (0.59, 95% CI 0.39 to 0.89 in text vs 0.60, 95% CI 0.39 to 0.91 labelled DFS in Table 2) and CIR (0.56 vs 0.57); printed 95% CIs for competing-risk rates (CIR, NRM, haemorrhagic cystitis) are unusually narrow (0.1 to 0.3 percentage points wide) and reproduced verbatim.",
+      "Univariable hazard ratios differ slightly between Results text and Table 2 for PFS/DFS (0.59, 95% CI 0.39 to 0.89 in text vs 0.60, 95% CI 0.39 to 0.91 labelled DFS in Table 2) and CIR (0.56 vs 0.57); printed 95% CIs for competing-risk rates (CIR, NRM, haemorrhagic cystitis) are 0.1 to 0.3 percentage points wide, which is too narrow to be credible for 268 people. They are shown as printed and should not be relied on. The three-year figures for progression-free survival, relapse and non-relapse mortality add up to 96.4% and 105.2% in the two arms instead of 100%.",
       "Month-1 MRD response counts (59 of 81 vs 45 of 63) yield a recomputed two-sided Fisher exact P = 0.854 (chi-squared P = 0.851) rather than the printed P = 0.551. Subgroup results for PR/NR and CR with MRD-response appear only in image-only Supplementary Figures 1b and 2.",
     ],
   },

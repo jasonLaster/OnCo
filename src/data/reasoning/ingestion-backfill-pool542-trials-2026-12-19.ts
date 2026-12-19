@@ -205,10 +205,10 @@ const additions = {
 } as const satisfies SliceAdditions;
 
 const limits = {
-  panOpen: "This open-label trial ran at four centres in China without a placebo infusion. Independent confirmation in other settings has not yet been reported.",
-  panSens: "This post hoc sensitivity analysis changed how treatment discontinuation before new therapy was censored. The trial was open label at four centres in China.",
-  panSub: "This post hoc biomarker analysis excluded participants with missing mismatch repair status. The trial was open label and powered for the overall population.",
-  panInt: "Missing biomarker testing in 11.9% to 15.3% of participants and small mutant subgroups limit the power of this post hoc interaction test to rule out effect modification.",
+  panOpen: "This open-label trial ran at four centres in China without a placebo infusion. Progression and response were not centrally reviewed, and random allocation was handled manually with envelopes. Independent confirmation in other settings has not yet been reported.",
+  panSens: "This post hoc sensitivity analysis changed how treatment discontinuation before new therapy was censored. The trial was open label at four centres in China, and progression was not centrally reviewed.",
+  panSub: "This post hoc biomarker analysis excluded participants with missing mismatch repair status. The trial was open label and powered for the overall population, and progression was not centrally reviewed.",
+  panInt: "Some participants had no biomarker result and the mutant subgroups were small, which limits the power of this post hoc interaction test to rule out effect modification.",
   panOs: "Overall survival was a secondary endpoint with 56 deaths across 202 participants at 19.5 months median follow-up, and median survival was not yet reached in the immunotherapy group.",
   panSafety: "This open-label trial ran at four centres in China with 100 and 102 patients per arm. Investigator attribution of adverse events could be affected by knowing treatment assignment.",
   panDisc: "The safety text prints 4.0% for 4 of 102 control patients discontinuing for treatment-related adverse events (4 of 102 is 3.9%). Attribution was open label.",
@@ -217,7 +217,7 @@ const limits = {
   radSens: "This sensitivity analysis counted suspicious unconfirmed metastases as events, and the confidence interval crosses no effect.",
   radOs: "Overall survival was a secondary outcome with 109 deaths at 7.8 years median follow-up, and the confidence interval crosses no effect.",
   radPcsm: "Only 17 prostate cancer deaths occurred across 1,396 participants, and the 95% confidence interval crosses no effect despite a log-rank p value of 0.044. The authors advise interpreting this with caution.",
-  radBpfs: "Biochemical progression-free survival is a secondary composite endpoint added in 2018 and cannot establish a difference in survival.",
+  radBpfs: "Biochemical progression-free survival is a secondary composite endpoint that was added while the trial was running and cannot establish a difference in survival.",
   radHt10: "Table 2 places these figures under initiation of non-protocol hormone therapy but misprints the row label as FFDM. Hormone initiation depends on clinical decisions.",
   inoMol: "Only 91 of 326 randomised INO-VATE participants had evaluable samples collected after protocol amendment 2, and p values were not adjusted for multiple testing.",
   inoBcrLike: "This post hoc subgroup had only 12 patients. The printed p value of 0.0076 matches a one-sided Fisher exact test, while a two-sided Fisher exact test gives 0.0152.",
@@ -276,8 +276,8 @@ const readings: Reading[] = [
 
   // --- PMID 38583574 (RADICALS-RT long-term: new endpoints beyond pool 100) ---
   ["38583574-ffdm-hr", "rad", "distant-metastasis", "radPrimary", `${rad} the primary freedom-from-distant-metastasis hazard ratio for adjuvant versus early salvage radiotherapy was 0.681 (95% confidence interval 0.432 to 1.072, p = 0.095) based on 80 events among 1,396 men. The interval crosses no effect.`],
-  ["38583574-ffdm-events", "rad", "distant-metastasis", "radPrimary", `${rad} distant metastasis or death from prostate cancer occurred in 32 of 697 men assigned adjuvant radiotherapy versus 48 of 699 assigned an early salvage radiotherapy policy.`],
-  ["38583574-ffdm-10y", "rad", "distant-metastasis", "radPrimary", `${rad} estimated 10-year freedom from distant metastases was 92.7% among 697 men assigned adjuvant radiotherapy versus 89.6% among 699 assigned an early salvage policy.`],
+  ["38583574-ffdm-events", "rad", "distant-metastasis", "radPrimary", `${rad} distant metastasis or death from prostate cancer occurred in 32 of 697 men assigned adjuvant radiotherapy versus 48 of 699 assigned an early salvage radiotherapy policy, a difference that was not statistically significant.`],
+  ["38583574-ffdm-10y", "rad", "distant-metastasis", "radPrimary", `${rad} estimated 10-year freedom from distant metastases was 92.7% among 697 men assigned adjuvant radiotherapy versus 89.6% among 699 assigned an early salvage policy, a difference that was not statistically significant.`],
   ["38583574-ffdm-sens-hr", "rad", "distant-metastasis", "radSens", `${rad} a sensitivity analysis including suspicious unconfirmed metastases gave a freedom-from-distant-metastasis hazard ratio of 0.830 (95% confidence interval 0.541 to 1.272, p = 0.392) among 1,396 men. The interval crosses no effect.`],
   ["38583574-ffdm-sens-10y", "rad", "distant-metastasis", "radSens", `${rad} in the sensitivity analysis including suspicious unconfirmed metastases, estimated 10-year metastasis-free survival was 91.6% among 697 men assigned adjuvant radiotherapy versus 89.1% among 699 assigned early salvage.`],
   ["38583574-os-hr", "rad", "overall-survival", "radOs", `${rad} the overall survival hazard ratio for adjuvant versus early salvage radiotherapy was 0.980 (95% confidence interval 0.667 to 1.440, p = 0.917) based on 109 deaths among 1,396 men. The interval crosses no effect.`],
@@ -347,6 +347,7 @@ export const pool542 = definePool({
       if (r.groupBasis === "observed-outcome") return "prognostic-association";
       if (c.design.comparatorKind === "none") return "single-arm";
       if (r.endpointType === "safety" || c.endpoint === "treatment-received" || c.endpoint === "treatment-discontinuation") return "rate-description";
+      if (r.subgroup?.formedAt === "after-randomization") return "observational-comparison";
       return r.subgroup ? "randomized-subgroup" : "randomized-comparison";
     },
     uncontrolled: {

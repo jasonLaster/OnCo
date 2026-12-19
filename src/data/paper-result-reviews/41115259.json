@@ -1,0 +1,39 @@
+{
+  "pmid": "41115259",
+  "reviewedBy": "Codex",
+  "groups": {},
+  "endpoints": {
+    "Partial response": {
+      "decision": "none"
+    },
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Progressive disease": {
+      "decision": "none"
+    },
+    "Discontinued study treatment for any reason": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "Discontinued | 23 (33) | 29 (41) | 36 (51) | 54 (77)"
+    },
+    "Best change in the sum of target tumour diameters from baseline": {
+      "decision": "none"
+    },
+    "Additional patients with dose reductions because of adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-dose-reduction",
+      "evidence": "Since the primary analysis, five additional patients experienced a dose reduction because of TEAEs"
+    },
+    "Additional patients stopping because of adverse events in years three and four": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment discontinuations because of TEAEs occurred in four patients between years 2 and 4 (Table 1)."
+    },
+    "Additional non-melanoma skin cancer events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Since the primary analysis, two events of NMSCs were reported."
+    }
+  }
+}

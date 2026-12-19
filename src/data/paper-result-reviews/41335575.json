@@ -1,0 +1,45 @@
+{
+  "pmid": "41335575",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Tenofovir alafenamide": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "tenofovir alafenamide (TAF)",
+      "evidence": "Patients were randomized 1:1 to tenofovir alafenamide (TAF)/placebo across 3 phases",
+      "drugIds": [
+        "tenofovir"
+      ]
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Patients were randomized 1:1 to tenofovir alafenamide (TAF)/placebo across 3 phases"
+    }
+  },
+  "endpoints": {
+    "Lymphoma-related mortality": {
+      "decision": "canonical",
+      "canonical": "cancer-mortality",
+      "evidence": "One non–liver-related death occurred in the placebo arm: a cardiac arrest during phase 1 of treatment attributed to lymphoma."
+    },
+    "Any serious adverse event related to the intervention": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "No serious adverse events were related to the intervention, and no deaths were reported in the TAF arm."
+    },
+    "Alanine aminotransferase above the upper limit of normal": {
+      "decision": "none",
+      "note": "Laboratory threshold, irrespective of attribution."
+    },
+    "Hepatitis associated with hepatitis B virus": {
+      "decision": "none",
+      "note": "Prespecified complication of hepatitis B reactivation."
+    },
+    "Liver failure associated with hepatitis B virus": {
+      "decision": "none",
+      "note": "Prespecified complication of hepatitis B reactivation."
+    }
+  }
+}

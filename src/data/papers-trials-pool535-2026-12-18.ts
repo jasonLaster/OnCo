@@ -81,7 +81,7 @@ export const papersPool535: PaperInput[] = [
       "Adverse events of grade 3 or higher occurred in 68.7% and 67.2% of treated patients.",
     ],
     whatItMeans: "Arfolitixorin at the dose tested gave no advantage over leucovorin. The authors suggest the dose may have been too low.",
-    caveats: ["The primary analysis used a median follow-up of 266 days, which is short for survival. The per-protocol analysis covered fewer than two thirds of randomised patients because of protocol deviations.", "The paper does not state when overall survival is measured from. An earlier interim analysis of response and progression-free survival is not extracted here. Gene expression results are exploratory and the supplementary tables were not checked."],
+    caveats: ["The primary analysis used a median follow-up of 266 days, which is short for survival. The per-protocol analysis covered fewer than two thirds of randomised patients because of protocol deviations.", "The paper does not state when overall survival is measured from. Exploratory gene-expression survival curves and Japanese duration-of-response and overall-survival confidence intervals from the DOCX supplement have figure-only or Symbol-font hyphen limitations."],
   },
   {
     ...report("38048391", "PMC10820288", "10.1182/bloodadvances.2023010579", ["castor", "pollux"], ["NCT02136134", "NCT02076009"]),
@@ -95,6 +95,6 @@ export const papersPool535: PaperInput[] = [
       "Median overall survival was 65.0 versus 38.2 months with early relapse and was not reached versus 67.3 months with late relapse.",
     ],
     whatItMeans: "Patients who relapsed early still did worse than those who relapsed late, but daratumumab regimens lengthened progression-free survival in both groups.",
-    caveats: ["The relapse subgroups were defined after the trials and were not randomisation strata. Comparisons within each subgroup keep the original randomised arms but were not powered or corrected for multiple testing.", "Results at the 18-month cutoff, analyses of each study alone and the supplement are not extracted here. The paper states no starting point for overall survival."],
+    caveats: ["The relapse subgroups were defined after the trials and were not randomisation strata. Comparisons within each subgroup keep the original randomised arms but were not powered or corrected for multiple testing.", "No safety data are reported in this paper, and the paper states no starting point for overall survival. Individual-study progression-free survival at the 18-month cutoff is shown only in Kaplan-Meier figures without printed hazard ratios or medians in the text layer."],
   },
 ];

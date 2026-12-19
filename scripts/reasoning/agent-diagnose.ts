@@ -162,8 +162,9 @@ export function filesRead(command: string): string[] {
 export type Item = { category: string; command: string; tokens: number; later: number; residency: number; failed: boolean; step?: number };
 
 /** Categories that are not tool calls. "first prompt" and "model output" also mark a sink record as sized from prompt
- * growth (see `storedTextSinks` in ingestion-ledger.ts). The last two are input the breakdown does not explain. */
-export const FIRST_PROMPT = "first prompt", MODEL_OUTPUT = "model output", MESSAGES = "messages",
+ * growth (see `storedTextSinks` in ingestion-ledger.ts). The last two are input the breakdown does not explain.
+ * These labels become keys of a ledger event, so none may be a field name the public ledger rejects ("messages"). */
+export const FIRST_PROMPT = "first prompt", MODEL_OUTPUT = "model output", MESSAGES = "user and system messages",
   COMPACTED = "compacted context", UNATTRIBUTED = "unattributed growth";
 
 /** Shares the tokens a turn gained, after the model's own output, between what arrived. A result stored whole has a

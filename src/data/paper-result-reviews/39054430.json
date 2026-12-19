@@ -1,0 +1,51 @@
+{
+  "pmid": "39054430",
+  "reviewedBy": "gemini-4-neon",
+  "endpoints": {
+    "Investigator-assessed unconfirmed objective response rate (CR plus PR)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "ORR was defined as the proportion of patients in the analysis population whose best response was complete response (CR) or partial response (PR)."
+    },
+    "Investigator-assessed unconfirmed complete response rate": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "One patient, enrolled in the pembrolizumab plus epacadostat arm, achieved CR."
+    },
+    "Investigator-assessed unconfirmed objective response rate: IMDC favorable risk": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "In patients with favorable IMDC risk category, the ORR was 21.1% (95% CI 6.1–45.6) with pembrolizumab plus epacadostat versus 31.6% (95% CI 12.6–56.6) with sunitinib/pazopanib."
+    },
+    "Investigator-assessed unconfirmed objective response rate: IMDC intermediate or poor risk": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "In patients with intermediate or poor IMDC risk category, the ORR was 35.6% (95% CI 21.9–51.2) with pembrolizumab plus epacadostat versus 28.3% (95% CI 16.0–43.5) with sunitinib/pazopanib."
+    },
+    "Investigator-assessed unconfirmed objective response rate: IMDC intermediate risk": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Intermediate | 14/36 (38.9) | 23.1–56.5 | 10/35 (28.6) | 14.6–46.3"
+    },
+    "Investigator-assessed unconfirmed objective response rate: IMDC poor risk": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Poor | 2/9 (22.2) | 2.8–60.0 | 3/11 (27.3) | 6.0–61.0"
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Overall, 81.3% of patients in the pembrolizumab plus epacadostat arm and 93.7% of patients in the sunitinib/pazopanib arm had AEs that were considered by the investigator to be related to study drug."
+    },
+    "Discontinued any study drug because of a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Eight patients (12.5%) in the pembrolizumab plus epacadostat arm discontinued because of a treatment-related AE; 5 patients (7.8%) discontinued pembrolizumab and 8 patients (12.5%) discontinued epacadostat."
+    },
+    "Death due to adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "There were no treatment-related deaths in either treatment arm; 1 patient in the sunitinib/pazopanib arm died of septic shock (not treatment related (per AMA))."
+    }
+  }
+}

@@ -163,6 +163,11 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
 - Look at every figure before writing that a number, interval or event count is "not printed". If a figure and the text
   give different values for one estimate, keep the text's value and record a `sourceConflict`. Say when a P value is
   one-sided. Beside an association with response or toxicity, give the landmark result if the paper has one.
+- Check that a printed P value belongs to the counts beside it. Read the table footnote and recompute it roughly: it may
+  test a trend across all grades, or be repeated from another analysis. If it does not fit, say what it tests or leave
+  it out with a reason. Never replace it with your own calculation.
+- Before writing that a figure, table or supplement cannot be read, open the typeset article and retry the supplement.
+- If both arms later received the same drug, say so beside safety results that cover the whole study.
 - Figures in defeaters and caveats need a source as well. On the final commit run
   `eval.ts --only v4-e2e-free-text-numbers,adv-overlap-hygiene --strict` on Modal. It must exit 0.
 - Keep signs in claims and avoid loose digits in labels, names and summaries. Follow house style outside

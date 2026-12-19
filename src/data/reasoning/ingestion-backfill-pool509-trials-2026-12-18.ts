@@ -38,7 +38,7 @@ const limits = {
 // Show the full set together without treating the groups as independent trials or
 // interpreting a difference between point estimates as a test of interaction.
 function survivalByGroup(
-  id: string, design: typeof designs.keynote | typeof designs.gilt, statement: string,
+  id: string, design: typeof designs.keynote | typeof designs.gilt, timeOrigin: "randomization" | "not-stated", statement: string,
   groups: { result: string; limit: string; unplannedOrUnclear?: boolean }[],
 ): Omit<SliceAdditions[string], "cohorts"> {
   const { population, comparatorKind } = design;
@@ -47,7 +47,7 @@ function survivalByGroup(
     bindings: groups.map(({ result }) => ({ result, population, ...arms, comparatorKind, endpoint: "overall-survival" })),
     claims: [{
       id, statement, kind: "rate", situation: population, ...arms,
-      outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
+      outcome: { endpoint: "overall-survival", timeOrigin },
       evidence: groups.map(({ result, limit, unplannedOrUnclear }) => ({
         result, direction: "supports", inference: "randomized-subgroup",
         applicability: {
@@ -88,7 +88,7 @@ const additions = {
     {"id": "p509-os-unk", "description": "unevaluable or unknown PD-L1 status at final analysis", "trial": "keynote-921", "containedIn": "p509-itt"}
   ],
     ...survivalByGroup(
-      "40043230-os-by-pdl1", designs.keynote,
+      "40043230-os-by-pdl1", designs.keynote, "not-stated",
       "In KEYNOTE-921 for previously treated metastatic castration-resistant prostate cancer, the hazard ratios for death with pembrolizumab versus placebo alongside docetaxel and prednisone were 0.71 (95% confidence interval 0.51 to 0.98) for PD-L1-positive disease, 0.99 (0.81 to 1.21) for PD-L1-negative disease and 0.72 (0.38 to 1.34) for unevaluable or unknown status.",
       [
         { result: "40043230-os-pos", limit: limits.pd, unplannedOrUnclear: true },
@@ -106,7 +106,7 @@ const additions = {
     {"id": "p509-russia", "n": 33, "description": "Participants randomised in Russia", "trial": "nct03182244", "containedIn": "p509-all"}
   ],
     ...survivalByGroup(
-      "40063243-os-by-region", designs.gilt,
+      "40063243-os-by-region", designs.gilt, "randomization",
       "In COMMODORE for relapsed or refractory FLT3-mutated acute myeloid leukaemia, the hazard ratios for death with gilteritinib versus salvage chemotherapy were 0.614 (95% confidence interval 0.385 to 0.981) in China, 0.887 (0.427 to 1.843) in South-East Asia and 0.271 (0.111 to 0.662) in Russia.",
       [
         { result: "40063243-china-os", limit: limits.china },

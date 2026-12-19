@@ -160,6 +160,9 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
   primary endpoint, every secondary and subgroup claim's limit says so. Groups formed after randomisation
   (responders, completers) are observational. State no reason or limit the paper does not give. Apply this to
   `tldr`, `summary` and `whatItMeans` too.
+- Look at every figure before writing that a number, interval or event count is "not printed". If a figure and the text
+  give different values for one estimate, keep the text's value and record a `sourceConflict`. Say when a P value is
+  one-sided. Beside an association with response or toxicity, give the landmark result if the paper has one.
 - Figures in defeaters and caveats need a source as well. On the final commit run
   `eval.ts --only v4-e2e-free-text-numbers,adv-overlap-hygiene --strict` on Modal. It must exit 0.
 - Keep signs in claims and avoid loose digits in labels, names and summaries. Follow house style outside

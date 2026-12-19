@@ -1,6 +1,6 @@
 {
   "pmid": "38048391",
-  "reviewedBy": "claude-sonnet-5-5",
+  "reviewedBy": "gemini-4-neon",
   "groups": {
     "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)": {
       "decision": "arm",
@@ -13,12 +13,48 @@
       "record": "article",
       "arm": "Vd (CASTOR) or Rd (POLLUX)",
       "evidence": "Patients were randomly assigned 1:1 to D-Vd or Vd in CASTOR and to D-Rd or Rd in POLLUX."
+    },
+    "Daratumumab, bortezomib and dexamethasone (D-Vd)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "D-Vd (CASTOR)",
+      "drugIds": ["daratumumab", "bortezomib", "dexamethasone"],
+      "evidence": "Patients were randomly assigned 1:1 to D-Vd or Vd in CASTOR and to D-Rd or Rd in POLLUX."
+    },
+    "Bortezomib and dexamethasone (Vd)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Vd (CASTOR)",
+      "drugIds": ["bortezomib", "dexamethasone"],
+      "evidence": "Patients were randomly assigned 1:1 to D-Vd or Vd in CASTOR and to D-Rd or Rd in POLLUX."
+    },
+    "Daratumumab, lenalidomide and dexamethasone (D-Rd)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "D-Rd (POLLUX)",
+      "drugIds": ["daratumumab", "lenalidomide", "dexamethasone"],
+      "evidence": "Patients were randomly assigned 1:1 to D-Vd or Vd in CASTOR and to D-Rd or Rd in POLLUX."
+    },
+    "Lenalidomide and dexamethasone (Rd)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Rd (POLLUX)",
+      "drugIds": ["lenalidomide", "dexamethasone"],
+      "evidence": "Patients were randomly assigned 1:1 to D-Vd or Vd in CASTOR and to D-Rd or Rd in POLLUX."
     }
   },
   "endpoints": {
     "Complete response or better": {
       "decision": "none",
       "note": "The paper reports complete response or better, which includes stringent complete response. The list has no endpoint for it."
+    },
+    "Very good partial response or better": {
+      "decision": "none",
+      "note": "The list has no canonical endpoint for very good partial response or better."
+    },
+    "Stringent complete response": {
+      "decision": "none",
+      "note": "The list has no canonical endpoint for stringent complete response separately from complete response."
     }
   }
 }

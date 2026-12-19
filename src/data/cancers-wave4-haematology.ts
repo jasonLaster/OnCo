@@ -272,7 +272,7 @@ export const cancersWave4Haematology: CancerInput[] = linkSiblings([
     standardOfCare: [
       { setting: "Symptomatic or cytopenic", approach: "Low-dose methotrexate, cyclosporin or cyclophosphamide, used sequentially; salvage with alemtuzumab, JAK inhibitors or splenectomy.", refs: ["methotrexate", "cyclophosphamide", "alemtuzumab", "ruxolitinib", "leukaemia"] },
     ],
-    drugs: ["methotrexate", "cyclophosphamide", "alemtuzumab", "ruxolitinib"], targets: ["stat3"], pathways: ["jak-stat"], trials: ["nct06224257", "nct05475925"],
+    drugs: ["methotrexate", "cyclophosphamide", "alemtuzumab", "ruxolitinib"], targets: ["stat3"], pathways: ["jak-stat"], trials: ["nct06224257", "nct05475925", "tpm-lgll"],
     related: ["leukaemia", "t-cell-prolymphocytic-leukaemia", "hepatosplenic-t-cell-lymphoma", "cll"],
     links: [SRC.pdqCll, SRC.haem5Lymphoid, SRC.lglStat3, SRC.lglOutcomes] }),
 

@@ -1,0 +1,78 @@
+{
+  "pmid": "40399932",
+  "reviewedBy": "Codex",
+  "groups": {
+    "One point higher pretreatment distress": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Reference distress score": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Poor economic status": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Good economic status": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Age 60 years or older": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age under 60": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Distress above 1.5": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "The result uses this boundary. Methods put equality in the opposite group."
+    },
+    "Distress at or below 1.5": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "The result uses this boundary. Methods put equality in the opposite group."
+    }
+  },
+  "endpoints": {
+    "Treatment below protocol thresholds": {
+      "decision": "none"
+    },
+    "Fewer than ten chemotherapy cycles": {
+      "decision": "none"
+    },
+    "Radiotherapy dose under 37 Gy": {
+      "decision": "none"
+    },
+    "Anastomotic leakage": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse events included in the analysis were anastomotic leakage (yes or no), defined as communication between the intra- and extra-luminal compartments; adverse reactions to chemotherapy (yes or no), defined as grade 3–4 leukopenia, neutropenia, or hemoglobinopenia"
+    },
+    "Grade 3 or 4 blood reactions to chemotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The adverse events included in the analysis were anastomotic leakage (yes or no), defined as communication between the intra- and extra-luminal compartments; adverse reactions to chemotherapy (yes or no), defined as grade 3–4 leukopenia, neutropenia, or hemoglobinopenia"
+    },
+    "Treatment non-adherence": {
+      "decision": "none"
+    },
+    "Pretreatment distress": {
+      "decision": "none"
+    },
+    "Received chemotherapy and any planned radiotherapy to the study thresholds": {
+      "decision": "none"
+    }
+  }
+}

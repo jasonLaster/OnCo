@@ -1,0 +1,79 @@
+{
+  "pmid": "40480221",
+  "reviewedBy": "Codex",
+  "groups": {
+    "No ERBB2 amplification detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2 amplification"
+    },
+    "Potential false positive HER2 result": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2 amplification"
+    },
+    "Other cases": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ERBB2 amplification"
+    },
+    "GPRC5A RNA in the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "GPRC5A RNA below the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "TPBG RNA in the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "TPBG RNA below the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "NEU1 RNA in the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "NEU1 RNA below the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "SP140L RNA in the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "SP140L RNA below the highest quartile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "GPRC5A, TPBG, NEU1 and SP140L expression"
+    },
+    "Residual disease": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Pathological complete response": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    }
+  },
+  "endpoints": {
+    "Absence of pathological complete response": {
+      "decision": "none",
+      "note": "The numerator counts residual disease, the complement of complete response."
+    },
+    "Distinguish residual disease from pathological complete response after neoadjuvant treatment": {
+      "decision": "none",
+      "note": "The area under the receiver operating characteristic curve measures discrimination between two response groups."
+    }
+  }
+}

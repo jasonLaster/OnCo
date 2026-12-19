@@ -1,0 +1,36 @@
+{
+  "pmid": "40455046",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Regorafenib": {
+      "decision": "unsure",
+      "note": "Both INTEGRATE I and IIa assigned regorafenib. A single paper-wide arm link would misidentify the trial for some rows."
+    },
+    "Placebo": {
+      "decision": "unsure",
+      "note": "Both trials assigned placebo. Only INTEGRATE I allowed switching after progression, so a shared label cannot identify one trial arm."
+    }
+  },
+  "endpoints": {
+    "Predicted overall survival hazard ratio, structural failure time model with enthusiastic prior": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "overall survival defined as the time from random assignment to death from any cause",
+      "note": "This prediction uses the earlier trial. It is separate from the observed later trial result."
+    },
+    "Predicted overall survival hazard ratio, inverse probability weighting with enthusiastic prior": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "overall survival defined as the time from random assignment to death from any cause",
+      "note": "The authors predict the survival comparison using data from the earlier trial."
+    },
+    "Bias in the pooled log hazard ratio under the null hypothesis": {
+      "decision": "none",
+      "note": "The simulations measure statistical bias."
+    },
+    "Bias in the pooled log hazard ratio under the alternative hypothesis": {
+      "decision": "none",
+      "note": "The simulations measure statistical bias."
+    }
+  }
+}

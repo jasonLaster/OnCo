@@ -237,6 +237,7 @@ const entities: EntityInput[] = [...trials, ...drugs, ...terms, ...technologies,
 // ======================= CANCER PATCH =======================
 const spike: Spike = {
   cancerId: "cervical",
+  supplements: [{ id: "nct03668639", keyPapers: ["paper-danger-emesis-2025"] }],
   entities,
   patch: {
     asOf,

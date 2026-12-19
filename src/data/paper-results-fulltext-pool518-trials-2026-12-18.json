@@ -1,0 +1,4461 @@
+{
+  "40437122": [
+    {
+      "id": "40437122-ae",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 AE | 55 (75%) | 72 (99%) | 65 (98%) | 59 (100%) | 48 (92%) | 32 (86%) | 73 (100%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 73,
+          "denominator": 73,
+          "percent": 100
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      }
+    },
+    {
+      "id": "40437122-ae3",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Grade 3 adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 AE grade 3 | 4 (5%) | 3 (4%) | 7 (11%) | 7 (12%) | 8 (15%) | 9 (24%) | 24 (33%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 24,
+          "denominator": 73,
+          "percent": 33
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "40437122-ae4",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Grade 4 adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 AE grade 4 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 1 (3%) | 1 (1%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 1,
+          "denominator": 73,
+          "percent": 1
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      },
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "40437122-sae",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 SAE | 0 (0%) | 1 (1%) | 3 (5%) | 1 (2%) | 1 (2%) | 2 (5%) | 5 (7%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 5,
+          "denominator": 73,
+          "percent": 7
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      }
+    },
+    {
+      "id": "40437122-trae",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Treatment-related adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 TRAE | - | 61 (84%) | 54 (82%) | 51 (86%) | 40 (77%) | 24 (65%) | 69 (95%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 69,
+          "denominator": 73,
+          "percent": 95
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      }
+    },
+    {
+      "id": "40437122-trae3",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Grade 3 treatment-related adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 TRAE grade 3 | - | 1 (1%) | 5 (8%) | 4 (7%) | 3 (6%) | 2 (5%) | 7 (10%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 7,
+          "denominator": 73,
+          "percent": 10
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "40437122-trae4",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Grade 4 treatment-related adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 TRAE grade 4 | - | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 0,
+          "denominator": 73,
+          "percent": 0
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      },
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "40437122-trsae",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Serious treatment-related adverse event",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "≥ 1 TRSAE | - | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%)"
+      },
+      "assessment": "Patients with at least one event across treatment cycles",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 0,
+          "denominator": 73,
+          "percent": 0
+        }
+      ],
+      "contextHeader": {
+        "text": "AE type | Baseline, n = 73 | Cycle 1, n = 73 | Cycle 2, n = 66 | Cycle 3, n = 59 | Cycle 4, n = 52 | Cycle 5, n = 37 | Total, n = 73",
+        "location": "Table 2"
+      },
+      "context": {
+        "text": "Median follow-up period, days a* (median; IQR) | 30 (IQR 21–36) | 35 (IQR 21–35)",
+        "location": "Table 1"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 30,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 21,
+          "upper": 36
+        }
+      }
+    },
+    {
+      "id": "40437122-stop-nepa",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Study discontinuation attributed to netupitant and palonosetron",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Two (3%) patients discontinued the study due to AEs judged related to NEPA (urticaria grade 2 and fatigue grade 2, respectively), and one (1%) patient was withdrawn due to an AE related to DEX."
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "percent": 3,
+          "denominator": 73
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "40437122-stop-dex",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Study withdrawal attributed to dexamethasone",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Two (3%) patients discontinued the study due to AEs judged related to NEPA (urticaria grade 2 and fatigue grade 2, respectively), and one (1%) patient was withdrawn due to an AE related to DEX."
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "percent": 1,
+          "denominator": 73
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "40437122-deaths",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Deaths during the study",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "No deaths occurred during the study period."
+      },
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "events": 0
+        }
+      ],
+      "nAnalysed": 73,
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "40437122-emesis",
+      "cohort": "p518-danger",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "kind": "landmark-rate",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "endpoint": "Sustained absence of vomiting",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Efficacy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "The proportion of patients (ITT-population) with sustained no emesis 5 weeks after initiating chemo-radiotherapy was 86% (Fig. 2)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 5,
+        "unit": "weeks"
+      },
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "n": 73,
+          "percent": 86
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "endpointDefinition": "Kaplan-Meier estimate from the start of chemoradiotherapy. Patients who stopped radiotherapy or chemotherapy were censored."
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Abdominal pain",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 12,
+              "percent": 16
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Abdominal pain",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Abdominal pain",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Abdominal pain",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 13,
+              "percent": 18
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Abdominal pain | 12 (16%) | 2 (3%) | 0 (0%) | 13 (18%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Cardiac disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Cardiac disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Cardiac disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Cardiac disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Cardiac disorders, other | 2 (3%) | 0 (0%) | 0 (0%) | 2 (3%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Constipation",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 43,
+              "percent": 59
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Constipation",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 12,
+              "percent": 16
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Constipation",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Constipation",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 49,
+              "percent": 67
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Constipation | 43 (59%) | 12 (16%) | 0 (0%) | 49 (67%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 7,
+              "percent": 10
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 7,
+              "percent": 10
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Decreased appetite | 7 (10%) | 2 (3%) | 0 (0%) | 7 (10%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Diarrhoea | 2 (3%) | 1 (1%) | 0 (0%) | 3 (4%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Dizziness",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 21,
+              "percent": 29
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Dizziness",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Dizziness",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Dizziness",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 22,
+              "percent": 30
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Dizziness | 21 (29%) | 3 (4%) | 0 (0%) | 22 (30%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Dyspepsia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 26,
+              "percent": 36
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Dyspepsia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 9,
+              "percent": 12
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Dyspepsia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Dyspepsia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 28,
+              "percent": 38
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Dyspepsia | 26 (36%) | 9 (12%) | 0 (0%) | 28 (38%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Eye disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Eye disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Eye disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Eye disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Eye disorders, other | 3 (4%) | 0 (0%) | 0 (0%) | 3 (4%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 11,
+              "percent": 15
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 19,
+              "percent": 26
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Fatigue | 10 (14%) | 11 (15%) | 2 (3%) | 19 (26%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Flatulence",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Flatulence",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Flatulence",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Flatulence",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Flatulence | 10 (14%) | 0 (0%) | 0 (0%) | 10 (14%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Flushing",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Flushing",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Flushing",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Flushing",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Flushing | 2 (3%) | 0 (0%) | 1 (1%) | 2 (3%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 4,
+              "percent": 5
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Gastrointestinal disorders, other | 3 (4%) | 0 (0%) | 1 (1%) | 4 (5%)"
+      },
+      "sourceConflict": {
+        "location": "Results, Safety",
+        "text": "Seven (10%) patients experienced grade 3 TRAEs (i.e. abdominal distension, fatigue, flushing, increased liver transaminase, and insomnia, see Table 3), but none led to study discontinuation.",
+        "note": "The narrative names abdominal distension. Table 3 lists other gastrointestinal disorders without identifying a specific symptom."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Headache",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 17,
+              "percent": 23
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Headache",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Headache",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Headache",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 17,
+              "percent": 23
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Headache | 17 (23%) | 1 (1%) | 0 (0%) | 17 (23%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Hiccups",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Hiccups",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Hiccups",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Hiccups",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Hiccups | 10 (14%) | 0 (0%) | 0 (0%) | 10 (14%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 28,
+              "percent": 38
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 16
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 36,
+              "percent": 49
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Insomnia | 28 (38%) | 16 (21%) | 2 (3%) | 36 (49%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 11,
+              "percent": 15
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Liver transaminases increased | 10 (14%) | 1 (1%) | 1 (1%) | 11 (15%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Nausea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Nausea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Nausea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Nausea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Nausea | 2 (3%) | 0 (0%) | 0 (0%) | 2 (0%)"
+      },
+      "sourceConflict": {
+        "location": "Table 3",
+        "text": "Nausea | 2 (3%) | 0 (0%) | 0 (0%) | 2 (0%)",
+        "note": "The all-grade column gives zero per cent despite two cases in the same cell and two grade 1 cases. Only the count is used for all grades."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Palmar-plantar erythrodysesthesia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 4,
+              "percent": 5
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Palmar-plantar erythrodysesthesia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Palmar-plantar erythrodysesthesia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Palmar-plantar erythrodysesthesia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 4,
+              "percent": 5
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Palmar-plantar erythrodysesthesia | 4 (5%) | 0 (0%) | 0 (0%) | 4 (5%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Tremor",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Tremor",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Tremor",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Tremor",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Tremor | 2 (3%) | 0 (0%) | 0 (0%) | 2 (3%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 4,
+              "percent": 5
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Urticaria | 3 (4%) | 1 (1%) | 0 (0%) | 4 (5%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 34,
+              "percent": 47
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Decreased appetite",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 36,
+              "percent": 49
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Decreased appetite|34 (47%)|10 (14%)|1 (1%)|0 (0%)|0 (0%)|36 (49%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 31,
+              "percent": 42
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 16,
+              "percent": 22
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Diarrhoea",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 38,
+              "percent": 52
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Diarrhoea|31 (42%)|16 (22%)|2 (3%)|0 (0%)|0 (0%)|38 (52%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 67,
+              "percent": 92
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 27,
+              "percent": 37
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 6,
+              "percent": 8
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 69,
+              "percent": 95
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Fatigue|67 (92%)|27 (37%)|6 (8%)|0 (0%)|0 (0%)|69 (95%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 4,
+              "percent": 5
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Gastrointestinal disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 5,
+              "percent": 7
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Gastrointestinal disorders, other|4 (5%)|0 (0%)|1 (1%)|0 (0%)|0 (0%)|5 (7%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Hematologic disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 7,
+              "percent": 10
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Hematologic disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Hematologic disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Hematologic disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Hematologic disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Hematologic disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 9,
+              "percent": 12
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Hematologic disorders, other|7 (10%)|3 (4%)|1 (1%)|0 (0%)|0 (0%)|9 (12%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 40,
+              "percent": 55
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 17,
+              "percent": 23
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 3,
+              "percent": 4
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Insomnia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 46,
+              "percent": 63
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Insomnia|40 (55%)|17 (23%)|3 (4%)|0 (0%)|0 (0%)|46 (63%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Investigations, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 8,
+              "percent": 11
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Investigations, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 5,
+              "percent": 7
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Investigations, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Investigations, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Investigations, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Investigations, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 11,
+              "percent": 15
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Investigations, other|8 (11%)|5 (7%)|1 (1%)|0 (0%)|0 (0%)|11 (15%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 14,
+              "percent": 19
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Liver transaminases increased",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 14,
+              "percent": 19
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Liver transaminases increased|14 (19%)|1 (1%)|1 (1%)|0 (0%)|0 (0%)|14 (19%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Muscular disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 13,
+              "percent": 18
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Muscular disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 4,
+              "percent": 5
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Muscular disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Muscular disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Muscular disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Muscular disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 16,
+              "percent": 22
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Muscular disorders, other|13 (18%)|4 (5%)|1 (1%)|0 (0%)|0 (0%)|16 (22%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 6,
+              "percent": 8
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 10,
+              "percent": 14
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Neutropenia|2 (3%)|1 (1%)|6 (8%)|1 (1%)|0 (0%)|10 (14%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Respiratory disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 8,
+              "percent": 11
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Respiratory disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Respiratory disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Respiratory disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Respiratory disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Respiratory disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 8,
+              "percent": 11
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Respiratory disorders, other|8 (11%)|0 (0%)|1 (1%)|0 (0%)|0 (0%)|8 (11%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Skin disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 8,
+              "percent": 11
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Skin disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Skin disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Skin disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Skin disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Skin disorders, other",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 8,
+              "percent": 11
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Skin disorders, other|8 (11%)|2 (3%)|1 (1%)|0 (0%)|0 (0%)|8 (11%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 6,
+              "percent": 8
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Urticaria",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 9,
+              "percent": 12
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Urticaria|6 (8%)|2 (3%)|1 (1%)|0 (0%)|0 (0%)|9 (12%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "analysisSet": "intention-to-treat",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer",
+      "groupBasis": "single-group",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "denominator": 73
+        }
+      ],
+      "events": [
+        {
+          "term": "Vomiting",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 2,
+              "percent": 3
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        {
+          "term": "Vomiting",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          }
+        },
+        {
+          "term": "Vomiting",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 1,
+              "percent": 1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          }
+        },
+        {
+          "term": "Vomiting",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          }
+        },
+        {
+          "term": "Vomiting",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 0,
+              "percent": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        },
+        {
+          "term": "Vomiting",
+          "counts": [
+            {
+              "group": "Netupitant, palonosetron and dexamethasone",
+              "n": 4,
+              "percent": 5
+            }
+          ]
+        }
+      ],
+      "context": {
+        "text": "From October 8, 2018, to January 2, 2024, 154 patients were screened, and 73 patients were eligible and received at least one dose of the study medication, constituting the ITT-population (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement, Table S1B, 520_2025_9573_MOESM1_ESM.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Vomiting|2 (3%)|1 (1%)|1 (1%)|0 (0%)|0 (0%)|4 (5%)"
+      }
+    },
+    {
+      "id": "40437122-control5",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No vomiting, dry retching or need for rescue medication",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–5 | 56 (77%) | 85 (72%) | 0.503"
+      },
+      "assessment": "Days 1 to 5 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 56,
+          "denominator": 73,
+          "percent": 77
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 85,
+          "denominator": 118,
+          "percent": 72
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.503,
+        "relation": "equal"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-control35",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No vomiting, dry retching or need for rescue medication",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–35 | 38 (52%) | 28 (24%) | < 0.001"
+      },
+      "assessment": "Days 1 to 35 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 38,
+          "denominator": 73,
+          "percent": 52
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 28,
+          "denominator": 118,
+          "percent": 24
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-vomit5",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No vomiting",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–5 | 68 (93%) | 107 (91%) | 0.604"
+      },
+      "assessment": "Days 1 to 5 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 68,
+          "denominator": 73,
+          "percent": 93
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 107,
+          "denominator": 118,
+          "percent": 91
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.604,
+        "relation": "equal"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-vomit35",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No vomiting",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–35 | 63 (86%) | 91 (77%) | 0.135"
+      },
+      "assessment": "Days 1 to 35 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 63,
+          "denominator": 73,
+          "percent": 86
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 91,
+          "denominator": 118,
+          "percent": 77
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.135,
+        "relation": "equal"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-mild5",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No significant nausea (none or mild)",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–5 | 63 (86%) | 95 (81%) | 0.332"
+      },
+      "assessment": "Days 1 to 5 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 63,
+          "denominator": 73,
+          "percent": 86
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 95,
+          "denominator": 118,
+          "percent": 81
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.332,
+        "relation": "equal"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-mild35",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No significant nausea (none or mild)",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–35 | 45 (62%) | 31 (26%) | < 0.001"
+      },
+      "assessment": "Days 1 to 35 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 45,
+          "denominator": 73,
+          "percent": 62
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 31,
+          "denominator": 118,
+          "percent": 26
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-nausea5",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No nausea",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–5 | 36 (49%) | 55 (47%) | 0.766"
+      },
+      "assessment": "Days 1 to 5 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 36,
+          "denominator": 73,
+          "percent": 49
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 55,
+          "denominator": 118,
+          "percent": 47
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.766,
+        "relation": "equal"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-nausea35",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "No nausea",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Days 1–35 | 13 (18%) | 18 (15%) | 0.689"
+      },
+      "assessment": "Days 1 to 35 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "numerator": 13,
+          "denominator": 73,
+          "percent": 18
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "numerator": 18,
+          "denominator": 118,
+          "percent": 15
+        }
+      ],
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.689,
+        "relation": "equal"
+      },
+      "missingData": "Investigators used adverse event reports for missing diaries and the worst recorded outcome for gaps within a diary."
+    },
+    {
+      "id": "40437122-first",
+      "cohort": "p518-historical",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer compared with the earlier GAND-emesis group",
+      "kind": "continuous-summary",
+      "groupBasis": "received-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "endpoint": "Time to first emetic episode",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "Mean time to first emetic episode | 9 (SD 9.30) | 11.25 (SD 9.00) | 0.099"
+      },
+      "measure": "Time to first emetic episode",
+      "measureUnit": "days",
+      "timeOrigin": "start-of-treatment",
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "contextHeader": {
+        "text": "Efficacy endpoint | DANGER-emesis, n = 73 | GAND-emesis, fosaprepitant group*, n = 118 | p value",
+        "location": "Table 4"
+      },
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "summary": {
+            "statistic": "mean",
+            "value": 9,
+            "spread": {
+              "type": "sd",
+              "value": 9.3
+            }
+          }
+        },
+        {
+          "group": "Historical GAND-emesis fosaprepitant group",
+          "summary": {
+            "statistic": "mean",
+            "value": 11.25,
+            "spread": {
+              "type": "sd",
+              "value": 9
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Two-sample t-test",
+        "pValue": 0.099
+      }
+    },
+    {
+      "id": "40437122-control-pp",
+      "cohort": "p518-pp",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer who completed all five cycles",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "per-protocol",
+      "analysis": "secondary",
+      "endpoint": "No vomiting, dry retching or need for rescue medication",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Efficacy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "When determining the efficacy outcomes for the PP population, a slightly less but still significant improvement was observed for complete response (46%, p = 0.013) and no significant nausea (57%, p = 0.001) during days 1–35 compared with GAND-emesis."
+      },
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "percent": 46,
+          "denominator": 37
+        }
+      ],
+      "assessment": "Days 1 to 35 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "context": {
+        "text": "The PP-population consisted of 37 patients who successfully completed all five cycles of chemo-radiotherapy, including study medication.",
+        "location": "Results"
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test against GAND-emesis",
+        "pValue": 0.013
+      }
+    },
+    {
+      "id": "40437122-mild-pp",
+      "cohort": "p518-pp",
+      "population": "DANGER-emesis, women receiving weekly cisplatin and radiotherapy for cervical cancer who completed all five cycles",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysisSet": "per-protocol",
+      "analysis": "secondary",
+      "endpoint": "No significant nausea (none or mild)",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Efficacy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119652/",
+        "text": "When determining the efficacy outcomes for the PP population, a slightly less but still significant improvement was observed for complete response (46%, p = 0.013) and no significant nausea (57%, p = 0.001) during days 1–35 compared with GAND-emesis."
+      },
+      "groups": [
+        {
+          "group": "Netupitant, palonosetron and dexamethasone",
+          "percent": 57,
+          "denominator": 37
+        }
+      ],
+      "assessment": "Days 1 to 35 after starting chemoradiotherapy",
+      "timeOrigin": "start-of-treatment",
+      "externalComparator": {
+        "basis": "historical-cohort",
+        "description": "GAND-emesis used fosaprepitant, palonosetron and dexamethasone. Radiotherapy schedules differed."
+      },
+      "context": {
+        "text": "The PP-population consisted of 37 patients who successfully completed all five cycles of chemo-radiotherapy, including study medication.",
+        "location": "Results"
+      },
+      "hypothesisTest": {
+        "test": "Fisher exact test against GAND-emesis",
+        "pValue": 0.001
+      }
+    }
+  ],
+  "40455046": [
+    {
+      "id": "40455046-os",
+      "cohort": "p518-iia",
+      "population": "INTEGRATE IIa, advanced gastric or gastro-oesophageal junction cancer after at least two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.71,
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "nAnalysed": 251,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "location": "Abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "The observed phase 3 hazard ratio (HR = 0.71, 95% CI = 0.54 to 0.93) for overall survival was more conservative than the adjusted phase 2 estimates (RPSFTM and novel shrinkage approach: HR = 0.61, 95% CI = 0.29 to 1.29; RPSFTM and Bayesian prediction: HR = 0.59, 95% CI = 0.48 to 0.73; IPCW and novel shrinkage approach: HR = 0.55, 95% CI = 0.31 to 0.99; IPCW and Bayesian prediction: HR = 0.58, 95% CI = 0.46 to 0.72)."
+      },
+      "context": {
+        "text": "INTEGRATE phase 3 (ClinicalTrials.gov identifier NCT02773524) included 251 participants with advanced gastric and esophagogastric junction cancer that had progressed after 2 or more lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.93
+      },
+      "adjustment": "unadjusted"
+    },
+    {
+      "id": "40455046-pfs",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.4,
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "analysis": "primary",
+      "nAnalysed": 152,
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "location": "Methods, Data sources",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.1 The primary endpoint was progression-free survival; the observed hazard ratio (HR) for progression-free survival in phase 2 was 0.40 (95% CI = 0.28 to 0.59)."
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.59
+      }
+    },
+    {
+      "id": "40455046-rpsft-shrink",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.61,
+      "endpoint": "Overall survival without switching, structural failure time model with shrinkage",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "location": "Abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "The observed phase 3 hazard ratio (HR = 0.71, 95% CI = 0.54 to 0.93) for overall survival was more conservative than the adjusted phase 2 estimates (RPSFTM and novel shrinkage approach: HR = 0.61, 95% CI = 0.29 to 1.29; RPSFTM and Bayesian prediction: HR = 0.59, 95% CI = 0.48 to 0.73; IPCW and novel shrinkage approach: HR = 0.55, 95% CI = 0.31 to 0.99; IPCW and Bayesian prediction: HR = 0.58, 95% CI = 0.46 to 0.72)."
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 1.29
+      },
+      "analysisMethod": "rpsft",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-rpsft-optimistic",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.59,
+      "endpoint": "Predicted overall survival hazard ratio, structural failure time model with enthusiastic prior",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "location": "Abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "The observed phase 3 hazard ratio (HR = 0.71, 95% CI = 0.54 to 0.93) for overall survival was more conservative than the adjusted phase 2 estimates (RPSFTM and novel shrinkage approach: HR = 0.61, 95% CI = 0.29 to 1.29; RPSFTM and Bayesian prediction: HR = 0.59, 95% CI = 0.48 to 0.73; IPCW and novel shrinkage approach: HR = 0.55, 95% CI = 0.31 to 0.99; IPCW and Bayesian prediction: HR = 0.58, 95% CI = 0.46 to 0.72)."
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.73
+      },
+      "analysisMethod": "rpsft",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-ipcw-shrink",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.55,
+      "endpoint": "Overall survival without switching, inverse probability weighting with shrinkage",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "location": "Abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "The observed phase 3 hazard ratio (HR = 0.71, 95% CI = 0.54 to 0.93) for overall survival was more conservative than the adjusted phase 2 estimates (RPSFTM and novel shrinkage approach: HR = 0.61, 95% CI = 0.29 to 1.29; RPSFTM and Bayesian prediction: HR = 0.59, 95% CI = 0.48 to 0.73; IPCW and novel shrinkage approach: HR = 0.55, 95% CI = 0.31 to 0.99; IPCW and Bayesian prediction: HR = 0.58, 95% CI = 0.46 to 0.72)."
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.99
+      },
+      "analysisMethod": "ipcw",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-ipcw-optimistic",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.58,
+      "endpoint": "Predicted overall survival hazard ratio, inverse probability weighting with enthusiastic prior",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "location": "Abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "The observed phase 3 hazard ratio (HR = 0.71, 95% CI = 0.54 to 0.93) for overall survival was more conservative than the adjusted phase 2 estimates (RPSFTM and novel shrinkage approach: HR = 0.61, 95% CI = 0.29 to 1.29; RPSFTM and Bayesian prediction: HR = 0.59, 95% CI = 0.48 to 0.73; IPCW and novel shrinkage approach: HR = 0.55, 95% CI = 0.31 to 0.99; IPCW and Bayesian prediction: HR = 0.58, 95% CI = 0.46 to 0.72)."
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.72
+      },
+      "analysisMethod": "ipcw",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-cox",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.46,
+      "endpoint": "Overall survival without switching, sensitivity analysis using Cox model",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "location": "Supplementary Table 1, Supplementary materials.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "1b (Advanced refractory gastric and esophagogastric junction cancer with one or two lines of prior therapy)|RPSFT model (Cox PH)|0.46|0.20 – 1.05"
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2,
+        "upper": 1.05
+      },
+      "analysisMethod": "rpsft",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-weibull",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.45,
+      "endpoint": "Overall survival without switching, sensitivity analysis using Weibull model",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "location": "Supplementary Table 1, Supplementary materials.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "RPSFT model (Weibull)|0.45|0.19 – 1.05"
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 1.05
+      },
+      "analysisMethod": "rpsft",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-recensor",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.47,
+      "endpoint": "Overall survival without switching, sensitivity analysis using log-rank with recensoring",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "location": "Supplementary Table 1, Supplementary materials.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "RPSFT model (log-rank with recensoring)|0.47|0.21 – 1.05"
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.21,
+        "upper": 1.05
+      },
+      "analysisMethod": "rpsft",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-progression",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.37,
+      "endpoint": "Overall survival without switching, sensitivity analysis using weighting with time-varying progression",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "location": "Supplementary Table 1, Supplementary materials.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "IPCW (added disease progression as time-varying variable to the main model)|0.37|0.22 – 0.60"
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.6
+      },
+      "analysisMethod": "ipcw",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-subset",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.43,
+      "endpoint": "Overall survival without switching, sensitivity analysis using weighting with best subset selection",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "location": "Supplementary Table 1, Supplementary materials.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "IPCW (lines of prior therapy and number of sites with metastatic disease – variables identified based on best subset AIC approach)|0.43|0.26 – 0.72"
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.72
+      },
+      "analysisMethod": "ipcw",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-lasso",
+      "cohort": "p518-i",
+      "population": "INTEGRATE I, advanced gastric or gastro-oesophageal junction cancer after one or two lines of systemic therapy",
+      "groupBasis": "assigned-treatment",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.46,
+      "endpoint": "Overall survival without switching, sensitivity analysis using weighting with penalised variable selection",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "nAnalysed": 152,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "location": "Supplementary Table 1, Supplementary materials.docx page 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "IPCW (number of sites with metastatic disease – variable identified using LASSO approach with the minimum lambda)|0.46|0.27 – 0.77"
+      },
+      "context": {
+        "text": "INTEGRATE phase 2 (ACTRN12612000239864) included 152 participants with advanced gastric and esophagogastric junction cancer that had progressed after 1 or 2 prior lines of systemic therapy randomly assigned (2:1) to regorafenib or placebo.…overall survival defined as the time from random assignment to death from any cause",
+        "location": "Methods, Data sources and Table 1 footnote"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.77
+      },
+      "analysisMethod": "ipcw",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40455046-bias-null",
+      "cohort": "p518-sim",
+      "population": "INTEGRATE simulations passing the interim conditional power threshold under the null hypothesis",
+      "analysisUnit": "studies",
+      "groupBasis": "single-group",
+      "endpoint": "Bias in the pooled log hazard ratio under the null hypothesis",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "measure": "Bias in log hazard ratio",
+      "groups": [
+        {
+          "group": "Simulated trials",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.011
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "The bias in log hazard ratio for the subset of 10 000 simulated trials with a conditional power greater than 0.20 at interim analysis under the null hypothesis (HR = 1) was ‒0.011 and for the subset of 10 000 stimulated trials with a conditional power greater than 0.20 under the alternative hypothesis (HR = 0.67) was 0.005."
+      }
+    },
+    {
+      "id": "40455046-bias-alternative",
+      "cohort": "p518-sim",
+      "population": "INTEGRATE simulations passing the interim conditional power threshold under the alternative hypothesis",
+      "analysisUnit": "studies",
+      "groupBasis": "single-group",
+      "endpoint": "Bias in the pooled log hazard ratio under the alternative hypothesis",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "measure": "Bias in log hazard ratio",
+      "groups": [
+        {
+          "group": "Simulated trials",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.005
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212049/",
+        "text": "The bias in log hazard ratio for the subset of 10 000 simulated trials with a conditional power greater than 0.20 at interim analysis under the null hypothesis (HR = 1) was ‒0.011 and for the subset of 10 000 stimulated trials with a conditional power greater than 0.20 under the alternative hypothesis (HR = 0.67) was 0.005."
+      }
+    }
+  ]
+}

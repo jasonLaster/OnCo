@@ -332,3 +332,13 @@ import { pool502 } from "./ingestion-backfill-pool502-trials-2026-12-18"; ingest
 import { pool507 } from "./ingestion-backfill-pool507-trials-2026-12-18"; ingestionPools.push(pool507);
 import { pool505 } from "./ingestion-backfill-pool505-trials-2026-12-18"; ingestionPools.push(pool505);
 import { pool506 } from "./ingestion-backfill-pool506-trials-2026-12-18"; ingestionPools.push(pool506);
+import { pool508 } from "./ingestion-backfill-pool508-trials-2026-12-18"; ingestionPools.push(pool508);
+import { pool509 } from "./ingestion-backfill-pool509-trials-2026-12-18"; ingestionPools.push(pool509);
+import { pool510 } from "./ingestion-backfill-pool510-trials-2026-12-18"; ingestionPools.push(pool510);
+import { pool512 } from "./ingestion-backfill-pool512-trials-2026-12-18"; ingestionPools.push(pool512);
+import { pool513 } from "./ingestion-backfill-pool513-phase3-2026-12-18"; ingestionPools.push(pool513);
+import { pool516 } from "./ingestion-backfill-pool516-trials-2026-12-18"; ingestionPools.push(pool516);
+import { pool515 } from "./ingestion-backfill-pool515-trials-2026-12-18"; ingestionPools.push(pool515);
+import { pool517 } from "./ingestion-backfill-pool517-trials-2026-12-18"; ingestionPools.push(pool517);
+import { pool518 } from "./ingestion-backfill-pool518-trials-2026-12-18"; ingestionPools.push(pool518);
+import { pool519 } from "./ingestion-backfill-pool519-calgb-2026-12-18"; ingestionPools.push(pool519);

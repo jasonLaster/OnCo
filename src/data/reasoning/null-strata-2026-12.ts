@@ -42,6 +42,27 @@ function stratum(result: string, group: string, applicability: Record<string, st
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
 
+  // QuANTUM-First. Complete remission is part of composite remission. The transplant
+  // subset belongs to both analyses, but not to the separate no-transplant group.
+  ["40079105-cr-quiz-claim", "40079105-cr-quiz", [
+    stratum("40079105-os-hct", "Donor transplant in first complete remission", {
+      subgroup, analysis: postHoc, "post-randomization": laterTherapy,
+    }, "This estimate compares the assigned drugs within transplant recipients. It cannot establish a transplant benefit."),
+  ]],
+  ["40079105-crc-quiz-claim", "40079105-crc-quiz", [
+    stratum("40079105-os-hct", "Donor transplant in first complete remission within the broader remission group", {
+      subgroup, analysis: postHoc, "post-randomization": laterTherapy,
+    }, "The narrower estimate excludes people whose blood counts had yet to recover fully."),
+  ]],
+
+  // RATIONALE-302, overlapping post hoc subsets of the same survival comparison.
+  ["40179324-itt-os-claim", "40179324-itt-os", [
+    stratum("40179324-wt-os", "Wild-type NOTCH1", { subgroup, analysis: postHoc }),
+    stratum("40179324-tmb-low-os", "NOTCH1 mutation and low tumour mutational burden", { subgroup, analysis: postHoc }),
+    stratum("40179324-tap-low-os", "NOTCH1 mutation and PD-L1 tumour area positivity below 10%", { subgroup, analysis: postHoc }),
+    stratum("40179324-neither-os", "Wild-type NOTCH1 and PD-L1 tumour area positivity below 10%", { subgroup, analysis: postHoc }),
+  ]],
+
   // tnbc-residual
   ["report-keynote-522-efs-hr-itt-2022", "keynote-522-efs-hr-itt-2022", [
     stratum("keynote-522-efs-hr-rcb0", "Residual cancer burden category 0 at surgery", { "post-randomization": response, analysis: exploratory }),
@@ -522,6 +543,21 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   // nasopharyngeal-carcinoma
+  // Xie et al. split the randomised groups by nodal stage in a post hoc analysis.
+  ["40233976-dmfs-hr-claim", "40233976-dmfs-hr", [
+    stratum("40233976-n2-dmfs-hr", "N2 disease at enrolment", { subgroup, analysis: postHoc }),
+    stratum("40233976-n3-dmfs-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
+  ["40233976-os-hr-claim", "40233976-os-hr", [
+    stratum("40233976-n2-os-hr", "N2 disease at enrolment", { subgroup, analysis: postHoc }),
+    stratum("40233976-n3-os-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
+  ["40233976-lrrfs-hr-claim", "40233976-lrrfs-hr", [
+    stratum("40233976-n3-lrrfs-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
+  ["40233976-dfs-hr-claim", "40233976-dfs-hr", [
+    stratum("40233976-n3-dfs-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
   ["npc-cap-os-hr", "npc-cap-os-hr", [
     stratum("p14-gu-cap-negative", "Negative baseline plasma EBV DNA", { subgroup }),
   ]],

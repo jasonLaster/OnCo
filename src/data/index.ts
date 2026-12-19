@@ -110,6 +110,8 @@ import { papersWave80Pool449 } from "./papers-wave80-pool449";
 import { papersWave81Pool454 } from "./papers-wave81-pool454";
 import { papers496, trials496 } from "./papers-trials-pool496-2026-12-18";
 import { papers503, falconBreast } from "./papers-trials-pool503-2026-12-18";
+import { papers519, trials519 } from "./papers-calgb-40601-2026-12-18";
+import { papers517, trials517 } from "./papers-trials-pool517-2026-12-18";
 import { papers499, trials499 } from "./papers-trials-pool499-2026-12-18";
 import { checkmate73l, phaseThreeReports493 } from "./papers-trials-pool493-2026-12-18";
 import { papersPool488, trialsPool488 } from "./papers-trials-pool488-2026-12-18";
@@ -136,8 +138,16 @@ import { papersPool504, trialsPool504 } from "./papers-trials-pool504-2026-12-18
 import { papersPool505, trialsPool505 } from "./papers-trials-pool505-2026-12-18";
 import { papersPool494, trialsPool494 } from "./papers-trials-pool494-2026-12-18";
 import { papersPool507, trialsPool507 } from "./papers-pool507-trials-2026-12-18";
+import { papersPool508 } from "./papers-pool508-trials-2026-12-18";
 import { papersPool481, trialsPool481 } from "./papers-pool481-trials-2026-12-18";
+import { papersPool509, trialsPool509 } from "./papers-trials-pool509-2026-12-18";
+import { papersPool510, trialsPool510 } from "./papers-trials-pool510-2026-12-18";
 import { papersPool506, trialsPool506 } from "./papers-trials-pool506-2026-12-18";
+import { papersPool512, trialsPool512 } from "./papers-trials-pool512-2026-12-18";
+import { papersPool516, trialsPool516 } from "./papers-trials-pool516-2026-12-18";
+import { papersPool513, trialsPool513 } from "./papers-trials-pool513-2026-12-18";
+import { papersPool515, trialsPool515 } from "./papers-trials-pool515-2026-12-18";
+import { papersPool518, trialsPool518 } from "./papers-trials-pool518-2026-12-18";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
@@ -672,6 +682,8 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool488, ...trialsPool488,
   ...subgroupTrials, ...trialSubgroupPapers,
   ...papers503, falconBreast,
+  ...papers517, ...trials517,
+  ...papers519, ...trials519,
   ...papers499, ...trials499,
   ...papersPool492, ...trialsPool492,
   ...trialOutcomePapers, ...trialOutcomeStudies,
@@ -692,8 +704,16 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool505, ...papersPool505,
   ...trialsPool494, ...papersPool494,
   ...trialsPool507, ...papersPool507,
+  ...papersPool508,
   ...trialsPool481, ...papersPool481,
+  ...trialsPool509, ...papersPool509,
+  ...trialsPool510, ...papersPool510,
   ...trialsPool506, ...papersPool506,
+  ...trialsPool512, ...papersPool512,
+  ...trialsPool516, ...papersPool516,
+  ...trialsPool513, ...papersPool513,
+  ...trialsPool515, ...papersPool515,
+  ...trialsPool518, ...papersPool518,
   ...papersWave82Pool457,
   ...trialsPool502, ...papersPool502,
   rezorTrial, ...papersPool490,
@@ -1110,6 +1130,9 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
     if (TRIAL_REGISTRY_ARMS[t.id]) t = { ...t, arms: withRegistryArms(t.id, t.arms) };
     // Key papers found for trials by scripts/fetch-trial-papers.ts (wave 1), kept in one file rather than edited into every trial file.
     if (t.id === "idea-collaboration") t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...wave11cPapers.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
+    if (t.id === "penelope-b" || t.id === "nct05079230") {
+      t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...papersPool513.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
+    }
     if (trialKeyPapersWave1[t.id]) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...trialKeyPapersWave1[t.id].filter((id) => !(t.keyPapers ?? []).includes(id))] };
     // Sponsors verified through the ClinicalTrials.gov lead-sponsor field by scripts/fetch-company-drugs.ts (wave 6).
     if (trialCompaniesWave6[t.id]) t = { ...t, companies: [...(t.companies ?? []), ...trialCompaniesWave6[t.id].filter((id) => !(t.companies ?? []).includes(id))] };

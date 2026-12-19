@@ -29,7 +29,7 @@ export const trialsPool535: TrialInput[] = [
     setting: "Relapsed or refractory multiple myeloma after at least 1 prior line of therapy",
     tldr: "Adding daratumumab to bortezomib and dexamethasone helped people whose myeloma had come back after earlier treatment.",
     summary: "This open-label trial randomised patients with relapsed or refractory myeloma to bortezomib and dexamethasone with or without daratumumab. A later post hoc paper pooled patients with 1 prior line of therapy from this trial and POLLUX and split them by how soon the myeloma returned.",
-    result: "In the pooled post hoc analysis, daratumumab regimens lengthened progression-free survival in both early and late relapse.",
+    result: "In the pooled post hoc analysis, progression-free survival was longer with daratumumab regimens in both early and late relapse.",
     links: [registry("NCT02136134"), article("PMC10820288")],
   },
   {
@@ -38,7 +38,7 @@ export const trialsPool535: TrialInput[] = [
     setting: "Relapsed or refractory multiple myeloma after at least 1 prior line of therapy",
     tldr: "Adding daratumumab to lenalidomide and dexamethasone helped people whose myeloma had come back after earlier treatment.",
     summary: "This open-label trial randomised patients with relapsed or refractory myeloma to lenalidomide and dexamethasone with or without daratumumab. A later post hoc paper pooled patients with 1 prior line of therapy from this trial and CASTOR and split them by how soon the myeloma returned.",
-    result: "In the pooled post hoc analysis, daratumumab regimens lengthened progression-free survival in both early and late relapse.",
+    result: "In the pooled post hoc analysis, progression-free survival was longer with daratumumab regimens in both early and late relapse.",
     links: [registry("NCT02076009"), article("PMC10820288")],
   },
 ];
@@ -58,7 +58,7 @@ export const papersPool535: PaperInput[] = [
     id: "paper-bms-986205-nivolumab-hcc-phase-1-2", name: "BMS-986205 and nivolumab as first-line therapy in liver cancer",
     authors: "Huynh JC, Cho M, et al.", journal: "Investigational New Drugs", paperType: "nonrandomized-trial", studyRole: "primary-report",
     cancers: ["hcc"], drugs: ["nivolumab"], participants: 8,
-    tldr: "No serious drug-limiting side effects appeared in a small group of people with liver cancer. One person's tumour shrank.",
+    tldr: "No dose-limiting side effects appeared in the 6 people who could be assessed, but 2 of 8 had serious side effects, including pancreatitis that stopped treatment. One person's tumour shrank.",
     summary: "This open-label phase 1 and 2 study gave the oral IDO inhibitor BMS-986205 with nivolumab to adults with previously untreated liver cancer. The report covers the dose-escalation phase. Eight patients received the combination and every patient had liver function graded Child-Pugh A.",
     findings: [
       "No dose-limiting toxicities occurred among the 6 patients who could be assessed, and the maximum tolerated dose was not determined.",
@@ -81,7 +81,7 @@ export const papersPool535: PaperInput[] = [
       "Adverse events of grade 3 or higher occurred in 68.7% and 67.2% of treated patients.",
     ],
     whatItMeans: "Arfolitixorin at the dose tested gave no advantage over leucovorin. The authors suggest the dose may have been too low.",
-    caveats: ["The primary analysis used a median follow-up of 266 days, which is short for survival. The per-protocol analysis covered fewer than two thirds of randomised patients because of protocol deviations.", "The paper does not state when overall survival is measured from. Exploratory gene-expression survival curves and Japanese duration-of-response and overall-survival confidence intervals from the DOCX supplement have figure-only or Symbol-font hyphen limitations."],
+    caveats: ["The primary analysis used a median follow-up of 266 days, which is short for survival. The per-protocol analysis covered fewer than two thirds of randomised patients because of protocol deviations.", "The paper does not state when overall survival is measured from. Survival curves split by gene expression appear only as figures. The methods describe two-sided tests, but the main P values for response, progression-free survival and duration of response are one-sided."],
   },
   {
     ...report("38048391", "PMC10820288", "10.1182/bloodadvances.2023010579", ["castor", "pollux"], ["NCT02136134", "NCT02076009"]),
@@ -94,7 +94,7 @@ export const papersPool535: PaperInput[] = [
       "Median progression-free survival with daratumumab versus control was 27.9 versus 10.0 months with early relapse (hazard ratio 0.35) and 51.8 versus 14.4 months with late relapse (hazard ratio 0.35).",
       "Median overall survival was 65.0 versus 38.2 months with early relapse and was not reached versus 67.3 months with late relapse.",
     ],
-    whatItMeans: "Patients who relapsed early still did worse than those who relapsed late, but daratumumab regimens lengthened progression-free survival in both groups.",
-    caveats: ["The relapse subgroups were defined after the trials and were not randomisation strata. Comparisons within each subgroup keep the original randomised arms but were not powered or corrected for multiple testing.", "No safety data are reported in this paper, and the paper states no starting point for overall survival. Individual-study progression-free survival at the 18-month cutoff is shown only in Kaplan-Meier figures without printed hazard ratios or medians in the text layer."],
+    whatItMeans: "Patients who relapsed early still did worse than those who relapsed late, but progression-free survival was longer with daratumumab regimens in both groups.",
+    caveats: ["The relapse subgroups were defined after the trials and were not randomisation strata. Comparisons within each subgroup keep the original randomised arms but were not powered or corrected for multiple testing.", "No safety data are reported in this paper, and the paper states no starting point for overall survival. Individual-study progression-free survival at the 18-month cutoff is shown only in Kaplan-Meier figures without printed hazard ratios or medians.", "A 2024 erratum corrected table footnotes about which P values came from which test. No result in the tables changed."],
   },
 ];

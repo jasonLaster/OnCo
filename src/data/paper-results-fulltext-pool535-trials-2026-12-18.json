@@ -347,7 +347,7 @@
    "population": "DLT-evaluable adults with untreated, unresectable or metastatic hepatocellular carcinoma treated at dose level 1 (50 mg) or dose level 2 (100 mg) of BMS-986,205 with nivolumab",
    "endpoint": "Dose-limiting toxicities by dose level",
    "endpointType": "safety",
-   "groupBasis": "assigned-treatment",
+   "groupBasis": "received-treatment",
    "kind": "observed-proportion",
    "source": {
     "section": "abstract",
@@ -4641,6 +4641,11 @@
     "location": "TABLE 2",
     "text": "Confirmed best overall response, n (%) | Arfolitixorin arm (n = 245) | Leucovorin arm (n = 245)"
    },
+   "sourceConflict": {
+    "location": "Materials and Methods, Statistical Analysis",
+    "text": "Statistical significance was accepted on the basis of a two-tailed P value of ≤0.05.",
+    "note": "The methods describe two-tailed testing, but the abstract labels this P value as a superiority test and its size fits a one-sided test of arfolitixorin being better. Read it as one-sided."
+   },
    "analysis": "primary",
    "analysisSet": "intention-to-treat",
    "assessment": "Confirmed best overall response from the start of treatment to the end of treatment or the last assessment before database lock",
@@ -4671,6 +4676,7 @@
    "hypothesisTest": {
     "pValue": 0.57,
     "relation": "equal",
+    "sidedness": "one-sided",
     "testType": "superiority",
     "test": "Stratified Cochran-Mantel-Haenszel chi-square test"
    }
@@ -4693,6 +4699,11 @@
     "location": "Results, Trial and Patient Characteristics; Materials and Methods, Statistical Analysis",
     "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … a stratified Cochran Mantel–Haenszel χ2 test was used to evaluate differences between treatment arms"
    },
+   "sourceConflict": {
+    "location": "Materials and Methods, Statistical Analysis",
+    "text": "Statistical significance was accepted on the basis of a two-tailed P value of ≤0.05.",
+    "note": "The methods describe two-tailed testing, but the abstract labels this P value as a superiority test and its size fits a one-sided test of arfolitixorin being better. Read it as one-sided."
+   },
    "analysis": "primary",
    "analysisSet": "intention-to-treat",
    "nAnalysed": 490,
@@ -4703,7 +4714,8 @@
    "referenceGroup": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
    "hypothesisTest": {
     "pValue": 0.57,
-    "relation": "equal"
+    "relation": "equal",
+    "sidedness": "one-sided"
    }
   },
   {
@@ -4765,6 +4777,11 @@
     "location": "Results, Trial and Patient Characteristics; Interim and Primary Efficacy Results",
     "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … At this timepoint, the median follow-up was 266 days."
    },
+   "sourceConflict": {
+    "location": "Materials and Methods, Statistical Analysis",
+    "text": "Statistical significance was accepted on the basis of a two-tailed P value of ≤0.05.",
+    "note": "The methods describe two-tailed testing, but Supplementary Figure 1 prints a two-sided P value of 0.7589 for this comparison, twice the value in the text. The text value is one-sided."
+   },
    "analysis": "secondary",
    "analysisSet": "intention-to-treat",
    "timeOrigin": "randomization",
@@ -4785,7 +4802,8 @@
    },
    "hypothesisTest": {
     "pValue": 0.38,
-    "relation": "equal"
+    "relation": "equal",
+    "sidedness": "one-sided"
    }
   },
   {
@@ -4847,6 +4865,11 @@
     "location": "Results, Trial and Patient Characteristics; Interim and Primary Efficacy Results",
     "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … At this timepoint, the median follow-up was 266 days."
    },
+   "sourceConflict": {
+    "location": "Materials and Methods, Statistical Analysis",
+    "text": "Statistical significance was accepted on the basis of a two-tailed P value of ≤0.05.",
+    "note": "The methods describe two-tailed testing, but the hazard ratio and interval give a two-sided P value well below the one printed. The printed value fits a one-sided test of arfolitixorin being better."
+   },
    "analysis": "secondary",
    "analysisSet": "intention-to-treat",
    "timeOrigin": "not-stated",
@@ -4867,7 +4890,8 @@
    },
    "hypothesisTest": {
     "pValue": 0.78,
-    "relation": "equal"
+    "relation": "equal",
+    "sidedness": "one-sided"
    }
   },
   {
@@ -5302,6 +5326,11 @@
     "location": "Results, Secondary Efficacy and Quality-of-life Results",
     "text": "Median DoR after censoring, measured in patients who achieved at least a partial treatment response (n = 118 for arfolitixorin and 121 for leucovorin), demonstrated the same trend [12.2 and 12.9 months, respectively, HR = 0.95 (95% CI: 0.64–1.41); P = 0.40]"
    },
+   "sourceConflict": {
+    "location": "Materials and Methods, Statistical Analysis",
+    "text": "Statistical significance was accepted on the basis of a two-tailed P value of ≤0.05.",
+    "note": "The methods describe two-tailed testing, but Supplementary Figure 2 prints a two-sided P value of 0.8066 for this comparison, twice the value in the text. The text value is one-sided."
+   },
    "analysis": "secondary",
    "analysisSet": "evaluable",
    "timeOrigin": "first-response",
@@ -5315,7 +5344,8 @@
    },
    "hypothesisTest": {
     "pValue": 0.4,
-    "relation": "equal"
+    "relation": "equal",
+    "sidedness": "one-sided"
    }
   },
   {
@@ -5880,6 +5910,11 @@
     "location": "Supplementary Table 5 (crc-23-0361-s05.docx), ORR",
     "text": "N | 173 | 166"
    },
+   "sourceConflict": {
+    "location": "Results, Interim and Primary Efficacy Results",
+    "text": "the ORR was 48.0% (95% CI: 40.3−55.6) for arfolitixorin and 43.4% (95% CI: 35.7−51.2) for leucovorin",
+    "note": "The response rates are higher with arfolitixorin, which gives an odds ratio above 1, yet the paper prints 0.78. The paper does not say which arm was the reference, so the direction of the printed ratio is uncertain."
+   },
    "analysis": "interim",
    "analysisSet": "evaluable",
    "maturity": {
@@ -6105,7 +6140,7 @@
    "sourceConflict": {
     "location": "Supplementary Table 14(c) (crc-23-0361-s14.docx)",
     "text": "Mediana | 12.9 (10.4NR) | 14.7 (11.1NR) | 1.386 (0.6482.967)b | 0.66",
-    "note": "Main text reports Japanese subgroup PFS HR = 1.37 (95% CI 0.65 to 2.9), whereas Supplementary Table 14(c) reports HR = 1.386 (95% CI 0.648 to 2.967, printed with a Symbol-font hyphen omitted from DOCX text extraction); both give P = 0.66 and cross 1."
+    "note": "Main text reports Japanese subgroup PFS HR = 1.37 (95% CI 0.65 to 2.9), whereas Supplementary Table 14(c) reports HR = 1.386 (95% CI 0.648 to 2.967); both give P = 0.66 and cross 1."
    },
    "analysis": "exploratory",
    "analysisSet": "intention-to-treat",

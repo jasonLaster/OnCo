@@ -3112,10 +3112,7 @@
       "adjustment": "adjusted",
       "model": {
         "type": "cox",
-        "covariates": [
-          "baseline HRQoL score",
-          "HRQoL response status at landmark",
-          "treatment arm",
+        "stratifiedBy": [
           "IMDC prognostic score (1-2 vs 3-6)",
           "geographic region"
         ]
@@ -3198,7 +3195,6 @@
       "subgroup": {
         "definition": "Investigator-selected gemcitabine plus cisplatin backbone",
         "basis": "received-treatment",
-        "formedAt": "before-randomization",
         "containedIn": "IMvigor130 arm A (n = 451) and arm C (n = 400)",
         "prespecified": false
       },
@@ -3235,7 +3231,6 @@
       "subgroup": {
         "definition": "Investigator-selected gemcitabine plus carboplatin backbone",
         "basis": "received-treatment",
-        "formedAt": "before-randomization",
         "containedIn": "IMvigor130 arm A (n = 451) and arm C (n = 400)",
         "prespecified": false
       },
@@ -3341,7 +3336,6 @@
       "subgroup": {
         "definition": "PD-L1 SP142 IC2/3 tumours treated with gemcitabine plus cisplatin",
         "basis": "measured-characteristic",
-        "formedAt": "before-randomization",
         "containedIn": "IMvigor130 participants receiving gemcitabine plus cisplatin",
         "prespecified": false
       },
@@ -3378,7 +3372,6 @@
       "subgroup": {
         "definition": "PD-L1 SP142 IC2/3 tumours treated with gemcitabine plus carboplatin",
         "basis": "measured-characteristic",
-        "formedAt": "before-randomization",
         "containedIn": "IMvigor130 participants receiving gemcitabine plus carboplatin",
         "prespecified": false
       },

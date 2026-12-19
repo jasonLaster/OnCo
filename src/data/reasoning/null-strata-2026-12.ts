@@ -42,6 +42,14 @@ function stratum(result: string, group: string, applicability: Record<string, st
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
 
+  // RATIONALE-302, overlapping post hoc subsets of the same survival comparison.
+  ["40179324-itt-os-claim", "40179324-itt-os", [
+    stratum("40179324-wt-os", "Wild-type NOTCH1", { subgroup, analysis: postHoc }),
+    stratum("40179324-tmb-low-os", "NOTCH1 mutation and low tumour mutational burden", { subgroup, analysis: postHoc }),
+    stratum("40179324-tap-low-os", "NOTCH1 mutation and PD-L1 tumour area positivity below 10%", { subgroup, analysis: postHoc }),
+    stratum("40179324-neither-os", "Wild-type NOTCH1 and PD-L1 tumour area positivity below 10%", { subgroup, analysis: postHoc }),
+  ]],
+
   // tnbc-residual
   ["report-keynote-522-efs-hr-itt-2022", "keynote-522-efs-hr-itt-2022", [
     stratum("keynote-522-efs-hr-rcb0", "Residual cancer burden category 0 at surgery", { "post-randomization": response, analysis: exploratory }),

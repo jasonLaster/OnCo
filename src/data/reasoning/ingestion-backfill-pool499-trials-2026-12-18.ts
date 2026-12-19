@@ -48,7 +48,28 @@ const additions = {
       { id: "p499-o-response", description: "OCTANS responders", containedIn: "p499-o" },
       { id: "p499-o-gain", description: "OCTANS with gain of 1q21", containedIn: "p499-o" },
       { id: "p499-o-amp", description: "OCTANS with amplification of 1q21", containedIn: "p499-o" },
-    ], bindings: [], claims: [], defeaters: [],
+    ],
+    bindings: [{
+      result: "39227450-pfs", endpoint: "progression-free-survival", population: designs.octans.population,
+      intervention: [...designs.octans.intervention], comparator: [...designs.octans.comparator], comparatorKind: designs.octans.comparatorKind,
+    }],
+    claims: [{
+      id: "39227450-pfs-claim", kind: "effect", situation: designs.octans.population,
+      outcome: { endpoint: "progression-free-survival", timeOrigin: "not-stated" },
+      intervention: [...designs.octans.intervention], comparator: [...designs.octans.comparator],
+      statement: "OCTANS enrolled Asian adults with newly diagnosed myeloma who could not have a transplant. With daratumumab added to bortezomib, melphalan and prednisone versus those medicines alone, the hazard ratio for progression or death was 0.35 overall (95% confidence interval 0.23 to 0.52). In the subgroup with a gain of 1q21, the estimate was 0.38 (95% confidence interval 0.06 to 2.33).",
+      evidence: [
+        { result: "39227450-pfs", direction: "supports", inference: "randomized-comparison" },
+        { result: "39227450-pfs-gain", direction: "disputes", inference: "randomized-subgroup",
+          applicability: { subgroup: "The wide interval includes both benefit and harm in this subgroup." },
+          overlapNote: "Participants with a gain of 1q21 also contributed to the overall result." },
+      ],
+    }],
+    defeaters: [{
+      id: "39227450-pfs-claim-limit", target: { claim: "39227450-pfs-claim" },
+      kind: "undercutting", status: "residual", basis: { result: "39227450-pfs-gain" },
+      statement: "The trial was open label and the daratumumab group could continue treatment longer. The overall estimate cannot establish a benefit for people with a gain of 1q21.",
+    }],
   },
   "metastatic-nsclc": {
     cohorts: [
@@ -71,11 +92,9 @@ const additions = {
       id: "39250535-pfs-all-claim", kind: "effect", situation: lung.population,
       outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
       intervention: [...lung.intervention], comparator: [...lung.comparator],
-      statement: "In TROPION-Lung01 for previously treated advanced non-small-cell lung cancer, the hazard ratio for progression or death with datopotamab deruxtecan versus docetaxel was 0.75 overall (95% confidence interval 0.62 to 0.91). The effect differed by tumour type (interaction p = 0.0006). For squamous tumours the estimate was 1.41 (95% confidence interval 0.95 to 2.08), leaving benefit uncertain.",
+      statement: "In TROPION-Lung01 for previously treated advanced non-small-cell lung cancer, the hazard ratio for progression or death with datopotamab deruxtecan versus docetaxel was 0.75 overall (95% confidence interval 0.62 to 0.91). In the post hoc analysis of squamous tumours the estimate was 1.41 (95% confidence interval 0.95 to 2.08), leaving benefit uncertain.",
       evidence: [
         { result: "39250535-pfs-all", direction: "supports", inference: "randomized-comparison" },
-        { result: "39250535-pfs-interaction", direction: "supports", inference: "randomized-comparison",
-          overlapNote: "The interaction test compares tumour types within the same trial." },
         { result: "39250535-pfs-sq", direction: "disputes", inference: "randomized-subgroup",
           applicability: { analysis: "Histology was a planned subgroup. The analysis using case report forms was post hoc." } },
       ],
@@ -100,10 +119,11 @@ const additions = {
 
 const limits = {
   run: "The safety run-in was small and only assessed dose-limiting toxicity during the first cycle.",
-  adaptation: "The trial stopped early. Only the first eligible patients without recent antibiotics entered this analysis. The confidence interval crosses no effect.",
+  adaptation: "The trial stopped at the interim analysis. Only the first eligible patients without recent antibiotics entered this analysis. The confidence interval crosses no effect.",
   early: "This interim comparison covered only the first eligible patients without recent antibiotics. The trial stopped before expansion.",
   btcSafety: "Safety covers treated patients. People on bintrafusp alfa spent less time on treatment.",
   octans: "This was an open trial in Asian patients ineligible for transplant. The daratumumab group could continue treatment longer.",
+  cytogenetics: "These subgroup estimates cannot establish whether the chromosome changes predict benefit. The interval for the gain subgroup includes no effect.",
   octansNull: "This secondary analysis in an open trial remains uncertain because the confidence interval crosses no effect.",
   mrd: "The marrow tests were exploratory and focused on people with deep responses. A negative test does not establish longer survival.",
   lung: "Patients knew which treatment they received. Independent reviewers assessed scans without knowing the treatment.",
@@ -117,19 +137,20 @@ const limits = {
 export const pool499 = definePool({
   pool: 499, results: batch, additions, designs, limits,
   rules: {
-    kind: (r, c) => r.endpointType === "patient-reported" || r.id === "38875119-run-os" ? "rate" : DEFAULT_RULES.kind(r, c),
-    inference: (r, c) => r.endpointType === "patient-reported" ? "observational-rate"
+    kind: (r, c) => r.subgroup || r.kind === "interaction-test" || r.endpointType === "patient-reported" || r.id === "38875119-run-os" ? "rate" : DEFAULT_RULES.kind(r, c),
+    inference: (r, c) => r.kind === "interaction-test" ? "rate-description"
+      : r.endpointType === "patient-reported" ? "observational-rate"
       : c.design === designs.run ? "single-arm" : DEFAULT_RULES.inference(r, c),
     uncontrolled: { when: (_, c) => c.design.comparatorKind === "none", note: "There was no concurrent comparison group." },
   },
   readings: [
     ["38875119-dlt", "run", "adverse-event", "run", "In the safety run-in of the trial by Oh and colleagues in advanced biliary tract cancer, neither the Asian nor the non-Asian cohort had dose-limiting toxicity with bintrafusp alfa, gemcitabine and cisplatin."],
     ["38875119-run-os", "run", "overall-survival", "run", "In the safety run-in by Oh and colleagues, median survival among 12 people receiving bintrafusp alfa, gemcitabine and cisplatin for advanced biliary tract cancer was 11.6 months."],
-    ["38875119-os", "biliary", "overall-survival", "adaptation", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. For bintrafusp alfa versus placebo, the hazard ratio for death was 1.23 (95% confidence interval 0.66 to 2.28)."],
+    ["38875119-os", "biliary", "overall-survival", "adaptation", "In the interim analysis of advanced biliary tract cancer by Oh and colleagues, both groups received gemcitabine and cisplatin. For bintrafusp alfa versus placebo, the hazard ratio for death was 1.23 (95% confidence interval 0.66 to 2.28)."],
     ["38875119-os-median", "biliary", "overall-survival", "early", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. Median overall survival was 11.5 months in both groups."],
-    ["38875119-pfs", "biliary", "progression-free-survival", "adaptation", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. For bintrafusp alfa versus placebo, the hazard ratio for progression or death was 1.08 (95% confidence interval 0.7 to 1.66)."],
+    ["38875119-pfs", "biliary", "progression-free-survival", "adaptation", "In the interim analysis of advanced biliary tract cancer by Oh and colleagues, both groups received gemcitabine and cisplatin. For bintrafusp alfa versus placebo, the hazard ratio for progression or death was 1.08 (95% confidence interval 0.7 to 1.66)."],
     ["38875119-pfs-median", "biliary", "progression-free-survival", "early", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. In that order, median progression-free survival was 5.5 months versus 5.6 months."],
-    ["38875119-orr-odds", "biliary", "objective-response", "adaptation", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. For bintrafusp alfa versus placebo, the odds ratio for objective response was 2.01 (95% confidence interval 0.9 to 4.47)."],
+    ["38875119-orr-odds", "biliary", "objective-response", "adaptation", "In the interim analysis of advanced biliary tract cancer by Oh and colleagues, both groups received gemcitabine and cisplatin. For bintrafusp alfa versus placebo, the odds ratio for objective response was 2.01 (95% confidence interval 0.9 to 4.47)."],
     ["38875119-orr", "biliary", "objective-response", "early", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. In that order, tumours responded in 23 of 73 (31.5%) versus 15 of 77 (19.5%) patients."],
     ["38875119-cr", "biliary", "complete-response", "early", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. In that order, a complete response occurred in 0 of 73 (0%) versus 1 of 77 (1.3%) patients."],
     ["38875119-severe", "biliary", "adverse-event", "btcSafety", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. In that order, severe adverse events occurred in 68.5% of 146 versus 74.5% of 149 patients."],
@@ -137,7 +158,8 @@ export const pool499 = definePool({
     ["38875119-bleeding", "biliary", "adverse-event", "btcSafety", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. In that order, bleeding occurred in 28.8% of 146 versus 7.4% of 149 patients."],
     ["38875119-stop", "biliary", "treatment-discontinuation", "btcSafety", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. In that order, adverse events attributed to bintrafusp alfa or placebo led to permanent discontinuation in 6.8% of 146 versus 2% of 149 patients."],
     ["38875119-early-death", "biliary", "early-death", "btcSafety", "Oh and colleagues compared bintrafusp alfa with placebo alongside gemcitabine and cisplatin for untreated advanced biliary tract cancer. In that order, death within 60 days of starting treatment occurred in 11 of 146 (7.5%) versus 1.3% of 149 patients."],
-    ["39227450-pfs", "octans", "progression-free-survival", "octans", "OCTANS enrolled Asian adults with newly diagnosed myeloma who could not have a transplant. With daratumumab added to bortezomib, melphalan and prednisone versus those medicines alone, the hazard ratio for progression or death was 0.35 (95% confidence interval 0.23 to 0.52)."],
+    ["39227450-pfs-gain", "octans", "progression-free-survival", "cytogenetics", "In the OCTANS subgroup with myeloma and a gain of 1q21, the hazard ratio for progression or death with daratumumab added to bortezomib, melphalan and prednisone versus those medicines alone was 0.38 (95% confidence interval 0.06 to 2.33)."],
+    ["39227450-pfs-amp", "octans", "progression-free-survival", "cytogenetics", "In the OCTANS subgroup with myeloma and amplification of 1q21, the hazard ratio for progression or death with daratumumab added to bortezomib, melphalan and prednisone versus those medicines alone was 0.34 (95% confidence interval 0.20 to 0.59)."],
     ["39227450-pfs-median", "octans", "progression-free-survival", "octans", "OCTANS enrolled Asian adults with newly diagnosed myeloma who could not have a transplant. With daratumumab added to bortezomib, melphalan and prednisone versus those medicines alone, median progression-free survival was 38.7 months versus 19.2 months."],
     ["39227450-os", "octans", "overall-survival", "octansNull", "OCTANS enrolled Asian adults with newly diagnosed myeloma who could not have a transplant. With daratumumab added to bortezomib, melphalan and prednisone versus those medicines alone, the hazard ratio for death was 0.6 (95% confidence interval 0.35 to 1.03)."],
     ["39227450-os-median", "octans", "overall-survival", "octans", "OCTANS enrolled Asian adults with newly diagnosed myeloma who could not have a transplant. With daratumumab added to bortezomib, melphalan and prednisone versus those medicines alone, neither group had reached median overall survival after a median follow-up of 41.2 months."],

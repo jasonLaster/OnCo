@@ -137,7 +137,7 @@ export const papersPool498: PaperInput[] = [
       "At the cut-off, 32 of 137 and 34 of 138 people had died. The overall survival analysis was immature.",
       "Grade 3 or higher diarrhoea affected 26 of 137 people on dirozalkib and 1 of 138 on crizotinib.",
     ],
-    caveats: ["The authors analysed intracranial progression and the subset with regulatory information on testing kits after the fact. They did not report a separate starting point for intracranial progression.", "The trial compared dirozalkib with crizotinib and allowed prior chemotherapy."],
+    caveats: ["The authors analysed intracranial progression and the subset with regulatory information on testing kits after the fact. They did not report a separate starting point for intracranial progression.", "The published analysis counts progression-free survival from randomisation. Section 10.4.4 of the accompanying protocol counts it from the first study treatment."],
     whatItMeans: "The results inform a comparison before treatment with an ALK inhibitor. Longer follow-up is needed to compare overall survival.",
   },
 ];

@@ -64,7 +64,9 @@ export const papersPool501: PaperInput[] = [
       "Some counts and percentages in the safety table disagree, including those for low white blood cell counts. The overall severe side-effect figures come from the results text."],
   },
   {
-    ...leap, kind: "paper", id: "paper-leap-001", name: "First-line lenvatinib and pembrolizumab compared with chemotherapy in advanced endometrial cancer",
+    ...leap,
+    links: [...leap.links, { label: "LEAP-001 protocol, amendment 7, section 9.4", url: "https://cdn.clinicaltrials.gov/large-docs/01/NCT03884101/Prot_SAP_000.pdf#page=126" }],
+    kind: "paper", id: "paper-leap-001", name: "First-line lenvatinib and pembrolizumab compared with chemotherapy in advanced endometrial cancer",
     journal: "Journal of Clinical Oncology", year: 2025, authors: "Marth C, Moore RG, et al.",
     pmid: "39591551", doi: "10.1200/JCO-24-01326", reading: reading("PMC11936476"),
     paperType: "rct", studyRole: "primary-report", trials: ["leap-001"], registrations: [registry("NCT03884101")],
@@ -72,7 +74,7 @@ export const papersPool501: PaperInput[] = [
     findings: ["With proficient mismatch repair, median overall survival was 30.9 months with lenvatinib and pembrolizumab and 29.4 months with chemotherapy.",
       "Treatment-related side effects of grade 3 or higher affected 331 of 420 and 274 of 411 treated participants, respectively."],
     whatItMeans: "The results leave uncertainty about replacing first-line chemotherapy in this population.",
-    caveats: ["The later progression analysis was descriptive. The trial could not establish differences by tumour subtype. The separate data supplement was unavailable for verification."],
+    caveats: ["The later progression analysis was descriptive. The trial could not establish differences by tumour subtype. The public protocol counts progression-free and overall survival from randomisation. This amendment postdates the final data cutoff. We could not compare it with the journal’s protocol attachment."],
   },
   {
     asOf, kind: "paper", id: "paper-aspen-neuropathy", name: "Peripheral neuropathy during treatment for Waldenström macroglobulinaemia in ASPEN",

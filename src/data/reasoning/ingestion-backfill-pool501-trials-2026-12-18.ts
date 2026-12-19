@@ -82,7 +82,8 @@ const aspen = "In ASPEN participants with Waldenström macroglobulinaemia and ne
 export const pool501 = definePool({
   pool: 501, results: batch, additions, designs, limits,
   rules: {
-    kind: (r, c) => c.design.slice === "waldenstrom-treatment" ? "rate" : DEFAULT_RULES.kind(r, c),
+    kind: (r, c) => r.subgroup || c.limit === limits.progression || c.limit === limits.response || c.design.slice === "waldenstrom-treatment"
+      ? "rate" : DEFAULT_RULES.kind(r, c),
     inference: (r, c) => c.design.slice === "waldenstrom-treatment" ? "observational-comparison" : DEFAULT_RULES.inference(r, c),
   },
   readings: [
@@ -100,13 +101,13 @@ export const pool501 = definePool({
     ["39579142-related-severe", "preserve", "adverse-event", "treated", preserve + "17.6% of 159 versus 17.5% of 160 treated participants had a grade 3 or 4 treatment-related adverse event."],
     ["39579142-serious", "preserve", "adverse-event", "treated", preserve + "47 of 159 versus 47 of 160 treated participants had a serious adverse event."],
     ["39579142-fatal", "preserve", "adverse-event", "treated", preserve + "8 of 159 versus 3 of 160 treated participants died following an adverse event."],
-    ["39591551-pmmr-pfs-hr", "pmmr", "progression-free-survival", "progression", proficient + "the hazard ratio for progression or death was 0.99 (95% confidence interval 0.82 to 1.21)."],
-    ["39591551-pmmr-pfs", "pmmr", "progression-free-survival", "progression", proficient + "median progression-free survival was 9.6 versus 10.2 months among 642 participants."],
+    ["39591551-pmmr-pfs-hr", "pmmr", "progression-free-survival", "progression", proficient + "the later descriptive analysis gave a hazard ratio for progression or death of 0.99 (95% confidence interval 0.82 to 1.21)."],
+    ["39591551-pmmr-pfs", "pmmr", "progression-free-survival", "progression", proficient + "in the later descriptive analysis, median progression-free survival was 9.6 versus 10.2 months among 642 participants."],
     ["39591551-pmmr-os-hr", "pmmr", "overall-survival", "survival", proficient + "the hazard ratio for death was 1.02 (95% confidence interval 0.83 to 1.26) and the trial did not establish non-inferiority."],
     ["39591551-pmmr-os", "pmmr", "overall-survival", "survival", proficient + "median overall survival was 30.9 versus 29.4 months among 642 participants."],
     ["39591551-pmmr-orr", "pmmr", "objective-response", "all", proficient + "51% versus 55% had an objective response among 642 participants."],
-    ["39591551-all-pfs-hr", "all", "progression-free-survival", "progression", all + "the hazard ratio for progression or death was 0.91 (95% confidence interval 0.76 to 1.09)."],
-    ["39591551-all-pfs", "all", "progression-free-survival", "progression", all + "median progression-free survival was 12.5 versus 10.2 months among 842 participants."],
+    ["39591551-all-pfs-hr", "all", "progression-free-survival", "progression", all + "the later descriptive analysis gave a hazard ratio for progression or death of 0.91 (95% confidence interval 0.76 to 1.09)."],
+    ["39591551-all-pfs", "all", "progression-free-survival", "progression", all + "in the later descriptive analysis, median progression-free survival was 12.5 versus 10.2 months among 842 participants."],
     ["39591551-all-os-hr", "all", "overall-survival", "all", all + "the hazard ratio for death was 0.93 (95% confidence interval 0.77 to 1.12)."],
     ["39591551-all-os", "all", "overall-survival", "all", all + "median overall survival was 37.7 versus 32.1 months among 842 participants."],
     ["39591551-all-orr", "all", "objective-response", "all", all + "56% versus 55% had an objective response among 842 participants."],

@@ -70,8 +70,8 @@ const limits = {
 export const pool498 = definePool({
   pool: 498, results: batch, designs, additions, limits,
   rules: {
-    kind: (r, c) => c.design === designs.geicam || c.design === designs.hic || c.limit === limits.immature ? "rate" : DEFAULT_RULES.kind(r, c),
-    inference: (r, c) => c.design === designs.geicam || c.design === designs.hic || c.limit === limits.immature ? "rate-description" : DEFAULT_RULES.inference(r, c),
+    kind: (r, c) => r.subgroup || c.limit === limits.subset || c.design === designs.geicam || c.design === designs.hic || c.limit === limits.immature ? "rate" : DEFAULT_RULES.kind(r, c),
+    inference: (r, c) => c.design === designs.geicam || c.design === designs.hic || c.limit === limits.immature || c.limit === limits.subset ? "rate-description" : DEFAULT_RULES.inference(r, c),
   },
   readings: [
     ["42720799-visit-2-22", "hic", "quality-of-life", "hic", "In the Frass reanalysis of data from a retracted advanced lung cancer report, mean global health scores at 9 weeks were 64.2 among 49 respondents on add-on homeopathy and 42.4 among 36 on placebo."],
@@ -107,6 +107,7 @@ export const pool498 = definePool({
     ["42802176-ae-22", "rc", "adverse-event", "rcSafety", "In the Wang trial of breast cancer with liver metastases, serious treatment-related events affected 6 of 53 women on disitamab vedotin and 4 of 50 on lapatinib plus capecitabine."],
     ["43011476-central-pfs-median", "diamond", "progression-free-survival", "diamond", "In DIAMOND-2 for advanced ALK-positive lung cancer, independent reviewers found median progression-free survival of 27.5 months among 137 people on dirozalkib and 12.9 months among 138 on crizotinib."],
     ["43011476-brain-pfs-median", "diamond", "progression-free-survival", "subgroup", "In DIAMOND-2 participants with advanced ALK-positive lung cancer and brain metastases at entry, median progression-free survival was 18.5 months among 29 people on dirozalkib and 9.2 months among 29 on crizotinib."],
+    ["43011476-no-brain-pfs-median", "diamond", "progression-free-survival", "subgroup", "In DIAMOND-2 participants with advanced ALK-positive lung cancer without brain metastases at entry, median progression-free survival was not reached on dirozalkib and was 17.6 months on crizotinib."],
     ["43011476-mitt-pfs-hr", "diamond", "progression-free-survival", "subset", "In the DIAMOND-2 post hoc subset with testing kit information, the hazard ratio for progression or death with dirozalkib versus crizotinib in advanced ALK-positive lung cancer was 0.47 (95% confidence interval 0.33 to 0.65)."],
     ["43011476-response-11", "diamond", "objective-response", "diamond", "In DIAMOND-2 for advanced ALK-positive lung cancer, independent reviewers reported responses in 89.8% of 137 people taking dirozalkib and 89.1% of 138 taking crizotinib."],
     ["43011476-serious", "diamond", "adverse-event", "diamondSafety", "In DIAMOND-2 for advanced ALK-positive lung cancer, serious events during treatment affected 21.2% of 137 people on dirozalkib and 26.8% of 138 on crizotinib."],

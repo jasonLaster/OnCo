@@ -10,7 +10,7 @@ const octansDesign = {
   ],
 } satisfies NonNullable<PaperInput["studyDesign"]>;
 
-function sources(pmid: string, pmcid: string, doi: string, id: string) {
+function sources(pmid: string, pmcid: string, doi: string, id: string, extraLinks: { label: string; url: string }[] = []) {
   const url = `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/`;
   const registry = `https://clinicaltrials.gov/study/${id}`;
   return {
@@ -22,6 +22,7 @@ function sources(pmid: string, pmcid: string, doi: string, id: string) {
       { label: "Journal article", url: `https://doi.org/${doi}` },
       { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` },
       { label: id, url: registry },
+      ...extraLinks,
     ],
   } satisfies Partial<PaperInput>;
 }
@@ -58,7 +59,7 @@ export const papers499: PaperInput[] = [
     summary: "After a safety study, researchers gave gemcitabine and cisplatin with bintrafusp alfa or a placebo as first treatment for locally advanced or metastatic biliary tract cancer. They assessed benefit in the first 150 people who had not taken antibiotics during screening. The trial stopped before expanding to phase 3.",
     findings: ["Median survival was 11.5 months in both groups. The hazard ratio for death was 1.23 (95% confidence interval 0.66 to 2.28).", "Among treated patients, 28.8% had bleeding with bintrafusp alfa and 7.4% with placebo."],
     whatItMeans: "More tumours shrank with bintrafusp alfa, but this did not translate into a clear delay in cancer growth.",
-    caveats: ["The survival data were early. The authors report 41 deaths among 151 people when describing maturity, although the two efficacy groups total 150. The safety table covers 295 treated people, while the discussion refers to all 297 randomised patients.", "The supplementary tables and plots were unavailable for independent checking."],
+    caveats: ["The survival data were early. The authors report 41 deaths among 151 people when describing maturity, although the two efficacy groups total 150. The safety table covers 295 treated people, while the discussion refers to all 297 randomised patients.", "The report and supplementary text do not specify when the survival analyses started."],
   },
   {
     ...sources("39227450", "PMC11868237", "10.1007/s00277-024-05958-8", "NCT03217812"),
@@ -74,7 +75,9 @@ export const papers499: PaperInput[] = [
     caveats: ["The final analysis included 146 and 74 people for efficacy. The counts of 144 and 71 in the abstract match those who received treatment. Patients knew which treatment they received and exposure lasted longer with daratumumab.", "Some subgroup estimates appear only in plots. The text gives two percentages for severe pneumonia in the control group. Table 2 reports 13 of 71 (18.3%)."],
   },
   {
-    ...sources("39250535", "PMC11771353", "10.1200/JCO-24-01544", "NCT04656652"),
+    ...sources("39250535", "PMC11771353", "10.1200/JCO-24-01544", "NCT04656652", [
+      { label: "TROPION-Lung01 protocol, version 5, sections 9.5.1.1 and 9.5.1.2", url: "https://cdn.clinicaltrials.gov/large-docs/52/NCT04656652/Prot_SAP_000.pdf#page=128" },
+    ]),
     id: "paper-tropion-lung01", kind: "paper", name: "Datopotamab deruxtecan versus docetaxel after prior lung cancer treatment (TROPION-Lung01)",
     journal: "Journal of Clinical Oncology", authors: "Ahn MJ, Tanaka K, et al.", paperType: "rct", studyRole: "primary-report",
     trials: ["tropion-lung01"], cancers: ["nsclc"], drugs: ["datopotamab-deruxtecan", "docetaxel"],
@@ -86,7 +89,7 @@ export const papers499: PaperInput[] = [
     summary: "TROPION-Lung01 compared the drugs after earlier treatment for advanced non-small-cell lung cancer. Independent reviewers assessed progression without knowing which drug people received. The delay in progression was concentrated in people with non-squamous tumours.",
     findings: ["Median time without progression was 4.4 months with datopotamab deruxtecan and 3.7 months with docetaxel. Median overall survival was 12.9 and 11.8 months respectively.", "Severe treatment-related side effects were less frequent with datopotamab deruxtecan, but drug-related lung inflammation was more frequent."],
     whatItMeans: "The results differed by tumour type. In people with squamous tumours, the trial found no clear delay in progression.",
-    caveats: ["This open trial lacked power to settle survival differences within tumour types. The authors describe planned subgroups and also report a later analysis using histology from case report forms.", "The progression analysis used an earlier cut than the survival analysis. The separate data supplement was unavailable."],
+    caveats: ["This open trial lacked power to settle survival differences within tumour types. The authors describe planned subgroups and also report a later analysis using histology from case report forms.", "The researchers analysed progression earlier than survival. The public protocol counts both from randomisation and response duration from the first documented response. We could not compare this copy with the journal’s protocol attachment."],
   },
   {
     ...sources("39315857", "PMC11934017", "10.1111/jdv.20357", "NCT01728805"),

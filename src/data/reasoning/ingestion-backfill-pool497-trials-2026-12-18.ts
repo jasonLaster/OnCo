@@ -102,7 +102,7 @@ const additions = {
 
 const limits = {
   region: "This post hoc comparison covers only the United States and Germany. Transplant timing and previous treatment differed across regions. The subgroup estimates cannot establish a regional difference in benefit.",
-  primary: "This earlier primary analysis missed the trial threshold. The final report gives no starting point for this earlier measure.",
+  primary: "This earlier primary analysis missed the trial threshold. The trial protocol counted progression-free survival from randomisation.",
   survival: "The primary goal was missed, so the final survival analysis was exploratory. The trial ended while many people were alive, and later immunotherapy use differed between groups.",
   melanomaSafety: "The safety analysis excluded one person from the placebo group. The counts describe events during treatment and can include overlapping problems.",
   questionnaires: "This post hoc analysis used available answers. People knew their treatment, and fewer people on sunitinib continued reporting. The model cannot establish what caused the change.",
@@ -121,7 +121,7 @@ export const pool497 = definePool({
   pool: 497, results: batch, designs, additions, limits,
   // The regional and circulating DNA comparisons describe subgroups of a randomised trial.
   // Neither report establishes a treatment-by-subgroup interaction.
-  rules: { kind: row => row.endpointType === "safety" ? "safety" : row.subgroup ? "rate" : "effect" },
+  rules: { kind: row => row.endpointType === "safety" ? "safety" : row.subgroup || row.endpointType === "patient-reported" ? "rate" : "effect" },
   readings: [
     ["42532509-regional-rfs", "morpho", "recurrence-free-survival", "region", "In the United States and Germany subgroup of MORPHO for acute myeloid leukaemia in first remission after transplant, the hazard ratio for relapse or death with gilteritinib versus placebo was 0.397 (95% confidence interval 0.220 to 0.718)."],
     ["42585631-pfs", "combi", "progression-free-survival", "primary", `${melanoma} gave a hazard ratio for progression or death of 0.82 (95% confidence interval 0.66 to 1.03), which missed the trial threshold.`],
@@ -131,8 +131,8 @@ export const pool497 = definePool({
     ["42585631-trae-severe", "combi", "adverse-event", "melanomaSafety", "In COMBI-I for advanced melanoma, 153 of 267 people on spartalizumab and 97 of 264 on placebo had severe or worse treatment-related side effects alongside dabrafenib and trametinib."],
     ["42585631-fever", "combi", "adverse-event", "melanomaSafety", "In COMBI-I for advanced melanoma, 176 of 267 people on spartalizumab and 122 of 264 on placebo had treatment-related fever alongside dabrafenib and trametinib."],
     ["42585631-fatal", "combi", "adverse-event", "melanomaSafety", "In COMBI-I for advanced melanoma, serious adverse events had a fatal outcome in 10 of 267 people on spartalizumab and 12 of 264 on placebo, both alongside dabrafenib and trametinib."],
-    ["42605077-utility-3", "renal", "quality-of-life", "questionnaires", `${kidney} gave a difference in general health improvement of 0.08 points (95% confidence interval 0.05 to 0.12).`],
-    ["42605077-function-3", "renal", "quality-of-life", "questionnaires", `${kidney} gave a difference in functional well-being improvement of 0.22 points (95% confidence interval -0.19 to 0.63), which crosses no effect.`],
+    ["42605077-utility-3", "renal", "quality-of-life", "questionnaires", `${kidney} was associated with a modelled difference in general health improvement of 0.08 points (95% confidence interval 0.05 to 0.12).`],
+    ["42605077-function-3", "renal", "quality-of-life", "questionnaires", `${kidney} was associated with a modelled difference in functional well-being improvement of 0.22 points (95% confidence interval -0.19 to 0.63), which crosses no effect.`],
     ["42660909-dfs-med", "icwip", "disease-free-survival", "resected", `${lung} gave a median time to recurrence or death of 48.2 months among 66 people versus 20.0 months among 69.`],
     ["42660909-dfs-5", "icwip", "disease-free-survival", "resected", `${lung} gave estimated 5-year disease-free survival of 39.4% (95% confidence interval 22.2 to 56.2%) versus 25.8% (8.7 to 47.1%).`],
     ["42660909-os", "icwip", "overall-survival", "immature", `${lung} gave a hazard ratio for death of 0.84 (95% confidence interval 0.39 to 1.81).`],

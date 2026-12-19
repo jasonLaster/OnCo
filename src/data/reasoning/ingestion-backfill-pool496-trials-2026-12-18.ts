@@ -80,9 +80,11 @@ const limits = {
   npcSafety: "This open-label trial closed early. The authors compared many side effects among patients whose cancer had responded to induction chemotherapy.",
 };
 
-const claimKind = (r: PoolRow): "safety" | "prognosis" | "effect" => {
+const claimKind = (r: PoolRow): "safety" | "prognosis" | "rate" | "effect" => {
   if (r.endpointType === "safety") return "safety";
   if (r.groupBasis === "measured-characteristic" || r.groupBasis === "observed-outcome") return "prognosis";
+  // ENZAMET randomised the hormone treatment. Docetaxel use was a separate choice.
+  if (r.groupBasis === "received-treatment" || r.cohort === "p496-qol") return "rate";
   return "effect";
 };
 
@@ -108,7 +110,6 @@ export const pool496 = definePool({
       if (r.analysis === "interim" || r.maturity?.final === false) {
         notes.immature = r.id.startsWith("42402625-os") ? "Few deaths had occurred." : "These are interim estimates.";
       }
-      if (r.groupBasis === "received-treatment") notes.confounded = "Docetaxel use was not randomised.";
       if (r.subgroup) notes.subgroup = "Exploratory comparison within a biomarker group.";
       if (claimKind(r) === "effect" && r.kind === "relative-effect" && r.confidenceInterval
           && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
@@ -175,14 +176,14 @@ export const pool496 = definePool({
     ["42418739-pfs-five", "chai", "progression-free-survival", "chai", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, five-year progression-free survival was 24% among 125 people with unfavourable CHAI scores and 49% among 559 with favourable scores."],
     ["42418739-adjusted-pfs", "chai", "progression-free-survival", "chai", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the adjusted hazard ratio for progression or death from randomisation for unfavourable versus favourable CHAI scores was 2.17 (95% CI 1.64 to 2.86)."],
     ["42418739-sensitivity-pfs", "chai", "progression-free-survival", "chai", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the adjusted hazard ratio for progression or death from sample collection for unfavourable versus favourable CHAI scores was 2.31 (95% CI 1.72 to 3.1)."],
-    ["42418739-docetaxel-all-os", "intensification", "overall-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the overall hazard ratio for death was 1.11 (95% CI 0.7 to 1.7) for adding docetaxel to enzalutamide and hormone therapy."],
-    ["42418739-docetaxel-favourable-os", "intensification", "overall-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for death with favourable CHAI scores was 1.51 (95% CI 0.9 to 2.6) for adding docetaxel to enzalutamide and hormone therapy."],
-    ["42418739-docetaxel-unfavourable-os", "intensification", "overall-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for death with unfavourable CHAI scores was 0.45 (95% CI 0.2 to 1) for adding docetaxel to enzalutamide and hormone therapy."],
+    ["42418739-docetaxel-all-os", "intensification", "overall-survival", "intensification", "In the non-randomised docetaxel comparison in the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the overall hazard ratio for death was 1.11 (95% CI 0.7 to 1.7) with versus without docetaxel alongside enzalutamide and hormone therapy."],
+    ["42418739-docetaxel-favourable-os", "intensification", "overall-survival", "intensification", "In the non-randomised docetaxel comparison in the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for death with favourable CHAI scores was 1.51 (95% CI 0.9 to 2.6) with versus without docetaxel alongside enzalutamide and hormone therapy."],
+    ["42418739-docetaxel-unfavourable-os", "intensification", "overall-survival", "intensification", "In the non-randomised docetaxel comparison in the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for death with unfavourable CHAI scores was 0.45 (95% CI 0.2 to 1) with versus without docetaxel alongside enzalutamide and hormone therapy."],
     ["42418739-interaction-os-complete", "intensification", "overall-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the association between adding docetaxel to enzalutamide and hormone therapy and overall survival varied by CHAI group (complete cases, interaction p = 0.003)."],
     ["42418739-interaction-os-imputed", "intensification", "overall-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the association between adding docetaxel to enzalutamide and hormone therapy and overall survival varied by CHAI group (multiple imputation, interaction p = 0.04)."],
-    ["42418739-docetaxel-all-pfs", "intensification", "progression-free-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the overall hazard ratio for progression or death was 1.12 (95% CI 0.7 to 1.7) for adding docetaxel to enzalutamide and hormone therapy."],
-    ["42418739-docetaxel-favourable-pfs", "intensification", "progression-free-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for progression or death with favourable CHAI scores was 1.53 (95% CI 0.9 to 2.5) for adding docetaxel to enzalutamide and hormone therapy."],
-    ["42418739-docetaxel-unfavourable-pfs", "intensification", "progression-free-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for progression or death with unfavourable CHAI scores was 0.42 (95% CI 0.2 to 0.8) for adding docetaxel to enzalutamide and hormone therapy."],
+    ["42418739-docetaxel-all-pfs", "intensification", "progression-free-survival", "intensification", "In the non-randomised docetaxel comparison in the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the overall hazard ratio for progression or death was 1.12 (95% CI 0.7 to 1.7) with versus without docetaxel alongside enzalutamide and hormone therapy."],
+    ["42418739-docetaxel-favourable-pfs", "intensification", "progression-free-survival", "intensification", "In the non-randomised docetaxel comparison in the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for progression or death with favourable CHAI scores was 1.53 (95% CI 0.9 to 2.5) with versus without docetaxel alongside enzalutamide and hormone therapy."],
+    ["42418739-docetaxel-unfavourable-pfs", "intensification", "progression-free-survival", "intensification", "In the non-randomised docetaxel comparison in the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the hazard ratio for progression or death with unfavourable CHAI scores was 0.42 (95% CI 0.2 to 0.8) with versus without docetaxel alongside enzalutamide and hormone therapy."],
     ["42418739-interaction-pfs-complete", "intensification", "progression-free-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the association between adding docetaxel to enzalutamide and hormone therapy and progression-free survival varied by CHAI group (complete cases, interaction p < 0.001)."],
     ["42418739-interaction-pfs-imputed", "intensification", "progression-free-survival", "intensification", "In the ENZAMET tissue study of metastatic hormone-sensitive prostate cancer, the association between adding docetaxel to enzalutamide and hormone therapy and progression-free survival varied by CHAI group (multiple imputation, interaction p = 0.01)."],
     ["42436536-pfs", "npc", "progression-free-survival", "npc", "In Jin and colleagues’ trial for nasopharyngeal cancer that responded to induction chemotherapy, five-year progression-free survival was 87% among 109 people assigned radiotherapy alone and 80.7% among 111 assigned radiotherapy with cisplatin."],

@@ -52,8 +52,8 @@ export const pool500 = definePool({
     },
   },
   rules: {
-    kind: (r, c) => c.design.slice === "melanoma-io" ? "rate" : DEFAULT_RULES.kind(r, c),
-    inference: (r, c) => c.design.slice === "melanoma-io" ? "rate-description" : DEFAULT_RULES.inference(r, c),
+    kind: (r, c) => r.analysisSet === "per-protocol" || c.design.slice === "melanoma-io" ? "rate" : DEFAULT_RULES.kind(r, c),
+    inference: (r, c) => r.analysisSet === "per-protocol" || c.design.slice === "melanoma-io" ? "rate-description" : DEFAULT_RULES.inference(r, c),
     uncontrolled: {
       when: (_, c) => c.design.slice === "melanoma-io",
       note: "The model divides people into groups whose future recurrences cannot be observed at the time of surgery.",
